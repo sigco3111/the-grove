@@ -1167,7 +1167,7 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
       function sx(v) { return pad.l + (v - lo) / (hi - lo) * (w - pad.l - pad.r); }
       function sy(v) { return h - pad.b - (v - ylo) / (yhi - ylo) * (h - pad.t - pad.b); }
 
-      var svg = svgRoot(w, h, 'Scatterplot of two measurements');
+      var svg = svgRoot(w, h, '두 측정값의 산점도');
       svg.appendChild(E('rect', { x: pad.l, y: pad.t, width: w - pad.l - pad.r, height: h - pad.t - pad.b, fill: 'var(--paper-2)', rx: 6 }));
       var g, t;
       for (t = -3; t <= 3; t++) {
@@ -1191,8 +1191,8 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
           fill: 'var(--d1)', opacity: 0.6, stroke: '#fff', 'stroke-width': 0.7
         }));
       }
-      svg.appendChild(axisText(pad.l + (w - pad.l - pad.r) / 2, h - 8, 'measurement A (standard deviations)', { size: 10 }));
-      var yl = axisText(0, 0, 'measurement B', { size: 10 });
+      svg.appendChild(axisText(pad.l + (w - pad.l - pad.r) / 2, h - 8, '측정값 A (표준편차)', { size: 10 }));
+      var yl = axisText(0, 0, '측정값 B', { size: 10 });
       yl.setAttribute('transform', 'translate(11,' + ((h - pad.b + pad.t) / 2) + ') rotate(-90)');
       svg.appendChild(yl);
       clear(host); host.appendChild(svg);
@@ -1223,7 +1223,7 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
     curveBtn.addEventListener('click', function () {
       curveMode = !curveMode;
       curveBtn.setAttribute('aria-pressed', curveMode ? 'true' : 'false');
-      curveBtn.textContent = curveMode ? 'Back to the straight-line cloud' : 'r이 놓치는 곡선 보기';
+      curveBtn.textContent = curveMode ? '직선형 점 구름으로 돌아가기' : 'r이 놓치는 곡선 보기';
       draw();
     });
     valEl.textContent = f2(parseFloat(slider.value));
@@ -1242,7 +1242,7 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
       var h = pad.t + rowH * K + pad.b;
       var maxR = 0.8;
       var plotW = w - labelW - pad.r;
-      var svg = svgRoot(w, h, 'Bar chart of each driver correlation with overall satisfaction');
+      var svg = svgRoot(w, h, '각 동인과 전반적 만족도의 상관관계 막대 차트');
       var t;
       for (t = 0; t <= 4; t++) {
         var gx = labelW + (t * 0.2 / maxR) * plotW;
@@ -1257,7 +1257,7 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
         svg.appendChild(E('rect', { x: labelW, y: y0, width: bw, height: bh, fill: 'var(--corr)', opacity: 0.85, rx: 3 }));
         svg.appendChild(axisText(labelW + bw + 7, y0 + bh / 2 + 3.5, f2(r), { anchor: 'start', size: 11, fill: 'var(--ink)', weight: 500 }));
       }
-      svg.appendChild(axisText(labelW + plotW / 2, h - 8, 'correlation r', { size: 9 }));
+      svg.appendChild(axisText(labelW + plotW / 2, h - 8, '상관계수 r', { size: 9 }));
       clear(host); host.appendChild(svg);
     }
     register(draw);
@@ -1268,7 +1268,7 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
     function setReadout(i, j) {
       clear(readout);
       if (i === null) {
-        readout.appendChild(H('span', 'dim', 'Hover or tap a cell. Diagonal cells are each driver with itself, always 1.00.'));
+        readout.appendChild(H('span', 'dim', '칸 위에 마우스를 올리거나 누르세요. 대각선 칸은 각 동인 자신과의 값으로 항상 1.00입니다.'));
         return;
       }
       if (i === j) {
@@ -1292,7 +1292,7 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
       var cell = Math.max(34, Math.min(84, (w - labelW - pad.r) / K));
       var h = pad.t + cell * K + pad.b;
       var fs = Math.max(8.5, Math.min(13, cell * 0.27));
-      var svg = svgRoot(w, h, 'Heatmap of driver intercorrelations');
+      var svg = svgRoot(w, h, '동인 상호 상관 히트맵');
       for (var j = 0; j < K; j++) {
         svg.appendChild(axisText(labelW + cell * (j + 0.5), pad.t - 7, DRIVERS[j].code, { size: Math.min(10.5, fs), fill: 'var(--dim)' }));
       }
@@ -1382,12 +1382,12 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
       /* short driver names and headers on phones, so the predicted total stays on screen */
       var narrow = ((termHost.clientWidth || 680) < 430);
       var t = H('table'), thead = H('thead'), hr = H('tr');
-      (narrow ? ['term', 'weight', 'rating', 'adds'] : ['term', 'weight', 'their rating', 'contributes'])
+      (narrow ? ['term', 'weight', 'rating', 'adds'] : ['term', 'weight', '그들의 평가', 'contributes'])
         .forEach(function (x) { hr.appendChild(H('th', null, x)); });
       thead.appendChild(hr); t.appendChild(thead);
       var tb = H('tbody');
       var tr0 = H('tr', 'start');
-      tr0.appendChild(H('td', null, narrow ? 'start' : 'starting point'));
+      tr0.appendChild(H('td', null, narrow ? 'start' : '시작점'));
       tr0.appendChild(H('td', null, f2(RAWB0)));
       tr0.appendChild(H('td', null, String.fromCharCode(8212)));
       tr0.appendChild(H('td', null, f2(RAWB0)));
@@ -1406,7 +1406,7 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
         tb.appendChild(tr);
       }
       var trt = H('tr', 'total');
-      trt.appendChild(H('td', null, narrow ? 'predicted' : 'predicted overall'));
+      trt.appendChild(H('td', null, narrow ? 'predicted' : '예측 전반'));
       trt.appendChild(H('td', null, ''));
       trt.appendChild(H('td', null, ''));
       trt.appendChild(H('td', null, f2(total)));
@@ -1423,7 +1423,7 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
       var actual = DEMO.y[idx];
       function sx(v) { return pad.l + (v / 10) * (w - pad.l - pad.r); }
       var yc = pad.t + 12;
-      var svg = svgRoot(w, h, 'Predicted versus actual overall satisfaction on a 0 to 10 line');
+      var svg = svgRoot(w, h, '0~10 선 위의 예측 대 실제 전반적 만족도');
       svg.appendChild(E('line', { x1: sx(0), y1: yc, x2: sx(10), y2: yc, stroke: 'var(--rule-2)', 'stroke-width': 1.2 }));
       for (var t = 0; t <= 10; t++) {
         svg.appendChild(E('line', { x1: sx(t), y1: yc - 4, x2: sx(t), y2: yc + 4, stroke: 'var(--rule-2)', 'stroke-width': 0.8 }));
@@ -1447,7 +1447,7 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
     }
 
     function refresh() {
-      label.textContent = 'respondent #' + (idx + 1) + ' of ' + DEMO.y.length;
+      label.textContent = '응답자 #' + (idx + 1) + ' of ' + DEMO.y.length;
       var pred = drawTerms();
       drawMiss(pred);
       var miss = DEMO.y[idx] - pred;
@@ -1505,7 +1505,7 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
       var ylo = Math.max(0, minS - (maxS - minS) * 0.12), yhi = maxS + (maxS - minS) * 0.1;
       function sx(v) { return pad.l + (v + SPAN) / (2 * SPAN) * (w - pad.l - pad.r); }
       function sy(v) { return h - pad.b - (v - ylo) / (yhi - ylo) * (h - pad.t - pad.b); }
-      var svg = svgRoot(w, h, 'Error curve: average squared miss against the price fairness weight');
+      var svg = svgRoot(w, h, '오차 곡선: 가격 공정성 가중치에 따른 평균 제곱 오차');
       svg.appendChild(E('rect', { x: pad.l, y: pad.t, width: w - pad.l - pad.r, height: h - pad.t - pad.b, fill: 'var(--paper-2)', rx: 6 }));
       /* x ticks in weight units */
       var tickOffs = [-0.6, -0.3, 0, 0.3, 0.6];
@@ -1514,8 +1514,8 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
         svg.appendChild(E('line', { x1: tx, y1: pad.t, x2: tx, y2: h - pad.b, stroke: 'var(--rule)', 'stroke-width': 0.7 }));
         svg.appendChild(axisText(tx, h - pad.b + 14, f2(RAWW[PJ] + tickOffs[i]), { size: 9 }));
       }
-      svg.appendChild(axisText(pad.l + (w - pad.l - pad.r) / 2, h - 6, 'price fairness weight', { size: 9.5 }));
-      var yl = axisText(0, 0, 'average squared miss', { size: 9.5 });
+      svg.appendChild(axisText(pad.l + (w - pad.l - pad.r) / 2, h - 6, '가격 공정성 가중치', { size: 9.5 }));
+      var yl = axisText(0, 0, '평균 제곱 오차', { size: 9.5 });
       yl.setAttribute('transform', 'translate(12,' + ((h - pad.b + pad.t) / 2) + ') rotate(-90)');
       svg.appendChild(yl);
       /* the bowl */
@@ -1548,7 +1548,7 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
       if (Math.abs(off) < 1e-9) {
         readout.appendChild(H('span', null, '  —  you are at the bottom of the bowl. This is the fitted weight.'));
       } else {
-        readout.appendChild(H('span', null, '  —  ' + (off > 0 ? 'too much' : 'too little') +
+        readout.appendChild(H('span', null, '  —  ' + (off > 0 ? '너무 많음' : '너무 적음') +
           ' credit to price: the formula is now ' + f1(100 * (st.sq / FITMISS.sq - 1)) + '% worse.'));
       }
     }
@@ -1627,7 +1627,7 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
       var xlo = 3.6, xhi = 10.4, ylo = 1.6, yhi = 10.4;
       function sx(v) { return pad.l + (v - xlo) / (xhi - xlo) * (w - pad.l - pad.r); }
       function sy(v) { return h - pad.b - (v - ylo) / (yhi - ylo) * (h - pad.t - pad.b); }
-      var svg = svgRoot(w, h, 'Scatterplot of cleanliness against overall satisfaction');
+      var svg = svgRoot(w, h, '청결도 대 전반적 만족도 산점도');
       svg.appendChild(E('rect', { x: pad.l, y: pad.t, width: w - pad.l - pad.r, height: h - pad.t - pad.b, fill: 'var(--paper-2)', rx: 6 }));
       var t;
       for (t = 4; t <= 10; t++) {
@@ -1638,7 +1638,7 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
         svg.appendChild(E('line', { x1: pad.l, y1: sy(t), x2: w - pad.r, y2: sy(t), stroke: 'var(--rule)', 'stroke-width': 0.7 }));
         svg.appendChild(axisText(pad.l - 7, sy(t) + 3.5, t, { anchor: 'end', size: 9 }));
       }
-      svg.appendChild(axisText(pad.l + (w - pad.l - pad.r) / 2, h - 6, 'cleanliness rating', { size: 9.5 }));
+      svg.appendChild(axisText(pad.l + (w - pad.l - pad.r) / 2, h - 6, '청결도 평가', { size: 9.5 }));
       var yl = axisText(0, 0, '전반적 만족도', { size: 9.5 });
       yl.setAttribute('transform', 'translate(12,' + ((h - pad.b + pad.t) / 2) + ') rotate(-90)');
       svg.appendChild(yl);
@@ -1789,7 +1789,7 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
       var h = pad.t + rowH * K + pad.b;
       var lo = -0.06, hi = 0.78, plotW = w - labelW - pad.r;
       function sx(v) { return labelW + (v - lo) / (hi - lo) * plotW; }
-      var svg = svgRoot(w, h, 'Correlation versus standardized beta for each driver');
+      var svg = svgRoot(w, h, '동인별 상관계수 대 표준화 베타');
       var t;
       for (t = 0; t <= 0.751; t += 0.25) {
         svg.appendChild(E('line', { x1: sx(t), y1: pad.t - 6, x2: sx(t), y2: pad.t + rowH * K, stroke: 'var(--rule)', 'stroke-width': t === 0 ? 1.3 : 0.7 }));
@@ -1861,7 +1861,7 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
       var nh = 42, vgap = Math.max(26, Math.min(44, w * 0.06));
       var pad = { t: 6, b: 6 };
       var h = pad.t + 4 * nh + 3 * vgap + pad.b;
-      var svg = svgRoot(w, h, 'Lattice of subset R-squared values');
+      var svg = svgRoot(w, h, '부분집합 R² 값의 격자');
       var pos = {};
       LEVELS.forEach(function (level, li) {
         var y = pad.t + li * (nh + vgap);
@@ -1922,7 +1922,7 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
       var barH = 34, h = pad.t + barH + pad.b;
       var maxR2 = 0.72, plotW = w - pad.l - pad.r;
       function sx(v) { return pad.l + (v / maxR2) * plotW; }
-      var svg = svgRoot(w, h, 'Accumulating R squared along the chosen join order');
+      var svg = svgRoot(w, h, '선택한 합류 순서에 따라 누적되는 R²');
       var t;
       for (t = 0; t <= 0.7001; t += 0.1) {
         svg.appendChild(E('line', { x1: sx(t), y1: pad.t - 6, x2: sx(t), y2: pad.t + barH + 6, stroke: 'var(--rule)', 'stroke-width': 0.8 }));
@@ -1951,7 +1951,7 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
     /* ---- table ---- */
     function drawTable() {
       var t = H('table'), thead = H('thead'), hr = H('tr');
-      hr.appendChild(H('th', null, 'join order'));
+      hr.appendChild(H('th', null, '합류 순서'));
       TRI.forEach(function (d) { hr.appendChild(H('th', null, String.fromCharCode(916) + ' ' + d.short)); });
       hr.appendChild(H('th', null, 'total'));
       thead.appendChild(hr); t.appendChild(thead);
@@ -2058,7 +2058,7 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
       var rowH = 34, pad = { t: 10, b: 30, r: 62 };
       var h = pad.t + rowH * K + pad.b;
       var maxV = 0.26, plotW = w - labelW - pad.r;
-      var svg = svgRoot(w, h, 'Shapley importance of each driver');
+      var svg = svgRoot(w, h, '각 동인의 섀플리 중요도');
       var t;
       for (t = 0; t <= 0.2501; t += 0.05) {
         svg.appendChild(E('line', { x1: labelW + (t / maxV) * plotW, y1: pad.t, x2: labelW + (t / maxV) * plotW, y2: pad.t + rowH * K, stroke: 'var(--rule)', 'stroke-width': t === 0 ? 1.2 : 0.7 }));
@@ -2087,10 +2087,10 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
      SECTION 6 · importance x performance quadrant
      ========================================================= */
   var QUAD = {
-    fix: { color: 'var(--alert)', tint: '#fbeee6', label: ['FIX FIRST'] },
+    fix: { color: 'var(--alert)', tint: '#fbeee6', label: ['먼저 고칠 것'] },
     protect: { color: 'var(--key)', tint: '#e8f3f1', label: ['PROTECT'] },
     low: { color: 'var(--slate)', tint: '#f0f2f5', label: ['LOW', 'PRIORITY'] },
-    over: { color: 'var(--violet)', tint: '#eeeaf8', label: ['DON’T', 'OVER-INVEST'] }
+    over: { color: 'var(--violet)', tint: '#eeeaf8', label: ['과투자', '금지'] }
   };
   function classify(perf, imp, xT, yT) {
     if (imp >= yT) return perf < xT ? 'fix' : 'protect';
@@ -2109,7 +2109,7 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
     var yT = 100 / items.length;
     function sx(v) { return pad.l + (v - xlo) / (xhi - xlo) * (w - pad.l - pad.r); }
     function sy(v) { return h - pad.b - (v / yhi) * (h - pad.t - pad.b); }
-    var svg = svgRoot(w, h, 'Importance versus performance quadrant chart');
+    var svg = svgRoot(w, h, '중요도 대 성과 사분면 차트');
 
     var regions = [
       { k: 'fix', x0: xlo, x1: xT, y0: yT, y1: yhi, lx: 'left', ly: 'top' },
@@ -2245,8 +2245,8 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
       c.val.style.color = d.color;
       wHost.appendChild(c.wrap);
     });
-    metaHost.appendChild(ctl('sand-halo', 'Halo strength (shared mood across answers)', 0, 0.8, 0.02, cfg.halo, f2, function (v) { cfg.halo = v; run(false); }).wrap);
-    metaHost.appendChild(ctl('sand-noise', 'Noise (everything you did not ask about)', 0.1, 2, 0.05, cfg.noise, f2, function (v) { cfg.noise = v; run(false); }).wrap);
+    metaHost.appendChild(ctl('sand-halo', '후광 강도 (답변 전반에 공통된 기분)', 0, 0.8, 0.02, cfg.halo, f2, function (v) { cfg.halo = v; run(false); }).wrap);
+    metaHost.appendChild(ctl('sand-noise', '노이즈 (묻지 않은 모든 것)', 0.1, 2, 0.05, cfg.noise, f2, function (v) { cfg.noise = v; run(false); }).wrap);
     $('#sand-n').addEventListener('change', function () { cfg.n = parseInt($('#sand-n').value, 10); run(false); });
     $('#sand-gen').addEventListener('click', function () { history = []; cfg.seed++; run(true); });
     $('#sand-resample').addEventListener('click', function () { cfg.seed++; run(true); });
@@ -2279,7 +2279,7 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
       var h = pad.t + rowH * K + pad.b;
       var maxV = Math.max(40, Math.ceil(Math.max.apply(null, result.trueShare.concat(result.recShare)) / 10) * 10);
       var plotW = w - labelW - pad.r;
-      var svg = svgRoot(w, h, 'True versus recovered importance shares');
+      var svg = svgRoot(w, h, '실제 대 복원된 중요도 몫');
       var t;
       for (t = 0; t <= maxV + 0.01; t += 10) {
         var gx = labelW + (t / maxV) * plotW;
@@ -2319,7 +2319,7 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
 
     function drawHistory() {
       clear(histHost);
-      if (!history.length) { histHost.appendChild(H('span', 'chip', 'no draws yet')); return; }
+      if (!history.length) { histHost.appendChild(H('span', 'chip', '아직 추출 없음')); return; }
       history.forEach(function (hh) {
         var c = H('span', 'chip ' + (hh.ok ? 'good' : 'bad'), hh.code);
         c.title = 'seed ' + hh.seed + (hh.ok ? ' — matched the true top driver' : ' — wrong top driver');
@@ -2344,7 +2344,7 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
       readout.appendChild(document.createElement('br'));
       var sumW = result.trueWeights.reduce(function (a, b) { return a + b; }, 0);
       if (sumW < 1e-9) {
-        readout.appendChild(H('span', null, 'Every true weight is zero: overall satisfaction is pure noise, so any importance you see is an artefact.'));
+        readout.appendChild(H('span', null, '실제 가중치가 모두 0입니다. 전반적 만족도가 순수한 노이즈이므로 보이는 중요도는 모두 인공물입니다.'));
       } else if (topRec === topTrue) {
         readout.appendChild(H('span', null, 'Top driver recovered correctly: '));
         readout.appendChild(H('b', null, DRIVERS[topRec].name));
@@ -2390,56 +2390,56 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
     var host = $('#quiz');
     var QUESTIONS = [
       {
-        q: 'A key driver analysis on this survey answers which question?',
+        q: '이 설문의 핵심 동인 분석은 어떤 질문에 답하나요?',
         opts: [
-          'Which attribute do customers rate highest?',
-          'Which attribute, if improved, would move overall satisfaction the most?',
-          'How satisfied are our customers on average?',
-          'Is satisfaction going up or down since last year?'
+          '고객이 가장 높게 평가하는 속성은 무엇인가?',
+          '어떤 속성을 개선하면 전반적 만족도가 가장 크게 움직이는가?',
+          '고객은 평균적으로 얼마나 만족하는가?',
+          '작년 이후 만족도는 오르고 있는가, 내리고 있는가?'
         ],
         a: 1,
-        why: 'KDA is about leverage, not level. The highest-rated attribute is often the one you should leave alone. Averages and trends are useful reporting, but neither tells you where the next dollar goes.'
+        why: 'KDA는 수준이 아니라 레버리지에 관한 것입니다. 가장 높게 평가받는 속성은 오히려 건드리지 말아야 할 것인 경우가 많습니다. 평균과 추세는 쓸모 있는 보고지만 다음 한 푼을 어디에 쓸지는 알려 주지 않습니다.'
       },
       {
-        q: 'Why is "rank the five drivers by their correlation with overall satisfaction" not good enough?',
+        q: '"다섯 동인을 전반적 만족도와의 상관관계로 순위 매기기"로는 왜 충분하지 않나요?',
         opts: [
-          'Correlations cannot be computed on 0-10 survey scales.',
-          'Correlation only detects curved relationships, not straight ones.',
-          'The drivers overlap with each other, so shared credit gets counted once per driver.',
-          'You need at least 1,000 respondents before a correlation means anything.'
+          '0~10 설문 척도에서는 상관관계를 계산할 수 없다.',
+          '상관관계는 직선이 아니라 곡선 관계만 감지한다.',
+          '동인들이 서로 겹쳐 공유된 공로가 동인마다 한 번씩 셈해진다.',
+          '상관관계가 의미를 가지려면 응답자가 최소 1,000명은 필요하다.'
         ],
         a: 2,
-        why: 'Each simple correlation is computed as if the other drivers did not exist. Halo effects and genuine overlap mean the same underlying credit shows up in several correlations at once — the five numbers add up to more explanation than there is.'
+        why: '각 단순 상관계수는 다른 동인이 존재하지 않는 것처럼 계산됩니다. 후광 효과와 실제 겹침 때문에 같은 근본적 공로가 여러 상관계수에 동시에 나타나며, 다섯 수치를 더하면 실제보다 많은 설명이 됩니다.'
       },
       {
-        q: 'A standardized beta of 0.37 for price fairness means roughly:',
+        q: '가격 공정성의 표준화 베타 0.37은 대략 무엇을 뜻하나요?',
         opts: [
           '37% of customers care about price.',
-          'Price explains 37% of overall satisfaction.',
-          'Raise a customer’s price rating by one standard deviation, with the other four ratings held fixed, and satisfaction rises about 0.37 standard deviations.',
-          'Price is 0.37 times as important as taste.'
+          '가격이 전반적 만족도의 37%를 설명한다.',
+          '다른 네 평가를 고정한 채 고객의 가격 평가를 표준편차 1만큼 올리면 만족도가 표준편차 약 0.37만큼 오른다.',
+          '가격은 맛보다 0.37배 중요하다.'
         ],
         a: 2,
-        why: 'A standardized beta is a per-standard-deviation slope, conditional on the other predictors. "Percent explained" is R-squared, which is a whole-model quantity, not a per-driver one.'
+        why: '표준화 베타는 다른 예측 변수를 조건으로 한 표준편차당 기울기입니다. "설명된 비율"은 R²로, 동인별이 아니라 모델 전체의 양입니다.'
       },
       {
-        q: 'Cleanliness correlates 0.52 with overall satisfaction but gets a beta near 0.03, while Shapley gives it about 10%. What is Shapley fixing?',
+        q: '청결도는 전반적 만족도와 상관이 0.52인데 베타는 0.03 근처이고, 섀플리는 약 10%를 줍니다. 섀플리는 무엇을 바로잡나요?',
         opts: [
-          'It removes the halo effect from the data.',
-          'It splits the credit that two overlapping drivers share, instead of handing it all to whichever one wins by a hair.',
-          'It turns the observational result into a causal one.',
-          'It raises R-squared so the model fits better.'
+          '데이터에서 후광 효과를 제거한다.',
+          '겹치는 두 동인이 공유하는 공로를, 근소하게 이긴 쪽에 전부 주는 대신 나눈다.',
+          '관찰 결과를 인과적 결과로 바꿔 준다.',
+          'R²를 높여 모델이 더 잘 맞게 한다.'
         ],
         a: 1,
-        why: 'Shapley averages each driver’s marginal contribution over every join order, so overlap is divided rather than awarded. It cannot remove the halo (that is a survey-design problem), it says nothing about causation, and it decomposes the same R-squared rather than increasing it.'
+        why: '섀플리는 각 동인의 한계 기여를 모든 합류 순서에 걸쳐 평균하므로 겹침이 한쪽에 주어지는 대신 나뉩니다. 후광은 제거할 수 없고(설문 설계 문제입니다), 인과에 대해서는 아무것도 말해 주지 않으며, 같은 R²를 늘리는 것이 아니라 분해합니다.'
       },
       {
-        q: 'On the importance-by-performance chart, a driver sitting top-left — high importance, low performance — belongs in which bucket?',
+        q: '중요도 대 성과 차트에서 왼쪽 위(중요도 높음, 성과 낮음)에 있는 동인은 어느 칸에 속하나요?',
         opts: [
-          'Protect',
-          'Fix first',
-          'Low priority',
-          'Do not over-invest'
+          '지키기',
+          '먼저 고치기',
+          '낮은 우선순위',
+          '과투자 금지'
         ],
         a: 1,
         why: 'High leverage plus weak current scores is the definition of the fix-first corner. High importance with high performance is protect; low importance with high performance is where over-investment hides; low on both is a genuine deprioritise.'
@@ -2500,16 +2500,16 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
      ========================================================= */
   (function nav() {
     var SECTIONS = [
-      ['s1', 'The question'],
-      ['s2', 'Correlation'],
-      ['s3', 'The trap'],
-      ['s4', 'Regression'],
-      ['s5', 'Shapley'],
-      ['s6', 'Quadrant'],
-      ['s7', 'Sandbox'],
-      ['s8', 'Pitfalls'],
-      ['s9', 'Quiz'],
-      ['s10', 'Cheat sheet']
+      ['s1', '질문'],
+      ['s2', '상관관계'],
+      ['s3', '함정'],
+      ['s4', '회귀'],
+      ['s5', '섀플리'],
+      ['s6', '사분면'],
+      ['s7', '샌드박스'],
+      ['s8', '주의점'],
+      ['s9', '퀴즈'],
+      ['s10', '요약표']
     ];
     var list = $('#toc-list'), links = {};
     SECTIONS.forEach(function (s, i) {
