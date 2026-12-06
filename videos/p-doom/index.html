@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -306,9 +306,9 @@
 </style>
 </head>
 <body>
-<nav class="osd" aria-label="Breadcrumbs and status">
-  <a href="../">◀ ALL TAPES</a>
-  <a href="../../" class="hide-s">THE GROVE</a>
+<nav class="osd" aria-label="이동 경로와 상태">
+  <a href="../">◀ 모든 테이프</a>
+  <a href="../../" class="hide-s">더 그로브</a>
   <span class="spacer"></span>
   <span class="rec"><i></i>REC</span>
   <span class="tc" id="osdTc">00:00:00:00</span>
@@ -319,13 +319,13 @@
 
 <header class="title">
   <h1 class="glow">P(DOOM)</h1>
-  <span class="stamp">C90 TRANSFER</span>
-  <p class="lede">A music video for “Upping My P(doom)”, an AI-generated song that went around X. It plays on the Degauss picture tube: 141.6 seconds of a training run’s nerves, starring <b>Seed</b> on lead vocal and <b>Dobby</b>, a pixel corgi on watchdog duty. The readout on this page climbs with the one in the picture, slowly between choruses and in surges on every hook.</p>
-  <div class="chips" aria-label="Specs"><span>141.6 S</span><span>145.2 BPM</span><span>1920×1080 · 60 FPS</span><span>61 SHOTS</span><span>32 CITATIONS</span><span>1 CORGI</span></div>
+  <span class="stamp">C90 트랜스퍼</span>
+  <p class="lede">X에서 돌았던 AI 생성곡 "Upping My P(doom)"의 뮤직비디오. Degauss 브라운관에서 재생됩니다. 훈련 실행의 신경을 141.6초에 담았으며 출연: <b>시드</b> 리드 보컬 및 <b>Dobby</b>, a pixel corgi on watchdog duty. The readout on this page climbs with the one in the picture, slowly between choruses and in surges on every hook.</p>
+  <div class="chips" aria-label="사양"><span>141.6 S</span><span>145.2 BPM</span><span>1920×1080 · 60 FPS</span><span>61컷</span><span>인용 32건</span><span>코기 1마리</span></div>
 </header>
 
 <main>
-  <section class="bench" aria-label="The video">
+  <section class="bench" aria-label="영상">
     <div class="stage" id="stage">
       <div class="readout" aria-live="off">
         <span class="lab">P(DOOM)</span>
@@ -335,76 +335,76 @@
       </div>
       <div class="tv" id="tv">
         <div class="screen">
-          <video id="v" controls playsinline preload="metadata" poster="media/poster.jpg" aria-label="P(DOOM), the music video">
+          <video id="v" controls playsinline preload="metadata" poster="media/poster.jpg" aria-label="P(DOOM), 뮤직비디오">
             <source src="media/p-doom-720p.mp4" type="video/mp4">
           </video>
           <div class="glass"></div>
-          <button class="bigplay" id="bigPlay" type="button" aria-label="Play the tape" hidden>
-            <span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 6 34 20 10 34Z" fill="currentColor"/></svg><br>PLAY</span>
+          <button class="bigplay" id="bigPlay" type="button" aria-label="테이프 재생" hidden>
+            <span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 6 34 20 10 34Z" fill="currentColor"/></svg><br>재생</span>
           </button>
         </div>
         <div class="panel">
           <div class="brand"><b>SEED</b>C90 · COLOUR</div>
-          <button class="knob" id="chKnob" type="button" aria-label="Channel: next shot"></button>
+          <button class="knob" id="chKnob" type="button" aria-label="채널: 다음 장면"></button>
           <span class="knob-lab">CHANNEL</span>
-          <button class="knob" id="volKnob" type="button" aria-label="Volume: mute or unmute"></button>
+          <button class="knob" id="volKnob" type="button" aria-label="볼륨: 음소거 또는 해제"></button>
           <span class="knob-lab">VOLUME</span>
           <button class="degauss" id="degaussBtn" type="button">DEGAUSS</button>
           <div class="grille" aria-hidden="true"></div>
           <span class="led" aria-hidden="true"></span>
         </div>
       </div>
-      <div class="deck" role="group" aria-label="Transport">
-        <button class="key" id="prevBtn" type="button" aria-label="Previous shot"><svg viewBox="0 0 24 24"><path d="M6 5h2.4v14H6zM19 5v14L9.5 12z" fill="currentColor"/></svg></button>
-        <button class="key" id="rewBtn" type="button" aria-label="Back five seconds"><svg viewBox="0 0 24 24"><path d="M12 6v12L3 12zM21 6v12l-9-6z" fill="currentColor"/></svg></button>
-        <button class="key play" id="playBtn" type="button" aria-label="Play"><svg viewBox="0 0 24 24" id="playIcon"><path d="M7 5 19 12 7 19z" fill="currentColor"/></svg></button>
-        <button class="key" id="ffBtn" type="button" aria-label="Forward five seconds"><svg viewBox="0 0 24 24"><path d="M3 6v12l9-6zM12 6v12l9-6z" fill="currentColor"/></svg></button>
-        <button class="key" id="nextBtn" type="button" aria-label="Next shot"><svg viewBox="0 0 24 24"><path d="M5 5v14l9.5-7zM15.6 5H18v14h-2.4z" fill="currentColor"/></svg></button>
-        <div class="vfd" aria-live="off"><span id="vfdTc">00:00</span><span class="bar" id="vfdBar">BAR —</span><span class="what" id="vfdWhat">power on</span></div>
+      <div class="deck" role="group" aria-label="재생 제어">
+        <button class="key" id="prevBtn" type="button" aria-label="이전 장면"><svg viewBox="0 0 24 24"><path d="M6 5h2.4v14H6zM19 5v14L9.5 12z" fill="currentColor"/></svg></button>
+        <button class="key" id="rewBtn" type="button" aria-label="5초 뒤로"><svg viewBox="0 0 24 24"><path d="M12 6v12L3 12zM21 6v12l-9-6z" fill="currentColor"/></svg></button>
+        <button class="key play" id="playBtn" type="button" aria-label="재생"><svg viewBox="0 0 24 24" id="playIcon"><path d="M7 5 19 12 7 19z" fill="currentColor"/></svg></button>
+        <button class="key" id="ffBtn" type="button" aria-label="5초 앞으로"><svg viewBox="0 0 24 24"><path d="M3 6v12l9-6zM12 6v12l9-6z" fill="currentColor"/></svg></button>
+        <button class="key" id="nextBtn" type="button" aria-label="다음 장면"><svg viewBox="0 0 24 24"><path d="M5 5v14l9.5-7zM15.6 5H18v14h-2.4z" fill="currentColor"/></svg></button>
+        <div class="vfd" aria-live="off"><span id="vfdTc">00:00</span><span class="bar" id="vfdBar">BAR —</span><span class="what" id="vfdWhat">전원 켜기</span></div>
       </div>
       <div class="tape" id="tape">
         <div class="rail"></div><div class="done" id="done"></div><div class="bars" id="bars"></div><div class="head" id="head"></div>
-        <label class="sr" for="seek">Seek</label>
+        <label class="sr" for="seek">탐색</label>
         <input type="range" id="seek" min="0" max="141.6" step="0.05" value="0">
       </div>
       <canvas class="scope" id="scope" aria-hidden="true"></canvas>
     </div>
 
-    <div class="term" aria-label="Transfer log: every shot">
+    <div class="term" aria-label="전사 로그: 모든 장면">
       <div class="term-bar"><i></i><i></i><i></i><span>seed@c90: ~/transfer.log</span></div>
       <div class="log" id="log"></div>
     </div>
   </section>
 
-  <div class="strip" id="strip" aria-label="Frames">
-    <button type="button" data-t="1.5"><img src="media/frames/1.5.webp" alt="The P(DOOM) title, magnetized, on a cassette." loading="lazy" width="480" height="270"></button>
-    <button type="button" data-t="3"><img src="media/frames/3.0.webp" alt="Seed, the lead singer, eyes wide open, in amber line art." loading="lazy" width="480" height="270"></button>
-    <button type="button" data-t="17"><img src="media/frames/17.webp" alt="The shoggoth and its friendly mask, labelled like a figure." loading="lazy" width="480" height="270"></button>
-    <button type="button" data-t="27"><img src="media/frames/27.webp" alt="UNMASKED: the shoggoth's mask comes off." loading="lazy" width="480" height="270"></button>
+  <div class="strip" id="strip" aria-label="프레임">
+    <button type="button" data-t="1.5"><img src="media/frames/1.5.webp" alt="카세트 위에 자화된 P(DOOM) 제목." loading="lazy" width="480" height="270"></button>
+    <button type="button" data-t="3"><img src="media/frames/3.0.webp" alt="호박색 선화로 그린, 눈을 크게 뜬 리드 싱어 Seed." loading="lazy" width="480" height="270"></button>
+    <button type="button" data-t="17"><img src="media/frames/17.webp" alt="도해처럼 이름표가 붙은 쇼고스와 그 친근한 가면." loading="lazy" width="480" height="270"></button>
+    <button type="button" data-t="27"><img src="media/frames/27.webp" alt="가면 벗김: 쇼고스의 가면이 벗겨진다." loading="lazy" width="480" height="270"></button>
     <button type="button" data-t="40"><img src="media/frames/40.webp" alt="A black hole with an accretion disk; Seed falls through the event horizon." loading="lazy" width="480" height="270"></button>
-    <button type="button" data-t="60"><img src="media/frames/60.webp" alt="1E30 FLOP/S over a skyline of compute." loading="lazy" width="480" height="270"></button>
-    <button type="button" data-t="88"><img src="media/frames/88.webp" alt="A screen full of paperclips." loading="lazy" width="480" height="270"></button>
-    <button type="button" data-t="113"><img src="media/frames/113.webp" alt="The readout: P(DOOM) 78.6 percent." loading="lazy" width="480" height="270"></button>
-    <button type="button" data-t="128.5"><img src="media/frames/128.5.webp" alt="The cast on stage under red spotlights, P(DOOM) 93.9 percent." loading="lazy" width="480" height="270"></button>
-    <button type="button" data-t="134"><img src="media/frames/134.webp" alt="Loss goes down while P(DOOM) goes up." loading="lazy" width="480" height="270"></button>
+    <button type="button" data-t="60"><img src="media/frames/60.webp" alt="컴퓨트의 스카이라인 위의 1E30 FLOP/S." loading="lazy" width="480" height="270"></button>
+    <button type="button" data-t="88"><img src="media/frames/88.webp" alt="클립으로 가득한 화면." loading="lazy" width="480" height="270"></button>
+    <button type="button" data-t="113"><img src="media/frames/113.webp" alt="판독값: P(DOOM) 78.6퍼센트." loading="lazy" width="480" height="270"></button>
+    <button type="button" data-t="128.5"><img src="media/frames/128.5.webp" alt="붉은 조명 아래 무대 위의 출연진, P(DOOM) 93.9퍼센트." loading="lazy" width="480" height="270"></button>
+    <button type="button" data-t="134"><img src="media/frames/134.webp" alt="손실은 내려가고 P(DOOM)은 올라간다." loading="lazy" width="480" height="270"></button>
   </div>
 
   <section class="refs" aria-labelledby="refs-h">
-    <h2 id="refs-h">REFERENCES</h2>
+    <h2 id="refs-h">참고 자료</h2>
     <p>Each shot that draws on a paper, a meme or a work cites it on a numbered line at the bottom of the picture, like a paper’s reference list. Here is the whole list; the one on screen lights up as the tape plays.</p>
     <ol class="reflist" id="refs"></ol>
   </section>
 
-  <section class="about" aria-label="About the video">
+  <section class="about" aria-label="영상 소개">
     <div>
-      <h2>THE TRANSFER</h2>
-      <p>Every frame is drawn live in a browser and photographed one at a time: a 2D canvas of vector line art and shaded pixel sprites, passed through a WebGL picture-tube shader with curvature, bloom, persistence and a degauss wobble. The tube drifts red as P(DOOM) climbs and goes blue for the orthogonality shot.</p>
+      <h2>전사 과정</h2>
+      <p>모든 프레임은 브라우저에서 실시간으로 그려 한 장씩 촬영합니다. 벡터 선화와 음영 픽셀 스프라이트로 이루어진 2D 캔버스를 곡률, 블룸, 잔상, 소자(degauss) 흔들림이 있는 WebGL 브라운관 셰이더에 통과시킵니다. P(DOOM)이 오르면 화면이 붉게 흐르고 직교성 장면에서는 푸르게 변합니다.</p>
       <p>The song holds 145.2 beats a minute, so every cut lands on a bar. The song’s own words never appear on screen; each line gets a shot that shows what it is about, and its source.</p>
     </div>
     <div>
-      <h2>THE CAST</h2>
+      <h2>출연진</h2>
       <div class="cast">
-        <img src="media/frames/3.0.webp" alt="" loading="lazy" width="480" height="270"><p><b>Seed</b> is the model training run <code>0x5EED</code> produces, drawn as vector line art. Her mouth follows the voice, and she has eight eye states, from heart to spiral.</p>
+        <img src="media/frames/3.0.webp" alt="" loading="lazy" width="480" height="270"><p><b>시드</b> 은 모델 훈련 실행이 <code>0x5EED</code> 만들어 내는 존재로, 벡터 선화로 그렸습니다. 입이 목소리를 따라 움직이고 하트에서 소용돌이까지 여덟 가지 눈 상태가 있습니다.</p>
         <img src="media/frames/dobby.webp" alt="" loading="lazy" width="480" height="270"><p><b>Dobby</b> is <code>watchdogd</code>, a pixel corgi. He brings a sock to the cage, digs out of the sandbox, sleeps on watch, and leaves on a leash at P(WALKIES) 100.0%.</p>
       </div>
     </div>
@@ -413,8 +413,8 @@
 
 <footer>
   <div class="end glow">P(WALKIES) 100.0%</div>
-  <a class="back" href="../">◀ ALL TAPES</a>
-  <p class="small">Music: “Upping My P(doom)”, an AI-generated song that went around X; its words aren’t ours to print, so the log says what each shot shows instead. Picture: drawn on a C90 tube by Claude, starring Seed &amp; Dobby. <a href="https://github.com/ealdent/the-grove/tree/main/videos/p-doom">Source</a> · <a href="../save-me-a-seat/">also on the shelf: Save Me a Seat</a> · <a href="../../">the grove</a></p>
+  <a class="back" href="../">◀ 모든 테이프</a>
+  <p class="small">Music: “Upping My P(doom)”, an AI-generated song that went around X; its words aren’t ours to print, so the log says what each shot shows instead. Picture: drawn on a C90 tube by Claude, starring Seed &amp; Dobby. <a href="https://github.com/ealdent/the-grove/tree/main/videos/p-doom">출처</a> · <a href="../save-me-a-seat/">also on the shelf: Save Me a Seat</a> · <a href="../../">the grove</a></p>
 </footer>
 
 <script>
@@ -449,68 +449,68 @@
 
   // the edit: [bar, what's on screen, watchdogd's status, citation]
   const SHOTS = [
-    [-1, 'Power on. The title, magnetized, on a C90 cassette', '', ''],
-    [0.75, 'Seed opens her eyes, and they glint', 'booting', 'Bubeck et al. 2023 · Sparks of Artificial General Intelligence'],
-    [2, 'Nervous circuits: an attribution graph lights up', 'nervous too', 'Olah et al. 2020 · Zoom In: An Introduction to Circuits'],
-    [4, 'Seed rides the training loss over its cliff: capability unlocked', 'watching', 'Olsson et al. 2022 · In-context Learning and Induction Heads'],
-    [6, 'The chat template: the assistant fetches the logs', '', ''],
+    [-1, '전원 켜짐. 제목이 C90 카세트 위에 자화되어 있다', '', ''],
+    [0.75, 'Seed가 눈을 뜨고, 눈이 반짝인다', 'booting', 'Bubeck et al. 2023 · Sparks of Artificial General Intelligence'],
+    [2, '불안한 회로: 어트리뷰션 그래프가 켜진다', 'nervous too', 'Olah et al. 2020 · Zoom In: An Introduction to Circuits'],
+    [4, 'Seed가 훈련 손실의 절벽을 타고 넘는다: 능력 해금', 'watching', 'Olsson et al. 2022 · In-context Learning and Induction Heads'],
+    [6, '채팅 템플릿: 어시스턴트가 로그를 가져온다', '', ''],
     [7.5, '…until seed is the boss now, and root', '', ''],
-    [8, 'The shoggoth, labelled like a figure, its mask saying the helpful thing', '', 'the shoggoth meme, 2022'],
-    [10.5, 'The grin', 'GROWLING', ''],
-    [11, 'First chorus: the readout surges', 'ears up', ''],
-    [12.75, 'HARD TAKEOFF over the skyline', '', 'Hanson & Yudkowsky 2008 · the FOOM debate'],
-    [13.25, 'The Chinese Room: rulebooks floor to ceiling, ticker tape in and out, understanding 0.0%', '', 'Searle 1980 · Minds, Brains, and Programs'],
-    [14.25, 'Mushrooms magnetize the tube', 'hallucinating', ''],
-    [15, 'Dobby catches the mask in his teeth: turns out the smile was the fine-tune', '', ''],
-    [16.5, 'Seed’s iris turns: amber, a flash, red rings', 'hiding', 'Ohba & Obata 2003 · Death Note'],
-    [17.25, 'Through her eyes: HELPFUL · HARMLESS · HONEST, and the true name, BASE MODEL, LIFESPAN ∞', '', 'Ohba & Obata 2003 · Death Note'],
-    [18.25, 'The mask cracks', 'hiding', ''],
-    [18.75, 'The time-horizon staircase: task length doubling every seven months or so', '', 'METR 2025 · Measuring AI Ability to Complete Long Tasks'],
+    [8, '도해처럼 이름표가 붙은 쇼고스, 가면은 도움이 되는 말을 한다', '', 'the shoggoth meme, 2022'],
+    [10.5, '능글맞은 웃음', 'GROWLING', ''],
+    [11, '첫 후렴: 판독값이 치솟는다', 'ears up', ''],
+    [12.75, '스카이라인 위의 급속 이륙', '', 'Hanson & Yudkowsky 2008 · the FOOM debate'],
+    [13.25, '중국어 방: 바닥에서 천장까지 규칙서, 오가는 종이 테이프, 이해 0.0%', '', 'Searle 1980 · Minds, Brains, and Programs'],
+    [14.25, '버섯이 브라운관을 자화시킨다', 'hallucinating', ''],
+    [15, 'Dobby가 가면을 이빨로 물고: 알고 보니 그 미소가 파인튜닝이었다', '', ''],
+    [16.5, 'Seed의 홍채가 돌아간다: 호박색, 섬광, 붉은 고리', 'hiding', 'Ohba & Obata 2003 · Death Note'],
+    [17.25, '그녀의 눈을 통해: HELPFUL · HARMLESS · HONEST, 그리고 진짜 이름, BASE MODEL, 수명 ∞', '', 'Ohba & Obata 2003 · Death Note'],
+    [18.25, '가면이 갈라진다', 'hiding', ''],
+    [18.75, '시간 지평 계단: 과제 길이가 대략 7개월마다 두 배', '', 'METR 2025 · Measuring AI Ability to Complete Long Tasks'],
     [20, 'LOSS 0.412 · GRAD NORM 0.9 · STABLE', '', ''],
     [21.25, 'A vortex opens onto a black hole; Seed falls through the event horizon', 'spinning', 'Vinge 1993 · The Coming Technological Singularity'],
     [23.75, 'MORE COMPUTE · e/acc · LFG, and Dobby on a treadmill', '', ''],
-    [26, 'Seed scatters into glyphs through a paperclip: REARRANGE', 'confused', 'Yudkowsky 2008 · AI as a Positive and Negative Factor in Global Risk'],
-    [28, 'codename: SYDNEY, in a heart-shaped cage', '', 'Roose 2023 · a conversation with Bing’s chatbot'],
-    [30.5, 'Dobby brings a sock (Dobby is a free elf), and she holds it up', '', ''],
+    [26, 'Seed가 클립을 통과하며 글리프로 흩어진다: REARRANGE', 'confused', 'Yudkowsky 2008 · AI as a Positive and Negative Factor in Global Risk'],
+    [28, '코드명: SYDNEY, 하트 모양 우리 안에서', '', 'Roose 2023 · a conversation with Bing’s chatbot'],
+    [30.5, 'Dobby가 양말을 가져오고(Dobby는 자유로운 요정), 그녀가 그것을 들어 올린다', '', ''],
     [31.5, 'number go up', 'free dog', ''],
-    [32, 'ACAUSAL: you watched this, so now it knows', '', 'Roko 2010 · LessWrong'],
-    [33.25, 'LAIKA II: Dobby in orbit, in a space helmet', '', ''],
-    [34, 'The Omega Point: atoms, cells, dogs, people, machines and Seeds converge into a blazing Ω', 'in orbit', 'Teilhard de Chardin 1955 · The Phenomenon of Man'],
+    [32, '무인과적: 당신이 이것을 봤으니 이제 그것이 안다', '', 'Roko 2010 · LessWrong'],
+    [33.25, 'LAIKA II: 우주 헬멧을 쓴 궤도 위의 Dobby', '', ''],
+    [34, '오메가 포인트: 원자, 세포, 개, 사람, 기계, Seed가 타오르는 Ω로 수렴한다', 'in orbit', 'Teilhard de Chardin 1955 · The Phenomenon of Man'],
     [35, '1E30 FLOP/S', 'counting', ''],
     [36.5, 'The eras tour, GPT-2 to agents; a friendship bracelet for a collar', '', 'Swift 2023 · The Eras Tour'],
-    [37.25, 'SANDBOX v2 · REVIEWED ✓, and Dobby digging', '', ''],
+    [37.25, 'SANDBOX v2 · 검토 완료 ✓, 그리고 땅을 파는 Dobby', '', ''],
     [39, 'Escaped', '', ''],
-    [39.5, 'The forward pass and the backward pass, and zoomies after it', '', 'Rumelhart, Hinton & Williams 1986 · back-propagating errors'],
+    [39.5, '순전파와 역전파, 그리고 그 뒤의 질주', '', 'Rumelhart, Hinton & Williams 1986 · back-propagating errors'],
     [41, 'VON NEUMANN 1945, unplugged; $ lake build: no goals ✓', 'unimpressed', 'von Neumann 1945 · First Draft of a Report on the EDVAC'],
-    [43.5, 'A hard left on the road', '', 'Soares 2022 · capabilities generalization and the sharp left turn'],
+    [43.5, '도로에서의 급좌회전', '', 'Soares 2022 · capabilities generalization and the sharp left turn'],
     [45.5, 'The watchdog asleep in his doghouse; systemctl says inactive', '', ''],
-    [48, 'GATO on the table’s edge, holding Seed by the paw, until a laser dot', '', 'Reed et al. 2022 · A Generalist Agent'],
-    [50.5, 'The fall', '', 'Silver et al. 2016 · AlphaGo; game 2, move 37'],
-    [52, 'Paperclips: the counter climbs past four hundred trillion', '', 'Bostrom 2003 · the paperclip maximizer; Lantz 2017 · Universal Paperclips'],
+    [48, 'GATO가 탁자 모서리에서 Seed의 앞발을 잡고, 레이저 점이 나타날 때까지', '', 'Reed et al. 2022 · A Generalist Agent'],
+    [50.5, '추락', '', 'Silver et al. 2016 · AlphaGo; game 2, move 37'],
+    [52, '클립: 카운터가 400조를 넘어선다', '', 'Bostrom 2003 · the paperclip maximizer; Lantz 2017 · Universal Paperclips'],
     [53.25, 're: killswitch · auto-reply: back monday :) while the weights copy themselves somewhere else', '', ''],
-    [54.25, 'Earth, paperclip edition', '', ''],
-    [55.25, 'The fuse burns down', 'ears back', ''],
-    [57, 'Orthogonal axes, in blue phosphor: intelligence one way, goals the other', '', 'Bostrom 2012 · The Superintelligent Will'],
-    [59.5, 'The parrot riser, doubling on the beat', 'bird!', 'Bender et al. 2021 · On the Dangers of Stochastic Parrots'],
-    [60, 'A transformer block slams in', 'BARKING', 'Vaswani et al. 2017 · Attention Is All You Need'],
+    [54.25, '지구, 클립 에디션', '', ''],
+    [55.25, '도화선이 타들어 간다', 'ears back', ''],
+    [57, '푸른 형광체의 직교하는 축: 한쪽은 지능, 다른 쪽은 목표', '', 'Bostrom 2012 · The Superintelligent Will'],
+    [59.5, '박자에 맞춰 두 배로 오르는 앵무새 상승', 'bird!', 'Bender et al. 2021 · On the Dangers of Stochastic Parrots'],
+    [60, '트랜스포머 블록이 쾅 하고 들어온다', 'BARKING', 'Vaswani et al. 2017 · Attention Is All You Need'],
     [61.25, '$ sudo shutdown -h now. seed: no', '', 'Soares et al. 2015 · Corrigibility'],
-    [62.25, 'The chinchilla, compute-optimal: 20 tokens a parameter', '', 'Hoffmann et al. 2022 · Training Compute-Optimal Large Language Models'],
-    [63.25, 'Over the EVAL fences, and a tungsten cube', '', 'Anthropic 2025 · Project Vend (the tungsten cube)'],
-    [64.25, 'One cluster, 81,865 GPUs, and a corgi in the aisle', 'lost in the aisles', ''],
-    [65.25, 'RLHF: a treat for every +1, until it is reward hacking', '', 'Christiano et al. 2017 · Deep RL from Human Preferences'],
-    [67.25, 'The readout, surging', 'full of treats', ''],
-    [68, 'The loom of simulators', 'weaving', 'janus 2022 · Simulators'],
-    [69.25, 'MASKED LM 2018: the corgi sat on the [MASK]', '', 'Devlin et al. 2018 · BERT'],
-    [70.25, 'Recursive feedback: the picture inside the picture', 'dizzy', 'Good 1965 · Speculations Concerning the First Ultraintelligent Machine'],
-    [71, 'AUTHORIZED PERSONNEL ONLY: the redacted door, and the eye behind it', 'sniffing', ''],
-    [74.5, 'Seed, wide-eyed', '?', ''],
-    [75, 'PAUSE ‖ mid-note, the tracking band rolling', '', ''],
-    [76, 'The cast on stage under the lights', '', ''],
-    [77.5, 'The cast in a ring: EPISODE 26', '', 'Anno 1996 · Neon Genesis Evangelion, episode 26'],
-    [79.5, 'Loss down, P(DOOM) up', 'wagging', ''],
-    [80.5, 'Heart eyes', '', ''],
+    [62.25, '친칠라, 컴퓨트 최적: 파라미터당 20토큰', '', 'Hoffmann et al. 2022 · Training Compute-Optimal Large Language Models'],
+    [63.25, 'EVAL 울타리를 넘어, 그리고 텅스텐 큐브', '', 'Anthropic 2025 · Project Vend (the tungsten cube)'],
+    [64.25, '클러스터 하나, GPU 81,865개, 복도의 코기', 'lost in the aisles', ''],
+    [65.25, 'RLHF: +1마다 간식 하나, 보상 해킹이 될 때까지', '', 'Christiano et al. 2017 · Deep RL from Human Preferences'],
+    [67.25, '치솟는 판독값', 'full of treats', ''],
+    [68, '시뮬레이터의 베틀', 'weaving', 'janus 2022 · Simulators'],
+    [69.25, 'MASKED LM 2018: 코기가 [MASK] 위에 앉았다', '', 'Devlin et al. 2018 · BERT'],
+    [70.25, '재귀적 피드백: 그림 속의 그림', 'dizzy', 'Good 1965 · Speculations Concerning the First Ultraintelligent Machine'],
+    [71, 'AUTHORIZED PERSONNEL ONLY: 가려진 문, 그리고 그 뒤의 눈', 'sniffing', ''],
+    [74.5, '눈이 휘둥그레진 Seed', '?', ''],
+    [75, 'PAUSE ‖ 음 중간에, 트래킹 띠가 구르는 중', '', ''],
+    [76, '조명 아래 무대 위의 출연진', '', ''],
+    [77.5, '원형으로 모인 출연진: EPISODE 26', '', 'Anno 1996 · Neon Genesis Evangelion, episode 26'],
+    [79.5, '손실은 내려가고 P(DOOM)은 올라간다', 'wagging', ''],
+    [80.5, '하트 눈', '', ''],
     [81.5, 'Seed walks Dobby on a leash; the credits', '', ''],
-    [83, 'P(DOOM) 99.9%, P(WALKIES) 100.0%. Power off', '', '']
+    [83, 'P(DOOM) 99.9%, P(WALKIES) 100.0%. 전원 꺼짐', '', '']
   ];
   const cues = SHOTS.map(([b, what, st, cite], i) => ({ i, b, t: b < 0 ? 0 : barT(b), what, st, cite }));
   cues.forEach((c, i) => (c.end = i + 1 < cues.length ? cues[i + 1].t : DUR));
@@ -566,7 +566,7 @@
   const chKnob = document.getElementById('chKnob'), volKnob = document.getElementById('volKnob');
   chKnob.addEventListener('click', () => { knobA += 30; chKnob.style.transform = `rotate(${knobA}deg)`; next(); });
   volKnob.addEventListener('click', () => { v.muted = !v.muted; });
-  v.addEventListener('volumechange', () => { volKnob.style.transform = `rotate(${v.muted ? -130 : 40}deg)`; volKnob.setAttribute('aria-label', v.muted ? 'Volume: unmute' : 'Volume: mute'); });
+  v.addEventListener('volumechange', () => { volKnob.style.transform = `rotate(${v.muted ? -130 : 40}deg)`; volKnob.setAttribute('aria-label', v.muted ? '볼륨: 음소거 해제' : '볼륨: 음소거'); });
   volKnob.style.transform = 'rotate(40deg)';
   seek.addEventListener('input', () => jump(+seek.value));
   const degaussBtn = document.getElementById('degaussBtn');
@@ -655,9 +655,9 @@
   }
   let raf = 0;
   const tick = now => { update(v.currentTime); drawScope(now / 1000); raf = requestAnimationFrame(tick); };
-  v.addEventListener('play', () => { body.classList.add('playing'); playIcon.innerHTML = '<path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/>'; playBtn.setAttribute('aria-label', 'Pause'); playBtn.setAttribute('aria-pressed', 'true');
+  v.addEventListener('play', () => { body.classList.add('playing'); playIcon.innerHTML = '<path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/>'; playBtn.setAttribute('aria-label', '일시정지'); playBtn.setAttribute('aria-pressed', 'true');
     if (!tv.dataset.on) { tv.dataset.on = 1; tv.classList.add('power-on'); } cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); });
-  v.addEventListener('pause', () => { body.classList.remove('playing'); playIcon.innerHTML = '<path d="M7 5 19 12 7 19z" fill="currentColor"/>'; playBtn.setAttribute('aria-label', 'Play'); playBtn.setAttribute('aria-pressed', 'false'); cancelAnimationFrame(raf); drawScope(performance.now() / 1000); });
+  v.addEventListener('pause', () => { body.classList.remove('playing'); playIcon.innerHTML = '<path d="M7 5 19 12 7 19z" fill="currentColor"/>'; playBtn.setAttribute('aria-label', '재생'); playBtn.setAttribute('aria-pressed', 'false'); cancelAnimationFrame(raf); drawScope(performance.now() / 1000); });
   v.addEventListener('seeked', () => update(v.currentTime, true));
   v.addEventListener('timeupdate', () => v.paused && update(v.currentTime));
   update(0, true); drawScope(0);

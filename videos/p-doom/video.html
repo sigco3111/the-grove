@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <title>P(DOOM) C90 renderer, v2</title>
@@ -118,7 +118,7 @@ function paint(canvas, fn) {
   cx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
   fn(); cx = keep;
 }
-const FAM = { D: 'Degauss', P: '"Phosphor Wake"' };
+const FAM = { D: '디가우스', P: '"Phosphor Wake"' };
 function font(size, w = 400, f = 'D') { cx.font = `${w} ${size}px ${FAM[f]}`; }
 function measure(s, size, w = 400, f = 'D') { font(size, w, f); return cx.measureText(s).width; }
 function txt(s, x, y, size, o = {}) {

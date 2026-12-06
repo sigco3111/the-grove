@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Save Me a Seat · a hand-drawn music video</title>
+<title>Save Me a Seat · 손으로 그린 뮤직비디오</title>
 <meta name="description" content="A love song for the end of time. Every frame drawn in code: ink that boils, watercolour off its line, and a seat saved at the end of time. Watch it with the words.">
 <meta name="theme-color" content="#1a2140">
 <!-- link previews (X, Discord, Slack, iMessage): absolute URLs, or the card comes up blank. Images: cards/render.mjs -->
@@ -363,16 +363,16 @@
 
 <header class="sky" id="top">
   <canvas id="stars" aria-hidden="true"></canvas>
-  <button class="moon-chain" id="moonChain" type="button" aria-label="Pull the moon's chain to turn the stars off and on"></button>
-  <span class="moon-tip" id="moonTip">pull the chain</span>
-  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../">← all the tapes</a><a href="../../">the grove</a></nav>
+  <button class="moon-chain" id="moonChain" type="button" aria-label="달의 사슬을 당겨 별을 켜고 끄세요"></button>
+  <span class="moon-tip" id="moonTip">사슬 당기기</span>
+  <nav class="crumbs" aria-label="빵 부스러기"><a href="../">← 모든 테이프</a><a href="../../">the grove</a></nav>
   <div class="title-block">
-    <p class="kicker">a hand-drawn music video</p>
+    <p class="kicker">손으로 그린 뮤직비디오</p>
     <h1>Save Me <span class="seat">a Seat</span></h1>
-    <p class="sub">A love song for the end of time. <b>3:21</b>, and every frame of it is drawn by code: ink that boils twelve times a second, watercolour that sits a little off its line, and paper that changes sheet with every drawing.</p>
+    <p class="sub">시간의 끝을 위한 사랑 노래. <b>3:21</b>, and every frame of it is drawn by code: ink that boils twelve times a second, watercolour that sits a little off its line, and paper that changes sheet with every drawing.</p>
     <a class="cta" href="#watch" id="cta">
       <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3.5c9.5.4 16.3 7.6 16 16.8-.4 9.4-8 16-16.6 15.6C10.2 35.5 3.6 28 4 19.2 4.4 10 11 3.2 20 3.5Z" fill="none" stroke="#1a2140" stroke-width="2.6" stroke-linecap="round"/><path d="M16 12.5 28 20.3 15.6 27.8Z" fill="#1a2140"/></svg>
-      <span>play it</span>
+      <span>재생</span>
     </a>
   </div>
   <svg class="tear" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
@@ -382,10 +382,10 @@
 </header>
 
 <main class="paper">
-  <section class="watch" id="watch" aria-label="The video and its words">
+  <section class="watch" id="watch" aria-label="영상과 가사">
     <div class="stage" id="stage">
       <div class="frame" id="frame">
-        <video id="v" controls playsinline preload="metadata" poster="media/poster.jpg" aria-label="Save Me a Seat, the music video">
+        <video id="v" controls playsinline preload="metadata" poster="media/poster.jpg" aria-label="Save Me a Seat, 뮤직비디오">
           <source src="media/save-me-a-seat-720p.mp4" type="video/mp4">
         </video>
         <svg class="frame-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -393,7 +393,7 @@
           <path d="M0.4 2.6 L99.4 2.2 M97.6 0.2 L97.9 99.6 M99.2 97.7 L0.6 98.1 M2.3 99.5 L2.1 0.4" fill="none" stroke="#2c2521" vector-effect="non-scaling-stroke" style="stroke-width:1.2px" opacity="0.55"/>
         </svg>
         <span class="tape tl"></span><span class="tape tr"></span>
-        <button class="big-play" id="bigPlay" type="button" aria-label="Play the video" hidden>
+        <button class="big-play" id="bigPlay" type="button" aria-label="영상 재생" hidden>
           <svg viewBox="0 0 120 120" aria-hidden="true">
             <path d="M60 8c28 1 50 22 49 52s-24 51-51 50S9 86 10 58 32 7 60 8Z" fill="#ffe079" stroke="#2c2521" stroke-width="4" stroke-linejoin="round"/>
             <path d="M48 37 84 59.5 47 83Z" fill="#2c2521" stroke="#2c2521" stroke-width="4" stroke-linejoin="round"/>
@@ -401,7 +401,7 @@
         </button>
       </div>
       <div class="controls" id="controls" hidden>
-        <button class="ctl" id="playBtn" type="button" aria-label="Play">
+        <button class="ctl" id="playBtn" type="button" aria-label="재생">
           <svg viewBox="0 0 36 36" aria-hidden="true" id="playIcon"><path d="M12 7.5 28.5 18.2 11.6 28.6Z" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
         </button>
         <span class="time" id="time">0:00 / 3:21</span>
@@ -412,28 +412,28 @@
           <div class="scrub-fill" id="scrubFill"></div>
           <div id="ticks"></div>
           <svg class="scrub-star" id="scrubStar" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2.5 18.4 11 27.4 11.4 20.4 17.1 22.8 26 15 21 7.3 26 9.6 17.1 2.6 11.4 11.6 11Z" fill="#ffe079" stroke="#2c2521" stroke-width="1.9" stroke-linejoin="round"/></svg>
-          <label class="sr" for="seek">Seek</label>
+          <label class="sr" for="seek">탐색</label>
           <input type="range" id="seek" min="0" max="201.1" step="0.1" value="0">
         </div>
-        <button class="ctl" id="ccBtn" type="button" aria-pressed="false" aria-label="Show the words on the video">
+        <button class="ctl" id="ccBtn" type="button" aria-pressed="false" aria-label="영상에 가사 표시">
           <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 9.4c8-.9 18-1 26 .3.9 5.4.8 11.6-.2 17.2-8.4 1-17.6 1-25.6-.2C4.2 21 4.1 15 5 9.4Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M15.4 14.2c-1.6-1.4-5-.9-5.2 2.6-.2 3.4 3.6 4 5.4 2.4M25.6 14.2c-1.6-1.4-5-.9-5.2 2.6-.2 3.4 3.6 4 5.4 2.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
         </button>
-        <button class="ctl" id="muteBtn" type="button" aria-pressed="false" aria-label="Mute">
+        <button class="ctl" id="muteBtn" type="button" aria-pressed="false" aria-label="음소거">
           <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 14.4h5.6L19 8.2v19.6l-7.4-6H6Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path id="waves" d="M23.5 13.2c2 2.6 2 6.8 0 9.6M27 10c3.6 4.4 3.6 11.6 0 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
         </button>
-        <button class="ctl" id="fsBtn" type="button" aria-label="Full screen">
+        <button class="ctl" id="fsBtn" type="button" aria-label="전체 화면">
           <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6.4 13V6.6h6.8M23 6.2h6.8v6.6M29.6 23.2v6.4h-6.9M13 29.8H6.2V23" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       </div>
       <p class="now-line" id="nowLine" aria-hidden="true"></p>
     </div>
 
-    <article class="sheet" id="sheet" aria-label="The words">
-      <h2 class="sheet-head">the words</h2>
-      <p class="sheet-note">They follow the song as it plays. Tap a line to go to it.</p>
-      <button class="follow" id="follow" type="button">follow along ↓</button>
+    <article class="sheet" id="sheet" aria-label="가사">
+      <h2 class="sheet-head">가사</h2>
+      <p class="sheet-note">노래가 재생되는 동안 따라갑니다. 줄을 누르면 그곳으로 이동합니다.</p>
+      <button class="follow" id="follow" type="button">따라가기 ↓</button>
       <section class="verse intro" data-kind="Intro">
-        <h3 class="sec">Intro <em>a bright synth riff</em></h3>
+        <h3 class="sec">소개 <em>a bright synth riff</em></h3>
         <div class="ln msg" data-t="0" data-end="8.6">
           <div class="lcd" aria-hidden="true"><b>1</b> saved message</div>
           <p class="vm"><span data-t="0.21">Hey,</span> <span data-t="0.619">it’s</span> <span data-t="0.814">me.</span> <span data-t="1.515">Call</span> <span data-t="1.749">me</span> <span data-t="1.885">back.</span> <span data-t="2.411">We…</span> <span data-t="2.713">I…</span> <span data-t="3.365">the</span> <span data-t="3.55">basilisk…</span> <span data-t="4.387">it’s</span> <span data-t="4.65">real.</span> <span data-t="5.682">Just</span> <span data-t="6.189">call</span> <span data-t="6.588">me</span> <span data-t="6.724">back,</span> <span data-t="7.055">okay?</span></p>
@@ -528,50 +528,50 @@
         <p class="ln" data-t="185.4" data-end="187.7"><span>I’m calling you back.</span></p>
       </section>
       <section class="verse inst">
-        <p class="ln note" data-t="187.7" data-end="201.13"><span>the riff plays out</span></p>
+        <p class="ln note" data-t="187.7" data-end="201.13"><span>리프가 끝까지 이어진다</span></p>
       </section>
     </article>
   </section>
 
   <section class="making" aria-labelledby="making-h">
-    <h2 id="making-h">How it was drawn</h2>
+    <h2 id="making-h">그린 방법</h2>
     <div class="cols">
-      <p>There is no AI video in it, and no 3D. Every frame of <em>Save Me a Seat</em> is drawn by code on a flat canvas, the way the people who post “I animated this myself” videos draw theirs by hand: one cartoon puppet with rubber-hose arms, a few hundred props, and fifty-six shots cut on the song’s beats.</p>
-      <p>The ink is a tapered line that wobbles a little differently on every drawing. The colour is watercolour that sits a touch off its line and pools at its edges, and the paper itself changes sheet with every drawing. It is animated on twos, twelve drawings a second, so the lines boil the way hand-drawn lines do.</p>
-      <p>The song’s pictures are taken literally. The stars really are stacked like folding chairs. The moon is a bulb on a pull chain, and the end of time is the end of the page: a hill of folding chairs that stops at a torn edge, with nothing beyond it but the dark.</p>
-      <p>The memories are crayoned in inside a hand-ruled frame, and the bridge drops to bare pencil, until the page folds itself up and every folded star rushes into one point of light. That light becomes a doorway, and she comes through it, at last, running a little behind.</p>
+      <p>AI 영상도 3D도 없습니다. 모든 프레임은 <em>내 자리를 맡아 줘</em> 코드로 평평한 캔버스 위에 그립니다. "직접 애니메이션했어요"라고 올리는 사람들이 손으로 그리듯, 고무 호스 팔의 만화 인형 하나, 수백 개의 소품, 노래의 박자에 맞춰 자른 쉰여섯 장면입니다.</p>
+      <p>잉크는 그림마다 조금씩 다르게 떨리는 끝이 가늘어지는 선입니다. 색은 선에서 살짝 벗어나 가장자리에 고이는 수채화이며, 종이 자체도 그림마다 바뀝니다. 2컷씩, 초당 열두 장으로 애니메이션해 손으로 그린 선처럼 선이 끓어오릅니다.</p>
+      <p>노래 속 그림을 말 그대로 받아들였습니다. 별은 정말로 접이식 의자처럼 쌓여 있습니다. 달은 당김 사슬이 달린 전구이고, 시간의 끝은 페이지의 끝입니다. 찢긴 가장자리에서 끝나는 접이식 의자의 언덕이며 그 너머에는 어둠뿐입니다.</p>
+      <p>기억은 손으로 줄을 그은 틀 안에 크레용으로 칠했고, 브리지에서는 맨 연필로 내려갑니다. 마침내 페이지가 스스로 접히고 접힌 별이 모두 한 점의 빛으로 몰려듭니다. 그 빛이 문이 되고, 그녀가 그 문을 지나 마침내 조금 늦게 달려옵니다.</p>
     </div>
 
     <div class="cards">
-      <div class="card"><h3><span class="swatch"></span>One colour</h3><p>Her yellow raincoat is the only strong colour in the film. Everything else is ink, paper, and night.</p></div>
-      <div class="card"><h3>Never her face</h3><p>The girl in the raincoat stays in the shadow of her hood, with red curls spilling out. We never see her clearly.</p></div>
-      <div class="card"><h3>Held in a hand</h3><p>Every phone is held by somebody’s hand, right up to the last one, ringing in a pocket.</p></div>
-      <div class="card"><h3>No words on screen</h3><p>The lyrics never appear in the picture. Each line gets a shot that shows what it means instead.</p></div>
+      <div class="card"><h3><span class="swatch"></span>한 가지 색</h3><p>노란 우비가 영화의 유일한 강한 색입니다. 나머지는 모두 잉크, 종이, 밤입니다.</p></div>
+      <div class="card"><h3>얼굴은 끝내 보이지 않음</h3><p>우비를 입은 소녀는 후드 그늘 속에 머물고 붉은 곱슬머리가 흘러나옵니다. 우리는 그녀를 분명하게 보지 못합니다.</p></div>
+      <div class="card"><h3>손에 쥐어진 채</h3><p>모든 전화기는 누군가의 손에 들려 있고, 마지막 하나는 주머니 속에서 울립니다.</p></div>
+      <div class="card"><h3>화면에 글자 없음</h3><p>가사는 화면에 나오지 않습니다. 각 줄은 그 뜻을 보여 주는 장면을 받습니다.</p></div>
     </div>
 
-    <div class="numbers" aria-label="By the numbers">
-      <div><b>56</b>shots</div>
-      <div><b>4,827</b>frames</div>
-      <div><b>2,414</b>drawings</div>
-      <div><b>12</b>drawings a second</div>
-      <div><b>1</b>T. rex in a party hat</div>
+    <div class="numbers" aria-label="숫자로 보기">
+      <div><b>56</b>장면</div>
+      <div><b>4,827</b>프레임</div>
+      <div><b>2,414</b>그림</div>
+      <div><b>12</b>초당 그림 수</div>
+      <div><b>1</b>파티 모자를 쓴 티라노사우루스</div>
     </div>
 
     <div class="strip-head">
-      <h2>Ten frames</h2>
-      <p>tap one to jump there</p>
+      <h2>열 프레임</h2>
+      <p>누르면 그곳으로 이동</p>
     </div>
     <div class="strip" id="strip">
-      <button class="shot" type="button" data-t="4.5"><img src="media/frames/4.5.webp" alt="An answering machine on a folding chair; the narrator hugs her knees on the floor beside it." loading="lazy" width="480" height="270"><span><small>0:04</small>the message on the machine</span></button>
-      <button class="shot" type="button" data-t="25"><img src="media/frames/25.0.webp" alt="A crayon memory: the girl in the yellow raincoat running through the rain, a police car behind her." loading="lazy" width="480" height="270"><span><small>0:25</small>running in the rain</span></button>
-      <button class="shot" type="button" data-t="52"><img src="media/frames/52.0.webp" alt="A party under a mirror-ball moon, with a T. rex in a party hat." loading="lazy" width="480" height="270"><span><small>0:52</small>the moon is a mirror ball</span></button>
-      <button class="shot" type="button" data-t="60.8"><img src="media/frames/60.8.webp" alt="From behind, the narrator sits at the torn edge of the page, her hand on an empty chair." loading="lazy" width="480" height="270"><span><small>1:00</small>the edge of the page</span></button>
-      <button class="shot" type="button" data-t="81.8"><img src="media/frames/81.8.webp" alt="A bed from above; one of them presses a pillow over the other's face." loading="lazy" width="480" height="270"><span><small>1:21</small>a pillow, quickly</span></button>
-      <button class="shot" type="button" data-t="97"><img src="media/frames/97.0.webp" alt="She sits by a window as calendar pages fly and a city grows outside." loading="lazy" width="480" height="270"><span><small>1:37</small>the centuries go by</span></button>
-      <button class="shot" type="button" data-t="139.8"><img src="media/frames/139.8.webp" alt="In pencil, a sheepish crowned basilisk offers a flower to a small grave." loading="lazy" width="480" height="270"><span><small>2:19</small>a sheepish basilisk</span></button>
-      <button class="shot" type="button" data-t="162.6"><img src="media/frames/162.6.webp" alt="Everyone dances under a mirror ball as folded stars fall like confetti." loading="lazy" width="480" height="270"><span><small>2:42</small>everyone, all at once</span></button>
-      <button class="shot" type="button" data-t="172.8"><img src="media/frames/172.8.webp" alt="From behind, she sits beside a chair with a yellow raincoat over its back." loading="lazy" width="480" height="270"><span><small>2:52</small>a seat, saved</span></button>
-      <button class="shot" type="button" data-t="200.8"><img src="media/frames/200.8.webp" alt="She holds the phone to her ear as the raincoat's pocket lights up." loading="lazy" width="480" height="270"><span><small>3:20</small>ring, ring</span></button>
+      <button class="shot" type="button" data-t="4.5"><img src="media/frames/4.5.webp" alt="An answering machine on a folding chair; the narrator hugs her knees on the floor beside it." loading="lazy" width="480" height="270"><span><small>0:04</small>자동응답기의 메시지</span></button>
+      <button class="shot" type="button" data-t="25"><img src="media/frames/25.0.webp" alt="크레용 기억: 노란 우비의 소녀가 비를 뚫고 달리고, 뒤에는 경찰차." loading="lazy" width="480" height="270"><span><small>0:25</small>빗속을 달리다</span></button>
+      <button class="shot" type="button" data-t="52"><img src="media/frames/52.0.webp" alt="거울 공 달 아래의 파티, 파티 모자를 쓴 티라노사우루스." loading="lazy" width="480" height="270"><span><small>0:52</small>달은 거울 공</span></button>
+      <button class="shot" type="button" data-t="60.8"><img src="media/frames/60.8.webp" alt="뒤에서 본 화자가 찢긴 페이지 가장자리에 앉아 빈 의자에 손을 얹고 있다." loading="lazy" width="480" height="270"><span><small>1:00</small>페이지의 가장자리</span></button>
+      <button class="shot" type="button" data-t="81.8"><img src="media/frames/81.8.webp" alt="A bed from above; one of them presses a pillow over the other's face." loading="lazy" width="480" height="270"><span><small>1:21</small>베개, 얼른</span></button>
+      <button class="shot" type="button" data-t="97"><img src="media/frames/97.0.webp" alt="달력 장이 날아가고 바깥에서 도시가 자라는 동안 그녀가 창가에 앉아 있다." loading="lazy" width="480" height="270"><span><small>1:37</small>세기가 흘러간다</span></button>
+      <button class="shot" type="button" data-t="139.8"><img src="media/frames/139.8.webp" alt="연필로, 머쓱한 왕관 쓴 바실리스크가 작은 무덤에 꽃을 바친다." loading="lazy" width="480" height="270"><span><small>2:19</small>머쓱한 바실리스크</span></button>
+      <button class="shot" type="button" data-t="162.6"><img src="media/frames/162.6.webp" alt="접힌 별이 색종이처럼 떨어지는 가운데 모두가 거울 공 아래서 춤춘다." loading="lazy" width="480" height="270"><span><small>2:42</small>모두, 한꺼번에</span></button>
+      <button class="shot" type="button" data-t="172.8"><img src="media/frames/172.8.webp" alt="뒤에서, 노란 우비가 등받이에 걸린 의자 옆에 그녀가 앉아 있다." loading="lazy" width="480" height="270"><span><small>2:52</small>아껴 둔 자리</span></button>
+      <button class="shot" type="button" data-t="200.8"><img src="media/frames/200.8.webp" alt="우비 주머니에 불이 켜지자 그녀가 전화기를 귀에 댄다." loading="lazy" width="480" height="270"><span><small>3:20</small>따르릉</span></button>
     </div>
   </section>
 </main>
@@ -581,12 +581,12 @@
     <path fill="#fffaf0" d="M0 40.4 L0.0 40.4 L17.5 32.3 L31.2 31.9 L40.7 51.9 L50.9 43.6 L61.5 37.1 L82.8 48.5 L104.5 31.5 L117.3 42.6 L130.3 56.1 L146.8 50.4 L163.0 40.0 L174.6 51.8 L187.7 48.7 L200.6 55.4 L212.8 48.4 L233.2 53.3 L254.9 33.8 L273.8 34.9 L283.3 51.4 L299.7 58.0 L317.8 49.0 L332.7 56.9 L347.8 59.3 L366.0 50.7 L385.7 39.1 L403.3 30.7 L414.5 41.7 L433.5 34.1 L447.6 65.9 L462.4 47.6 L482.1 57.6 L496.5 41.5 L517.9 34.8 L530.0 37.5 L546.6 46.4 L561.1 41.8 L582.4 52.1 L599.5 59.6 L620.2 55.0 L639.5 42.6 L649.9 58.3 L659.8 36.7 L673.2 39.7 L684.2 33.2 L693.5 58.0 L704.4 38.1 L718.1 33.9 L740.1 44.9 L750.2 33.3 L762.6 56.5 L771.9 60.4 L782.8 55.4 L798.7 61.3 L816.7 38.4 L827.9 54.7 L847.0 40.5 L866.6 61.5 L886.1 56.2 L898.0 46.6 L907.4 30.9 L919.8 52.2 L934.6 60.0 L956.0 41.7 L967.9 36.3 L985.1 58.8 L1000.3 50.9 L1010.4 51.1 L1029.6 54.0 L1040.9 55.3 L1060.3 61.1 L1074.5 60.3 L1085.7 34.1 L1106.5 63.8 L1126.2 61.4 L1139.8 55.6 L1149.0 61.1 L1164.8 59.9 L1185.1 56.4 L1197.4 39.4 L1214.0 38.3 L1224.7 59.1 L1239.7 48.7 L1254.2 59.4 L1270.1 54.8 L1284.8 43.9 L1304.2 35.5 L1322.6 47.8 L1338.4 47.8 L1348.7 47.9 L1361.3 54.7 L1377.6 54.3 L1392.4 49.6 L1408.1 52.2 L1424.0 45.3 L1440.0 44.0 L1440 90 L0 90 Z"/>
     <path fill="#f3ead7" d="M0 48.4 L0.0 50.6 L17.5 43.0 L31.2 38.4 L40.7 60.2 L50.9 54.2 L61.5 47.2 L82.8 54.3 L104.5 37.2 L117.3 50.3 L130.3 61.6 L146.8 56.9 L163.0 45.4 L174.6 60.8 L187.7 58.4 L200.6 65.8 L212.8 54.3 L233.2 62.6 L254.9 42.7 L273.8 40.7 L283.3 61.7 L299.7 68.8 L317.8 55.3 L332.7 67.6 L347.8 66.6 L366.0 58.6 L385.7 50.0 L403.3 40.7 L414.5 47.7 L433.5 41.7 L447.6 74.0 L462.4 54.6 L482.1 63.8 L496.5 48.4 L517.9 44.2 L530.0 42.6 L546.6 54.7 L561.1 49.5 L582.4 57.2 L599.5 66.6 L620.2 63.7 L639.5 50.6 L649.9 63.7 L659.8 47.6 L673.2 49.4 L684.2 44.1 L693.5 63.6 L704.4 44.7 L718.1 39.2 L740.1 54.6 L750.2 39.9 L762.6 62.3 L771.9 68.0 L782.8 65.9 L798.7 71.2 L816.7 44.9 L827.9 60.6 L847.0 51.1 L866.6 69.9 L886.1 65.4 L898.0 52.1 L907.4 36.2 L919.8 61.3 L934.6 67.5 L956.0 47.1 L967.9 46.9 L985.1 67.6 L1000.3 60.7 L1010.4 56.6 L1029.6 64.1 L1040.9 60.7 L1060.3 71.3 L1074.5 68.0 L1085.7 41.1 L1106.5 72.1 L1126.2 71.9 L1139.8 62.2 L1149.0 66.8 L1164.8 68.0 L1185.1 62.9 L1197.4 45.0 L1214.0 44.3 L1224.7 64.4 L1239.7 54.9 L1254.2 66.2 L1270.1 61.6 L1284.8 53.4 L1304.2 42.3 L1322.6 55.8 L1338.4 53.8 L1348.7 55.0 L1361.3 59.8 L1377.6 60.8 L1392.4 54.7 L1408.1 61.6 L1424.0 53.6 L1440.0 50.1 L1440 90 L0 90 Z"/>
   </svg>
-  <p class="credits">Music: <b>Save Me a Seat</b>, Jason’s song, made in Suno, with an ElevenLabs voice on the answering machine. Picture: drawn in code by Claude, in ink, watercolour, crayon and pencil.</p>
+  <p class="credits">음악: <b>내 자리를 맡아 줘</b>, Jason’s song, made in Suno, with an ElevenLabs voice on the answering machine. Picture: drawn in code by Claude, in ink, watercolour, crayon and pencil.</p>
   <a class="back" href="../">
     <svg viewBox="0 0 54 36" aria-hidden="true"><rect x="2" y="2" width="50" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="17" cy="17" r="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="37" cy="17" r="5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 30h30" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-    all the tapes
+    모든 테이프
   </a>
-  <p class="more">Also on the shelf: <a href="../p-doom/">P(DOOM), C90 transfer</a> · <a href="https://github.com/ealdent/the-grove/tree/main/videos/save-me-a-seat">how it’s drawn, in code</a> · <a href="../../">the grove</a></p>
+  <p class="more">선반에 있는 다른 것: <a href="../p-doom/">P(DOOM), C90 트랜스퍼</a> · <a href="https://github.com/ealdent/the-grove/tree/main/videos/save-me-a-seat">코드로 그린 방법</a> · <a href="../../">the grove</a></p>
 </footer>
 
 <script>
@@ -746,7 +746,7 @@
   let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { layout(); frame(performance.now()); }, 120); });
   chainBtn.addEventListener('click', () => {
     lightsOn = !lightsOn; flickAt = performance.now() / 1000;
-    tip.textContent = lightsOn ? 'pull the chain' : 'and again';
+    tip.textContent = lightsOn ? '사슬 당기기' : '그리고 다시';
     if (reduce) frame(performance.now());
   });
 
@@ -779,7 +779,7 @@
   vtt.push(`${ts(0.2)} --> ${ts(7.3)}`, '[on the machine] Hey, it’s me. Call me back. We… I… the basilisk… it’s real. Just call me back, okay?', '');
   rows.filter(r => !r.note && r.t > 1).forEach(r => vtt.push(`${ts(r.t)} --> ${ts(Math.max(r.end, r.t + 1.2))}`, r.text, ''));
   const track = document.createElement('track');
-  track.kind = 'captions'; track.label = 'Words'; track.srclang = 'en';
+  track.kind = 'captions'; track.label = '가사'; track.srclang = 'en';
   track.src = URL.createObjectURL(new Blob([vtt.join('\n')], { type: 'text/vtt' }));
   v.appendChild(track);
   const setCC = on => { if (v.textTracks[0]) v.textTracks[0].mode = on ? 'showing' : 'hidden'; ccBtn.setAttribute('aria-pressed', on); };
@@ -791,7 +791,7 @@
   playBtn.addEventListener('click', toggle); bigPlay.addEventListener('click', toggle);
   v.addEventListener('click', toggle);
   muteBtn.addEventListener('click', () => { v.muted = !v.muted; });
-  v.addEventListener('volumechange', () => { muteBtn.setAttribute('aria-pressed', v.muted); waves.style.opacity = v.muted ? 0.15 : 1; muteBtn.setAttribute('aria-label', v.muted ? 'Unmute' : 'Mute'); });
+  v.addEventListener('volumechange', () => { muteBtn.setAttribute('aria-pressed', v.muted); waves.style.opacity = v.muted ? 0.15 : 1; muteBtn.setAttribute('aria-label', v.muted ? '음소거 해제' : '음소거'); });
   fsBtn.addEventListener('click', () => {
     if (document.fullscreenElement) document.exitFullscreen();
     else if (v.requestFullscreen) v.requestFullscreen(); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
@@ -823,7 +823,7 @@
   // once you scroll the page yourself it stops following, until you ask it to again
   const userScroll = () => { if (v.paused || !follow) return; follow = false; followBtn.classList.add('show'); };
   addEventListener('wheel', userScroll, { passive: true }); addEventListener('touchmove', userScroll, { passive: true });
-  addEventListener('keydown', e => { if (['PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) userScroll(); });
+  addEventListener('keydown', e => { if (['PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', '복귀', 'End'].includes(e.key)) userScroll(); });
   followBtn.addEventListener('click', () => { follow = true; followBtn.classList.remove('show'); active && centre(active.el); });
   let stageVisible = true;
   new IntersectionObserver(es => { stageVisible = es[0].isIntersecting; }, { threshold: 0.2 }).observe(document.getElementById('watch'));
@@ -861,10 +861,10 @@
   const tick = () => { update(v.currentTime); if (!v.paused) raf = requestAnimationFrame(tick); };
   v.addEventListener('play', () => {
     frameEl.classList.add('playing'); sheet.classList.add('playing-sheet');
-    playIcon.firstElementChild.setAttribute('d', pausePath); playBtn.setAttribute('aria-label', 'Pause');
+    playIcon.firstElementChild.setAttribute('d', pausePath); playBtn.setAttribute('aria-label', '일시정지');
     cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
   });
-  v.addEventListener('pause', () => { playIcon.firstElementChild.setAttribute('d', playPath); playBtn.setAttribute('aria-label', 'Play'); followBtn.classList.remove('show'); });
+  v.addEventListener('pause', () => { playIcon.firstElementChild.setAttribute('d', playPath); playBtn.setAttribute('aria-label', '재생'); followBtn.classList.remove('show'); });
   v.addEventListener('ended', () => { frameEl.classList.remove('playing'); });
   v.addEventListener('seeked', () => update(v.currentTime, true));
   v.addEventListener('timeupdate', () => v.paused && update(v.currentTime));
