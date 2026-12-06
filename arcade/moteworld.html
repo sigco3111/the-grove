@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Moteworld · endless 8-bit particle world</title>
+<title>Moteworld · 끝없는 8비트 입자 세계</title>
 <meta name="description" content="An endless 8-bit falling-mote world: sand, water, fire, lava, weather and living plants, with heat that boils, melts, freezes and ignites. Pan through procedural biomes, zoom 5x in or out, and your changes hold at every scale.">
 <meta name="theme-color" content="#0b0d16">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%2334a0e8' d='M0 0h8v5H0z'/%3E%3Cpath fill='%23f5cf5b' d='M5 1h2v2H5z'/%3E%3Cpath fill='%23e9c46a' d='M3 3h2v1h1v1h1v1h1v2H0V6h1V5h1V4h1z'/%3E%3Cpath fill='%235cc23a' d='M1 4h1v1H1z'/%3E%3C/svg%3E">
@@ -181,28 +181,28 @@ input[type=range]::-moz-range-thumb { width:10px; height:18px; background:var(--
 <body>
 <div id="app">
   <header>
-    <h1 class="logo"><a href="#" id="logoLink" title="New random world">MOTE<span>WORLD</span></a></h1>
-    <select id="scn" class="btn" aria-label="Biome: pick one to travel there" title="Where you are. Pick a biome to travel there."></select>
-    <button id="btnNew" class="btn" title="Roll a new world (N)">NEW WORLD</button>
+    <h1 class="logo"><a href="#" id="logoLink" title="무작위 새 세계">MOTE<span>WORLD</span></a></h1>
+    <select id="scn" class="btn" aria-label="지형: 하나를 골라 이동하세요" title="현재 위치입니다. 지형을 골라 이동하세요."></select>
+    <button id="btnNew" class="btn" title="새 세계 만들기 (N)">새 세계</button>
     <div class="worldname" id="worldName"></div>
     <div class="grow"></div>
-    <button id="btnPlay" class="btn icon" title="Pause / play (Space)" aria-label="Pause"></button>
-    <button id="btnStep" class="btn icon" title="Step one tick (.)" aria-label="Step"></button>
-    <button id="btnSpeed" class="btn" title="Simulation speed">1x</button>
-    <button id="btnCycle" class="btn icon on" title="Day and night cycle (D)" aria-label="Day and night cycle" aria-pressed="true"></button>
-    <button id="btnSound" class="btn icon" title="Sound (M)" aria-label="Sound"></button>
-    <button id="btnZoomOut" class="btn icon" title="Zoom out 5x (-)" aria-label="Zoom out"></button>
-    <button id="btnZoomIn" class="btn icon" title="Zoom in 5x (+)" aria-label="Zoom in"></button>
-    <button id="btnHeat" class="btn" title="Heat view (V)" aria-pressed="false">HEAT</button>
-    <button id="btnCrt" class="btn" title="Scanlines">CRT</button>
-    <button id="btnClear" class="btn" title="Empty the world">CLEAR</button>
-    <button id="btnHelp" class="btn icon" title="How it works (H)" aria-label="Help">?</button>
-    <a class="back" href="./">&larr; ARCADE</a>
+    <button id="btnPlay" class="btn icon" title="일시정지 / 재생 (Space)" aria-label="일시정지"></button>
+    <button id="btnStep" class="btn icon" title="한 틱 진행 (.)" aria-label="한 단계"></button>
+    <button id="btnSpeed" class="btn" title="시뮬레이션 속도">1x</button>
+    <button id="btnCycle" class="btn icon on" title="낮과 밤 주기 (D)" aria-label="낮과 밤 주기" aria-pressed="true"></button>
+    <button id="btnSound" class="btn icon" title="소리 (M)" aria-label="소리"></button>
+    <button id="btnZoomOut" class="btn icon" title="5배 축소 (-)" aria-label="축소"></button>
+    <button id="btnZoomIn" class="btn icon" title="5배 확대 (+)" aria-label="확대"></button>
+    <button id="btnHeat" class="btn" title="열 보기 (V)" aria-pressed="false">HEAT</button>
+    <button id="btnCrt" class="btn" title="주사선">CRT</button>
+    <button id="btnClear" class="btn" title="세계 비우기">지우기</button>
+    <button id="btnHelp" class="btn icon" title="작동 방식 (H)" aria-label="도움말">?</button>
+    <a class="back" href="./">← 아케이드</a>
   </header>
 
   <main id="stage">
     <div id="screen">
-      <canvas id="cv" aria-label="Moteworld simulation. Drag to paint the selected element; pan and zoom to explore." role="img"></canvas>
+      <canvas id="cv" aria-label="Moteworld 시뮬레이션. 드래그해서 선택한 원소를 그리세요. 이동과 확대로 둘러보세요." role="img"></canvas>
       <canvas id="glow" aria-hidden="true"></canvas>
       <canvas id="ui" aria-hidden="true"></canvas>
       <canvas id="zfx" aria-hidden="true"></canvas>
@@ -210,20 +210,20 @@ input[type=range]::-moz-range-thumb { width:10px; height:18px; background:var(--
       <div id="banner" aria-hidden="true"><b id="bannerT"></b><span id="bannerS"></span></div>
       <div id="hud" aria-live="off"><div class="l"><div id="hudB"></div><div id="hudA"></div></div><div id="fps"></div></div>
     </div>
-    <div id="chip">PAUSED &middot; CLICK TO RESUME</div>
+    <div id="chip">일시정지 · 클릭하면 재개</div>
   </main>
 
   <aside id="side">
     <section>
-      <h2>TOOLS</h2>
+      <h2>도구</h2>
       <div class="scroller"><div class="grid2" id="tools"></div></div>
     </section>
     <section>
-      <div class="sizerow"><label for="size">SIZE</label><input type="range" id="size" min="1" max="24" value="6"><output id="sizeOut">6</output></div>
+      <div class="sizerow"><label for="size">크기</label><input type="range" id="size" min="1" max="24" value="6"><output id="sizeOut">6</output></div>
       <div id="ctx"></div>
     </section>
     <section>
-      <h2>ELEMENTS</h2>
+      <h2>원소</h2>
       <div class="scroller"><div class="els-wrap" id="els"></div></div>
     </section>
   </aside>
@@ -233,38 +233,38 @@ input[type=range]::-moz-range-thumb { width:10px; height:18px; background:var(--
   <div class="card">
     <h2 id="askT"></h2>
     <p id="askS"></p>
-    <div class="askrow"><button class="btn" id="askNo">KEEP IT</button><button class="btn" id="askYes"></button></div>
+    <div class="askrow"><button class="btn" id="askNo">이것만 기억하세요</button><button class="btn" id="askYes"></button></div>
   </div>
 </div>
 
 <div id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
   <div class="card">
-    <button class="btn close" id="helpClose" aria-label="Close">X</button>
+    <button class="btn close" id="helpClose" aria-label="닫기">X</button>
     <h2 id="helpTitle">MOTEWORLD</h2>
-    <p>Every pixel is a mote that follows a few rules. Sand piles, water levels out, oil floats, smoke rises. Every mote also carries heat, and heat flows between neighbours: lava boils the sea and sets into basalt, ice melts in warm air, fire dries mud and lights anything hot enough to burn. Press V to see the heat.</p>
-    <p class="cycle">Rain soaks soil into mud. Seeds sprout in mud: grass, flowers, trees. Cactus on sand, kelp underwater, vines on stone, mushrooms in the dark. Plants need sunlight and something to hold on to; cut loose, they fall as litter and rot into soil. Flowers seed, bees pollinate, fire turns a forest to ash, and ash in water becomes soil again.</p>
-    <p>The world never ends sideways: pan to walk through valleys, volcanic islands, glaciers, caverns, dunes, tar flats and sky isles. Zoom in 5x for a close-up or out 5x for the landscape. What you change at one scale is still there at the others. Each world is rolled from a seed kept in the address bar, and your changes are saved in this browser.</p>
-    <p class="touch">Drag on the world to use the selected tool. Two fingers pan, a pinch zooms. Swipe the tool and element rows to see them all.</p>
+    <p>모든 픽셀은 몇 가지 규칙을 따르는 입자(mote)입니다. 모래는 쌓이고, 물은 수평을 맞추고, 기름은 뜨고, 연기는 오릅니다. 모든 입자는 열도 품고 있고 열은 이웃으로 흐릅니다. 용암은 바다를 끓이고 굳어 현무암이 되며, 얼음은 따뜻한 공기에 녹고, 불은 진흙을 말리고 탈 수 있을 만큼 뜨거운 것에 불을 붙입니다. V를 눌러 열을 보세요.</p>
+    <p class="cycle">비는 흙을 적셔 진흙으로 만듭니다. 씨앗은 진흙에서 싹이 틉니다: 풀, 꽃, 나무. 모래에는 선인장, 물속에는 켈프, 돌 위에는 덩굴, 어둠 속에는 버섯. 식물은 햇빛과 붙잡을 곳이 필요하고, 떨어져 나가면 낙엽이 되어 흙으로 썩습니다. 꽃은 씨를 맺고, 벌은 수분하고, 불은 숲을 재로 바꾸고, 물속의 재는 다시 흙이 됩니다.</p>
+    <p>세계는 옆으로 끝이 없습니다. 이동하며 계곡, 화산섬, 빙하, 동굴, 사구, 타르 평원, 하늘섬을 지나가세요. 5배로 확대하면 가까이, 5배로 축소하면 풍경 전체가 보입니다. 한 배율에서 바꾼 것은 다른 배율에서도 그대로입니다. 각 세계는 주소창에 저장된 시드로 만들어지며, 변경 사항은 이 브라우저에 저장됩니다.</p>
+    <p class="touch">세계 위를 드래그해 선택한 도구를 쓰세요. 두 손가락으로 이동하고, 핀치로 확대합니다. 도구와 원소 줄을 옆으로 밀면 모두 볼 수 있습니다.</p>
     <div class="cols">
-      <div><kbd>DRAG</kbd>paint</div>
-      <div><kbd>RIGHT-DRAG</kbd>erase</div>
-      <div><kbd>B E L R</kbd>brush, erase, line, box</div>
-      <div><kbd>G T F X</kbd>gen, stamp, fling, bomb</div>
-      <div><kbd>[ ]</kbd>brush size</div>
-      <div><kbd>SHIFT+BOX</kbd>solid box</div>
-      <div><kbd>SPACE</kbd>pause</div>
-      <div><kbd>.</kbd>step one tick</div>
-      <div><kbd>N</kbd>new world</div>
-      <div><kbd>D M H</kbd>daylight, sound, help</div>
-      <div><kbd>V</kbd>heat view</div>
-      <div><kbd>WHEEL ARROWS</kbd>pan (or P, middle-drag)</div>
-      <div><kbd>- +</kbd>zoom out, in (or pinch)</div>
+      <div><kbd>드래그</kbd>그리기</div>
+      <div><kbd>오른쪽 드래그</kbd>지우기</div>
+      <div><kbd>B E L R</kbd>브러시, 지우개, 선, 상자</div>
+      <div><kbd>G T F X</kbd>생성기, 스탬프, 던지기, 폭탄</div>
+      <div><kbd>[ ]</kbd>브러시 크기</div>
+      <div><kbd>SHIFT+상자</kbd>속 찬 상자</div>
+      <div><kbd>스페이스</kbd>일시정지</div>
+      <div><kbd>.</kbd>한 틱 진행</div>
+      <div><kbd>N</kbd>새 세계</div>
+      <div><kbd>D M H</kbd>낮, 소리, 도움말</div>
+      <div><kbd>V</kbd>열 보기</div>
+      <div><kbd>휠 방향키</kbd>이동 (또는 P, 가운데 버튼 드래그)</div>
+      <div><kbd>- +</kbd>축소, 확대 (또는 핀치)</div>
     </div>
-    <p style="color:var(--dim);margin:0">GEN blocks pour the selected element forever. Drop one on a ledge for a waterfall, in a cave for a drip, in a hive for bees. DRAIN swallows anything loose.</p>
+    <p style="color:var(--dim);margin:0">GEN 블록은 선택한 원소를 영원히 쏟아냅니다. 턱 위에 놓으면 폭포, 동굴에 놓으면 물방울, 벌집에 놓으면 벌이 나옵니다. DRAIN은 떠다니는 것을 모두 삼킵니다.</p>
   </div>
 </div>
 
-<noscript><p style="padding:20px">Moteworld needs JavaScript to run its simulation.</p></noscript>
+<noscript><p style="padding:20px">Moteworld의 시뮬레이션을 실행하려면 JavaScript가 필요합니다.</p></noscript>
 
 <script>
 (() => {
@@ -293,38 +293,38 @@ const NT = 33;
 // label, category, density, flammability, fuel, hot, emissive, colours, description
 const DEF = [
   ['AIR', C_EMPTY, 0, 0, 0, 0, 0, ['#000', '#000', '#000', '#000'], ''],
-  ['WALL', C_STATIC, 255, 0, 0, 0, 0, ['#a44c3a', '#923f31', '#b45a45', '#86392d'], 'Unbreakable brick. Holds lakes, steers rivers.'],
-  ['ROCK', C_STATIC, 255, 0, 0, 0, 0, ['#6b7183', '#656b7d', '#5f6577', '#595f70'], 'Bedrock. Bombs crack it to gravel, acid eats it slowly.'],
-  ['SAND', C_POWDER, 50, 0, 0, 0, 0, ['#e9c46a', '#dcb359', '#f3d68a', '#cba04c'], 'Falls and piles, and holds a steeper slope when wet. Great heat fuses it into glass.'],
-  ['SOIL', C_POWDER, 52, 0, 0, 0, 0, ['#7c5334', '#6d472c', '#885d3c', '#603f26'], 'Holds its slope. Soaks water into mud, where seeds sprout.'],
-  ['MUD', C_POWDER, 55, 0, 0, 0, 0, ['#523625', '#48301f', '#5b3c2a', '#402a1c'], 'Wet soil. Feeds roots, dries in the sun or near heat.'],
-  ['WATER', C_LIQUID, 30, 0, 0, 0, 0, ['#2f6fd6', '#3a7ee2', '#2a64c7', '#4589e6'], 'Flows and levels. Boils near heat, freezes in the cold, feeds plants, rains back.'],
-  ['OIL', C_LIQUID, 20, 0.5, 34, 0, 0, ['#3f2c42', '#4b3652', '#352538', '#57415e'], 'Floats on water. Ignites when hot and keeps burning on water.'],
-  ['ACID', C_LIQUID, 31, 0, 0, 0, 0, ['#86f04c', '#6ad83d', '#a4ff72', '#58c430'], 'Dissolves almost anything but wall and glass, warming as it eats. Water dilutes it; heat boils it off.'],
-  ['LAVA', C_LIQUID, 60, 0, 0, 1, 1, ['#ff6a1f', '#ff8c2a', '#e84a1a', '#ffb43a'], 'Runny when fresh, sluggish as it cools. Boils water, melts snow, and sets into basalt, or black cinder where water quenches it.'],
-  ['ICE', C_STATIC, 255, 0, 0, 0, 0, ['#c4ecff', '#aee0fa', '#dcf6ff', '#9ad3f0'], 'Floats on water. Melts in warm air; in the cold, water freezes onto it.'],
-  ['SNOW', C_POWDER, 18, 0, 0, 0, 0, ['#f4f8ff', '#e4ecf7', '#ffffff', '#d5dfee'], 'Drifts down and settles. Mostly air, so it melts into a little water in mild air or strong sun. Deep snow packs into ice.'],
-  ['STEAM', C_GAS, -1, 0, 0, 1, 0, ['#d8e6f2', '#cad9e8', '#e4eef8', '#bfd0e2'], 'Rises into clouds. Bubbles up through hot water and condenses on anything cold.'],
-  ['SMOKE', C_GAS, -1, 0, 0, 0, 0, ['#55555e', '#4a4a53', '#616169', '#414148'], 'Drifts up and fades.'],
-  ['CLOUD', C_GAS, -1, 0, 0, 0, 0, ['#f3f6fb', '#e5eaf3', '#ffffff', '#d6dde9'], 'Holds water, drifts with the wind and rains it back down.'],
-  ['FIRE', C_GAS, -1, 0, 0, 1, 1, ['#ffd23f', '#ff9a1f', '#ff6a1a', '#fff3a8'], 'Heats whatever it touches and climbs. Anything hot enough catches.'],
-  ['EMBER', C_POWDER, 40, 0, 0, 1, 1, ['#ff7a1a', '#ffae3a', '#e04c18', '#ffcf5a'], 'A falling coal. Kindles what it lands on, then cools to ash.'],
-  ['WOOD', C_STATIC, 255, 0.03, 120, 0, 0, ['#8c5c2e', '#7c5027', '#9a6936', '#6c4421'], 'Builds. Chars and catches once it gets hot, then burns down to ash.'],
-  ['VINE', C_STATIC, 255, 0.25, 30, 0, 0, ['#2f8a3c', '#3a9a46', '#287a34', '#45a852'], 'Living plant. Drinks water and sprouts new growth.'],
-  ['LEAF', C_STATIC, 255, 0.35, 14, 0, 0, ['#3fa83a', '#34953a', '#4fb944', '#2c8030'], 'Leaves. Tree canopies drop seeds now and then.'],
-  ['FLOWER', C_STATIC, 255, 0.35, 10, 0, 0, ['#e8413c', '#ffd23f', '#ff7ab8', '#9a5cf0'], 'Drops seeds. Bees make it drop more.'],
-  ['SEED', C_POWDER, 33, 0.2, 6, 0, 0, ['#c9a46a', '#b08a52', '#ddbc84', '#9c7845'], 'Sprouts in damp soil: grass, flowers, trees. Cactus on sand, kelp underwater.'],
-  ['MOSS', C_STATIC, 255, 0.15, 18, 0, 0, ['#4f8a3a', '#5f9c45', '#427a32', '#6dae4f'], 'Creeps over damp stone and wood.'],
-  ['ASH', C_POWDER, 12, 0, 0, 0, 0, ['#a9a6a0', '#bcb9b2', '#96938c', '#cdc9c1'], 'Floats on water and turns back into soil.'],
-  ['GLASS', C_STATIC, 255, 0, 0, 0, 0, ['#c8f0ff', '#b8e6fa', '#d8f6ff', '#a8dcf2'], 'Clear and acid-proof. Bombs shatter it, and so does cold water on hot glass.'],
-  ['BLAST', C_POWDER, 48, 1, 0, 0, 0, ['#3d3d44', '#33333a', '#47474f', '#2b2b31'], 'Blasting powder. A spark or enough heat sets it off.'],
-  ['FISH', C_LIFE, 30, 0, 0, 0, 0, ['#ff8a2a', '#ffb03a', '#f2652a', '#dfe5ee'], 'Swims and breeds in water, flops on land, dies in hot water.'],
-  ['BEE', C_LIFE, 1, 0, 0, 0, 0, ['#ffd23f', '#ffc020', '#ffe070', '#f5b51a'], 'Wanders between flowers and pollinates them. Dies in heat or frost.'],
-  ['GEN', C_STATIC, 255, 0, 0, 0, 0, ['#f5cf5b', '#c88f2a', '#f5cf5b', '#c88f2a'], 'Generator. Pours its element forever.'],
-  ['DRAIN', C_STATIC, 255, 0, 0, 0, 0, ['#0b0712', '#140b20', '#0e0918', '#1b1029'], 'Swallows any loose mote that touches it.'],
-  ['BASALT', C_STATIC, 255, 0, 0, 0, 0, ['#3c3b44', '#35343d', '#45444e', '#2e2d35'], 'Set lava. Glows while hot and melts back into fresh lava.'],
-  ['CINDER', C_POWDER, 54, 0, 0, 0, 0, ['#2f2d35', '#3b3842', '#26242b', '#4a4652'], 'Black sand. Lava shatters into it when water quenches it.'],
-  ['LITTER', C_POWDER, 14, 0.3, 12, 0, 0, ['#6e5c30', '#7c6936', '#5e4e28', '#8a7640'], 'Dead plant matter. Plants cut loose from the ground fall as litter, which burns and rots into soil.'],
+  ['WALL', C_STATIC, 255, 0, 0, 0, 0, ['#a44c3a', '#923f31', '#b45a45', '#86392d'], '부술 수 없는 벽돌. 호수를 담고 강의 방향을 바꿉니다.'],
+  ['ROCK', C_STATIC, 255, 0, 0, 0, 0, ['#6b7183', '#656b7d', '#5f6577', '#595f70'], '기반암. 폭탄은 자갈로 부수고, 산은 천천히 녹입니다.'],
+  ['SAND', C_POWDER, 50, 0, 0, 0, 0, ['#e9c46a', '#dcb359', '#f3d68a', '#cba04c'], '떨어져 쌓이고, 젖으면 더 가파른 경사를 유지합니다. 강한 열이 녹여 유리로 만듭니다.'],
+  ['SOIL', C_POWDER, 52, 0, 0, 0, 0, ['#7c5334', '#6d472c', '#885d3c', '#603f26'], '경사를 유지합니다. 물을 빨아들여 진흙이 되고, 씨앗이 싹틉니다.'],
+  ['MUD', C_POWDER, 55, 0, 0, 0, 0, ['#523625', '#48301f', '#5b3c2a', '#402a1c'], '젖은 흙. 뿌리를 먹여 살리고, 햇볕이나 열 근처에서 마릅니다.'],
+  ['WATER', C_LIQUID, 30, 0, 0, 0, 0, ['#2f6fd6', '#3a7ee2', '#2a64c7', '#4589e6'], '흐르며 수평을 맞춥니다. 열 근처에서 끓고, 추위에 얼고, 식물을 키우고, 비로 돌아옵니다.'],
+  ['OIL', C_LIQUID, 20, 0.5, 34, 0, 0, ['#3f2c42', '#4b3652', '#352538', '#57415e'], '물 위에 뜹니다. 뜨거우면 불이 붙고 물 위에서도 계속 탑니다.'],
+  ['ACID', C_LIQUID, 31, 0, 0, 0, 0, ['#86f04c', '#6ad83d', '#a4ff72', '#58c430'], '벽과 유리를 빼고 거의 모든 것을 녹이며, 녹이면서 따뜻해집니다. 물이 희석하고, 열이 끓여 없앱니다.'],
+  ['LAVA', C_LIQUID, 60, 0, 0, 1, 1, ['#ff6a1f', '#ff8c2a', '#e84a1a', '#ffb43a'], '갓 나온 것은 묽고, 식으면서 끈적해집니다. 물을 끓이고, 눈을 녹이고, 현무암으로 굳거나 물이 식히면 검은 재(cinder)가 됩니다.'],
+  ['ICE', C_STATIC, 255, 0, 0, 0, 0, ['#c4ecff', '#aee0fa', '#dcf6ff', '#9ad3f0'], '물 위에 뜹니다. 따뜻한 공기에서는 녹고, 추우면 물이 그 위에서 얼어붙습니다.'],
+  ['SNOW', C_POWDER, 18, 0, 0, 0, 0, ['#f4f8ff', '#e4ecf7', '#ffffff', '#d5dfee'], '떨어져 쌓입니다. 대부분 공기라서 온화한 공기나 강한 햇볕에 조금의 물로 녹습니다. 깊은 눈은 얼음으로 다져집니다.'],
+  ['STEAM', C_GAS, -1, 0, 0, 1, 0, ['#d8e6f2', '#cad9e8', '#e4eef8', '#bfd0e2'], '구름으로 올라갑니다. 뜨거운 물속에서 거품이 되어 오르고, 차가운 것에 닿으면 응결합니다.'],
+  ['SMOKE', C_GAS, -1, 0, 0, 0, 0, ['#55555e', '#4a4a53', '#616169', '#414148'], '위로 떠올라 사라집니다.'],
+  ['CLOUD', C_GAS, -1, 0, 0, 0, 0, ['#f3f6fb', '#e5eaf3', '#ffffff', '#d6dde9'], '물을 품고 바람에 흘러가다 다시 비로 내립니다.'],
+  ['FIRE', C_GAS, -1, 0, 0, 1, 1, ['#ffd23f', '#ff9a1f', '#ff6a1a', '#fff3a8'], '닿는 것을 데우며 올라갑니다. 충분히 뜨거운 것은 불이 붙습니다.'],
+  ['EMBER', C_POWDER, 40, 0, 0, 1, 1, ['#ff7a1a', '#ffae3a', '#e04c18', '#ffcf5a'], '떨어지는 숯. 닿은 곳에 불을 붙이고 식어 재가 됩니다.'],
+  ['WOOD', C_STATIC, 255, 0.03, 120, 0, 0, ['#8c5c2e', '#7c5027', '#9a6936', '#6c4421'], '짓는 재료. 뜨거워지면 그을리고 불이 붙다가 재로 타 버립니다.'],
+  ['VINE', C_STATIC, 255, 0.25, 30, 0, 0, ['#2f8a3c', '#3a9a46', '#287a34', '#45a852'], '살아 있는 식물. 물을 마시고 새 가지를 틔웁니다.'],
+  ['LEAF', C_STATIC, 255, 0.35, 14, 0, 0, ['#3fa83a', '#34953a', '#4fb944', '#2c8030'], '잎. 나무 지붕이 가끔 씨앗을 떨어뜨립니다.'],
+  ['FLOWER', C_STATIC, 255, 0.35, 10, 0, 0, ['#e8413c', '#ffd23f', '#ff7ab8', '#9a5cf0'], '씨앗을 떨어뜨립니다. 벌이 있으면 더 많이 떨어뜨립니다.'],
+  ['SEED', C_POWDER, 33, 0.2, 6, 0, 0, ['#c9a46a', '#b08a52', '#ddbc84', '#9c7845'], '젖은 흙에서 싹이 틉니다: 풀, 꽃, 나무. 모래에서는 선인장, 물속에서는 켈프.'],
+  ['MOSS', C_STATIC, 255, 0.15, 18, 0, 0, ['#4f8a3a', '#5f9c45', '#427a32', '#6dae4f'], '젖은 돌과 나무 위를 기어갑니다.'],
+  ['ASH', C_POWDER, 12, 0, 0, 0, 0, ['#a9a6a0', '#bcb9b2', '#96938c', '#cdc9c1'], '물 위에 뜨다가 다시 흙이 됩니다.'],
+  ['GLASS', C_STATIC, 255, 0, 0, 0, 0, ['#c8f0ff', '#b8e6fa', '#d8f6ff', '#a8dcf2'], '투명하고 산에 강합니다. 폭탄이 깨뜨리고, 뜨거운 유리에 찬물을 부어도 깨집니다.'],
+  ['BLAST', C_POWDER, 48, 1, 0, 0, 0, ['#3d3d44', '#33333a', '#47474f', '#2b2b31'], '발파용 화약. 불꽃이나 충분한 열이 터뜨립니다.'],
+  ['FISH', C_LIFE, 30, 0, 0, 0, 0, ['#ff8a2a', '#ffb03a', '#f2652a', '#dfe5ee'], '물속에서 헤엄치고 번식하며, 뭍에서는 퍼덕이고, 뜨거운 물에서 죽습니다.'],
+  ['BEE', C_LIFE, 1, 0, 0, 0, 0, ['#ffd23f', '#ffc020', '#ffe070', '#f5b51a'], '꽃 사이를 돌아다니며 수분합니다. 열이나 서리에 죽습니다.'],
+  ['GEN', C_STATIC, 255, 0, 0, 0, 0, ['#f5cf5b', '#c88f2a', '#f5cf5b', '#c88f2a'], '생성기. 자기 원소를 영원히 쏟아냅니다.'],
+  ['DRAIN', C_STATIC, 255, 0, 0, 0, 0, ['#0b0712', '#140b20', '#0e0918', '#1b1029'], '닿는 떠다니는 입자를 모두 삼킵니다.'],
+  ['BASALT', C_STATIC, 255, 0, 0, 0, 0, ['#3c3b44', '#35343d', '#45444e', '#2e2d35'], '굳은 용암. 뜨거울 때 빛나고 다시 녹으면 새 용암이 됩니다.'],
+  ['CINDER', C_POWDER, 54, 0, 0, 0, 0, ['#2f2d35', '#3b3842', '#26242b', '#4a4652'], '검은 모래. 물이 식힐 때 용암이 부서져 생깁니다.'],
+  ['LITTER', C_POWDER, 14, 0.3, 12, 0, 0, ['#6e5c30', '#7c6936', '#5e4e28', '#8a7640'], '죽은 식물. 땅에서 떨어져 나온 식물은 낙엽이 되어 타거나 썩어 흙이 됩니다.'],
 ];
 const LABEL = DEF.map(d => d[0]);
 const CAT = Uint8Array.from(DEF.map(d => d[1]));
@@ -2680,7 +2680,7 @@ function newWorld(id, seed, saved, drop) {
 // clearing starts a blank slate and wipes this world's save; after a few changes, ask first
 function clearWorld() {
   const go = () => { forgetWorld(); newWorld('blank', 0, null, true); running = true; syncTop(); };
-  if ((world.edits | 0) >= 6) askFirst('CLEAR EVERYTHING?', 'You have made ' + world.edits + ' changes to this world. Clearing wipes them and starts a blank slate. This cannot be undone.', 'CLEAR', go);
+  if ((world.edits | 0) >= 6) askFirst('CLEAR EVERYTHING?', '이 세계를 ' + world.edits + '번 바꿨습니다. 지우면 모두 사라지고 빈 상태로 시작합니다. 되돌릴 수 없습니다.', '지우기', go);
   else go();
 }
 let bannerTimer = 0;
@@ -2740,15 +2740,15 @@ function zoomBy(dir, ax, ay) {
    TOOLS AND INPUT
    ===================================================================== */
 const TOOLS = [
-  ['paint', 'BRUSH', 'B', 'Paint the selected element. Hold still to pour.'],
-  ['erase', 'ERASE', 'E', 'Remove anything. Right-drag erases with any tool.'],
-  ['line', 'LINE', 'L', 'Drag a straight beam of the selected element.'],
-  ['box', 'BOX', 'R', 'Drag a box outline. Hold Shift, or turn on FILL, for a solid block.'],
-  ['gen', 'GEN', 'G', 'Place a generator that pours the selected element forever.'],
-  ['stamp', 'STAMP', 'T', 'Drop a ready-made structure. Size scales it.'],
-  ['push', 'FLING', 'F', 'Drag through loose motes to throw them.'],
-  ['bomb', 'BOMB', 'X', 'Click to blast a crater. Size sets the radius.'],
-  ['pan', 'PAN', 'P', 'Drag to look around. The wheel, arrow keys and two fingers pan too.'],
+  ['그리기', 'BRUSH', 'B', '선택한 원소를 그립니다. 가만히 누르면 쏟아집니다.'],
+  ['지우기', 'ERASE', 'E', '무엇이든 지웁니다. 어떤 도구든 오른쪽 드래그로 지울 수 있습니다.'],
+  ['line', 'LINE', 'L', '선택한 원소로 곧은 줄을 긋습니다.'],
+  ['box', 'BOX', 'R', '상자 테두리를 그립니다. Shift를 누르거나 FILL을 켜면 속이 찹니다.'],
+  ['gen', 'GEN', 'G', '선택한 원소를 영원히 쏟아내는 생성기를 놓습니다.'],
+  ['stamp', 'STAMP', 'T', '미리 만들어진 구조물을 놓습니다. 크기로 배율을 조절합니다.'],
+  ['push', 'FLING', 'F', '떠다니는 입자를 드래그해 던집니다.'],
+  ['bomb', 'BOMB', 'X', '클릭해서 크레이터를 만듭니다. 크기가 반경을 정합니다.'],
+  ['pan', 'PAN', 'P', '드래그해서 둘러봅니다. 휠, 방향키, 두 손가락으로도 이동합니다.'],
 ];
 const GROUPS = [
   ['EARTH', [SAND, SOIL, ROCK, SNOW, ASH, BASALT]],
@@ -2760,7 +2760,7 @@ const GROUPS = [
 const PAINT_P = new Float32Array(NT).fill(0.5);
 PAINT_P[SEED] = 0.06; PAINT_P[FISH] = 0.02; PAINT_P[BEE] = 0.02; PAINT_P[EMBER] = 0.3; PAINT_P[CLOUD] = 1;
 for (let t = 0; t < NT; t++) if (CAT[t] === C_STATIC) PAINT_P[t] = 1;
-let tool = 'paint', el = SAND, size = 6, fillBox = false, stampIdx = 0;
+let tool = '그리기', el = SAND, size = 6, fillBox = false, stampIdx = 0;
 const pt = { x: 0, y: 0, lx: 0, ly: 0, sx: 0, sy: 0, down: false, btn: 0, id: -1, inside: false, shift: false };
 function forDisk(fx0, fy0, sz, fn) {
   if (sz <= 1) { const x = Math.floor(fx0), y = Math.floor(fy0); if (inb(x, y)) fn(x, y, y * W + x); return; }
@@ -2781,9 +2781,9 @@ function paintCell(i, e, p) {
   else if (t === 0 || (CAT[t] === C_GAS && t !== e)) { spawn(i, e); touch(i); }
 }
 function touch(i) { edit[i] = edit[i] === 255 ? 1 : edit[i] + 1; }
-function effTool() { return pt.btn === 2 ? 'erase' : pt.btn === 1 ? 'pan' : tool; }
+function effTool() { return pt.btn === 2 ? '지우기' : pt.btn === 1 ? 'pan' : tool; }
 function brushAt(fx0, fy0) {
-  const erase = effTool() === 'erase', e = erase ? 0 : el, p = erase ? 1 : PAINT_P[el];
+  const erase = effTool() === '지우기', e = erase ? 0 : el, p = erase ? 1 : PAINT_P[el];
   forDisk(fx0, fy0, size, (x, y, i) => paintCell(i, e, p));
 }
 function strokeSeg(x0, y0, x1, y1, fn) {
@@ -2853,7 +2853,7 @@ screenEl.addEventListener('pointerdown', e => {
   const t = effTool();
   if (t !== 'pan') world.edits = (world.edits | 0) + 1;
   if (t === 'pan') Object.assign(panSt, { sx: e.clientX, sy: e.clientY, cx: camX, cy: camY });
-  else if (t === 'paint' || t === 'erase') brushAt(x, y);
+  else if (t === '그리기' || t === '지우기') brushAt(x, y);
   else if (t === 'gen') placeGen(x, y);
   else if (t === 'stamp') { stampAt(STAMP_LIST[stampIdx], Math.floor(x), Math.floor(y), stampScale(), false); Sfx.blip(520); }
   else if (t === 'bomb') explode(Math.floor(x), Math.floor(y), 3 + Math.round(size * 0.45));
@@ -2882,7 +2882,7 @@ screenEl.addEventListener('pointermove', e => {
   pt.inside = true; pt.shift = e.shiftKey;
   if (pt.down) {
     const t = effTool();
-    if (t === 'paint' || t === 'erase') strokeSeg(pt.x, pt.y, x, y, (a, b) => brushAt(a, b));
+    if (t === '그리기' || t === '지우기') strokeSeg(pt.x, pt.y, x, y, (a, b) => brushAt(a, b));
     else if (t === 'push') fling(pt.x, pt.y, x, y);
     dirty = true;
   }
@@ -2924,14 +2924,14 @@ function drawUI() {
   if (!pt.inside && !pt.down) { uctx.putImageData(uimg, 0, 0); return; }
   const t = effTool();
   if (t === 'pan' || gest) { uctx.putImageData(uimg, 0, 0); return; }
-  const base = t === 'erase' ? [255, 110, 90] : BASE[el][0];
+  const base = t === '지우기' ? [255, 110, 90] : BASE[el][0];
   const ghost = pkA(base[0], base[1], base[2], 150);
-  const ring = t === 'erase' || t === 'bomb' ? pkA(255, 110, 90, 220) : pkA(255, 255, 255, 190);
+  const ring = t === '지우기' || t === 'bomb' ? pkA(255, 110, 90, 220) : pkA(255, 255, 255, 190);
   const mark = (i, c) => {
     const gy = (i / W) | 0, vx = i - gy * W - offX, vy = gy - offY;
     if (vx >= 0 && vy >= 0 && vx < VW && vy < VH) ui32[vy * VW + vx] = c;
   };
-  if (t === 'paint' || t === 'erase' || t === 'push' || t === 'bomb') {
+  if (t === '그리기' || t === '지우기' || t === 'push' || t === 'bomb') {
     const sz = t === 'bomb' ? (3 + Math.round(size * 0.45)) * 2 + 1 : size;
     const cells = new Set();
     forDisk(pt.x, pt.y, sz, (x, y, i) => cells.add(i));
@@ -2993,10 +2993,10 @@ function syncUI() {
   let html = '';
   if (tool === 'box') html = '<button class="btn' + (fillBox ? ' on' : '') + '" id="fillBtn" aria-pressed="' + fillBox + '">FILL</button>';
   else if (tool === 'stamp') html = STAMP_LIST.map((s, k) => '<button class="btn' + (k === stampIdx ? ' on' : '') + '" data-stamp="' + k + '">' + s + '</button>').join('');
-  else if (tool === 'gen') html = '<div class="note">EMITS ' + LABEL[el] + '. PICK AN ELEMENT, THEN CLICK.</div>';
-  else if (tool === 'bomb') html = '<div class="note">SIZE SETS THE BLAST RADIUS.</div>';
-  else if (tool === 'push') html = '<div class="note">DRAG FAST THROUGH SAND OR WATER.</div>';
-  else if (tool === 'pan') html = '<div class="note">DRAG TO LOOK AROUND. - AND + CHANGE THE SCALE.</div>';
+  else if (tool === 'gen') html = '<div class="note">' + LABEL[el] + ' 을(를) 쏟아냅니다. 원소를 고른 뒤 클릭하세요.</div>';
+  else if (tool === 'bomb') html = '<div class="note">크기가 폭발 반경을 정합니다.</div>';
+  else if (tool === 'push') html = '<div class="note">모래나 물 사이를 빠르게 드래그하세요.</div>';
+  else if (tool === 'pan') html = '<div class="note">드래그해서 둘러보세요. - 와 + 로 배율을 바꿉니다.</div>';
   ctxEl.innerHTML = html;
   screenEl.classList.toggle('panning', tool === 'pan');
   sizeEl.value = size; sizeOut.textContent = size;
@@ -3006,7 +3006,7 @@ toolsEl.addEventListener('click', e => { const b = e.target.closest('[data-tool]
 elsEl.addEventListener('click', e => {
   const b = e.target.closest('[data-el]'); if (!b) return;
   el = +b.dataset.el;
-  if (tool === 'erase' || tool === 'push' || tool === 'bomb') tool = 'paint';
+  if (tool === '지우기' || tool === 'push' || tool === 'bomb') tool = '그리기';
   Sfx.init(); Sfx.blip(620); syncUI();
 });
 ctxEl.addEventListener('click', e => {
@@ -3021,7 +3021,7 @@ const SPEEDS = [0.5, 1, 2, 4];
 let running = true, speedIdx = 1;
 function syncTop() {
   btnPlay.innerHTML = running ? ICON.pause : ICON.play;
-  btnPlay.setAttribute('aria-label', running ? 'Pause' : 'Play');
+  btnPlay.setAttribute('aria-label', running ? '일시정지' : 'Play');
   btnSpeed.textContent = (SPEEDS[speedIdx] === 0.5 ? '1/2' : SPEEDS[speedIdx]) + 'x';
   btnSound.innerHTML = Sfx.on ? ICON.snd : ICON.mute;
   btnSound.classList.toggle('on', Sfx.on);
@@ -3074,7 +3074,7 @@ window.addEventListener('keydown', e => {
   if (askEl.classList.contains('open')) { if (e.key === 'Escape') closeAsk(); return; }
   if (help.classList.contains('open')) { if (e.key === 'Escape' || e.key === 'h' || e.key === 'H' || e.key === '?') openHelp(false); return; }
   const k = e.key.toLowerCase();
-  const toolKey = { b: 'paint', e: 'erase', l: 'line', r: 'box', g: 'gen', t: 'stamp', f: 'push', x: 'bomb', p: 'pan' };
+  const toolKey = { b: '그리기', e: '지우기', l: 'line', r: 'box', g: 'gen', t: 'stamp', f: 'push', x: 'bomb', p: 'pan' };
   const step8 = Math.max(4, Math.round(VW / 10));
   if (k === ' ') { e.preventDefault(); running = !running; syncTop(); }
   else if (k === '.') { running = false; step(); dirty = true; syncTop(); }
@@ -3168,7 +3168,7 @@ function frame(now) {
   }
   if (pt.down) {
     const t = effTool();
-    if (t === 'paint' || t === 'erase') { brushAt(pt.x, pt.y); dirty = true; }
+    if (t === '그리기' || t === '지우기') { brushAt(pt.x, pt.y); dirty = true; }
     else if (t === 'line' || t === 'box') uiDirty = true;
   }
   if (stepped || dirty) { render(); dirty = false; fpsN++; }
