@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Last Lamp — a Warding of the Hollow</title>
+<title>마지막 등불 — 공허의 수호</title>
 <style>
   :root{
     --bg0:#080614; --bg1:#0d0a20;
@@ -222,17 +222,17 @@
     <div class="brand">
       <svg class="lamp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6c1 2.8 2.7 4.5 2.7 6.9a2.7 2.7 0 1 1-5.4 0C9.3 6.1 11 4.4 12 1.6Z" fill="currentColor"/><path d="M8.2 12.4h7.6l-.9 2.7H9.1l-.9-2.7Z" fill="currentColor"/><path d="M7.6 16h8.8l1.1 3.6a1.3 1.3 0 0 1-1.3 1.5H7.8a1.3 1.3 0 0 1-1.3-1.5L7.6 16Z" fill="currentColor"/></svg>
       <div>
-        <h1>THE LAST LAMP</h1>
-        <p class="tagline">A warding of the Hollow</p>
+        <h1>마지막 등불</h1>
+        <p class="tagline">공허의 수호</p>
       </div>
     </div>
     <div class="stats">
-      <div class="lumen" title="Lumen — the currency of the ward">
+      <div class="lumen" title="루멘 — 수호의 화폐">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.4" fill="currentColor"/><circle cx="10.6" cy="10.4" r="2.2" fill="#0b0817" opacity=".38"/></svg>
         <span class="v" id="statLumen">0</span>
       </div>
-      <div class="lightwrap" id="lightWrap" title="Lamp-light remaining">
-        <span class="lampLbl">Lamp-light</span>
+      <div class="lightwrap" id="lightWrap" title="남은 등불빛">
+        <span class="lampLbl">등불빛</span>
         <div class="lightbar"><div class="fill" id="lightFill"></div></div>
       </div>
       <div class="wavepill" title="웨이브 진행도"><span id="statWave">Wave —</span></div>
@@ -241,18 +241,18 @@
       <button class="ctl-btn" id="btnPause" aria-label="일시정지" title="일시정지 (P)"></button>
       <button class="ctl-btn" id="btnSpeed" aria-label="속도" title="속도 전환 (F)"></button>
       <button class="ctl-btn" id="btnMute" aria-label="소리" title="소리"></button>
-      <button class="ctl-btn" id="btnRestart" aria-label="New garden" title="Start a new vigil"></button>
+      <button class="ctl-btn" id="btnRestart" aria-label="새 정원" title="새 철야 시작"></button>
     </div>
   </header>
 
   <main id="main">
     <section id="stage">
-      <canvas id="game" aria-label="Vesper Garden — the vein"></canvas>
+      <canvas id="game" aria-label="베스퍼 정원 — 맥"></canvas>
       <div id="toasts"></div>
-      <div id="hint">1–5 select a lantern &nbsp;·&nbsp; click a tile to place &nbsp;·&nbsp; click a lantern to manage &nbsp;·&nbsp; space begins the wave &nbsp;·&nbsp; F speed &nbsp;·&nbsp; P pause</div>
+      <div id="hint">1–5 등불 선택 · 타일 클릭으로 배치 · 등불 클릭으로 관리 · Space 웨이브 시작 · F 속도 · P 일시정지</div>
       <div id="pauseVeil"><span class="veil-txt">일시정지됨</span></div>
     </section>
-    <aside id="panel" aria-label="Build and manage lanterns"></aside>
+    <aside id="panel" aria-label="등불 건설 및 관리"></aside>
   </main>
 </div>
 
@@ -335,8 +335,8 @@ const COLS = 20, ROWS = 13;
 const TOTAL_WAVES = 25;
 
 const TOWERS = [
-  { id:'quill', name:'Lumen Quill', icon:'quill', cost:70, color:'#b8f0c0', hotkey:'1', kind:'pierce',
-    desc:'A feather that still remembers how to write. Rapid shots that pierce the tide.',
+  { id:'quill', name:'루멘 깃펜', icon:'quill', cost:70, color:'#b8f0c0', hotkey:'1', kind:'pierce',
+    desc:'아직 쓰는 법을 기억하는 깃털. 물결을 꿰뚫는 속사.',
     tiers:[
       {dmg:15, rof:2.2, range:2.7, pierce:2},
       {dmg:24, rof:2.4, range:2.8, pierce:3},
@@ -344,8 +344,8 @@ const TOWERS = [
       {dmg:56, rof:2.8, range:3.1, pierce:5},
       {dmg:84, rof:3.0, range:3.3, pierce:7} ],
     ups:[60,95,140,190] },
-  { id:'chime', name:'The Chime', icon:'chime', cost:85, color:'#6ee7ff', hotkey:'2', kind:'pulse',
-    desc:'A bell that once counted the Garden’s hours. Its pulses chill and slow the Hollow.',
+  { id:'chime', name:'차임', icon:'chime', cost:85, color:'#6ee7ff', hotkey:'2', kind:'pulse',
+    desc:'한때 정원의 시각을 세던 종. 펄스가 공허를 얼리고 둔화시킵니다.',
     tiers:[
       {every:2.4, dmg:12, radius:2.3, slow:0.25, slowDur:1.1},
       {every:2.3, dmg:20, radius:2.5, slow:0.30, slowDur:1.2},
@@ -353,8 +353,8 @@ const TOWERS = [
       {every:2.0, dmg:48, radius:2.9, slow:0.40, slowDur:1.5},
       {every:1.8, dmg:70, radius:3.1, slow:0.45, slowDur:1.7} ],
     ups:[75,120,180,240] },
-  { id:'inkflare', name:'The Inkflare', icon:'inkflare', cost:100, color:'#ff6ee7', hotkey:'3', kind:'arc',
-    desc:'An urn of black ink that holds its own weather. Lobbed blossoms burst and slow.',
+  { id:'inkflare', name:'잉크플레어', icon:'inkflare', cost:100, color:'#ff6ee7', hotkey:'3', kind:'arc',
+    desc:'제 날씨를 품은 검은 잉크 항아리. 던진 꽃송이가 터지며 둔화시킵니다.',
     tiers:[
       {every:2.3, dmg:20,  splash:1.25, range:3.4, slow:0.30, slowDur:1.3},
       {every:2.2, dmg:33,  splash:1.45, range:3.6, slow:0.33, slowDur:1.4},
@@ -362,8 +362,8 @@ const TOWERS = [
       {every:2.0, dmg:78,  splash:1.9,  range:4.0, slow:0.40, slowDur:1.6},
       {every:1.9, dmg:118, splash:2.2,  range:4.2, slow:0.45, slowDur:1.8} ],
     ups:[90,140,205,280] },
-  { id:'moth', name:'The Moth-Light', icon:'moth', cost:90, color:'#ff9e57', hotkey:'4', kind:'drone',
-    desc:'A nest for a moth whose wings carry a little sun. It chases whatever moves.',
+  { id:'moth', name:'나방불', icon:'moth', cost:90, color:'#ff9e57', hotkey:'4', kind:'drone',
+    desc:'날개에 작은 해를 실은 나방의 둥지. 움직이는 것은 무엇이든 쫓습니다.',
     tiers:[
       {dmg:7,  tick:0.40, range:3.1, speed:3.1, moths:1},
       {dmg:12, tick:0.38, range:3.2, speed:3.5, moths:1},
@@ -371,8 +371,8 @@ const TOWERS = [
       {dmg:27, tick:0.32, range:3.6, speed:4.3, moths:2},
       {dmg:40, tick:0.28, range:3.8, speed:4.7, moths:3} ],
     ups:[85,135,200,275] },
-  { id:'sundial', name:'The Sundial', icon:'sundial', cost:130, color:'#ffd166', hotkey:'5', kind:'beam',
-    desc:'A clockwork measure of a never-ending day. It sweeps the light across the vein.',
+  { id:'sundial', name:'해시계', icon:'sundial', cost:130, color:'#ffd166', hotkey:'5', kind:'beam',
+    desc:'끝없는 낮을 재는 태엽 장치. 빛을 맥 위로 쓸어 갑니다.',
     tiers:[
       {dps:16, width:30, speed:85,  range:3.3},
       {dps:26, width:33, speed:90,  range:3.5},
@@ -384,12 +384,12 @@ const TOWERS = [
 const TOWER_BY_ID = Object.fromEntries(TOWERS.map(t => [t.id, t]));
 
 const ENEMIES = {
-  span:    { name:'Gloomspan',   hp:52,  speed:1.05, dmg:1, reward:6,  r:0.30, color:'#a892ff', kind:'blob',  desc:'Soft-bodied, dim-eyed. The first to fall.' },
-  skirr:   { name:'Skirr',       hp:30,  speed:2.15, dmg:1, reward:5,  r:0.24, color:'#6ee7ff', kind:'dart',  desc:'Quick as a loose stitch of time.' },
-  hulk:    { name:'Bloom-Hulk',  hp:230, speed:0.55, dmg:3, reward:12, r:0.42, color:'#ff8c6b', kind:'spiky', desc:'A thorned mass. Slow. Becomes a nuisance.' },
-  wisp:    { name:'Whisperwing', hp:42,  speed:1.75, dmg:1, reward:7,  r:0.28, color:'#e8b6ff', kind:'wisp', ward:true, desc:'Shrouded. The chimes cannot hold it.' },
-  acolyte: { name:'Hollow Acolyte', hp:78, speed:1.0,  dmg:1, reward:12, r:0.30, color:'#7dffc9', kind:'shade', healer:9, desc:'A keeper of the dark. He mended his own.' },
-  boss:    { name:'Hollow-Lord', hp:950, speed:0.50, dmg:10, reward:90, r:0.58, color:'#ff5d7e', kind:'boss', ward:true, boss:true, desc:'The trim of the tide. He is warded, and he is patient.' }
+  span:    { name:'Gloomspan',   hp:52,  speed:1.05, dmg:1, reward:6,  r:0.30, color:'#a892ff', kind:'blob',  desc:'말랑한 몸, 흐릿한 눈. 가장 먼저 쓰러진다.' },
+  skirr:   { name:'Skirr',       hp:30,  speed:2.15, dmg:1, reward:5,  r:0.24, color:'#6ee7ff', kind:'dart',  desc:'풀린 시간의 올처럼 빠르다.' },
+  hulk:    { name:'Bloom-Hulk',  hp:230, speed:0.55, dmg:3, reward:12, r:0.42, color:'#ff8c6b', kind:'spiky', desc:'가시 돋은 덩어리. 느리다. 골칫거리가 된다.' },
+  wisp:    { name:'Whisperwing', hp:42,  speed:1.75, dmg:1, reward:7,  r:0.28, color:'#e8b6ff', kind:'wisp', ward:true, desc:'수의를 둘렀다. 차임이 붙잡지 못한다.' },
+  acolyte: { name:'공허의 복사', hp:78, speed:1.0,  dmg:1, reward:12, r:0.30, color:'#7dffc9', kind:'shade', healer:9, desc:'어둠의 지킴이. 스스로를 꿰맸다.' },
+  boss:    { name:'Hollow-Lord', hp:950, speed:0.50, dmg:10, reward:90, r:0.58, color:'#ff5d7e', kind:'boss', ward:true, boss:true, desc:'물결의 가장자리. 수호를 받았고, 인내심이 강하다.' }
 };
 const POINT_COST = { span:1, skirr:1.1, hulk:3.6, wisp:1.7, acolyte:2.7, boss:0 };
 
@@ -658,7 +658,7 @@ function spawnEnemy(spec){
   const p0 = pathPos(G.path, 0);
   e.px = view.ox + p0.x * view.cell; e.py = view.oy + p0.y * view.cell; e.ang = p0.ang;
   G.enemies.push(e);
-  if (e.boss) toast('A Hollow-Lord approaches — bold lanterns!', 'boss');
+  if (e.boss) toast('공허의 군주가 다가옵니다 — 대담한 등불이여!', 'boss');
 }
 function damageEnemy(e, amt){
   if (e.dead || !e.alive) return;
@@ -675,7 +675,7 @@ function killEnemy(e){
   spawnBurst(e.px, e.py, e.def.color, e.boss ? 26 : 7, e.boss ? 4.2 : 2.1);
   if (e.boss){
     G.shake = Math.max(G.shake, 9);
-    toast('The Hollow-Lord falls!', 'boss');
+    toast('공허의 군주가 쓰러진다!', 'boss');
     Sfx.boss();
     spawnRing(e.px, e.py, 2.2 * view.cell, '#ff5d7e', 0.55);
   } else Sfx.kill();
@@ -725,7 +725,7 @@ function tryPlace(cx, cy, id){
 function upgradeTower(t){
   if (!t || t.tier >= 5) return;
   const cost = t.def.ups[t.tier - 1];
-  if (G.lumen < cost){ toast('Not enough Lumen to upgrade.', 'warn'); return; }
+  if (G.lumen < cost){ toast('업그레이드할 루멘이 부족합니다.', 'warn'); return; }
   G.lumen -= cost;
   t.tier++; t.invested += cost;
   G.upgrades++;
@@ -1656,7 +1656,7 @@ function renderPanel(){
           ${maxed
             ? '<button class="btn-sm" disabled>Fully grown</button>'
             : `<button class="btn-sm" data-action="upgrade" data-id="${sel.id}">Grow · ${cost}</button>`}
-          <button class="btn-sm ghost" data-action="sell" data-id="${sel.id}" title="Sell lantern">Sell</button>
+          <button class="btn-sm ghost" data-action="sell" data-id="${sel.id}" title="등불 판매">Sell</button>
         </div>
       </div>`;
   }
@@ -1677,9 +1677,9 @@ function renderPanel(){
           }).join('')}
         </div>`;
     } else if (G.towers.length){
-      quickHtml = `<div class="sec-title">Between the waves</div><div class="empty">Every lantern is fully grown. The tide will not wait.</div>`;
+      quickHtml = `<div class="sec-title">웨이브 사이</div><div class="empty">모든 등불이 완전히 자랐습니다. 물결은 기다려 주지 않습니다.</div>`;
     } else {
-      quickHtml = `<div class="empty">No lanterns yet. Place one along the vein — the Hollow is already tasting the light.</div>`;
+      quickHtml = `<div class="empty">아직 등불이 없습니다. 맥을 따라 하나 놓으세요. 공허는 벌써 빛을 맛보고 있습니다.</div>`;
     }
   }
 
@@ -1692,8 +1692,8 @@ function renderPanel(){
       ? `<button class="btn-begin" disabled>Wave ${G.wave} underway</button>
          <div class="wp"><div class="fill" style="width:${Math.round(progress*100)}%"></div></div>
          <div class="wavesub">${countLeft} remaining</div>`
-      : `<button class="btn-begin${boss ? ' boss' : ''}" data-action="start-wave">${boss ? 'Face the Hollow-Lord' : 'Begin Wave ' + G.nextWave}</button>
-         <div class="wavesub">${boss ? 'A Hollow-Lord approaches — hold the vein.' : 'Wave ' + G.nextWave + ' of ' + TOTAL_WAVES + ' · ' + G.lumen + ' Lumen to spend'}</div>`}
+      : `<button class="btn-begin${boss ? ' boss' : ''}" data-action="start-wave">${boss ? '공허의 군주와 대면' : 'Begin Wave ' + G.nextWave}</button>
+         <div class="wavesub">${boss ? '공허의 군주가 다가옵니다 — 맥을 지켜라.' : 'Wave ' + G.nextWave + ' of ' + TOTAL_WAVES + ' · ' + G.lumen + ' Lumen to spend'}</div>`}
     <div class="sec-title">Lanterns <span style="letter-spacing:.02em;text-transform:none;font-weight:600;color:var(--dim)">— click to choose, then a tile</span></div>
     <div class="build-list">${cards}</div>
     ${selHtml}
@@ -1744,7 +1744,7 @@ function showIntro(){
     <p class="lore">You are the <strong>Warden of the Last Lamp</strong>, the slightest keeper of that fire. Plant the five kinds of lanterns along the vein and hold the dark at bay — until the Accord mends.</p>
     <p class="lore"><span class="small">Twenty-five waves. Five towers, grown to five tiers. The vein, the enemies and the waves are all drawn fresh each vigil — no two gardens alike.</span></p>
     <button class="btn-primary" data-overlay="begin">Tend the Lanterns</button>
-    <div class="meta">${G.best ? 'Best vigil — wave ' + G.best + ' of ' + TOTAL_WAVES : 'No vigil has been kept before you'}</div>`;
+    <div class="meta">${G.best ? 'Best vigil — wave ' + G.best + ' of ' + TOTAL_WAVES : '아직 지켜진 철야가 없습니다'}</div>`;
   overlayCard.querySelector('[data-overlay="begin"]').addEventListener('click', () => {
     Sfx.init(); Sfx.place();
     overlay.hidden = true;
@@ -1940,7 +1940,7 @@ $('#btnRestart').addEventListener('click', () => {
   newGame('between');
   overlay.hidden = true;
   renderPanel(); refreshHUD();
-  toast('A fresh garden — new vein, new tide', 'clear');
+  toast('새 정원 — 새 맥, 새 물결', 'clear');
 });
 $('#pauseVeil').addEventListener('click', togglePause);
 $('#hint').style.display = 'block';

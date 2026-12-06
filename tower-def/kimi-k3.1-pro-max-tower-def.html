@@ -465,7 +465,7 @@
     <div class="brand">
       <div class="brand-seal" aria-hidden="true">M/M</div>
       <div class="brand-copy">
-        <div class="brand-kicker">Bureau of Unwritten Wonders</div>
+        <div class="brand-kicker">쓰이지 않은 경이의 국</div>
         <h1>The Ministry of <em>Maybe</em></h1>
       </div>
     </div>
@@ -476,8 +476,8 @@
       <div class="stat"><span class="stat-label">Draft</span><span class="stat-value" id="waveValue">01 / 24</span></div>
     </div>
 
-    <nav class="header-actions" aria-label="Game options">
-      <button class="icon-button" id="archiveButton" title="Open the Ministry archive"><span class="button-icon">§</span><span class="button-text">Archive</span></button>
+    <nav class="header-actions" aria-label="게임 옵션">
+      <button class="icon-button" id="archiveButton" title="부처 기록 보관소 열기"><span class="button-icon">§</span><span class="button-text">Archive</span></button>
       <button class="icon-button" id="soundButton" title="소리 전환" aria-pressed="false"><span class="button-icon" id="soundIcon">◌</span><span class="button-text" id="soundText">소리 꺼짐</span></button>
       <button class="icon-button" id="newAtlasButton" title="새 무작위 지도책 생성"><span class="button-icon">↻</span><span class="button-text">새 지도책</span></button>
     </nav>
@@ -489,48 +489,48 @@
         <div class="atlas-id">
           <span class="tiny-sigil" aria-hidden="true">⌁</span>
           <div>
-            <div class="atlas-name" id="atlasName">The Uncertain Traverse</div>
-            <div class="atlas-meta" id="atlasMeta">Atlas MM-0000 · Survey in progress</div>
+            <div class="atlas-name" id="atlasName">불확실한 횡단</div>
+            <div class="atlas-meta" id="atlasMeta">아틀라스 MM-0000 · 측량 진행 중</div>
           </div>
         </div>
         <div class="map-controls">
-          <button class="small-button" id="pauseButton" disabled title="Pause or resume (Space)">일시정지</button>
-          <button class="small-button" id="speedButton" disabled title="Toggle game speed (F)">1배속</button>
+          <button class="small-button" id="pauseButton" disabled title="일시정지 또는 재개 (Space)">일시정지</button>
+          <button class="small-button" id="speedButton" disabled title="게임 속도 전환 (F)">1배속</button>
         </div>
       </div>
 
       <div class="canvas-wrap" id="canvasWrap">
-        <canvas id="gameCanvas" role="img" aria-label="A randomized winding track through the Infinite Atlas. Select an instrument, then tap or click open ground to build."></canvas>
-        <div class="canvas-caption" id="canvasCaption">Click open ground to build · Click an instrument to inspect</div>
-        <div class="wave-banner" id="waveBanner"><small id="bannerKicker">Draft 01</small><strong id="bannerTitle">A Small Omission</strong></div>
+        <canvas id="gameCanvas" role="img" aria-label="무한 아틀라스를 가로지르는 무작위 구불구불한 트랙. 기구를 고른 뒤 빈 땅을 탭하거나 클릭해 건설하세요."></canvas>
+        <div class="canvas-caption" id="canvasCaption">빈 땅 클릭으로 건설 · 기구 클릭으로 점검</div>
+        <div class="wave-banner" id="waveBanner"><small id="bannerKicker">초안 01</small><strong id="bannerTitle">작은 누락</strong></div>
         <div class="toast-stack" id="toastStack" role="status" aria-live="polite"></div>
 
         <div class="overlay" id="introOverlay">
           <div class="intro-card">
             <div class="intro-sigil" aria-hidden="true">✦</div>
-            <div class="eyebrow">Night keeper’s memorandum · 00:01</div>
-            <h2>Keep the door <em>unfinished.</em></h2>
-            <p>At the end of every unwritten sentence lives a Perhaps: the light of every future still possible. The Redactions have come to cross it out. You are the new Keeper of Margins. Make yourself useful.</p>
-            <div class="intro-features"><span>24 corrections</span><span>5 impossible instruments</span><span>A new atlas every night</span></div>
+            <div class="eyebrow">야간 관리인의 메모 · 00:01</div>
+            <h2>문을 지켜라 <em>unfinished.</em></h2>
+            <p>쓰이지 않은 모든 문장의 끝에는 ‘어쩌면’이 산다. 아직 가능한 모든 미래의 빛이다. 삭제자들이 그것을 지우러 왔다. 당신은 새 여백의 관리인이다. 쓸모 있게 굴어라.</p>
+            <div class="intro-features"><span>정정 24회</span><span>불가능한 기구 5종</span><span>밤마다 새 아틀라스</span></div>
             <button class="primary-button" id="startButton">야간 근무 시작</button><br>
-            <button class="text-button" id="introArchiveButton">Read the recovered memorandum</button>
+            <button class="text-button" id="introArchiveButton">복원된 메모 읽기</button>
           </div>
         </div>
 
         <div class="overlay hidden" id="endOverlay">
           <div class="end-card">
             <div class="intro-sigil" id="endSigil" aria-hidden="true">✦</div>
-            <div class="eyebrow" id="endKicker">Dawn memorandum</div>
-            <h2 id="endTitle">The door stays open.</h2>
-            <p id="endText">You did not write the ending. You kept the possibility alive.</p>
+            <div class="eyebrow" id="endKicker">새벽 메모</div>
+            <h2 id="endTitle">문은 열려 있다.</h2>
+            <p id="endText">당신은 결말을 쓰지 않았다. 가능성을 살려 두었다.</p>
             <div class="end-stats">
-              <div><strong id="endWave">24</strong><span>Drafts survived</span></div>
-              <div><strong id="endKills">0</strong><span>Redactions lifted</span></div>
+              <div><strong id="endWave">24</strong><span>살아남은 초안</span></div>
+              <div><strong id="endKills">0</strong><span>해제된 삭제</span></div>
               <div><strong id="endScore">0</strong><span>Commendation</span></div>
             </div>
             <div class="end-actions">
-              <button class="primary-button" id="newRunButton">Open a new atlas</button>
-              <button class="small-button" id="retryButton">Replay this atlas</button>
+              <button class="primary-button" id="newRunButton">새 아틀라스 열기</button>
+              <button class="small-button" id="retryButton">이 아틀라스 다시 하기</button>
             </div>
           </div>
         </div>
@@ -538,44 +538,44 @@
 
       <div class="mission-strip">
         <div class="next-wave">
-          <div class="eyebrow" id="nextKicker">Next correction · Draft 01</div>
-          <h2 id="nextTitle">A Small Omission</h2>
+          <div class="eyebrow" id="nextKicker">다음 정정 · 초안 01</div>
+          <h2 id="nextTitle">작은 누락</h2>
           <div class="enemy-preview" id="enemyPreview"></div>
         </div>
-        <button class="primary-button wave-button" id="waveButton" disabled>Unseal draft 01 <kbd>Space</kbd></button>
+        <button class="primary-button wave-button" id="waveButton" disabled>초안 01 봉인 해제 <kbd>Space</kbd></button>
       </div>
     </section>
 
     <aside class="side-panel">
       <section class="cabinet">
         <div class="section-heading">
-          <div><div class="eyebrow">Approved curios</div><h2>Instrument cabinet</h2></div>
-          <span class="phase-badge" id="phaseBadge">Awaiting keeper</span>
+          <div><div class="eyebrow">승인된 골동품</div><h2>기구 보관함</h2></div>
+          <span class="phase-badge" id="phaseBadge">관리인 대기 중</span>
         </div>
         <div class="tower-list" id="towerList"></div>
       </section>
 
-      <section class="inspector" id="inspector" aria-label="Instrument inspector"></section>
+      <section class="inspector" id="inspector" aria-label="기구 점검기"></section>
 
       <section class="dispatch">
-        <div class="eyebrow">Recovered marginalia <span class="note-number" id="noteNumber">№ 000</span></div>
-        <p id="fieldNote">“A Perhaps is not a promise. It is a door left ajar.”</p>
+        <div class="eyebrow">복원된 여백 메모 <span class="note-number" id="noteNumber">№ 000</span></div>
+        <p id="fieldNote">“‘어쩌면’은 약속이 아니다. 살짝 열어 둔 문이다.”</p>
       </section>
     </aside>
   </main>
 
   <footer class="footer">
-    <div class="keyboard-help"><span><kbd>1–5</kbd> Select instrument</span><span><kbd>Space</kbd> Wave / pause</span><span><kbd>F</kbd> 속도</span><span><kbd>Esc</kbd> 취소</span></div>
-    <div>Best shift: <span id="bestWave">Draft 00</span> · No network required</div>
+    <div class="keyboard-help"><span><kbd>1–5</kbd> 기구 선택</span><span><kbd>Space</kbd> 웨이브 / 일시정지</span><span><kbd>F</kbd> 속도</span><span><kbd>Esc</kbd> 취소</span></div>
+    <div>최고 근무: <span id="bestWave">초안 00</span> · 네트워크 불필요</div>
   </footer>
 
   <dialog id="archiveDialog" aria-labelledby="archiveTitle">
     <div class="dialog-header">
-      <div><div class="eyebrow">Restricted to night staff</div><h2 id="archiveTitle">The Ministry Archive</h2></div>
-      <button class="icon-button" id="closeArchiveButton" aria-label="Close archive">×</button>
+      <div><div class="eyebrow">야간 직원 전용</div><h2 id="archiveTitle">부처 기록 보관소</h2></div>
+      <button class="icon-button" id="closeArchiveButton" aria-label="보관소 닫기">×</button>
     </div>
     <div class="archive-tabs" role="tablist">
-      <button class="archive-tab active" data-tab="story" role="tab">The memorandum</button>
+      <button class="archive-tab active" data-tab="story" role="tab">메모</button>
       <button class="archive-tab" data-tab="instruments" role="tab">Instruments</button>
       <button class="archive-tab" data-tab="bestiary" role="tab">Bestiary</button>
     </div>
@@ -584,12 +584,12 @@
 
   <dialog id="confirmDialog" aria-labelledby="confirmTitle">
     <div class="confirm-body">
-      <div class="eyebrow">Request a fresh survey</div>
-      <h2 id="confirmTitle">Abandon this atlas?</h2>
-      <p>The current shift will be lost. A new track, a new sky, and the same small Perhaps will be issued to you.</p>
+      <div class="eyebrow">새 측량 요청</div>
+      <h2 id="confirmTitle">이 아틀라스를 포기할까요?</h2>
+      <p>현재 근무는 사라집니다. 새 트랙, 새 하늘, 그리고 같은 작은 ‘어쩌면’이 지급됩니다.</p>
       <div class="confirm-actions">
-        <button class="primary-button" id="confirmNewButton">Generate new atlas</button>
-        <button class="small-button" id="cancelNewButton">Stay here</button>
+        <button class="primary-button" id="confirmNewButton">새 아틀라스 생성</button>
+        <button class="small-button" id="cancelNewButton">여기 머물기</button>
       </div>
     </div>
   </dialog>
@@ -637,109 +637,109 @@
 
     const TOWERS = {
       needle: {
-        name: 'The Darning Needle', short: 'Darning Needle', role: '속사 · 단일 대상', color: '#efc77a', cost: 75,
-        lore: 'Sews loose seconds back into the world. The thread is spun from an appointment somebody once kept.',
+        name: '수선 바늘', short: '수선 바늘', role: '속사 · 단일 대상', color: '#efc77a', cost: 75,
+        lore: '흩어진 초들을 세상에 다시 꿰맵니다. 실은 누군가 지킨 약속으로 자았다.',
         levels: [
           { damage: 12, rate: 1.8, range: 145, projectileSpeed: 650, pierce: 0, pushback: 0 },
-          { name: 'Waxed Thread', cost: 55, desc: '+5 damage and a little more reach.', damage: 17, rate: 1.85, range: 153, projectileSpeed: 670, pierce: 0, pushback: 0 },
-          { name: 'Double Eye', cost: 85, desc: 'A second eye threads much faster.', damage: 18, rate: 2.4, range: 158, projectileSpeed: 700, pierce: 1, pushback: 0 },
-          { name: 'Stitch in Time', cost: 130, desc: 'Stitches nudge enemies back along the track.', damage: 25, rate: 2.5, range: 170, projectileSpeed: 730, pierce: 2, pushback: 4 },
-          { name: 'Never Unpicked', cost: 210, desc: 'Heavy stitches, superior piercing, stronger recoil.', damage: 38, rate: 2.8, range: 180, projectileSpeed: 780, pierce: 4, pushback: 8 }
+          { name: '밀랍 실', cost: 55, desc: '+5 피해와 약간 더 긴 사거리.', damage: 17, rate: 1.85, range: 153, projectileSpeed: 670, pierce: 0, pushback: 0 },
+          { name: '이중 바늘귀', cost: 85, desc: '두 번째 바늘귀가 훨씬 빨리 꿴다.', damage: 18, rate: 2.4, range: 158, projectileSpeed: 700, pierce: 1, pushback: 0 },
+          { name: '제때의 한 땀', cost: 130, desc: '땀이 적을 트랙 뒤로 밀어냅니다.', damage: 25, rate: 2.5, range: 170, projectileSpeed: 730, pierce: 2, pushback: 4 },
+          { name: '풀리지 않는 땀', cost: 210, desc: '묵직한 땀, 뛰어난 관통, 더 강한 반동.', damage: 38, rate: 2.8, range: 180, projectileSpeed: 780, pierce: 4, pushback: 8 }
         ]
       },
       choir: {
-        name: 'Choir in a Jar', short: 'Choir in a Jar', role: 'Chain · multi-target', color: '#8bd8c7', cost: 115,
-        lore: 'Three voices caught before they could become regrets. On Thursdays, they harmonize in lightning.',
+        name: '병 속의 합창단', short: '병 속의 합창단', role: '연쇄 · 다중 대상', color: '#8bd8c7', cost: 115,
+        lore: '후회가 되기 전에 붙잡힌 목소리 셋. 목요일엔 번개로 화음을 낸다.',
         levels: [
           { damage: 16, rate: .9, range: 138, chain: 2, chainRange: 90, pierce: 0 },
-          { name: 'Open Rehearsal', cost: 75, desc: '+6 damage and a slightly larger auditorium.', damage: 22, rate: .92, range: 146, chain: 2, chainRange: 95, pierce: 0 },
-          { name: 'Third Harmony', cost: 110, desc: 'Adds a third chain target and improves tempo.', damage: 24, rate: 1.02, range: 155, chain: 3, chainRange: 100, pierce: 1 },
-          { name: 'Impossible Chord', cost: 165, desc: 'Four targets, louder arcs, less armor resistance.', damage: 33, rate: 1.08, range: 164, chain: 4, chainRange: 110, pierce: 2 },
-          { name: 'The Hush Broken', cost: 260, desc: 'Five-voice lightning at a triumphant tempo.', damage: 45, rate: 1.18, range: 175, chain: 5, chainRange: 122, pierce: 3 }
+          { name: '공개 리허설', cost: 75, desc: '+6 피해와 조금 더 넓은 객석.', damage: 22, rate: .92, range: 146, chain: 2, chainRange: 95, pierce: 0 },
+          { name: '3중 화음', cost: 110, desc: '연쇄 대상 하나를 더하고 템포를 개선합니다.', damage: 24, rate: 1.02, range: 155, chain: 3, chainRange: 100, pierce: 1 },
+          { name: '불가능한 화음', cost: 165, desc: '대상 넷, 더 큰 호, 더 낮은 방어 저항.', damage: 33, rate: 1.08, range: 164, chain: 4, chainRange: 110, pierce: 2 },
+          { name: '깨진 침묵', cost: 260, desc: '승리의 템포로 울리는 5성 번개.', damage: 45, rate: 1.18, range: 175, chain: 5, chainRange: 122, pierce: 3 }
         ]
       },
       earl: {
-        name: 'Earl Grey Howitzer', short: 'Earl Grey', role: 'Splash · lingering burn', color: '#f18e83', cost: 135,
-        lore: 'A regimental teapot, steeped in the Old Country. Its bergamot shells leave a warm aftertaste.',
+        name: '얼그레이 곡사포', short: '얼그레이', role: '범위 · 잔류 화상', color: '#f18e83', cost: 135,
+        lore: '구대륙에서 우려낸 연대 찻주전자. 베르가못 포탄은 따뜻한 뒷맛을 남긴다.',
         levels: [
           { damage: 30, rate: .55, range: 175, splash: 60, projectileSpeed: 340, burn: 0, burnDuration: 0, pierce: 0 },
-          { name: 'A Stronger Brew', cost: 90, desc: '+12 splash damage and a wider blast.', damage: 42, rate: .56, range: 180, splash: 66, projectileSpeed: 350, burn: 0, burnDuration: 0, pierce: 0 },
-          { name: 'Two Lumps', cost: 125, desc: 'Faster loading, longer range, larger cups.', damage: 45, rate: .65, range: 198, splash: 74, projectileSpeed: 370, burn: 0, burnDuration: 0, pierce: 1 },
-          { name: 'Bergamot Burn', cost: 190, desc: 'Hits ignite enemies for 8 damage per second.', damage: 59, rate: .67, range: 203, splash: 82, projectileSpeed: 385, burn: 8, burnDuration: 4, pierce: 2 },
-          { name: 'Tea Without End', cost: 295, desc: 'Enormous scalding blasts with a 15/s burn.', damage: 86, rate: .75, range: 215, splash: 96, projectileSpeed: 410, burn: 15, burnDuration: 4.5, pierce: 3 }
+          { name: '더 진한 차', cost: 90, desc: '+12 범위 피해와 더 넓은 폭발.', damage: 42, rate: .56, range: 180, splash: 66, projectileSpeed: 350, burn: 0, burnDuration: 0, pierce: 0 },
+          { name: '각설탕 두 개', cost: 125, desc: '더 빠른 장전, 더 긴 사거리, 더 큰 잔.', damage: 45, rate: .65, range: 198, splash: 74, projectileSpeed: 370, burn: 0, burnDuration: 0, pierce: 1 },
+          { name: '베르가못 화상', cost: 190, desc: '적중 시 적에게 초당 8 피해의 불을 붙입니다.', damage: 59, rate: .67, range: 203, splash: 82, projectileSpeed: 385, burn: 8, burnDuration: 4, pierce: 2 },
+          { name: '끝없는 차', cost: 295, desc: '초당 15 화상을 주는 거대한 뜨거운 폭발.', damage: 86, rate: .75, range: 215, splash: 96, projectileSpeed: 410, burn: 15, burnDuration: 4.5, pierce: 3 }
         ]
       },
       clock: {
-        name: 'The Procrastination Engine', short: 'Procrastinator', role: 'Area pulse · time slow', color: '#b8a5f4', cost: 105,
-        lore: 'Built by an inventor who refused to say goodbye. It slows time by offering it another cup of tea.',
+        name: '미루기 기관', short: 'Procrastinator', role: '범위 펄스 · 시간 둔화', color: '#b8a5f4', cost: 105,
+        lore: '작별 인사를 거부한 발명가가 만들었다. 차 한 잔을 더 권해 시간을 늦춘다.',
         levels: [
           { damage: 4, rate: .5, range: 126, slow: .75, slowDuration: 2, pushback: 0 },
-          { name: 'Five More Minutes', cost: 65, desc: 'Wider pulse; enemies move at 68% speed.', damage: 6, rate: .52, range: 140, slow: .68, slowDuration: 2.1, pushback: 0 },
-          { name: 'After Lunch', cost: 95, desc: 'Deeper 42% slow and more pulse damage.', damage: 9, rate: .56, range: 148, slow: .58, slowDuration: 2.3, pushback: 0 },
-          { name: 'Tomorrow, Probably', cost: 150, desc: 'Half-speed time with faster, wider pulses.', damage: 13, rate: .66, range: 163, slow: .5, slowDuration: 2.5, pushback: 0 },
-          { name: 'The Last Deadline', cost: 240, desc: '62% slow; every pulse ticks enemies backward.', damage: 19, rate: .76, range: 182, slow: .38, slowDuration: 2.7, pushback: 10 }
+          { name: '5분만 더', cost: 65, desc: 'Wider pulse; enemies move at 68% speed.', damage: 6, rate: .52, range: 140, slow: .68, slowDuration: 2.1, pushback: 0 },
+          { name: '점심 후에', cost: 95, desc: '더 깊은 42% 둔화와 더 큰 펄스 피해.', damage: 9, rate: .56, range: 148, slow: .58, slowDuration: 2.3, pushback: 0 },
+          { name: '아마도 내일', cost: 150, desc: '절반 속도의 시간과 더 빠르고 넓은 펄스.', damage: 13, rate: .66, range: 163, slow: .5, slowDuration: 2.5, pushback: 0 },
+          { name: '마지막 마감', cost: 240, desc: '62% slow; every pulse ticks enemies backward.', damage: 19, rate: .76, range: 182, slow: .38, slowDuration: 2.7, pushback: 10 }
         ]
       },
       abacus: {
-        name: 'The Magpie Abacus', short: 'Magpie Abacus', role: 'Support · haste & income', color: '#c2df78', cost: 125,
-        lore: 'Counts only fortunate accidents. Two magpies audit the books and hide the interesting ones.',
+        name: '까치 주판', short: '까치 주판', role: '지원 · 가속 & 수입', color: '#c2df78', cost: 125,
+        lore: '운 좋은 우연만 센다. 까치 두 마리가 장부를 감사하며 흥미로운 것은 숨긴다.',
         levels: [
           { range: 150, haste: .12, income: 12, interest: 0, damageBuff: 0 },
-          { name: 'Shiny Accounting', cost: 80, desc: '18% nearby haste and ✦18 after each draft.', range: 162, haste: .18, income: 18, interest: 0, damageBuff: 0 },
-          { name: 'Compound Curiosity', cost: 120, desc: '24% haste, ✦25 income, and 2% interest.', range: 174, haste: .24, income: 25, interest: .02, damageBuff: 0 },
-          { name: 'Off the Books', cost: 185, desc: '30% haste, ✦35 income, and 10% nearby damage.', range: 188, haste: .30, income: 35, interest: .02, damageBuff: .10 },
-          { name: 'The Fortunate Accident', cost: 300, desc: '38% haste, 20% damage, ✦50 and 4% interest.', range: 208, haste: .38, income: 50, interest: .04, damageBuff: .20 }
+          { name: '반짝이는 회계', cost: 80, desc: '18% nearby haste and ✦18 after each draft.', range: 162, haste: .18, income: 18, interest: 0, damageBuff: 0 },
+          { name: '복리 호기심', cost: 120, desc: '24% haste, ✦25 income, and 2% interest.', range: 174, haste: .24, income: 25, interest: .02, damageBuff: 0 },
+          { name: '장부 외', cost: 185, desc: '30% haste, ✦35 income, and 10% nearby damage.', range: 188, haste: .30, income: 35, interest: .02, damageBuff: .10 },
+          { name: '운 좋은 우연', cost: 300, desc: '38% haste, 20% damage, ✦50 and 4% interest.', range: 208, haste: .38, income: 50, interest: .04, damageBuff: .20 }
         ]
       }
     };
 
     const ENEMIES = {
       inklet: { name: 'Inklet', color: '#ef8a89', hp: 38, speed: 58, armor: 0, shield: 0, reward: 8, radius: 12, leak: 1, lore: 'A small spilled thought. Harmless alone; troublesome in a sentence.' },
-      comma: { name: 'Runaway Comma', color: '#f0bd75', hp: 28, speed: 108, armor: 0, shield: 0, reward: 7, radius: 10, leak: 1, lore: 'Always running on. Refuses to pause, even when somebody is bleeding ink.' },
-      palimpsest: { name: 'Palimpsest', color: '#b3a6e5', hp: 118, speed: 42, armor: 5, shield: 0, reward: 14, radius: 16, leak: 1, lore: 'Layer upon layer of scraped-out words. Its old meanings make excellent armor.' },
-      parenthesis: { name: 'Parenthesis', color: '#78c5d8', hp: 82, speed: 52, armor: 0, shield: 48, shieldRegen: 9, reward: 15, radius: 15, leak: 1, lore: 'Protects itself with an aside. Leave it alone and the brackets grow back.' },
-      ditto: { name: 'Ditto', color: '#d89bd4', hp: 76, speed: 61, armor: 0, shield: 0, reward: 12, radius: 14, leak: 1, split: true, lore: 'Once a good idea, copied so often it forgot its author. Splits when struck out.' },
-      hush: { name: 'The Hush', color: '#8294aa', hp: 155, speed: 45, armor: 2, shield: 0, reward: 18, radius: 17, leak: 1, silence: 128, lore: 'Carries a little pocket of nobody-speaking. Nearby instruments cannot fire.' },
-      asterisk: { name: 'Wild Asterisk', color: '#b6d879', hp: 110, speed: 50, armor: 0, shield: 0, reward: 17, radius: 14, leak: 1, heal: 10, healRange: 125, lore: 'Points to something elsewhere. In this case, the health of every nearby redaction.' },
-      redactor: { name: 'The Redactor', color: '#ff6f71', hp: 1120, speed: 29, armor: 5, shield: 160, shieldRegen: 5, reward: 150, radius: 28, leak: 5, slowResist: .6, boss: true, lore: 'Not a censor, but the fear that nothing made will matter. Its stamp reads NOT YET; its intention reads NEVER.' }
+      comma: { name: '폭주 쉼표', color: '#f0bd75', hp: 28, speed: 108, armor: 0, shield: 0, reward: 7, radius: 10, leak: 1, lore: '늘 이어 달린다. 누군가 잉크를 흘려도 멈추지 않는다.' },
+      palimpsest: { name: 'Palimpsest', color: '#b3a6e5', hp: 118, speed: 42, armor: 5, shield: 0, reward: 14, radius: 16, leak: 1, lore: '긁어낸 단어들이 겹겹이 쌓였다. 옛 의미가 훌륭한 방어구가 된다.' },
+      parenthesis: { name: 'Parenthesis', color: '#78c5d8', hp: 82, speed: 52, armor: 0, shield: 48, shieldRegen: 9, reward: 15, radius: 15, leak: 1, lore: '곁말로 스스로를 지킨다. 내버려 두면 괄호가 다시 자란다.' },
+      ditto: { name: 'Ditto', color: '#d89bd4', hp: 76, speed: 61, armor: 0, shield: 0, reward: 12, radius: 14, leak: 1, split: true, lore: '한때 좋은 생각이었으나 너무 자주 복사되어 작가를 잊었다. 지우면 갈라진다.' },
+      hush: { name: '고요', color: '#8294aa', hp: 155, speed: 45, armor: 2, shield: 0, reward: 18, radius: 17, leak: 1, silence: 128, lore: '아무도 말하지 않는 작은 주머니를 지닌다. 근처 기구는 발사할 수 없다.' },
+      asterisk: { name: '야생 별표', color: '#b6d879', hp: 110, speed: 50, armor: 0, shield: 0, reward: 17, radius: 14, leak: 1, heal: 10, healRange: 125, lore: '다른 곳을 가리킨다. 이 경우엔 근처 모든 삭제체의 체력을.' },
+      redactor: { name: '삭제자', color: '#ff6f71', hp: 1120, speed: 29, armor: 5, shield: 160, shieldRegen: 5, reward: 150, radius: 28, leak: 5, slowResist: .6, boss: true, lore: 'Not a censor, but the fear that nothing made will matter. Its stamp reads NOT YET; its intention reads NEVER.' }
     };
 
     const g = (type, count, gap = .8, delay = 0, hpMult = 1) => ({ type, count, gap, delay, hpMult });
     const WAVES = [
-      { title: 'A Small Omission', groups: [g('inklet', 8, 1.0)], flavor: 'The first errors arrive softly, as if apologizing.' },
-      { title: 'Run-on Sentences', groups: [g('inklet', 9, .8), g('comma', 5, .65, 4)], flavor: 'Commas are just doors that refuse to close.' },
-      { title: 'Old Words, New Teeth', groups: [g('inklet', 8, .65), g('palimpsest', 4, 1.4, 2)], flavor: 'Scraped parchment remembers every hand that wounded it.' },
-      { title: 'Copy of a Copy', groups: [g('ditto', 7, 1.0), g('comma', 7, .55, 3)], flavor: 'The Ditto was copied until it forgot its author.' },
-      { title: 'An Aside with Teeth', groups: [g('parenthesis', 6, 1.1), g('inklet', 10, .48, 2)], flavor: 'Never trust an aside that closes behind you.' },
-      { title: 'The Hushing', groups: [g('hush', 4, 1.8), g('comma', 10, .48, 1), g('inklet', 6, .7, 7)], flavor: 'The instruments do not fear the dark. They fear the quiet.' },
-      { title: 'Annotations in the Dark', groups: [g('asterisk', 3, 2.0), g('palimpsest', 6, 1.1), g('inklet', 8, .45, 4)], flavor: 'Every asterisk promises an explanation elsewhere.' },
-      { title: 'NOT YET', groups: [g('redactor', 1, 1, 2), g('inklet', 8, .7, 1), g('comma', 5, .55, 9)], flavor: 'Its stamp reads NOT YET. We mistook it for NEVER.' },
-      { title: 'Loose Leaves', groups: [g('comma', 16, .4), g('ditto', 8, .85, 3)], flavor: 'The atlas sheds pages when it is nervous.' },
-      { title: 'Heavy Reading', groups: [g('palimpsest', 11, .8), g('parenthesis', 5, 1.0, 2), g('asterisk', 2, 2.2, 6)], flavor: 'Some sentences are heavy because of what they leave out.' },
-      { title: 'A Quiet Erasure', groups: [g('hush', 6, 1.35), g('parenthesis', 11, .65, 2)], flavor: 'In the silence, the Keeper hears a pencil being sharpened.' },
-      { title: 'The Margin Crowds', groups: [g('inklet', 20, .32), g('comma', 12, .4, 3), g('ditto', 6, .9, 7), g('asterisk', 2, 2, 10)], flavor: 'There is room here. There has always been room here.' },
-      { title: 'Second Thoughts', groups: [g('parenthesis', 10, .7), g('hush', 6, 1.1, 1), g('palimpsest', 8, .8, 4)], flavor: 'A second thought is not always kinder than the first.' },
-      { title: 'Unkind Cuts', groups: [g('comma', 24, .3), g('palimpsest', 8, .75, 3), g('asterisk', 3, 1.7, 6)], flavor: 'The scissors were invented before the apology.' },
-      { title: 'Everything, Twice', groups: [g('ditto', 14, .6), g('parenthesis', 8, .7, 4), g('hush', 4, 1.4, 8)], flavor: 'Repetition is how the draft pretends to be certain.' },
-      { title: 'The House Style', groups: [g('redactor', 1, 1, 3, 2.2), g('palimpsest', 8, .85, 1), g('asterisk', 4, 1.6, 7)], flavor: 'The enemy does not hate the story. It hates the blank space after it.' },
-      { title: 'After the Redactor', groups: [g('inklet', 24, .27), g('hush', 8, .9, 1), g('comma', 10, .38, 5)], flavor: 'A defeated fear leaves outlines on the page.' },
-      { title: 'Blackout Poetry', groups: [g('parenthesis', 12, .55), g('hush', 8, .9, 2), g('asterisk', 4, 1.3, 6)], flavor: 'What remains says more than what was taken.' },
-      { title: 'A Correction in Waves', groups: [g('comma', 30, .25), g('ditto', 12, .55, 3)], flavor: 'The sea is only ink that has learned to move.' },
-      { title: 'The Long Sentence', groups: [g('palimpsest', 16, .58), g('parenthesis', 10, .58, 3), g('asterisk', 4, 1.25, 8)], flavor: 'Perfection is only fear in better handwriting.' },
-      { title: 'No Room in the Margin', groups: [g('inklet', 36, .22), g('comma', 16, .3, 2), g('hush', 8, .8, 5)], flavor: 'Make room anyway.' },
-      { title: 'All the Good Words', groups: [g('ditto', 16, .45), g('palimpsest', 12, .6, 2), g('asterisk', 6, 1.0, 6)], flavor: 'Keep the strange words. They will be useful at dawn.' },
-      { title: 'The Last Draft', groups: [g('redactor', 2, 7, 2, 1.45), g('hush', 8, .8, 1), g('parenthesis', 8, .7, 6)], flavor: 'There was never going to be a final draft.' },
-      { title: 'Never Is a Long Time', groups: [g('redactor', 1, 1, 5, 4.5), g('comma', 12, .35), g('hush', 6, 1.0, 4), g('asterisk', 4, 1.4, 8), g('ditto', 8, .65, 12)], flavor: 'Do not finish the Perhaps. Let it go.' }
+      { title: '작은 누락', groups: [g('inklet', 8, 1.0)], flavor: '첫 오류는 사과하듯 부드럽게 도착한다.' },
+      { title: '끝없는 문장', groups: [g('inklet', 9, .8), g('comma', 5, .65, 4)], flavor: '쉼표는 닫히기를 거부하는 문일 뿐이다.' },
+      { title: '옛 단어, 새 이빨', groups: [g('inklet', 8, .65), g('palimpsest', 4, 1.4, 2)], flavor: '긁어낸 양피지는 자신을 다치게 한 모든 손을 기억한다.' },
+      { title: '복사본의 복사본', groups: [g('ditto', 7, 1.0), g('comma', 7, .55, 3)], flavor: '디토는 작가를 잊을 때까지 복사되었다.' },
+      { title: '이빨 달린 곁말', groups: [g('parenthesis', 6, 1.1), g('inklet', 10, .48, 2)], flavor: '뒤에서 닫히는 곁말은 믿지 마라.' },
+      { title: '쉿 하기', groups: [g('hush', 4, 1.8), g('comma', 10, .48, 1), g('inklet', 6, .7, 7)], flavor: '기구는 어둠을 두려워하지 않는다. 고요를 두려워한다.' },
+      { title: '어둠 속의 주석', groups: [g('asterisk', 3, 2.0), g('palimpsest', 6, 1.1), g('inklet', 8, .45, 4)], flavor: '모든 별표는 다른 곳의 설명을 약속한다.' },
+      { title: '아직 아님', groups: [g('redactor', 1, 1, 2), g('inklet', 8, .7, 1), g('comma', 5, .55, 9)], flavor: '그 도장엔 ‘아직 아님’이라 적혀 있다. 우리는 ‘절대 아님’으로 착각했다.' },
+      { title: '흩어진 낱장', groups: [g('comma', 16, .4), g('ditto', 8, .85, 3)], flavor: '아틀라스는 불안하면 쪽을 떨군다.' },
+      { title: '무거운 읽기', groups: [g('palimpsest', 11, .8), g('parenthesis', 5, 1.0, 2), g('asterisk', 2, 2.2, 6)], flavor: '어떤 문장은 빠뜨린 것 때문에 무겁다.' },
+      { title: '조용한 지우기', groups: [g('hush', 6, 1.35), g('parenthesis', 11, .65, 2)], flavor: '침묵 속에서 관리인은 연필 깎는 소리를 듣는다.' },
+      { title: '여백이 붐빈다', groups: [g('inklet', 20, .32), g('comma', 12, .4, 3), g('ditto', 6, .9, 7), g('asterisk', 2, 2, 10)], flavor: '여기엔 자리가 있다. 늘 있었다.' },
+      { title: '재고', groups: [g('parenthesis', 10, .7), g('hush', 6, 1.1, 1), g('palimpsest', 8, .8, 4)], flavor: '두 번째 생각이 첫 번째보다 늘 다정한 건 아니다.' },
+      { title: '매정한 삭제', groups: [g('comma', 24, .3), g('palimpsest', 8, .75, 3), g('asterisk', 3, 1.7, 6)], flavor: '가위는 사과보다 먼저 발명되었다.' },
+      { title: '모든 것, 두 번', groups: [g('ditto', 14, .6), g('parenthesis', 8, .7, 4), g('hush', 4, 1.4, 8)], flavor: '반복은 초안이 확신하는 척하는 방식이다.' },
+      { title: '하우스 스타일', groups: [g('redactor', 1, 1, 3, 2.2), g('palimpsest', 8, .85, 1), g('asterisk', 4, 1.6, 7)], flavor: '적은 이야기를 싫어하지 않는다. 그 뒤의 빈 공간을 싫어한다.' },
+      { title: '삭제자 이후', groups: [g('inklet', 24, .27), g('hush', 8, .9, 1), g('comma', 10, .38, 5)], flavor: '패배한 두려움은 쪽 위에 윤곽을 남긴다.' },
+      { title: '먹칠 시', groups: [g('parenthesis', 12, .55), g('hush', 8, .9, 2), g('asterisk', 4, 1.3, 6)], flavor: '남은 것이 빼앗긴 것보다 더 많은 것을 말한다.' },
+      { title: '파도처럼 오는 정정', groups: [g('comma', 30, .25), g('ditto', 12, .55, 3)], flavor: '바다는 움직이는 법을 배운 잉크일 뿐이다.' },
+      { title: '긴 문장', groups: [g('palimpsest', 16, .58), g('parenthesis', 10, .58, 3), g('asterisk', 4, 1.25, 8)], flavor: '완벽함은 더 나은 필체의 두려움일 뿐이다.' },
+      { title: '여백이 없다', groups: [g('inklet', 36, .22), g('comma', 16, .3, 2), g('hush', 8, .8, 5)], flavor: '그래도 자리를 만들어라.' },
+      { title: '모든 좋은 단어', groups: [g('ditto', 16, .45), g('palimpsest', 12, .6, 2), g('asterisk', 6, 1.0, 6)], flavor: '낯선 단어를 간직하라. 새벽에 쓸모가 있을 것이다.' },
+      { title: '마지막 초안', groups: [g('redactor', 2, 7, 2, 1.45), g('hush', 8, .8, 1), g('parenthesis', 8, .7, 6)], flavor: '최종 초안 같은 건 처음부터 없었다.' },
+      { title: '‘절대’는 긴 시간이다', groups: [g('redactor', 1, 1, 5, 4.5), g('comma', 12, .35), g('hush', 6, 1.0, 4), g('asterisk', 4, 1.4, 8), g('ditto', 8, .65, 12)], flavor: '‘어쩌면’을 끝내지 마라. 놓아 주어라.' }
     ];
 
     const LORE_NOTES = {
-      1: 'A Perhaps is not a promise. It is a door left ajar.',
-      4: 'The Ditto was once a good idea, copied until it forgot its author.',
-      8: 'The first Redactor carries a stamp reading NOT YET. We mistook it for NEVER.',
-      12: 'The clocks were built by an inventor who refused to say goodbye. They slow time by offering it another cup of tea.',
-      16: 'The enemy does not hate the story. It hates the blank space after it.',
-      20: 'Perfection is only fear in better handwriting.',
-      24: 'Do not finish the Perhaps. Let it go.'
+      1: '‘어쩌면’은 약속이 아니다. 살짝 열어 둔 문이다.',
+      4: '디토는 한때 좋은 생각이었으나 작가를 잊을 때까지 복사되었다.',
+      8: '첫 삭제자는 ‘아직 아님’이라 적힌 도장을 든다. 우리는 ‘절대 아님’으로 착각했다.',
+      12: '시계는 작별 인사를 거부한 발명가가 만들었다. 차 한 잔을 더 권해 시간을 늦춘다.',
+      16: '적은 이야기를 싫어하지 않는다. 그 뒤의 빈 공간을 싫어한다.',
+      20: '완벽함은 더 나은 필체의 두려움일 뿐이다.',
+      24: '‘어쩌면’을 끝내지 마라. 놓아 주어라.'
     };
 
     let phase = 'intro';
@@ -815,21 +815,21 @@
       let controls = [];
       let name = '';
       if (family === 'meander') {
-        name = 'The Uncertain Traverse';
+        name = '불확실한 횡단';
         for (let i = 0; i < 10; i++) {
           const x = -60 + i * (1320 / 9);
           const wave = Math.sin(i * 1.17 + rng() * .35) * 170;
           controls.push({ x, y: clamp(380 + wave + (rng() - .5) * 115, 105, 655) });
         }
       } else if (family === 'serpentine') {
-        name = 'A Murder of Tangents';
+        name = '접선의 떼';
         for (let i = 0; i < 9; i++) {
           const x = -60 + i * (1320 / 8);
           const high = i % 2 === 0;
           controls.push({ x, y: high ? 130 + rng() * 85 : 545 + rng() * 85 });
         }
       } else if (family === 'switchback') {
-        name = 'The Errant Cartography';
+        name = '길 잃은 지도 제작술';
         controls = [
           [-60, 160], [245, 155], [300, 590], [555, 605], [610, 160], [860, 145], [930, 575], [1260, 585]
         ].map(([x, y], i, arr) => ({
@@ -837,7 +837,7 @@
           y: y + (i > 0 && i < arr.length - 1 ? (rng() - .5) * 65 : 0)
         }));
       } else {
-        name = 'The Palimpsest Coil';
+        name = '팰림프세스트 코일';
         for (let i = 0; i <= 22; i++) {
           const t = i / 22;
           const angle = Math.PI + t * Math.PI * 2.5;
@@ -917,16 +917,16 @@
       if (phase !== 'intro') return;
       phase = 'planning';
       $('introOverlay').classList.add('hidden');
-      currentNote = 'Workshop open. Place your instruments, improve them, then unseal the first draft.';
+      currentNote = '작업실이 열렸습니다. 기구를 배치하고 개선한 뒤 첫 초안의 봉인을 푸세요.';
       $('fieldNote').textContent = currentNote;
-      toast('The workshop is open. Choose an instrument and claim some open ground.', 'good');
+      toast('작업실이 열렸습니다. 기구를 고르고 빈 땅을 차지하세요.', 'good');
       playSound('start');
       updateHUD(); updateCardStates(); renderInspector();
     }
 
     function selectBuild(type) {
-      if (phase === 'intro') { toast('Begin the night shift first.'); return; }
-      if (phase !== 'planning') { toast('The workshop reopens between drafts.', 'bad'); return; }
+      if (phase === 'intro') { toast('먼저 야간 근무를 시작하세요.'); return; }
+      if (phase !== 'planning') { toast('작업실은 초안 사이에 다시 열립니다.', 'bad'); return; }
       if (selectedBuild === type) { selectedBuild = null; }
       else {
         selectedBuild = type; selectedTower = null;
@@ -943,14 +943,14 @@
 
     function canPlace(x, y, type) {
       if (!type) return { ok: false, reason: '' };
-      if (phase !== 'planning') return { ok: false, reason: 'The workshop opens between drafts.' };
-      if (gold < TOWERS[type].cost) return { ok: false, reason: 'Not enough Wonder.' };
-      if (x < 36 || x > WORLD.w - 36 || y < 36 || y > WORLD.h - 36) return { ok: false, reason: 'Outside the surveyed margin.' };
+      if (phase !== 'planning') return { ok: false, reason: '작업실은 초안 사이에 열립니다.' };
+      if (gold < TOWERS[type].cost) return { ok: false, reason: '경이가 부족합니다.' };
+      if (x < 36 || x > WORLD.w - 36 || y < 36 || y > WORLD.h - 36) return { ok: false, reason: '측량된 여백 밖입니다.' };
       for (let i = 0; i < path.points.length; i += 2) {
         const p = path.points[i];
-        if (Math.hypot(x - p.x, y - p.y) < 64) return { ok: false, reason: 'The correction corridor must stay clear.' };
+        if (Math.hypot(x - p.x, y - p.y) < 64) return { ok: false, reason: '정정 복도는 비워 두어야 합니다.' };
       }
-      for (const t of towers) if (Math.hypot(x - t.x, y - t.y) < 58) return { ok: false, reason: 'Instruments need a little elbow room.' };
+      for (const t of towers) if (Math.hypot(x - t.x, y - t.y) < 58) return { ok: false, reason: '기구에는 약간의 여유 공간이 필요합니다.' };
       return { ok: true, reason: '' };
     }
 
@@ -972,10 +972,10 @@
     function upgradeSelected() {
       const t = selectedTower;
       if (!t || !towers.includes(t)) return;
-      if (phase !== 'planning') { toast('Upgrades are approved between drafts.', 'bad'); return; }
+      if (phase !== 'planning') { toast('업그레이드는 초안 사이에 승인됩니다.', 'bad'); return; }
       if (t.level >= 4) return;
       const next = TOWERS[t.type].levels[t.level + 1];
-      if (gold < next.cost) { toast('Not enough Wonder for that improvement.', 'bad'); playSound('deny'); return; }
+      if (gold < next.cost) { toast('그 개선에 필요한 경이가 부족합니다.', 'bad'); playSound('deny'); return; }
       gold -= next.cost; t.totalSpent += next.cost; t.level++;
       burst(t.x, t.y, TOWERS[t.type].color, 25, 95);
       floater(t.x, t.y - 36, next.name, TOWERS[t.type].color, 1.4);
@@ -988,7 +988,7 @@
     function sellSelected() {
       const t = selectedTower;
       if (!t || !towers.includes(t)) return;
-      if (phase !== 'planning') { toast('Repossession forms are signed between drafts.', 'bad'); return; }
+      if (phase !== 'planning') { toast('회수 서류는 초안 사이에 서명됩니다.', 'bad'); return; }
       const refund = Math.floor(t.totalSpent * .7);
       gold += refund;
       burst(t.x, t.y, '#c7d0c9', 12, 55);
@@ -1048,7 +1048,7 @@
       currentNote = interest > 0 ? `Draft cleared. The Ministry grants ✦${reward}, including ✦${interest} compounded curiosity.` : `Draft cleared. The Ministry grants ✦${reward}. The workshop is open.`;
       $('fieldNote').textContent = currentNote;
       toast(`Draft ${pad(finished)} cleared · +✦${reward}${interest ? ' (interest included)' : ''}`, 'good');
-      showBanner('Correction survived', `Draft ${pad(finished)} filed. Workshop open.`);
+      showBanner('정정 생존', `Draft ${pad(finished)} filed. Workshop open.`);
       playSound('clear');
       updateHUD(); updateCardStates(); renderInspector(); updateNextWave();
     }
@@ -1060,11 +1060,11 @@
       bestWave = Math.max(bestWave, drafts);
       saveBest();
       $('endSigil').textContent = victory ? '✦' : '∅';
-      $('endKicker').textContent = victory ? 'Dawn memorandum · 06:00' : 'Incident report · Margin compromised';
-      $('endTitle').textContent = victory ? 'The door stays open.' : 'The margin went quiet.';
+      $('endKicker').textContent = victory ? '새벽 메모 · 06:00' : '사건 보고 · 여백 침해됨';
+      $('endTitle').textContent = victory ? '문은 열려 있다.' : '여백이 조용해졌다.';
       $('endText').textContent = victory
-        ? 'You did not write the ending. You kept a small, imperfect possibility alive long enough for it to become a beginning. The Ministry is almost proud.'
-        : 'The Perhaps has been redacted—for this draft. Possibility is stubborn. Another atlas is already waiting, and the kettle is still warm.';
+        ? '당신은 결말을 쓰지 않았다. 작고 불완전한 가능성을 시작이 될 때까지 살려 두었다. 부처는 거의 자랑스러워한다.'
+        : '‘어쩌면’이 삭제되었다. 이번 초안에서는. 가능성은 고집이 세다. 다른 아틀라스가 벌써 기다리고, 주전자는 아직 따뜻하다.';
       $('endWave').textContent = drafts;
       $('endKills').textContent = fmt(kills);
       $('endScore').textContent = fmt(score);
@@ -1333,7 +1333,7 @@
       $('speedButton').disabled = phase !== 'running';
       $('speedButton').textContent = `${gameSpeed}× speed`;
       $('speedButton').classList.toggle('active', gameSpeed > 1);
-      const phaseLabels = { intro: 'Awaiting keeper', planning: 'Workshop open', running: paused ? 'Time suspended' : 'Correcting', gameover: 'File closed', victory: 'Dawn approved' };
+      const phaseLabels = { intro: '관리인 대기 중', planning: '작업실 열림', running: paused ? '시간 정지' : 'Correcting', gameover: '파일 종결', victory: '새벽 승인' };
       $('phaseBadge').textContent = phaseLabels[phase];
       $('phaseBadge').classList.toggle('busy', phase === 'running');
       $('waveButton').disabled = phase !== 'planning';
@@ -1362,20 +1362,20 @@
     function updateNextWave() {
       const preview = $('enemyPreview');
       if (phase === 'victory') {
-        $('nextKicker').textContent = 'Shift complete · Dawn';
-        $('nextTitle').textContent = 'Possibility, unredacted';
+        $('nextKicker').textContent = '근무 완료 · 새벽';
+        $('nextTitle').textContent = '삭제되지 않은 가능성';
         preview.innerHTML = '<span class="enemy-chip" style="--enemy:#efc77a"><i></i>The Perhaps endures</span>';
         return;
       }
       if (phase === 'gameover') {
-        $('nextKicker').textContent = 'Incident closed';
-        $('nextTitle').textContent = 'Another draft is possible';
+        $('nextKicker').textContent = '사건 종결';
+        $('nextTitle').textContent = '또 다른 초안이 가능하다';
         preview.innerHTML = '';
         return;
       }
       const index = Math.min(currentWave, TOTAL_WAVES - 1);
       const spec = WAVES[index];
-      $('nextKicker').textContent = `${phase === 'running' ? 'Current correction' : 'Next correction'} · Draft ${pad(index + 1)}`;
+      $('nextKicker').textContent = `${phase === 'running' ? '현재 정정' : '다음 정정'} · Draft ${pad(index + 1)}`;
       $('nextTitle').textContent = spec.title;
       const counts = {};
       for (const group of spec.groups) counts[group.type] = (counts[group.type] || 0) + group.count;
@@ -1393,13 +1393,13 @@
         panel.innerHTML = `<div class="inspector-selected">
           <div class="eyebrow">Instrument № ${String(t.id).padStart(3, '0')}</div>
           <h3>${def.short}</h3>
-          <div class="level-row"><span class="level-name">${t.level === 0 ? 'Base issue' : stats.name}</span><span class="level-pips">${pips}</span></div>
+          <div class="level-row"><span class="level-name">${t.level === 0 ? '기본 지급' : stats.name}</span><span class="level-pips">${pips}</span></div>
           <div class="stat-grid">${mini}</div>
           ${targetControls}
           ${next ? `<div class="upgrade-box"><div class="upgrade-title">${t.level + 1}/4 · ${next.name} · ✦${next.cost}</div><p>${next.desc}</p></div>` : `<div class="maxed">✦ Fully realized · all four improvements filed.</div>`}
           <div class="inspector-actions">
             ${next ? `<button class="primary-button" id="upgradeButton">Upgrade · ✦${next.cost}</button>` : ''}
-            <button class="sell-button" id="sellButton" title="Sell for 70% of total investment">Sell ✦${Math.floor(t.totalSpent * .7)}</button>
+            <button class="sell-button" id="sellButton" title="총 투자액의 70%에 판매">Sell ✦${Math.floor(t.totalSpent * .7)}</button>
           </div>
         </div>`;
         const up = $('upgradeButton'); if (up) up.addEventListener('click', upgradeSelected);
@@ -1422,8 +1422,8 @@
         panel.style.removeProperty('--tower');
         panel.innerHTML = `<div class="inspector-empty">
           <div class="eyebrow">Keeper’s field notes</div>
-          <h3>${phase === 'planning' ? 'Make room for wonder.' : phase === 'running' ? 'The draft is correcting.' : 'A curious night shift.'}</h3>
-          <p>${phase === 'planning' ? 'Choose an instrument above, then click open ground. Select a placed instrument to improve it between drafts.' : phase === 'running' ? 'Watch the margins. The Hush silences instruments; Wild Asterisks mend their companions.' : 'The Infinite Atlas issues a new correction corridor with every shift.'}</p>
+          <h3>${phase === 'planning' ? '경이를 위한 자리를 만드세요.' : phase === 'running' ? '초안이 정정 중입니다.' : '호기심 많은 야간 근무.'}</h3>
+          <p>${phase === 'planning' ? '위에서 기구를 고른 뒤 빈 땅을 클릭하세요. 설치된 기구를 선택해 초안 사이에 개선하세요.' : phase === 'running' ? 'Watch the margins. The Hush silences instruments; Wild Asterisks mend their companions.' : '무한 아틀라스는 근무마다 새 정정 복도를 발급합니다.'}</p>
           <div class="instruction-row"><b>✦</b><span>Wonder comes from lifted redactions, cleared drafts, and careful accounting.</span></div>
           <div class="instruction-row"><b>§</b><span>The Archive contains the memorandum, upgrade dossiers, and enemy behaviors.</span></div>
         </div>`;
@@ -1477,7 +1477,7 @@
         </article>`).join('')}</div>`;
       } else {
         content.innerHTML = `<div class="archive-grid">${Object.entries(ENEMIES).map(([key, def]) => `<article class="archive-card" style="--enemy:${def.color}">
-          <div class="archive-card-head"><div><h3>${def.name}</h3><span class="sub">${def.boss ? 'Senior correction' : def.silence ? 'Silence aura' : def.heal ? 'Field healer' : def.split ? 'Splits on defeat' : def.armor >= 5 ? 'Armored redaction' : def.shield ? 'Regenerating shield' : def.speed > 90 ? 'Very fast' : 'Common redaction'}</span></div></div>
+          <div class="archive-card-head"><div><h3>${def.name}</h3><span class="sub">${def.boss ? '고참 정정' : def.silence ? '침묵 오라' : def.heal ? '현장 치유사' : def.split ? '처치 시 분열' : def.armor >= 5 ? '무장한 삭제체' : def.shield ? '재생 방패' : def.speed > 90 ? '매우 빠름' : '일반 삭제체'}</span></div></div>
           <p>${def.lore}</p><div class="bestiary-stats"><span>HP ${def.hp}</span><span>Speed ${def.speed}</span>${def.armor ? `<span>Armor ${def.armor}</span>` : ''}${def.shield ? `<span>Shield ${def.shield}</span>` : ''}<span>Leak −${def.leak}</span></div>
         </article>`).join('')}</div>`;
       }
@@ -1615,8 +1615,8 @@
         ctx.fillStyle = `rgba(201,222,211,${alpha})`; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, TAU); ctx.fill();
       }
       ctx.save(); ctx.fillStyle = 'rgba(157,184,181,.12)'; ctx.font = '10px monospace'; ctx.letterSpacing = '2px';
-      ctx.fillText('THE UNWRITTEN SEA', 68, 708); ctx.fillText('LAT. ∞ / LONG. ?', 968, 65);
-      ctx.fillText('HERE BE SECOND THOUGHTS', 68, 76); ctx.restore();
+      ctx.fillText('쓰이지 않은 바다', 68, 708); ctx.fillText('위도 ∞ / 경도 ?', 968, 65);
+      ctx.fillText('여기 재고들이 있다', 68, 76); ctx.restore();
       ctx.strokeStyle = 'rgba(239,199,122,.12)'; ctx.lineWidth = 1; ctx.strokeRect(24, 24, WORLD.w - 48, WORLD.h - 48);
       ctx.setLineDash([2, 8]); ctx.strokeRect(32, 32, WORLD.w - 64, WORLD.h - 64); ctx.setLineDash([]);
     }
@@ -1661,7 +1661,7 @@
       starPath(0, 0, 6, 24, 11); ctx.fillStyle = '#f5d990'; ctx.shadowColor = '#f5cf7a'; ctx.shadowBlur = 28; ctx.fill();
       ctx.shadowBlur = 0; ctx.fillStyle = '#17232b'; ctx.beginPath(); ctx.arc(0, 0, 5, 0, TAU); ctx.fill();
       ctx.restore();
-      ctx.fillStyle = 'rgba(239,215,163,.75)'; ctx.font = '600 9px monospace'; ctx.textAlign = 'center'; ctx.fillText('THE LAST PERHAPS', clamp(end.x, 90, 1110), clamp(end.y - 58, 45, 720)); ctx.textAlign = 'start';
+      ctx.fillStyle = 'rgba(239,215,163,.75)'; ctx.font = '600 9px monospace'; ctx.textAlign = 'center'; ctx.fillText('마지막 ‘어쩌면’', clamp(end.x, 90, 1110), clamp(end.y - 58, 45, 720)); ctx.textAlign = 'start';
     }
 
     function starPath(x, y, points, outer, inner) {
@@ -1868,8 +1868,8 @@
     }
     function drawPauseLabel() {
       ctx.fillStyle = 'rgba(5,12,18,.45)'; ctx.fillRect(0, 0, WORLD.w, WORLD.h);
-      ctx.fillStyle = '#eee7d5'; ctx.textAlign = 'center'; ctx.font = '400 38px Georgia'; ctx.fillText('Time, briefly elsewhere.', WORLD.w / 2, WORLD.h / 2);
-      ctx.fillStyle = '#96a5aa'; ctx.font = '11px monospace'; ctx.fillText('PRESS SPACE TO RESUME', WORLD.w / 2, WORLD.h / 2 + 30); ctx.textAlign = 'start';
+      ctx.fillStyle = '#eee7d5'; ctx.textAlign = 'center'; ctx.font = '400 38px Georgia'; ctx.fillText('시간이 잠시 다른 곳에.', WORLD.w / 2, WORLD.h / 2);
+      ctx.fillStyle = '#96a5aa'; ctx.font = '11px monospace'; ctx.fillText('SPACE를 눌러 재개', WORLD.w / 2, WORLD.h / 2 + 30); ctx.textAlign = 'start';
     }
 
     function frame(now) {

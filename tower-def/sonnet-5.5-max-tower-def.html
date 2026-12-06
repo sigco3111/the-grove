@@ -456,7 +456,7 @@ kbd{font:700 10px/1 var(--type);padding:3px 5px;border:1px solid currentColor;bo
     <section id="stage" aria-label="The page">
       <div id="boardWrap">
         <canvas id="board" tabindex="0" role="application" aria-label="The page: the river of white runs from the Margin to the Colophon. Set type on the words beside it."></canvas>
-        <div id="bossBar" hidden><div class="bn"><b id="bossName">The Redactor</b><small id="bossSub"></small></div><div class="bt"><i id="bossFill"></i></div></div>
+        <div id="bossBar" hidden><div class="bn"><b id="bossName">삭제자</b><small id="bossSub"></small></div><div class="bt"><i id="bossFill"></i></div></div>
         <div id="toast" hidden role="status"><button class="x" id="toastX" aria-label="Dismiss"><svg aria-hidden="true"><use href="#i-close"/></svg></button><span class="drop" id="toastL">A</span><div><b id="toastT"></b><p id="toastN"></p></div></div>
         <div id="hint" hidden role="status"></div>
         <div id="sr" class="sr" role="status" aria-live="polite"></div>
@@ -724,7 +724,7 @@ const ENEMIES = {
   moire:      { name: 'Moiré', hp: 105, spd: 1.05, armor: 0, leak: 2, bounty: 7, r: .3, tags: ['Pair'],
     does: 'Arrives as a pair. Each shields the other by 40%; lose one and the other runs.',
     lore: 'Two screens laid at the wrong angle make a pattern that was in neither. Do not look at both at once.' },
-  redactor:   { name: 'The Redactor', hp: 2000, spd: .5, armor: 6, leak: 25, bounty: 160, r: .8, boss: true, markImmune: true, slowRes: .5, tags: ['보스', 'Armoured'],
+  redactor:   { name: '삭제자', hp: 2000, spd: .5, armor: 6, leak: 25, bounty: 160, r: .8, boss: true, markImmune: true, slowRes: .5, tags: ['보스', 'Armoured'],
     does: 'Sends Redactions down the Gutter as he walks. Armoured; shrugs off half of any slow.',
     lore: 'Chief clerk of the Blank. Twelve feet of good manners. Every page is a draft to him.' },
   errata:     { name: 'Errata', hp: 4200, spd: .52, armor: 4, leak: 30, bounty: 220, r: .75, boss: true, slowRes: .3, tags: ['보스'],
@@ -757,7 +757,7 @@ const CH = [
     note: `Ghosts are only the other side of the page pressing through. ~Everything I have ever printed is still on the back of something.~` },
   { L: 'H', title: 'Black Bars', groups: [['redaction', 3, 4.5, 0], ['smudge', 12, .9, 2]],
     note: `Clerks, now. Whole lines under black. ~Very polite. Very thorough.~ I would like to be thorough about them.` },
-  { L: 'I', title: 'The Redactor', boss: true, groups: [['redactor', 1, 0, 0], ['typo', 16, .7, 3], ['smudge', 8, 1.5, 6]],
+  { L: 'I', title: '삭제자', boss: true, groups: [['redactor', 1, 0, 0], ['typo', 16, .7, 3], ['smudge', 8, 1.5, 6]],
     note: `Chief clerk. Twelve feet of good manners. Every page is a draft to him. ~I had a line for this and it is gone.~ =Stet.=` },
   { L: 'J', title: 'Strike-Through', groups: [['strike', 4, 3, 0], ['orphan', 14, .6, 2]],
     note: `It doesn’t remove the word. It only makes everyone ~unsure it was ever there~. Cheaper, and worse.` },

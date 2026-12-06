@@ -1881,7 +1881,7 @@ function tryPlace(x,y){
   if(!G.armed) return;
   const cost=TOWERS[G.armed].levels[0].cost;
   if(G.gold<cost){ toast('Not enough Sun!'); return; }
-  if(!canPlace(x,y)){ toast('Can\'t build there!'); return; }
+  if(!canPlace(x,y)){ toast('거기엔 지을 수 없어요!'); return; }
   G.gold-=cost; const t=placeTower(G.armed,x,y);
   burst(x,y,TOWERS[G.armed].color,16); ring(x,y,40,'#5FE3C8'); Audio_.blip(520,0.12,'sine',0.14,700);
   updateHUD();

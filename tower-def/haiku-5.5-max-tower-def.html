@@ -2523,7 +2523,7 @@ function renderInspector() {
     const def = BELLS[armed];
     const hv = S.hover && canBuildAt(S.hover.c, S.hover.r) ? S.hover : null;
     el.tuneSub.textContent = 'placing';
-    let harm = '<div class="small-note">Hover or tap a plinth to see how it would harmonise with your bells.</div>';
+    let harm = '<div class="small-note">대좌에 마우스를 올리거나 탭하면 종들과 어떻게 어울리는지 볼 수 있습니다.</div>';
     let key = `place|${armed}|none`;
     if (hv) {
       const p = previewHarmony(armed, hv.c, hv.r);
@@ -2544,7 +2544,7 @@ function renderInspector() {
   const tiles = statTiles(t).map(([k, v]) => `<div><b>${v}</b><span>${k}</span></div>`).join('');
   const pairs = t.pairs.slice().sort((a, b) => b.bonus - a.bonus).map(p => {
     const cls = p.quality === 'dissonant' ? 'muted' : '';
-    const bonus = p.bonus > 0 ? `+${Math.round(p.bonus * 100)}%` : 'no effect';
+    const bonus = p.bonus > 0 ? `+${Math.round(p.bonus * 100)}%` : '효과 없음';
     return `<li class="${cls}">${esc(BELLS[p.o.type].name)} · ${p.name} · ${bonus}</li>`;
   }).join('');
   const tiers = def.tiers.map((tier, i) => {
@@ -2591,12 +2591,12 @@ function renderNightPanel() {
     return;
   }
   if (S.phase === 'won') {
-    el.nightPanel.innerHTML = `<h3 class="night-title">The Unstruck Bell is quiet</h3><p class="night-log">The Vale rang its last Peal and the valley answered. Start a new valley to hear another.</p>`;
+    el.nightPanel.innerHTML = `<h3 class="night-title">울리지 않는 종이 고요합니다</h3><p class="night-log">골짜기는 마지막 종소리를 울렸고 골짜기가 대답했습니다. 새 골짜기를 시작해 또 다른 종소리를 들어 보세요.</p>`;
     return;
   }
   const n = NIGHTS[dn - 1];
   const comp = compositionOf(dn).map(c => `<span title="${esc(c.def.lore)}"><i style="background:${c.def.color}"></i>${esc(c.def.name)} ×${c.count}${c.def.boss ? ' · boss' : ''}</span>`).join('');
-  const ringLabel = S.phase === 'wave' ? 'The night is ringing' : S.phase === 'over' ? 'The valley is silent' : `Ring night ${dn}`;
+  const ringLabel = S.phase === 'wave' ? '밤이 울리고 있습니다' : S.phase === 'over' ? '골짜기가 고요합니다' : `Ring night ${dn}`;
   el.nightPanel.innerHTML = `
     <h3 class="night-title">Night ${dn} · ${esc(n.name)}</h3>
     <p class="night-log">${esc(n.log)}</p>
@@ -2617,7 +2617,7 @@ function renderNightProgress() {
   fill.style.width = `${Math.round(done * 100)}%`;
   const l = document.getElementById('progL'), r = document.getElementById('progR');
   if (S.phase === 'wave') { l.textContent = `Still on the road: ${left}`; r.textContent = pct(done); }
-  else if (S.phase === 'build') { l.textContent = S.nightNo ? 'The night is cleared.' : 'The vigil has not begun.'; r.textContent = ''; }
+  else if (S.phase === 'build') { l.textContent = S.nightNo ? '밤을 정리했습니다.' : '철야가 시작되지 않았습니다.'; r.textContent = ''; }
   else { l.textContent = ''; r.textContent = ''; }
 }
 
@@ -2640,22 +2640,22 @@ function uiGameOver(won, reason) {
   const lost = BELLS_START - S.bells;
   const st = S.stats;
   const stats = [
-    ['Nights rung', `${S.nightNo}/${NIGHT_COUNT}`],
-    ['Foes felled', fmtInt(st.kills)],
-    ['Bells lost', `${lost}`],
-    ['Bells hung', fmtInt(st.built)],
+    ['울린 밤', `${S.nightNo}/${NIGHT_COUNT}`],
+    ['쓰러뜨린 적', fmtInt(st.kills)],
+    ['잃은 종', `${lost}`],
+    ['건 종', fmtInt(st.built)],
     ['Tunings', fmtInt(st.tuned)],
-    ['Brass earned', fmtInt(st.earned)],
+    ['번 놋쇠', fmtInt(st.earned)],
   ];
   const html = stats.map(([k, v]) => `<div><b>${v}</b><span>${k}</span></div>`).join('');
   if (won) {
     const rank = lost === 0 ? 'S' : lost <= 3 ? 'A' : lost <= 6 ? 'B' : 'C';
     $('rank').textContent = rank;
-    $('winText').textContent = 'The Great Bell answered. Guildmother Hesper’s voice rose out of the Blackmere, and the Evening Peal rang over the Vale for the first time since the crack. Far below, the silence turned over and went back to sleep.';
+    $('winText').textContent = '대종이 대답했다. 길드마더 헤스퍼의 목소리가 블랙미어에서 솟아올랐고, 금이 간 뒤 처음으로 저녁 종소리가 골짜기 위에 울렸다. 저 아래에서 침묵은 몸을 뒤척이고 다시 잠들었다.';
     $('winStats').innerHTML = html;
     el.winOv.classList.remove('hidden');
   } else {
-    $('overText').textContent = (reason === 'boss' ? 'The Unstruck Bell came up the road at last, and its ring reached the belfry before the last bell could answer. ' : '') + 'The last bell fell silent. The Stillness climbed the lanes and the Vale went soft as wool. Somewhere below the lake, something is still listening.';
+    $('overText').textContent = (reason === 'boss' ? 'The Unstruck Bell came up the road at last, and its ring reached the belfry before the last bell could answer. ' : '') + '마지막 종이 침묵했다. 정적이 길을 타고 올라와 골짜기는 양털처럼 부드러워졌다. 호수 아래 어딘가에서 무언가가 아직 귀 기울이고 있다.';
     $('overStats').innerHTML = html;
     el.overOv.classList.remove('hidden');
   }
@@ -2672,7 +2672,7 @@ function renderAll() {
 
 /* ---------- codex ---------- */
 function buildCodex() {
-  $('codexLore').innerHTML = `<p>For three hundred years the Vale has rung its bells at dusk. The Evening Peal holds the Stillness asleep beneath the Blackmere. Everything below is what the Ringers have written down since the Great Bell cracked.</p>`;
+  $('codexLore').innerHTML = `<p>삼백 년 동안 골짜기는 해 질 녘마다 종을 울렸다. 저녁 종소리가 블랙미어 아래 잠든 정적을 붙들고 있다. 아래는 대종에 금이 간 뒤 종지기들이 적어 온 기록이다.</p>`;
   $('codexBells').innerHTML = BELL_ORDER.map(k => {
     const b = BELLS[k];
     return `<div class="entry"><canvas data-kind="bell" data-key="${k}"></canvas><div><h4>${esc(b.name)}</h4><div class="tags">${esc(b.role)} · pitch ${b.note} · ${b.cost} brass</div><p>${esc(b.lore)}</p></div></div>`;
@@ -2683,7 +2683,7 @@ function buildCodex() {
     const str = h.boss ? 3 : h.hp <= 30 ? 1 : h.hp <= 150 ? 2 : 3;
     return `<div class="entry"><canvas data-kind="hush" data-key="${k}"></canvas><div><h4>${esc(h.name)}</h4><div class="tags">Speed ${pips(speed)} · Strength ${pips(str)}${h.fly ? ' · flies' : ''}${h.armor ? ' · armour ' + h.armor : ''}</div><p>${esc(h.lore)}</p></div></div>`;
   }).join('');
-  $('codexHarmony').innerHTML = `<p>Each bell has a pitch: Handbell C, Chime Engine D, Pipe Organ E, Tenor Bell G, Tuning Fork A. Bells within 2.4 cells of each other listen. A fifth or a fourth adds 12% damage to both, a third or a sixth adds 6%, and a second or a tritone adds nothing. Harmony tops out at +40%.</p>`;
+  $('codexHarmony').innerHTML = `<p>종마다 음높이가 있다. 손종 C, 차임 기관 D, 파이프 오르간 E, 테너 종 G, 소리굽쇠 A. 서로 2.4칸 이내의 종은 귀 기울인다. 5도나 4도는 양쪽에 피해 12%, 3도나 6도는 6%를 더하고, 2도나 증4도는 아무것도 더하지 않는다. 화음은 최대 +40%.</p>`;
   for (const c of document.querySelectorAll('#codex canvas')) drawIcon(c, c.dataset.kind, c.dataset.key);
 }
 
@@ -2724,7 +2724,7 @@ function beginRun() {
   audioOn();
   el.titleOv.classList.add('hidden');
   S.phase = 'build';
-  toast('Hang your bells, then ring the first night (N).');
+  toast('종을 걸고 첫 밤을 울리세요 (N).');
   renderAll();
 }
 
@@ -2737,7 +2737,7 @@ function startNightNow() {
 
 function confirmNewValley() {
   if ((S.phase === 'build' || S.phase === 'wave') && S.nightNo > 0) {
-    return window.confirm('Start a new valley? This vigil will be lost.');
+    return window.confirm('새 골짜기를 시작할까요? 이 철야는 사라집니다.');
   }
   return true;
 }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Harmony Hollow — a tiny tower-defense serenade</title>
+<title>하모니 할로우 — 작은 타워 디펜스 세레나데</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎵</text></svg>">
 <style>
 :root{
@@ -127,7 +127,7 @@ aside{width:340px;flex:0 0 340px;display:flex;flex-direction:column;gap:12px}
       <div class="logo">🎵</div>
       <div>
         <h1>하모니 할로우</h1>
-        <p class="tagline">a tiny tower-defense serenade</p>
+        <p class="tagline">작은 타워 디펜스 세레나데</p>
       </div>
     </div>
     <div class="hud">
@@ -138,9 +138,9 @@ aside{width:340px;flex:0 0 340px;display:flex;flex-direction:column;gap:12px}
     </div>
     <div class="controls">
       <button class="btn icon" id="btnPause" title="일시정지 (P)">⏸</button>
-      <button class="btn icon" id="btnSpeed" title="Fast-forward (F)">1×</button>
+      <button class="btn icon" id="btnSpeed" title="빨리 감기 (F)">1×</button>
       <button class="btn icon" id="btnMute" title="소리 (M)">🔊</button>
-      <button class="btn icon" id="btnRestart" title="New song (restart)">↻</button>
+      <button class="btn icon" id="btnRestart" title="새 노래 (다시 시작)">↻</button>
     </div>
   </header>
 
@@ -159,21 +159,21 @@ aside{width:340px;flex:0 0 340px;display:flex;flex-direction:column;gap:12px}
             <div class="wave-kicker" id="waveKicker">다음 웨이브</div>
             <div class="wave-title" id="waveTitle">웨이브 1</div>
           </div>
-          <button class="btn small" id="btnReroll" title="Roll a new winding path">🎲 new path</button>
+          <button class="btn small" id="btnReroll" title="새 구불구불한 길 뽑기">🎲 새 길</button>
         </div>
         <div class="wave-chips" id="waveChips"></div>
         <button class="btn primary big" id="btnStart">▶ 웨이브 시작</button>
-        <div class="wave-note" id="waveNote">Build &amp; upgrade while the meadow is calm.</div>
+        <div class="wave-note" id="waveNote">초원이 고요한 동안 건설하고 업그레이드하세요.</div>
       </section>
 
       <section class="panel-card">
-        <h2>Build your band</h2>
+        <h2>밴드 결성</h2>
         <div id="cards"></div>
       </section>
 
       <section class="panel-card" id="selPanel">
         <h2>Tower</h2>
-        <div id="selEmpty" class="sel-empty">Tap a placed friend to inspect, upgrade, or sell it.</div>
+        <div id="selEmpty" class="sel-empty">설치한 친구를 탭해 확인, 업그레이드, 판매하세요.</div>
         <div id="selBody" class="hidden">
           <div class="sel-top">
             <div class="sel-emoji" id="selEmoji">🐱</div>
@@ -194,8 +194,8 @@ aside{width:340px;flex:0 0 340px;display:flex;flex-direction:column;gap:12px}
         <h2>플레이 방법</h2>
         <p>The <b>Hush</b> is creeping in to silence the Songbird's nest! Build a band of animal musicians along the path — every shot plays a real note. 🎶</p>
         <ul>
-          <li>Pick a card, then tap the grass to build.</li>
-          <li>Between waves, upgrade or sell your towers.</li>
+          <li>카드를 고른 뒤 잔디를 탭해 건설하세요.</li>
+          <li>웨이브 사이에 타워를 업그레이드하거나 판매하세요.</li>
           <li>키: <b>1–5</b> pick · <b>Space</b> start wave · <b>P</b> pause · <b>F</b> speed · <b>Esc</b> cancel</li>
         </ul>
       </section>
@@ -292,39 +292,39 @@ const START_GOLD=140,START_LIVES=20,MAX_LVL=4;
 /* five musical families, four upgrades each (levels[0] = purchase) */
 const TOWERS=[
   {id:'pizz',name:'Pizzicat',emoji:'🐱',cost:50,color:'#ffab6b',dark:'#d96f32',
-   blurb:'Quick plucky notes. Fast single-target.',
+   blurb:'빠르고 통통 튀는 음. 빠른 단일 대상.',
    levels:[
     {dmg:8, rng:95, rate:2.2,up:0},
     {dmg:13,rng:100,rate:2.4,up:40},
     {dmg:19,rng:110,rate:2.7,up:75},
     {dmg:27,rng:118,rate:3.0,up:120},
     {dmg:36,rng:128,rate:3.3,up:180,dual:true}]},
-  {id:'tuba',name:'Tuba Toad',emoji:'🐸',cost:110,color:'#7fd67f',dark:'#3f9e57',
-   blurb:'Deep bass bombs. Splash damage.',
+  {id:'tuba',name:'튜바 두꺼비',emoji:'🐸',cost:110,color:'#7fd67f',dark:'#3f9e57',
+   blurb:'깊은 저음 폭탄. 범위 피해.',
    levels:[
     {dmg:26, rng:100,rate:0.65,up:0,  splash:52},
     {dmg:38, rng:105,rate:0.68,up:85, splash:56},
     {dmg:54, rng:112,rate:0.72,up:130,splash:62},
     {dmg:76, rng:120,rate:0.75,up:190,splash:68},
     {dmg:105,rng:128,rate:0.8, up:280,splash:78,quench:0.25}]},
-  {id:'brass',name:'Brass Bunny',emoji:'🐰',cost:90,color:'#ffd166',dark:'#d99a2b',
-   blurb:'Trumpet blast pierces a whole line.',
+  {id:'brass',name:'금관 토끼',emoji:'🐰',cost:90,color:'#ffd166',dark:'#d99a2b',
+   blurb:'트럼펫 소리가 한 줄 전체를 꿰뚫습니다.',
    levels:[
     {dmg:13,rng:140,rate:0.95,up:0,  width:11},
     {dmg:19,rng:150,rate:1.0, up:70, width:11},
     {dmg:27,rng:158,rate:1.05,up:110,width:13},
     {dmg:38,rng:168,rate:1.12,up:170,width:15},
     {dmg:52,rng:180,rate:1.2, up:250,width:21}]},
-  {id:'snare',name:'Snare Snail',emoji:'🐌',cost:70,color:'#c3a6ff',dark:'#8b6fd6',
-   blurb:'Rhythmic pulse slows the Hush down.',
+  {id:'snare',name:'스네어 달팽이',emoji:'🐌',cost:70,color:'#c3a6ff',dark:'#8b6fd6',
+   blurb:'리듬 펄스가 고요를 늦춥니다.',
    levels:[
     {dmg:6, rng:78, rate:0.6,up:0,  slow:0.35,slowDur:1.4},
     {dmg:9, rng:86, rate:0.6,up:60, slow:0.40,slowDur:1.5},
     {dmg:13,rng:94, rate:0.65,up:95,slow:0.45,slowDur:1.6},
     {dmg:18,rng:102,rate:0.7,up:150,slow:0.50,slowDur:1.8},
     {dmg:25,rng:115,rate:0.75,up:220,slow:0.55,slowDur:2.0}]},
-  {id:'xylo',name:'Xylo Jay',emoji:'🐦',cost:130,color:'#7cc7ff',dark:'#3e86d6',
-   blurb:'Chimes that bounce between foes.',
+  {id:'xylo',name:'실로 어치',emoji:'🐦',cost:130,color:'#7cc7ff',dark:'#3e86d6',
+   blurb:'적들 사이를 튕기는 차임.',
    levels:[
     {dmg:16,rng:105,rate:1.1,up:0,  chain:2},
     {dmg:23,rng:110,rate:1.15,up:100,chain:3},
@@ -339,33 +339,33 @@ const FOES={
   grumbling:{name:'Grumbling', emoji:'💧',hp:10,  spd:56,bounty:2, r:8, color:'#bcc6d8',dark:'#8c97ad',leak:1},
   skitter:  {name:'Skitter',   emoji:'⚡',hp:16,  spd:80,bounty:5, r:9, color:'#d9b3ff',dark:'#9d6fd6',leak:1},
   mumbler:  {name:'Mumbler',   emoji:'🪨',hp:135, spd:26,bounty:13,r:18,color:'#8fa3b8',dark:'#5d7288',leak:2},
-  echoegg:  {name:'Echo Egg',  emoji:'🥚',hp:48,  spd:38,bounty:8, r:12,color:'#fdf6e3',dark:'#d9c9a8',leak:2,spawns:'grumbling',spawnN:3},
+  echoegg:  {name:'에코 에그',  emoji:'🥚',hp:48,  spd:38,bounty:8, r:12,color:'#fdf6e3',dark:'#d9c9a8',leak:2,spawns:'grumbling',spawnN:3},
   drifter:  {name:'Drifter',   emoji:'👻',hp:65,  spd:54,bounty:10,r:12,color:'#dfe9f5',dark:'#a9bcd4',leak:1,slowImmune:true,ghost:true},
-  hushlord: {name:'The Great Hush',emoji:'🌑',hp:1700,spd:19,bounty:250,r:30,color:'#5a5570',dark:'#3a3648',leak:12,boss:true}
+  hushlord: {name:'대침묵',emoji:'🌑',hp:1700,spd:19,bounty:250,r:30,color:'#5a5570',dark:'#3a3648',leak:12,boss:true}
 };
 
 /* 20 authored waves: [foe, count, intervalSeconds] per group */
 const WAVES=[
   {n:'첫 보슬비',   g:[['grumble',6,1.1]]},
-  {n:'Pitter Patter',   g:[['grumble',10,0.9]]},
-  {n:'Static Sparks',   g:[['grumble',6,0.9],['skitter',5,0.7]]},
-  {n:'Skitter Scatter', g:[['skitter',11,0.55]]},
-  {n:'Low Rumble',      g:[['mumbler',2,2.2],['grumble',8,0.8]]},
-  {n:'Drizzle Deluxe',  g:[['grumble',16,0.5]]},
-  {n:'Egg Drop',        g:[['echoegg',3,2.0],['grumble',6,0.7]]},
+  {n:'후두둑',   g:[['grumble',10,0.9]]},
+  {n:'정전기 불꽃',   g:[['grumble',6,0.9],['skitter',5,0.7]]},
+  {n:'후다닥 흩어짐', g:[['skitter',11,0.55]]},
+  {n:'낮은 울림',      g:[['mumbler',2,2.2],['grumble',8,0.8]]},
+  {n:'디럭스 이슬비',  g:[['grumble',16,0.5]]},
+  {n:'달걀 낙하',        g:[['echoegg',3,2.0],['grumble',6,0.7]]},
   {n:'Thunderfeet',     g:[['skitter',7,0.6],['mumbler',3,2.0]]},
-  {n:'Fog Rolls In',    g:[['drifter',5,1.3],['grumble',8,0.7]]},
-  {n:'Mumbler March',   g:[['mumbler',5,1.8],['grumble',6,0.6]]},
-  {n:'Omelette Bar',    g:[['echoegg',5,1.6],['skitter',6,0.6]]},
-  {n:'Ghost Parade',    g:[['drifter',9,0.9]]},
+  {n:'안개가 밀려온다',    g:[['drifter',5,1.3],['grumble',8,0.7]]},
+  {n:'웅얼이 행진',   g:[['mumbler',5,1.8],['grumble',6,0.6]]},
+  {n:'오믈렛 바',    g:[['echoegg',5,1.6],['skitter',6,0.6]]},
+  {n:'유령 퍼레이드',    g:[['drifter',9,0.9]]},
   {n:'Cloudburst',      g:[['grumble',14,0.4],['grumble',10,0.35]]},
-  {n:'Mixed Weather',   g:[['mumbler',3,1.6],['drifter',4,1.0],['skitter',7,0.5]]},
+  {n:'뒤섞인 날씨',   g:[['mumbler',3,1.6],['drifter',4,1.0],['skitter',7,0.5]]},
   {n:'Eggstravaganza',  g:[['echoegg',8,1.2]]},
-  {n:'Zippy Static',    g:[['skitter',14,0.4],['mumbler',3,1.6]]},
-  {n:'Soupy Fog',       g:[['drifter',6,0.9],['echoegg',5,1.2],['grumble',8,0.5]]},
-  {n:'Boulder Ball',    g:[['mumbler',8,1.4],['skitter',6,0.5]]},
-  {n:'The Big Grey',    g:[['grumble',12,0.4],['drifter',6,0.8],['mumbler',4,1.4],['echoegg',4,1.0]]},
-  {n:'The Great Hush',  g:[['hushlord',1,0.5],['grumble',8,1.5],['skitter',6,0.8]]}
+  {n:'지직 정전기',    g:[['skitter',14,0.4],['mumbler',3,1.6]]},
+  {n:'수프 안개',       g:[['drifter',6,0.9],['echoegg',5,1.2],['grumble',8,0.5]]},
+  {n:'바위 공',    g:[['mumbler',8,1.4],['skitter',6,0.5]]},
+  {n:'거대한 회색',    g:[['grumble',12,0.4],['drifter',6,0.8],['mumbler',4,1.4],['echoegg',4,1.0]]},
+  {n:'대침묵',  g:[['hushlord',1,0.5],['grumble',8,1.5],['skitter',6,0.8]]}
 ];
 
 function hpMul(w){return 1+(w-1)*0.22+Math.pow(Math.max(0,w-20),1.3)*0.35;}
@@ -506,7 +506,7 @@ function hurt(e,dmg){
     if(e.def.boss){
       burst(e.x,e.y,'#b39ddb',22);
       ringP(e.x,e.y,90,'#b39ddb');
-      showBanner('The Great Hush dissolves!','the meadow holds its breath…');
+      showBanner('대침묵이 흩어진다!','초원이 숨을 죽입니다…');
     }
   }
 }
@@ -685,7 +685,7 @@ function startWave(){
   waveStart=simTime;
   phase='combat';
   const boss=def.g.some(g=>g[0]==='hushlord');
-  showBanner('Wave '+waveNum+(def.n?' — '+def.n:''),boss?'The Great Hush approaches… stay forte!':'');
+  showBanner('Wave '+waveNum+(def.n?' — '+def.n:''),boss?'대침묵이 다가옵니다… 포르테를 유지하세요!':'');
   if(boss)sfx('boss');
   syncWavePanel();
 }
@@ -707,7 +707,7 @@ function onWaveClear(){
     victoryShown=true;
     showVictory();
   }else{
-    showBanner('Wave clear!','+'+bonus+' coins — tune up for the next one');
+    showBanner('웨이브 클리어!','+'+bonus+' coins — tune up for the next one');
   }
   waveNum++;
   syncWavePanel();
@@ -717,25 +717,25 @@ function gameOver(){
   phase='over';
   sfx('lose');
   showOverlay(
-    '<h2>🌧 The Hollow Falls Silent…</h2>'+
+    '<h2>🌧 할로우가 침묵한다…</h2>'+
     '<p>The Hush reached the Songbird\'s nest on wave '+waveNum+'.<br>Tune up and try again — a brand-new path awaits!</p>'+
     '<div class="stats"><span>⭐ '+score+'</span><span>🌊 wave '+waveNum+'</span></div>'+
-    '<button class="btn primary" id="btnOvRestart">🎵 Play again</button>'
+    '<button class="btn primary" id="btnOvRestart">🎵 다시 플레이</button>'
   );
   document.getElementById('btnOvRestart').addEventListener('click',resetGame);
 }
 function showVictory(){
   sfx('win');
   showOverlay(
-    '<h2>🎉 The Hollow Sings Again!</h2>'+
-    '<p>You survived all 20 waves and the Songbird\'s melody is safe.<br>Fancy an encore? Endless waves keep scaling…</p>'+
+    '<h2>🎉 할로우가 다시 노래한다!</h2>'+
+    '<p>20웨이브를 모두 버텨냈고 노래새의 멜로디는 안전합니다.<br>앙코르 하실래요? 끝없는 웨이브가 계속 강해집니다…</p>'+
     '<div class="stats"><span>⭐ '+score+'</span><span>❤️ '+lives+'</span></div>'+
-    '<button class="btn primary" id="btnEndless">🎤 Encore! (endless)</button>'+
-    '<button class="btn" id="btnOvRestart">↻ New song</button>'
+    '<button class="btn primary" id="btnEndless">🎤 앙코르! (무한)</button>'+
+    '<button class="btn" id="btnOvRestart">↻ 새 노래</button>'
   );
   document.getElementById('btnEndless').addEventListener('click',()=>{
     endless=true;hideOverlay();
-    showBanner('Encore!','waves keep coming — how long can you last?');
+    showBanner('앙코르!','웨이브가 계속 옵니다 — 얼마나 버틸 수 있을까요?');
   });
   document.getElementById('btnOvRestart').addEventListener('click',resetGame);
 }
@@ -756,7 +756,7 @@ function resetGame(){
   ui.btnSpeed.textContent='1×';
   hideOverlay();
   syncCards();syncSel(true);syncWavePanel(true);
-  showBanner('하모니 할로우','The Hush is coming… build your band!');
+  showBanner('하모니 할로우','고요가 다가옵니다… 밴드를 결성하세요!');
 }
 
 /* ================= build / upgrade / sell ================= */
@@ -765,9 +765,9 @@ function tryPlace(cx,cy){
   const def=TOWERS[blueprint];
   const key=cx+','+cy;
   if(cx<0||cy<0||cx>=COLS||cy>=ROWS||blocked.has(key)||occupied.has(key)){
-    toast('Can\'t build there!');sfx('no');return;
+    toast('거기엔 지을 수 없어요!');sfx('no');return;
   }
-  if(gold<def.cost){toast('Not enough coins!');sfx('no');return;}
+  if(gold<def.cost){toast('코인이 부족합니다!');sfx('no');return;}
   gold-=def.cost;bump(ui.chipGold);
   const tw={type:blueprint,cx,cy,x:cx*CELL+CELL/2,y:cy*CELL+CELL/2,lvl:0,cd:0,aim:-Math.PI/2,ph:rand(0,TAU),invested:def.cost,mutedUntil:0,fireA:0};
   towers.push(tw);occupied.add(key);
@@ -781,7 +781,7 @@ function upgradeSel(){
   const def=TOWERS[tw.type];
   if(tw.lvl>=MAX_LVL)return;
   const cost=def.levels[tw.lvl+1].up;
-  if(gold<cost){toast('Not enough coins!');sfx('no');return;}
+  if(gold<cost){toast('코인이 부족합니다!');sfx('no');return;}
   gold-=cost;tw.lvl++;tw.invested+=cost;
   bump(ui.chipGold);
   sfx('up');
@@ -1172,7 +1172,7 @@ function drawFoe(e){
     ctx.fillStyle='rgba(70,54,83,0.75)';
     rrect(e.x-w/2,e.y-def.r-30,w,13,6);ctx.fill();
     ctx.fillStyle='#ffe9a8';
-    ctx.fillText('THE GREAT HUSH',e.x,e.y-def.r-20);
+    ctx.fillText('대침묵',e.x,e.y-def.r-20);
   }
 }
 function drawEnemies(){for(const e of enemies)if(!e.dead)drawFoe(e);}
@@ -1278,7 +1278,7 @@ function render(){
     ctx.font='800 34px "Chalkboard SE","Comic Sans MS",sans-serif';
     ctx.textAlign='center';
     ctx.fillStyle='#fffdf6';
-    ctx.fillText('⏸ Paused',W/2,H/2);
+    ctx.fillText('⏸ 일시정지',W/2,H/2);
   }
 }
 
@@ -1364,7 +1364,7 @@ function syncSel(force){
   ui.selStats.innerHTML='<div>Damage<b>'+L.dmg+'</b></div><div>Range<b>'+L.rng+'</b></div>'+
     '<div>Tempo<b>'+L.rate+'/s</b></div>'+special;
   if(tw.lvl>=MAX_LVL){
-    ui.btnUpgrade.textContent='✨ MAX';
+    ui.btnUpgrade.textContent='✨ 최대';
     ui.btnUpgrade.disabled=true;
   }else{
     const cost=def.levels[tw.lvl+1].up;
@@ -1376,7 +1376,7 @@ function syncSel(force){
 let lastChipsKey='';
 function syncWavePanel(force){
   const def=waveDef(waveNum);
-  setTxt(ui.waveKicker,phase==='combat'?'Now playing':'다음 웨이브');
+  setTxt(ui.waveKicker,phase==='combat'?'연주 중':'다음 웨이브');
   setTxt(ui.waveTitle,'Wave '+waveNum+(def.n?' — '+def.n:''));
   const ck=String(waveNum);
   if(force||ck!==lastChipsKey){
@@ -1394,11 +1394,11 @@ function syncWavePanel(force){
     setTxt(ui.btnStart,'▶ Start Wave '+waveNum);
   }else if(phase==='over'){
     ui.btnStart.disabled=true;
-    setTxt(ui.btnStart,'🌧 silenced');
+    setTxt(ui.btnStart,'🌧 침묵됨');
   }
   setTxt(ui.waveNote,phase==='combat'
-    ?'The Hush is marching! You can still build, upgrade and sell.'
-    :'Build & upgrade while the meadow is calm.');
+    ?'고요가 행진 중입니다! 건설, 업그레이드, 판매는 계속할 수 있어요.'
+    :'초원이 고요한 동안 건설하고 업그레이드하세요.');
   ui.btnReroll.style.display=(waveNum===1&&phase==='build'&&towers.length===0)?'':'none';
 }
 function syncHUD(){
@@ -1453,7 +1453,7 @@ function togglePause(){
   if(phase==='over')return;
   paused=!paused;
   ui.btnPause.textContent=paused?'▶':'⏸';
-  if(paused)showBanner('일시정지됨','take a breath 🌿');else hideBanner();
+  if(paused)showBanner('일시정지됨','숨 좀 돌리세요 🌿');else hideBanner();
 }
 function toggleSpeed(){
   speed=speed===1?2:1;
@@ -1470,7 +1470,7 @@ ui.btnSpeed.addEventListener('click',toggleSpeed);
 ui.btnMute.addEventListener('click',toggleMute);
 ui.btnRestart.addEventListener('click',()=>{
   if(towers.length||waveNum>1||phase==='combat'){
-    if(!confirm('Start a new song? Your current meadow will be lost.'))return;
+    if(!confirm('새 노래를 시작할까요? 현재 초원은 사라집니다.'))return;
   }
   resetGame();
 });
@@ -1484,7 +1484,7 @@ ui.btnReroll.addEventListener('click',()=>{
   computeBlocked();
   decor=genDecor(seed);
   sfx('build');
-  showBanner('New path!','a fresh winding trail appears');
+  showBanner('새 길!','새 구불구불한 길이 나타났어요');
 });
 ui.btnUpgrade.addEventListener('click',upgradeSel);
 ui.btnSell.addEventListener('click',sellSel);

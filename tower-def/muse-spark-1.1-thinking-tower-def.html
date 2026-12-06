@@ -3,7 +3,7 @@
 <head><script type='text/javascript' src='https://1276535835550792.a.metaaiusercontent.com/tajFjY8ViJpy2T4Li0wNaYJIg9esY1LMm_PSIhdjTWqCQk9i-87gqM0UKKc9Oskg6Gs1qNBabjYOPChSnqYgrFODVmBnhnJpkJoABFCQkiswTHtIQNcJBTiv3RYIjGICDnbqtyr-K8OaM3YC7GzwDVWlf_trCNSe2peeQVOkowDHRfn3bcDD66b7CIYuHd5_SOwY8B4_8sdYWBwzThXqbOtAHVaCqWSI2MHQU4xmJVYcyLfgiYkG3hUFcuK50RilDdR4G1urN-cmxEqm5z3-0N6VomwH-5SvBxzwmZD2XiNqkK56RftS2l_h8nMjItBSntMayIz3_WH874-1ushX0hs5qNLy9mTgWK29Qha4XASbSxXEKUbzSym5_CXu5DuDNPB-TXHTmDuERIO1lZ2Nqt6ZdV9ynFj6hWq91S1IzClwnqDZ4CyXftL7iN0dkyg_s_64U1op7OKhGf6LFyoJwbUwX-ShacJMY3WTquCH8ikD96Zsv_6Cr1ZZEU9OdPBChoBm9Yw7ZBqCXR888zyBSfviad2VeeL5psnuYASISaaWJDIFcrl7h2M564lJGzUx2WMxRH0yudsr9YF6J5U0j3ujvu8mnfHxtuQL6mEWfiE5l9y-JwIapw6B-U962fqn7NcBTc-UTSqzAap39LhJOUkc5fTfzFdlXg'></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>THE ATLAS THAT DREW ITSELF — Cartomancer's Defense</title>
+<title>스스로 그린 아틀라스 — 카르토맨서의 방어</title>
 <style>
   /* No external fonts — fully offline. Using system font stack with hand-drawn feel via transforms */
   :root{
@@ -217,24 +217,24 @@
 <body>
 <div id="topbar">
   <div id="brand">
-    <h1>Cartomancer's Atlas</h1>
-    <small>v. 1923 — Living Edition</small>
+    <h1>카르토맨서의 아틀라스</h1>
+    <small>v. 1923 — 살아 있는 판</small>
   </div>
   <div id="stats">
     <div class="stat ink">INK <b id="ink">120</b></div>
     <div class="stat">INTEGRITY <b id="lives">20</b></div>
     <div class="stat">REVISION <b id="wave">1 / 20</b></div>
-    <button id="btn-next">Next Revision ▶</button>
-    <button id="btn-new" title="New Random Chart" style="font-family:'Special Elite';padding:8px 10px;border:1.5px solid var(--ink);background:var(--paper);cursor:pointer;box-shadow:2px 2px 0 var(--ink)">↻ New Atlas</button>
+    <button id="btn-next">다음 개정 ▶</button>
+    <button id="btn-new" title="새 무작위 해도" style="font-family:'Special Elite';padding:8px 10px;border:1.5px solid var(--ink);background:var(--paper);cursor:pointer;box-shadow:2px 2px 0 var(--ink)">↻ 새 아틀라스</button>
   </div>
 </div>
 
 <div id="main">
   <div id="leftPanel">
-    <div id="shopTitle">Drafting Instruments — click then place on parchment</div>
+    <div id="shopTitle">제도 기구 — 클릭한 뒤 양피지에 배치</div>
     <div id="towerList"></div>
     <div id="loreBox">
-      <h3>Elara's Marginalia — <span id="lorePage">Folio 1</span></h3>
+      <h3>엘라라의 여백 메모 — <span id="lorePage">폴리오 1</span></h3>
       <div id="loreText"></div>
     </div>
   </div>
@@ -244,14 +244,14 @@
       <canvas id="game"></canvas>
       <div id="inspectPanel">
         <h4 id="inspName">Tower</h4>
-        <div class="big" id="inspLevel">Level 0 — Base</div>
+        <div class="big" id="inspLevel">레벨 0 — 기본</div>
         <div class="row"><span>Damage</span><b id="inspDmg">-</b></div>
         <div class="row"><span>Range</span><b id="inspRng">-</b></div>
         <div class="row"><span>Tempo</span><b id="inspRate">-</b></div>
         <div class="row"><span>Special</span><b id="inspSpec">-</b></div>
         <div id="inspDesc" style="font-size:12px;margin-top:8px;line-height:1.35;opacity:.85;font-style:italic"></div>
-        <button id="btn-upgrade">Upgrade — <span id="upCost">-</span> ink</button>
-        <button id="btn-sell" class="sell">Lift Instrument (Refund 70%)</button>
+        <button id="btn-upgrade">업그레이드 — <span id="upCost">-</span> ink</button>
+        <button id="btn-sell" class="sell">기구 회수 (70% 환불)</button>
         <div id="inspUpgrades" style="display:flex;gap:6px;margin-top:10px"></div>
       </div>
     </div>
@@ -259,8 +259,8 @@
 
   <div id="rightPanel">
     <div id="waveBox">
-      <h3>Next Revision</h3>
-      <div id="waveTitle">Wave 1 — First Smudges</div>
+      <h3>다음 개정</h3>
+      <div id="waveTitle">웨이브 1 — 첫 얼룩</div>
       <div id="waveComp"></div>
     </div>
     <div id="logBox"></div>
@@ -269,16 +269,16 @@
 
 <div id="overlay">
   <div id="overlayCard">
-    <h2>THE ATLAS THAT DREW ITSELF <span>An ink defense by Elara Quill, 1923</span></h2>
+    <h2>스스로 그린 아틀라스 <span>엘라라 퀼의 잉크 방어전, 1923</span></h2>
     <p>In 1923, cartographer <b>Elara Quill</b> discovered maps don't describe the world — they <em>negotiate</em> with it. Her final Atlas contains a living chart that redraws itself each night, trying to deliver itself to the Mnemonic Archive before dawn.</p>
-    <p>The white spaces between maps — <b>쓰이지 않은 것</b> — hate being defined. They send <em>Smudges, Redactors, Coffee Rings, Torn Edges and Palimpsests</em> to erase the road as you draw it.</p>
-    <p>You are its last <b>Cartomancer</b>. Your only weapons are drafting instruments: a compass that bites, a quill that bleeds, a brass sextant that sees too far, a wind rose that remembers gales, and a paperweight mountain heavy enough to pin down reality.</p>
-    <p style="font-family:'Special Elite';font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-top:6px">How to play: Place instruments outside the ink-river. Survive 20 revisions. Between revisions you may upgrade. Integrity = 20. Ink is your currency. New Atlas = new random river.</p>
+    <p>The white spaces between maps — <b>쓰이지 않은 것</b> — hate being defined. They send <em>얼룩, 삭제자, 커피 자국, 찢어진 가장자리, 팰림프세스트</em> 가 길을 그리는 족족 지우려 합니다.</p>
+    <p>당신은 그 마지막  <b>Cartomancer</b>. 당신의 유일한 무기는 제도 기구뿐입니다. 무는 컴퍼스, 피 흘리는 깃펜, 너무 멀리 보는 놋쇠 육분의, 폭풍을 기억하는 바람장미, 그리고 현실을 눌러 고정할 만큼 무거운 문진 산.</p>
+    <p style="font-family:'Special Elite';font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-top:6px">플레이 방법: 잉크 강 바깥에 기구를 배치하세요. 개정 20회를 버티세요. 개정 사이에 업그레이드할 수 있습니다. 완전성 = 20. 잉크가 화폐입니다. 새 아틀라스 = 새 무작위 강.</p>
     <div class="cols">
-      <button class="btn primary" id="btn-start">Bind the Atlas</button>
-      <button class="btn" id="btn-lore">Read Folio</button>
+      <button class="btn primary" id="btn-start">아틀라스 제본</button>
+      <button class="btn" id="btn-lore">폴리오 읽기</button>
     </div>
-    <p style="font-size:11.5px;opacity:.6">Quirky look: hand-wobbled lines, paper grain, ink bleed. Responsive. No dependencies. Single file.</p>
+    <p style="font-size:11.5px;opacity:.6">독특한 외형: 손으로 떤 선, 종이 결, 번지는 잉크. 반응형. 의존성 없음. 단일 파일.</p>
   </div>
 </div>
 
@@ -286,7 +286,7 @@
 /* ===================== LORE & DATA ===================== */
 const LORE_FOLIOS = [
   `Folio I — The Contract
-"Maps are not pictures. They are arguments. The land listens, reluctantly." — E. Quill, margin note, 1921
+"지도는 그림이 아니다. 논거다. 땅은 마지못해 귀 기울인다." — E. Quill, margin note, 1921
 
 We thought we were measuring. In truth, we were bargaining.`,
   `Folio III — The Unwritten
@@ -313,80 +313,80 @@ My paperweight is from Chamonix. It remembers being bigger.`
 ];
 
 const ENEMY_DEFS = {
-  blot:       {name:"Blot", hp:28, speed:1.35, bounty:5, color:"#2b2b2b", size:8, trait:"Swift, weak. First to leak through."},
-  smear:      {name:"Smear", hp:55, speed:0.95, bounty:8, color:"#3d2e2e", size:11, trait:"Leaves faint trail that slows towers? No — just ugly."},
-  scribble:   {name:"Scribble Sprite", hp:38, speed:1.65, bounty:10, color:"#5a3d2a", size:9, trait:"Erratic, jitters. Hard to hit."},
-  coffee:     {name:"커피 얼룩", hp:220, speed:0.55, bounty:22, color:"#6b4a2f", size:18, trait:"Tank. Stains the river brown."},
-  torn:       {name:"Torn Edge", hp:70, speed:1.05, bounty:14, color:"#9a8a78", size:12, trait:"On death splits into 2 Blots."},
-  footnote:   {name:"Footnote Gremlin", hp:45, speed:1.8, bounty:12, color:"#444", size:8, trait:"Dodges 25% of shots."},
-  redactor:   {name:"Redactor", hp:140, speed:0.85, bounty:18, color:"#111", size:13, trait:"Armored — takes -40% from Compass."},
-  palimpsest: {name:"Palimpsest", hp:180, speed:0.75, bounty:20, color:"#7a6a5a", size:14, trait:"Regenerates 4 HP/sec."},
-  unwritten:  {name:"쓰이지 않은 것", hp:1200, speed:0.6, bounty:150, color:"#0a0a0a", size:28, trait:"Boss. The white that learned to walk."}
+  blot:       {name:"Blot", hp:28, speed:1.35, bounty:5, color:"#2b2b2b", size:8, trait:"빠르고 약하다. 가장 먼저 새어 나온다."},
+  smear:      {name:"Smear", hp:55, speed:0.95, bounty:8, color:"#3d2e2e", size:11, trait:"타워를 늦추는 옅은 흔적을 남긴다? 아니, 그냥 보기 흉할 뿐."},
+  scribble:   {name:"낙서 요정", hp:38, speed:1.65, bounty:10, color:"#5a3d2a", size:9, trait:"불규칙하게 떨린다. 맞히기 어렵다."},
+  coffee:     {name:"커피 얼룩", hp:220, speed:0.55, bounty:22, color:"#6b4a2f", size:18, trait:"탱커. 강을 갈색으로 물들인다."},
+  torn:       {name:"찢어진 가장자리", hp:70, speed:1.05, bounty:14, color:"#9a8a78", size:12, trait:"죽으면 얼룩 2개로 갈라진다."},
+  footnote:   {name:"각주 그렘린", hp:45, speed:1.8, bounty:12, color:"#444", size:8, trait:"사격의 25%를 회피한다."},
+  redactor:   {name:"Redactor", hp:140, speed:0.85, bounty:18, color:"#111", size:13, trait:"장갑 — 컴퍼스에서 받는 피해 -40%."},
+  palimpsest: {name:"Palimpsest", hp:180, speed:0.75, bounty:20, color:"#7a6a5a", size:14, trait:"초당 체력 4 재생."},
+  unwritten:  {name:"쓰이지 않은 것", hp:1200, speed:0.6, bounty:150, color:"#0a0a0a", size:28, trait:"보스. 걷는 법을 배운 흰색."}
 };
 
 const TOWER_DEFS = {
   compass: {
-    key:'compass', name:"Dividing Compass", icon:"◐", cost:45,
-    desc:"Needle-pricks. Honest, brutal, single-target. The cartographer's first argument.",
-    lore:"Two legs, one wound. It walks by stabbing.",
+    key:'compass', name:"분할 컴퍼스", icon:"◐", cost:45,
+    desc:"바늘 찌르기. 정직하고 잔혹한 단일 대상. 지도 제작자의 첫 논거.",
+    lore:"다리 둘, 상처 하나. 찌르며 걷는다.",
     levels:[
-      {dmg:14, range:110, rate:0.85, cost:0, desc:"Base — brass bite"},
-      {dmg:24, range:120, rate:0.85, cost:35, desc:"Sharpened Point — +71% dmg"},
-      {dmg:24, range:125, rate:1.35, cost:65, desc:"Twin Needles — fires twice"},
-      {dmg:42, range:135, rate:1.35, cost:110, desc:"Golden Ratio — critical 20% for 2x"},
-      {dmg:68, range:150, rate:1.55, cost:180, desc:"True North — never misses, pierces armor"}
+      {dmg:14, range:110, rate:0.85, cost:0, desc:"기본 — 놋쇠 물기"},
+      {dmg:24, range:120, rate:0.85, cost:35, desc:"벼린 끝 — 피해 +71%"},
+      {dmg:24, range:125, rate:1.35, cost:65, desc:"쌍둥이 바늘 — 두 번 발사"},
+      {dmg:42, range:135, rate:1.35, cost:110, desc:"황금비 — 20% 확률로 2배 치명타"},
+      {dmg:68, range:150, rate:1.55, cost:180, desc:"진북 — 빗나가지 않고 방어구 관통"}
     ],
     color:"#b48a4a", projColor:"#c9a86a"
   },
   quill: {
-    key:'quill', name:"Cartographer's Quill", icon:"✒", cost:70,
-    desc:"Splashes iron-gall ink. Area stain that lingers, burns, slows.",
-    lore:"It doesn't write. It confesses.",
+    key:'quill', name:"지도 제작자의 깃펜", icon:"✒", cost:70,
+    desc:"오배자 잉크를 튀깁니다. 오래 남아 타고 둔화시키는 범위 얼룩.",
+    lore:"쓰지 않는다. 고백한다.",
     levels:[
-      {dmg:12, range:105, rate:0.65, cost:0, splash:42, dot:0, slow:0, desc:"Base — blot"},
-      {dmg:16, range:110, rate:0.70, cost:50, splash:56, dot:3, slow:0.15, desc:"Iron Gall — ink burns 3/s for 3s"},
-      {dmg:22, range:118, rate:0.70, cost:85, splash:78, dot:5, slow:0.22, desc:"Blotted — 40% larger puddles"},
-      {dmg:28, range:118, rate:0.85, cost:135, splash:90, dot:7, slow:0.35, desc:"Cartouche — heavy slow"},
-      {dmg:44, range:130, rate:0.95, cost:190, splash:115, dot:12, slow:0.45, desc:"Illuminated — golden fire"}
+      {dmg:12, range:105, rate:0.65, cost:0, splash:42, dot:0, slow:0, desc:"기본 — 얼룩"},
+      {dmg:16, range:110, rate:0.70, cost:50, splash:56, dot:3, slow:0.15, desc:"오배자 — 잉크가 3초간 초당 3 화상"},
+      {dmg:22, range:118, rate:0.70, cost:85, splash:78, dot:5, slow:0.22, desc:"번짐 — 웅덩이 40% 확대"},
+      {dmg:28, range:118, rate:0.85, cost:135, splash:90, dot:7, slow:0.35, desc:"카르투슈 — 강한 둔화"},
+      {dmg:44, range:130, rate:0.95, cost:190, splash:115, dot:12, slow:0.45, desc:"채색 — 황금 불꽃"}
     ],
     color:"#2f3d2e", projColor:"#4a6b5a"
   },
   sextant: {
-    key:'sextant', name:"Brass Sextant", icon:"⌖", cost:90,
-    desc:"Sees beyond the paper. Extreme range, slow, devastating.",
-    lore:"Measures angles to stars that haven't been drawn yet.",
+    key:'sextant', name:"놋쇠 육분의", icon:"⌖", cost:90,
+    desc:"종이 너머를 봅니다. 극한의 사거리, 느림, 파괴적.",
+    lore:"아직 그려지지 않은 별들까지의 각도를 잰다.",
     levels:[
-      {dmg:58, range:210, rate:0.38, cost:0, desc:"Base — celestial fix"},
-      {dmg:92, range:235, rate:0.40, cost:70, desc:"Polished Lens — +range, +dmg"},
-      {dmg:92, range:260, rate:0.52, cost:115, desc:"Chronometer Sync — faster, sees camo footnotes"},
-      {dmg:145, range:285, rate:0.52, cost:165, desc:"Parallax — pierces 3 enemies"},
-      {dmg:230, range:320, rate:0.60, cost:240, desc:"Event Horizon — marks target, +50% dmg taken 2s"}
+      {dmg:58, range:210, rate:0.38, cost:0, desc:"기본 — 천체 측정"},
+      {dmg:92, range:235, rate:0.40, cost:70, desc:"연마한 렌즈 — +사거리, +피해"},
+      {dmg:92, range:260, rate:0.52, cost:115, desc:"크로노미터 동기 — 더 빠르고, 위장한 각주를 봄"},
+      {dmg:145, range:285, rate:0.52, cost:165, desc:"시차 — 적 3명 관통"},
+      {dmg:230, range:320, rate:0.60, cost:240, desc:"사건의 지평선 — 대상 표식, 2초간 받는 피해 +50%"}
     ],
     color:"#7a5a3a", projColor:"#d6b87a"
   },
   windrose: {
-    key:'windrose', name:"Wind Rose", icon:"❋", cost:60,
-    desc:"Doesn't kill — humiliates. Gusts push, slow, and generate extra ink on trade winds.",
-    lore:"The compass rose remembers every storm it has never felt.",
+    key:'windrose', name:"바람장미", icon:"❋", cost:60,
+    desc:"죽이지 않고 굴욕을 줍니다. 돌풍이 밀고 늦추며, 무역풍에서 추가 잉크를 만듭니다.",
+    lore:"나침 장미는 한 번도 느끼지 못한 모든 폭풍을 기억한다.",
     levels:[
-      {dmg:4, range:115, rate:0.9, slow:0.30, push:18, econ:0, cost:0, desc:"Base — breeze"},
-      {dmg:7, range:125, rate:1.0, slow:0.38, push:26, econ:0, cost:45, desc:"Gale — stronger push"},
-      {dmg:9, range:135, rate:1.1, slow:0.45, push:34, econ:0.15, cost:75, desc:"Monsoon — wider gust, 15% ink trickle"},
-      {dmg:12, range:145, rate:1.2, slow:0.55, push:44, econ:0.25, cost:120, desc:"Trade Winds — 25% economy + slow"},
-      {dmg:18, range:165, rate:1.35, slow:0.68, push:62, econ:0.40, cost:175, desc:"Hurricane Eye — near-stop + 40% economy"}
+      {dmg:4, range:115, rate:0.9, slow:0.30, push:18, econ:0, cost:0, desc:"기본 — 산들바람"},
+      {dmg:7, range:125, rate:1.0, slow:0.38, push:26, econ:0, cost:45, desc:"강풍 — 더 강한 밀침"},
+      {dmg:9, range:135, rate:1.1, slow:0.45, push:34, econ:0.15, cost:75, desc:"몬순 — 더 넓은 돌풍, 잉크 15% 적립"},
+      {dmg:12, range:145, rate:1.2, slow:0.55, push:44, econ:0.25, cost:120, desc:"무역풍 — 경제 25% + 둔화"},
+      {dmg:18, range:165, rate:1.35, slow:0.68, push:62, econ:0.40, cost:175, desc:"허리케인의 눈 — 거의 정지 + 경제 40%"}
     ],
     color:"#5a7a8a", projColor:"#8ab4c4"
   },
   mountain: {
-    key:'mountain', name:"Paperweight Mt.", icon:"▲", cost:110,
-    desc:"Slams down. Stuns, crushes everything in a radius. Holds reality in place.",
-    lore:"From Chamonix. Remembers being bigger.",
+    key:'mountain', name:"문진 산", icon:"▲", cost:110,
+    desc:"내리찍습니다. 반경 내 모든 것을 기절시키고 짓누릅니다. 현실을 제자리에 붙듭니다.",
+    lore:"샤모니산. 더 컸던 때를 기억한다.",
     levels:[
-      {dmg:38, range:95, rate:0.30, stun:0.6, radius:52, cost:0, desc:"Base — foothill stomp"},
-      {dmg:62, range:100, rate:0.33, stun:0.9, radius:64, cost:80, desc:"Foothills — bigger quake"},
-      {dmg:95, range:105, rate:0.36, stun:1.2, radius:78, cost:130, desc:"Avalanche — slow after stun"},
-      {dmg:150, range:110, rate:0.40, stun:1.6, radius:92, cost:185, desc:"Tectonic — double slam"},
-      {dmg:240, range:120, rate:0.48, stun:2.1, radius:115, cost:260, desc:"Atlas Shoulder — map shudders"}
+      {dmg:38, range:95, rate:0.30, stun:0.6, radius:52, cost:0, desc:"기본 — 산기슭 쿵"},
+      {dmg:62, range:100, rate:0.33, stun:0.9, radius:64, cost:80, desc:"산기슭 — 더 큰 지진"},
+      {dmg:95, range:105, rate:0.36, stun:1.2, radius:78, cost:130, desc:"눈사태 — 기절 후 둔화"},
+      {dmg:150, range:110, rate:0.40, stun:1.6, radius:92, cost:185, desc:"지각 — 이중 내리찍기"},
+      {dmg:240, range:120, rate:0.48, stun:2.1, radius:115, cost:260, desc:"아틀라스의 어깨 — 지도가 떨림"}
     ],
     color:"#6b5a4a", projColor:"#a89078"
   }
@@ -394,26 +394,26 @@ const TOWER_DEFS = {
 
 /* 20 WAVES - hand-crafted with escalating composition */
 const WAVES = [
-  {title:"First Smudges", lore:"The white learns to leak.", comp:[{t:'blot',c:12,s:22},{t:'smear',c:2,s:40}]},
-  {title:"여백 메모", lore:"Something scribbled in the margin. It moves.", comp:[{t:'blot',c:18,s:18},{t:'scribble',c:5,s:28}]},
-  {title:"Spilled Ink", lore:"Elara knocked her ink at 3am. It kept spreading.", comp:[{t:'blot',c:20,s:16},{t:'smear',c:6,s:22},{t:'torn',c:2,s:35}]},
-  {title:"Footnotes Awake", lore:"Footnotes are supposed to stay at the bottom.", comp:[{t:'footnote',c:10,s:20},{t:'blot',c:15,s:14},{t:'smear',c:4,s:26}]},
-  {title:"Coffee Rings I", lore:"First boss: a ring from 1919 that never dried.", comp:[{t:'coffee',c:1,s:0},{t:'blot',c:10,s:18},{t:'smear',c:8,s:20}], boss:'coffee'},
-  {title:"Redaction Draft", lore:"Someone blacked out a village. The black walks.", comp:[{t:'redactor',c:6,s:26},{t:'footnote',c:8,s:16},{t:'torn',c:4,s:22}]},
-  {title:"Palimpsest Echo", lore:"A map written, erased, written again. It remembers both.", comp:[{t:'palimpsest',c:3,s:30},{t:'smear',c:12,s:14},{t:'scribble',c:10,s:12}]},
-  {title:"Torn Atlas", lore:"The Atlas tore itself to escape.", comp:[{t:'torn',c:12,s:18},{t:'blot',c:20,s:10},{t:'footnote',c:6,s:16}]},
-  {title:"Ink Storm", lore:"It rained inside the Archive. Ink, not water.", comp:[{t:'blot',c:30,s:10},{t:'scribble',c:15,s:9},{t:'smear',c:10,s:12}]},
-  {title:"The Unwritten — First Draft", lore:"Boss: The white learned a shape.", comp:[{t:'unwritten',c:1,s:0},{t:'redactor',c:8,s:20},{t:'palimpsest',c:4,s:22}], boss:'unwritten'},
-  {title:"Scribble Swarm", lore:"Every doodle Elara made while on the phone. At once.", comp:[{t:'scribble',c:35,s:8},{t:'footnote',c:12,s:12}]},
-  {title:"Redactor Bureau", lore:"They carry memos: 'REDACT RIVER'.", comp:[{t:'redactor',c:14,s:18},{t:'coffee',c:2,s:30},{t:'smear',c:10,s:16}]},
-  {title:"Coffee Rings II — Stained Council", lore:"Three rings. They confer.", comp:[{t:'coffee',c:3,s:28},{t:'torn',c:10,s:16},{t:'palimpsest',c:5,s:20}], boss:'coffee'},
-  {title:"Footnote Plague", lore:"The footnotes escaped the bottom. They multiply.", comp:[{t:'footnote',c:28,s:10},{t:'blot',c:20,s:9},{t:'redactor',c:6,s:18}]},
-  {title:"Palimpsest Layering", lore:"How many maps can occupy one place? Answer: too many.", comp:[{t:'palimpsest',c:10,s:18},{t:'redactor',c:8,s:18},{t:'coffee',c:2,s:26}]},
-  {title:"The Unwritten — Second Draft", lore:"Boss returns, better edited.", comp:[{t:'unwritten',c:1,s:0},{t:'palimpsest',c:8,s:16},{t:'torn',c:12,s:14}], boss:'unwritten'},
-  {title:"Tornado of Paper", lore:"Wind rose's fault. It remembered too hard.", comp:[{t:'torn',c:20,s:10},{t:'scribble',c:20,s:8},{t:'footnote',c:14,s:10}]},
-  {title:"Redaction Hour", lore:"Everything gets censored at 4pm.", comp:[{t:'redactor',c:20,s:14},{t:'coffee',c:3,s:22},{t:'palimpsest',c:6,s:16}]},
-  {title:"Before The Archive", lore:"Almost there. The white is desperate.", comp:[{t:'blot',c:25,s:8},{t:'smear',c:15,s:10},{t:'scribble',c:15,s:9},{t:'footnote',c:15,s:10},{t:'redactor',c:8,s:14}]},
-  {title:"THE UNWRITTEN LIBRARIAN", lore:"Final Boss: The Archive's own card catalog, unbound. It wants the Atlas blank.", comp:[{t:'unwritten',c:1,s:0},{t:'coffee',c:2,s:18},{t:'palimpsest',c:6,s:16},{t:'redactor',c:10,s:14},{t:'torn',c:10,s:12}], boss:'unwritten'}
+  {title:"첫 얼룩", lore:"흰색이 새어 나오는 법을 배운다.", comp:[{t:'blot',c:12,s:22},{t:'smear',c:2,s:40}]},
+  {title:"여백 메모", lore:"여백에 무언가 휘갈겨져 있다. 움직인다.", comp:[{t:'blot',c:18,s:18},{t:'scribble',c:5,s:28}]},
+  {title:"쏟아진 잉크", lore:"엘라라가 새벽 3시에 잉크를 엎었다. 계속 번졌다.", comp:[{t:'blot',c:20,s:16},{t:'smear',c:6,s:22},{t:'torn',c:2,s:35}]},
+  {title:"깨어난 각주", lore:"각주는 아래에 머물러야 한다.", comp:[{t:'footnote',c:10,s:20},{t:'blot',c:15,s:14},{t:'smear',c:4,s:26}]},
+  {title:"커피 자국 I", lore:"첫 보스: 1919년부터 마르지 않은 자국.", comp:[{t:'coffee',c:1,s:0},{t:'blot',c:10,s:18},{t:'smear',c:8,s:20}], boss:'coffee'},
+  {title:"삭제 초안", lore:"누군가 마을 하나를 검게 칠했다. 검정이 걷는다.", comp:[{t:'redactor',c:6,s:26},{t:'footnote',c:8,s:16},{t:'torn',c:4,s:22}]},
+  {title:"팰림프세스트 메아리", lore:"쓰이고, 지워지고, 다시 쓰인 지도. 둘 다 기억한다.", comp:[{t:'palimpsest',c:3,s:30},{t:'smear',c:12,s:14},{t:'scribble',c:10,s:12}]},
+  {title:"찢어진 아틀라스", lore:"아틀라스가 탈출하려 스스로 찢어졌다.", comp:[{t:'torn',c:12,s:18},{t:'blot',c:20,s:10},{t:'footnote',c:6,s:16}]},
+  {title:"잉크 폭풍", lore:"기록 보관소 안에 비가 내렸다. 물이 아니라 잉크.", comp:[{t:'blot',c:30,s:10},{t:'scribble',c:15,s:9},{t:'smear',c:10,s:12}]},
+  {title:"쓰이지 않은 것 — 첫 초안", lore:"보스: 흰색이 형태를 배웠다.", comp:[{t:'unwritten',c:1,s:0},{t:'redactor',c:8,s:20},{t:'palimpsest',c:4,s:22}], boss:'unwritten'},
+  {title:"낙서 떼", lore:"엘라라가 통화하며 한 모든 낙서. 한꺼번에.", comp:[{t:'scribble',c:35,s:8},{t:'footnote',c:12,s:12}]},
+  {title:"삭제국", lore:"그들은 메모를 든다: ‘강을 삭제하라’.", comp:[{t:'redactor',c:14,s:18},{t:'coffee',c:2,s:30},{t:'smear',c:10,s:16}]},
+  {title:"커피 자국 II — 얼룩진 의회", lore:"자국 셋. 그들이 협의한다.", comp:[{t:'coffee',c:3,s:28},{t:'torn',c:10,s:16},{t:'palimpsest',c:5,s:20}], boss:'coffee'},
+  {title:"각주 역병", lore:"각주가 아래를 탈출했다. 늘어난다.", comp:[{t:'footnote',c:28,s:10},{t:'blot',c:20,s:9},{t:'redactor',c:6,s:18}]},
+  {title:"팰림프세스트 겹침", lore:"한 곳에 지도가 몇 장 들어갈까? 답: 너무 많이.", comp:[{t:'palimpsest',c:10,s:18},{t:'redactor',c:8,s:18},{t:'coffee',c:2,s:26}]},
+  {title:"쓰이지 않은 것 — 두 번째 초안", lore:"보스가 더 잘 편집되어 돌아온다.", comp:[{t:'unwritten',c:1,s:0},{t:'palimpsest',c:8,s:16},{t:'torn',c:12,s:14}], boss:'unwritten'},
+  {title:"종이 토네이도", lore:"바람장미 탓. 너무 세게 기억했다.", comp:[{t:'torn',c:20,s:10},{t:'scribble',c:20,s:8},{t:'footnote',c:14,s:10}]},
+  {title:"삭제 시간", lore:"오후 4시면 모든 것이 검열된다.", comp:[{t:'redactor',c:20,s:14},{t:'coffee',c:3,s:22},{t:'palimpsest',c:6,s:16}]},
+  {title:"기록 보관소 앞", lore:"거의 다 왔다. 흰색이 절박하다.", comp:[{t:'blot',c:25,s:8},{t:'smear',c:15,s:10},{t:'scribble',c:15,s:9},{t:'footnote',c:15,s:10},{t:'redactor',c:8,s:14}]},
+  {title:"쓰이지 않은 사서", lore:"최종 보스: 제본이 풀린 기록 보관소 자체의 카드 목록. 아틀라스가 백지이길 원한다.", comp:[{t:'unwritten',c:1,s:0},{t:'coffee',c:2,s:18},{t:'palimpsest',c:6,s:16},{t:'redactor',c:10,s:14},{t:'torn',c:10,s:12}], boss:'unwritten'}
 ];
 
 /* ===================== ENGINE ===================== */
@@ -540,7 +540,7 @@ function updateStats(){
   livesEl.textContent=lives;
   waveEl.textContent=(waveIdx+1)+' / 20';
   btnNext.disabled = (state==='fighting' || state==='won' || state==='lost');
-  btnNext.textContent = state==='between' ? 'Begin Revision ▶' : (state==='placing'?'Begin Revision ▶':'Revising...');
+  btnNext.textContent = state==='between' ? '개정 시작 ▶' : (state==='placing'?'개정 시작 ▶':'개정 중...');
 }
 
 function startWave(){
@@ -578,7 +578,7 @@ function resetGame(){
   document.querySelectorAll('.towerCard').forEach(c=>c.classList.remove('selected'));
   updateStats();
   logBox.innerHTML='';
-  log("New Atlas bound. The river rearranged itself. Elara would approve.", "Atlas Reset");
+  log("새 아틀라스가 제본되었습니다. 강이 스스로 재배치되었습니다. 엘라라가 좋아했을 겁니다.", "아틀라스 초기화");
   log(WAVES[0].lore, WAVES[0].title);
 }
 
@@ -610,7 +610,7 @@ canvas.addEventListener('pointerdown', e=>{
   if(shopSelected){
     const def=TOWER_DEFS[shopSelected];
     if(ink < def.cost){ floater(x,y,`Need ${def.cost} ink`,'#7a2a2a'); return; }
-    if(!canPlace(x,y)){ floater(x,y,'Too close to river or another instrument','#7a2a2a'); return; }
+    if(!canPlace(x,y)){ floater(x,y,'강이나 다른 기구와 너무 가깝습니다','#7a2a2a'); return; }
     // place
     ink-=def.cost;
     const nt={id:Math.random(), x,y, key:def.key, level:0, kills:0, lastFire:0, angle:0, slowAura:0};
@@ -643,7 +643,7 @@ function showInspect(t){
   document.getElementById('inspDmg').textContent=lvl.dmg;
   document.getElementById('inspRng').textContent=lvl.range;
   document.getElementById('inspRate').textContent=lvl.rate? `${lvl.rate.toFixed(2)}/s` : `${lvl.rate}`;
-  document.getElementById('inspSpec').textContent= def.key==='quill' ? `splash ${lvl.splash}, slow ${(lvl.slow*100|0)}%` : def.key==='windrose'? `slow ${(lvl.slow*100|0)}% + push` : def.key==='mountain'? `stun ${lvl.stun}s r${lvl.radius}` : def.key==='sextant'? (t.level>=3?'pierce 3':'single') : (def.levels[t.level].dmg>30?'crit':'single');
+  document.getElementById('inspSpec').textContent= def.key==='quill' ? `splash ${lvl.splash}, slow ${(lvl.slow*100|0)}%` : def.key==='windrose'? `slow ${(lvl.slow*100|0)}% + push` : def.key==='mountain'? `stun ${lvl.stun}s r${lvl.radius}` : def.key==='sextant'? (t.level>=3?'관통 3':'single') : (def.levels[t.level].dmg>30?'crit':'single');
   document.getElementById('inspDesc').textContent=def.lore+' — '+def.desc;
   const next = def.levels[t.level+1];
   const btn=document.getElementById('btn-upgrade');
@@ -736,7 +736,7 @@ function update(dt){
       lives--; ink=Math.max(0, ink-3);
       particles.push({x:e.x,y:e.y,type:'breach',t:0});
       shake=10;
-      floater(e.x, e.y-10, '-1 integrity', '#7a2a2a');
+      floater(e.x, e.y-10, '완전성 -1', '#7a2a2a');
       enemies.splice(i,1);
       if(lives<=0){ state='lost'; overlay.classList.remove('hidden'); document.getElementById('overlayCard').innerHTML=`<h2>ATLAS UNBOUND <span>The white won. The map erased itself.</span></h2><p>Revision ${waveIdx+1} broke you. Integrity fell to 0. Elara's notes scatter: "${LORE_FOLIOS[rand(0,LORE_FOLIOS.length)|0]}"</p><div class="cols"><button class="btn primary" onclick="location.reload()">Rebind Atlas</button></div>`; }
       updateStats();
@@ -859,7 +859,7 @@ function update(dt){
         // direct
         if(p.target && enemies.includes(p.target)){
           p.target.hp-=p.dmg;
-          if(p.type==='sextant' && TOWER_DEFS.sextant.levels.find(l=>l.desc.includes('Event Horizon'))){
+          if(p.type==='sextant' && TOWER_DEFS.sextant.levels.find(l=>l.desc.includes('사건의 지평선'))){
             // check if this tower is max
             const tw = towers.find(tt=> Math.hypot(tt.x-p.x, tt.y-p.y)<260 && tt.key==='sextant' && tt.level>=4);
             if(tw){ p.target.slow=0.5; p.target.slowT=2; }
@@ -904,7 +904,7 @@ function update(dt){
       state='won';
       overlay.classList.remove('hidden');
       document.getElementById('overlayCard').innerHTML=`<h2>ATLAS DELIVERED <span>The Archive accepts the map. You are free.</span></h2><p>You survived 20 revisions. The Atlas now rests in the Mnemonic Archive. Elara's last marginalia: <em>"Maps are love letters to places that do not yet know they exist."</em></p><p style="font-family:'Special Elite';font-size:12px;opacity:.7">Ink remaining: ${Math.floor(ink)} | Integrity: ${lives} | Towers built: ${towers.length}</p><div class="cols"><button class="btn primary" onclick="location.reload()">Draw Another Atlas</button></div>`;
-      log("Delivered. The paper is quiet.", "Epilogue");
+      log("전달되었습니다. 종이가 고요합니다.", "Epilogue");
     } else {
       const bonus = 35 + waveIdx*6;
       ink+=bonus;
@@ -915,7 +915,7 @@ function update(dt){
       waveTitleEl.textContent=`Wave ${waveIdx+1} — ${WAVES[waveIdx].title}`;
       waveCompEl.innerHTML=WAVES[waveIdx].comp.map(g=>`${ENEMY_DEFS[g.t].name} ×${g.c}`).join('<br>');
       updateStats();
-      log(`Revision ${waveIdx} cleared. Archive grants ${bonus} ink.`, "Between Revisions");
+      log(`Revision ${waveIdx} cleared. Archive grants ${bonus} ink.`, "개정 사이");
       floater(W/2, 30, `+${bonus} ink — prepare!`, 'var(--brass)');
       if(waveIdx===5||waveIdx===10||waveIdx===19) log(WAVES[waveIdx].lore, "⚠ "+WAVES[waveIdx].title);
     }

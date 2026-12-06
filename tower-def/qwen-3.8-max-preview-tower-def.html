@@ -984,7 +984,7 @@ function canPlace(x,y){
 }
 function tryPlace(x,y){
   const def=TOWERS[buildType];
-  if(!canPlace(x,y)){SFX.err();toast("Can't build there!");
+  if(!canPlace(x,y)){SFX.err();toast("거기엔 지을 수 없어요!");
     effects.push({type:'ring',x,y,r0:8,r1:26,t0:time,ttl:.3,bad:true});return;}
   if(dust<def.cost){SFX.err();toast('Not enough ✨');return;}
   dust-=def.cost;
