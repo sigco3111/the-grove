@@ -290,7 +290,7 @@
           <div id="barWrap" aria-hidden="true"><div id="bar"></div></div>
           <div class="row"><span>상태</span><b id="status">Cruising</b></div>
           <div class="row"><span>배치</span><b id="layoutInfo">—</b></div>
-          <div class="row"><span>시점</span><b id="viewInfo">Follow</b></div>
+          <div class="row"><span>시점</span><b id="viewInfo">따라가기</b></div>
         </div>
 
         <div class="card" id="objective">
@@ -350,7 +350,7 @@
           <div class="mini">
             <div><kbd>W</kbd>/<kbd>↑</kbd> 가속 • <kbd>S</kbd>/<kbd>↓</kbd> 후진/브레이크</div>
             <div><kbd>A</kbd>/<kbd>←</kbd> 왼쪽 • <kbd>D</kbd>/<kbd>→</kbd> 오른쪽</div>
-            <div><kbd>Shift</kbd> 정밀 모드 • <kbd>R</kbd> 다시 시작 • <kbd>P</kbd> 일시정지</div>
+            <div><kbd>교대</kbd> 정밀 모드 • <kbd>R</kbd> 다시 시작 • <kbd>P</kbd> 일시정지</div>
             <div><kbd>C</kbd> 히트박스 • <kbd>N</kbd> 새 집 • <kbd>V</kbd> 시점 전환</div>
             <div><kbd>Space</kbd> 경적 (여전히 쓸모없지만 여전히 힐링)</div>
             <div style="margin-top:6px;">
@@ -1141,7 +1141,7 @@
 
       function toggleView() {
         viewMode = (viewMode === "follow") ? "overview" : "follow";
-        $viewInfo.textContent = (viewMode === "follow") ? "Follow" : "전체 보기";
+        $viewInfo.textContent = (viewMode === "follow") ? "따라가기" : "전체 보기";
       }
 
       // =========================================================
@@ -1999,7 +1999,7 @@
       // Boot
       // =========================================================
       updateHitboxButton();
-      $viewInfo.textContent = "Follow";
+      $viewInfo.textContent = "따라가기";
 
       const initialSeed = seedFromURL();
       if (initialSeed !== null) {

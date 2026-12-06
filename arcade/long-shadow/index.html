@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Long Shadow</title>
+<title>긴 그림자</title>
 <meta name="description" content="Your shadow is your sword, and the sun is moving. An arcade game played with the light of a single day.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Long Shadow">
@@ -129,7 +129,7 @@
 <div id="ui">
   <div id="hud">
     <div id="hudL"><div id="lives"></div><div id="heat"><i></i><i></i><i></i></div></div>
-    <div id="hudC"><div id="score">0</div><div id="mult"></div><button id="bPause">pause</button></div>
+    <div id="hudC"><div id="score">0</div><div id="mult"></div><button id="bPause">일시정지</button></div>
     <div id="hudR"><canvas id="dial" width="352" height="136"></canvas><div id="dayLbl"></div></div>
   </div>
   <div id="hint"></div>
@@ -138,36 +138,36 @@
   <div id="plate" class="scr"><div class="sheet">
     <div id="plateWrap"><canvas id="plateCv" width="960" height="540"></canvas><canvas id="plateRaw" width="960" height="540"></canvas></div>
     <div id="plateCap"></div><div id="plateStats"></div>
-    <div class="row"><button class="btn" id="bKeep">Keep the print</button><button class="btn" id="bWalk">Walk on</button></div>
+    <div class="row"><button class="btn" id="bKeep">사진 간직하기</button><button class="btn" id="bWalk">계속 걷기</button></div>
   </div></div>
   <div id="over" class="scr"><div class="sheet">
-    <h2>Burnt out</h2><p id="overTxt">The sparks had the day.</p>
-    <div class="row"><button class="btn" id="bRetry">Try the day again</button><button class="btn" id="bQuit">Title</button></div>
+    <h2>다 타 버렸다</h2><p id="overTxt">불똥이 하루를 차지했다.</p>
+    <div class="row"><button class="btn" id="bRetry">그날을 다시 해 보기</button><button class="btn" id="bQuit">타이틀</button></div>
   </div></div>
   <div id="pause" class="scr"><div class="sheet">
-    <h2>Resting</h2>
+    <h2>쉬는 중</h2>
     <table>
-      <tr><td id="kMove">walk</td><td>WASD or arrows</td></tr>
-      <tr><td>cast your shadow</td><td>point with the mouse</td></tr>
-      <tr><td>jump</td><td>space or click</td></tr>
-      <tr><td>volume</td><td><input id="vol" type="range" min="0" max="1" step="0.05"></td></tr>
+      <tr><td id="kMove">걷기</td><td>WASD 또는 방향키</td></tr>
+      <tr><td>그림자를 드리우세요</td><td>마우스로 가리키세요</td></tr>
+      <tr><td>점프</td><td>스페이스 또는 클릭</td></tr>
+      <tr><td>볼륨</td><td><input id="vol" type="range" min="0" max="1" step="0.05"></td></tr>
     </table>
-    <div class="row"><button class="btn" id="bResume">Resume</button><button class="btn" id="bMute">Mute</button><button class="btn" id="bTitle">Title</button></div>
+    <div class="row"><button class="btn" id="bResume">재개</button><button class="btn" id="bMute">음소거</button><button class="btn" id="bTitle">타이틀</button></div>
   </div></div>
-  <div id="final" class="scr"><div id="finalBg"></div><div id="finalLine">Good morning.</div>
-    <div id="finalSheet" class="sheet"><h2>Long Shadow</h2><p id="finalTxt"></p>
-      <div class="row"><button class="btn" id="bFinalAlbum">Album</button><button class="btn" id="bAgain">Walk it again</button></div></div>
+  <div id="final" class="scr"><div id="finalBg"></div><div id="finalLine">좋은 아침.</div>
+    <div id="finalSheet" class="sheet"><h2>긴 그림자</h2><p id="finalTxt"></p>
+      <div class="row"><button class="btn" id="bFinalAlbum">앨범</button><button class="btn" id="bAgain">다시 걷기</button></div></div>
   </div>
 </div>
 <div id="title" class="scr">
-  <h1>Long Shadow</h1>
-  <div class="sub">Keep the sun at your back.</div>
-  <div class="menu"><button class="btn" id="bBegin">Begin</button><button class="btn" id="bCont">Continue</button><button class="btn" id="bAlbum">Album</button></div>
+  <h1>긴 그림자</h1>
+  <div class="sub">해를 등지고 서세요.</div>
+  <div class="menu"><button class="btn" id="bBegin">시작</button><button class="btn" id="bCont">계속</button><button class="btn" id="bAlbum">앨범</button></div>
   <div class="best" id="best"></div>
-  <div class="foot"><button class="btn" id="bSnd" style="font-size:16px">sound on</button><a href="../">arcade</a></div>
+  <div class="foot"><button class="btn" id="bSnd" style="font-size:16px">소리 켜짐</button><a href="../">아케이드</a></div>
 </div>
-<div id="album" class="scr"><h2>Album</h2><div style="font-style:italic;opacity:.8">One print for every day you walked.</div><div class="grid" id="albumGrid"></div><button class="btn" id="bAlbumBack">Back</button></div>
-<div id="rot">Turn sideways for a bigger field.</div>
+<div id="album" class="scr"><h2>앨범</h2><div style="font-style:italic;opacity:.8">걸은 날마다 한 장의 사진.</div><div class="grid" id="albumGrid"></div><button class="btn" id="bAlbumBack">후면</button></div>
+<div id="rot">더 넓은 화면을 보려면 기기를 가로로 돌리세요.</div>
 
 <script>
 'use strict';
@@ -287,7 +287,7 @@ function computeSun(day, u) {
 const ROAD6 = [[40, 830], [520, 760], [980, 260], [1560, 80]];
 function bez(P, t) { const u = 1 - t; return [u * u * u * P[0][0] + 3 * u * u * t * P[1][0] + 3 * u * t * t * P[2][0] + t * t * t * P[3][0], u * u * u * P[0][1] + 3 * u * u * t * P[1][1] + 3 * u * t * t * P[2][1] + t * t * t * P[3][1]]; }
 const DAYS = [
-  { n: 1, num: 'I', name: 'The Meadow', lat: 42, dec: 8, dur: 150, ground: 'meadow', paper: '#eee3c8', rate: 1.0, cap: 28,
+  { n: 1, num: 'I', name: '초원', lat: 42, dec: 8, dur: 150, ground: 'meadow', paper: '#eee3c8', rate: 1.0, cap: 28,
     roster: [['glint', 0, 1], ['sundog', 0.42, 0.28, 'sundog']],
     objs: () => [
       ...[[300, 700], [550, 590], [800, 475], [1050, 365], [1300, 250]].map(([x, y]) => ({ lamp: 'lampOrnate', x, y })),
@@ -296,13 +296,13 @@ const DAYS = [
       { k: 'signpost', x: 150, y: 800 }, { k: 'reeds', x: 1470, y: 440 }, { k: 'reeds', x: 1515, y: 480, flip: 1 }, { k: 'apple', x: 760, y: 790 }],
     start: [800, 560],
     lines: {
-      start: ['Morning. Again.', 'Sparks. Off the sun.'],
-      at: [[0.07, 'Shade puts them out. Use yours.'], [0.2, 'Keep the sun at your back.'], [0.47, 'Noon. Short shadows.'], [0.84, 'Last light. Here they come.']],
-      intro: { sundog: 'Sundogs. They bite. Jump them.' },
-      sunset: ['Lamps! Before it gets dark.'],
-      night: ["Where'd you think stars came from?", '…Good morning.']
+      start: ['아침. 다시.', '불똥. 해에서 떨어진다.'],
+      at: [[0.07, '그늘이 불똥을 끈다. 당신의 그늘을 쓰세요.'], [0.2, '해를 등지고 서세요.'], [0.47, '정오. 짧은 그림자.'], [0.84, '마지막 빛. 온다.']],
+      intro: { sundog: '무지개 해무리개. 문다. 뛰어 넘으세요.' },
+      sunset: ['등불! 어두워지기 전에.'],
+      night: ["별이 어디서 왔다고 생각했어요?", '…좋은 아침.']
     } },
-  { n: 2, num: 'II', name: 'The Snowfield', lat: 52, dec: -20, dur: 140, ground: 'snow', paper: '#eceeea', rate: 1.5, cap: 30,
+  { n: 2, num: 'II', name: '눈밭', lat: 52, dec: -20, dur: 140, ground: 'snow', paper: '#eceeea', rate: 1.5, cap: 30,
     roster: [['glint', 0, 1], ['flare', 0.16, 0.22, 'flare'], ['sundog', 0.5, 0.2]],
     objs: () => [
       ...[[360, 290], [1240, 290], [360, 650], [1240, 650]].map(([x, y]) => ({ lamp: 'lampPlain', x, y })),
@@ -311,26 +311,26 @@ const DAYS = [
       { k: 'birch', x: 560, y: 770, h: 105 }, { k: 'haystack', x: 1450, y: 800 }, { k: 'pine', x: 140, y: 170 }, { k: 'pine', x: 1480, y: 160, h: 130 }],
     start: [800, 500],
     lines: {
-      start: ["Winter. The sun won't climb today."],
-      at: [[0.86, 'Brr. Hurry up, sun.']],
-      intro: { flare: 'A big one. Hold your shade on it.' },
-      sunset: ['Lamps.'],
-      night: ['There were hundreds of lamplighters, once.', "Now there's you."]
+      start: ["겨울. 오늘은 해가 떠오르지 않는다."],
+      at: [[0.86, '으, 춥다. 서둘러, 해야.']],
+      intro: { flare: '큰 놈이다. 그늘을 거기에 대고 있으세요.' },
+      sunset: ['등불.'],
+      night: ['한때는 점등원이 수백 명이었다.', "이제는 당신뿐이다."]
     } },
-  { n: 3, num: 'III', name: 'The Salt Flat', lat: 0, dec: 1, dur: 150, ground: 'salt', paper: '#f2ece0', rate: 1.4, cap: 30,
+  { n: 3, num: 'III', name: '소금 평원', lat: 0, dec: 1, dur: 150, ground: 'salt', paper: '#f2ece0', rate: 1.4, cap: 30,
     roster: [['glint', 0, 1], ['sundog', 0.1, 0.2], ['lens', 0.24, 0.2, 'lens'], ['flare', 0.56, 0.16]],
     objs: () => [
       ...[[480, 300], [1120, 300], [800, 700]].map(([x, y]) => ({ lamp: 'lampPlain', x, y })),
       { k: 'cairn', x: 800, y: 430 }, { k: 'deadtree', x: 1310, y: 640 }, { k: 'stone', x: 280, y: 700, h: 60 }],
     start: [800, 560],
     lines: {
-      start: ['Nothing to hide behind out here.'],
-      at: [[0.38, "Noon's coming. No shade at noon."], [0.86, 'Almost dark. Almost.']],
-      intro: { lens: 'A burning glass. Shade it.' },
-      sunset: ['Lamps.'],
-      night: ["The sun's got a fever.", "Fevers break in the dark. That's where we're going."]
+      start: ['여기서는 숨을 곳이 없다.'],
+      at: [[0.38, "정오가 온다. 정오에는 그늘이 없다."], [0.86, '거의 어두워졌다. 거의.']],
+      intro: { lens: '불타는 렌즈. 그늘로 가리세요.' },
+      sunset: ['등불.'],
+      night: ["해가 열이 났다.", "열은 어둠 속에서 내린다. 우리가 가는 곳이 거기다."]
     } },
-  { n: 4, num: 'IV', name: 'The Midnight Sun', lat: 74, dec: 22, dur: 170, ground: 'tundra', paper: '#e9e4d3', rate: 1.6, cap: 32,
+  { n: 4, num: 'IV', name: '백야', lat: 74, dec: 22, dur: 170, ground: 'tundra', paper: '#e9e4d3', rate: 1.6, cap: 32,
     h0: -150, h1: 180, nosunset: true,
     roster: [['glint', 0, 1], ['sundog', 0.08, 0.42, 'pack'], ['flare', 0.42, 0.16]],
     objs: () => [
@@ -339,13 +339,13 @@ const DAYS = [
       { k: 'stone', x: 340, y: 720 }, { k: 'stone', x: 1470, y: 430, h: 46 }, { k: 'reeds', x: 150, y: 470 }, { k: 'reeds', x: 640, y: 120, flip: 1 }],
     start: [800, 450],
     lines: {
-      start: ['Up here the sun never sets.', 'Not in summer.'],
-      at: [[0.55, 'It just goes round and round.']],
-      intro: { pack: 'Sundogs hunt in packs up north.' },
-      sunset: ['No night here. Hang them anyway.'],
-      night: ["They'll shine when it's dark enough."]
+      start: ['이곳에서는 해가 지지 않는다.', '여름이 아니어도.'],
+      at: [[0.55, '그저 빙글빙글 돌 뿐이다.']],
+      intro: { pack: '북쪽에서는 해무리개가 무리 지어 사냥한다.' },
+      sunset: ['여긴 밤이 없다. 그래도 걸어 두세요.'],
+      night: ["충분히 어두워지면 빛날 것이다."]
     } },
-  { n: 5, num: 'V', name: 'The Town', lat: 45, dec: 12, dur: 160, ground: 'town', paper: '#ebe0c9', rate: 1.6, cap: 32,
+  { n: 5, num: 'V', name: '마을', lat: 45, dec: 12, dur: 160, ground: 'town', paper: '#ebe0c9', rate: 1.6, cap: 32,
     roster: [['glint', 0, 1], ['mirror', 0.14, 0.18, 'mirror'], ['sundog', 0.22, 0.2], ['lens', 0.46, 0.12], ['flare', 0.6, 0.12]],
     objs: () => [
       ...[[560, 455], [1040, 455], [560, 190], [1040, 720], [215, 470], [1385, 455]].map(([x, y]) => ({ lamp: 'lampPlain', x, y })),
@@ -358,13 +358,13 @@ const DAYS = [
       { k: 'clocktower', x: 800, y: 455 }],
     start: [800, 560],
     lines: {
-      start: ['A town. Mind the windows.'],
-      at: [[0.5, 'Noon. The square bakes.']],
-      intro: { mirror: 'Window glare. Get your shade on the glass.' },
-      sunset: ['Lamps. Every corner.'],
-      night: ["You're slower than yesterday.", '…Me too.']
+      start: ['마을이다. 창문을 조심하세요.'],
+      at: [[0.5, '정오. 광장이 달아오른다.']],
+      intro: { mirror: '창문 눈부심. 그늘을 유리에 드리우세요.' },
+      sunset: ['등불. 모든 모퉁이마다.'],
+      night: ["어제보다 느려졌네요.", '…나도.']
     } },
-  { n: 6, num: 'VI', name: 'The Long Hill', lat: 48, dec: -6, dur: 170, ground: 'hill', paper: '#ecdcbf', rate: 1.75, cap: 36,
+  { n: 6, num: 'VI', name: '긴 언덕', lat: 48, dec: -6, dur: 170, ground: 'hill', paper: '#ecdcbf', rate: 1.75, cap: 36,
     roster: [['glint', 0, 1], ['sundog', 0.05, 0.3], ['flare', 0.2, 0.18], ['lens', 0.3, 0.13], ['mirror', 0.4, 0.13]],
     objs: () => [
       ...[0.1, 0.27, 0.44, 0.61, 0.78, 0.93].map((t, i) => { const p = bez(ROAD6, t); return { lamp: 'lampOrnate', x: p[0] + (i % 2 ? 46 : -46), y: p[1] + (i % 2 ? 22 : -22) }; }),
@@ -372,13 +372,13 @@ const DAYS = [
       { k: 'signpost', x: 760, y: 560 }, { k: 'oak', x: 1150, y: 500, h: 135 }, { k: 'weathervane', x: 1460, y: 330 }, { k: 'willow', x: 170, y: 590 }],
     start: [760, 470],
     lines: {
-      start: ['Tomorrow the moon crosses the sun.'],
-      at: [[0.84, "Everything it's got!"]],
+      start: ['내일 달이 해를 가로지른다.'],
+      at: [[0.84, "있는 힘을 다해!"]],
       intro: {},
-      sunset: ['Lamps. Last time on this road.'],
-      night: ['Who hangs the stars after you?', "Don't answer that."]
+      sunset: ['등불. 이 길에서는 마지막.'],
+      night: ['당신 다음에는 누가 별을 걸죠?', "대답하지 마세요."]
     } },
-  { n: 7, num: 'VII', name: 'The Eclipse', lat: 35, dec: 14, dur: 165, ground: 'eclipse', paper: '#e9dfc7', rate: 1.7, cap: 44,
+  { n: 7, num: 'VII', name: '일식', lat: 35, dec: 14, dur: 165, ground: 'eclipse', paper: '#e9dfc7', rate: 1.7, cap: 44,
     eclipse: true, uTot: 0.86, h1: -14,
     roster: [['glint', 0, 1], ['sundog', 0.05, 0.28], ['flare', 0.15, 0.18], ['lens', 0.25, 0.12], ['mirror', 0.35, 0.1]],
     objs: () => [
@@ -387,8 +387,8 @@ const DAYS = [
       { k: 'oak', x: 190, y: 190 }, { k: 'oak', x: 1420, y: 735, h: 140 }],
     start: [800, 450],
     lines: {
-      start: ['Here. It happens here.'],
-      at: [[0.16, 'There. The moon.'], [0.62, 'Hold on. Almost.']],
+      start: ['여기. 여기서 일어난다.'],
+      at: [[0.16, '저기. 달이다.'], [0.62, '버텨요. 거의 다 됐어요.']],
       intro: {},
       sunset: [],
       night: []
@@ -809,7 +809,7 @@ function director(dt) {
   for (const [type, from, , intro] of d.roster) {
     if (G.u >= from && !G.introDone[type]) {
       G.introDone[type] = true;
-      if (intro && from > 0) { spawn(type, intro === 'pack' ? 3 : 1); if (d.lines.intro[intro]) say(d.lines.intro[intro]); if (type === 'sundog' && d.n === 1) hint('jump', 'Space or click to jump.', 'Tap the right side to jump.'); }
+      if (intro && from > 0) { spawn(type, intro === 'pack' ? 3 : 1); if (d.lines.intro[intro]) say(d.lines.intro[intro]); if (type === 'sundog' && d.n === 1) hint('jump', '스페이스 또는 클릭으로 점프.', '오른쪽을 탭해서 점프.'); }
     }
   }
   let rate = d.rate * curveAt(G.u);
@@ -833,8 +833,8 @@ function hitPlayer(src) {
   P.heat++; P.inv = 1.0; G.chain = 0; G.mult = 1; P.cool = 0;
   const dx = P.x - src.x, dy = P.y - src.y, dl = hyp(dx, dy) || 1; P.vx += dx / dl * 260; P.vy += dy / dl * 260;
   burst(P.x, P.y, 14, 'ember'); AU.hit(); shake(6);
-  if (!G.said.hot && P.heat === 2) { G.said.hot = 1; say('Too hot. Stand in some shade.'); }
-  if (!G.said.coat && P.heat === 1 && G.dayIdx === 0) { G.said.coat = 1; say('Not with your coat!'); }
+  if (!G.said.hot && P.heat === 2) { G.said.hot = 1; say('너무 뜨겁다. 그늘에 서세요.'); }
+  if (!G.said.coat && P.heat === 1 && G.dayIdx === 0) { G.said.coat = 1; say('외투로는 안 돼요!'); }
   if (P.heat >= 3) loseLife();
   return true;
 }
@@ -862,7 +862,7 @@ function killSpark(s, byPlayer) {
 }
 function addScore(n) {
   G.score += n;
-  if (G.score >= G.nextLife) { G.nextLife += 20000; G.lives = Math.min(6, G.lives + 1); AU.extra(); say('Another lantern. Lucky.'); }
+  if (G.score >= G.nextLife) { G.nextLife += 20000; G.lives = Math.min(6, G.lives + 1); AU.extra(); say('등불이 하나 더. 운이 좋다.'); }
 }
 function updateSparks(dt) {
   const ps = G.sparks;
@@ -938,7 +938,7 @@ function updateSparks(dt) {
         s.latchT += dt; l.heat = Math.max(l.heat || 0, s.latchT / 1.8);
         if (l.hp <= 0) { s.latch = null; s.tgt = 'p'; }
         else if (s.latchT >= 1.8) { crackLamp(l); l.heat = 0; s.latch = null; if (s.type === 'glint') fizzle(s); else { s.tgt = 'p'; s.vx = rr(-80, 80); s.vy = rr(-80, 80); } }
-      } else for (const l of G.lamps) if (l.hp > 0 && s.tgt === l && hyp(l.x - s.x, l.y - s.y) < s.r + 9) { s.latch = l; s.latchT = 0; if (!G.said.latch) { G.said.latch = 1; say('A spark on the lamp! Shade it off!'); } break; }
+      } else for (const l of G.lamps) if (l.hp > 0 && s.tgt === l && hyp(l.x - s.x, l.y - s.y) < s.r + 9) { s.latch = l; s.latchT = 0; if (!G.said.latch) { G.said.latch = 1; say('등불에 불똥이! 그늘로 막으세요!'); } break; }
     }
     if (s.inside && (s.x < -160 || s.x > W + 160 || s.y < -160 || s.y > H + 160)) s.dead = true;
     if (!s.inside && s.t > 14) s.dead = true;
@@ -961,7 +961,7 @@ function updateSparks(dt) {
 }
 function crackLamp(l) {
   if (l.hp <= 0) return; l.hp--; AU.crack(l.x); burst(l.x, l.y, 6, 'glass');
-  if (l.hp === 0) { burst(l.x, l.y, 10, 'ember'); if (!G.said.lamp) { G.said.lamp = 1; say("They're after the lamps!"); } }
+  if (l.hp === 0) { burst(l.x, l.y, 10, 'ember'); if (!G.said.lamp) { G.said.lamp = 1; say("그들이 등불을 노린다!"); } }
 }
 
 // ============================================================ particles
@@ -1116,7 +1116,7 @@ function beginCard(idx) {
 function beginDay() {
   G.mode = 'day'; showScreen('card', false); $('hud').classList.add('on');
   say(...G.day.lines.start);
-  if (G.dayIdx === 0) setTimeout(() => { if (G.mode === 'day' && !G.flags.moved) hint('move', 'WASD or arrow keys to walk.', 'Left thumb to walk.'); }, 2600);
+  if (G.dayIdx === 0) setTimeout(() => { if (G.mode === 'day' && !G.flags.moved) hint('move', 'WASD 또는 방향키로 걷기.', '왼쪽 엄지로 걷기.'); }, 2600);
 }
 function dayUpdate(dt) {
   const d = G.day;
@@ -1126,7 +1126,7 @@ function dayUpdate(dt) {
   for (const [u, line] of d.lines.at) if (G.u >= u && !G.said['at' + u]) { G.said['at' + u] = 1; say(line); }
   if (G.dayIdx === 0) {
     if (P.moving) { G.flags.moved = 1; clearHint('move'); }
-    if (G.flags.moved && G.u > 0.05 && !hints.done.aim) hint('aim', 'Point with the mouse. Your shadow follows.', 'Right thumb to swing your shadow.');
+    if (G.flags.moved && G.u > 0.05 && !hints.done.aim) hint('aim', '마우스로 가리키세요. 그림자가 따라옵니다.', '오른쪽 엄지로 그림자를 휘두르세요.');
     if (G.dayKills > 2) clearHint('aim');
     if (G.flags.jumped) clearHint('jump');
   }
@@ -1168,7 +1168,7 @@ function lampsUpdate(dt) {
   }
   const left = G.lamps.filter(l => l.hp > 0 && !l.lit).length;
   const teach = G.dayIdx === 0 && G.lT > 11.5;
-  $('hint').textContent = teach ? 'Touch each lamp with the tip of your pole.' : left ? `${left} lamp${left > 1 ? 's' : ''} to light · ${Math.ceil(G.lT)}` : 'All lit.';
+  $('hint').textContent = teach ? '장대 끝으로 등불을 하나씩 건드리세요.' : left ? `${left} lamp${left > 1 ? 's' : ''} to light · ${Math.ceil(G.lT)}` : '모두 켜졌다.';
   if (!left || G.lT <= 0) {
     if (!left && G.lampsLit === G.lamps.length) addScore(1500);
     $('hint').classList.remove('on'); beginNight();
@@ -1183,7 +1183,7 @@ function beginNight() {
 }
 function nightUpdate(dt) {
   G.nT += dt; updateParts(dt); updateLampsAnim(dt);
-  if (G.nT > 3 && !talk.cur && !talk.q.length && !G.nightReady) { G.nightReady = true; $('hint').textContent = IN.touch ? 'Tap to develop the print.' : 'Click to develop the print.'; $('hint').classList.add('on'); }
+  if (G.nT > 3 && !talk.cur && !talk.q.length && !G.nightReady) { G.nightReady = true; $('hint').textContent = IN.touch ? '탭해서 사진을 현상하세요.' : '클릭해서 사진을 현상하세요.'; $('hint').classList.add('on'); }
 }
 function advance() {
   if ($('album').classList.contains('on')) { $('bAlbumBack').click(); return; }
@@ -1231,7 +1231,7 @@ function totalityUpdate(dt) {
   for (const L of G.lands) L.t = 99; if (t > 2.4) G.lands.length = 0;
   G.sparks = G.sparks.filter(s => !s.dead);
   updateParts(dt);
-  if (t > 2.6 && !G.said.look) { G.said.look = 1; say('Look up.'); for (const s of G.todayStars) G.stars.push({ x: s.x, y: s.y, m: s.m, t: s.t, d: 6, born: G.mt + rand() * 3 }); G.todayStars = []; }
+  if (t > 2.6 && !G.said.look) { G.said.look = 1; say('위를 보세요.'); for (const s of G.todayStars) G.stars.push({ x: s.x, y: s.y, m: s.m, t: s.t, d: 6, born: G.mt + rand() * 3 }); G.todayStars = []; }
   G.lamps.forEach((l, i) => { if (l.hp > 0 && !l.lit && t > 3.4 + 0.6 * i) { l.lit = 0.01; G.lampsLit++; AU.lampLit(i + 1); } });
   updateLampsAnim(dt);
   if (t > 9 && !P.gone) { P.gone = 0.001; P.owl = false; G.owlFly = { x: P.x, y: P.y - 14, t: 0 }; }
@@ -1672,7 +1672,7 @@ function setPause(p) {
   if (p && !pausable()) return;
   G.paused = p; showScreen('pause', p); AU.pause(p);
   $('kMove').textContent = 'walk';
-  if (IN.touch) { const rows = $('pause').querySelectorAll('td:last-child'); rows[0].textContent = 'left thumb'; rows[1].textContent = 'right thumb drag'; rows[2].textContent = 'tap right side'; }
+  if (IN.touch) { const rows = $('pause').querySelectorAll('td:last-child'); rows[0].textContent = '왼쪽 엄지'; rows[1].textContent = '오른쪽 엄지 드래그'; rows[2].textContent = '오른쪽 탭'; }
 }
 function toTitle() {
   G.mode = 'title'; G.paused = false;
@@ -1707,7 +1707,7 @@ $('bPause').onclick = e => { e.currentTarget.blur(); togglePause(); };
 $('bResume').onclick = () => { AU.click(); setPause(false); };
 $('bMute').onclick = () => AU.toggleMute();
 $('bTitle').onclick = () => { AU.click(); toTitle(); };
-$('bRetry').onclick = () => { AU.click(); showScreen('over', false); G.score = G.dayStartScore; G.nextLife = G.dayStartNext; G.totalKills = G.dayStartKills; G.lives = 3; G.stars = G.stars.filter(s => s.d !== G.dayIdx); beginCard(G.dayIdx); say('Up you get.'); };
+$('bRetry').onclick = () => { AU.click(); showScreen('over', false); G.score = G.dayStartScore; G.nextLife = G.dayStartNext; G.totalKills = G.dayStartKills; G.lives = 3; G.stars = G.stars.filter(s => s.d !== G.dayIdx); beginCard(G.dayIdx); say('일어나요.'); };
 $('bQuit').onclick = () => { AU.click(); toTitle(); };
 $('bWalk').onclick = () => { AU.click(); if (G.plateReady) walkOn(); };
 $('bKeep').onclick = e => { AU.click(); e.currentTarget.blur(); const c = $('plateCv'); const a = document.createElement('a'); a.download = `long-shadow-plate-${G.day.num}.png`; try { a.href = c.toDataURL('image/png'); a.click(); } catch (e) {} };
@@ -1748,7 +1748,7 @@ const AU = {
     const files = { lullaby: 'assets/lullaby.mp3', totality: 'assets/totality.mp3', birds: 'assets/amb-birds.mp3', cicadas: 'assets/amb-cicadas.mp3', crickets: 'assets/amb-crickets.mp3', wind: 'assets/amb-wind.mp3' };
     for (const k in files) fetch(files[k]).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(a => this.ctx.decodeAudioData(a)).then(b => { this.buf[k] = b; if (k === 'lullaby' && (this.phase === 'title' || this.phase === 'night' || this.phase === 'card')) this.playTrack('lullaby', true); this.ambience(); }).catch(() => {});
   },
-  updLbl() { $('bSnd').textContent = this.muted ? 'sound off' : 'sound on'; $('bMute').textContent = this.muted ? 'Unmute' : 'Mute'; },
+  updLbl() { $('bSnd').textContent = this.muted ? '소리 꺼짐' : '소리 켜짐'; $('bMute').textContent = this.muted ? '음소거 해제' : '음소거'; },
   toggleMute() { this.muted = !this.muted; store.set('muted', this.muted); if (this.master) this.master.gain.setTargetAtTime(this.muted ? 0 : this.vol * this.BOOST, this.ctx.currentTime, 0.05); this.updLbl(); },
   setVol(v) { this.vol = v; store.set('vol', v); if (this.master && !this.muted) this.master.gain.setTargetAtTime(v * this.BOOST, this.ctx.currentTime, 0.05); },
   pause(p) { if (!this.ctx) return; if (p) this.ctx.suspend(); else this.ctx.resume(); },

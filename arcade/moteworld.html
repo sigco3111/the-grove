@@ -3021,7 +3021,7 @@ const SPEEDS = [0.5, 1, 2, 4];
 let running = true, speedIdx = 1;
 function syncTop() {
   btnPlay.innerHTML = running ? ICON.pause : ICON.play;
-  btnPlay.setAttribute('aria-label', running ? '일시정지' : 'Play');
+  btnPlay.setAttribute('aria-label', running ? '일시정지' : '재생');
   btnSpeed.textContent = (SPEEDS[speedIdx] === 0.5 ? '1/2' : SPEEDS[speedIdx]) + 'x';
   btnSound.innerHTML = Sfx.on ? ICON.snd : ICON.mute;
   btnSound.classList.toggle('on', Sfx.on);
@@ -3095,7 +3095,7 @@ window.addEventListener('keydown', e => {
   else return;
   pt.shift = e.shiftKey;
 });
-window.addEventListener('keyup', e => { if (e.key === 'Shift') { pt.shift = false; uiDirty = true; } });
+window.addEventListener('keyup', e => { if (e.key === '교대') { pt.shift = false; uiDirty = true; } });
 
 /* =====================================================================
    LOOP, HUD, PAUSE ON BLUR

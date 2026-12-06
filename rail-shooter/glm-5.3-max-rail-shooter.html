@@ -443,7 +443,7 @@ const GAME_KEYS = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' ', 'w', 
 window.addEventListener('keydown', (e) => {
   if (GAME_KEYS.includes(e.key)) e.preventDefault();
   Input.keys[e.key.toLowerCase()] = true;
-  if (e.key === 'Shift') Input.dashReq = true;
+  if (e.key === '교대') Input.dashReq = true;
   userGesture();
   onAnyKey(e);
 });

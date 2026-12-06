@@ -2501,7 +2501,7 @@ function killPlayer() {
   PL.alive = false; PL.deadT = 2.6; PL.shield = 0;
   explode(PL.p, 2.2, COL.orange, { shards: 16, shardCol: [0.9, 0.25, 0.2] });
   SFX.boom(2); G.shake = 1.6; G.lives--;
-  if (G.lives <= 0) banner(['GAME OVER'], 3, '#ff4a4a');
+  if (G.lives <= 0) banner(['게임 오버'], 3, '#ff4a4a');
 }
 function respawn() {
   if (G.lives <= 0) { PL.deadT = 1e9; if (G.state === 'play') gameOver(); return; }
@@ -3314,7 +3314,7 @@ function setPaused(v) {
 function quitToTitle() { stopSong(); enterTitle(); }
 function gameOver() {
   G.state = 'over'; G.overT = 0; G.continueT = 10;
-  stopSong(); playSong('over'); say('Game over');
+  stopSong(); playSong('over'); say('게임 오버');
   G.entry = G.score > hiscores[hiscores.length - 1][1] ? { ch: [0, 0, 0], pos: 0, done: false } : null;
 }
 const ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 .';
@@ -4215,7 +4215,7 @@ function drawPause() {
 }
 function drawOver() {
   rect(0, 0, HW, HH, 'rgba(6,2,16,' + clamp(G.overT * 0.3, 0, 0.5) + ')');
-  txt('GAME OVER', HW / 2, HH * 0.24, '#ff4a4a', { s: HW < 300 ? 2 : 3, a: 'c', out: true });
+  txt('게임 오버', HW / 2, HH * 0.24, '#ff4a4a', { s: HW < 300 ? 2 : 3, a: 'c', out: true });
   txt('SCORE ' + pad(G.score, 8), HW / 2, HH * 0.24 + 28, '#ffffff', { a: 'c' });
   if (G.overT < 2.4) return;
   if (G.entry) {

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>Genesis Colony</title>
+<title>제네시스 콜로니</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,36 +14,36 @@
 <div id="ui" class="hidden">
   <div id="hp-bar" class="ui-bar"><div id="hp-fill" class="ui-bar-fill"></div><div class="ui-bar-label"><span id="hp-label">100 / 100</span><span></span></div></div>
   <div id="xp-bar" class="ui-bar"><div id="xp-fill" class="ui-bar-fill"></div><div class="ui-bar-label"><span id="xp-label">0 / 10</span><span id="level-label">Lv 1</span></div></div>
-  <div id="stats"><span id="timer-stat">0:00</span><span id="kills-stat">0 kills</span><span id="wave-stat">Wave 1</span></div>
+  <div id="stats"><span id="timer-stat">0:00</span><span id="kills-stat">0 kills</span><span id="wave-stat">웨이브 1</span></div>
 </div>
 <div id="weapons-display" class="hidden"></div>
 
 <!-- Title Screen -->
 <div id="title-screen" class="screen-overlay">
-  <h1>Genesis Colony</h1>
-  <div class="subtitle">Survive the New World</div>
-  <div class="lore">Year 2847. After centuries aboard the generation ship Prometheus, your colony has finally reached Kepler-442b. But the alien fauna won't let you settle without a fight.</div>
-  <button class="btn btn-primary" onclick="startGame()">Launch Colony</button>
-  <div class="controls-hint">WASD / Arrow Keys to move &bull; Everything else is automatic</div>
+  <h1>제네시스 콜로니</h1>
+  <div class="subtitle">신세계에서 살아남기</div>
+  <div class="lore">2847년. 세대 우주선 프로메테우스호에서 수 세기를 보낸 끝에 당신의 식민지는 마침내 케플러-442b에 도착했습니다. 하지만 외계 생물군은 싸우지 않고는 정착을 허락하지 않습니다.</div>
+  <button class="btn btn-primary" onclick="startGame()">식민지 출발</button>
+  <div class="controls-hint">WASD / 방향키로 이동 • 나머지는 모두 자동입니다</div>
   <div class="version-tag">v1.1.3-20260415215629</div>
 </div>
 
 <!-- Upgrade Screen -->
 <div id="upgrade-screen" class="screen-overlay hidden">
-  <h2>Colony Tech Online</h2>
-  <div class="level-label" id="upgrade-level-label">Level 2</div>
+  <h2>식민지 기술 가동</h2>
+  <div class="level-label" id="upgrade-level-label">레벨 2</div>
   <div id="upgrade-cards"></div>
-  <button id="upgrade-auto-toggle" class="auto-upgrade-toggle" onclick="toggleAutoUpgrade()"><span class="toggle-icon">&#9889;</span> Auto-Upgrade</button>
+  <button id="upgrade-auto-toggle" class="auto-upgrade-toggle" onclick="toggleAutoUpgrade()"><span class="toggle-icon">&#9889;</span> 자동 업그레이드</button>
 </div>
 
 <!-- Game Over Screen -->
 <div id="gameover-screen" class="screen-overlay hidden">
-  <h2>Colony Lost</h2>
+  <h2>식민지 상실</h2>
   <div id="gameover-stats"></div>
-  <button class="btn btn-primary" onclick="startGame()">Try Again</button>
+  <button class="btn btn-primary" onclick="startGame()">다시 도전</button>
 </div>
 
-<div id="pause-hint"><h1>Paused</h1><div class="weapon-stats" id="pause-stats"></div><button id="pause-auto-toggle" class="auto-upgrade-toggle" onclick="toggleAutoUpgrade()"><span class="toggle-icon">&#9889;</span> Auto-Upgrade</button></div>
+<div id="pause-hint"><h1>일시정지됨</h1><div class="weapon-stats" id="pause-stats"></div><button id="pause-auto-toggle" class="auto-upgrade-toggle" onclick="toggleAutoUpgrade()"><span class="toggle-icon">&#9889;</span> 자동 업그레이드</button></div>
 <div id="joystick-zone"></div>
 <button id="sound-toggle" onclick="toggleSound()">&#x1F50A;</button>
 
