@@ -472,14 +472,14 @@ footer {
     <p><strong>실제 겹침.</strong> 직원의 친절함과 청결도는 다음 수준에 있습니다: <span class="num" id="sc-corr">0.71</span>. 잘 운영되는 가게는 두 면에서 모두 잘 운영되는 것처럼 느껴지고, 고객은 둘을 거의 구분하지 못합니다.</p>
 
     <div class="callout">
-      <b>Why this breaks the ranking.</b> Suppose cleanliness has no independent effect at all &mdash; customers only notice it as part of &ldquo;this place is well-run&rdquo;, which they also express as staff friendliness. Cleanliness will still correlate handsomely with overall satisfaction, because it is riding along with something that does matter. Ranking by raw correlations hands out the same credit five separate times. Add up those five numbers and you get more explanation than the outcome contains.
+      <b>왜 이것이 순위를 무너뜨리는가.</b> 청결도에 독립적인 효과가 전혀 없다고 해 봅시다. 고객은 청결을 "이 가게는 잘 운영된다"의 일부로만 느끼고, 이를 직원의 친절함으로도 표현합니다. 그래도 청결도는 전반적 만족도와 꽤 높은 상관을 보입니다. 실제로 중요한 무언가에 얹혀 가기 때문입니다. 원래 상관계수로 순위를 매기면 같은 공로가 다섯 번 따로 인정됩니다. 그 다섯 수치를 더하면 결과가 가진 것보다 더 많은 설명이 나옵니다.
     </div>
   </section>
 
   <!-- ================= 4. REGRESSION ================= -->
   <section class="sec" id="s4">
     <div class="sec-head">
-      <div class="sec-num">04 &middot; the fix, part one</div>
+      <div class="sec-num">04 · 해결책, 1부</div>
       <h2>다중 회귀: 하나의 식, 다섯 개의 가중치</h2>
     </div>
     <p class="lede">"회귀"라는 말은 잠시 잊으세요. 우리가 만들려는 것은 <strong>추측 공식</strong>입니다. 고객의 다섯 평가를 넣으면 전반적 만족도를 추측합니다. 그 이상으로 신비로운 것은 없습니다.</p>
@@ -509,189 +509,189 @@ footer {
     </div>
 
     <h3>가중치는 어디서 오나: 그릇의 바닥</h3>
-    <p>Nobody chose those weights by hand. Add up how badly the formula misses across all 240 customers and you get a single score for any set of weights. Change a weight and the score changes. The computer simply hunts for the weights with the lowest score &mdash; that is what &ldquo;fitting&rdquo; means, and it is called <strong>least squares</strong> because the misses get squared before they are added up (so a big miss hurts more than two small ones).</p>
-    <p>Take the price fairness weight off its fitted value and watch the score climb in both directions:</p>
+    <p>그 가중치는 아무도 손으로 고르지 않았습니다. 240명의 고객 전체에 대해 공식이 얼마나 빗나가는지를 더하면, 어떤 가중치 조합에든 하나의 점수가 나옵니다. 가중치를 바꾸면 점수가 바뀝니다. 컴퓨터는 점수가 가장 낮은 가중치를 찾아낼 뿐이고, 그것이 "적합"의 뜻이며 이를 <strong>최소제곱법</strong> 이라고 부릅니다. 빗나간 정도를 더하기 전에 제곱하기 때문입니다(그래서 큰 오차 하나가 작은 오차 둘보다 더 아픕니다).</p>
+    <p>가격 공정성 가중치를 적합된 값에서 움직여 점수가 양쪽으로 오르는 것을 보세요:</p>
 
     <div class="panel">
-      <div class="panel-title">Move one weight, keep the other four pinned</div>
+      <div class="panel-title">가중치 하나를 움직이고, 나머지 넷은 고정</div>
       <div class="ctl">
-        <label for="bowl-slider"><span>Price fairness weight &mdash; points of overall per point of price</span><span class="val" id="bowl-w">0.383</span></label>
+        <label for="bowl-slider"><span>가격 공정성 가중치 — 가격 1점당 전반 점수</span><span class="val" id="bowl-w">0.383</span></label>
         <input type="range" id="bowl-slider" min="-0.6" max="0.6" step="0.01" value="0" aria-describedby="bowl-readout">
       </div>
       <div class="btn-row" style="margin-top:0.2rem">
-        <button class="btn ghost" id="bowl-snap" type="button">Snap back to best fit</button>
+        <button class="btn ghost" id="bowl-snap" type="button">최적 적합으로 되돌리기</button>
       </div>
       <div class="chart-host" id="bowl" style="margin-top:0.8rem"></div>
       <div class="readout" id="bowl-readout" aria-live="polite"></div>
-      <p class="cap">The marker at the bottom is the fitted weight. Every one of the six weights sits at the bottom of its own bowl simultaneously &mdash; that is all the fitting procedure guarantees, and all it needs to.</p>
+      <p class="cap">아래의 표시가 적합된 가중치입니다. 여섯 가중치 모두가 각자 그릇의 바닥에 동시에 놓여 있습니다. 적합 절차가 보장하는 것은 그것뿐이고, 필요한 것도 그것뿐입니다.</p>
     </div>
 
-    <h3>What &ldquo;holding the others fixed&rdquo; actually means</h3>
-    <p>You will hear a regression weight described as the effect of one driver <em>with the others held fixed</em>. In data you merely observed, that sounds like magic &mdash; you never held anything fixed, you just handed out questionnaires.</p>
-    <p>It is not magic. It means: <strong>compare customers who gave the same ratings on everything else.</strong> You can do it by hand. Pick a single staff friendliness rating, keep only the customers who gave exactly that, and look at cleanliness against overall satisfaction inside that group alone.</p>
+    <h3>"나머지를 고정한다"는 것의 실제 의미</h3>
+    <p>회귀 가중치는 흔히 한 동인의 효과라고 설명됩니다. <em>나머지를 고정한 채</em>. 그저 관찰한 데이터에서는 마법처럼 들립니다. 아무것도 고정한 적이 없고, 설문지를 나눠 줬을 뿐이니까요.</p>
+    <p>마법이 아닙니다. 뜻은 이렇습니다: <strong>나머지 모든 항목에서 같은 평가를 준 고객끼리 비교하라.</strong> 손으로 할 수 있습니다. 직원 친절도 평가 하나를 고르고, 정확히 그 점수를 준 고객만 남긴 뒤, 그 집단 안에서만 청결도와 전반적 만족도를 보세요.</p>
 
     <div class="panel">
-      <div class="panel-title">Cleanliness vs. overall &mdash; among customers who agree about the staff</div>
-      <div class="chip-row" id="matched-buttons" role="group" aria-label="Choose which customers to compare"></div>
+      <div class="panel-title">청결도 vs. 전반 — 직원에 대해 같은 평가를 한 고객 중에서</div>
+      <div class="chip-row" id="matched-buttons" role="group" aria-label="비교할 고객 고르기"></div>
       <div class="chart-host" id="matched" style="margin-top:0.8rem"></div>
       <div class="readout" id="matched-readout" aria-live="polite"></div>
       <p class="nudge">click through staff&nbsp;6, 7, 8 and 9. The steep line is everyone lumped together; the flat ones are like compared with like.</p>
     </div>
 
-    <p>Across all 240 customers, one extra point of cleanliness comes with <span class="num" id="lad-all">0.80</span> more points of overall satisfaction. Hold staff friendliness still and that collapses:</p>
+    <p>240명 전체에서 청결도가 1점 오를 때 전반적 만족도는 다음만큼 더 올라갑니다: <span class="num" id="lad-all">0.80</span> 점. 직원 친절도를 고정하면 그 값은 크게 줄어듭니다:</p>
     <div class="panel tight">
       <div class="table-wrap" id="ladder-table"></div>
-      <p class="cap">Honest caveat: the middle row only holds <em>staff friendliness</em> still, which is why it has not fallen all the way. Staff is cleanliness's main partner, so it does most of the work &mdash; the bottom row is what happens when all four other drivers are held still at once, which is exactly what the fitted weight in the formula above already does. Regression does this for you, and it can hold ratings still at the fractions in between, which no hand-made group can.</p>
+      <p class="cap">솔직한 단서: 가운데 행은 <em>직원 친절도</em> 만 고정하므로 완전히 떨어지지 않았습니다. 직원은 청결도의 가장 큰 짝이라 대부분의 역할을 합니다. 아래 행은 나머지 네 동인을 한꺼번에 고정했을 때의 결과이며, 위 공식에서 적합된 가중치가 이미 하는 일이 바로 이것입니다. 회귀는 이를 대신해 주고, 직접 만든 어떤 집단도 못 하는 중간 값 단위로도 평가를 고정할 수 있습니다.</p>
     </div>
 
-    <h3>Why the weights get standardized</h3>
+    <h3>가중치를 표준화하는 이유</h3>
     <p>The weights above are honest but not comparable, because the five drivers are not equally spread out. Price ratings scatter from 1 to 10; taste ratings huddle at the top. A weight of &ldquo;0.50 per point&rdquo; is worth more if the driver actually has points to move.</p>
 
     <div class="panel">
-      <div class="panel-title">From points-per-point to standard deviations</div>
+      <div class="panel-title">점수당 점수에서 표준편차로</div>
       <div class="table-wrap" id="sd-table"></div>
       <p class="cap" id="sd-cap"></p>
     </div>
 
-    <p>That last column is the <strong>standardized beta</strong>, written <code>&beta;</code>. It is the same fitted weight, re-expressed so all five are on one ruler: <em>how far does overall satisfaction move, in its own standard deviations, per one standard deviation of push on this driver?</em> Now they can be ranked against each other.</p>
+    <p>마지막 열이 <strong>표준화 베타</strong>, written <code>&beta;</code>입니다. 같은 적합 가중치를 다시 표현해 다섯 개가 하나의 잣대에 놓이게 한 것입니다: <em>이 동인을 표준편차 1만큼 밀면, 전반적 만족도는 자신의 표준편차로 얼마나 움직이는가?</em> 이제 서로 순위를 매길 수 있습니다.</p>
 
     <div class="callout key">
-      <b>&beta; for Price fairness = 0.37</b> means: push a customer's price rating up by one standard deviation of price ratings &mdash; about <span class="num" id="price-sd">1.74</span> points &mdash; <em>while their four other ratings stay exactly where they are</em> &mdash; and the formula predicts about 0.37 standard deviations more overall satisfaction, which is about <span class="num" id="price-pts">0.67</span> of a point on the 0&ndash;10 scale.
+      <b>가격 공정성의 β = 0.37</b> 은 고객의 가격 평가를 가격 평가의 표준편차 1만큼, 즉 약 <span class="num" id="price-sd">1.74</span> 점 올리면 <em>나머지 네 평가는 그대로 둔 채</em> 공식이 전반적 만족도를 표준편차 약 0.37만큼 더 높게 예측한다는 뜻이며, 0~10점 척도로는 약 <span class="num" id="price-pts">0.67</span> 점입니다.
     </div>
 
-    <h3>What we gained</h3>
-    <p>Now put the five betas next to the five raw correlations from section 3 &mdash; the same drivers, judged alone and then judged together.</p>
+    <h3>얻은 것</h3>
+    <p>이제 다섯 베타를 3절의 다섯 원 상관계수 옆에 놓아 봅시다. 같은 동인을 따로 평가한 것과 함께 평가한 것입니다.</p>
 
     <div class="panel">
-      <div class="panel-title">Raw correlation vs. standardized beta</div>
+      <div class="panel-title">원 상관계수 vs. 표준화 베타</div>
       <div class="chart-host" id="dumbbell"></div>
       <div class="legend">
-        <span><i class="swatch round" style="background:var(--corr)"></i> correlation with overall (each driver alone)</span>
-        <span><i class="swatch round" style="background:var(--key)"></i> standardized &beta; (all five together)</span>
+        <span><i class="swatch round" style="background:var(--corr)"></i> 전반과의 상관관계 (각 동인 단독)</span>
+        <span><i class="swatch round" style="background:var(--key)"></i> 표준화 β (다섯 개 함께)</span>
       </div>
     </div>
 
-    <p>Every dot moves left, which is the double-counting draining out. But look at <strong>cleanliness</strong>: a perfectly respectable correlation of <span class="num" id="clean-r">0.52</span> collapses to a beta of <span class="num" id="clean-b">0.03</span>.</p>
+    <p>모든 점이 왼쪽으로 움직이는데, 중복 계산이 빠져나가는 모습입니다. 하지만 <strong>청결도</strong>를 보세요. 충분히 번듯한 상관계수 <span class="num" id="clean-r">0.52</span> 가 다음 베타로 무너집니다: <span class="num" id="clean-b">0.03</span>.</p>
     <div class="callout">
-      <b>Cleanliness is not unimportant. It is redundant.</b> Once the model already knows how a customer rated staff friendliness &mdash; its partner at r = <span class="num" id="clean-sc">0.71</span> &mdash; the cleanliness rating has almost nothing left to add. Regression is ruthless about this: when two drivers carry the same information, it gives the credit to whichever one predicts a sliver better and leaves the other holding nothing. In this dataset cleanliness genuinely has no independent effect &mdash; but a beta near zero <em>never</em> tells you which of those two stories you are in.
+      <b>청결도는 중요하지 않은 것이 아닙니다. 중복일 뿐입니다.</b> 모델이 이미 고객이 직원 친절도를 어떻게 평가했는지 알고 있다면, 그 짝은 r = <span class="num" id="clean-sc">0.71</span> 이고 청결도 평가가 더할 것은 거의 남지 않습니다. 회귀는 이 점에 냉정합니다. 두 동인이 같은 정보를 담고 있으면 아주 조금이라도 더 잘 예측하는 쪽에 공을 주고 다른 쪽은 빈손으로 둡니다. 이 데이터에서 청결도는 정말로 독립 효과가 없지만, 0에 가까운 베타만으로는 둘 중 어느 이야기인지 <em>절대</em> 알 수 없습니다.
     </div>
 
-    <h3>One more number: R&sup2;</h3>
-    <p><strong>R&sup2;</strong> is how much of the variation in overall satisfaction all five drivers explain together. Here R&sup2; = <span class="num" id="r2-val">0.76</span>, so about <span class="num" id="r2-pct">76%</span> of why customers differ in satisfaction is captured by these five ratings; the rest is things you did not ask about, plus noise. Hold onto R&sup2; &mdash; the next section carves it into five pieces.</p>
+    <h3>하나 더: R²</h3>
+    <p><strong>R&sup2;</strong> 는 다섯 동인이 함께 설명하는 전반적 만족도 변동의 비율입니다. 여기서는 R² = <span class="num" id="r2-val">0.76</span>, so about <span class="num" id="r2-pct">76%</span> of why customers differ in satisfaction is captured by these five ratings; the rest is things you did not ask about, plus noise. Hold onto R&sup2; &mdash; the next section carves it into five pieces.</p>
 
     <div class="callout note">
-      <b>So why not just ship the betas?</b> Because a beta of 0.03 reads as &ldquo;cleanliness does not matter&rdquo;, and if you act on that by cancelling the cleaner you will find out otherwise. Overlapping drivers make betas a winner-take-all report on shared credit. We need a rule for <em>splitting</em> shared credit instead.
+      <b>그럼 왜 베타만 내놓지 않을까요?</b> 0.03이라는 베타는 "청결도는 중요하지 않다"로 읽히고, 그걸 근거로 청소 인력을 자르면 반대 결과를 알게 되기 때문입니다. 겹치는 동인에서는 베타가 공유된 공로에 대한 승자독식 보고서가 됩니다. 대신 공유된 공로를 <em>나누는</em> 규칙이 필요합니다.
     </div>
   </section>
 
   <!-- ================= 5. SHAPLEY ================= -->
   <section class="sec" id="s5">
     <div class="sec-head">
-      <div class="sec-num">05 &middot; the centerpiece</div>
-      <h2>Fair credit: the Shapley split</h2>
+      <div class="sec-num">05 · 핵심</div>
+      <h2>공정한 공로: 섀플리 분배</h2>
     </div>
-    <p>Three people move a sofa. Ana can shift it alone, Ben can shift it alone, Cai only helps when someone else is already lifting. How much did each contribute? Asking &ldquo;what happens if we remove Ana?&rdquo; undersells her, because Ben quietly covers for her. Asking &ldquo;what can Ana do alone?&rdquo; oversells her, because she and Ben would be double-counted.</p>
-    <p>Lloyd Shapley's answer, from 1953: <strong>line the team up in every possible order, and pay each person the average of what they added when they walked in.</strong> Sometimes you arrive first and get full credit for the whole lift. Sometimes you arrive last, find the sofa nearly up, and add little. Average over all the orders and the overlap gets split instead of awarded.</p>
-    <p>Swap &ldquo;how much of the sofa moved&rdquo; for <strong>R&sup2;</strong> and you have key driver analysis. Let us do it by hand with three drivers.</p>
+    <p>세 사람이 소파를 옮깁니다. 아나는 혼자 옮길 수 있고, 벤도 혼자 옮길 수 있으며, 카이는 다른 누군가가 이미 들고 있을 때만 거듭니다. 각자 얼마나 기여했을까요? "아나를 빼면 어떻게 되나?"라고 물으면 벤이 슬쩍 대신해 주기 때문에 아나가 과소평가됩니다. "아나가 혼자 뭘 할 수 있나?"라고 물으면 아나와 벤이 이중 계산되어 과대평가됩니다.</p>
+    <p>1953년 로이드 섀플리의 답: <strong>팀을 가능한 모든 순서로 줄 세우고, 각자가 합류할 때 더한 몫의 평균을 지급한다.</strong> 어떤 때는 첫 번째로 와서 전체 들어올림의 공을 다 받습니다. 어떤 때는 마지막에 와서 소파가 거의 올라가 있는 걸 보고 조금만 더합니다. 모든 순서에 걸쳐 평균을 내면 겹침은 한쪽에 주어지는 대신 나뉩니다.</p>
+    <p>"소파가 얼마나 움직였나"를 다음으로 바꾸면 <strong>R&sup2;</strong> 핵심 동인 분석이 됩니다. 동인 세 개로 직접 해 봅시다.</p>
 
     <div class="panel">
-      <div class="panel-title">Step 1 &middot; R&sup2; of every possible team &middot; Taste, Price, Speed</div>
-      <p class="sm dim" style="margin-bottom:0.6rem">Eight teams, including the empty one. Each box is a separate small regression: the R&sup2; you get from exactly those drivers and nothing else.</p>
+      <div class="panel-title">1단계 · 가능한 모든 팀의 R² · 맛, 가격, 속도</div>
+      <p class="sm dim" style="margin-bottom:0.6rem">빈 팀을 포함해 여덟 팀입니다. 각 상자는 별도의 작은 회귀로, 정확히 그 동인들만으로 얻는 R²입니다.</p>
       <div class="chart-host" id="lattice"></div>
-      <p class="cap">알림 <span class="num">T</span> alone reaches 0.42 and <span class="num">P</span> alone reaches 0.47, but together they only reach 0.62 &mdash; not 0.89. The missing 0.27 is the overlap they share. Shapley's job is to divide it.</p>
+      <p class="cap">알림 <span class="num">T</span> 단독으로 0.42에 이르고 <span class="num">P</span> 단독으로 0.47에 이르지만, 함께하면 0.89가 아니라 0.62에 그칩니다. 빠진 0.27은 둘이 공유하는 겹침입니다. 이를 나누는 것이 섀플리의 일입니다.</p>
     </div>
 
     <div class="panel">
-      <div class="panel-title">Step 2 &middot; walk one join-order</div>
-      <p class="sm dim" style="margin-bottom:0.6rem">Pick an order, then step through it. Each driver's contribution is whatever R&sup2; it added <em>at the moment it walked in</em>.</p>
-      <div class="chip-row" id="order-buttons" role="group" aria-label="Choose a join order"></div>
+      <div class="panel-title">2단계 · 합류 순서 하나 따라가기</div>
+      <p class="sm dim" style="margin-bottom:0.6rem">순서를 고른 뒤 한 단계씩 따라가세요. 각 동인의 기여는 합류하는 <em>순간에 더한 R²</em>.</p>
+      <div class="chip-row" id="order-buttons" role="group" aria-label="합류 순서 고르기"></div>
       <div class="btn-row">
-        <button class="btn key" id="ord-step" type="button">Step &#9656;</button>
+        <button class="btn key" id="ord-step" type="button">단계 ▸</button>
         <button class="btn ghost" id="ord-reset" type="button">초기화</button>
       </div>
       <div class="chart-host" id="accum" style="margin-top:0.9rem"></div>
       <div class="readout" id="ord-readout" aria-live="polite"></div>
-      <p class="nudge">걷기 <span class="num">T &rarr; P &rarr; S</span>, then walk <span class="num">S &rarr; P &rarr; T</span>. Taste is worth 0.42 in the first order and 0.10 in the last. Neither number is &ldquo;the&rdquo; importance of taste &mdash; that is exactly the problem Shapley solves.</p>
+      <p class="nudge">걷기 <span class="num">T &rarr; P &rarr; S</span>, then walk <span class="num">S &rarr; P &rarr; T</span>. 맛은 첫 번째 순서에서는 0.42, 마지막 순서에서는 0.10의 가치가 있습니다. 어느 쪽도 맛의 "그" 중요도가 아닙니다. 바로 섀플리가 푸는 문제입니다.</p>
     </div>
 
     <div class="panel">
-      <div class="panel-title">Step 3 &middot; average over all six orders</div>
+      <div class="panel-title">3단계 · 여섯 순서 전체의 평균</div>
       <div class="table-wrap" id="ord-table"></div>
       <div class="btn-row">
-        <button class="btn ghost" id="ord-fill" type="button">Fill in all six orders</button>
+        <button class="btn ghost" id="ord-fill" type="button">여섯 순서 전부 채우기</button>
       </div>
-      <p class="cap" id="ord-caption">Walk an order above to fill in its row, or fill in all six at once.</p>
+      <p class="cap" id="ord-caption">위에서 순서 하나를 따라가 그 행을 채우거나, 여섯 개를 한꺼번에 채우세요.</p>
     </div>
 
-    <p>The three column averages <em>are</em> the Shapley importances. And they add up to exactly the R&sup2; of the full three-driver model &mdash; no credit invented, none lost. That property is why this method won: the pie is the right size, and every slice is defensible.</p>
+    <p>세 열의 평균은 <em>이며</em> 곧 섀플리 중요도입니다. 이들의 합은 세 동인 전체 모델의 R²와 정확히 같습니다. 지어낸 공로도, 잃어버린 공로도 없습니다. 이 성질 때문에 이 방법이 이겼습니다. 파이의 크기가 맞고, 모든 조각이 설명 가능합니다.</p>
 
-    <h3>All five drivers</h3>
+    <h3>다섯 동인 전체</h3>
     <p>With five drivers there are 32 teams and 120 orders. Your laptop does not care; the page computed it before you finished this sentence.</p>
 
     <div class="panel">
-      <div class="panel-title">Shapley importance &middot; five drivers &middot; shares of R&sup2;</div>
+      <div class="panel-title">섀플리 중요도 · 다섯 동인 · R² 몫</div>
       <div class="chart-host" id="shap5"></div>
       <p class="cap" id="shap5-cap"></p>
     </div>
 
     <div class="callout key">
-      <b>Read cleanliness again.</b> Regression gave it &beta; = <span class="num" id="clean-b2">0.03</span> &mdash; effectively nothing. Shapley gives it <span class="num" id="clean-share">10%</span> of the explained variation. Neither is wrong; they answer different questions. Regression asks &ldquo;what does cleanliness add <em>last</em>, after everything else?&rdquo; Shapley asks &ldquo;what does cleanliness add <em>on average, whenever it arrives</em>?&rdquo; For prioritising a budget across overlapping levers, the second question is the one you meant.
+      <b>청결도를 다시 읽어 보세요.</b> Regression gave it &beta; = <span class="num" id="clean-b2">0.03</span> &mdash; effectively nothing. Shapley gives it <span class="num" id="clean-share">10%</span> of the explained variation. Neither is wrong; they answer different questions. Regression asks &ldquo;what does cleanliness add <em>last</em>, after everything else?&rdquo; Shapley asks &ldquo;what does cleanliness add <em>on average, whenever it arrives</em>?&rdquo; For prioritising a budget across overlapping levers, the second question is the one you meant.
     </div>
     <div class="callout note sm">
-      <b>Names in the wild.</b> The same computation is sold and published as <b>LMG</b> (Lindeman&ndash;Merenda&ndash;Gold), <b>dominance analysis</b>, <b>Shapley value regression</b>, and &mdash; loosely, via a slightly different algorithm that usually lands close &mdash; Johnson's <b>relative weights</b>. If a market-research vendor hands you &ldquo;relative importance, sums to 100%&rdquo;, this is almost always what is underneath.
+      <b>현장에서 쓰이는 이름.</b> 같은 계산이 다음 이름으로 판매되고 발표됩니다: <b>LMG</b> (린드먼-메렌다-골드), <b>우세 분석,</b>, <b>섀플리 값 회귀,</b>, and &mdash; loosely, via a slightly different algorithm that usually lands close &mdash; Johnson's <b>상대 가중치</b>. 시장조사 업체가 "상대적 중요도, 합계 100%"를 건넨다면, 그 밑에 깔린 것은 거의 항상 이것입니다.
     </div>
   </section>
 
   <!-- ================= 6. QUADRANT ================= -->
   <section class="sec" id="s6">
     <div class="sec-head">
-      <div class="sec-num">06 &middot; the deliverable</div>
-      <h2>Importance &times; performance</h2>
+      <div class="sec-num">06 · 결과물</div>
+      <h2>중요도 × 성과</h2>
     </div>
-    <p>Importance alone does not tell you where to spend. A driver can be the most important thing in the model and already be excellent &mdash; improving it is expensive and nobody notices. You need importance <em>에서</em> current performance, on one chart.</p>
-    <p>Performance is the plain average rating. Importance is the Shapley share. Cross them and the action is in the corners.</p>
+    <p>중요도만으로는 어디에 돈을 쓸지 알 수 없습니다. 어떤 동인은 모델에서 가장 중요하면서 이미 훌륭할 수 있고, 그것을 개선하는 일은 비싸면서 아무도 알아채지 못합니다. 중요도를 현재 성과와 <em>에서</em> 함께 한 차트에서 봐야 합니다.</p>
+    <p>성과는 단순 평균 평가이고, 중요도는 섀플리 몫입니다. 둘을 교차시키면 행동할 곳은 모서리에 있습니다.</p>
 
     <div class="panel">
       <div class="chart-host" id="quadrant"></div>
       <div class="legend" style="margin-top:0.75rem">
-        <span><i class="swatch" style="background:var(--alert)"></i> Fix first &mdash; matters, and you are bad at it</span>
-        <span><i class="swatch" style="background:var(--key)"></i> Protect &mdash; matters, and you are good at it</span>
-        <span><i class="swatch" style="background:var(--slate)"></i> Low priority &mdash; weak lever, weak scores</span>
-        <span><i class="swatch" style="background:var(--violet)"></i> Don't over-invest &mdash; already fine, small lever</span>
+        <span><i class="swatch" style="background:var(--alert)"></i> 먼저 고칠 것 — 중요한데 못하고 있음</span>
+        <span><i class="swatch" style="background:var(--key)"></i> 지킬 것 — 중요하고 잘하고 있음</span>
+        <span><i class="swatch" style="background:var(--slate)"></i> 낮은 우선순위 — 약한 레버, 낮은 점수</span>
+        <span><i class="swatch" style="background:var(--violet)"></i> 과투자 금지 — 이미 괜찮고 작은 레버</span>
       </div>
       <div class="hairline"></div>
-      <h4>What-if: drag a driver's performance</h4>
+      <h4>가정해 보기: 동인의 성과를 끌어 보세요</h4>
       <div id="quad-sliders"></div>
       <div class="btn-row">
-        <button class="btn ghost" id="quad-reset" type="button">Reset to observed means</button>
+        <button class="btn ghost" id="quad-reset" type="button">관측된 평균으로 되돌리기</button>
       </div>
-      <p class="cap">The dividing lines are the average performance across the five drivers (vertical) and an equal 20% share of importance (horizontal) &mdash; so the quadrants are relative to <em>this</em> shop, not absolute standards. The sliders move performance only; importance stays fixed, because it comes from the survey you already ran.</p>
+      <p class="cap">구분선은 다섯 동인의 평균 성과(세로)와 중요도 20% 균등 몫(가로)이며, 따라서 사분면은 <em>이 데이터</em> shop, not absolute standards. The sliders move performance only; importance stays fixed, because it comes from the survey you already ran.</p>
     </div>
 
-    <p>In this dataset the verdict is unambiguous: <strong>price fairness</strong> is the single most important driver <em>에서</em> the worst-rated. It is the only thing in the fix-first corner. Taste and staff friendliness are load-bearing and already strong &mdash; protect them, do not congratulate yourself into a redesign. Cleanliness scores well and moves little; keep it clean and stop there.</p>
+    <p>에 상대적입니다. 이 데이터에서 결론은 분명합니다: <strong>가격 공정성</strong> 은 가장 중요한 단 하나의 동인입니다 <em>에서</em> the worst-rated. It is the only thing in the fix-first corner. Taste and staff friendliness are load-bearing and already strong &mdash; protect them, do not congratulate yourself into a redesign. Cleanliness scores well and moves little; keep it clean and stop there.</p>
     <div class="callout note sm">
-      <b>Careful with the fix-first corner.</b> A low average can mean you are genuinely bad at it, or that the attribute is intrinsically hard to score well on &mdash; almost nobody rates price fairness a 10 anywhere. Compare against competitor benchmarks or your own history before reading a low mean as a failure.
+      <b>먼저 고칠 것 모서리는 조심하세요.</b> 평균이 낮다는 것은 정말로 못한다는 뜻일 수도 있고, 그 속성이 본래 높은 점수를 받기 어렵다는 뜻일 수도 있습니다. 어디서든 가격 공정성에 10점을 주는 사람은 거의 없습니다. 낮은 평균을 실패로 읽기 전에 경쟁사 벤치마크나 자체 이력과 비교하세요.
     </div>
   </section>
 
   <!-- ================= 7. SANDBOX ================= -->
   <section class="sec" id="s7">
     <div class="sec-head">
-      <div class="sec-num">07 &middot; the sandbox</div>
-      <h2>Run the whole pipeline yourself</h2>
+      <div class="sec-num">07 · 샌드박스</div>
+      <h2>전체 파이프라인을 직접 돌려 보세요</h2>
     </div>
-    <p>Now you get to be the universe. Set the <strong>true</strong> influence of each driver, decide how strong the halo is, how noisy customers are, and how many of them you surveyed. The page simulates that survey and runs the full pipeline &mdash; correlations, betas, Shapley, quadrant &mdash; then shows you what it recovered next to the truth you set.</p>
-    <p>This is the only place you will ever see both. In real work you get the left column and never learn the right one.</p>
+    <p>이제 여러분이 우주가 됩니다. 각 동인의 <strong>true</strong> 영향력을 정하고, 후광이 얼마나 강한지, 고객이 얼마나 들쭉날쭉한지, 몇 명을 설문했는지 정하세요. 이 페이지가 그 설문을 시뮬레이션하고 상관관계, 베타, 섀플리, 사분면의 전체 파이프라인을 돌린 뒤, 복원된 결과를 여러분이 정한 진실 옆에 보여 줍니다.</p>
+    <p>둘을 함께 볼 수 있는 곳은 여기뿐입니다. 실제 업무에서는 왼쪽 열만 얻고 오른쪽 열은 끝내 알지 못합니다.</p>
 
     <div class="panel">
       <div class="sandbox-grid">
         <div>
-          <div class="panel-title">The universe</div>
+          <div class="panel-title">우주</div>
           <div id="sand-weights"></div>
           <div class="hairline"></div>
           <div id="sand-meta"></div>
           <div class="ctl">
-            <label for="sand-n"><span>Respondents surveyed</span></label>
+            <label for="sand-n"><span>설문 응답자 수</span></label>
             <select id="sand-n">
               <option value="30">n = 30</option>
               <option value="100">n = 100</option>
@@ -700,71 +700,71 @@ footer {
             </select>
           </div>
           <div class="btn-row">
-            <button class="btn key" id="sand-gen" type="button">Generate survey</button>
-            <button class="btn ghost" id="sand-resample" type="button">Re-sample</button>
+            <button class="btn key" id="sand-gen" type="button">설문 생성</button>
+            <button class="btn ghost" id="sand-resample" type="button">다시 표집</button>
           </div>
-          <p class="cap">Moving a slider re-runs at the same seed, so you see the setting change and nothing else. <b>Re-sample</b> draws a fresh set of customers at the same settings &mdash; that difference is sampling noise, and it is the whole lesson here.</p>
+          <p class="cap">슬라이더를 움직이면 같은 시드로 다시 실행하므로, 설정이 바뀐 것만 보입니다. <b>다시 표집</b> 는 같은 설정에서 새로운 고객 집단을 뽑습니다. 그 차이가 표집 노이즈이며, 여기서 배울 핵심입니다.</p>
         </div>
         <div>
-          <div class="panel-title">What the analysis recovered</div>
+          <div class="panel-title">분석이 복원한 것</div>
           <div class="chart-host" id="sand-bars"></div>
           <div class="legend">
-            <span><i class="swatch" style="background:#c3ccd6"></i> true share of influence (you set this)</span>
-            <span><i class="swatch" style="background:var(--key)"></i> recovered Shapley share</span>
+            <span><i class="swatch" style="background:#c3ccd6"></i> 실제 영향력 몫 (여러분이 설정)</span>
+            <span><i class="swatch" style="background:var(--key)"></i> 복원된 섀플리 몫</span>
           </div>
           <div class="readout" id="sand-readout" aria-live="polite"></div>
-          <h4 style="margin-top:1rem">Top driver recovered, one chip per draw</h4>
+          <h4 style="margin-top:1rem">복원된 1위 동인, 추출마다 칩 하나</h4>
           <div class="chip-row" id="sand-history"></div>
           <div class="table-wrap" style="margin-top:0.9rem" id="sand-table"></div>
-          <h4 style="margin-top:1.1rem">The deliverable, from this draw</h4>
+          <h4 style="margin-top:1.1rem">이번 추출의 결과물</h4>
           <div class="chart-host" id="sand-quad"></div>
         </div>
       </div>
     </div>
 
     <div class="callout">
-      <b>The small-n lesson, explicitly.</b> Set n = 30 and press <b>Re-sample</b> eight or ten times. The recovered importances lurch by 10 or 15 points, the ranking reshuffles, and the top driver chip flips colour &mdash; while the truth never moved. Now set n = 1000 and do it again: the bars barely twitch. A key driver analysis on 30 respondents is not a small answer, it is a random one. Under about 150 respondents for five drivers, treat the <em>ranking</em> as a hypothesis and never quote the decimals.
+      <b>작은 n의 교훈, 분명하게.</b> n = 30으로 놓고 다음을 여덟에서 열 번 눌러 보세요: <b>다시 표집</b> . 복원된 중요도가 10~15점씩 출렁이고, 순위가 뒤섞이고, 1위 동인 칩의 색이 바뀝니다. 진실은 한 번도 움직이지 않았는데도요. 이제 n = 1000으로 놓고 다시 해 보세요. 막대는 거의 흔들리지 않습니다. 응답자 30명의 핵심 동인 분석은 작은 답이 아니라 무작위 답입니다. 동인 다섯 개에 응답자가 약 150명 미만이면 <em>순위</em> 를 가설로 취급하고 소수점 이하는 절대 인용하지 마세요.
     </div>
-    <p class="nudge">crank the halo to 0.8 and re-sample. Every correlation inflates, R&sup2; looks fantastic, and the recovered shares flatten toward equal &mdash; the halo makes the drivers so alike that no method can tell them apart. Good survey design beats clever statistics.</p>
+    <p class="nudge">후광을 0.8로 올리고 다시 표집해 보세요. 모든 상관계수가 부풀고, R²는 환상적으로 보이고, 복원된 몫은 균등 쪽으로 평평해집니다. 후광이 동인들을 너무 비슷하게 만들어 어떤 방법도 구분하지 못합니다. 좋은 설문 설계가 영리한 통계를 이깁니다.</p>
     <p class="nudge">set one driver's true weight to 0 while leaving the halo at 0.45. It still shows up with a real correlation and a non-trivial Shapley share. That is not a bug in Shapley; it is what shared-mood variance looks like from the inside.</p>
   </section>
 
   <!-- ================= 8. PITFALLS ================= -->
   <section class="sec" id="s8">
     <div class="sec-head">
-      <div class="sec-num">08 &middot; the fine print</div>
-      <h2>Six ways this goes wrong</h2>
+      <div class="sec-num">08 · 작은 글씨</div>
+      <h2>일이 잘못되는 여섯 가지 방식</h2>
     </div>
     <div class="card-grid">
       <div class="pitfall">
-        <h5>Correlation is not causation</h5>
-        <p>Every number on this page came from watching, not intervening. &ldquo;Customers who rate price fairly are more satisfied&rdquo; is not &ldquo;cutting prices raises satisfaction&rdquo;. Satisfied customers may simply feel generous about price.</p>
-        <span class="tell">Do: use KDA to pick what to test. Then A/B test it in a few stores.</span>
+        <h5>상관관계는 인과관계가 아닙니다</h5>
+        <p>이 페이지의 모든 수치는 개입이 아니라 관찰에서 나왔습니다. "가격이 공정하다고 평가한 고객이 더 만족한다"는 "가격을 내리면 만족도가 오른다"가 아닙니다. 만족한 고객이 그저 가격에 너그러워졌을 수도 있습니다.</p>
+        <span class="tell">이렇게: KDA는 무엇을 시험할지 고르는 데 쓰세요. 그다음 몇 개 매장에서 A/B 테스트를 하세요.</span>
       </div>
       <div class="pitfall">
-        <h5>Halo and common-method bias</h5>
-        <p>One person answered every question in one mood, in one sitting, on one scale. Some of what looks like &ldquo;drivers of satisfaction&rdquo; is just that mood echoing through the questionnaire.</p>
-        <span class="tell">Do: pair survey ratings with hard data &mdash; measured wait times, actual prices, audit scores.</span>
+        <h5>후광과 공통 방법 편향</h5>
+        <p>한 사람이 같은 기분으로, 한 번에, 같은 척도로 모든 질문에 답했습니다. "만족의 동인"처럼 보이는 것 중 일부는 그 기분이 설문 전체에 울린 것일 뿐입니다.</p>
+        <span class="tell">이렇게: 설문 평가를 실측 대기 시간, 실제 가격, 감사 점수 같은 하드 데이터와 짝지으세요.</span>
       </div>
       <div class="pitfall">
-        <h5>Multicollinearity</h5>
-        <p>When two drivers overlap heavily, regression hands the shared credit to whichever wins by a hair. Cleanliness got &beta; = 0.03 here. Re-sample the survey and staff friendliness could be the one holding nothing.</p>
-        <span class="tell">Do: check the intercorrelation grid first. If a pair is above 0.7, report them as one theme, and never rank on betas alone.</span>
+        <h5>다중공선성</h5>
+        <p>두 동인이 크게 겹치면 회귀는 근소하게 이긴 쪽에 공유된 공로를 줍니다. 여기서 청결도는 β = 0.03이 됐습니다. 설문을 다시 표집하면 직원 친절도가 빈손이 될 수도 있습니다.</p>
+        <span class="tell">이렇게: 먼저 상호 상관 격자를 확인하세요. 한 쌍이 0.7을 넘으면 하나의 주제로 보고하고, 베타만으로 순위를 매기지 마세요.</span>
       </div>
       <div class="pitfall">
-        <h5>Range restriction</h5>
-        <p>If everyone rates taste 9 or 10, taste has almost no variance &mdash; and a driver that does not vary cannot explain variation. It will look unimportant precisely <em>because</em> you are excellent at it.</p>
-        <span class="tell">Do: print the standard deviation next to every mean. A driver with sd under about 0.8 is being suppressed by its own ceiling.</span>
+        <h5>범위 제한</h5>
+        <p>모두가 맛을 9점이나 10점으로 평가하면 맛은 분산이 거의 없고, 변하지 않는 동인은 변동을 설명할 수 없습니다. 그래서 중요하지 않아 보입니다. 바로 <em>때문에</em> 여러분이 그것을 아주 잘하기 때문입니다.</p>
+        <span class="tell">이렇게: 모든 평균 옆에 표준편차를 표시하세요. 표준편차가 약 0.8 미만인 동인은 자신의 천장에 눌려 있는 것입니다.</span>
       </div>
       <div class="pitfall">
-        <h5>Small samples</h5>
-        <p>Importance estimates are noisy, and Shapley shares are ratios of noisy things. Section 7 lets you watch a 30-person study invent a different winner every draw.</p>
-        <span class="tell">Do: aim for 30&ndash;50 respondents per driver. Bootstrap the importances and show the intervals, not just the bars.</span>
+        <h5>작은 표본</h5>
+        <p>중요도 추정은 노이즈가 있고, 섀플리 몫은 노이즈 있는 값들의 비율입니다. 7절에서 30명짜리 연구가 추출할 때마다 다른 승자를 만들어 내는 것을 볼 수 있습니다.</p>
+        <span class="tell">이렇게: 동인당 응답자 30~50명을 목표로 하세요. 중요도를 부트스트랩해 막대만이 아니라 구간도 보여 주세요.</span>
       </div>
       <div class="pitfall">
-        <h5>Importance is relative to the model</h5>
-        <p>These five drivers are the only candidates in the room. If the real reason people love the place is the patio, and you never asked about the patio, its credit gets smeared across whatever correlates with it.</p>
-        <span class="tell">Do: run open-ended questions or interviews <em>before</em> fixing the attribute list. And re-check the list every wave.</span>
+        <h5>중요도는 모델에 상대적입니다</h5>
+        <p>이 다섯 동인은 자리에 있는 유일한 후보입니다. 사람들이 그 가게를 좋아하는 진짜 이유가 파티오인데 파티오를 묻지 않았다면, 그 공로는 파티오와 상관된 아무 항목에나 번집니다.</p>
+        <span class="tell">이렇게: 개방형 질문이나 인터뷰를 <em>먼저</em> 하고 나서 속성 목록을 확정하세요. 그리고 매 차수마다 목록을 다시 점검하세요.</span>
       </div>
     </div>
   </section>
@@ -772,30 +772,30 @@ footer {
   <!-- ================= 9. QUIZ ================= -->
   <section class="sec" id="s9">
     <div class="sec-head">
-      <div class="sec-num">09 &middot; check yourself</div>
-      <h2>Five questions</h2>
+      <div class="sec-num">09 · 스스로 점검</div>
+      <h2>다섯 문제</h2>
     </div>
-    <p class="sm dim">Click an answer to see whether it holds up, and why.</p>
+    <p class="sm dim">답을 눌러 맞는지, 그리고 이유를 확인하세요.</p>
     <div class="panel" id="quiz"></div>
   </section>
 
   <!-- ================= 10. CHEAT SHEET ================= -->
   <section class="sec" id="s10">
     <div class="sec-head">
-      <div class="sec-num">10 &middot; take this with you</div>
-      <h2>The whole workflow on one card</h2>
+      <div class="sec-num">10 · 가져가세요</div>
+      <h2>전체 워크플로를 카드 한 장에</h2>
     </div>
     <div class="cheat">
-      <h4>Key driver analysis &middot; procedure</h4>
+      <h4>핵심 동인 분석 · 절차</h4>
       <ol>
-        <li><b>Name one outcome.</b> Overall satisfaction, NPS, renewal intent &mdash; one column, and it must vary.</li>
-        <li><b>List candidate drivers</b> from qualitative work, not from the dashboard you happen to own. Missing drivers do not stay missing; their credit gets handed to their neighbours.</li>
-        <li><b>Look at the intercorrelation grid before anything else.</b> Anything above 0.7 is one theme wearing two hats. Decide now whether to merge it.</li>
-        <li><b>Fit the standardized regression</b> for the &ldquo;holding the others fixed&rdquo; view, and note R&sup2;. Do not rank on betas when drivers overlap.</li>
-        <li><b>Compute Shapley / LMG importance</b> for the ranking you will actually present. It splits shared credit and sums to R&sup2;, so shares of 100% are honest.</li>
-        <li><b>Plot importance against performance.</b> The fix-first corner is your recommendation. One chart, four labels, no table.</li>
-        <li><b>Sanity-check the sample.</b> Roughly 30&ndash;50 respondents per driver; bootstrap intervals if you can. Quote ranks, not decimals.</li>
-        <li><b>Then go prove it.</b> Change the fix-first driver in a few locations, hold the rest, and measure. KDA points the experiment; the experiment is what earns the budget.</li>
+        <li><b>결과 하나를 정하세요.</b> 전반 만족도, NPS, 재계약 의향 등 하나의 열이어야 하고, 값이 변해야 합니다.</li>
+        <li><b>후보 동인을 나열하세요</b> from qualitative work, not from the dashboard you happen to own. Missing drivers do not stay missing; their credit gets handed to their neighbours.</li>
+        <li><b>무엇보다 먼저 상호 상관 격자를 보세요.</b> 0.7을 넘는 것은 모자 두 개를 쓴 하나의 주제입니다. 지금 합칠지 정하세요.</li>
+        <li><b>표준화 회귀를 적합하세요</b> "나머지를 고정한" 관점을 위해서이며 R²를 기록하세요. 동인이 겹칠 때는 베타로 순위를 매기지 마세요.</li>
+        <li><b>섀플리 / LMG 중요도를 계산하세요</b> 실제로 발표할 순위를 위해서입니다. 공유된 공로를 나누고 합이 R²가 되므로 100% 몫은 정직합니다.</li>
+        <li><b>중요도를 성과에 대해 그리세요.</b> 먼저 고칠 것 모서리가 여러분의 권고입니다. 차트 하나, 라벨 넷, 표는 없습니다.</li>
+        <li><b>표본을 상식 점검하세요.</b> Roughly 30&ndash;50 respondents per driver; bootstrap intervals if you can. Quote ranks, not decimals.</li>
+        <li><b>그런 다음 증명하러 가세요.</b> Change the fix-first driver in a few locations, hold the rest, and measure. KDA points the experiment; the experiment is what earns the budget.</li>
       </ol>
       <div class="formula">r(x, y)                           Pearson correlation, &minus;1 to +1
 R_xx &middot; &beta; = r_xy                     standardized betas, solved from the correlation matrix
@@ -804,12 +804,12 @@ R&sup2; = &beta; &middot; r_xy                       variance in the outcome exp
 w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subset carries
 &Sigma;_j &phi;_j = R&sup2;                        the pie comes out exactly the right size</div>
       <div class="say">
-        The sentence to say out loud in the meeting:<br>
-        <em>&ldquo;Price fairness carries 29% of what explains satisfaction and scores worst of the five. It is the one to fix, and here is the two-store test that would confirm it.&rdquo;</em>
+        회의에서 소리 내어 말할 문장:<br>
+        <em>"가격 공정성은 만족을 설명하는 것의 29%를 차지하고 다섯 중 점수가 가장 낮습니다. 가장 먼저 고쳐야 하며, 이를 확인해 줄 두 매장 테스트는 다음과 같습니다."</em>
       </div>
     </div>
     <footer>
-      Key driver analysis &middot; the grove &middot; all statistics on this page are computed live in your browser from a seeded simulation. Inspect them at <code>window.kdaDebug</code>.
+      핵심 동인 분석 · the grove · 이 페이지의 모든 통계는 시드 기반 시뮬레이션에서 브라우저가 실시간으로 계산합니다. 다음에서 확인하세요: <code>window.kdaDebug</code>.
     </footer>
   </section>
 </main>

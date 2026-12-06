@@ -399,7 +399,7 @@ footer.page-foot a { color: var(--ink-2); }
     <section class="sec" id="leftover" data-mode="idle">
       <div class="sec-num">01 · the object</div>
       <h2>A prediction is a leftover</h2>
-      <p class="lead">Start with the thing we will split, not with a formula. A house-price model looks at three features and returns a dollar amount. For the average house — every feature at its mean, which we have already centered to zero — the model says <strong class="num" id="v-empty">$280k</strong>. For <em>this</em> house it says <strong class="num" id="v-full">$364k</strong>.</p>
+      <p class="lead">Start with the thing we will split, not with a formula. A house-price model looks at three features and returns a dollar amount. For the average house — every feature at its mean, which we have already centered to zero — the model says <strong class="num" id="v-empty">$280k</strong>. For <em>이 데이터</em> house it says <strong class="num" id="v-full">$364k</strong>.</p>
       <p>The difference, <strong class="num" id="leftover-val">$84k</strong>, is the leftover. Every attribution method on this page is an argument about how to divide that leftover among Size, Location, and Age. Nothing else is being explained: not “importance in the dataset,” not “what would happen if we renovated,” just <em>why this model’s number moved off the baseline for this house</em>.</p>
 
       <div class="panel">
@@ -602,7 +602,7 @@ footer.page-foot a { color: var(--ink-2); }
     <section class="sec" id="global" data-mode="idle">
       <div class="sec-num">09 · many houses</div>
       <h2>Local credit, then a global picture</h2>
-      <p>Everything so far is <strong>local</strong>: one house, one leftover, three shares. That is what you want when a person asks “why did <em>this</em> appraisal come out high?” A <strong>global</strong> summary is a statistic of many local explanations. The usual one is mean absolute Shapley value — how large a feature’s credit tends to be, ignoring sign. A beeswarm keeps the signs and the house-to-house scatter, so you can see that Age usually subtracts, Size usually adds, and Location’s credit depends on Size because of the interaction.</p>
+      <p>Everything so far is <strong>local</strong>: one house, one leftover, three shares. That is what you want when a person asks “why did <em>이 데이터</em> appraisal come out high?” A <strong>global</strong> summary is a statistic of many local explanations. The usual one is mean absolute Shapley value — how large a feature’s credit tends to be, ignoring sign. A beeswarm keeps the signs and the house-to-house scatter, so you can see that Age usually subtracts, Size usually adds, and Location’s credit depends on Size because of the interaction.</p>
       <div class="panel">
         <div class="panel-title">40 random houses · each dot is one local φᵢ</div>
         <canvas class="chart tall" id="bee-chart" width="800" height="280"></canvas>
