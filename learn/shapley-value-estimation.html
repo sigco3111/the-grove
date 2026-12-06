@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shapley Value Estimation — A Machine Learning Introduction</title>
+<title>섀플리 값 추정 — 머신러닝 입문</title>
 <meta name="description" content="Interactive introduction to Shapley values in machine learning: coalitions, fair credit, permutation sampling, and KernelSHAP, taught on a live 3D lattice.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -372,55 +372,55 @@ footer.page-foot a { color: var(--ink-2); }
 <div id="progress" aria-hidden="true"></div>
 <nav class="top">
   <div class="nav-inner">
-    <a class="back-link" href="./">&larr; Learn</a>
+    <a class="back-link" href="./">← 배우기</a>
     <ul class="nav-links" id="toc">
-      <li><a href="#leftover">Leftover</a></li>
-      <li><a href="#coalitions">Coalitions</a></li>
-      <li><a href="#orders">Orders</a></li>
+      <li><a href="#leftover">잔여분</a></li>
+      <li><a href="#coalitions">연합</a></li>
+      <li><a href="#orders">순서</a></li>
       <li><a href="#shapley">섀플리</a></li>
-      <li><a href="#axioms">Fairness</a></li>
-      <li><a href="#explosion">Intractability</a></li>
-      <li><a href="#sampling">Sampling</a></li>
+      <li><a href="#axioms">공정성</a></li>
+      <li><a href="#explosion">계산 불가능성</a></li>
+      <li><a href="#sampling">샘플링</a></li>
       <li><a href="#kernel">KernelSHAP</a></li>
-      <li><a href="#global">Local / global</a></li>
-      <li><a href="#catch">Catches</a></li>
+      <li><a href="#global">지역 / 전역</a></li>
+      <li><a href="#catch">함정</a></li>
     </ul>
   </div>
 </nav>
 
 <header class="hero">
-  <p class="kicker">Machine learning · attribution</p>
-  <h1>Who gets <em>credit</em> for a prediction?</h1>
-  <p class="lede">A model returns one number. Shapley values split that number into a fair share for each feature — then sampling and KernelSHAP estimate the split when listing every team of features is impossible.</p>
+  <p class="kicker">머신러닝 · 기여도 분석</p>
+  <h1>예측의 <em>공로는</em> 누구 몫일까?</h1>
+  <p class="lede">모델은 숫자 하나를 내놓습니다. 섀플리 값은 그 숫자를 각 특성의 공정한 몫으로 나누고, 특성의 모든 팀을 나열하는 것이 불가능할 때는 샘플링과 KernelSHAP이 그 분배를 추정합니다.</p>
 </header>
 
 <div class="layout">
   <article>
     <section class="sec" id="leftover" data-mode="idle">
-      <div class="sec-num">01 · the object</div>
-      <h2>A prediction is a leftover</h2>
-      <p class="lead">Start with the thing we will split, not with a formula. A house-price model looks at three features and returns a dollar amount. For the average house — every feature at its mean, which we have already centered to zero — the model says <strong class="num" id="v-empty">$280k</strong>. For <em>이 데이터</em> house it says <strong class="num" id="v-full">$364k</strong>.</p>
-      <p>The difference, <strong class="num" id="leftover-val">$84k</strong>, is the leftover. Every attribution method on this page is an argument about how to divide that leftover among Size, Location, and Age. Nothing else is being explained: not “importance in the dataset,” not “what would happen if we renovated,” just <em>why this model’s number moved off the baseline for this house</em>.</p>
+      <div class="sec-num">01 · 대상</div>
+      <h2>예측은 잔여분이다</h2>
+      <p class="lead">공식이 아니라 우리가 나눌 대상에서 시작합시다. 집값 모델은 세 가지 특성을 보고 금액 하나를 돌려줍니다. 평균적인 집, 즉 모든 특성이 평균이고 이미 0으로 중심화된 집에 대해 모델은 다음과 같이 말합니다: <strong class="num" id="v-empty">$280k</strong>. For <em>이 데이터</em> house it says <strong class="num" id="v-full">$364k</strong>.</p>
+      <p>The difference, <strong class="num" id="leftover-val">$84k</strong>, is the leftover. Every attribution method on this page is an argument about how to divide that leftover among Size, Location, and Age. Nothing else is being explained: not “importance in the dataset,” not “what would happen if we renovated,” just <em>이 모델의 숫자가 이 집에서 왜 기준선에서 벗어났는가</em>.</p>
 
       <div class="panel">
-        <div class="panel-title">The model — a function you can read</div>
+        <div class="panel-title">모델 — 읽을 수 있는 함수</div>
         <div class="formula" id="f-line">price = 280 + 42·Size + 28·Location − 15·Age + 22·Size·Location − 8·Location·Age</div>
-        <p class="cap">Size, Location, and Age are already in standard deviations from the training mean, so <code>0</code> means “ordinary.” The product terms are interactions: Size is worth more in a good Location, and Age hurts more in a good Location. Those products are why “drop one feature and look at the change” will not give a unique answer.</p>
+        <p class="cap">Size, Location, Age는 이미 훈련 평균으로부터의 표준편차로 표현되어 있으므로 다음은 "평범함"을 뜻합니다: <code>0</code> 곱 항은 상호작용입니다. 좋은 Location에서는 Size의 가치가 더 크고, 좋은 Location에서는 Age가 더 큰 타격을 줍니다. 이 곱 때문에 "특성 하나를 빼고 변화를 보라"는 방식으로는 유일한 답이 나오지 않습니다.</p>
         <div class="controls">
           <div class="ctl">
-            <label>Size of this house <span id="x0-val">1.10</span></label>
+            <label>이 집의 크기 (Size) <span id="x0-val">1.10</span></label>
             <input type="range" id="x0" min="-1.5" max="2.2" step="0.05" value="1.10">
           </div>
           <div class="ctl">
-            <label>Location of this house <span id="x1-val">0.90</span></label>
+            <label>이 집의 위치 (Location) <span id="x1-val">0.90</span></label>
             <input type="range" id="x1" min="-1.5" max="2.2" step="0.05" value="0.90">
           </div>
           <div class="ctl">
-            <label>Age of this house <span id="x2-val">0.40</span></label>
+            <label>이 집의 연식 (Age) <span id="x2-val">0.40</span></label>
             <input type="range" id="x2" min="-1.2" max="2.2" step="0.05" value="0.40">
           </div>
           <div class="ctl">
-            <label>Size × Location interaction <span id="i01-val">22</span></label>
+            <label>Size × Location 상호작용 <span id="i01-val">22</span></label>
             <input type="range" id="i01" min="0" max="40" step="1" value="22">
           </div>
         </div>
@@ -430,57 +430,57 @@ footer.page-foot a { color: var(--ink-2); }
     </section>
 
     <section class="sec" id="coalitions" data-mode="coalition">
-      <div class="sec-num">02 · the game</div>
-      <h2>A coalition is a team of features that get to be real</h2>
-      <p>To talk about “what Size contributed,” we have to say what the model does when Size is missing. The convention used throughout this page — the same one behind interventional SHAP — is blunt and mechanical:</p>
+      <div class="sec-num">02 · 게임</div>
+      <h2>연합은 실제로 존재하게 되는 특성들의 팀이다</h2>
+      <p>"Size가 기여한 것"을 말하려면 Size가 빠졌을 때 모델이 무엇을 하는지 정해야 합니다. 이 페이지 전체에서 쓰는 관례는 개입형 SHAP과 같은 것으로, 단순하고 기계적입니다:</p>
       <ul>
         <li>Features in the team (the <strong>coalition</strong>) keep <em>this house’s</em> values.</li>
         <li>Everyone else is replaced by <code>0</code>, the average house.</li>
       </ul>
-      <p>Write <code>v(S)</code> for the model’s price when coalition <code>S</code> is present. The empty team <code>v(∅)</code> is the baseline. The full team <code>v({Size, Location, Age})</code> is the actual prediction. Every other team is a hypothetical house that is this house in some respects and average in the rest.</p>
+      <p>Write <code>v(S)</code> for the model’s price when coalition <code>S</code> is present. The empty team <code>v(∅)</code> is the baseline. The full team <code>v({Size, Location, Age})</code> 로 쓰며, 이는 연합이 존재할 때 모델의 가격입니다. 빈 팀은 기준선이고 전체 팀은 실제 예측입니다. 그 밖의 모든 팀은 어떤 면에서는 이 집이고 나머지는 평균인 가상의 집입니다.</p>
 
       <div class="panel">
-        <div class="panel-title">Toggle who is present · the cube’s vertices are the eight teams</div>
-        <p class="cap" style="margin-top:0;margin-bottom:0.7rem">The 3D lattice on the right is the power set. Each vertex is one coalition. An edge means “add exactly one feature.” Click a vertex, or use the chips.</p>
-        <div class="stage-chips" id="coalition-chips" role="group" aria-label="Features present in the coalition"></div>
+        <div class="panel-title">누가 존재하는지 전환 · 정육면체의 꼭짓점이 여덟 팀</div>
+        <p class="cap" style="margin-top:0;margin-bottom:0.7rem">오른쪽의 3D 격자가 멱집합입니다. 꼭짓점 하나가 연합 하나이고, 변은 "특성을 정확히 하나 추가"를 뜻합니다. 꼭짓점을 클릭하거나 칩을 사용하세요.</p>
+        <div class="stage-chips" id="coalition-chips" role="group" aria-label="연합에 존재하는 특성"></div>
         <div class="stat-row">
-          <div class="stat"><span>v(S) now</span><b id="v-now">$280k</b></div>
-          <div class="stat"><span>vs baseline</span><b id="v-delta">$0k</b></div>
-          <div class="stat"><span>last flip added</span><b id="v-marg">—</b></div>
+          <div class="stat"><span>현재 v(S)</span><b id="v-now">$280k</b></div>
+          <div class="stat"><span>기준선 대비</span><b id="v-delta">$0k</b></div>
+          <div class="stat"><span>마지막으로 추가된 것</span><b id="v-marg">—</b></div>
         </div>
-        <p class="nudge" id="coalition-nudge">turn Size on alone, then add Location, then reset and add Location first. The second step is not the same size. That difference is a <strong>marginal contribution</strong>, and it depends on who was already in the room.</p>
+        <p class="nudge" id="coalition-nudge">turn Size on alone, then add Location, then reset and add Location first. The second step is not the same size. That difference is a <strong>한계 기여</strong>, and it depends on who was already in the room.</p>
       </div>
 
       <div class="callout">
-        <b>A marginal contribution is not “the importance.”</b> It is one number: <code>v(S ∪ {i}) − v(S)</code> — what feature <code>i</code> added to one particular team <code>S</code>. Size joining the empty team adds its main effect only. Size joining a team that already has Location also picks up the interaction. Both numbers are true. Neither is <em>the</em> credit for Size.
+        <b>한계 기여는 "중요도"가 아닙니다.</b> 그것은 하나의 숫자입니다: <code>v(S ∪ {i}) − v(S)</code> — what feature <code>i</code> added to one particular team <code>S</code>. Size joining the empty team adds its main effect only. Size joining a team that already has Location also picks up the interaction. Both numbers are true. Neither is <em>the</em> credit for Size.
       </div>
     </section>
 
     <section class="sec" id="orders" data-mode="order">
-      <div class="sec-num">03 · why one path is not enough</div>
-      <h2>Order matters, so we walk every order</h2>
-      <p>Lloyd Shapley’s 1953 picture: line the features up in some order, start from the empty team, and let them join one at a time. Each feature is paid whatever it added at the moment it walked in. That walk is a path along the cube, empty corner to full corner, three edges long.</p>
+      <div class="sec-num">03 · 하나의 경로로는 왜 부족한가</div>
+      <h2>순서가 중요하므로 모든 순서를 걷는다</h2>
+      <p>로이드 섀플리의 1953년 그림: 특성들을 어떤 순서로 줄 세우고, 빈 팀에서 시작해 하나씩 합류하게 합니다. 각 특성은 자신이 들어온 순간 더한 만큼을 받습니다. 그 걸음은 정육면체를 따라 빈 꼭짓점에서 가득 찬 꼭짓점까지, 세 변 길이의 경로입니다.</p>
       <p>There are <span class="num">3! = 6</span> such paths. They do not pay the same, because of the interaction terms. The table fills as you walk; the last row is the average — and that average is the thing we came for.</p>
 
       <div class="panel">
-        <div class="panel-title">Walk a join-order along the cube</div>
+        <div class="panel-title">정육면체를 따라 합류 순서 걷기</div>
         <div class="btn-row" id="order-buttons"></div>
         <div class="btn-row">
-          <button class="btn primary" id="ord-step" type="button">Step along this order</button>
-          <button class="btn" id="ord-reset" type="button">Reset walk</button>
-          <button class="btn" id="ord-all" type="button">Fill all six orders</button>
+          <button class="btn primary" id="ord-step" type="button">이 순서로 한 걸음</button>
+          <button class="btn" id="ord-reset" type="button">걷기 초기화</button>
+          <button class="btn" id="ord-all" type="button">여섯 순서 모두 채우기</button>
         </div>
         <canvas class="chart" id="order-waterfall" width="800" height="220"></canvas>
         <div class="table-wrap">
           <table id="order-table"></table>
         </div>
-        <p class="cap" id="order-cap">Pick an order and step. Each column is what that feature was paid on that walk. The average of a column is the Shapley value.</p>
+        <p class="cap" id="order-cap">순서를 고르고 한 걸음씩 가세요. 각 열은 그 걸음에서 그 특성이 받은 몫입니다. 열의 평균이 섀플리 값입니다.</p>
       </div>
     </section>
 
     <section class="sec" id="shapley" data-mode="shapley">
-      <div class="sec-num">04 · the definition</div>
-      <h2>The Shapley value is the average arrival gift</h2>
+      <div class="sec-num">04 · 정의</div>
+      <h2>섀플리 값은 도착 선물의 평균이다</h2>
       <p>For each feature, collect the six (in general, <code>n!</code>) arrival gifts and average them. That average is the feature’s <strong>Shapley value</strong> for this house, written <code>φᵢ</code>. Equivalently — and this is the form you will see in papers — average the marginal contribution over every team that does not yet contain the feature, with a weight that makes each arrival <em>position</em> equally likely:</p>
       <div class="formula">
         φᵢ = Σ<sub>S ⊆ N\{i}</sub>  [|S|! (n−|S|−1)! / n!]  ·  [v(S ∪ {i}) − v(S)]
@@ -488,7 +488,7 @@ footer.page-foot a { color: var(--ink-2); }
       <p>The weight <code>|S|! (n−|S|−1)! / n!</code> is the chance that, in a random shuffle of all features, the members of <code>S</code> are exactly the people who arrived before <code>i</code>. It is not a machine-learning trick. It is “average over orders,” rewritten as a sum over teams.</p>
 
       <div class="panel">
-        <div class="panel-title">Size’s four possible arrivals · weights sum to 1</div>
+        <div class="panel-title">Size의 네 가지 가능한 도착 · 가중치의 합은 1</div>
         <div class="table-wrap">
           <table id="size-edges"></table>
         </div>
@@ -497,47 +497,46 @@ footer.page-foot a { color: var(--ink-2); }
       </div>
 
       <div class="callout pos">
-        <b>Efficiency.</b> The three Shapley values add up to the leftover:
-        <span class="num" id="phi-sum">φ = leftover</span>.
-        No credit is invented, none is thrown away. That is why a SHAP waterfall can start at the baseline, stack the bars, and land on the prediction.
+        <b>효율성.</b> The three Shapley values add up to the leftover:
+        <span class="num" id="phi-sum">φ = leftover</span>. 만들어진 공로도 버려진 공로도 없습니다. 그래서 SHAP 폭포 차트는 기준선에서 시작해 막대를 쌓고 예측에 도착할 수 있습니다.
       </div>
     </section>
 
     <section class="sec" id="axioms" data-mode="shapley">
-      <div class="sec-num">05 · why this average, not another</div>
-      <h2>Four fairness rules pick Shapley uniquely</h2>
-      <p>Plenty of ways exist to split a leftover. Shapley’s theorem says that if you want four properties at once, you are forced to use this average. On this page they are not abstractions — each one is a knob or a readout you can check.</p>
+      <div class="sec-num">05 · 왜 다른 평균이 아니라 이 평균인가</div>
+      <h2>네 가지 공정성 규칙이 섀플리를 유일하게 정한다</h2>
+      <p>잔여분을 나누는 방법은 많습니다. 섀플리의 정리는 네 가지 성질을 동시에 원한다면 이 평균을 쓸 수밖에 없다고 말합니다. 이 페이지에서 그것들은 추상이 아니라, 하나하나가 직접 확인할 수 있는 조절 장치나 판독값입니다.</p>
       <ol>
-        <li><strong>Efficiency.</strong> The shares sum to <code>v(N) − v(∅)</code>. Already on the bars above.</li>
-        <li><strong>Dummy.</strong> A feature that never changes the price, no matter which team it joins, gets <code>φ = 0</code>. Toggle the dummy below.</li>
+        <li><strong>효율성.</strong> The shares sum to <code>v(N) − v(∅)</code>. Already on the bars above.</li>
+        <li><strong>더미.</strong> A feature that never changes the price, no matter which team it joins, gets <code>φ = 0</code>. Toggle the dummy below.</li>
         <li><strong>Symmetry.</strong> Two features that always add the same amount when joining the same teams get the same share. Set the two main effects equal and zero the interactions; the bars match.</li>
-        <li><strong>Additivity.</strong> If you explain two models and add the explanations, you have explained the summed model. (This is why TreeSHAP can explain a forest by explaining each tree.)</li>
+        <li><strong>Additivity.</strong> 두 모델을 설명하고 설명을 더하면 합산된 모델을 설명한 것이 됩니다. (그래서 TreeSHAP은 나무마다 설명하는 방식으로 숲을 설명할 수 있습니다.)</li>
       </ol>
       <div class="panel">
-        <div class="panel-title">Dummy feature · a fourth input the model ignores</div>
+        <div class="panel-title">더미 특성 · 모델이 무시하는 네 번째 입력</div>
         <label class="chip" style="display:inline-flex;align-items:center;gap:0.45rem;margin-bottom:0.7rem">
-          <input type="checkbox" id="dummy-on"> Include a dummy feature (coefficient 0)
+          <input type="checkbox" id="dummy-on"> 더미 특성 포함 (계수 0)
         </label>
         <canvas class="chart short" id="dummy-bars" width="800" height="150"></canvas>
-        <p class="cap">The dummy is present in the instance — it has a real value — and the estimator still pays it nothing, because every marginal contribution is zero. “Present in the data” is not “responsible for the leftover.”</p>
+        <p class="cap">더미는 인스턴스에 존재하고 실제 값도 있지만, 모든 한계 기여가 0이므로 추정기는 여전히 아무것도 주지 않습니다. "데이터에 존재함"은 "잔여분에 책임이 있음"이 아닙니다.</p>
       </div>
     </section>
 
     <section class="sec" id="explosion" data-mode="idle">
-      <div class="sec-num">06 · the wall</div>
+      <div class="sec-num">06 · 장벽</div>
       <h2>Exact Shapley enumerates 2<sup>n</sup> teams</h2>
       <p>Three features: 8 coalitions, 6 orders. We listed them. Ten features: 1,024 coalitions, 3.6 million orders. Twenty features: about a million coalitions and 2.4 × 10<sup>18</sup> orders. A modern tabular model with 50 columns is not a thing you brute-force at prediction time.</p>
-      <p>That is the entire reason this tutorial is about <em>estimation</em>. The Shapley value is defined as an average over a set we cannot list. An estimator is a procedure that approximates that average by looking at only some of the teams, or by exploiting extra structure (a tree, a linear model) so that the average can be computed without visiting the set.</p>
+      <p>That is the entire reason this tutorial is about <em>estimation</em>섀플리 값은 우리가 나열할 수 없는 집합에 대한 평균으로 정의됩니다. 추정기는 팀 중 일부만 살펴보거나, 집합을 방문하지 않고도 평균을 계산할 수 있도록 추가 구조(트리, 선형 모델)를 이용해 그 평균을 근사하는 절차입니다.</p>
       <div class="panel">
-        <div class="panel-title">How bad, exactly</div>
+        <div class="panel-title">정확히 얼마나 나쁜가</div>
         <div class="ctl" style="max-width:320px">
-          <label>Number of features <span id="nfeat-val">12</span></label>
+          <label>특성 수 <span id="nfeat-val">12</span></label>
           <input type="range" id="nfeat" min="2" max="24" step="1" value="12">
         </div>
         <div class="stat-row">
-          <div class="stat"><span>coalitions 2ⁿ</span><b id="n-coal">4,096</b></div>
-          <div class="stat"><span>orders n!</span><b id="n-perm">479M</b></div>
-          <div class="stat"><span>at 100k evals/s</span><b id="n-time">41 ms</b></div>
+          <div class="stat"><span>연합 2ⁿ</span><b id="n-coal">4,096</b></div>
+          <div class="stat"><span>순서 n!</span><b id="n-perm">479M</b></div>
+          <div class="stat"><span>초당 10만 번 평가 시</span><b id="n-time">41 ms</b></div>
         </div>
         <canvas class="chart" id="explode-chart" width="800" height="220"></canvas>
         <p class="cap">The orange curve is coalitions — what KernelSHAP samples from. The teal curve is orders — what permutation sampling samples from. Both are unusable raw; the art is sampling them in a way that the average still converges.</p>
@@ -545,24 +544,24 @@ footer.page-foot a { color: var(--ink-2); }
     </section>
 
     <section class="sec" id="sampling" data-mode="sample">
-      <div class="sec-num">07 · estimator one</div>
-      <h2>Permutation sampling: draw walks, average gifts</h2>
-      <p>The most literal estimator: pick a random order of the features, walk it, record the three arrival gifts, repeat, and average. Each walk is an unbiased draw from the Shapley definition, so the running mean converges to the true <code>φ</code>. The cube on the right shows the walks as they happen. The chart below shows the running mean against the exact values (ghost bars), which we still have because <code>n = 3</code>.</p>
-      <p>This is the Monte Carlo method of Štrumbelj &amp; Kononenko. It is unbiased, embarrassingly parallel, and slow to tighten: the variance of a single walk is the variance of those interaction-driven arrival gifts. Antithetic pairs — always following a walk with its reverse — cancel some of that variance, because a feature that arrived first last time arrives last this time.</p>
+      <div class="sec-num">07 · 추정기 하나</div>
+      <h2>순열 샘플링: 걸음을 뽑아 선물을 평균한다</h2>
+      <p>가장 글자 그대로인 추정기입니다. 특성의 무작위 순서를 하나 고르고, 그 순서로 걸어 세 번의 도착 선물을 기록하고, 반복한 뒤 평균합니다. 각 걸음은 섀플리 정의에서 뽑은 편향 없는 표본이므로 누적 평균은 참값으로 수렴합니다: <code>φ</code>. The cube on the right shows the walks as they happen. The chart below shows the running mean against the exact values (ghost bars), which we still have because <code>n = 3</code>.</p>
+      <p>이것은 Štrumbelj &amp; Kononenko의 몬테카를로 방법입니다. 편향이 없고 병렬화가 아주 쉽지만 좁혀지는 속도는 느립니다. 한 걸음의 분산은 상호작용이 만드는 도착 선물의 분산입니다. 걸음 뒤에 그 역순을 항상 이어 붙이는 대조 쌍(antithetic pairs)은 그 분산의 일부를 상쇄합니다. 지난번에 첫 번째로 도착한 특성이 이번에는 마지막에 도착하기 때문입니다.</p>
 
       <div class="panel">
-        <div class="panel-title">Live Monte Carlo · this house, this model</div>
+        <div class="panel-title">실시간 몬테카를로 · 이 집, 이 모델</div>
         <div class="btn-row">
-          <button class="btn primary" id="mc-1" type="button">Draw 1 order</button>
-          <button class="btn" id="mc-20" type="button">Draw 20</button>
-          <button class="btn" id="mc-100" type="button">Draw 100</button>
-          <button class="btn" id="mc-anti" type="button" aria-pressed="false">Antithetic pairs: off</button>
+          <button class="btn primary" id="mc-1" type="button">순서 1개 뽑기</button>
+          <button class="btn" id="mc-20" type="button">20개 뽑기</button>
+          <button class="btn" id="mc-100" type="button">100개 뽑기</button>
+          <button class="btn" id="mc-anti" type="button" aria-pressed="false">대조 쌍: 꺼짐</button>
           <button class="btn" id="mc-reset" type="button">초기화</button>
         </div>
         <div class="stat-row">
-          <div class="stat"><span>orders drawn</span><b id="mc-n">0</b></div>
-          <div class="stat"><span>max |error| vs exact</span><b id="mc-err">—</b></div>
-          <div class="stat"><span>efficiency check</span><b id="mc-eff">—</b></div>
+          <div class="stat"><span>뽑은 순서</span><b id="mc-n">0</b></div>
+          <div class="stat"><span>정확값 대비 최대 |오차|</span><b id="mc-err">—</b></div>
+          <div class="stat"><span>효율성 점검</span><b id="mc-eff">—</b></div>
         </div>
         <canvas class="chart tall" id="mc-chart" width="800" height="280"></canvas>
         <p class="nudge">draw 1 a few times with interaction high — the bars jump. Then zero the interaction slider in section 01 and draw again. With no interactions every walk pays the same, so one sample is already exact. Estimation is hard exactly when features cooperate.</p>
@@ -570,7 +569,7 @@ footer.page-foot a { color: var(--ink-2); }
     </section>
 
     <section class="sec" id="kernel" data-mode="kernel">
-      <div class="sec-num">08 · estimator two</div>
+      <div class="sec-num">08 · 추정기 둘</div>
       <h2>KernelSHAP: Shapley as a weighted regression</h2>
       <p>Lundberg &amp; Lee (2017) noticed that the Shapley values are also the coefficients of a very particular linear explanation. Pretend the price of a coalition is a sum of per-feature credits:</p>
       <div class="formula">

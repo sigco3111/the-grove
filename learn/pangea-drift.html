@@ -313,20 +313,20 @@
 </div>
 
 <div class="ui card" id="chapter">
-  <div class="kicker" id="chKicker">Chapter</div>
+  <div class="kicker" id="chKicker">장</div>
   <h2 id="chTitle">&nbsp;</h2>
   <div class="when" id="chWhen">&nbsp;</div>
   <p id="chBody">&nbsp;</p>
   <div class="nav">
     <div class="dots" id="chDots"></div>
-    <button id="chPrev" aria-label="Previous chapter">&larr;</button>
-    <button id="chNext" aria-label="Next chapter">&rarr;</button>
-    <button id="chClose" aria-label="Close chapter">닫기</button>
+    <button id="chPrev" aria-label="이전 장">&larr;</button>
+    <button id="chNext" aria-label="다음 장">&rarr;</button>
+    <button id="chClose" aria-label="장 닫기">닫기</button>
   </div>
 </div>
 
 <div class="ui card" id="legend">
-  <div class="h">Continents</div>
+  <div class="h">대륙</div>
   <ul id="legendList"></ul>
 </div>
 
@@ -334,120 +334,75 @@
   <div class="scrub">
     <!-- the slider runs left (past) to right (present), so its value is MAX_MA - ma -->
     <input id="time" type="range" min="0" max="250" step="0.5" value="0"
-           aria-label="Time, millions of years before present" aria-valuetext="250 million years ago">
+           aria-label="시간, 현재로부터 몇 백만 년 전" aria-valuetext="250 million years ago">
     <div class="ticks" id="ticks"></div>
   </div>
   <div class="row">
-    <button id="play" aria-label="Play or pause">▶ 재생</button>
-    <button id="rev" title="Reverse time (R)" aria-label="Reverse direction" aria-pressed="false">&#9664;|</button>
+    <button id="play" aria-label="재생 또는 일시정지">▶ 재생</button>
+    <button id="rev" title="시간 되돌리기 (R)" aria-label="방향 반전" aria-pressed="false">&#9664;|</button>
     <div class="speed" id="speed"></div>
-    <span id="speedLabel">3 Myr/s</span>
+    <span id="speedLabel">초당 3백만 년</span>
     <div class="spacer"></div>
     <button id="tourBtn2" aria-label="안내 투어">안내 투어</button>
-    <button id="themeBtn" aria-label="Toggle light and dark theme">&#9789; Dark</button>
+    <button id="themeBtn" aria-label="밝은/어두운 테마 전환">☽ 어두움</button>
   </div>
 </div>
 
 <div class="modal" id="about" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
   <div class="card">
     <button class="close" id="aboutClose" aria-label="닫기">닫기</button>
-    <h2 id="aboutTitle">How to read this</h2>
+    <h2 id="aboutTitle">읽는 법</h2>
 
-    <h3>What you are looking at</h3>
+    <h3>지금 보고 있는 것</h3>
     <p>
-      A globe, drawn entirely in characters, seen through a real
-      <b>perspective camera</b> in orbit. Zoomed out, the camera hangs about
-      forty Earth radii away and the planet is a small disc. Zoom in and it
-      descends towards low orbit: the disc fills the frame and the horizon
-      rises to sit near the top of the screen. The bright ring is the limb.
-      Drag to spin; the far side of the planet is genuinely out of sight, not
-      faded out.
+      전부 문자로 그린 지구본을, 실제
+      <b>원근 카메라로</b> 궤도에서 바라봅니다. 축소하면 카메라는 지구 반지름의 약 마흔 배 떨어진 곳에 걸려 있고 행성은 작은 원반입니다. 확대하면 저궤도로 내려가 원반이 화면을 채우고 수평선이 화면 위쪽 근처로 올라옵니다. 밝은 고리는 가장자리(limb)입니다. 드래그하면 회전하며, 행성의 반대편은 흐려진 것이 아니라 실제로 보이지 않습니다.
     </p>
     <p>
-      Every character cell on screen casts one ray at the sphere. A ray that
-      hits is coloured by which continent's crust sits at that point, from the
-      coastline polygons carried on their plates, and stamped with a character
-      whose density tracks how far inland the point is, so coastlines read as
-      edges, continental interiors as solid mass, and the sea floor as depth
-      bands measured by distance to the nearest coast. Cells near the limb are
-      foreshortened, which is why the glyphs crowd there. The highlight towards
-      the top-left is a fixed specular sheen added so the disc reads as a lit
-      sphere; it is a lighting effect, not a solar terminator. The pale polar
-      and tawny desert tints are latitude bands drawn in this atlas's frame
-      (see below), not reconstructed climate.
+      화면의 문자 칸 하나하나가 구를 향해 광선 하나를 쏩니다. 광선이 닿으면 그 지점의 대륙 지각이 어느 대륙에 속하는지에 따라(판 위에 실려 이동하는 해안선 폴리곤 기준) 색이 정해지고, 그 지점이 내륙 얼마나 깊은 곳인지에 따라 밀도가 달라지는 문자가 찍힙니다. 그래서 해안선은 경계로, 대륙 내부는 단단한 덩어리로, 해저는 가장 가까운 해안까지의 거리로 잰 깊이 띠로 읽힙니다. 가장자리 근처의 칸은 비스듬하게 보여 글자가 빽빽하게 몰립니다. 왼쪽 위의 하이라이트는 원반이 빛을 받은 구처럼 보이도록 더한 고정 반사광이며, 조명 효과일 뿐 태양의 명암 경계선이 아닙니다. 옅은 극지 색과 황갈색 사막 색은 이 지도의 좌표계(아래 참고)에 그린 위도 띠이지, 복원한 기후가 아닙니다.
     </p>
 
-    <h3>Where the data comes from</h3>
+    <h3>데이터 출처</h3>
     <p id="srcCite"></p>
     <p>
-      The rotation model builds on Müller et al. (2016),
-      Domeier &amp; Torsvik (2014) and Matthews et al. (2016). Coastline geometry is the
-      present-day coastline layer that ships with the model, simplified to
-      0.18&deg; and carried rigidly on each plate.
+      회전 모델은 Müller 외(2016), Domeier &amp; Torsvik(2014), Matthews 외(2016)에 바탕을 둡니다. 해안선 지오메트리는 모델과 함께 제공되는 현재의 해안선 레이어이며, 0.18°로 단순화해 각 판에 단단하게 고정해 실었습니다.
     </p>
 
-    <h3>What is exact and what is not</h3>
+    <h3>정확한 것과 그렇지 않은 것</h3>
     <ul>
       <li>
-        <b>The present day is exact.</b> At 0 Ma every plate carries the identity
-        rotation, so the globe is the model's modern coastline layer as published.
+        <b>현재는 정확합니다.</b> 0 Ma에서는 모든 판이 항등 회전을 가지므로 지구본은 발표된 그대로의 모델 현대 해안선 레이어입니다.
       </li>
       <li>
-        <b>Plates are rigid and the fit checks out.</b> Each coastline polygon is
-        rotated as one rigid piece by its plate's finite rotation, interpolated
-        between the model's sample times. Run it back to 200 Ma and the eastern
-        seaboard of North America closes on Morocco and the Sahara: Nova Scotia,
-        New England and the Carolinas all land within about 200 km of today's
-        Northwest African coast, which is the Pangaea fit.
+        <b>판은 강체이며 맞춤이 들어맞습니다.</b> 각 해안선 폴리곤은 모델의 표본 시점 사이를 보간한 그 판의 유한 회전에 따라 하나의 강체 조각으로 회전합니다. 200 Ma까지 되돌리면 북아메리카 동해안이 모로코와 사하라에 맞닿습니다. 노바스코샤, 뉴잉글랜드, 캐롤라이나가 모두 오늘날 북서 아프리카 해안에서 약 200 km 안에 들어오는데, 이것이 판게아 맞춤입니다.
       </li>
       <li>
-        <b>Africa is the reference frame.</b> Every rotation is composed relative
-        to plate 701 and Africa is held at its present position. That shows the
-        continents moving relative to one another, which is what breakup looks
-        like, but it is not an absolute frame: the model's absolute reference
-        frame (a moving-hotspot frame for recent time, a true-polar-wander-corrected
-        palaeomagnetic frame before that) is not applied, so Africa's own drift over
-        the mantle is left out. The graticule is therefore today's latitude and
-        longitude pinned to Africa, not palaeolatitude. In the Triassic the whole
-        assembly sat roughly twenty to thirty degrees further south than it appears
-        here, and published palaeogeographic maps, which use a palaeomagnetic frame,
-        will disagree with this one about where the equator and the poles were.
+        <b>아프리카가 기준 틀입니다.</b> 모든 회전은 판 701을 기준으로 합성되고 아프리카는 현재 위치에 고정됩니다. 이는 대륙들이 서로에 대해 움직이는 모습, 곧 분열이 어떻게 보이는지를 나타내지만 절대 좌표계는 아닙니다. 모델의 절대 기준 틀(최근에는 이동 핫스폿 틀, 그 이전에는 진극 이동을 보정한 고지자기 틀)은 적용되지 않았으므로 맨틀 위에서 아프리카 자체가 표류한 것은 빠져 있습니다. 따라서 경위선 격자는 고위도가 아니라 아프리카에 고정된 오늘날의 위도와 경도입니다. 트라이아스기에 전체 집합체는 여기 보이는 것보다 대략 스무 도에서 서른 도 더 남쪽에 있었으며, 고지자기 틀을 쓰는 발표된 고지리도는 적도와 극의 위치에 대해 이 지도와 다르게 나타납니다.
       </li>
       <li>
-        <b>Deep time is approximate.</b> The published model reconstructs
-        continuously evolving plate polygons; this atlas reduces it to rigid
-        present-day coastlines. Terranes that were assembled or deformed since,
-        such as Tibet, Southeast Asia, the Caribbean and the Mediterranean, are
-        drawn with their modern outlines even when those outlines did not exist,
-        and no flooded shelf seas are shown. The range stops at 250 Ma, the
-        model's best-constrained window; treat Triassic and Jurassic positions
-        of the small plates as indicative, not authoritative.
+        <b>깊은 시간은 근사입니다.</b> 발표된 모델은 계속 진화하는 판 폴리곤을 복원하지만, 이 지도는 그것을 현재 해안선을 가진 강체로 단순화합니다. 티베트, 동남아시아, 카리브해, 지중해처럼 이후에 조립되거나 변형된 지체(terrane)는 그 윤곽이 존재하지 않았을 때에도 현대의 윤곽으로 그려지며, 침수된 대륙붕 바다는 표시되지 않습니다. 범위는 모델이 가장 잘 제약된 구간인 250 Ma에서 멈춥니다. 소형 판의 트라이아스기와 쥐라기 위치는 참고용이지 확정된 것이 아닙니다.
       </li>
     </ul>
 
     <h3>조작</h3>
     <div class="keys">
-      <div><kbd>Space</kbd> play / pause</div>
-      <div><kbd>R</kbd> reverse time</div>
-      <div><kbd>&larr;</kbd><kbd>&rarr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd> 또는 <kbd>WASD</kbd> hold to rotate the globe</div>
-      <div><kbd>+</kbd><kbd>&minus;</kbd> zoom in / out</div>
-      <div><kbd>0</kbd> reset view</div>
-      <div><kbd>Z</kbd> ASCII resolution</div>
-      <div><kbd>G</kbd> guided tour</div>
-      <div><kbd>[</kbd><kbd>]</kbd> slower / faster</div>
-      <div><kbd>,</kbd> jump to earlier time</div>
-      <div><kbd>.</kbd> jump to later time</div>
-      <div><kbd>T</kbd> light / dark</div>
-      <div><kbd>F</kbd> fullscreen</div>
-      <div><kbd>?</kbd> this panel</div>
+      <div><kbd>Space</kbd> 재생 / 일시정지</div>
+      <div><kbd>R</kbd> 시간 되돌리기</div>
+      <div><kbd>&larr;</kbd><kbd>&rarr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd> 또는 <kbd>WASD</kbd> 누르고 있으면 지구본 회전</div>
+      <div><kbd>+</kbd><kbd>&minus;</kbd> 확대 / 축소</div>
+      <div><kbd>0</kbd> 시점 초기화</div>
+      <div><kbd>Z</kbd> ASCII 해상도</div>
+      <div><kbd>G</kbd> 안내 투어</div>
+      <div><kbd>[</kbd><kbd>]</kbd> 느리게 / 빠르게</div>
+      <div><kbd>,</kbd> 더 이른 시점으로 이동</div>
+      <div><kbd>.</kbd> 더 늦은 시점으로 이동</div>
+      <div><kbd>T</kbd> 밝게 / 어둡게</div>
+      <div><kbd>F</kbd> 전체 화면</div>
+      <div><kbd>?</kbd> 이 패널</div>
     </div>
     <p style="margin-top:10px">
-      Mouse: drag to spin the globe, wheel to zoom (the point under the cursor
-      stays put). Touch: one finger spins, two fingers pinch to zoom. Both work
-      anywhere on the disc, and manual navigation interrupts a guided flight.
-      <kbd>Z</kbd> cycles the character size, which is the
-      resolution control &mdash; smaller characters mean more cells on screen and
-      finer detail.
+      마우스: 드래그해 지구본을 돌리고 휠로 확대합니다(커서 아래 지점은 고정됩니다). 터치: 한 손가락은 회전, 두 손가락은 핀치로 확대합니다. 둘 다 원반 어디서든 작동하며, 수동 조작은 안내 비행을 중단시킵니다.
+      <kbd>Z</kbd> 문자 크기를 순환시키며, 이것이 해상도 조절입니다. 문자가 작을수록 화면의 칸이 늘어 더 세밀해집니다.
     </p>
 
     <h3>출처</h3>
@@ -458,7 +413,7 @@
   </div>
 </div>
 
-<div id="boot">loading plate model&hellip;</div>
+<div id="boot">판 모델 불러오는 중…</div>
 
 <script type="module">
 import { decodeAtlas, rotationAt, placePoint, Land } from './pangea-engine.js';
@@ -999,7 +954,7 @@ function setMa(v) {
   ma = clamp(v, 0, MAX_MA);
   const shown = ma < 0.05 ? '0' : ma.toFixed(ma < 10 ? 1 : 0);
   $('time').value = MAX_MA - ma;   // past on the left, present on the right
-  $('time').setAttribute('aria-valuetext', ma < 0.05 ? 'present day' : shown + ' million years ago');
+  $('time').setAttribute('aria-valuetext', ma < 0.05 ? '현재' : shown + ' million years ago');
   $('ageOut').innerHTML = shown + '<small>Ma</small>';
   $('eraOut').textContent = eraFor(ma);
   updateHud();
@@ -1024,24 +979,24 @@ function resetView() { anim = null; navigation.stop(); cam.lon = 10; cam.lat = 1
 /* ================================================================ chapters */
 /* The card is filled with textContent, so these bodies are plain text, not HTML. */
 const CHAPTERS = [
-  { ma: 250, lon: 10, lat: 8, z: 0.50, era: 'Early Triassic', title: 'One continent',
-    body: 'Almost every landmass is gathered into Pangaea, ringed by the Panthalassa ocean, with the Tethys cutting in from the east as a wedge-shaped gulf. Laurasia forms the north and Gondwana the south, joined along the mountain belt their collision raised. North and South China and a chain of smaller terranes still lie offshore, not yet welded on. The end-Permian extinction is just behind: a hothouse world with no polar ice.' },
-  { ma: 200, lon: -20, lat: 12, z: 0.62, era: 'Early Jurassic', title: 'The first cracks',
-    body: 'Pangaea starts to split along a rift between North America and Africa, a chain of basins filling with lake beds and salt. The Central Atlantic Magmatic Province, one of the largest flood-basalt events known, has just erupted along it at the Triassic–Jurassic boundary, 201 Ma. Within ten million years true sea floor will form between the two continents. In the east the Neo-Tethys is widening as terranes peel away from Gondwana.' },
-  { ma: 150, lon: -20, lat: 6, z: 0.50, era: 'Late Jurassic', title: 'The Atlantic widens',
+  { ma: 250, lon: 10, lat: 8, z: 0.50, era: '트라이아스기 초', title: '하나의 대륙',
+    body: '거의 모든 땅덩어리가 판게아로 모여 판탈라사 바다에 둘러싸여 있고, 테티스 해가 동쪽에서 쐐기 모양의 만으로 파고듭니다. 로라시아가 북쪽, 곤드와나가 남쪽을 이루며 둘의 충돌이 일으킨 산악대를 따라 붙어 있습니다. 북중국과 남중국 그리고 작은 지체들의 사슬은 아직 붙지 않은 채 바다 쪽에 떨어져 있습니다. 페름기 말 대멸종이 막 지나간 때로, 극지방에 얼음이 없는 온실 세계입니다.' },
+  { ma: 200, lon: -20, lat: 12, z: 0.62, era: '쥐라기 전기', title: '첫 균열',
+    body: '판게아가 북아메리카와 아프리카 사이의 열곡을 따라 갈라지기 시작하고, 호수 퇴적층과 소금이 채워진 분지의 사슬이 생깁니다. 알려진 가장 큰 범람 현무암 사건 가운데 하나인 중앙 대서양 마그마 지역이 트라이아스기–쥐라기 경계인 201 Ma에 그 줄기를 따라 막 분출했습니다. 천만 년 안에 두 대륙 사이에 진짜 해저가 만들어집니다. 동쪽에서는 지체들이 곤드와나에서 떨어져 나가며 네오테티스가 넓어지고 있습니다.' },
+  { ma: 150, lon: -20, lat: 6, z: 0.50, era: '쥐라기 후기', title: '대서양이 넓어지다',
     body: 'The Central Atlantic is a real ocean: Boston and Casablanca are about 2,000 km apart, against 5,500 today. Gondwana is coming apart too. Madagascar, with India and Antarctica still attached, has slid south along the East African margin and settles into its present place relative to Africa by about 120 Ma. South America is still welded to Africa; the South Atlantic has yet to open.' },
-  { ma: 100, lon: -10, lat: 0, z: 0.40, era: 'Mid-Cretaceous', title: 'Two oceans, one Tethys',
-    body: 'The South Atlantic is now an ocean, opened from the south over the previous forty million years, and the last link between Brazil and West Africa is breaking about now. India has left Africa and Antarctica and, with Madagascar still at its side, lies far south of Asia across the wide Neo-Tethys. Sea level is near its Phanerozoic high: shallow seas flood the continental interiors, which these rigid modern coastlines cannot show.' },
-  { ma: 66, lon: -20, lat: 5, z: 0.40, era: 'K–Pg boundary', title: 'The Cretaceous ends',
+  { ma: 100, lon: -10, lat: 0, z: 0.40, era: 'Mid-Cretaceous', title: '두 개의 바다, 하나의 테티스',
+    body: '남대서양은 이제 바다가 되었습니다. 지난 사천만 년에 걸쳐 남쪽에서부터 열렸고, 브라질과 서아프리카를 잇던 마지막 연결이 지금쯤 끊어지고 있습니다. 인도는 아프리카와 남극에서 떨어져 나와 마다가스카르를 곁에 둔 채, 넓은 네오테티스 건너 아시아 훨씬 남쪽에 놓여 있습니다. 해수면은 현생누대 최고 수준에 가깝습니다. 얕은 바다가 대륙 내부를 뒤덮지만 이 단단한 현대 해안선으로는 그것을 보여 줄 수 없습니다.' },
+  { ma: 66, lon: -20, lat: 5, z: 0.40, era: '백악기–팔레오기 경계', title: '백악기의 끝',
     body: 'The Chicxulub impact ends the Cretaceous and the non-avian dinosaurs. The Deccan Traps are erupting across western India, which is racing north at up to 15 to 20 cm a year, among the fastest plate motions on record. The Central Atlantic is about 70 percent of its present width. Greenland is still joined to Europe; the North Atlantic between them has not yet opened. Australia is only starting to pull away from Antarctica.' },
-  { ma: 50, lon: 40, lat: 25, z: 0.78, era: 'Eocene', title: 'India meets Asia',
-    body: 'Greater India\'s leading edge has reached the southern margin of Asia. First contact is usually placed between 55 and 50 Ma, and the collision will slow India from 15 to under 5 cm a year as the Himalaya begin to rise. Greenland has just parted from Norway and the North Atlantic is opening. Australia is now moving north in earnest, and the Tethys has shrunk to a seaway between Africa, Arabia and Eurasia.' },
-  { ma: 34, lon: 0, lat: -35, z: 0.55, era: 'Eocene–Oligocene boundary', title: 'The ice takes hold',
-    body: 'Antarctica\'s first continent-scale ice sheet forms at 34 Ma, the sharpest cooling step of the Cenozoic. The Tasmanian gateway between Australia and Antarctica has just opened to deep water, and Drake Passage, between South America and the Antarctic Peninsula, is opening too, though its timing is debated. Together they let the Antarctic Circumpolar Current isolate the continent, but falling carbon dioxide is thought to be the main driver of the glaciation.' },
-  { ma: 20, lon: 60, lat: 20, z: 0.80, era: 'Early Miocene', title: 'The Tethys closes',
-    body: 'Arabia has collided with Eurasia and cut the Tethys seaway in two: the Mediterranean is its western remnant, the Indian Ocean its eastern. Land mammals begin crossing between Africa and Eurasia. The Red Sea rift is splitting Arabia from Africa, though no sea floor forms until much later. India keeps driving into Asia and the Himalaya and Tibetan Plateau keep rising. The Antarctic ice sheet, in place since 34 Ma, grows to its present scale after 14 Ma.' },
-  { ma: 0, lon: -30, lat: 15, z: 0.40, era: '현재', title: 'The modern world',
-    body: 'The Atlantic, Indian, Pacific, Southern and Arctic oceans are all in place. Australia is clear of Antarctica and still heading north at about 7 cm a year, India is part of Asia and the Himalaya stand highest on Earth, and the Isthmus of Panama, closed within the last few million years, joins the Americas. Africa, this atlas\'s reference plate, has barely moved over the mantle for 30 million years, so holding it fixed is a fair convention for recent time.' },
+  { ma: 50, lon: 40, lat: 25, z: 0.78, era: 'Eocene', title: '인도가 아시아와 만나다',
+    body: '그레이터 인디아의 선두 가장자리가 아시아 남쪽 경계에 닿았습니다. 첫 접촉은 보통 55~50 Ma 사이로 보며, 이 충돌로 인도의 속도는 연 15 cm에서 5 cm 아래로 떨어지고 히말라야가 솟기 시작합니다. 그린란드는 노르웨이에서 막 갈라졌고 북대서양이 열리고 있습니다. 오스트레일리아는 본격적으로 북상하기 시작했고, 테티스 해는 아프리카, 아라비아, 유라시아 사이의 해로로 줄어들었습니다.' },
+  { ma: 34, lon: 0, lat: -35, z: 0.55, era: '에오세–올리고세 경계', title: '얼음이 자리 잡다',
+    body: '34 Ma에 남극에 대륙 규모의 첫 빙상이 생기는데, 신생대에서 가장 가파른 냉각 단계입니다. 오스트레일리아와 남극 사이의 태즈메이니아 해협이 막 깊은 물로 열렸고, 남아메리카와 남극 반도 사이의 드레이크 해협도 열리고 있지만 그 시기에는 논란이 있습니다. 둘이 합쳐져 남극 순환류가 대륙을 고립시키지만, 빙하 형성의 주된 원인은 이산화탄소 감소로 여겨집니다.' },
+  { ma: 20, lon: 60, lat: 20, z: 0.80, era: '마이오세 초', title: '테티스가 닫히다',
+    body: '아라비아가 유라시아와 충돌해 테티스 해로를 둘로 갈랐습니다. 지중해가 그 서쪽 잔재이고 인도양이 동쪽입니다. 육상 포유류가 아프리카와 유라시아 사이를 건너기 시작합니다. 홍해 열곡이 아라비아를 아프리카에서 떼어 내고 있지만 해저는 훨씬 나중에야 생깁니다. 인도는 계속 아시아로 밀고 들어가 히말라야와 티베트 고원이 계속 솟습니다. 34 Ma부터 있던 남극 빙상은 14 Ma 이후 현재 규모로 자랍니다.' },
+  { ma: 0, lon: -30, lat: 15, z: 0.40, era: '현재', title: '현대 세계',
+    body: '대서양, 인도양, 태평양, 남극해, 북극해가 모두 자리를 잡았습니다. 오스트레일리아는 남극에서 벗어나 연 약 7 cm로 여전히 북상 중이고, 인도는 아시아의 일부가 되어 히말라야는 지구에서 가장 높이 솟았으며, 최근 몇백만 년 안에 닫힌 파나마 지협이 아메리카를 잇습니다. 이 지도의 기준 판인 아프리카는 3천만 년 동안 맨틀 위에서 거의 움직이지 않았으므로, 최근 시기에는 아프리카를 고정하는 것이 타당한 관례입니다.' },
 ];
 
 function openChapter(i) {
@@ -1140,8 +1095,8 @@ $('srcList').innerHTML = [
   '<a href="https://doi.org/10.1146/annurev-earth-060115-012211" target="_blank" rel="noreferrer">Müller et al. 2016, Annu. Rev. Earth Planet. Sci. 44, 107&ndash;138</a>',
   '<a href="https://doi.org/10.1016/j.gsf.2014.01.002" target="_blank" rel="noreferrer">Domeier &amp; Torsvik 2014, Geosci. Front. 5(3), 303&ndash;350</a>',
   '<a href="https://doi.org/10.1016/j.gloplacha.2016.10.002" target="_blank" rel="noreferrer">Matthews et al. 2016, Global Planet. Change 146, 226&ndash;250</a>',
-  '<a href="https://zenodo.org/records/10525370" target="_blank" rel="noreferrer">Zenodo 10525370 &mdash; the plate model files</a>',
-  '<a href="https://www.gplates.org/" target="_blank" rel="noreferrer">GPlates &mdash; plate reconstruction software</a>',
+  '<a href="https://zenodo.org/records/10525370" target="_blank" rel="noreferrer">Zenodo 10525370 &mdash; 판 모델 파일</a>',
+  '<a href="https://www.gplates.org/" target="_blank" rel="noreferrer">GPlates &mdash; 판 복원 소프트웨어</a>',
 ].map(s => `<li>${s}</li>`).join('');
 
 {
