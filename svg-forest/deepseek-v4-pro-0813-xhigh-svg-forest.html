@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0a0c1e">
-<title>STORMGLASS — the frozen tempest</title>
+<title>스톰글라스 — 얼어붙은 폭풍</title>
 <style>
     :root {
         --joy-radius: 56px;
@@ -294,35 +294,31 @@
 
     <div id="overlay">
         <div class="card">
-            <p class="eyebrow">a frozen tempest waits</p>
+            <p class="eyebrow">얼어붙은 폭풍이 기다립니다</p>
             <h1>STORMGLASS</h1>
-            <p class="sub">the tempest that forgot how to rage</p>
+            <p class="sub">몰아치는 법을 잊어버린 폭풍</p>
             <p class="lore">
-                The sky-weavers bottled the Great Tempest in a sphere of storm-glass to spare the world its fury.
-                The storm did not die &mdash; it <em>stopped</em>. Lightning hangs in the air like cracked crystal,
-                rain waits forever mid-fall, and thunderclouds have sunk into stone. You are a glasswright, walking
-                the endless storm-glass to mend its seams before the tempest remembers how to rage. Listen &mdash;
-                you can hear it dreaming.
+                하늘 직조공들은 세상이 그 분노를 겪지 않도록 대폭풍을 폭풍 유리 구에 가두었습니다. 폭풍은 죽지 않았습니다. 그저 <em>멈췄습니다</em>. 번개는 금 간 수정처럼 허공에 걸려 있고, 비는 낙하하던 채로 영원히 기다리며, 먹구름은 돌이 되어 가라앉았습니다. 당신은 유리공으로, 폭풍이 다시 몰아치는 법을 기억해 내기 전에 끝없는 폭풍 유리를 걸으며 이음매를 수선합니다. 들어 보세요. 폭풍이 꿈꾸는 소리가 들립니다.
             </p>
             <div class="controls">
-                <span>Desktop &middot; <b>WASD</b> move &middot; <b>drag</b> look &middot; <b>Q/E</b> turn &middot; <b>Shift</b> sprint</span>
-                <span>Mobile &middot; <b>left stick</b> walk &middot; <b>right stick</b> look</span>
+                <span>데스크톱 · <b>WASD</b> 이동 · <b>드래그</b> 둘러보기 · <b>Q/E</b> 회전 · <b>교대</b> 달리기</span>
+                <span>모바일 · <b>왼쪽 스틱</b> 걷기 · <b>오른쪽 스틱</b> 둘러보기</span>
             </div>
-            <button id="startBtn" type="button">Enter the storm</button>
+            <button id="startBtn" type="button">폭풍 속으로</button>
         </div>
     </div>
 
-    <div id="hint">Walk into the frozen storm &mdash; look around, glasswright.</div>
+    <div id="hint">얼어붙은 폭풍 속으로 걸어 들어가세요. 주위를 둘러보세요, 유리공.</div>
 
     <div class="joy joy--left" id="joyL">
         <div class="joy-base"></div>
         <div class="joy-thumb" id="thumbL"></div>
-        <div class="joy-label">walk</div>
+        <div class="joy-label">걷기</div>
     </div>
     <div class="joy joy--right" id="joyR">
         <div class="joy-base"></div>
         <div class="joy-thumb" id="thumbR"></div>
-        <div class="joy-label">look</div>
+        <div class="joy-label">둘러보기</div>
     </div>
 
 <script>
@@ -872,12 +868,12 @@
             var k = e.key.toLowerCase();
             if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].indexOf(k) >= 0) e.preventDefault();
             keys[k] = true;
-            if (e.key === 'Shift') keys.shift = true;
+            if (e.key === '교대') keys.shift = true;
         });
         window.addEventListener('keyup', function (e) {
             var k = e.key.toLowerCase();
             keys[k] = false;
-            if (e.key === 'Shift') keys.shift = false;
+            if (e.key === '교대') keys.shift = false;
         });
         window.addEventListener('blur', function () { keys = Object.create(null); });
     }

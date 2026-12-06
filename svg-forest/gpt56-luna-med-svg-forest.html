@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Lumenwood — SVG Forest</title>
+<title>루멘우드 — SVG 포레스트</title>
 <style>
   :root{color-scheme:dark;--ink:#f4f4e9;--muted:#a6b7a8;--cyan:#7cf6d4;--violet:#aa91ff;--panel:rgba(8,18,25,.72)}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -50,11 +50,11 @@
   <g id="world" aria-hidden="true"></g>
   <g id="vignette" pointer-events="none"><rect width="1200" height="700" fill="none" stroke="#02090d" stroke-width="80" opacity=".33"/></g>
 </svg>
-<div class="topbar"><div class="brand"><strong>Lumenwood</strong><span>SVG forest / lunar trail</span></div><div class="readout"><span>DEPTH <b id="depth">000</b></span><span>BEARING <b id="bearing">N</b></span></div></div>
-<div class="hint" id="hint"><h1>Enter the Lumenwood</h1><p>WASD / arrows to walk · drag to look</p></div>
-<div class="legend">the trees remember where you have been</div>
-<div class="joystick" id="leftStick" aria-label="Move joystick"><div class="knob" id="leftKnob"></div></div>
-<div class="joystick" id="rightStick" aria-label="Turn joystick"><div class="knob rightKnob" id="rightKnob"></div></div>
+<div class="topbar"><div class="brand"><strong>루멘우드</strong><span>SVG 숲 / 달빛 오솔길</span></div><div class="readout"><span>깊이 <b id="depth">000</b></span><span>방위 <b id="bearing">N</b></span></div></div>
+<div class="hint" id="hint"><h1>루멘우드로 들어가기</h1><p>WASD / 방향키로 걷기 · 드래그로 둘러보기</p></div>
+<div class="legend">나무들은 당신이 어디를 지나왔는지 기억합니다</div>
+<div class="joystick" id="leftStick" aria-label="이동 조이스틱"><div class="knob" id="leftKnob"></div></div>
+<div class="joystick" id="rightStick" aria-label="회전 조이스틱"><div class="knob rightKnob" id="rightKnob"></div></div>
 <script>
 (() => {
   const svgNS='http://www.w3.org/2000/svg', svg=document.getElementById('game'), world=document.getElementById('world');

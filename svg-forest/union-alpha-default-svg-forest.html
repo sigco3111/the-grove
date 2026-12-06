@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -136,13 +136,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--orange);outline-off
 <div class="hud">
  <header class="top"><div class="brand"><div class="eyebrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor"/><path d="M12 0V7M12 17V24M0 12H7M17 12H24M8 16L16 8" stroke="currentColor"/></svg>Department of Unsent Weather</div><h1>The Weather<br><em>Left Behind</em></h1><div class="edition">A field expedition into the almost-rain.</div></div><div class="actions"><button class="button" id="guide-open">Field guide ↗</button><button class="button" id="motion" aria-pressed="true">Motion: on</button></div></header>
  <div class="compass"><svg viewBox="0 0 180 39" fill="none" aria-hidden="true"><path d="M10 25H170M10 22V28M40 23V27M70 23V27M110 23V27M140 23V27M170 22V28" stroke="currentColor" opacity=".4"/><g id="needle"><path d="M90 4L85 17 90 14 95 17Z" fill="currentColor"/><path d="M90 14V33" stroke="currentColor" opacity=".6"/></g></svg><div class="small" id="bearing">N · 000°</div></div>
- <div class="bottom"><div class="destination"><div class="small" id="mission-label">Follow the needle · recover a forecast</div><div id="destination">The first almost-rain</div><div class="progress" id="progress"></div><div id="distance">FIELD NOTES / 000 M WALKED</div></div><div class="instructions"><div><span class="key">W</span><span class="key">S</span> walk &nbsp; <span class="key">A</span><span class="key">D</span> turn</div><div>Arrow keys also work · drag the view to look</div><div>Approach a lit barometer house to collect its forecast</div></div></div>
+ <div class="bottom"><div class="destination"><div class="small" id="mission-label">Follow the needle · recover a forecast</div><div id="destination">The first almost-rain</div><div class="progress" id="progress"></div><div id="distance">FIELD NOTES / 000 M WALKED</div></div><div class="instructions"><div><span class="key">W</span><span class="key">S</span> 걷기 <span class="key">A</span><span class="key">D</span> 돌기</div><div>Arrow keys also work · drag the view to look</div><div>Approach a lit barometer house to collect its forecast</div></div></div>
 </div>
 <svg class="reticle" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 3V6M9 12V15M3 9H6M12 9H15" stroke="#f9e5be" stroke-width="1"/></svg>
 <div id="cue">The city is gone. Its weather is still waiting.</div>
 <div id="notice" role="status" aria-live="polite"><div class="small">Forecast recovered</div><div id="notice-title"></div><div id="notice-text"></div></div>
-<div id="walk-stick" class="stick" role="group" aria-label="Walk joystick: drag up to walk forward, down to walk backward"><span class="stick-label">Walk</span><span class="knob"></span></div>
-<div id="look-stick" class="stick" role="group" aria-label="Turn joystick: drag left or right"><span class="stick-label">Turn</span><span class="knob"></span></div>
+<div id="walk-stick" class="stick" role="group" aria-label="걷기 조이스틱: 위로 드래그하면 앞으로, 아래로 드래그하면 뒤로 걷습니다"><span class="stick-label">걷기</span><span class="knob"></span></div>
+<div id="look-stick" class="stick" role="group" aria-label="Turn joystick: drag left or right"><span class="stick-label">턴</span><span class="knob"></span></div>
 <dialog id="guide" aria-labelledby="guide-title">
  <div class="guide-head"><span class="eyebrow">Field manual / no. 071</span><svg viewBox="0 0 34 38" fill="none" aria-hidden="true"><path d="M5 36V12Q17-7 29 12V36ZM1 36H33" stroke="currentColor"/><circle cx="17" cy="15" r="6" stroke="currentColor"/><path d="M17 15L20 11M13 26H21M13 30H21" stroke="currentColor"/></svg></div>
  <h2>It rained upward.<br>Then the city followed.</h2>
@@ -150,7 +150,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--orange);outline-off
  <p>Only the Department of Unsent Weather stayed behind. Its copper umbrellas still grow. Its paper skates still migrate. And inside its barometer houses, five forecasts wait for a day that never came.</p>
  <div class="specimens"><div><svg viewBox="-130 -365 260 380" aria-hidden="true"><use href="#umbrella"/></svg><span>Copper umbrella</span></div><div><svg viewBox="-100 -330 200 345" aria-hidden="true"><use href="#house"/></svg><span>Barometer house</span></div><div><svg viewBox="-85 -50 170 185" aria-hidden="true"><use href="#skate"/></svg><span>Paper skate</span></div></div>
  <p><strong>You are the last field courier.</strong> Follow the compass needle to a lit house. Walk close to recover its forecast. Find all five, or simply keep walking. The fields have no edge.</p>
- <p><strong>Desktop:</strong> W/S or ↑/↓ to walk; A/D or ←/→ to turn. Click and drag to look. <strong>Touch:</strong> use the left stick to walk and the right to turn, together. Turn motion off to remove head bob and ambient drift.</p>
+ <p><strong>데스크톱:</strong> W/S or ↑/↓ to walk; A/D or ←/→ to turn. Click and drag to look. <strong>Touch:</strong> use the left stick to walk and the right to turn, together. Turn motion off to remove head bob and ambient drift.</p>
  <div class="eyebrow">Your recovered forecasts</div><ul id="journal"></ul>
  <button class="button" id="guide-close">Return to the field →</button>
  <footer>All scenery is SVG. No images. No libraries.<br>Union Alpha · maker currently anonymous · progress is saved on this device when storage is available.</footer>

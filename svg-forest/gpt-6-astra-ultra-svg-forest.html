@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#e8d9bb">
 <meta name="description" content="Porcelain Tide: an endless orchard for vanished oceans. A self-contained first-person world drawn entirely in SVG.">
-<title>Porcelain Tide — An orchard for vanished oceans</title>
+<title>도자기 조수 — 사라진 바다를 위한 과수원</title>
 <style>
 :root{color-scheme:light;--ink:#243f3d;--paper:#f3e8cf;--coral:#b8503f;--line:rgba(36,63,61,.25);--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none;touch-action:none}body{position:fixed;inset:0;background:#e8d9bb;color:var(--ink);font-family:Georgia,'Times New Roman',serif;user-select:none;-webkit-user-select:none}button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-offset:5px}button{touch-action:manipulation}button svg{pointer-events:none}button:disabled{cursor:default}a{color:inherit}#world{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}#world:active{cursor:grabbing}svg{overflow:visible}#world{overflow:hidden}button,.journal-scroll{pointer-events:auto}.mono{font-family:var(--mono);font-size:10px;letter-spacing:2.1px;text-transform:uppercase}.shell{position:absolute;inset:0;pointer-events:none}.topbar{display:flex;justify-content:space-between;align-items:center;position:absolute;top:max(27px,env(safe-area-inset-top));left:max(36px,env(safe-area-inset-left));right:max(36px,env(safe-area-inset-right));z-index:4}.brand{display:flex;align-items:center;gap:12px}.brand svg{width:37px;height:37px}.brand strong{font-size:17px;letter-spacing:.4px;font-weight:400}.brand small{display:block;font:8px var(--mono);letter-spacing:2.5px;margin-top:6px}.tools{display:flex;gap:10px}.tool{height:37px;padding:0 14px;border:1px solid var(--line);border-radius:30px;background:rgba(246,235,209,.68);display:flex;align-items:center;gap:8px;font:10px var(--mono);letter-spacing:1px}.tool:hover{background:var(--paper)}.tool svg{width:15px;height:15px}.compass{position:absolute;top:23px;left:50%;transform:translateX(-50%);width:228px;height:46px;opacity:.8}.intro{position:absolute;left:max(7.4vw,28px);top:50%;transform:translateY(-48%);width:470px;pointer-events:auto}.eyebrow{display:flex;align-items:center;gap:15px;font:10px var(--mono);letter-spacing:2.5px;text-transform:uppercase}.eyebrow:before{content:'';width:28px;border-top:1px solid currentColor}h1{font-size:clamp(75px,8.3vw,124px);font-weight:400;line-height:.9;letter-spacing:-7px;margin:30px 0 25px}h1 em{font-weight:400;color:var(--coral)}.intro .subhead{font-size:22px;font-style:italic;margin:0 0 24px}.intro .description{font-size:15px;line-height:1.85;width:345px;max-width:100%;margin:0 0 26px}.begin{background:var(--ink);border:1px solid var(--ink);color:var(--paper);padding:16px 21px;display:inline-flex;align-items:center;gap:28px;font:10px var(--mono);letter-spacing:1.8px;text-transform:uppercase;border-radius:2px;min-height:48px;transition:background .2s}.begin:hover{background:#b8503f;border-color:#b8503f}.begin svg{width:24px;height:12px}.intro .quiet{display:block;margin-top:20px;font:9px var(--mono);line-height:1.7;letter-spacing:1.1px;opacity:.7}.intro-footer{position:absolute;bottom:32px;left:7.4vw;right:36px;display:flex;justify-content:space-between;font:9px var(--mono);letter-spacing:1.6px;text-transform:uppercase;opacity:.75}.intro-footer span:last-child{text-align:right}.play-ui{opacity:0;visibility:hidden;transition:opacity .6s}.playing .play-ui{opacity:1;visibility:visible}.playing .intro,.playing .intro-footer{display:none}.intro-hidden{display:none}.location{position:absolute;bottom:max(36px,env(safe-area-inset-bottom));left:36px}.location .name{font-size:23px;font-style:italic;margin:10px 0 7px}.location .coords{font:9px var(--mono);letter-spacing:1.4px;opacity:.75}.hint{position:absolute;bottom:37px;left:50%;transform:translateX(-50%);font:9px var(--mono);letter-spacing:1px;text-align:center;white-space:nowrap;line-height:2;color:#2b4844}.hint kbd{font:9px var(--mono);border:1px solid var(--line);border-radius:3px;padding:3px 5px}.instrument{position:absolute;right:36px;bottom:24px;width:150px;height:172px;text-align:center}.instrument svg{width:122px;height:122px}.instrument .mono{font-size:8px;letter-spacing:1.8px}.instrument .range{font-size:13px;font-style:italic;margin-top:6px}.progress{position:absolute;left:50%;top:90px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px}.progress svg{width:138px;height:18px}.progress span{font:8px var(--mono);letter-spacing:1.8px}.reticle{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);width:5px;height:5px;border:1px solid var(--ink);border-radius:50%;opacity:.45}.listen{position:absolute;top:60%;left:50%;transform:translate(-50%,-50%);text-align:center;max-width:360px;width:80%;opacity:0;transition:opacity .25s}.listen.active{opacity:1}.listen svg{display:block;width:42px;height:42px;margin:0 auto 8px}.listen p{font-size:16px;font-style:italic;margin:5px 0}.toast{position:absolute;left:50%;top:70%;transform:translate(-50%,8px);width:min(520px,82vw);text-align:center;opacity:0;transition:opacity .8s,transform .8s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}.toast .mono{font-size:8px}.toast blockquote{font-size:clamp(18px,2vw,25px);font-style:italic;line-height:1.4;margin:13px 0}.toast .underline{display:block;margin:auto;width:35px;height:1px;background:var(--coral)}.joystick{display:none;position:absolute;bottom:max(30px,env(safe-area-inset-bottom));width:124px;height:124px;border:1px solid rgba(36,63,61,.32);border-radius:50%;background:rgba(245,231,200,.18);pointer-events:auto;touch-action:none}.joystick:before{content:'';position:absolute;inset:10px;border:1px solid rgba(36,63,61,.12);border-radius:50%;pointer-events:none}.joystick .axis{position:absolute;inset:0;display:grid;place-items:center;opacity:.45;font-size:15px;pointer-events:none}.joystick .knob{position:absolute;width:45px;height:45px;left:39px;top:39px;border-radius:50%;border:1px solid rgba(36,63,61,.5);background:rgba(244,231,204,.7);pointer-events:none}.joystick .label{position:absolute;top:-21px;left:50%;transform:translateX(-50%);font:8px var(--mono);letter-spacing:2px;pointer-events:none}.joystick.left{left:27px}.joystick.right{right:27px}.joystick.engaged{border-color:var(--ink);background:rgba(245,231,200,.32)}.touch-controls .joystick{display:block}.touch-controls .hint{display:none}.touch-controls .location{bottom:198px}.touch-controls .instrument{right:50%;transform:translateX(50%);bottom:16px;width:112px;height:122px}.touch-controls .instrument svg{width:85px;height:85px}.touch-controls .instrument .range{font-size:11px}.touch-controls .instrument .mono{font-size:7px}.journal-backdrop{display:none;position:absolute;inset:0;background:rgba(30,55,52,.36);z-index:10;align-items:center;justify-content:center;padding:24px;pointer-events:auto}.journal-backdrop.open{display:flex}.journal{background:var(--paper);width:min(830px,100%);max-height:min(780px,92dvh);border:1px solid #d3c5a9;box-shadow:0 20px 70px rgba(23,49,45,.2);display:flex;flex-direction:column;position:relative}.journal-header{padding:25px 30px 21px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);flex-shrink:0}.journal-header h2{font-size:30px;font-weight:400;font-style:italic;margin:0}.close{background:transparent;border:1px solid var(--line);border-radius:50%;width:34px;height:34px;font-size:22px}.journal-scroll{padding:27px 30px 30px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}.journal-intro{font-size:15px;line-height:1.8;margin:0 0 24px;max-width:660px}.specimens{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:19px 0;margin-bottom:26px}.specimen{display:flex;align-items:center;gap:10px}.specimen svg{width:51px;height:69px;flex-shrink:0}.specimen h3{font-weight:400;font-size:15px;margin:0 0 6px}.specimen p{font:9px var(--mono);line-height:1.5;opacity:.7;margin:0}.memories{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 22px;margin:10px 0 26px}.memories li{border-bottom:1px solid var(--line);padding:15px 0;display:flex;gap:13px;min-height:78px;align-items:flex-start}.memories .number{font:9px var(--mono);color:var(--coral);padding-top:4px}.memories .entry{font-style:italic;font-size:15px;line-height:1.5}.memories li.unfound .entry{opacity:.4}.controls-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}.control-list{font:10px var(--mono);line-height:2;letter-spacing:.1px}.control-list b{font-weight:400;display:inline-block;min-width:105px}.settings label{font:11px var(--mono);display:flex;align-items:center;gap:8px;margin:7px 0 13px}.settings input{accent-color:var(--coral)}.save-note{font:9px var(--mono);line-height:1.7;opacity:.65;margin:22px 0 0}.hidden{display:none!important}
@@ -113,28 +113,28 @@
 </svg>
 <div class="shell">
  <header class="topbar">
-  <div class="brand"><svg viewBox="0 0 36 40" aria-hidden="true"><use href="#brandmark"/></svg><div><strong>Porcelain Tide</strong><small>THE STILL SEA · VOL. 01</small></div></div>
+  <div class="brand"><svg viewBox="0 0 36 40" aria-hidden="true"><use href="#brandmark"/></svg><div><strong>도자기 조수</strong><small>고요한 바다 · 제1권</small></div></div>
   <div class="compass play-ui"><svg id="compassSVG" viewBox="0 0 228 46" aria-label="Compass"><path d="M114 32l-3 5h6Z" fill="#b8503f"/><g id="compassTicks"></g></svg></div>
   <div class="tools">
-   <button class="tool" id="soundButton" aria-label="Turn sound on" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 7h4l5-4v14l-5-4H3Z"/><path id="soundWaves" d="M15 7l4 6m0-6-4 6"/></svg><span class="button-label" id="soundLabel">SOUND OFF</span></button>
-   <button class="tool" id="journalButton" aria-label="Open field journal"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 3h12v14H4ZM7 3v14M10 7h3M10 10h3"/></svg><span class="button-label">FIELD NOTES</span></button>
+   <button class="tool" id="soundButton" aria-label="소리 켜기" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 7h4l5-4v14l-5-4H3Z"/><path id="soundWaves" d="M15 7l4 6m0-6-4 6"/></svg><span class="button-label" id="soundLabel">소리 꺼짐</span></button>
+   <button class="tool" id="journalButton" aria-label="현장 일지 열기"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 3h12v14H4ZM7 3v14M10 7h3M10 10h3"/></svg><span class="button-label">현장 노트</span></button>
   </div>
  </header>
  <main class="intro" id="intro">
-  <div class="eyebrow">A quiet expedition</div>
-  <h1>Porcelain<br><em>Tide.</em></h1>
-  <p class="subhead">An orchard for vanished oceans.</p>
-  <p class="description">The sea is gone. Its memories still grow.<br>Wander among the porcelain trees, listen to what they kept, and return a little water to the world.</p>
-  <button class="begin" id="beginButton"><span id="beginLabel">Begin wandering</span><svg viewBox="0 0 25 12" fill="none" stroke="currentColor"><path d="M0 6h23M18 1l5 5-5 5"/></svg></button>
-  <span class="quiet">No paths. No hurry. Only echoes.<br><span id="introControls">WASD / ARROWS TO WALK · DRAG TO LOOK</span></span>
+  <div class="eyebrow">고요한 탐험</div>
+  <h1>도자기<br><em>조수.</em></h1>
+  <p class="subhead">사라진 바다를 위한 과수원.</p>
+  <p class="description">바다는 사라졌습니다. 그 기억은 여전히 자랍니다.<br>도자기 나무 사이를 거닐고, 그들이 간직한 것에 귀 기울이고, 세상에 물을 조금 돌려주세요.</p>
+  <button class="begin" id="beginButton"><span id="beginLabel">거닐기 시작</span><svg viewBox="0 0 25 12" fill="none" stroke="currentColor"><path d="M0 6h23M18 1l5 5-5 5"/></svg></button>
+  <span class="quiet">길도 없고, 서두를 것도 없습니다. 메아리뿐입니다.<br><span id="introControls">WASD / 방향키로 걷기 · 드래그로 둘러보기</span></span>
  </main>
- <div class="intro-footer"><span>Field study № 008<br>The orchard has no opposite shore.</span><span>An endless world<br>Drawn entirely in SVG</span></div>
+ <div class="intro-footer"><span>현장 연구 № 008<br>과수원에는 건너편 해안이 없습니다.</span><span>끝없는 세계<br>전부 SVG로 그림</span></div>
  <div class="play-ui">
-  <div class="progress"><svg viewBox="0 0 138 18" id="memoryMarks" aria-hidden="true"></svg><span id="memoryCount">0 / 6 MEMORIES RETURNED</span></div>
+  <div class="progress"><svg viewBox="0 0 138 18" id="memoryMarks" aria-hidden="true"></svg><span id="memoryCount">기억 0 / 6 되돌림</span></div>
   <div class="reticle"></div>
-  <div class="location"><span class="mono" id="locationLabel">The exposed seabed</span><div class="name" id="regionName">The First Shore</div><div class="coords" id="coordinates">000 E · 000 N</div></div>
-  <div class="hint"><kbd>W</kbd> <kbd>S</kbd> walk &nbsp; <kbd>A</kbd> <kbd>D</kbd> turn &nbsp; · &nbsp; drag to look<br>Follow the needle. Approach a ringing tree.</div>
-  <div class="instrument" aria-label="Echo compass"><div class="mono" id="instrumentLabel">An echo nearby</div><svg viewBox="0 0 122 122" aria-hidden="true">
+  <div class="location"><span class="mono" id="locationLabel">드러난 해저</span><div class="name" id="regionName">첫 번째 해안</div><div class="coords" id="coordinates">000 E · 000 N</div></div>
+  <div class="hint"><kbd>W</kbd> <kbd>S</kbd> 걷기 <kbd>A</kbd> <kbd>D</kbd> 회전 · 드래그로 둘러보기<br>바늘을 따라가세요. 울리는 나무에 다가가세요.</div>
+  <div class="instrument" aria-label="메아리 나침반"><div class="mono" id="instrumentLabel">근처의 메아리</div><svg viewBox="0 0 122 122" aria-hidden="true">
    <path d="M43 107l-5 15h46l-5-15" fill="#557363" stroke="#375849"/>
    <circle cx="61" cy="61" r="53" fill="#385f53" stroke="#244a40" stroke-width="1.5"/>
    <circle cx="61" cy="61" r="49" fill="#decca4" stroke="#b39262" stroke-width="2"/>
@@ -142,28 +142,28 @@
    <g stroke="#6c836c" fill="none" stroke-width=".7"><circle cx="61" cy="61" r="31"/><path d="M61 21v8M61 93v8M21 61h8M93 61h8M33 33l6 6M83 83l6 6M33 89l6-6M83 39l6-6"/><path d="M61 30v62M30 61h62" opacity=".4"/></g>
    <g id="needle" transform="rotate(0 61 61)"><path d="M61 28L67 63 61 70 55 63Z" fill="#b35843" stroke="#854b3d" stroke-width=".7"/><path d="M61 94L55 63 61 56 67 63Z" fill="#719382"/></g>
    <circle cx="61" cy="61" r="4" fill="#e5c593" stroke="#7c6c4c"/><circle cx="61" cy="11" r="2" fill="#d5b586"/>
-  </svg><div class="range" id="echoRange">listening to the salt</div></div>
-  <div class="listen" id="listenPrompt"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="17" fill="#f2e6c6" fill-opacity=".7" stroke="#8a9b7d" stroke-width="1"/><circle id="listenArc" cx="21" cy="21" r="17" fill="none" stroke="#b55741" stroke-width="2" stroke-dasharray="106.82" stroke-dashoffset="106.82" transform="rotate(-90 21 21)"/><path d="M15 24q6-15 12 0ZM21 24v5" fill="none" stroke="#355f51"/></svg><span class="mono">A brinebell is remembering</span><p>Stay a moment.</p></div>
+  </svg><div class="range" id="echoRange">소금에 귀 기울이는 중</div></div>
+  <div class="listen" id="listenPrompt"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="17" fill="#f2e6c6" fill-opacity=".7" stroke="#8a9b7d" stroke-width="1"/><circle id="listenArc" cx="21" cy="21" r="17" fill="none" stroke="#b55741" stroke-width="2" stroke-dasharray="106.82" stroke-dashoffset="106.82" transform="rotate(-90 21 21)"/><path d="M15 24q6-15 12 0ZM21 24v5" fill="none" stroke="#355f51"/></svg><span class="mono">소금종이 기억하고 있습니다</span><p>잠시 머무르세요.</p></div>
   <div class="toast" id="toast" role="status" aria-live="polite"><span class="mono" id="toastTitle"></span><blockquote id="toastText"></blockquote><span class="underline"></span></div>
-  <div class="joystick left" id="movePad" role="group" aria-label="Movement joystick: drag up to walk forward, down to walk backward"><span class="label">WALK</span><span class="axis">↕</span><span class="knob"></span></div>
-  <div class="joystick right" id="turnPad" role="group" aria-label="Look joystick: drag left or right to turn"><span class="label">LOOK</span><span class="axis">↔</span><span class="knob"></span></div>
+  <div class="joystick left" id="movePad" role="group" aria-label="이동 조이스틱: 위로 드래그하면 앞으로, 아래로 드래그하면 뒤로 걷습니다"><span class="label">걷기</span><span class="axis">↕</span><span class="knob"></span></div>
+  <div class="joystick right" id="turnPad" role="group" aria-label="시선 조이스틱: 좌우로 드래그해 회전합니다"><span class="label">둘러보기</span><span class="axis">↔</span><span class="knob"></span></div>
  </div>
 </div>
 <div class="journal-backdrop" id="journalBackdrop">
  <section class="journal" role="dialog" aria-modal="true" aria-labelledby="journalTitle">
-  <header class="journal-header"><div><div class="mono" style="font-size:8px;margin-bottom:8px">Tidekeeper's notebook</div><h2 id="journalTitle">What the water kept.</h2></div><button class="close" id="closeJournal" aria-label="Close field journal">×</button></header>
+  <header class="journal-header"><div><div class="mono" style="font-size:8px;margin-bottom:8px">조수지기의 노트</div><h2 id="journalTitle">물이 간직한 것.</h2></div><button class="close" id="closeJournal" aria-label="현장 일지 닫기">×</button></header>
   <div class="journal-scroll">
-   <p class="journal-intro">When the last ocean withdrew, its keepers planted its sounds in porcelain trees. Every hollow bell holds one small thing the water once knew: a harbor, a whale's turning, a child testing the cold with one foot. The keepers have been gone for centuries. Their trees still grow across the salt, and folded creatures tend the branches beneath a sun that never quite sets.<br><br>You are the newest tidekeeper. Follow your listening needle and linger beside six ringing trees. Beyond each remembered ocean, another orchard waits, pale and unfinished, without an opposite shore.</p>
+   <p class="journal-intro">마지막 바다가 물러갈 때, 그 지킴이들은 바다의 소리를 도자기 나무에 심었습니다. 속 빈 종마다 물이 한때 알던 작은 것 하나가 들어 있습니다. 항구, 고래의 몸 돌림, 한 발로 찬물을 시험하는 아이. 지킴이들은 수 세기 전에 떠났습니다. 그들의 나무는 아직 소금 위에 자라고, 접힌 생물들이 결코 지지 않는 해 아래 가지를 돌봅니다.<br><br>당신은 가장 새로운 조수지기입니다. 귀 기울이는 바늘을 따라 울리는 나무 여섯 그루 곁에 머무르세요. 기억된 바다마다 그 너머에 창백하고 미완성인, 건너편 해안 없는 또 다른 과수원이 기다립니다.</p>
    <div class="specimens">
-    <div class="specimen"><svg viewBox="-170 -360 340 370" aria-hidden="true"><use href="#brinebell"/></svg><div><h3>Brinebells</h3><p>Hollow keepers<br>of ocean sounds.</p></div></div>
-    <div class="specimen"><svg viewBox="-170 -370 340 390" aria-hidden="true"><use href="#archive"/></svg><div><h3>Tide Archives</h3><p>Empty houses.<br>Inhabited echoes.</p></div></div>
-    <div class="specimen"><svg viewBox="-120 -70 240 230" aria-hidden="true"><use href="#moth"/></svg><div><h3>Sailmoths</h3><p>They fold the wind.<br>The wind remembers.</p></div></div>
+    <div class="specimen"><svg viewBox="-170 -360 340 370" aria-hidden="true"><use href="#brinebell"/></svg><div><h3>소금종</h3><p>속 빈 지킴이<br>바다 소리의.</p></div></div>
+    <div class="specimen"><svg viewBox="-170 -370 340 390" aria-hidden="true"><use href="#archive"/></svg><div><h3>조수 기록 보관소</h3><p>빈 집들.<br>사람 사는 메아리.</p></div></div>
+    <div class="specimen"><svg viewBox="-120 -70 240 230" aria-hidden="true"><use href="#moth"/></svg><div><h3>돛나방</h3><p>그들은 바람을 접습니다.<br>바람은 기억합니다.</p></div></div>
    </div>
-   <div class="mono" id="journalCount">Recovered fragments · 0 of 6</div>
+   <div class="mono" id="journalCount">되찾은 단편 · 6개 중 0개</div>
    <ol class="memories" id="journalMemories"></ol>
-   <div class="controls-grid"><div><div class="mono">Finding your way</div><div class="control-list" style="margin-top:12px"><b>W / S or ↑ / ↓</b> Walk forward / back<br><b>A / D or ← / →</b> Turn left / right<br><b>Click + drag</b> Look around<br><b>Shift</b> Walk a little faster<br><b>Esc / P</b> Pause &amp; field notes<br><b>Two joysticks</b> Walk + turn together</div></div>
-   <div class="settings"><div class="mono" style="margin-bottom:15px">The pace is yours</div><label><input type="checkbox" id="gentleMotion"> Gentle camera (no head bob)</label><label><input type="checkbox" id="showTouch"> Show touch joysticks</label><p style="font-size:13px;line-height:1.7;margin:14px 0 0">There is no danger here. Walk close to a ringing Brinebell and stay a moment. Your compass points toward the nearest unremembered tree.</p></div></div>
-   <p class="save-note" id="saveNote">Your position and recovered memories are saved on this device. The orchard continues after the sixth memory. Sound is optional.</p>
+   <div class="controls-grid"><div><div class="mono">길 찾기</div><div class="control-list" style="margin-top:12px"><b>W / S 또는 ↑ / ↓</b> 앞으로 / 뒤로 걷기<br><b>A / D 또는 ← / →</b> 왼쪽 / 오른쪽 회전<br><b>클릭 + 드래그</b> 둘러보기<br><b>교대</b> 조금 더 빨리 걷기<br><b>Esc / P</b> 일시정지 &amp; 현장 노트<br><b>조이스틱 두 개</b> 걷기 + 회전을 함께</div></div>
+   <div class="settings"><div class="mono" style="margin-bottom:15px">속도는 당신 몫입니다</div><label><input type="checkbox" id="gentleMotion"> 부드러운 카메라 (머리 흔들림 없음)</label><label><input type="checkbox" id="showTouch"> 터치 조이스틱 보기</label><p style="font-size:13px;line-height:1.7;margin:14px 0 0">여기에는 위험이 없습니다. 울리는 소금종 가까이 걸어가 잠시 머무르세요. 나침반은 가장 가까운 아직 기억되지 않은 나무를 가리킵니다.</p></div></div>
+   <p class="save-note" id="saveNote">위치와 되찾은 기억은 이 기기에 저장됩니다. 여섯 번째 기억 이후에도 과수원은 이어집니다. 소리는 선택 사항입니다.</p>
   </div>
  </section>
 </div>
@@ -176,12 +176,12 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const svg=(tag,attrs,parent)=>{const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(parent)parent.appendChild(n);return n;};
 const memoryText=[
- 'The harbor smelled of rain before the rain arrived.',
- 'My mother called every wave by the same name.',
- 'A whale turned beneath us. The whole boat rose.',
- 'At low tide, we walked to the house.',
- 'He mended the sail while I counted stars.',
- 'The last shell was warm from somebody’s hand.'
+ '항구에서는 비가 오기 전에 빗냄새가 났다.',
+ '어머니는 모든 파도를 같은 이름으로 불렀다.',
+ '우리 밑에서 고래가 몸을 돌렸다. 배 전체가 떠올랐다.',
+ '썰물 때 우리는 걸어서 그 집에 갔다.',
+ '내가 별을 세는 동안 그는 돛을 기웠다.',
+ '마지막 조개껍데기는 누군가의 손으로 따뜻했다.'
 ];
 const storageKey='porcelain-tide-v1';
 let saved=null,storageOK=true;
@@ -194,17 +194,17 @@ let gentle=goodSave&&typeof saved.gentle==='boolean'?saved.gentle:reduced;
 let touch=matchMedia('(pointer: coarse)').matches||navigator.maxTouchPoints>0;
 if(goodSave&&typeof saved.touch==='boolean')touch=saved.touch;
 $('gentleMotion').checked=gentle;$('showTouch').checked=touch;document.body.classList.toggle('touch-controls',touch);
-if(touch)$('introControls').textContent='LEFT THUMB TO WALK · RIGHT THUMB TO LOOK';
-if(goodSave&&state.walked>1)$('beginLabel').textContent='Continue wandering';
-function save(){try{localStorage.setItem(storageKey,JSON.stringify({version:1,x:state.x,z:state.z,yaw:state.yaw,walked:state.walked,collected:[...collected],gentle,touch}));}catch{storageOK=false;}$('saveNote').textContent=storageOK?'Your position and recovered memories are saved on this device. The orchard continues after the sixth memory. Sound is optional.':'Storage is unavailable. This walk and its memories will last until the page is closed. Sound is optional.';}
+if(touch)$('introControls').textContent='왼쪽 엄지로 걷기 · 오른쪽 엄지로 둘러보기';
+if(goodSave&&state.walked>1)$('beginLabel').textContent='계속 거닐기';
+function save(){try{localStorage.setItem(storageKey,JSON.stringify({version:1,x:state.x,z:state.z,yaw:state.yaw,walked:state.walked,collected:[...collected],gentle,touch}));}catch{storageOK=false;}$('saveNote').textContent=storageOK?'위치와 되찾은 기억은 이 기기에 저장됩니다. 여섯 번째 기억 이후에도 과수원은 이어집니다. 소리는 선택 사항입니다.':'저장소를 사용할 수 없습니다. 이번 산책과 기억은 페이지를 닫을 때까지만 유지됩니다. 소리는 선택 사항입니다.';}
 function refreshMemories(){
  $('groundRect').setAttribute('fill',state.sea?'url(#returnedEarth)':'url(#earth)');
  $('memoryMarks').replaceChildren();$('journalMemories').replaceChildren();
  for(let i=0;i<6;i++){
   svg('path',{d:`M${10+i*23} 2l6 7-6 7-6-7Z`,fill:i<collected.size?'#b75b43':'none',stroke:i<collected.size?'#b75b43':'#607e68','stroke-width':1},$('memoryMarks'));
-  const li=document.createElement('li');li.className=i<collected.size?'':'unfound';const n=document.createElement('span');n.className='number';n.textContent=String(i+1).padStart(2,'0');const entry=document.createElement('span');entry.className='entry';entry.textContent=i<collected.size?memoryText[i]:'A sound not yet found.';li.append(n,entry);$('journalMemories').append(li);
+  const li=document.createElement('li');li.className=i<collected.size?'':'unfound';const n=document.createElement('span');n.className='number';n.textContent=String(i+1).padStart(2,'0');const entry=document.createElement('span');entry.className='entry';entry.textContent=i<collected.size?memoryText[i]:'아직 찾지 못한 소리.';li.append(n,entry);$('journalMemories').append(li);
  }
- $('memoryCount').textContent=state.sea?'ONE SEA REMEMBERED':`${collected.size} / 6 MEMORIES RETURNED`;
+ $('memoryCount').textContent=state.sea?'바다 하나를 기억함':`${collected.size} / 6 MEMORIES RETURNED`;
  $('journalCount').textContent=`Recovered fragments · ${collected.size} of 6`;
 }
 refreshMemories();save();
@@ -367,7 +367,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('keyup',e=>keys.delete(e.code));
 window.addEventListener('blur',clearInputs);document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInputs();save();}});
 window.addEventListener('pagehide',save);
-$('beginButton').addEventListener('click',()=>{state.mode='play';document.body.classList.add('playing');$('introWash').setAttribute('display','none');$('beginButton').blur();clearInputs();toast('A note for the tidekeeper','Follow the needle. Linger beside a ringing tree.',6);});
+$('beginButton').addEventListener('click',()=>{state.mode='play';document.body.classList.add('playing');$('introWash').setAttribute('display','none');$('beginButton').blur();clearInputs();toast('조수지기에게 보내는 메모','바늘을 따라가세요. 울리는 나무 곁에 머무르세요.',6);});
 $('journalButton').addEventListener('click',openJournal);$('closeJournal').addEventListener('click',closeJournal);
 $('journalBackdrop').addEventListener('click',e=>{if(e.target===$('journalBackdrop'))closeJournal();});
 $('gentleMotion').addEventListener('change',e=>{gentle=e.target.checked;save();});
@@ -381,10 +381,10 @@ let audio=null,soundOn=false;
 function tone(freq,duration=2,volume=.05,delay=0){if(!audio||!soundOn)return;const now=audio.ctx.currentTime+delay,osc=audio.ctx.createOscillator(),gain=audio.ctx.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(0,now);gain.gain.linearRampToValueAtTime(volume,now+.02);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);osc.connect(gain).connect(audio.master);osc.start(now);osc.stop(now+duration+.05);osc.onended=()=>{osc.disconnect();gain.disconnect();};}
 async function toggleSound(){
  try{
-  if(!audio){const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw Error('Audio unavailable');const ctx=new Audio(),master=ctx.createGain();master.gain.value=.45;master.connect(ctx.destination);audio={ctx,master,drones:[]};for(const f of [73.416,110,146.832]){const osc=ctx.createOscillator(),gain=ctx.createGain();osc.frequency.value=f;gain.gain.value=.013;osc.connect(gain).connect(master);osc.start();audio.drones.push(osc);}}
+  if(!audio){const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw Error('오디오를 사용할 수 없음');const ctx=new Audio(),master=ctx.createGain();master.gain.value=.45;master.connect(ctx.destination);audio={ctx,master,drones:[]};for(const f of [73.416,110,146.832]){const osc=ctx.createOscillator(),gain=ctx.createGain();osc.frequency.value=f;gain.gain.value=.013;osc.connect(gain).connect(master);osc.start();audio.drones.push(osc);}}
   soundOn=!soundOn;if(soundOn){await audio.ctx.resume();audio.master.gain.setTargetAtTime(.45,audio.ctx.currentTime,.3);tone(440,3,.07);}else audio.master.gain.setTargetAtTime(0,audio.ctx.currentTime,.15);
-  $('soundButton').setAttribute('aria-pressed',String(soundOn));$('soundButton').setAttribute('aria-label',soundOn?'Turn sound off':'Turn sound on');$('soundLabel').textContent=soundOn?'SOUND ON':'SOUND OFF';$('soundWaves').setAttribute('d',soundOn?'M15 5q5 5 0 10M15 8q2 2 0 4':'M15 7l4 6m0-6-4 6');
- }catch{soundOn=false;$('soundLabel').textContent='NO AUDIO';$('soundButton').setAttribute('aria-label','Audio unavailable');}
+  $('soundButton').setAttribute('aria-pressed',String(soundOn));$('soundButton').setAttribute('aria-label',soundOn?'소리 끄기':'소리 켜기');$('soundLabel').textContent=soundOn?'소리 켜짐':'소리 꺼짐';$('soundWaves').setAttribute('d',soundOn?'M15 5q5 5 0 10M15 8q2 2 0 4':'M15 7l4 6m0-6-4 6');
+ }catch{soundOn=false;$('soundLabel').textContent='오디오 없음';$('soundButton').setAttribute('aria-label','오디오를 사용할 수 없음');}
 }
 $('soundButton').addEventListener('click',toggleSound);
 let toastTimer=0,hudTimer=0,saveTimer=0,noteTimer=0;
@@ -406,7 +406,7 @@ function update(dt){
   state.listenTime+=dt;$('listenPrompt').classList.add('active');$('listenArc').setAttribute('stroke-dashoffset',String(106.82*(1-clamp(state.listenTime/2.2,0,1))));
   if(state.listenTime>=2.2){
    const id=state.nearest.e.id;collected.add(id);state.listenTime=0;state.listenId=null;state.sea=collected.size===6;refreshMemories();save();
-   toast(state.sea?'The sixth fragment · One sea remembered':`Memory ${String(collected.size).padStart(2,'0')} · ${collected.size} of 6`,memoryText[collected.size-1],state.sea?13:8);
+   toast(state.sea?'여섯 번째 단편 · 바다 하나를 기억함':`Memory ${String(collected.size).padStart(2,'0')} · ${collected.size} of 6`,memoryText[collected.size-1],state.sea?13:8);
    [293.665,366.998,440,587.33].forEach((f,i)=>tone(f,3.5,.08,i*.2));$('listenPrompt').classList.remove('active');
   }
  }else{state.listenTime=0;state.listenId=null;$('listenPrompt').classList.remove('active');}
@@ -415,10 +415,10 @@ function update(dt){
  if(noteTimer>9){noteTimer=0;tone([220,293.665,330,440][Math.floor(hash(Math.floor(state.x),Math.floor(state.z),Math.floor(state.time))*4)],4,.025);}
  if(saveTimer>4){saveTimer=0;save();}
  if(hudTimer>.12){hudTimer=0;
-  const n=state.nearest;if(n){const bearing=wrap(Math.atan2(n.e.x-state.x,n.e.z-state.z)-state.yaw);$('needle').setAttribute('transform',`rotate(${bearing*180/Math.PI} 61 61)`);$('echoRange').textContent=n.d<7.3?'a voice within reach':Math.round(n.d)+' paces away';$('instrumentLabel').textContent='An echo nearby';}
-  else{$('needle').setAttribute('transform',`rotate(${-state.yaw*180/Math.PI} 61 61)`);$('instrumentLabel').textContent=state.sea?'The tide returned':'Listening';$('echoRange').textContent=state.sea?'the orchard continues':'follow the quiet';}
+  const n=state.nearest;if(n){const bearing=wrap(Math.atan2(n.e.x-state.x,n.e.z-state.z)-state.yaw);$('needle').setAttribute('transform',`rotate(${bearing*180/Math.PI} 61 61)`);$('echoRange').textContent=n.d<7.3?'손 닿는 곳의 목소리':Math.round(n.d)+' paces away';$('instrumentLabel').textContent='근처의 메아리';}
+  else{$('needle').setAttribute('transform',`rotate(${-state.yaw*180/Math.PI} 61 61)`);$('instrumentLabel').textContent=state.sea?'조수가 돌아왔습니다':'듣는 중';$('echoRange').textContent=state.sea?'과수원은 계속됩니다':'고요를 따라가세요';}
   const x=Math.abs(Math.round(state.x)).toString().padStart(3,'0'),z=Math.abs(Math.round(state.z)).toString().padStart(3,'0');$('coordinates').textContent=`${x} ${state.x>=0?'E':'W'} · ${z} ${state.z>=0?'N':'S'}`;
-  const dist=Math.hypot(state.x,state.z);$('regionName').textContent=dist<100?'The First Shore':['The Shellward Reach','The Bell Gardens','The Unwritten Coast','The Salt Cathedral'][Math.floor(hash(Math.floor(state.x/160),Math.floor(state.z/160),19)*4)];$('locationLabel').textContent=state.sea?'An ocean taking breath':'The exposed seabed';
+  const dist=Math.hypot(state.x,state.z);$('regionName').textContent=dist<100?'첫 번째 해안':['쉘워드 리치','종소리 정원','쓰이지 않은 해안','소금 대성당'][Math.floor(hash(Math.floor(state.x/160),Math.floor(state.z/160),19)*4)];$('locationLabel').textContent=state.sea?'숨 쉬는 바다':'드러난 해저';
  }
 }
 let previous=performance.now();

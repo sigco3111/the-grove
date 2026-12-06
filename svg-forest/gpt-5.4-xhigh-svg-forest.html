@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta
     name="viewport"
     content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
   >
-  <title>Glasswood Drift</title>
+  <title>글래스우드 드리프트</title>
   <style>
     :root {
       --bg-deep: #051019;
@@ -505,22 +505,22 @@
 
     <div class="overlay">
       <div class="hud">
-        <p class="title">Glasswood Drift</p>
-        <p class="subtitle">A procedural aurora forest of prism pines, lantern blooms, ribbon arches, and drifting sky-kites.</p>
+        <p class="title">글래스우드 드리프트</p>
+        <p class="subtitle">프리즘 소나무, 등불 꽃, 리본 아치, 떠다니는 하늘 연이 어우러진 절차적 오로라 숲.</p>
       </div>
-      <div class="status" id="statusText">WASD or arrows to move. Drag to look. Dual sticks on touch.</div>
+      <div class="status" id="statusText">WASD 또는 방향키로 이동. 드래그로 둘러보기. 터치는 듀얼 스틱.</div>
       <div class="reticle" aria-hidden="true"></div>
 
       <div class="joystick left" id="leftJoystick">
-        <div class="axis-note vertical">Thrust</div>
+        <div class="axis-note vertical">추진</div>
         <div class="joystick-knob"></div>
-        <div class="joystick-label">Walk</div>
+        <div class="joystick-label">걷기</div>
       </div>
 
       <div class="joystick right" id="rightJoystick">
-        <div class="axis-note horizontal">Turn</div>
+        <div class="axis-note horizontal">턴</div>
         <div class="joystick-knob"></div>
-        <div class="joystick-label">Look</div>
+        <div class="joystick-label">둘러보기</div>
       </div>
     </div>
   </div>
@@ -1101,7 +1101,7 @@
         const statusBucket = Math.floor(state.time / 1000);
         if (statusBucket !== state.lastStatusBucket) {
           state.lastStatusBucket = statusBucket;
-          const cardinal = ["Northglass", "Sunward", "Emberglow", "Mistwake"];
+          const cardinal = ["노스글라스", "태양 쪽", "불씨빛", "안개 자국"];
           const index = Math.round((state.player.headingDisplay / (Math.PI * 2)) * 4) % 4;
           statusText.textContent = `${cardinal[index]} heading • ${Math.abs(state.player.speed).toFixed(1)} drift • prism forest endless`;
         }

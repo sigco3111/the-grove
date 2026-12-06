@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#140b24">
-<title>THE CHOIRWOOD — an endless SVG wander</title>
+<title>합창나무 — 끝없는 SVG 산책</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{
@@ -527,35 +527,33 @@
 <div id="hud">
   <div class="brand"><span class="mark">≋</span><b>THE CHOIRWOOD</b></div>
   <div class="reads">
-    <div class="read"><b id="oBear">C</b><span>bearing</span></div>
-    <div class="read"><b id="oPace">0</b><span>paces</span></div>
+    <div class="read"><b id="oBear">C</b><span>방위</span></div>
+    <div class="read"><b id="oPace">0</b><span>걸음</span></div>
   </div>
 </div>
 
 <div id="tools">
-  <button id="btnSound" class="ui" type="button" aria-pressed="false">♪ off</button>
+  <button id="btnSound" class="ui" type="button" aria-pressed="false">♪ 꺼짐</button>
   <button id="btnHelp" class="ui" type="button">?</button>
 </div>
 
-<button id="btnStrike" class="ui" type="button">strike</button>
+<button id="btnStrike" class="ui" type="button">치기</button>
 
-<div id="stickL" class="stick"><div class="ring"></div><div class="knob"></div><div class="lab">walk</div></div>
-<div id="stickR" class="stick"><div class="ring"></div><div class="knob"></div><div class="lab">turn</div></div>
+<div id="stickL" class="stick"><div class="ring"></div><div class="knob"></div><div class="lab">걷기</div></div>
+<div id="stickR" class="stick"><div class="ring"></div><div class="knob"></div><div class="lab">돌기</div></div>
 
 <div id="intro">
   <div class="card">
     <h1>THE CHOIRWOOD</h1>
     <div class="rule"></div>
-    <p class="quote">“Nothing here grew from a seed. It grew from a held note.”</p>
-    <p class="body">A drum the size of a country was left tuned and forgotten.
-      Bells, pipes and forks took root in its vellum. Walk far enough and the skin
-      remembers every step you take.</p>
+    <p class="quote">"여기 있는 어떤 것도 씨앗에서 자라지 않았다. 붙들린 한 음에서 자랐다."</p>
+    <p class="body">나라만 한 북이 조율된 채 잊혔습니다. 종, 관, 소리굽쇠가 그 가죽에 뿌리내렸습니다. 충분히 멀리 걸으면 가죽은 당신이 내디딘 모든 걸음을 기억합니다.</p>
     <div class="keys">
-      <span>W / S · walk</span><span>A / D · turn</span><span>drag · look</span>
-      <span>space · strike</span><span>shift · run</span>
+      <span>W / S · 걷기</span><span>A / D · 회전</span><span>드래그 · 둘러보기</span>
+      <span>space · 치기</span><span>shift · 달리기</span>
     </div>
-    <div class="keys" style="margin-top:8px"><span>mobile · two sticks, both at once</span></div>
-    <div class="go">tap or press any key to wander</div>
+    <div class="keys" style="margin-top:8px"><span>모바일 · 스틱 둘, 동시에</span></div>
+    <div class="go">탭하거나 아무 키나 눌러 거닐기</div>
   </div>
 </div>
 </div>
@@ -730,13 +728,13 @@ window.addEventListener('keydown',function(e){
   if(e.key===' '){ strike(); e.preventDefault(); }
   var m=KMAP[e.key];
   if(m){ keys[m]=1; e.preventDefault(); }
-  if(e.key==='Shift') keys.run=1;
+  if(e.key==='교대') keys.run=1;
   document.body.classList.add('kbd');
   begin();
 },{passive:false});
 window.addEventListener('keyup',function(e){
   var m=KMAP[e.key]; if(m) keys[m]=0;
-  if(e.key==='Shift') keys.run=0;
+  if(e.key==='교대') keys.run=0;
 });
 window.addEventListener('blur',function(){
   keys.f=keys.b=keys.l=keys.r=keys.q=keys.e=keys.run=0;
@@ -943,7 +941,7 @@ btnSound.addEventListener('click',function(e){
   mst.gain.cancelScheduledValues(t);
   mst.gain.setValueAtTime(mst.gain.value,t);
   mst.gain.linearRampToValueAtTime(sndOn?0.24:0,t+0.7);
-  btnSound.textContent=sndOn?'♪ on':'♪ off';
+  btnSound.textContent=sndOn?'♪ on':'♪ 꺼짐';
   btnSound.classList.toggle('on',sndOn);
   btnSound.setAttribute('aria-pressed',sndOn?'true':'false');
 });

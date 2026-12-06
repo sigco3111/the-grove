@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
 <meta name="theme-color" content="#070a1f"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
-<title>VELMORA · The Glass Steppe</title>
+<title>벨모라 · 유리 초원</title>
 <!--
   VELMORA — THE GLASS STEPPE
   A first-person exploration experience rendered entirely in pure SVG.
@@ -322,45 +322,41 @@
 <div id="hud">
   <div id="brand">
     <div class="t">VELMORA</div>
-    <div class="p" id="pacesEl">0000 PACES</div>
+    <div class="p" id="pacesEl">0000 걸음</div>
   </div>
   <div id="compassWrap"><div id="compassStrip"></div></div>
   <div id="caret"></div>
   <div class="uiset">
-    <button class="ubtn" id="sndBtn">SOUND ON</button>
-    <button class="ubtn" id="helpBtn">GUIDE</button>
+    <button class="ubtn" id="sndBtn">소리 켜짐</button>
+    <button class="ubtn" id="helpBtn">안내</button>
   </div>
-  <div id="flavor">the spires keep the tide's old music, note by note</div>
+  <div id="flavor">첨탑들이 조수의 옛 음악을 음 하나하나 간직한다</div>
 </div>
 
-<div class="stick" id="stickL"><div class="lb">WALK</div><div class="nb"></div></div>
-<div class="stick" id="stickR"><div class="lb">TURN</div><div class="nb"></div></div>
+<div class="stick" id="stickL"><div class="lb">걷기</div><div class="nb"></div></div>
+<div class="stick" id="stickR"><div class="lb">회전</div><div class="nb"></div></div>
 
 <div id="intro">
   <div class="in-wrap">
-    <div class="in-eyebrow">A PURE-SVG WAYFARING</div>
+    <div class="in-eyebrow">순수 SVG 나그넷길</div>
     <h1 class="in-title">VELMORA</h1>
-    <div class="in-sub">THE GLASS STEPPE</div>
+    <div class="in-sub">유리 초원</div>
     <div class="rule"></div>
-    <p class="in-lore">When the star Vel guttered and died, the oceans of Velmora refused to freeze —
-      they chose to <em>remember</em>. Wave by wave they rose into singing glass, and the light of a million
-      lost tides drifted up to become the aurora. Now the spires hum where lighthouses once stood, and the
-      gates of the old Lattice still wait, open, for someone to walk through. You are the last Wayfarer.
-      Keep the chimes beside you. Walk long enough, and perhaps the sun will remember how to rise.</p>
+    <p class="in-lore">별 벨이 깜박이다 꺼졌을 때, 벨모라의 바다는 얼기를 거부하고 <em>기억하기로</em>했습니다. 물결 하나하나가 노래하는 유리로 솟아올랐고, 잃어버린 수백만 조수의 빛은 떠올라 오로라가 되었습니다. 이제 등대가 있던 자리에서 첨탑이 웅웅거리고, 옛 격자의 문들은 열린 채 누군가 지나가기를 기다립니다. 당신은 마지막 나그네입니다. 종을 곁에 두세요. 충분히 오래 걸으면 어쩌면 해가 뜨는 법을 기억해 낼지도 모릅니다.</p>
     <div class="ctl desk">
-      <span><b>W A S D</b> walk</span>
-      <span><b>DRAG</b> look</span>
-      <span><b>Q E</b> sidestep</span>
-      <span><b>SHIFT</b> tread softly</span>
-      <span><b>M</b> sound</span>
+      <span><b>W A S D</b> 걷기</span>
+      <span><b>드래그</b> 둘러보기</span>
+      <span><b>Q E</b> 옆걸음</span>
+      <span><b>SHIFT</b> 살금살금</span>
+      <span><b>M</b> 소리</span>
     </div>
     <div class="ctl mob">
-      <span><b>LEFT STICK</b> walk</span>
-      <span><b>RIGHT STICK</b> turn</span>
-      <span><b>DRAG</b> look</span>
+      <span><b>왼쪽 스틱</b> 걷기</span>
+      <span><b>오른쪽 스틱</b> 돌기</span>
+      <span><b>드래그</b> 둘러보기</span>
     </div>
-    <button id="begin">BEGIN THE WALK</button>
-    <div class="in-foot">ONE FILE · PURE SVG · NO IMAGES · NO ENGINES</div>
+    <button id="begin">걷기 시작</button>
+    <div class="in-foot">파일 하나 · 순수 SVG · 이미지 없음 · 엔진 없음</div>
   </div>
 </div>
 <script>
@@ -550,7 +546,7 @@ function stepSnd(){
 }
 function toggleSound(){
   muted=!muted;
-  $('sndBtn').textContent=muted?'SOUND OFF':'SOUND ON';
+  $('sndBtn').textContent=muted?'소리 꺼짐':'소리 켜짐';
   if(AC&&master) master.gain.setTargetAtTime(muted?0:.9,AC.currentTime,.05);
 }
 /* ============================== UI wiring ============================== */
@@ -559,7 +555,7 @@ function begin(){
   initAudio(); if(AC&&AC.state==='suspended')AC.resume();
   S.started=true; document.body.classList.add('started');
   $('intro').classList.add('hidden');
-  if(firstBegin){ firstBegin=false; $('begin').textContent='RESUME THE WALK'; }
+  if(firstBegin){ firstBegin=false; $('begin').textContent='걷기 재개'; }
 }
 function toggleIntro(){ if(!S.started) return; $('intro').classList.toggle('hidden'); }
 $('begin').addEventListener('click',begin);
@@ -581,16 +577,16 @@ $('sndBtn').addEventListener('click',()=>{ initAudio(); if(AC&&AC.state==='suspe
 })();
 
 const FLAVOR=[
-  "the spires keep the tide's old music, note by note",
-  "somewhere north, a gate remembers its hinge",
-  "the aurora is the sea, still dreaming in light",
-  "your footsteps come back to you as chimes",
-  "the glass below holds every wave it ever was",
-  "walk softly — the steppe repeats what it hears",
-  "that pale moon is a kept promise",
-  "the wind reads the ridgeline like a score",
-  "every direction is north, if you keep walking",
-  "the last lighthouse grew roots of light"
+  "첨탑들이 조수의 옛 음악을 음 하나하나 간직한다",
+  "어딘가 북쪽에서 문 하나가 제 경첩을 기억한다",
+  "오로라는 바다, 아직 빛으로 꿈꾸는",
+  "당신의 발소리가 종소리가 되어 돌아온다",
+  "아래의 유리는 자신이 한때 이었던 모든 물결을 품고 있다",
+  "살금살금 걸으세요 — 초원은 들은 것을 되풀이합니다",
+  "저 창백한 달은 지켜진 약속이다",
+  "바람은 능선을 악보처럼 읽는다",
+  "계속 걸으면 모든 방향이 북쪽이다",
+  "마지막 등대는 빛의 뿌리를 내렸다"
 ];
 let flavI=0;
 setInterval(()=>{

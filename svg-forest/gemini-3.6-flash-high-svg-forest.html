@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Lumina Grove - Pure SVG 1st-Person Exploration Game</title>
+  <title>루미나 숲 - 순수 SVG 1인칭 탐험 게임</title>
   <style>
     * {
       box-sizing: border-box;
@@ -444,7 +444,7 @@
   <!-- Top-Right Info & Audio Toggle -->
   <div id="info-panel" class="hud-panel">
     <div class="hud-badge" id="fps-badge">60 FPS | POS: 0, 0</div>
-    <button class="btn-action" id="btn-audio">🔊 SOUND: OFF</button>
+    <button class="btn-action" id="btn-audio">🔊 소리: 꺼짐</button>
   </div>
 
   <!-- Center Crosshair -->
@@ -468,23 +468,23 @@
 
   <!-- Splash / Instructions Modal Overlay -->
   <div id="start-overlay">
-    <h1>Lumina Grove</h1>
-    <p>Step into an infinite synthwave bioluminescent forest. Explore ancient glowing spires, giant alien trees, and floating monoliths rendered entirely in pure SVG graphics.</p>
+    <h1>루미나 숲</h1>
+    <p>끝없는 신스웨이브 생물발광 숲으로 들어가세요. 고대의 빛나는 첨탑, 거대한 외계 나무, 떠다니는 모노리스를 순수 SVG 그래픽만으로 그려 냈습니다.</p>
     <div class="controls-grid">
       <div class="controls-item">
-        <strong>💻 Desktop Controls</strong>
-        • WASD / Arrows: Walk & Strafe<br>
-        • Click & Drag Mouse: Look Around<br>
-        • Shift: Run Speed
+        <strong>💻 데스크톱 조작</strong>
+        • WASD / 방향키: 걷기 &amp; 옆걸음<br>
+        • 마우스 클릭 &amp; 드래그: 둘러보기<br>
+        • Shift: 달리기
       </div>
       <div class="controls-item">
-        <strong>📱 Mobile Multitouch</strong>
-        • Left Joystick: Move & Strafe<br>
-        • Right Joystick: Turn & Pitch<br>
-        • Simultaneous 2-thumb control
+        <strong>📱 모바일 멀티터치</strong>
+        • 왼쪽 조이스틱: 이동 &amp; 옆걸음<br>
+        • 오른쪽 조이스틱: 회전 &amp; 기울이기<br>
+        • 두 엄지 동시 조작
       </div>
     </div>
-    <button id="btn-start">ENTER THE GROVE</button>
+    <button id="btn-start">숲으로 들어가기</button>
   </div>
 </div>
 
@@ -1108,13 +1108,13 @@
     document.getElementById('start-overlay').style.display = 'none';
     initAudio();
     audioEnabled = true;
-    btnAudio.textContent = '🔊 SOUND: ON';
+    btnAudio.textContent = '🔊 소리: 켜짐';
   });
 
   btnAudio.addEventListener('click', () => {
     if (!audioCtx) initAudio();
     audioEnabled = !audioEnabled;
-    btnAudio.textContent = audioEnabled ? '🔊 SOUND: ON' : '🔇 SOUND: OFF';
+    btnAudio.textContent = audioEnabled ? '🔊 소리: 켜짐' : '🔇 소리: 꺼짐';
     if (audioCtx) {
       if (audioEnabled) audioCtx.resume();
       else audioCtx.suspend();

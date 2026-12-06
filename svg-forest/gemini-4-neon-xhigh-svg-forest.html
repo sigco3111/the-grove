@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Aurelia Vitrea — The Singing Glasslands</title>
+  <title>아우렐리아 비트레아 — 노래하는 유리 평원</title>
   <style>
     :root {
       --bg-void: #0b0e20;
@@ -795,7 +795,7 @@
   </style>
 </head>
 <body>
-  <main id="stage" tabindex="0" aria-label="Aurelia Vitrea first-person glasslands exploration viewport">
+  <main id="stage" tabindex="0" aria-label="아우렐리아 비트레아 1인칭 유리 평원 탐험 화면">
     <svg id="world-svg" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <defs>
         <!-- Sky Twilight Palette (Eternal Vespers) -->
@@ -1389,9 +1389,9 @@
 
   <!-- Minimalist Top HUD -->
   <header class="hud-header">
-    <div class="region-badge" aria-label="Current Glasslands sector">
-      <span class="region-eyebrow">Aurelia Vitrea</span>
-      <span id="region-name" class="region-name">The Kiln Colonnade</span>
+    <div class="region-badge" aria-label="현재 유리 평원 구역">
+      <span class="region-eyebrow">아우렐리아 비트레아</span>
+      <span id="region-name" class="region-name">가마 열주</span>
       <span id="region-coords" class="region-coords">000° N · 0m, 0m</span>
     </div>
 
@@ -1403,21 +1403,21 @@
           <g id="compass-tape"></g>
         </svg>
       </div>
-      <div id="compass-beacon-hint" class="compass-beacon-hint">◇ Resonant Cairn nearby</div>
+      <div id="compass-beacon-hint" class="compass-beacon-hint">◇ 근처에 공명 돌무더기</div>
     </div>
 
-    <div class="hud-actions" role="toolbar" aria-label="Explorer tools">
-      <button type="button" id="btn-journal" class="hud-btn" aria-label="Open Field Journal">
+    <div class="hud-actions" role="toolbar" aria-label="탐험 도구">
+      <button type="button" id="btn-journal" class="hud-btn" aria-label="현장 일지 열기">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
           <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
           <path d="M9 7h7M9 11h5"/>
         </svg>
-        <span class="hud-btn-label">Journal</span>
+        <span class="hud-btn-label">일지</span>
         <span id="cairn-count" class="cairn-counter-pill">0/12</span>
       </button>
 
-      <button type="button" id="btn-sound" class="hud-btn" aria-label="Toggle ambient soundscape" aria-pressed="false">
+      <button type="button" id="btn-sound" class="hud-btn" aria-label="주변 사운드스케이프 켜기/끄기" aria-pressed="false">
         <svg id="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
           <line x1="23" y1="9" x2="17" y2="15"/>
@@ -1428,24 +1428,24 @@
           <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
           <path d="M19 5a10 10 0 0 1 0 14"/>
         </svg>
-        <span class="hud-btn-label">Sound</span>
+        <span class="hud-btn-label">소리</span>
       </button>
 
-      <button type="button" id="btn-motion" class="hud-btn" aria-label="Toggle head-bob motion" aria-pressed="true">
+      <button type="button" id="btn-motion" class="hud-btn" aria-label="머리 흔들림 모션 켜기/끄기" aria-pressed="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M2 12c2.5-4 5-4 7.5 0s5 4 7.5 0 4.5-4 5-1"/>
         </svg>
         <span class="hud-btn-label">Bob</span>
       </button>
 
-      <button type="button" id="btn-sticks" class="hud-btn" aria-label="Toggle virtual joysticks" aria-pressed="false">
+      <button type="button" id="btn-sticks" class="hud-btn" aria-label="가상 조이스틱 켜기/끄기" aria-pressed="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="8" cy="14" r="5"/>
           <circle cx="8" cy="14" r="1.8" fill="currentColor"/>
           <circle cx="17" cy="14" r="4"/>
           <circle cx="17" cy="14" r="1.4" fill="currentColor"/>
         </svg>
-        <span class="hud-btn-label">Sticks</span>
+        <span class="hud-btn-label">스틱</span>
       </button>
     </div>
   </header>
@@ -1458,14 +1458,14 @@
 
   <!-- Desktop Keybinding Hint -->
   <div id="desktop-hint" class="desktop-hint" aria-hidden="true">
-    <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> Walk &amp; Turn · Drag sky to look · <kbd>Shift</kbd> Stride
+    <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 또는 <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> 걷기 &amp; 회전 · 하늘 드래그로 둘러보기 · <kbd>교대</kbd> 성큼
   </div>
 
   <!-- Mobile Multitouch Virtual Joysticks -->
-  <div id="joystick-layer" class="joystick-layer" aria-label="Virtual touch joysticks">
+  <div id="joystick-layer" class="joystick-layer" aria-label="가상 터치 조이스틱">
     <div class="joystick-wrap">
-      <span class="joystick-label">Move</span>
-      <div id="joy-left" class="joystick-pad" role="slider" aria-label="Forward and backward movement joystick" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
+      <span class="joystick-label">이동</span>
+      <div id="joy-left" class="joystick-pad" role="slider" aria-label="앞뒤 이동 조이스틱" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
         <div class="joystick-ring-inner"></div>
         <span class="joystick-axis-hint up" aria-hidden="true">▲</span>
         <span class="joystick-axis-hint down" aria-hidden="true">▼</span>
@@ -1474,8 +1474,8 @@
     </div>
 
     <div class="joystick-wrap">
-      <span class="joystick-label">Turn</span>
-      <div id="joy-right" class="joystick-pad" role="slider" aria-label="Left and right turning joystick" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
+      <span class="joystick-label">턴</span>
+      <div id="joy-right" class="joystick-pad" role="slider" aria-label="좌우 회전 조이스틱" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
         <div class="joystick-ring-inner"></div>
         <span class="joystick-axis-hint left" aria-hidden="true">◀</span>
         <span class="joystick-axis-hint right" aria-hidden="true">▶</span>
@@ -1494,22 +1494,22 @@
         <line x1="32" y1="2" x2="32" y2="14" stroke="#ffe0a3" stroke-width="1.3"/>
         <line x1="32" y1="50" x2="32" y2="62" stroke="#ffe0a3" stroke-width="1.3"/>
       </svg>
-      <p class="intro-subtitle">Cartography of the Blown-Glass Sea</p>
-      <h1 id="intro-title">Aurelia Vitrea</h1>
+      <p class="intro-subtitle">불어 만든 유리 바다의 지도</p>
+      <h1 id="intro-title">아우렐리아 비트레아</h1>
       <p class="intro-lore">
-        Centuries ago, the Gilders of the Ninth Kiln blew cathedral spires directly from molten silica flats, tuning them to the katabatic wind. When the Great Astrolabe slipped a single tooth, the winds died and dusk froze into eternal Vespers. Wander the endless mirrored steppe, approach dormant Astrolabe Cairns, and wake their resonance.
+        수 세기 전, 아홉 번째 가마의 도금공들은 녹은 실리카 평원에서 곧바로 대성당 첨탑을 불어 올려 활강풍에 맞춰 조율했습니다. 대 아스트롤라베의 톱니 하나가 미끄러지자 바람이 죽고 황혼이 영원한 저녁 기도 시간으로 얼어붙었습니다. 끝없는 거울 초원을 거닐며 잠든 아스트롤라베 돌무더기에 다가가 그 공명을 깨우세요.
       </p>
       <div class="intro-controls">
         <div class="intro-control-box">
-          <strong>Desktop</strong>
-          WASD / Arrows to walk &amp; turn · Click &amp; drag to look around · Shift for brisk stride
+          <strong>데스크톱</strong>
+          WASD / 방향키로 걷기·회전 · 클릭 &amp; 드래그로 둘러보기 · Shift로 힘찬 걸음
         </div>
         <div class="intro-control-box">
-          <strong>Touch &amp; Mobile</strong>
-          Left stick walks forward/back · Right stick turns left/right simultaneously
+          <strong>터치 &amp; 모바일</strong>
+          왼쪽 스틱으로 앞뒤 걷기 · 오른쪽 스틱으로 좌우 회전을 동시에
         </div>
       </div>
-      <button type="button" id="btn-begin" class="btn-primary">Begin Expedition</button>
+      <button type="button" id="btn-begin" class="btn-primary">탐험 시작</button>
     </div>
   </section>
 
@@ -1517,16 +1517,16 @@
   <dialog id="journal-dialog" class="journal-dialog" closedby="any" aria-labelledby="journal-heading">
     <div class="journal-inner">
       <div class="journal-header">
-        <h2 id="journal-heading">Tuner’s Field Journal</h2>
+        <h2 id="journal-heading">조율사의 현장 일지</h2>
         <form method="dialog">
-          <button type="submit" class="journal-close-btn">Close</button>
+          <button type="submit" class="journal-close-btn">닫기</button>
         </form>
       </div>
       <div class="journal-body">
         <p class="journal-backstory">
-          Before the Stillness, the Ninth Kiln drew glass organ-spires, prism-willows, and surveying arches out of an inland silica sea. Follow the luminous turquoise diamond on your Meridian Compass to locate dormant Astrolabe Cairns across the infinite glasslands—step close to awaken their gimbals and record their tuning fragments.
+          정적 이전에 아홉 번째 가마는 내륙 실리카 바다에서 유리 오르간 첨탑, 프리즘 버드나무, 측량 아치를 끌어냈습니다. 나침반의 빛나는 청록 마름모를 따라 끝없는 유리 평원 곳곳의 잠든 아스트롤라베 돌무더기를 찾으세요. 가까이 다가가면 짐벌이 깨어나고 조율 단편이 기록됩니다.
         </p>
-        <p class="journal-section-title" id="journal-progress-label">Attuned Resonance Fragments (0 / 12)</p>
+        <p class="journal-section-title" id="journal-progress-label">조율된 공명 단편 (0 / 12)</p>
         <ol id="fragment-list" class="fragment-list"></ol>
       </div>
     </div>
@@ -1543,60 +1543,60 @@
       // =========================================================================
       const LORE_FRAGMENTS = [
         {
-          title: 'I · The Ninth Kiln',
-          text: 'We did not quarry Aurelia. When the brine-tide withdrew at dusk, the bellows drew hollow glass straight from the floor, cooling each spire to the interval of a fifth.'
+          title: 'I · 아홉 번째 가마',
+          text: '우리는 아우렐리아를 채석하지 않았다. 해 질 녘 소금물 조수가 물러가면 풀무가 바닥에서 속 빈 유리를 곧바로 끌어올려, 첨탑마다 완전 5도 음정으로 식혔다.'
         },
         {
-          title: 'II · Eternal Vespers',
-          text: 'The sun has neither risen nor fallen since the Meridian jammed. Only the ten-minute seam between coral and sapphire endures, reflected forever in the annealed salt.'
+          title: 'II · 영원한 저녁 기도',
+          text: '자오선이 걸린 뒤로 해는 뜨지도 지지도 않았다. 산호색과 사파이어색 사이 십 분의 이음매만이 어닐링된 소금에 영원히 비쳐 남는다.'
         },
         {
-          title: 'III · On Salix vitrea',
-          text: 'Even after the Gilders departed, the kiln-spores took root in the slag. Their weeping petals are spun quartz—brittle to iron, yet supple to warm thermal air.'
+          title: 'III · 살릭스 비트레아에 대하여',
+          text: '도금공들이 떠난 뒤에도 가마 포자는 슬래그에 뿌리를 내렸다. 늘어진 꽃잎은 자아낸 석영이라, 쇠에는 부서지고 따뜻한 상승기류에는 부드럽다.'
         },
         {
-          title: 'IV · The Slipped Tooth',
-          text: 'Archive Plate IV: On the forty-first equinox, the outer brass ring of the zenith astrolabe sheared by three arc-minutes. Within an hour, the great wind fell utterly mute.'
+          title: 'IV · 미끄러진 톱니',
+          text: '기록판 IV: 마흔한 번째 춘분에 천정 아스트롤라베의 바깥 황동 고리가 3각분 어긋났다. 한 시간 안에 큰 바람이 완전히 입을 다물었다.'
         },
         {
-          title: 'V · Twin Moons, Opaline & Cinder',
+          title: 'V · 쌍둥이 달, 오팔과 재',
           text: 'Opaline governs the glass-tides; Cinder holds the furnace ember. Look upward along the broken arc—their shadow still measures the hour we left behind.'
         },
         {
-          title: 'VI · Vesper Moths',
-          text: 'At first we mistook the Lanternae for stray kiln-sparks. In truth they are living lenses—wings of blown silica feeding on the violet glare of the horizon.'
+          title: 'VI · 저녁 나방',
+          text: '처음에는 랜턴나방을 길 잃은 가마 불티로 착각했다. 사실 그것들은 살아 있는 렌즈로, 지평선의 보랏빛 눈부심을 먹는 불어 만든 실리카 날개다.'
         },
         {
-          title: 'VII · The Causeway of Ears',
-          text: 'Every Cairn stands within earshot of another. Strike one bronze gimbal at dusk and the flats answer in concentric rings across forty leagues of mirror.'
+          title: 'VII · 귀의 둑길',
+          text: '모든 돌무더기는 다른 돌무더기의 귀가 닿는 곳에 있다. 해 질 녘 청동 짐벌 하나를 치면 평원이 사십 리그 거울 너머로 동심원을 그리며 답한다.'
         },
         {
-          title: 'VIII · Why No Rubble Remains',
+          title: 'VIII · 잔해가 남지 않은 이유',
           text: 'Stone crumbles into dust; blown glass remembers its tension. When an arch fails here, it sings one high, clear note and dissolves into iridescent sand.'
         },
         {
-          title: 'IX · The Salt-Brine Pools',
-          text: 'Do not mistake the pools for water. They are uncooled vitrium—half mirror, half memory—preserving the exact color of the last sky that moved.'
+          title: 'IX · 소금물 웅덩이',
+          text: '웅덩이를 물로 착각하지 마라. 식지 않은 비트리움으로, 반은 거울이고 반은 기억이며 마지막으로 움직인 하늘의 색을 그대로 간직한다.'
         },
         {
-          title: 'X · The Gilders’ Departure',
-          text: 'They packed no chests and broke no kilns. Carrying only copper tuning forks, they walked due west into the apricot haze, listening for where the wind had gone.'
+          title: 'X · 도금공들의 떠남',
+          text: '그들은 짐을 싸지도 가마를 부수지도 않았다. 구리 소리굽쇠만 들고 살구빛 안개 속으로 정서쪽으로 걸어가, 바람이 어디로 갔는지 귀 기울였다.'
         },
         {
-          title: 'XI · Harmonic Drift',
-          text: 'Walk far enough beyond the Colonnade and the pitch shifts downward a semitone. The flats are wider than any chart of the Ninth Kiln ever dared measure.'
+          title: 'XI · 조화 표류',
+          text: '열주를 멀리 넘어가면 음높이가 반음 내려간다. 평원은 아홉 번째 가마의 어떤 지도도 감히 재지 못한 만큼 넓다.'
         },
         {
-          title: 'XII · The Tuner’s Promise',
-          text: 'Twelve rings now answer one another across the glass sea. Listen closely—far beyond the shattered Meridian, a faint thermal breeze has begun to stir again.'
+          title: 'XII · 조율사의 약속',
+          text: '이제 열두 개의 고리가 유리 바다 건너로 서로 답한다. 귀 기울여 보라. 부서진 자오선 저 멀리, 희미한 열기류가 다시 일기 시작했다.'
         }
       ];
 
       const BIOMES = [
-        { name: 'The Kiln Colonnade', key: 'colonnade' },
-        { name: 'Whispering Salix Grove', key: 'grove' },
-        { name: 'The Meridian Causeway', key: 'causeway' },
-        { name: 'The Open Mirror Flats', key: 'flats' }
+        { name: '가마 열주', key: 'colonnade' },
+        { name: '속삭이는 살릭스 숲', key: 'grove' },
+        { name: '자오선 둑길', key: 'causeway' },
+        { name: '열린 거울 평원', key: 'flats' }
       ];
 
       const WORLD = {
@@ -2779,7 +2779,7 @@
           t.textContent = unlocked ? frag.title : `Fragment ${idx + 1} · Dormant`;
           const p = document.createElement('p');
           p.className = 'fragment-copy';
-          p.textContent = unlocked ? `“${frag.text}”` : 'Approach an unattuned Astrolabe Cairn along your compass to wake this harmonic record.';
+          p.textContent = unlocked ? `“${frag.text}”` : '나침반을 따라 조율되지 않은 아스트롤라베 돌무더기에 다가가 이 조화 기록을 깨우세요.';
           li.appendChild(t);
           li.appendChild(p);
           fragmentListEl.appendChild(li);
@@ -3288,7 +3288,7 @@
             compassBeaconHint.textContent = `◇ Cairn ${Math.round(nearestUnattunedInfo.dist)}m`;
             compassBeaconHint.style.opacity = '0.95';
           } else {
-            compassBeaconHint.textContent = '◇ Wander onward for distant rings';
+            compassBeaconHint.textContent = '◇ 먼 고리를 찾아 계속 걸어가세요';
             compassBeaconHint.style.opacity = '0.62';
           }
         }

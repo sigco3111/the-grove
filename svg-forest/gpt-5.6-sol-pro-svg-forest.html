@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8" />
   <meta
     name="viewport"
     content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
   />
-  <title>The Glassroot Choir</title>
+  <title>유리뿌리 합창단</title>
 
   <style>
     :root {
@@ -866,12 +866,12 @@
   <div class="touch-ui" aria-hidden="true">
     <div class="joystick left" id="moveStick">
       <div class="joystick-knob"></div>
-      <div class="joystick-label">MOVE</div>
+      <div class="joystick-label">이동</div>
     </div>
 
     <div class="joystick right" id="turnStick">
       <div class="joystick-knob"></div>
-      <div class="joystick-label">TURN</div>
+      <div class="joystick-label">회전</div>
     </div>
   </div>
 
@@ -1141,8 +1141,8 @@
         hudHelp.setAttribute("y", panelY + 80);
         hudHelp.setAttribute("font-size", smallSize);
         hudHelp.textContent = mobile
-          ? "LEFT: MOVE · RIGHT: TURN · MULTITOUCH READY"
-          : "W/S MOVE · A/D TURN · DRAG TO LOOK";
+          ? "왼쪽: 이동 · 오른쪽: 회전 · 멀티터치 지원"
+          : "W/S 이동 · A/D 회전 · 드래그로 둘러보기";
 
         reticle.setAttribute(
           "transform",

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <meta name="theme-color" content="#070719">
-  <title>Vesperglass — The Listening Wilds</title>
+  <title>베스퍼글라스 — 귀 기울이는 야생</title>
   <style>
     :root {
       color-scheme: dark;
@@ -429,7 +429,7 @@
 </head>
 <body>
   <main id="game" aria-describedby="game-instructions">
-    <p id="game-instructions" class="sr-only">Use W and S or the up and down arrow keys to walk. Use A and D or the left and right arrow keys to turn. Drag the scene with a mouse to look. On a touch screen, drag the left control to walk and the right control to turn; both controls work at the same time.</p>
+    <p id="game-instructions" class="sr-only">W와 S 또는 위아래 방향키로 걷고, A와 D 또는 좌우 방향키로 회전하세요. 마우스로 장면을 드래그해 둘러보세요. 터치 화면에서는 왼쪽 컨트롤을 드래그해 걷고 오른쪽 컨트롤로 회전하며, 둘은 동시에 작동합니다.</p>
     <svg id="game-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A first-person view into an endless alien forest of translucent bell trees, singing stone arches, helix reeds, and floating veil rays.">
       <title>Vesperglass — The Listening Wilds</title>
       <desc>Explore a procedurally generated alien twilight landscape. The entire scene is rendered with SVG.</desc>
@@ -613,21 +613,21 @@
 
     <div class="hud" aria-hidden="true">
       <div class="brand">
-        <div class="eyebrow"><span class="signal"></span> Pilgrim survey // live</div>
-        <h1>Vesperglass</h1>
+        <div class="eyebrow"><span class="signal"></span> 순례자 조사 // 실시간</div>
+        <h1>베스퍼글라스</h1>
       </div>
       <div class="readout">
         <div id="heading">N · 000°</div>
-        <div id="sector">The First Resonance</div>
+        <div id="sector">첫 번째 공명</div>
       </div>
-      <div class="guide">WASD / Arrows to walk · drag to look</div>
+      <div class="guide">WASD / 방향키로 걷기 · 드래그로 둘러보기</div>
     </div>
 
     <section id="welcome" class="welcome" aria-labelledby="welcome-title">
-      <p class="welcome-kicker">The listening wilds</p>
-      <h2 id="welcome-title">Walk where old songs became trees.</h2>
-      <p>Beyond the dusk line, bell-crowned forests remember every footstep. Follow the sound-roots, pass beneath the tuning arches, and wander for as long as the world keeps dreaming.</p>
-      <button id="enter-wilds" type="button" aria-describedby="game-instructions">Enter the resonance</button>
+      <p class="welcome-kicker">귀 기울이는 야생</p>
+      <h2 id="welcome-title">옛 노래가 나무가 된 곳을 걸으세요.</h2>
+      <p>황혼선 너머에서 종 관을 쓴 숲이 모든 발걸음을 기억합니다. 소리 뿌리를 따라가고, 조율 아치 아래를 지나고, 세상이 꿈꾸는 한 오래도록 거닐어 보세요.</p>
+      <button id="enter-wilds" type="button" aria-describedby="game-instructions">공명 속으로</button>
     </section>
 
     <div class="touch-controls" aria-hidden="true">
@@ -637,7 +637,7 @@
       </div>
       <div id="joystick-right" class="joystick right">
         <div class="joystick-knob" data-knob></div>
-        <span class="joystick-label">Turn</span>
+        <span class="joystick-label">턴</span>
       </div>
     </div>
   </main>
@@ -736,7 +736,7 @@
     };
 
     var sectorFirst = ["Hushed", "Silver", "Singing", "Glass", "Sleepless", "Low", "Pale", "Tender", "Distant", "Unwritten", "Gloaming", "Secret"];
-    var sectorLast = ["Choir", "Resonance", "Tide", "Archive", "Hollow", "Canticle", "Fold", "Orchard", "Threshold", "Memory", "Reach", "Vigil"];
+    var sectorLast = ["Choir", "Resonance", "Tide", "Archive", "Hollow", "Canticle", "Fold", "Orchard", "Threshold", "기억", "도달", "Vigil"];
 
     function clamp(value, min, max) {
       return Math.max(min, Math.min(max, value));

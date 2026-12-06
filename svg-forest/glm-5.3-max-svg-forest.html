@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04070c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Vesperfen — The Drowned Hour</title>
+<title>베스퍼펜 — 가라앉은 시간</title>
 <style>
     /* ============ shell ============ */
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -505,11 +505,11 @@
 <div id="grade"></div>
 
 <div id="hud">
-    <div id="brand"><h1>VESPERFEN</h1><p>the drowned hour</p></div>
+    <div id="brand"><h1>VESPERFEN</h1><p>가라앉은 시간</p></div>
     <div id="stats">
-        <span class="stat"><b id="stRoses">0</b> roses lit</span>
-        <span class="stat"><b id="stDist">0</b> fathoms</span>
-        <button id="mute" aria-label="toggle sound">
+        <span class="stat"><b id="stRoses">0</b> 밝힌 장미창</span>
+        <span class="stat"><b id="stDist">0</b> 길(fathom)</span>
+        <button id="mute" aria-label="소리 켜기/끄기">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M11 5 L6 9 H3 v6 h3 l5 4 Z" fill="currentColor" stroke="none"/>
                 <path class="wave" d="M15.5 8.5 a5 5 0 0 1 0 7"/>
@@ -522,26 +522,21 @@
 <div id="hint"></div>
 <div id="toast"></div>
 
-<div class="stick" id="stL" aria-hidden="true"><div class="ring"></div><div class="knob"></div><span class="slab">walk</span></div>
-<div class="stick" id="stR" aria-hidden="true"><div class="ring"></div><div class="knob"></div><span class="slab">look</span></div>
+<div class="stick" id="stL" aria-hidden="true"><div class="ring"></div><div class="knob"></div><span class="slab">걷기</span></div>
+<div class="stick" id="stR" aria-hidden="true"><div class="ring"></div><div class="knob"></div><span class="slab">둘러보기</span></div>
 
 <div id="overlay">
     <div id="card">
-        <p class="eyebrow">the hour-before-dawn, without end</p>
+        <p class="eyebrow">끝없는 동트기 직전의 시간</p>
         <h2>VESPERFEN</h2>
         <div class="rule"></div>
-        <p class="lore">When the tide-clock of the world struck its final hour, the lantern-city of
-        Marrowlight chose drowning over darkness — stone by stone it stepped beneath the
-        mirror-water, taking its thousand lights along. The fen has kept that hour ever since.
-        You are the Warden of Small Lights, last of your order. The reeds still hum where the
-        city's music settled into them, and the drowned chapels hold their rose-windows dark,
-        waiting for a keeper's touch.</p>
-        <p class="charge">Walk the shallows. Relight what you can. The fen remembers.</p>
-        <div class="ctr" id="ctrDesk"><b>W A S D</b> or <b>arrows</b> — walk &amp; turn &nbsp;·&nbsp; <b>Q E</b> — sidestep &nbsp;·&nbsp; <b>drag</b> — look &nbsp;·&nbsp; <b>M</b> — sound</div>
-        <div class="ctr" id="ctrTouch"><b>left stick</b> — walk &nbsp;·&nbsp; <b>right stick</b> — look</div>
-        <button id="begin">Step into the water</button>
+        <p class="lore">세계의 조석 시계가 마지막 시각을 쳤을 때, 등불의 도시 마로라이트는 어둠 대신 익사를 택했습니다. 돌 하나하나 거울 같은 물 아래로 내려가며 천 개의 등불을 함께 데려갔습니다. 이후 늪은 그 시간을 지켜 왔습니다. 당신은 작은 불빛의 감시자, 교단의 마지막 사람입니다. 도시의 음악이 스며든 갈대는 여전히 웅웅거리고, 가라앉은 예배당은 지킴이의 손길을 기다리며 장미창을 어둡게 품고 있습니다.</p>
+        <p class="charge">얕은 물을 걸으세요. 밝힐 수 있는 것을 다시 밝히세요. 늪은 기억합니다.</p>
+        <div class="ctr" id="ctrDesk"><b>W A S D</b> 또는 <b>방향키</b> — 걷기·회전 · <b>Q E</b> — 옆걸음 · <b>드래그</b> — 둘러보기 · <b>M</b> — 소리</div>
+        <div class="ctr" id="ctrTouch"><b>왼쪽 스틱</b> — 걷기 · <b>오른쪽 스틱</b> — 둘러보기</div>
+        <button id="begin">물속으로 들어가기</button>
         <p id="noteWalk"></p>
-        <p class="foot">a pure-svg vignette · no canvas, no images · headphones recommended</p>
+        <p class="foot">순수 SVG 소품 · 캔버스 없음, 이미지 없음 · 헤드폰 권장</p>
     </div>
 </div>
 
@@ -574,12 +569,12 @@ var TYPES = {
 };
 var MAXO = [52, 72, 96], FLYN = [10, 14, 20], GLN = [22, 32, 46];
 var TOASTS = [
-    'A rose remembers its light.',
-    'Somewhere below, a window answers.',
-    'The water carries your name onward.',
-    'The drowned sing a little louder.',
-    'Far off, the fen takes heart.',
-    'The hour leans closer to dawn.'
+    '장미 한 송이가 제 빛을 기억합니다.',
+    '저 아래 어딘가에서 창 하나가 답합니다.',
+    '물이 당신의 이름을 멀리 실어 갑니다.',
+    '가라앉은 이들의 노래가 조금 더 커집니다.',
+    '멀리서 늪이 용기를 냅니다.',
+    '시간이 새벽 쪽으로 기울어 옵니다.'
 ];
 
 /* ============================ dom ============================ */
@@ -1192,8 +1187,8 @@ beginBtn.addEventListener('click', function () {
     Audio.init();
     Audio.resume();
     hintEl.textContent = document.body.classList.contains('touch')
-        ? 'left stick — walk · right stick — look'
-        : 'w a s d — walk · drag — look';
+        ? '왼쪽 스틱 — 걷기 · 오른쪽 스틱 — 둘러보기'
+        : 'w a s d — 걷기 · 드래그 — 둘러보기';
     hintEl.classList.add('show');
     setTimeout(function () { hintEl.classList.remove('show'); }, 9000);
     save();

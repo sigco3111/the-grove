@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#09091a">
-  <title>The Unsung Atlas</title>
+  <title>노래되지 않은 아틀라스</title>
   <style>
     :root {
       color-scheme: dark;
@@ -422,7 +422,7 @@
   </style>
 </head>
 <body>
-  <main id="game" aria-label="The Unsung Atlas exploration game">
+  <main id="game" aria-label="노래 없는 아틀라스 탐험 게임">
     <svg id="world" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" preserveAspectRatio="none" tabindex="0" role="img" aria-label="An endless twilight plain of singing monuments, glass plants, and wandering creatures">
       <defs>
         <linearGradient id="skyGradient" x1="0" y1="0" x2="0" y2="1">
@@ -589,49 +589,49 @@
       </g>
     </svg>
 
-    <section id="hud" aria-label="Exploration status">
+    <section id="hud" aria-label="탐험 상태">
       <div class="topbar">
         <div class="identity">
-          <span class="eyebrow">The Unsung Atlas</span>
-          <span id="region" class="region">The First Unremembering</span>
+          <span class="eyebrow">노래되지 않은 아틀라스</span>
+          <span id="region" class="region">첫 번째 잊음</span>
         </div>
         <div class="stats">
           <div class="stat">
-            <span class="stat-label">Echoes</span>
+            <span class="stat-label">메아리</span>
             <span id="echoes" class="stat-value">00</span>
           </div>
           <div class="stat">
-            <span class="stat-label">Wandered</span>
+            <span class="stat-label">거닌 거리</span>
             <span id="distance" class="stat-value">0 m</span>
           </div>
         </div>
       </div>
       <div id="toast" role="status" aria-live="polite">
-        <span id="toast-title">An echo remembered</span>
+        <span id="toast-title">기억된 메아리</span>
         <span id="toast-text"></span>
       </div>
-      <div id="hint">W/S walk · A/D turn · drag to look · approach a choir needle</div>
+      <div id="hint">W/S 걷기 · A/D 회전 · 드래그로 둘러보기 · 합창 바늘에 다가가세요</div>
     </section>
 
-    <section id="joysticks" aria-label="Touch controls">
-      <div id="left-stick" class="stick stick-left" role="application" aria-label="Movement joystick">
-        <span class="stick-label">WALK</span>
+    <section id="joysticks" aria-label="터치 조작">
+      <div id="left-stick" class="stick stick-left" role="application" aria-label="이동 조이스틱">
+        <span class="stick-label">걷기</span>
         <div class="knob"></div>
       </div>
-      <div id="right-stick" class="stick stick-right" role="application" aria-label="Turning joystick">
-        <span class="stick-label">TURN</span>
+      <div id="right-stick" class="stick stick-right" role="application" aria-label="회전 조이스틱">
+        <span class="stick-label">회전</span>
         <div class="knob"></div>
       </div>
     </section>
 
-    <section id="intro" aria-label="Welcome to The Unsung Atlas">
+    <section id="intro" aria-label="노래 없는 아틀라스에 오신 것을 환영합니다">
       <div class="intro-panel">
-        <span class="eyebrow">A field recording from the last second</span>
-        <h1>The Unsung<br>Atlas</h1>
-        <span class="subtitle">Every horizon is an unlived life</span>
-        <p class="lore">At the end of time, the Clockmakers refused the final bell. They unspooled the last second into an endless plain, where every life left unlived took root as song, glass, and beast. You are the last Remembrancer. Walk into the unwritten. Wake what the ending forgot.</p>
-        <p class="controls-copy">Desktop: W/S or ↑/↓ to walk, A/D or ←/→ to turn, drag to look.<br>Touch: left thumb to walk, right thumb to turn — both at once.</p>
-        <button id="enter" type="button">Step into the unwritten</button>
+        <span class="eyebrow">마지막 일 초의 현장 녹음</span>
+        <h1>노래 없는<br>아틀라스</h1>
+        <span class="subtitle">모든 지평선은 살지 못한 삶입니다</span>
+        <p class="lore">시간의 끝에서 시계공들은 마지막 종을 거부했습니다. 그들은 마지막 일 초를 끝없는 평원으로 풀어냈고, 그곳에서 살지 못한 모든 삶이 노래와 유리와 짐승으로 뿌리내렸습니다. 당신은 마지막 기억자입니다. 쓰이지 않은 곳으로 걸어 들어가세요. 끝이 잊은 것을 깨우세요.</p>
+        <p class="controls-copy">데스크톱: W/S 또는 ↑/↓로 걷기, A/D 또는 ←/→로 회전, 드래그로 둘러보기.<br>터치: 왼쪽 엄지로 걷기, 오른쪽 엄지로 회전 — 동시에.</p>
+        <button id="enter" type="button">쓰이지 않은 곳으로 들어서기</button>
       </div>
     </section>
   </main>
@@ -737,24 +737,24 @@
 
       if (isTouch) {
         document.body.classList.add('touch');
-        hintEl.textContent = 'Left thumb to walk · right thumb to turn · approach a choir needle';
+        hintEl.textContent = '왼쪽 엄지로 걷기 · 오른쪽 엄지로 회전 · 합창 바늘에 다가가세요';
       }
 
       const LORE = [
-        'Someone, somewhere, still remembers the sea.',
-        'This life would have planted a garden on a Tuesday.',
-        'A laugh without a mouth is waiting inside the stone.',
-        'The final bell was never silent. We simply stopped listening.',
-        'A morrowback carries dawn on its shell, though dawn has never come.',
-        'The Atlas does not grow ahead of you. It remembers you forward.',
-        'Here is the echo of a hand that almost held yours.',
-        'Even an ending can be persuaded to become a door.',
-        'The Clockmakers hid forever in the space between two footsteps.'
+        '어디선가 누군가는 아직 바다를 기억합니다.',
+        '이 삶은 화요일에 정원을 가꿨을 것이다.',
+        '입 없는 웃음이 돌 속에서 기다리고 있다.',
+        '마지막 종은 한 번도 조용하지 않았다. 우리가 듣기를 멈췄을 뿐.',
+        '내일등 거북은 등딱지에 새벽을 지고 다니지만, 새벽은 한 번도 오지 않았다.',
+        '아틀라스는 당신 앞에서 자라지 않는다. 당신을 앞으로 기억한다.',
+        '여기 당신의 손을 거의 잡을 뻔한 손의 메아리가 있다.',
+        '끝조차 설득하면 문이 될 수 있다.',
+        '시계공들은 두 발걸음 사이의 틈에 영원히 숨었다.'
       ];
 
       const REGION_WORDS = [
         ['Copper', 'Velvet', 'Silent', 'Hollow', 'Amber', 'Lucid', 'Pale', 'Sleepless', 'Mauve', 'Tender', 'Glass', 'Wayward'],
-        ['Hush', 'Reach', 'Expanse', 'Choir', 'Meridian', 'Drift', 'Orchard', 'Vesper', 'Margin', 'Interval', 'Garden', 'Reverie']
+        ['Hush', '도달', 'Expanse', 'Choir', 'Meridian', 'Drift', 'Orchard', '베스퍼', 'Margin', 'Interval', 'Garden', 'Reverie']
       ];
 
       // Ambient SVG elements are created once and only their attributes change.
@@ -843,7 +843,7 @@
       function getRegion() {
         const sectorX = Math.floor(player.x / 90);
         const sectorZ = Math.floor(player.z / 90);
-        if (sectorX === 0 && sectorZ === 0) return 'The First Unremembering';
+        if (sectorX === 0 && sectorZ === 0) return '첫 번째 잊음';
         const seed = hash2(sectorX, sectorZ, 4815);
         const first = REGION_WORDS[0][seed % REGION_WORDS[0].length];
         const second = REGION_WORDS[1][(seed >>> 8) % REGION_WORDS[1].length];

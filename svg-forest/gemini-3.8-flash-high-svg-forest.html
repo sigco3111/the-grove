@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>CHRONOSTRATA: The Petrified Orrery — Pure SVG Exploration</title>
+  <title>크로노스트라타: 화석이 된 천체의 — 순수 SVG 탐험</title>
   <style>
     /* -------------------------------------------------------------
        CHRONOSTRATA: THE PETRIFIED ORRERY
@@ -828,8 +828,8 @@
     <!-- Top Bar -->
     <div class="hud-top">
       <div class="title-badge">
-        <span class="title-text">Chronostrata</span>
-        <span class="subtitle-text">The Petrified Orrery of Kyros-V</span>
+        <span class="title-text">크로노스트라타</span>
+        <span class="subtitle-text">키로스-V의 화석 천체의</span>
       </div>
 
       <!-- Astrolabe Compass -->
@@ -844,25 +844,25 @@
 
       <!-- Action Buttons -->
       <div class="hud-controls">
-        <button class="hud-btn" id="btn-audio" title="Toggle Sound [M]" aria-label="Toggle Sound">🔊</button>
-        <button class="hud-btn" id="btn-info" title="Expedition Archives [H]" aria-label="Expedition Info">📜</button>
+        <button class="hud-btn" id="btn-audio" title="소리 켜기/끄기 [M]" aria-label="소리 켜기/끄기">🔊</button>
+        <button class="hud-btn" id="btn-info" title="탐험 기록 [H]" aria-label="탐험 정보">📜</button>
       </div>
     </div>
 
     <!-- Discovery Banner -->
     <div id="discovery-banner">
-      <div class="disc-title" id="disc-title">ANCIENT RELIC SYNCHRONIZED</div>
-      <div class="disc-desc" id="disc-desc">Star-Chart Coordinates Recorded to Expedition Archive</div>
+      <div class="disc-title" id="disc-title">고대 유물 동기화됨</div>
+      <div class="disc-desc" id="disc-desc">성도 좌표가 탐험 기록에 저장되었습니다</div>
     </div>
 
     <!-- Bottom Telemetry Bar -->
     <div style="display: flex; justify-content: space-between; align-items: flex-end; width: 100%;">
       <div class="telemetry-pill" id="telemetry-display">
-        COORD: <span id="coord-readout">X: 0.0 | Z: 0.0</span>
-        DISCOVERIES: <span id="relic-readout">0 / 8</span>
+        좌표: <span id="coord-readout">X: 0.0 | Z: 0.0</span>
+        발견: <span id="relic-readout">0 / 8</span>
       </div>
       <div class="desktop-hint">
-        WASD / Arrows to Walk · Drag Mouse to Look · [H] Archives
+        WASD / 방향키로 걷기 · 마우스 드래그로 둘러보기 · [H] 기록
       </div>
     </div>
   </div>
@@ -873,7 +873,7 @@
     <div class="joystick-zone" id="zone-left">
       <div class="joystick-base" id="base-left">
         <div class="joystick-thumb" id="thumb-left"></div>
-        <span class="joystick-label">Move</span>
+        <span class="joystick-label">이동</span>
       </div>
     </div>
 
@@ -881,7 +881,7 @@
     <div class="joystick-zone" id="zone-right">
       <div class="joystick-base" id="base-right">
         <div class="joystick-thumb" id="thumb-right"></div>
-        <span class="joystick-label">Look</span>
+        <span class="joystick-label">둘러보기</span>
       </div>
     </div>
   </div>
@@ -889,37 +889,37 @@
   <!-- Expedition Lore & Controls Modal -->
   <div class="modal-backdrop" id="modal-archives">
     <div class="modal-card">
-      <h2>Expedition Archives: Kyros-V</h2>
+      <h2>탐험 기록: 키로스-V</h2>
       <div class="lore-quote">
-        "When the primordial ammonia tide retreated, it left not barren sand, but the frozen clockwork of an ancient stellar order. The orreries still seek alignments long forgotten by mortal stars."
+        "태곳적 암모니아 조수가 물러갔을 때, 남은 것은 불모의 모래가 아니라 고대 항성 질서의 얼어붙은 시계태엽이었다. 천체의는 필멸의 별들이 오래전에 잊은 정렬을 여전히 찾고 있다."
       </div>
       <p>
-        You are a Chrono-Cartographer traversing the petrified seabed of the <strong>Chronostrata</strong>. Giant brass astrolabes, crystalline resonance spires, bioluminescent phosphor lotuses, and clockwork seraphs stand silent beneath fractured celestial rings.
+        당신은 화석이 된 해저를 가로지르는 시간 지도 제작자입니다. <strong>크로노스트라타</strong>. 거대한 황동 아스트롤라베, 수정 공명 첨탑, 생물발광 인광 연꽃, 태엽 세라프가 갈라진 천상의 고리 아래 고요히 서 있습니다.
       </p>
       <p>
-        Wander infinitely in any direction. Discover all <strong>8 Ancient Astrolabe Altars</strong> hidden across the terrain to attune the planetary clockwork.
+        어느 방향으로든 끝없이 거닐어 보세요. 지형 곳곳에 숨은 <strong>고대 아스트롤라베 제단 8개</strong> 를 모두 찾아 행성의 태엽을 조율하세요.
       </p>
 
       <div class="control-grid">
         <div class="control-item">
-          <strong>Desktop Walking</strong>
-          <span>[W][A][S][D] or Arrow Keys</span>
+          <strong>데스크톱 걷기</strong>
+          <span>[W][A][S][D] 또는 방향키</span>
         </div>
         <div class="control-item">
-          <strong>Desktop Looking</strong>
-          <span>Click &amp; Drag or Click Viewport</span>
+          <strong>데스크톱 둘러보기</strong>
+          <span>클릭 &amp; 드래그 또는 화면 클릭</span>
         </div>
         <div class="control-item">
-          <strong>Mobile Dual Joysticks</strong>
-          <span>Left: Walk &amp; Strafe<br>Right: 360° Turn &amp; Pitch</span>
+          <strong>모바일 듀얼 조이스틱</strong>
+          <span>왼쪽: 걷기 &amp; 옆걸음<br>오른쪽: 360° 회전 &amp; 기울이기</span>
         </div>
         <div class="control-item">
-          <strong>Audio &amp; Toggle</strong>
-          <span>[M] Mute Sound · [H] Close Log</span>
+          <strong>오디오 &amp; 전환</strong>
+          <span>[M] 소리 끄기 · [H] 기록 닫기</span>
         </div>
       </div>
 
-      <button class="close-btn" id="btn-close-modal">RESUME EXPEDITION</button>
+      <button class="close-btn" id="btn-close-modal">탐험 재개</button>
     </div>
   </div>
 </div>
@@ -1042,14 +1042,14 @@
 
   // Pre-generate 8 landmark relic coordinates across the world
   const RELIC_COORDS = [
-    { id: 1, x: 22, z: 38, name: "Orrery of the Ascendant Node", desc: "First planetary gimbal aligned with the dawn star." },
-    { id: 2, x: -45, z: 62, name: "Spire of Harmonic Resonance", desc: "Acoustic frequency tuned to the petrified sea basin." },
-    { id: 3, x: 80, z: -35, name: "Cradle of the Phosphor Brood", desc: "Bioluminescent nursery dormant for nine millennia." },
-    { id: 4, x: -75, z: -85, name: "Seraph Gate of the Solstice", desc: "Mechanical sentinels stand at attention in the dust." },
-    { id: 5, x: 130, z: 95, name: "Chronometer of the Void Tide", desc: "Brass escapement counting celestial precession." },
-    { id: 6, x: -120, z: 140, name: "Altar of the Fractured Ring", desc: "Calculates the orbital decay of Kyros Minor." },
-    { id: 7, x: 40, z: -160, name: "Obelisk of the Zenith Prism", desc: "Faceted quartz catching the amber moon's eclipse." },
-    { id: 8, x: -160, z: -40, name: "Vault of the Master Astrolabe", desc: "The central nexus of the Petrified Orrery." }
+    { id: 1, x: 22, z: 38, name: "상승 교점의 천체의", desc: "새벽별에 맞춰진 첫 번째 행성 짐벌." },
+    { id: 2, x: -45, z: 62, name: "조화 공명의 첨탑", desc: "화석이 된 바다 분지에 맞춰 조율된 음향 주파수." },
+    { id: 3, x: 80, z: -35, name: "인광 부화장", desc: "구천 년 동안 잠든 생물발광 육아실." },
+    { id: 4, x: -75, z: -85, name: "하지의 세라프 문", desc: "기계 보초들이 먼지 속에서 차렷 자세로 서 있습니다." },
+    { id: 5, x: 130, z: 95, name: "공허 조수의 크로노미터", desc: "천체의 세차 운동을 세는 황동 탈진기." },
+    { id: 6, x: -120, z: 140, name: "갈라진 고리의 제단", desc: "키로스 미노르의 궤도 붕괴를 계산합니다." },
+    { id: 7, x: 40, z: -160, name: "천정 프리즘의 오벨리스크", desc: "호박색 달의 식(蝕)을 담아내는 깎인 석영." },
+    { id: 8, x: -160, z: -40, name: "마스터 아스트롤라베의 금고", desc: "화석 천체의의 중심 결절점." }
   ];
 
   // -------------------------------------------------------------

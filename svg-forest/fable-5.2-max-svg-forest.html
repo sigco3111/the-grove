@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>LOW NOON · shade is water here</title>
+<title>한낮 · 이곳의 그늘은 물</title>
 <meta name="description" content="A first-person walk across a salt plain where every shadow is a pool of the old sea. Drawn entirely in SVG.">
 <meta name="theme-color" content="#0a1230">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a1230'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23f6efe6' stroke-width='2.4'/%3E%3Cpath d='M7.2 19a9 9 0 0 0 17.6 0Z' fill='%2335c0b4'/%3E%3Ccircle cx='16' cy='12.5' r='3' fill='%23ffd26a'/%3E%3C/svg%3E">
@@ -207,13 +207,13 @@ body.intro #sticks { opacity: 0; pointer-events: none; }
     </div>
   </div>
 </div>
-<button id="help" type="button" aria-label="About this place and how to move">?</button>
+<button id="help" type="button" aria-label="이곳과 이동 방법에 대하여">?</button>
 <div id="toast" role="status" aria-live="polite"></div>
-<div id="paused" aria-hidden="true">Paused · click to walk on</div>
+<div id="paused" aria-hidden="true">일시정지 · 클릭하면 계속 걷습니다</div>
 
 <div id="sticks" aria-hidden="true">
-  <div class="stick" id="stickL"><div class="ring"></div><div class="knob"></div><span>walk</span></div>
-  <div class="stick" id="stickR"><div class="ring"></div><div class="knob"></div><span>turn</span></div>
+  <div class="stick" id="stickL"><div class="ring"></div><div class="knob"></div><span>걷기</span></div>
+  <div class="stick" id="stickR"><div class="ring"></div><div class="knob"></div><span>돌기</span></div>
 </div>
 
 <div id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
@@ -227,13 +227,13 @@ body.intro #sticks { opacity: 0; pointer-events: none; }
       <circle cx="356" cy="45" r="11" fill="#ffd26a"/>
       <path d="M408 52A27 27 0 0 0 460 52Z" fill="#35c0b4"/>
     </svg>
-    <p class="tag">Shade is water here.</p>
-    <p>The sea that died on this plain left its salt and waited. Then someone raised a stone to count the hours, and the sea came up into its shadow: a hand deep at noon, a canal by evening, an ocean by night.</p>
-    <p>The dial-keepers are gone, and you have a pair of their stilts. Walk with the shade. Where a lily opens under it, stand close. That is how an hour is kept.</p>
-    <button id="begin" type="button">Walk in</button>
-    <p class="keys for-mouse"><b>W S</b> or <b>↑ ↓</b> walk · <b>A D</b> or <b>← →</b> turn · drag to look · <b>Shift</b> hurry</p>
-    <p class="keys for-touch">Left stick walks · right stick turns · drag the sky to look</p>
-    <button id="forget" type="button" hidden>Let the kept hours go</button>
+    <p class="tag">이곳의 그늘은 물입니다.</p>
+    <p>이 평원에서 죽은 바다는 소금을 남기고 기다렸습니다. 그러다 누군가 시간을 세려고 돌을 세웠고, 바다가 그 그림자 속으로 올라왔습니다. 한낮에는 손 깊이, 저녁에는 운하, 밤에는 대양이 되었습니다.</p>
+    <p>해시계지기들은 떠났고 당신에게는 그들의 죽마 한 쌍이 있습니다. 그늘과 함께 걸으세요. 그 아래 백합이 피면 가까이 서세요. 그렇게 한 시간이 지켜집니다.</p>
+    <button id="begin" type="button">걸어 들어가기</button>
+    <p class="keys for-mouse"><b>W S</b> 또는 <b>↑ ↓</b> 걷기 · <b>A D</b> 또는 <b>← →</b> 회전 · 드래그로 둘러보기 · <b>교대</b> 서두르기</p>
+    <p class="keys for-touch">왼쪽 스틱 걷기 · 오른쪽 스틱 회전 · 하늘을 드래그해 둘러보기</p>
+    <button id="forget" type="button" hidden>지킨 시간을 놓아주기</button>
   </div>
 </div>
 
@@ -1396,18 +1396,18 @@ function readInput() {
 /* ---- The walker, the hours, and the small amount of interface ---- */
 
 const HOURS = [
-  ['I', 'Kindling', 'The sun finds the salt. The sea, caught out, runs for the stones.'],
-  ['II', 'Long Water', 'Morning canals reach to the edge of the world. We sailed them once, in boats no wider than a shadow.'],
-  ['III', 'The Herons’ Hour', 'They walk as the shade walks. We never taught them that. They taught us.'],
-  ['IV', 'Shortening', 'The canals draw in. Count your fish. They are counting you.'],
-  ['V', 'The Narrow Hour', 'A keeper carries a parasol at this hour, and a little sea goes with her.'],
-  ['VI', 'The Gathering', 'Every pool crowds in close to its stone. Even a sea can be shy.'],
-  ['VII', 'Low Noon', 'The sun climbs no higher than this. The sea draws in to a hand of water and holds its breath.'],
-  ['VIII', 'The Turning', 'The shade has crossed to the east side. The tide has changed its mind.'],
-  ['IX', 'Lengthening', 'We raised ten thousand gnomons so the sea would have room to stretch.'],
-  ['X', 'Gold Water', 'At this hour we lit no lamps. The canals carried the light themselves.'],
-  ['XI', 'The Great Shade', 'We built one stone too tall. Its shadow reached the horizon and did not come back at noon.'],
-  ['XII', 'Evenfall', 'On the last evening the Order walked into the long shade and went down with the tide.']
+  ['I', '불붙임', '해가 소금을 찾아냅니다. 허를 찔린 바다가 돌들 쪽으로 달아납니다.'],
+  ['II', '긴 물', '아침의 운하가 세상 끝까지 뻗습니다. 우리는 한때 그림자보다 좁은 배로 그곳을 항해했습니다.'],
+  ['III', '왜가리의 시간', '그들은 그늘이 걷는 대로 걷습니다. 우리가 가르친 게 아닙니다. 그들이 우리에게 가르쳐 주었습니다.'],
+  ['IV', '짧아짐', '운하가 줄어듭니다. 물고기를 세어 보세요. 그들도 당신을 세고 있습니다.'],
+  ['V', '좁은 시간', '이 시간에는 지킴이가 양산을 들고 다니고, 작은 바다가 그녀와 함께 갑니다.'],
+  ['VI', '모임', '모든 웅덩이가 제 돌 가까이로 모여듭니다. 바다도 수줍을 수 있습니다.'],
+  ['VII', '낮은 한낮', '해는 이보다 높이 오르지 않습니다. 바다는 한 뼘 물로 줄어들어 숨을 죽입니다.'],
+  ['VIII', '돌아섬', '그늘이 동쪽으로 건너갔습니다. 밀물이 마음을 바꾸었습니다.'],
+  ['IX', '길어짐', '바다가 기지개 켤 자리를 마련하려고 우리는 해시계 바늘 만 개를 세웠습니다.'],
+  ['X', '금빛 물', '이 시간에는 등을 켜지 않았습니다. 운하가 스스로 빛을 날랐습니다.'],
+  ['XI', '대(大) 그늘', '우리는 돌 하나를 너무 높이 세웠습니다. 그 그림자는 지평선에 닿았고 한낮에도 돌아오지 않았습니다.'],
+  ['XII', '해질녘', '마지막 저녁에 교단은 긴 그늘 속으로 걸어 들어가 밀물과 함께 가라앉았습니다.']
 ];
 const QL = [
   { drawR: 100, smallR: 22, crackR: 0, koiR: 16, reflR: 0, nightKoi: 22, glint: 0, shadeR: 80 },
@@ -1452,9 +1452,9 @@ function hudHour() {
   if (!night) { const t = Math.PI * (1 - h / 12), x = r1(13 * Math.cos(t)), y = r1(3 - 13 * Math.sin(t)); setA(ray, 'd', 'M0 3L' + x + ' ' + y); setA(dot, 'cx', x); setA(dot, 'cy', y); }
   if (ENV.hour !== G.lastHour) {
     G.lastHour = ENV.hour;
-    $('hourName').textContent = night ? 'The Deep' : HOURS[ENV.hour][0] + ' · ' + HOURS[ENV.hour][1];
+    $('hourName').textContent = night ? '심연' : HOURS[ENV.hour][0] + ' · ' + HOURS[ENV.hour][1];
     syncPips();
-    if (night && G.started && !G.sawNight) { G.sawNight = true; toast('The Deep', G.deepOn ? 'Tonight the tide does not stop at the horizon.' : 'All shade now. All sea.', 6); }
+    if (night && G.started && !G.sawNight) { G.sawNight = true; toast('심연', G.deepOn ? '오늘 밤 밀물은 지평선에서 멈추지 않습니다.' : '이제 온통 그늘. 온통 바다.', 6); }
   }
 }
 function keep(k, bx, bz) {
@@ -1462,7 +1462,7 @@ function keep(k, bx, bz) {
   G.kept[k] = true; G.nKept++; saveKept(); syncPips();
   if (bx !== undefined) for (let i = 0; i < 4; i++) RINGS.push({ x: bx, z: bz, t: G.time + i * .28 });
   toast(HOURS[k][0] + ' · ' + HOURS[k][1] + ' · kept ' + G.nKept + ' of 12', HOURS[k][2], 8);
-  if (G.nKept === 12) { G.deepOn = true; G.sawNight = false; toast('Twelve hours kept', 'Tonight the tide will not stop at the horizon.', 9); }
+  if (G.nKept === 12) { G.deepOn = true; G.sawNight = false; toast('열두 시간을 지켰습니다', '오늘 밤 밀물은 지평선에서 멈추지 않을 것입니다.', 9); }
 }
 
 function update(dt) {
@@ -1507,7 +1507,7 @@ function update(dt) {
   hudHour();
   if (G.started && G.hintAt > 0 && G.time > G.hintAt) {
     G.hintAt = 0;
-    if (G.nKept === 0) toast('How an hour is kept', ENV.hour >= 0 ? 'A dial stands where the gold light rises. Walk to the lily that has opened.' : 'Wait for the sun. The dials wake with it, and a gold light stands on the open lily.', 9);
+    if (G.nKept === 0) toast('한 시간을 지키는 법', ENV.hour >= 0 ? '금빛이 떠오르는 곳에 해시계가 서 있습니다. 피어난 백합으로 걸어가세요.' : '해를 기다리세요. 해시계는 해와 함께 깨어나고, 피어난 백합 위에 금빛이 섭니다.', 9);
   }
 }
 
@@ -1597,7 +1597,7 @@ function begin() {
 }
 function showIntro() {
   G.started = false; document.body.classList.add('intro'); $('intro').classList.remove('off'); $('intro').removeAttribute('aria-hidden'); $('intro').inert = false;
-  $('begin').textContent = 'Walk on'; $('forget').hidden = G.nKept === 0; $('begin').focus({ preventScroll: true });
+  $('begin').textContent = '계속 걷기'; $('forget').hidden = G.nKept === 0; $('begin').focus({ preventScroll: true });
 }
 
 (function boot() {

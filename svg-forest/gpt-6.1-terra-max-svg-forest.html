@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#101626">
 <link rel="icon" href="data:,">
-<title>The Dead Letter Sky</title>
+<title>죽은 편지의 하늘</title>
 <style>
   :root{color-scheme:dark;--ink:#111a29;--paper:#f5e7ca;--gold:#f1c27d;--muted:#aeb5b7}
   *{box-sizing:border-box}
@@ -130,28 +130,28 @@
 </svg>
 <div class="shade"></div>
 <div class="hud">
-  <div class="masthead"><svg class="sigil" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#e9ba88"/><path d="M8 20H32 M20 8V32 M11 11L29 29 M29 11L11 29" fill="none" stroke="#e9ba88" opacity=".7"/><circle cx="20" cy="20" r="4" fill="#f4d6a8"/></svg><div class="brand">Dead Letter Sky<small>THE NIGHT POST · NO. 01</small></div></div>
+  <div class="masthead"><svg class="sigil" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#e9ba88"/><path d="M8 20H32 M20 8V32 M11 11L29 29 M29 11L11 29" fill="none" stroke="#e9ba88" opacity=".7"/><circle cx="20" cy="20" r="4" fill="#f4d6a8"/></svg><div class="brand">배달 불능 편지의 하늘<small>밤의 우편 · 제1호</small></div></div>
   <div class="compass"><b>✦</b><span id="bearing">N · 000°</span></div>
-  <div class="top-right"><div class="stat">Fragments<strong id="count">00</strong></div><button class="guide-button" id="openGuide" aria-label="Open field guide">i</button></div>
+  <div class="top-right"><div class="stat">단편<strong id="count">00</strong></div><button class="guide-button" id="openGuide" aria-label="도감 열기">i</button></div>
   <svg class="crosshair" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1V5 M8 11V15 M1 8H5 M11 8H15" stroke="#f5e2c2" fill="none"/></svg>
-  <div id="notice" role="status" aria-live="polite"><div class="label">A letter found · <span id="letterNumber">01</span></div><p id="letterText"></p></div>
-  <div class="bottom-left"><strong>The unaddressed country</strong><span id="distance">0000</span> paces from the beginning</div>
-  <div class="bottom-right"><span>W / S</span> walk &nbsp; <span>A / D</span> turn<br><span>DRAG</span> look around</div>
+  <div id="notice" role="status" aria-live="polite"><div class="label">발견한 편지 · <span id="letterNumber">01</span></div><p id="letterText"></p></div>
+  <div class="bottom-left"><strong>주소 없는 나라</strong><span id="distance">0000</span> 시작에서 떨어진 걸음</div>
+  <div class="bottom-right"><span>W / S</span> 걷기 <span>A / D</span> 돌기<br><span>드래그</span> 둘러보기</div>
 </div>
-<div class="sticks" aria-label="Touch controls">
-  <div class="stick left" id="walkStick" aria-label="Walk joystick"><div class="knob"></div><span class="stick-label">WALK</span></div>
-  <div class="stick right" id="turnStick" aria-label="Turn joystick"><div class="knob"></div><span class="stick-label">TURN</span></div>
+<div class="sticks" aria-label="터치 조작">
+  <div class="stick left" id="walkStick" aria-label="걷기 조이스틱"><div class="knob"></div><span class="stick-label">걷기</span></div>
+  <div class="stick right" id="turnStick" aria-label="회전 조이스틱"><div class="knob"></div><span class="stick-label">회전</span></div>
 </div>
 <section class="intro" id="intro" aria-labelledby="title">
   <div class="card">
-    <div class="eyebrow">A field guide to the unaddressed country</div>
-    <h1 id="title">The Dead<br><em>Letter Sky</em></h1>
+    <div class="eyebrow">주소 없는 나라 안내서</div>
+    <h1 id="title">배달 불능<br><em>편지의 하늘</em></h1>
     <div class="rule">✦</div>
-    <p class="story">When the constellations lost their names, their letters fell out of the sky. The Night Post built towers to keep them safe, but the postmasters have long since gone.</p>
-    <p class="story">You are the last keeper. Wander the quiet flats, follow the paper moths, and walk close to a glowing post tower to read what the stars left behind. There is no end to the road.</p>
-    <button class="enter" id="begin">Enter the night <span aria-hidden="true">→</span></button>
-    <p class="help desktop-help">W / S or ↑ / ↓ to walk &nbsp;·&nbsp; A / D or ← / → to turn<br>Click and drag to look around</p>
-    <p class="help mobile-help">Use both circles together: left to walk, right to turn.</p>
+    <p class="story">별자리가 이름을 잃었을 때 그 글자들이 하늘에서 떨어졌습니다. 밤의 우편은 그것을 지키려 탑을 세웠지만, 우체국장들은 오래전에 떠났습니다.</p>
+    <p class="story">당신은 마지막 지킴이입니다. 고요한 평원을 거닐고, 종이 나방을 따라가고, 빛나는 우편탑 가까이 걸어가 별들이 남기고 간 것을 읽으세요. 길에는 끝이 없습니다.</p>
+    <button class="enter" id="begin">밤으로 들어가기 <span aria-hidden="true">→</span></button>
+    <p class="help desktop-help">W / S 또는 ↑ / ↓로 걷기 · A / D 또는 ← / →로 회전<br>클릭하고 드래그해서 둘러보기</p>
+    <p class="help mobile-help">두 원을 함께 쓰세요. 왼쪽은 걷기, 오른쪽은 회전.</p>
   </div>
 </section>
 <script>
@@ -164,14 +164,14 @@
   const countEl=document.getElementById('count'), distanceEl=document.getElementById('distance'), bearingEl=document.getElementById('bearing');
   const notice=document.getElementById('notice'), letterText=document.getElementById('letterText'), letterNumber=document.getElementById('letterNumber');
   const letters=[
-    'To the sea: I remember the way you made a moon out of every wave.',
-    'Dear little hours, please tell the dawn I was never in a hurry.',
-    'To whoever finds this: even a vanished light has somewhere to go.',
-    'The map was wrong. The way home was the kindness we left behind.',
-    'I kept a place for you between the last star and the first bird.',
-    'If you cannot read the sky, let the sky read you for a while.',
-    'Every letter is a small boat, and the night is wider than we knew.',
-    'Tell the dark it was beautiful, and tell the morning not to wait.'
+    '바다에게: 네가 모든 파도로 달을 만들던 방식을 기억해.',
+    '사랑스러운 시간들아, 새벽에게 내가 서두른 적 없다고 전해 주렴.',
+    '이걸 찾은 사람에게: 사라진 빛에게도 갈 곳은 있어.',
+    '지도는 틀렸다. 집으로 가는 길은 우리가 두고 온 친절이었다.',
+    '마지막 별과 첫 새 사이에 너를 위한 자리를 남겨 두었어.',
+    '하늘을 읽을 수 없다면, 잠시 하늘이 너를 읽게 두렴.',
+    '편지 한 장 한 장이 작은 배이고, 밤은 우리가 알던 것보다 넓다.',
+    '어둠에게 아름다웠다고 전하고, 아침에게 기다리지 말라고 전해 줘.'
   ];
   const types=['postTower','signalReeds','paperMoth','sealStone'];
   const SIZE=52, RANGE=3, VIEW=170, FOCAL=610, HORIZON=420, EYE=2.15, MAX_SPRITES=120;
@@ -287,7 +287,7 @@
   const stopDrag=e=>{if(e.pointerId===dragPointer)dragPointer=null;};scene.addEventListener('pointerup',stopDrag);scene.addEventListener('pointercancel',stopDrag);scene.addEventListener('lostpointercapture',stopDrag);
   document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});document.addEventListener('gesturechange',e=>e.preventDefault(),{passive:false});
   document.addEventListener('touchmove',e=>{if(!e.target.closest('.card'))e.preventDefault();},{passive:false});
-  function openGuide(){state.playing=false;resetInput();intro.hidden=false;document.body.classList.remove('playing');begin.textContent='Return to the night →';begin.focus();}
+  function openGuide(){state.playing=false;resetInput();intro.hidden=false;document.body.classList.remove('playing');begin.textContent='밤으로 돌아가기 →';begin.focus();}
   document.getElementById('openGuide').addEventListener('click',openGuide);
   begin.addEventListener('click',()=>{intro.hidden=true;state.playing=true;document.body.classList.add('playing');resetInput();scene.focus();});
   function frame(now){

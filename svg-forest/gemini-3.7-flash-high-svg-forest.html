@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Aetheria: Bioluminescent Astral Forest (Pure SVG 3D Engine)</title>
+  <title>아에테리아: 생물발광 별빛 숲 (순수 SVG 3D 엔진)</title>
   <style>
     :root {
       --bg-space: #030712;
@@ -663,13 +663,13 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
           </svg>
-          Aetheria Realm
+          아에테리아 영역
         </div>
-        <div class="biome-tag" id="biome-label">The Luminous Glade</div>
+        <div class="biome-tag" id="biome-label">빛나는 숲 공터</div>
         <div class="telemetry-row">
           <div>X: <span class="telemetry-val" id="pos-x">0.0</span></div>
           <div>Z: <span class="telemetry-val" id="pos-z">0.0</span></div>
-          <div>RELICS: <span class="telemetry-val" id="relic-count">0 / 8</span></div>
+          <div>유물: <span class="telemetry-val" id="relic-count">0 / 8</span></div>
         </div>
       </div>
 
@@ -686,19 +686,19 @@
 
       <!-- Action Buttons -->
       <div class="hud-actions">
-        <button class="hud-btn" id="btn-audio" title="Toggle Ambient Audio Synth">
+        <button class="hud-btn" id="btn-audio" title="주변 오디오 신스 켜기/끄기">
           <svg id="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
             <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
           </svg>
         </button>
-        <button class="hud-btn" id="btn-journal" title="Discovery Journal">
+        <button class="hud-btn" id="btn-journal" title="발견 일지">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
             <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
           </svg>
         </button>
-        <button class="hud-btn" id="btn-help" title="Controls Guide">
+        <button class="hud-btn" id="btn-help" title="조작 안내">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="10"></circle>
             <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
@@ -721,22 +721,22 @@
 
     <!-- Discovery Popup Toast -->
     <div id="discovery-toast">
-      <div class="toast-title" id="toast-title">Ancient Relic Discovered</div>
-      <div class="toast-body" id="toast-desc">You resonated with the Solstice Monolith. Its ancient song weaves into the astral aether.</div>
+      <div class="toast-title" id="toast-title">고대 유물 발견</div>
+      <div class="toast-body" id="toast-desc">하지의 모노리스와 공명했습니다. 그 고대의 노래가 별빛 에테르 속으로 엮여 들어갑니다.</div>
     </div>
 
     <!-- Mobile Virtual Joysticks Overlay -->
     <div class="joystick-zone" id="joy-move-zone">
       <div class="joystick-base" id="joy-move-base">
         <div class="joystick-knob" id="joy-move-knob"></div>
-        <div class="joystick-label">Move</div>
+        <div class="joystick-label">이동</div>
       </div>
     </div>
 
     <div class="joystick-zone" id="joy-look-zone">
       <div class="joystick-base" id="joy-look-base">
         <div class="joystick-knob" id="joy-look-knob"></div>
-        <div class="joystick-label">Look</div>
+        <div class="joystick-label">둘러보기</div>
       </div>
     </div>
   </div>
@@ -745,30 +745,30 @@
   <div class="modal-overlay" id="help-modal">
     <div class="modal-box">
       <div class="modal-header">
-        <div class="modal-title">Aetheria Exploration Guide</div>
+        <div class="modal-title">아에테리아 탐험 안내</div>
         <button class="close-btn" id="close-help">&times;</button>
       </div>
       <p style="font-size: 13px; color: #94a3b8; line-height: 1.5;">
-        Step into an infinite procedural astral forest rendered in 100% pure SVG. Explore the glowing spires, ancient resonance relics, and bioluminescent flora.
+        100% 순수 SVG로 그려진 끝없는 절차적 별빛 숲으로 들어가세요. 빛나는 첨탑, 고대 공명 유물, 생물발광 식물을 탐험하세요.
       </p>
       <div class="guide-grid">
         <div class="guide-col">
-          <h4>Desktop Controls</h4>
-          <div class="guide-item"><span class="key-badge">W</span> / <span class="key-badge">↑</span> Move Forward</div>
-          <div class="guide-item"><span class="key-badge">S</span> / <span class="key-badge">↓</span> Move Backward</div>
-          <div class="guide-item"><span class="key-badge">A</span> / <span class="key-badge">D</span> Strafe Left / Right</div>
-          <div class="guide-item"><span class="key-badge">Q</span> / <span class="key-badge">E</span> Turn Left / Right</div>
-          <div class="guide-item"><span class="key-badge">Shift</span> Astral Sprint</div>
-          <div class="guide-item"><span class="key-badge">Mouse</span> Click & Drag to Look</div>
+          <h4>데스크톱 조작</h4>
+          <div class="guide-item"><span class="key-badge">W</span> / <span class="key-badge">↑</span> 앞으로 이동</div>
+          <div class="guide-item"><span class="key-badge">S</span> / <span class="key-badge">↓</span> 뒤로 이동</div>
+          <div class="guide-item"><span class="key-badge">A</span> / <span class="key-badge">D</span> 좌/우 옆걸음</div>
+          <div class="guide-item"><span class="key-badge">Q</span> / <span class="key-badge">E</span> 좌/우 회전</div>
+          <div class="guide-item"><span class="key-badge">교대</span> 별빛 질주</div>
+          <div class="guide-item"><span class="key-badge">마우스</span> 클릭 &amp; 드래그로 둘러보기</div>
         </div>
         <div class="guide-col">
-          <h4>Mobile Controls</h4>
-          <div class="guide-item">🕹️ <strong>Left Joystick:</strong> Walk & Strafe</div>
-          <div class="guide-item">👁️ <strong>Right Joystick:</strong> Turn & Pitch</div>
-          <div class="guide-item">✨ <strong>Multitouch:</strong> Walk and look simultaneously!</div>
+          <h4>모바일 조작</h4>
+          <div class="guide-item">🕹️ <strong>왼쪽 조이스틱:</strong> 걷기 &amp; 옆걸음</div>
+          <div class="guide-item">👁️ <strong>오른쪽 조이스틱:</strong> 회전 &amp; 기울이기</div>
+          <div class="guide-item">✨ <strong>멀티터치:</strong> 걸으면서 동시에 둘러보세요!</div>
         </div>
       </div>
-      <button class="start-btn" id="btn-start-exploring">Begin Exploration</button>
+      <button class="start-btn" id="btn-start-exploring">탐험 시작</button>
     </div>
   </div>
 
@@ -776,16 +776,16 @@
   <div class="modal-overlay" id="journal-modal">
     <div class="modal-box">
       <div class="modal-header">
-        <div class="modal-title">Astral Journal & Relics</div>
+        <div class="modal-title">별빛 일지 &amp; 유물</div>
         <button class="close-btn" id="close-journal">&times;</button>
       </div>
       <p style="font-size: 12px; color: #94a3b8; margin-bottom: 10px;">
-        Discover resonating ancient crystals hidden across the endless sectors of Aetheria.
+        아에테리아의 끝없는 구역에 숨은 공명하는 고대 수정을 찾아보세요.
       </p>
       <div class="journal-list" id="journal-list">
         <!-- Injected via JS -->
       </div>
-      <button class="start-btn" id="btn-close-journal-btn">Return to World</button>
+      <button class="start-btn" id="btn-close-journal-btn">세계로 돌아가기</button>
     </div>
   </div>
 
@@ -811,14 +811,14 @@
     };
 
     const RELIC_LORE = [
-      { id: 1, title: "The Beacon of Aethelgard", desc: "A primordial spire vibrating with harmonic frequencies that sustain the celestial canopy." },
-      { id: 2, title: "Lumina Spore Blossom", desc: "A luminous seed said to have fallen from the rings of the eclipse moon during the First Conjunction." },
-      { id: 3, title: "Prism of the Astral Tide", desc: "Refracts ambient starlight into solid crystalline tendrils that snake through the soil." },
-      { id: 4, title: "Echoing Obelisk of Chronos", desc: "Resonates with whispers of forgotten travelers who crossed the infinite forest." },
-      { id: 5, title: "Heart of the Abyssal Flora", desc: "Pulsates with pure emerald chlorophyll energy, nourishing the giant willows." },
-      { id: 6, title: "Celestial Meridian Stone", desc: "Aligns the local magnetic grid with the twin rings of the astral void." },
-      { id: 7, title: "Vesper Sprite Matrix", desc: "A nexus where wandering aetherial mantas gather to bask in starlight resonance." },
-      { id: 8, title: "Crown of Aetheria", desc: "The supreme harmonizer that unites all eight resonant nodes of the endless expanse." }
+      { id: 1, title: "아에텔가르드의 등대", desc: "천상의 덮개를 지탱하는 조화 진동수로 떨리는 태곳적 첨탑." },
+      { id: 2, title: "루미나 포자 꽃", desc: "첫 번째 합(合) 때 월식 달의 고리에서 떨어졌다고 전해지는 빛나는 씨앗." },
+      { id: 3, title: "별빛 조수의 프리즘", desc: "주변 별빛을 땅속으로 뱀처럼 뻗는 단단한 수정 덩굴로 굴절시킵니다." },
+      { id: 4, title: "크로노스의 메아리 오벨리스크", desc: "끝없는 숲을 건넌 잊힌 여행자들의 속삭임과 공명합니다." },
+      { id: 5, title: "심연 식물의 심장", desc: "순수한 에메랄드빛 엽록소 에너지로 맥동하며 거대한 버드나무를 먹입니다." },
+      { id: 6, title: "천상의 자오선 석", desc: "지역 자기장 격자를 별빛 공허의 쌍둥이 고리에 맞춥니다." },
+      { id: 7, title: "베스퍼 스프라이트 매트릭스", desc: "떠도는 에테르 가오리들이 별빛 공명 속에서 몸을 쬐려고 모이는 결절점." },
+      { id: 8, title: "아에테리아의 왕관", desc: "끝없는 광야의 공명 노드 여덟 개를 모두 하나로 묶는 최고의 조율자." }
     ];
 
     const STATE = {
@@ -1185,12 +1185,12 @@
     function getBiomeName(x, z) {
       const bIdx = Math.floor((Math.sin(x * 0.015) + Math.cos(z * 0.015) + 2) * 1.5) % 4;
       const biomes = [
-        "The Luminous Glade",
-        "Astral Prism Spires",
-        "Ethereal Abyssal Vale",
-        "Nebula Crystal Expanse"
+        "빛나는 숲 공터",
+        "별빛 프리즘 첨탑",
+        "어렴풋한 심연 골짜기",
+        "성운 수정 광야"
       ];
-      return biomes[Math.abs(bIdx)] || "The Aether Void";
+      return biomes[Math.abs(bIdx)] || "에테르 공허";
     }
 
     // --- SVG Entity Renderer Builders ---
@@ -1611,7 +1611,7 @@
       STATE.discoveredRelics.add(relicId);
       relicCountLabel.textContent = `${STATE.discoveredRelics.size} / ${RELIC_LORE.length}`;
 
-      const lore = RELIC_LORE.find(r => r.id === relicId) || { title: `Astral Relic #${relicId}`, desc: "An ancient harmonic resonance awakens." };
+      const lore = RELIC_LORE.find(r => r.id === relicId) || { title: `Astral Relic #${relicId}`, desc: "고대의 조화 공명이 깨어납니다." };
       showDiscoveryToast(lore.title, lore.desc);
       audio.playRelicChime();
       buildJournalList();
@@ -1634,8 +1634,8 @@
         const found = STATE.discoveredRelics.has(r.id);
         return `
           <div class="journal-item ${found ? 'found' : ''}">
-            <h5>${found ? '✨ ' + r.title : '🔒 Undiscovered Relic #' + r.id}</h5>
-            <p>${found ? r.desc : 'Search the glowing crystal spires across the endless forest sectors to awaken this relic.'}</p>
+            <h5>${found ? '✨ ' + r.title : '🔒 미발견 유물 #' + r.id}</h5>
+            <p>${found ? r.desc : '끝없는 숲 구역의 빛나는 수정 첨탑을 찾아 이 유물을 깨우세요.'}</p>
           </div>
         `;
       }).join('');

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#080d21">
-  <title>Auralis Drift — SVG Exploration</title>
+  <title>아우랄리스 드리프트 — SVG 탐험</title>
   <style>
     :root {
       color-scheme: dark;
@@ -331,7 +331,7 @@
   </style>
 </head>
 <body>
-  <main id="game" aria-label="Auralis Drift first-person exploration game">
+  <main id="game" aria-label="아우랄리스 드리프트 1인칭 탐험 게임">
     <svg id="scene" viewBox="0 0 1000 650" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A drifting alien wind garden viewed in first person">
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
@@ -500,14 +500,14 @@
       </g>
     </svg>
 
-    <section class="hud" aria-label="Explorer readout">
+    <section class="hud" aria-label="탐험가 계기판">
       <div class="masthead">
-        <p class="eyebrow">Wind garden expedition</p>
-        <h1>Auralis Drift</h1>
-        <div class="readout"><b id="compass">North by glass</b><span class="dot">✦</span><span id="distance">0.0 spans traveled</span></div>
+        <p class="eyebrow">바람 정원 탐험</p>
+        <h1>아우랄리스 드리프트</h1>
+        <div class="readout"><b id="compass">유리 북쪽</b><span class="dot">✦</span><span id="distance">0.0 경간 이동</span></div>
       </div>
-      <div class="world-note" id="world-note">Listen for the distant wind harps</div>
-      <div class="hint" id="hint">WASD / arrows to drift · drag the view to look around</div>
+      <div class="world-note" id="world-note">먼 바람 하프 소리에 귀 기울이세요</div>
+      <div class="hint" id="hint">WASD / 방향키로 떠다니기 · 화면을 드래그해 둘러보기</div>
     </section>
 
     <div class="joystick-wrap joystick-wrap--left" aria-hidden="true">
@@ -519,17 +519,17 @@
 
     <section class="intro" id="intro" aria-labelledby="intro-title">
       <div class="intro-mark" aria-hidden="true">✦ ◌ ✦</div>
-      <h2 id="intro-title">Follow the singing wind.</h2>
-      <p>Walk through an endless garden grown from glass sand. Each horizon is seeded with living sails, flowering whistles, and gentle raylings.</p>
-      <div class="control-grid" aria-label="Controls">
-        <span><b>Desktop</b><br>W/S or ↑/↓ to move</span>
-        <span><b>Desktop</b><br>A/D or ←/→ to turn</span>
-        <span><b>Mouse</b><br>Click-drag to look</span>
-        <span><b>Touch</b><br>Use both joysticks together</span>
+      <h2 id="intro-title">노래하는 바람을 따라가세요.</h2>
+      <p>유리 모래로 자란 끝없는 정원을 걸으세요. 지평선마다 살아 있는 돛, 꽃피는 휘파람, 부드러운 가오리가 뿌려져 있습니다.</p>
+      <div class="control-grid" aria-label="조작">
+        <span><b>데스크톱</b><br>W/S 또는 ↑/↓로 이동</span>
+        <span><b>데스크톱</b><br>A/D 또는 ←/→로 회전</span>
+        <span><b>마우스</b><br>클릭 드래그로 둘러보기</span>
+        <span><b>터치</b><br>두 조이스틱을 함께 사용하세요</span>
       </div>
-      <button id="begin" type="button">Enter the drift</button>
+      <button id="begin" type="button">표류 속으로</button>
     </section>
-    <p class="sr-only" id="screen-status" aria-live="polite">Auralis Drift is ready.</p>
+    <p class="sr-only" id="screen-status" aria-live="polite">아우랄리스 드리프트가 준비되었습니다.</p>
   </main>
 
   <script>
@@ -753,7 +753,7 @@
       }
 
       function headingName() {
-        const directions = ["North by glass", "Northeast wake", "Eastward bloom", "Southeast wake", "South by glass", "Southwest wake", "Westward bloom", "Northwest wake"];
+        const directions = ["유리 북쪽", "북동 항적", "동쪽 개화", "남동 항적", "유리 남쪽", "남서 항적", "서쪽 개화", "북서 항적"];
         const normalized = (player.yaw % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
         return directions[Math.round(normalized / (Math.PI / 4)) % 8];
       }
@@ -801,7 +801,7 @@
         if (!began) {
           began = true;
           intro.classList.add("is-hidden");
-          status.textContent = "You have entered Auralis Drift. Walk with the controls or drag to look.";
+          status.textContent = "아우랄리스 드리프트에 들어왔습니다. 조작으로 걷거나 드래그해서 둘러보세요.";
         }
         lastHintTime = performance.now();
         hint.classList.remove("is-dim");

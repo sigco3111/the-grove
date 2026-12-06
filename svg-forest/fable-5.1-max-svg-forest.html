@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#161c38">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Knotside — the wrong side of the world</title>
+<title>매듭의 뒷면 — 세계의 잘못된 쪽</title>
 <style>
   :root {
     --linen: #e8d9bd; --linen-dim: rgba(232, 217, 189, 0.62);
@@ -255,28 +255,26 @@
 </svg>
 
 <div id="hud" aria-hidden="true">
-  <div class="mark">Knotside<small>the wrong side of the world</small></div>
-  <div id="rows">row 0 · N</div>
+  <div class="mark">매듭의 뒷면<small>세계의 잘못된 쪽</small></div>
+  <div id="rows">행 0 · 북</div>
 </div>
-<button id="help" type="button" aria-label="Show the introduction and controls">?</button>
+<button id="help" type="button" aria-label="소개와 조작법 보기">?</button>
 <div id="cap" role="status" aria-live="polite"><span id="capText"></span></div>
 
-<div id="stickL" class="stick" aria-label="Walk joystick"><div class="lbl">walk</div><div class="knob"></div></div>
-<div id="stickR" class="stick" aria-label="Turn joystick"><div class="lbl">turn</div><div class="knob"></div></div>
+<div id="stickL" class="stick" aria-label="걷기 조이스틱"><div class="lbl">걷기</div><div class="knob"></div></div>
+<div id="stickR" class="stick" aria-label="회전 조이스틱"><div class="lbl">돌기</div><div class="knob"></div></div>
 
 <div id="title">
   <div class="card">
-    <p class="eyebrow">A first-person walk · pure SVG</p>
+    <p class="eyebrow">1인칭 산책 · 순수 SVG</p>
     <h1>KNOTSIDE</h1>
-    <p class="sub">the wrong side of the world</p>
-    <p class="lore">The world is a tapestry. The Weaver finished the picture, set down her shuttle and slept — and the Loom kept going.
-      No one has ever seen the front. Everything that lives, lives back here on the <em>Knotside</em>, among the knots, the loose ends
-      and the colours carried between the figures. You are a Mender. <em>You cannot see the picture. You can keep it from coming apart.</em></p>
+    <p class="sub">세계의 잘못된 쪽</p>
+    <p class="lore">세계는 태피스트리입니다. 직조공은 그림을 완성하고 북을 내려놓고 잠들었지만, 베틀은 계속 돌아갔습니다. 아무도 앞면을 본 적이 없습니다. 살아 있는 모든 것은 이 뒷면에서 살아갑니다. <em>매듭의 뒷면</em>, 매듭과 풀린 끝과 형상들 사이를 오가는 색실들 사이에서. 당신은 수선공입니다. <em>그림은 볼 수 없습니다. 그것이 풀리지 않게 지킬 수는 있습니다.</em></p>
     <p class="controls">
-      <span class="mouse-only"><b>W A S D</b> or arrow keys to walk and turn · <b>Q E</b> sidestep · <b>Shift</b> to hurry<br>click and drag the view to look around</span>
-      <span class="touch-only"><b>Left stick</b> walks · <b>right stick</b> turns · use both at once<br>drag anywhere else to look around</span>
+      <span class="mouse-only"><b>W A S D</b> 또는 방향키로 걷고 회전 · <b>Q E</b> 옆걸음 · <b>교대</b> 서두르기<br>클릭하고 드래그해서 주위를 둘러보세요</span>
+      <span class="touch-only"><b>왼쪽 스틱</b> 걷기 · <b>오른쪽 스틱</b> 회전 · 둘을 동시에 쓸 수 있습니다<br>다른 곳을 드래그하면 둘러볼 수 있습니다</span>
     </p>
-    <button id="start" type="button">Step out onto the cloth</button>
+    <button id="start" type="button">천 위로 나서기</button>
     <div class="thread-rule"></div>
   </div>
 </div>
@@ -1040,36 +1038,36 @@ document.addEventListener('wheel', e => { if (e.ctrlKey) e.preventDefault(); }, 
 const carve = t => `<span class="carve">${t}</span>`;
 const TEXT = {
   needle: [
-    carve('We cannot see the picture. We can keep it from coming apart.'),
-    carve('Every knot is a kindness to someone on the other side.'),
-    carve('The shuttle does not stop for sleepers.'),
-    carve('Tie off. Move on. The row is long.'),
-    carve('She left the needle standing so we would know she meant to come back.'),
-    carve('A loose end is not a mistake. It is a promise.'),
+    carve('우리는 그림을 볼 수 없습니다. 그것이 풀리지 않게 지킬 수는 있습니다.'),
+    carve('모든 매듭은 반대편 누군가에게 베푸는 친절입니다.'),
+    carve('북은 잠든 자를 위해 멈추지 않습니다.'),
+    carve('매듭을 지으세요. 앞으로 가세요. 줄은 깁니다.'),
+    carve('그녀는 돌아올 생각이었다는 걸 우리가 알도록 바늘을 꽂아 두고 떠났습니다.'),
+    carve('풀린 끝은 실수가 아닙니다. 약속입니다.'),
   ],
   stitch: [
-    'A dropped stitch. Light from the Fair Face comes up through it — <em>a colour with no dye.</em> Menders do not mend these.',
-    'Through the hole you can almost see what you look like from the front. <em>Don’t look for long.</em>',
-    'The old Menders say a dropped stitch is where the Weaver blinked.',
+    '떨어진 올. 앞면에서 빛이 그곳으로 올라옵니다 — <em>염료 없는 색.</em> 수선공은 이런 것을 깁지 않습니다.',
+    '구멍을 통해 앞에서 본 자신의 모습이 어렴풋이 보입니다. <em>오래 보지 마세요.</em>',
+    '늙은 수선공들은 떨어진 올이 직조공이 눈을 깜박인 곳이라고 말합니다.',
   ],
   cairn: [
-    'A Mender’s cairn: spent spools stacked at the end of a day’s mending. <em>The lamp is left burning for whoever comes next.</em>',
-    'Someone mended here before you. The spools are still warm.',
+    '수선공의 돌무더기: 하루의 수선이 끝날 때 쌓아 올린 다 쓴 실패들. <em>다음에 올 사람을 위해 등불을 켜 둡니다.</em>',
+    '당신 전에 누군가 여기를 수선했습니다. 실패가 아직 따뜻합니다.',
   ],
   knot: [
-    'A knot-hill. <em>Whatever this is, on the Fair Face it is beautiful.</em>',
+    '매듭 언덕. <em>이것이 무엇이든, 앞면에서는 아름답습니다.</em>',
     'Menders climb these to look for the horizon. There isn’t one; the cloth is wider than looking.',
   ],
   spindle: [
-    'Spindle trees. The Ravelwife planted her spindles where she set colour aside. <em>The dye still holds.</em>',
-    'A grove of spindles. Each one is a colour she meant to use again.',
+    '방추나무. 라벨와이프는 색을 따로 둔 곳에 방추를 심었습니다. <em>염료는 아직 남아 있습니다.</em>',
+    '방추 숲. 하나하나가 그녀가 다시 쓰려던 색입니다.',
   ],
   hang: [
-    'A hanging end — a thread the Weaver left and never cut. <em>Follow it up and you never reach the top.</em>',
-    'Loose ends come down out of the sky here. Menders knot them to the ground so the picture does not pull.',
+    '매달린 끝 — 직조공이 자르지 않고 남겨 둔 실. <em>따라 올라가도 끝에 닿지 않습니다.</em>',
+    '이곳에서는 풀린 끝이 하늘에서 내려옵니다. 수선공들은 그림이 당기지 않도록 그것을 땅에 묶어 둡니다.',
   ],
-  wren: ['Shuttlewrens. Each one trails a single thread; <em>a flock stitches the air over anything it loves.</em>'],
-  beetle: ['A bobbin beetle unspooling its line. It will walk until it runs out, then wind it all back and start over.'],
+  wren: ['북굴뚝새. 한 마리마다 실 한 올을 끌고 다닙니다. <em>무리는 사랑하는 것 위의 허공을 꿰맵니다.</em>'],
+  beetle: ['실을 풀어 가는 실패 딱정벌레. 실이 다할 때까지 걷다가, 모두 감아 놓고 다시 시작합니다.'],
 };
 const RANGE = { needle: 7.5, stitch: 4.2, cairn: 5.5, knot: 9.5, spindle: 6.5, hang: 4.5, wren: 12, beetle: 4.5 };
 const capEl = $('cap'), capText = $('capText');
@@ -1108,7 +1106,7 @@ const titleEl = $('title');
 function start() {
   if (started) return;
   started = true; document.body.classList.add('started'); titleEl.classList.add('hide');
-  capCool = 9; setTimeout(() => { if (started) showCap('You are a Mender. <em>The cloth goes on ahead of you; it always has.</em>', 6); }, 1600);
+  capCool = 9; setTimeout(() => { if (started) showCap('당신은 수선공입니다. <em>천은 당신 앞에서 계속 이어집니다. 늘 그래 왔습니다.</em>', 6); }, 1600);
 }
 function pause() { started = false; document.body.classList.remove('started'); titleEl.classList.remove('hide'); }
 $('start').addEventListener('click', start);

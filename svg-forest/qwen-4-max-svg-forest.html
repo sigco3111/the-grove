@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -264,11 +264,11 @@
     <div class="topbar">
       <div class="brand"><h1>SALTWAKE</h1><p>an atlas of the drowned sky</p></div>
       <div class="top-actions">
-        <button class="iconbtn" id="soundBtn" aria-label="Toggle sound">
-          <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path id="soundWaves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span id="soundLabel">Sound on</span>
+        <button class="iconbtn" id="soundBtn" aria-label="소리 전환">
+          <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path id="soundWaves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span id="soundLabel">소리 켜짐</span>
         </button>
-        <button class="iconbtn" id="journalBtn" aria-label="Field notes">
-          <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Notes</span>
+        <button class="iconbtn" id="journalBtn" aria-label="현장 노트">
+          <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>메모</span>
         </button>
         <button class="iconbtn" id="helpBtn" aria-label="Help">
           <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>Help</span>
@@ -284,7 +284,7 @@
     </svg></div>
     <div class="objective"><div class="k">Tidekeeper's task</div><div class="v" id="objText">Attune the tide organs</div><div class="c" id="objCount">First verse · 0 / 8 echoes</div></div>
     <svg class="reticle" viewbox="0 0 22 22"><circle cx="11" cy="11" r="2" fill="none" stroke="#e9f7ee" stroke-width="1"/><path d="M11,1 V5 M11,17 V21 M1,11 H5 M17,11 H21" stroke="#e9f7ee" stroke-width="1" opacity=".6"/></svg>
-    <div class="hint"><b>W S</b> walk &nbsp;·&nbsp; <b>A D</b> turn &nbsp;·&nbsp; <b>drag</b> look<br><b>Shift</b> stride &nbsp;·&nbsp; <b>E</b> attune &nbsp;·&nbsp; <b>J</b> notes &nbsp;·&nbsp; <b>M</b> sound</div>
+    <div class="hint"><b>W S</b> 걷기 · <b>A D</b> 회전 · <b>드래그</b> 둘러보기<br><b>교대</b> stride &nbsp;·&nbsp; <b>E</b> attune &nbsp;·&nbsp; <b>J</b> notes &nbsp;·&nbsp; <b>M</b> 소리</div>
     <div class="coords" id="coords">X 0 · Z 0<br>the wake is endless</div>
     <div id="intro">
       <div class="eyebrow">Field log · entry zero</div>
@@ -295,30 +295,30 @@
     <button id="prompt"><span class="key">E</span><span id="promptText">Attune tide organ</span></button>
     <div id="toast"><div class="t" id="toastTitle"></div><div class="s" id="toastSub"></div></div>
 
-    <div class="stick" id="stickL" aria-label="Walk joystick">
+    <div class="stick" id="stickL" aria-label="걷기 조이스틱">
       <svg class="base" viewbox="0 0 132 132"><circle cx="66" cy="66" r="62" fill="rgba(8,28,36,.45)" stroke="rgba(233,247,238,.28)"/><circle cx="66" cy="66" r="44" fill="none" stroke="rgba(127,227,210,.25)" stroke-dasharray="3 6"/><path d="M66,14 L72,24 L60,24 Z M66,118 L72,108 L60,108 Z" fill="rgba(243,223,176,.7)"/></svg>
       <div class="knob"><svg viewbox="0 0 54 54"><circle cx="27" cy="27" r="25" fill="rgba(127,227,210,.28)" stroke="#7fe3d2" stroke-width="1.5"/><circle cx="27" cy="27" r="8" fill="rgba(233,247,238,.7)"/></svg></div>
-      <div class="label">Walk</div>
+      <div class="label">걷기</div>
     </div>
     <div class="stick" id="stickR" aria-label="Look joystick">
       <svg class="base" viewbox="0 0 132 132"><circle cx="66" cy="66" r="62" fill="rgba(8,28,36,.45)" stroke="rgba(233,247,238,.28)"/><circle cx="66" cy="66" r="44" fill="none" stroke="rgba(255,191,105,.25)" stroke-dasharray="3 6"/><path d="M14,66 L24,60 L24,72 Z M118,66 L108,60 L108,72 Z" fill="rgba(243,223,176,.7)"/></svg>
       <div class="knob"><svg viewbox="0 0 54 54"><circle cx="27" cy="27" r="25" fill="rgba(255,191,105,.25)" stroke="#ffbf69" stroke-width="1.5"/><circle cx="27" cy="27" r="8" fill="rgba(233,247,238,.7)"/></svg></div>
-      <div class="label">Look</div>
+      <div class="label">둘러보기</div>
     </div>
 
     <div class="scrim" id="scrim"></div>
-    <aside class="drawer" id="journal" aria-label="Field notes">
-      <header><div><h2>Field Notes</h2><p id="journalStat">0 echoes gathered</p></div><button class="iconbtn" id="closeJournal" aria-label="Close">✕</button></header>
+    <aside class="drawer" id="journal" aria-label="현장 노트">
+      <header><div><h2>Field Notes</h2><p id="journalStat">0 echoes gathered</p></div><button class="iconbtn" id="closeJournal" aria-label="닫기">✕</button></header>
       <div class="body"><p class="lore">The ocean rose into the sky in a single night, carrying its salt-light upward. What remains is the wake: a seabed that still dreams in tides. Brass organs stand where currents once met. When struck by a walking hand, they return one echo of the drowned world.</p><div id="entries"></div></div>
-      <footer><span class="stat" id="journalFoot">Verse I · 0 / 8</span><button class="ghostbtn" id="resetBtn">Begin again</button></footer>
+      <footer><span class="stat" id="journalFoot">Verse I · 0 / 8</span><button class="ghostbtn" id="resetBtn">다시 시작</button></footer>
     </aside>
     <div class="modal" id="help">
       <h2>How to walk the wake</h2>
       <table>
         <tr><td>W / S · ↑ / ↓</td><td>Walk forward / backward</td></tr>
-        <tr><td>A / D · ← / →</td><td>Turn left / right</td></tr>
-        <tr><td>Mouse drag</td><td>Look around</td></tr>
-        <tr><td>Shift</td><td>Longer stride</td></tr>
+        <tr><td>A / D · ← / →</td><td>왼쪽 / 오른쪽 회전</td></tr>
+        <tr><td>Mouse drag</td><td>둘러보기</td></tr>
+        <tr><td>교대</td><td>Longer stride</td></tr>
         <tr><td>E / tap prompt</td><td>Attune a nearby tide organ</td></tr>
         <tr><td>Left / right stick</td><td>Walk / turn on touch devices</td></tr>
         <tr><td>J · M · H</td><td>Notes · sound · help</td></tr>
@@ -501,7 +501,7 @@ function initAudio(){if(actx)return;try{actx=new (window.AudioContext||window.we
   const lfo=actx.createOscillator();lfo.frequency.value=.07;const lg=actx.createGain();lg.gain.value=180;lfo.connect(lg).connect(bp.frequency);lfo.start();
  }catch(e){}}
 function setMuted(m){state.muted=m;if(master)master.gain.setTargetAtTime(m?0:.5,actx.currentTime,.05);
-  $('soundLabel').textContent=m?'Sound off':'Sound on';$('soundWaves').style.display=m?'none':'';$('soundBtn').setAttribute('aria-pressed',String(!m));save();}
+  $('soundLabel').textContent=m?'소리 꺼짐':'소리 켜짐';$('soundWaves').style.display=m?'none':'';$('soundBtn').setAttribute('aria-pressed',String(!m));save();}
 function chime(n){if(!actx||state.muted)return;const notes=[220,277.18,329.63,440,554.37,659.25];const t=actx.currentTime;
   for(let k=0;k<3;k++){const o=actx.createOscillator();o.type='sine';o.frequency.value=notes[(n+k*2)%notes.length]*(k?1:2);
     const g=actx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12/(k+1),t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+1.6+k*.3);

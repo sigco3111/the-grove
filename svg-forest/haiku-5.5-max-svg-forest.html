@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -359,27 +359,27 @@ body.touch .card .keys-touch { display: block; }
   <div id="hud" aria-hidden="true">
     <div class="hud-l">
       <div class="title">Quire</div>
-      <div class="sub">Folio I · the crease road</div>
-      <div class="tally">Margins restored <b id="count">0</b></div>
+      <div class="sub">폴리오 I · 접힘선 길</div>
+      <div class="tally">여백 복원됨 <b id="count">0</b></div>
     </div>
-    <div id="hint" class="hint-desk">WASD or arrows walk · ← → or Q E turn · drag to look</div>
+    <div id="hint" class="hint-desk">WASD 또는 방향키로 걷기 · ← → 또는 Q E로 회전 · 드래그로 둘러보기</div>
   </div>
-  <div id="toast" role="status" aria-live="polite"><span class="lbl">Margin restored</span><span id="toast-text"></span></div>
+  <div id="toast" role="status" aria-live="polite"><span class="lbl">여백 복원됨</span><span id="toast-text"></span></div>
   <div id="joyL" class="stick" aria-hidden="true"><div class="ring"></div><div class="knob"></div></div>
   <div id="joyR" class="stick" aria-hidden="true"><div class="ring"></div><div class="knob"></div></div>
 </main>
 
 <section id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
   <div class="card scroll">
-    <p class="eyebrow">svg-forest · a folded country</p>
+    <p class="eyebrow">svg-forest · 접힌 나라</p>
     <h1 id="intro-title">Quire</h1>
-    <p class="sub">A country folded from one unbound book.</p>
-    <p>When the Tide came for Halden, the Scrivener did the only thing a scrivener could. She folded the whole land into a quire, one stack of sheets, and pressed it shut. Rivers became ridges. Forests became stacked green paper. The last cranes were folded from spare margins to keep watch over the creases.</p>
-    <p>The book has been closed for a thousand years. At dusk the creases warm and soften, and a walker can open the country a few steps at a time. You are a Folio: a page-walker with a bone folder and a lantern.</p>
-    <p>Light the shrines along the margins to restore what the Tide tried to erase. There is no last page. The walk is the sentence.</p>
-    <p class="keys-desk">Walk with <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or the arrows. Turn with <kbd>←</kbd> <kbd>→</kbd> or <kbd>Q</kbd> <kbd>E</kbd>. Drag the mouse to look.</p>
-    <p class="keys-touch">Left stick walks. Right stick turns. Both thumbs at once.</p>
-    <button id="begin" class="go" type="button">Open the fold</button>
+    <p class="sub">제본되지 않은 한 권의 책으로 접힌 나라.</p>
+    <p>조수가 할든을 덮치러 왔을 때, 필경사는 필경사가 할 수 있는 단 한 가지를 했습니다. 온 땅을 한 묶음의 종이로 접어 꾹 눌러 닫은 것입니다. 강은 능선이 되고 숲은 쌓인 초록 종이가 되었습니다. 마지막 학들은 남는 여백으로 접어 접힘선을 지키게 했습니다.</p>
+    <p>책은 천 년 동안 닫혀 있었습니다. 해 질 녘이면 접힘선이 따뜻하게 풀려, 걷는 이가 몇 걸음씩 나라를 열 수 있습니다. 당신은 뼈 접개와 등불을 든 쪽 걷는 사람, 폴리오입니다.</p>
+    <p>조수가 지우려던 것을 되살리도록 여백을 따라 놓인 제단에 불을 밝히세요. 마지막 쪽은 없습니다. 걸음이 곧 문장입니다.</p>
+    <p class="keys-desk">걷기: <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> 또는 방향키로 걷고, 회전은 <kbd>←</kbd> <kbd>→</kbd> 또는 <kbd>Q</kbd> <kbd>E</kbd>. 마우스를 드래그해 둘러보세요.</p>
+    <p class="keys-touch">왼쪽 스틱은 걷기, 오른쪽 스틱은 회전. 두 엄지를 동시에.</p>
+    <button id="begin" class="go" type="button">접힌 곳을 열기</button>
   </div>
 </section>
 
@@ -427,18 +427,18 @@ body.touch .card .keys-touch { display: block; }
     { far: 62, cells: 7, cap: 330 },
   ];
   const LORE = [
-    'The margin remembers what the page was made to forget.',
-    'Every crease is a road someone walked once, then folded shut behind them.',
-    'A crane folded from a spoiled sheet still knows the way home.',
-    'Here a river was pressed flat and called a valley.',
-    'The Scrivener left no last page. She said the walk was the sentence.',
-    'Nothing is lost while a fold can still be opened.',
-    'The Tide cannot read, so the book was hidden in paper.',
-    'Lantern-lilies bloom where a sheet was once damp with rain.',
-    'Someone stopped here to unfold their own name, and kept walking.',
-    'The lamps burn the color of the hour the book was closed.',
-    'Pines are stacked sentences. Their needles are only commas.',
-    'You are not the first Folio to light this margin.',
+    '여백은 쪽이 잊도록 만들어진 것을 기억합니다.',
+    '접힘선마다 누군가 한 번 걷고 등 뒤로 접어 닫은 길입니다.',
+    '못 쓰게 된 종이로 접은 학도 집으로 가는 길을 압니다.',
+    '여기서는 강이 납작하게 눌려 골짜기라 불렸습니다.',
+    '필경사는 마지막 쪽을 남기지 않았습니다. 걸음이 곧 문장이라고 했습니다.',
+    '접힌 곳을 열 수 있는 한 아무것도 잃지 않습니다.',
+    '조수는 글을 읽지 못하므로 책을 종이 속에 숨겼습니다.',
+    '등불 백합은 한때 종이가 빗물에 젖었던 자리에 핍니다.',
+    '누군가 여기 멈춰 자기 이름을 펴 보고는 계속 걸어갔습니다.',
+    '등불은 책이 닫힌 시각의 색으로 탑니다.',
+    '소나무는 쌓인 문장입니다. 솔잎은 쉼표일 뿐입니다.',
+    '이 여백에 불을 밝힌 폴리오는 당신이 처음이 아닙니다.',
   ];
 
   // ── helpers ───────────────────────────────────────────────────────────────

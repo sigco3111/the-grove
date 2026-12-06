@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#172522">
 <meta name="description" content="Walk the ironwood forests of Orra and recover a lost transmission in a standalone SVG exploration game.">
-<title>Longwave — The Ferrite Basin</title>
+<title>롱웨이브 — 페라이트 분지</title>
 <link rel="icon" href="data:,">
 <style>
   :root { color-scheme: dark; --paper: #f3e6c9; --amber: #ffae6a; --ink: #182723; --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; --sans: "Barlow", "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif; }
@@ -115,8 +115,8 @@
 </style>
 </head>
 <body>
-<main id="game" aria-label="Longwave exploration game">
-  <header class="rail" aria-label="Field receiver controls">
+<main id="game" aria-label="롱웨이브 탐험 게임">
+  <header class="rail" aria-label="현장 수신기 조작">
     <svg class="rail-skin" aria-hidden="true"><rect width="100%" height="100%" fill="#172622"/><path d="M0 0H4000" transform="translate(0 1)" stroke="#2c3d35"/><svg y="100%" overflow="visible"><path d="M0 -1H4000" stroke="#9d9270"/></svg></svg>
     <svg id="brand" viewBox="0 0 191 39" role="img" aria-label="Longwave">
       <rect x="0" y="1" width="37" height="37" rx="5" fill="#f6a46b"/>
@@ -127,11 +127,11 @@
       <g id="compass-ticks"></g><path d="m177 25 3 -5 3 5z" fill="#ffae6a"/><text id="bearing" class="mono amber" x="180" y="40" text-anchor="middle" font-size="10" letter-spacing="1">000° N</text>
     </svg>
     <div class="actions">
-      <button class="tool" id="sound-button" type="button" aria-label="Turn sound on" aria-pressed="false" title="Sound (M)">
+      <button class="tool" id="sound-button" type="button" aria-label="소리 켜기" aria-pressed="false" title="소리 (M)">
         <svg class="plate" aria-hidden="true"><rect x=".5" y=".5" width="97%" height="97%" rx="3"/></svg>
         <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="sound-off" d="m16 9 5 6m0-6-5 6"/><path id="sound-on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg>
       </button>
-      <button class="tool" id="log-button" type="button" aria-label="Open field notes" aria-haspopup="dialog" aria-expanded="false" title="Field notes (N)">
+      <button class="tool" id="log-button" type="button" aria-label="현장 노트 열기" aria-haspopup="dialog" aria-expanded="false" title="현장 노트 (N)">
         <svg class="plate" aria-hidden="true"><rect x=".5" y=".5" width="99%" height="97%" rx="3"/></svg>
         <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h7q1 0 1 1v14q0-1-2-1H4zm16 0h-6q-2 0-2 1v14q0-1 2-1h6zM7 8h2m6 0h2"/></svg>
         <svg class="tool-word" viewBox="0 0 83 18" aria-hidden="true"><text class="mono" x="0" y="13" font-size="11" letter-spacing=".8">FIELD NOTES</text></svg>
@@ -269,14 +269,14 @@
       <text id="signal-distance" x="188" y="58.5" text-anchor="end" class="mono amber" font-size="10">— m</text>
     </svg>
     <svg class="overlay" id="notification" viewBox="0 0 295 44" aria-hidden="true" hidden><path d="M1 5 5 1h285l4 4v34l-4 4H5l-4-4z" fill="#1e302b" stroke="#e2b484"/><circle cx="18" cy="22" r="4" fill="#f3ae6e"/><text id="notice-text" x="31" y="26.5" class="mono" font-size="12">Signal logged</text></svg>
-    <div class="stick" id="move-stick" aria-label="Forward and backward joystick">
-      <svg class="arrows" viewBox="0 0 100 100" aria-hidden="true"><path d="m44 19 6-6 6 6m-12 62 6 6 6-6" fill="none" stroke="#fbe6bf" stroke-width="1.7"/></svg><span class="thumb"></span><span class="stick-name">WALK</span>
+    <div class="stick" id="move-stick" aria-label="앞뒤 조이스틱">
+      <svg class="arrows" viewBox="0 0 100 100" aria-hidden="true"><path d="m44 19 6-6 6 6m-12 62 6 6 6-6" fill="none" stroke="#fbe6bf" stroke-width="1.7"/></svg><span class="thumb"></span><span class="stick-name">걷기</span>
     </div>
-    <div class="stick" id="turn-stick" aria-label="Left and right turning joystick">
-      <svg class="arrows" viewBox="0 0 100 100" aria-hidden="true"><path d="m19 44-6 6 6 6m62-12 6 6-6 6" fill="none" stroke="#fbe6bf" stroke-width="1.7"/></svg><span class="thumb"></span><span class="stick-name">TURN</span>
+    <div class="stick" id="turn-stick" aria-label="좌우 회전 조이스틱">
+      <svg class="arrows" viewBox="0 0 100 100" aria-hidden="true"><path d="m19 44-6 6 6 6m62-12 6 6-6 6" fill="none" stroke="#fbe6bf" stroke-width="1.7"/></svg><span class="thumb"></span><span class="stick-name">회전</span>
     </div>
   </div>
-  <footer class="rail" aria-label="Controls and survey progress">
+  <footer class="rail" aria-label="조작 및 조사 진행도">
     <svg class="rail-skin" aria-hidden="true"><rect width="100%" height="100%" fill="#192824"/><path d="M0 .5H4000" stroke="#7d8069"/></svg>
     <svg id="desktop-keys" viewBox="0 0 389 22" role="img" aria-label="WASD or arrow keys to walk and turn. Drag to look.">
       <g fill="none" stroke="#758173" stroke-width=".8"><rect x=".5" y="3" width="16" height="16" rx="2"/><rect x="20.5" y="3" width="16" height="16" rx="2"/><rect x="40.5" y="3" width="16" height="16" rx="2"/><rect x="60.5" y="3" width="16" height="16" rx="2"/></g>
@@ -287,7 +287,7 @@
     <svg id="footer-log" viewBox="0 0 137 22" role="img" aria-label="Signals logged"><g id="log-lights" fill="none" stroke="#b6ab8a"><circle cx="5" cy="11" r="2.5"/><circle cx="14" cy="11" r="2.5"/><circle cx="23" cy="11" r="2.5"/></g><text id="log-count" x="136" y="15" text-anchor="end" class="mono" font-size="10.5" letter-spacing=".3">0/3 SIGNALS</text></svg>
   </footer>
 </main>
-<div id="journal" role="dialog" aria-modal="true" aria-label="Field notes" aria-describedby="notes-description" hidden>
+<div id="journal" role="dialog" aria-modal="true" aria-label="현장 노트" aria-describedby="notes-description" hidden>
   <svg id="scrim" aria-hidden="true"><rect width="100%" height="100%" fill="#14221e" opacity=".75"/></svg>
   <div class="sheet">
     <svg class="page" viewBox="0 0 480 457" role="img" aria-label="Field notes from Orra">
@@ -302,9 +302,9 @@
       <g font-size="12.5" style="--paper:#655e48"><text id="entry-dishwood" x="89" y="248">Carrier fragment · awaiting signal</text><text id="entry-forkspire" x="89" y="309">Voice fragment · awaiting signal</text><text id="entry-coilreed" x="89" y="369">Sign-off fragment · awaiting signal</text></g>
       <text id="notes-count" x="32" y="419" class="mono" style="fill:#775a3d" font-size="11" letter-spacing="1">0 / 3 FRAGMENTS RECOVERED</text>
     </svg>
-    <button id="close-notes" type="button" aria-label="Close field notes"><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="3" y="3" width="35" height="35" fill="none" stroke="#9b987b" rx="2"/><path d="m15 15 11 11m0-11L15 26" fill="none" stroke="#34483c" stroke-width="1.8"/></svg></button>
+    <button id="close-notes" type="button" aria-label="현장 노트 닫기"><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="3" y="3" width="35" height="35" fill="none" stroke="#9b987b" rx="2"/><path d="m15 15 11 11m0-11L15 26" fill="none" stroke="#34483c" stroke-width="1.8"/></svg></button>
   </div>
-  <p id="notes-description" class="sr-only">Approach a dishwood, a fork spire and a coil reed to collect the three fragments of Orra's final broadcast.</p>
+  <p id="notes-description" class="sr-only">접시나무, 갈래 첨탑, 코일 갈대에 다가가 오라의 마지막 방송 세 조각을 모으세요.</p>
 </div>
 <span id="announce" class="sr-only" role="status" aria-live="polite"></span>
 <script>
@@ -351,9 +351,9 @@
   const view = { w: 1, h: 1, f: 1, horizon: 1, eye: 2.6, x: 0, z: 0, sin: 0, cos: 1, half: 1, nearGround: 1 };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const kinds = {
-    dishwood: { unit: .050, width: 101, height: 267, solid: 1.15, name: 'Dishwood', line: 'First light reached us.' },
-    forkspire: { unit: .046, width: 45, height: 242, solid: .78, name: 'Fork spire', line: 'The seeds took.' },
-    coilreed: { unit: .029, width: 73, height: 156, solid: 0, name: 'Coil reed', line: 'Leave the receiver on.' },
+    dishwood: { unit: .050, width: 101, height: 267, solid: 1.15, name: '접시나무', line: '첫 빛이 우리에게 닿았다.' },
+    forkspire: { unit: .046, width: 45, height: 242, solid: .78, name: '갈래 첨탑', line: '씨앗이 뿌리내렸다.' },
+    coilreed: { unit: .029, width: 73, height: 156, solid: 0, name: '코일 갈대', line: '수신기를 켜 두세요.' },
     agave: { unit: .028, width: 65, height: 59, solid: 0 },
     rock: { unit: .046, width: 52, height: 26, solid: 0 }
   };
@@ -662,7 +662,7 @@
     for(let i=visible.length;i<spritePool.length;i++) set(spritePool[i],'display','none');
   }
   let nearest=null, nearestDistance=FAR, signalStrength=0, noticeUntil=0;
-  const sectors=['The Ferrite Basin','Amber Hollow','The Spore Flats','Copper Narrows','The Still Array','The Reed March'];
+  const sectors=['철 분지','호박색 골짜기','포자 평원','구리 협곡','고요한 배열','갈대 행진로'];
   function signedMetres(value) {
     const n=Math.round(value);
     return (n<0?'−':'+')+String(Math.abs(n)).padStart(4,'0');
@@ -682,7 +682,7 @@
       logged.add(nearest.kind);
       try { localStorage.setItem(storageKey,JSON.stringify([...logged])); } catch { /* Session-only log. */ }
       updateLog();
-      const message=logged.size===3?'Transmission complete':'Signal logged · '+nearest.model.name;
+      const message=logged.size===3?'전송 완료':'Signal logged · '+nearest.model.name;
       $('notice-text').textContent=message;
       $('notification').removeAttribute('hidden');
       $('announce').textContent=message+'. '+nearest.model.line;
@@ -716,7 +716,7 @@
   }
   async function toggleSound() {
     const Audio=window.AudioContext||window.webkitAudioContext;
-    if(!Audio) { $('announce').textContent='Audio is unavailable in this browser.';return; }
+    if(!Audio) { $('announce').textContent='이 브라우저에서는 오디오를 사용할 수 없습니다.';return; }
     try {
       if(!audio) {
         audio=new Audio(); master=audio.createGain();master.gain.value=0;master.connect(audio.destination);
@@ -730,10 +730,10 @@
       soundOn=!soundOn;
       if(soundOn && audio.state!=='running') await audio.resume();
       $('sound-button').setAttribute('aria-pressed',String(soundOn));
-      $('sound-button').setAttribute('aria-label',soundOn?'Mute sound':'Turn sound on');
+      $('sound-button').setAttribute('aria-label',soundOn?'소리 끄기':'소리 켜기');
       volume();
     } catch {
-      soundOn=false;$('sound-button').setAttribute('aria-pressed','false');$('sound-button').setAttribute('aria-label','Turn sound on');
+      soundOn=false;$('sound-button').setAttribute('aria-pressed','false');$('sound-button').setAttribute('aria-label','소리 켜기');
     }
   }
 

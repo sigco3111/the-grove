@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>WINTERCOMB — The Hived Sun</title>
+<title>윈터콤 — 벌집이 품은 태양</title>
 <meta name="description" content="A first-person pure-SVG exploration through the Winter Apiary, where giant bees hived the dying autumn sun into monumental combs of glowing wax.">
 <meta name="theme-color" content="#090611">
 <style>
@@ -569,39 +569,39 @@
 <!-- Top HUD -->
 <header class="hud-top">
   <div class="hud-cluster">
-    <a class="hud-pill" href="index.html">&larr; SVG Forest</a>
-    <button class="hud-btn" id="loreBtn" type="button" title="Read the Apiary Lore">Lore</button>
-    <button class="hud-btn" id="soundBtn" type="button" aria-pressed="false" title="Toggle Winter Hive Hum">Hum: Off</button>
+    <a class="hud-pill" href="index.html">← SVG 포레스트</a>
+    <button class="hud-btn" id="loreBtn" type="button" title="양봉장 전승 읽기">전승</button>
+    <button class="hud-btn" id="soundBtn" type="button" aria-pressed="false" title="겨울 벌집 웅웅거림 켜기/끄기">웅웅: 꺼짐</button>
   </div>
   <div class="hud-readout" aria-live="off">
-    Bearing <b id="hudBearing">000&deg;</b> &middot; Walked <b id="hudDist">0 m</b><br>
-    Skeps Told <b id="hudSkeps">0</b>
+    방위 <b id="hudBearing">000&deg;</b> · 걸음 <b id="hudDist">0 m</b><br>
+    알린 벌통 <b id="hudSkeps">0</b>
   </div>
 </header>
 
 <!-- Whispered Verse Toast -->
 <aside id="verseBanner" aria-live="polite">
-  <span class="verse-kicker" id="verseKicker">Telling the Bees</span>
+  <span class="verse-kicker" id="verseKicker">벌에게 알리기</span>
   <p class="verse-text" id="verseText"></p>
 </aside>
 
 <!-- Desktop Controls Hint -->
-<div class="desktop-hint" id="desktopHint">WASD / Arrows to Walk &amp; Turn &middot; Drag to Look &middot; Approach Straw Skeps to Tell the Bees</div>
+<div class="desktop-hint" id="desktopHint">WASD / 방향키로 걷기·회전 · 드래그로 둘러보기 · 짚 벌통에 다가가 벌에게 알리세요</div>
 
 <!-- Focus-Loss Pause Pill -->
-<div id="pauseNotice">Paused &mdash; Click or Press Any Key to Return</div>
+<div id="pauseNotice">일시정지 — 클릭하거나 아무 키나 눌러 돌아가기</div>
 
 <!-- Mobile Multitouch Virtual Joysticks -->
 <div class="joysticks" id="joysticks" aria-hidden="true">
   <div class="joy-zone" id="joyLeft">
-    <span class="joy-label">Walk</span>
+    <span class="joy-label">걷기</span>
     <div class="joy-axis-hint"></div>
     <span class="joy-glyph g-a">&#9650;</span>
     <span class="joy-glyph g-b">&#9660;</span>
     <div class="joy-knob" id="knobLeft"></div>
   </div>
   <div class="joy-zone" id="joyRight">
-    <span class="joy-label">Turn</span>
+    <span class="joy-label">턴</span>
     <div class="joy-axis-hint"></div>
     <span class="joy-glyph g-a">&#9664;</span>
     <span class="joy-glyph g-b">&#9654;</span>
@@ -618,20 +618,20 @@
       <path d="M22 48 C22 33, 42 33, 42 48 Z" fill="#c9934b" stroke="#ffe59e" stroke-width="1.5"/>
       <circle cx="32" cy="25" r="5" fill="#ffe28a"/>
     </svg>
-    <p class="lore-kicker">The Seventh Autumn</p>
+    <p class="lore-kicker">일곱 번째 가을</p>
     <h1 class="lore-title" id="loreHeading">WINTERCOMB</h1>
-    <p class="lore-sub">The Hived Sun</p>
+    <p class="lore-sub">벌집이 된 태양</p>
     <p class="lore-body">
-      When the early Frost cracked the sky&rsquo;s ecliptic, the Keepers opened every skep in the valley. For forty days the Great Swarm climbed the cold air and drank the failing October sun drop by drop&mdash;carrying afternoon down into monumental combs of beeswax.
+      이른 서리가 하늘의 황도를 갈라놓자 지킴이들은 골짜기의 모든 벌통을 열었습니다. 사십 일 동안 거대한 벌 떼가 차가운 공기를 타고 올라 스러져 가는 시월의 해를 한 방울씩 마시며, 오후를 거대한 밀랍 벌집 속으로 날랐습니다.
     </p>
     <p class="lore-body">
-      Now the world endures a hundred-year dusk, warmed only by stored noon. As the Night Apiarist, wander the frost-heather meadows among Propolis Lantern-Oaks, brass Smoker-Censers, and slow glass-winged Sun-Bees&mdash;and keep the old custom of <em>Telling the Bees</em> at each sleeping straw skep so the swarm remembers morning.
+      이제 세상은 저장된 한낮만이 덥혀 주는 백 년의 황혼을 견딥니다. 밤의 양봉가가 되어 프로폴리스 등불 참나무, 황동 훈연 향로, 유리 날개의 느린 태양벌 사이 서리 히스 들판을 거닐며, 오랜 관습인 <em>벌에게 알리기</em> 을 잠든 짚 벌통마다 지켜 벌 떼가 아침을 기억하게 하세요.
     </p>
     <div class="lore-controls">
-      Desktop: WASD or Arrow Keys to Walk &middot; Drag Sky/Ground to Look<br>
-      Mobile: Left Stick Walks Forward/Back &middot; Right Stick Turns (Multitouch)
+      데스크톱: WASD 또는 방향키로 걷기 · 하늘/땅 드래그로 둘러보기<br>
+      모바일: 왼쪽 스틱으로 앞뒤 걷기 · 오른쪽 스틱으로 회전 (멀티터치)
     </div>
-    <button class="enter-btn" id="enterBtn" type="button">Step into the Frost &rarr;</button>
+    <button class="enter-btn" id="enterBtn" type="button">서리 속으로 →</button>
   </div>
 </div>
 
@@ -650,20 +650,20 @@
   if (forceTouch) document.body.classList.add('touch-enabled');
 
   /* =========================================================================
-     WHISPERED VERSES ("Telling the Bees" Folk Tradition)
+     WHISPERED VERSES ("벌에게 알리기" Folk Tradition)
      ========================================================================= */
   const VERSES = [
     'I. Tell the bees the river locked at sundown; they turn once in their sleep and keep the comb warm.',
-    'II. Forty days they climbed the fractured sky, carrying October down one drop at a time.',
-    'III. The Hollow Corona still hangs in the north—an empty cup licked clean of afternoon.',
-    'IV. Drape dark wool across the straw, tap thrice upon the board, and name what the frost took.',
+    'II. 사십 일 동안 그들은 갈라진 하늘을 올라, 시월을 한 방울씩 아래로 날랐다.',
+    'III. 속 빈 코로나는 아직 북쪽에 걸려 있다. 오후를 깨끗이 핥아 먹은 빈 잔.',
+    'IV. 짚 위에 검은 양모를 덮고, 판자를 세 번 두드려, 서리가 앗아간 것의 이름을 불러라.',
     'V. Uncapped cells burn brightest; that is late August, hived from the hill orchards before snow.',
     'VI. Breathe blue lavender from the brass censer; an anxious swarm will spend summer too soon.',
-    'VII. Beneath the Propolis Oaks, spilled honey keeps the heather green a pace around each root.',
-    'VIII. The old Keepers left their veils on the posts, trusting the wax to remember morning.',
-    'IX. Listen at the skep-arch: ten thousand wings beating the exact measure of a July noon.',
+    'VII. 프로폴리스 참나무 아래 쏟아진 꿀은 뿌리마다 한 걸음 둘레의 히스를 푸르게 지킨다.',
+    'VIII. 늙은 지킴이들은 밀랍이 아침을 기억하리라 믿으며 말뚝에 면사포를 남겼다.',
+    'IX. 벌통 아치에 귀 기울여 보라. 만 마리 날개가 칠월 한낮의 박자를 정확히 친다.',
     'X. Do not harvest the crown-comb; that gold belongs to the sky of the first thaw.',
-    'XI. Even the great Sun-Bees drift slowly now, heavy as blown-glass lamps between the boughs.',
+    'XI. 위대한 태양벌도 이제는 느리게 떠다닌다. 가지 사이 불어 만든 유리 등처럼 묵직하게.',
     'XII. Tell the bees a stranger still walks the frost-path; they hum low, and the dusk grows kinder.'
   ];
 
@@ -920,7 +920,7 @@
   }
 
   /* =========================================================================
-     OPTIONAL PROCEDURAL WEB AUDIO ("Winter Hive Hum & Glass Celesta")
+     OPTIONAL PROCEDURAL WEB AUDIO ("겨울 벌집 웅웅거림 & 유리 첼레스타")
      ========================================================================= */
   const sound = (function () {
     let ctx = null;
@@ -974,7 +974,7 @@
     function setEnabled(on) {
       enabled = !!on;
       soundBtn.setAttribute('aria-pressed', String(enabled));
-      soundBtn.textContent = enabled ? 'Hum: On' : 'Hum: Off';
+      soundBtn.textContent = enabled ? '웅웅: 켜짐' : '웅웅: 꺼짐';
       if (enabled) {
         if (!ensureCtx()) return;
         if (ctx.state === 'suspended') ctx.resume();
@@ -1000,7 +1000,7 @@
       }
     }
 
-    // Warm glass-bell arpeggio when "Telling the Bees" at a Shrine Skep
+    // Warm glass-bell arpeggio when "벌에게 알리기" at a Shrine Skep
     function playSkepChime(index) {
       if (!enabled || !ctx || ctx.state !== 'running') return;
       const notes = [293.66, 369.99, 440.0, 554.37, 587.33, 739.99];
@@ -1212,7 +1212,7 @@
         fill: 'none',
         'stroke-width': '4.5'
       }, g);
-      // Dark velvet "Telling Cloth" draped across the skep with notched pennant tails
+      // Dark velvet "알림 천" draped across the skep with notched pennant tails
       const cloth = el('path', {
         d: 'M -58 -182 Q 0 -162 58 -182 L 66 -146 L 44 -136 L 34 -150 Q 0 -138 -34 -150 L -44 -136 L -66 -146 Z'
       }, g);
@@ -1978,7 +1978,7 @@
   });
 
   /* =========================================================================
-     VERSE BANNER ("Telling the Bees" Trigger)
+     VERSE BANNER ("벌에게 알리기" Trigger)
      ========================================================================= */
   let verseHideAt = 0;
   function showVerse(skepNumber) {
@@ -2045,7 +2045,7 @@
             }
           }
 
-          // Check "Telling the Bees" proximity on dormant Shrine Skeps (6.8 m)
+          // Check "벌에게 알리기" proximity on dormant Shrine Skeps (6.8 m)
           if (p.kind === 'skep' && !toldSkeps.has(p.id)) {
             const sx = nextX - p.x;
             const sz = nextZ - p.z;

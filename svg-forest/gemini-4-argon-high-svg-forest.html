@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>ASTRALIS: The Singing Steppe — Pure SVG 3D Exploration</title>
+  <title>아스트랄리스: 노래하는 초원 — 순수 SVG 3D 탐험</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -573,7 +573,7 @@
       <div class="glass-panel rounded-xl px-3 py-2 pointer-events-auto flex items-center gap-3">
         <div class="w-2.5 h-2.5 rounded-full bg-teal-400 animate-pulse"></div>
         <div>
-          <div class="text-[10px] font-mono-tech uppercase tracking-widest text-sky-300/80">Vespera-9 // Sector</div>
+          <div class="text-[10px] font-mono-tech uppercase tracking-widest text-sky-300/80">베스페라-9 // 구역</div>
           <div id="hud-coords" class="text-xs sm:text-sm font-mono-tech font-semibold text-white">X: 0000 · Z: 0000</div>
         </div>
       </div>
@@ -581,7 +581,7 @@
       <!-- Center: 360° Harmonic Compass Bar -->
       <div class="glass-panel rounded-xl px-3 py-1.5 hidden md:flex flex-col items-center w-80 relative overflow-hidden">
         <div class="text-[9px] font-mono-tech uppercase tracking-widest text-amber-300/90 mb-0.5">
-          Heading <span id="hud-heading-deg">000° N</span>
+          방향 <span id="hud-heading-deg">000° N</span>
         </div>
         <div class="w-full h-5 relative overflow-hidden border-t border-sky-400/20 pt-0.5" id="compass-strip">
           <div id="compass-markers" class="relative w-full h-full font-mono-tech text-[11px] text-slate-300"></div>
@@ -591,29 +591,29 @@
 
       <!-- Right: Action Buttons (Sonar Pulse, Audio Synth, Lore Codex) -->
       <div class="flex items-center gap-2 pointer-events-auto">
-        <button id="btn-sonar" title="Emit Harmonic Sonar Pulse (Spacebar)" class="glass-button rounded-xl px-3 py-2 text-xs font-mono-tech text-sky-200 flex items-center gap-1.5">
+        <button id="btn-sonar" title="조화 소나 펄스 발신 (스페이스바)" class="glass-button rounded-xl px-3 py-2 text-xs font-mono-tech text-sky-200 flex items-center gap-1.5">
           <svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="3" />
             <path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14M15.54 8.46a5 5 0 0 1 0 7.07M8.46 15.54a5 5 0 0 1 0-7.07" />
           </svg>
-          <span class="hidden sm:inline">Pulse</span>
+          <span class="hidden sm:inline">펄스</span>
         </button>
 
-        <button id="btn-audio" title="Toggle Harmonic Ambient Audio" class="glass-button rounded-xl px-3 py-2 text-xs font-mono-tech text-sky-200 flex items-center gap-1.5">
+        <button id="btn-audio" title="조화 주변 오디오 켜기/끄기" class="glass-button rounded-xl px-3 py-2 text-xs font-mono-tech text-sky-200 flex items-center gap-1.5">
           <svg id="icon-audio-off" class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
           </svg>
           <svg id="icon-audio-on" class="w-4 h-4 text-teal-400 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M11 5L6 9H2v6h4l5 4V5zM19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
           </svg>
-          <span id="label-audio" class="hidden sm:inline">Synth: Off</span>
+          <span id="label-audio" class="hidden sm:inline">신스: 꺼짐</span>
         </button>
 
         <button id="btn-codex" class="glass-button rounded-xl px-3.5 py-2 text-xs font-mono-tech text-amber-200 flex items-center gap-2 resonance-badge">
           <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
           </svg>
-          <span>Codex</span>
+          <span>코덱스</span>
           <span id="codex-counter" class="bg-amber-400/20 border border-amber-400/50 text-amber-300 px-1.5 py-0.2 rounded text-[11px]">1/8</span>
         </button>
       </div>
@@ -627,8 +627,8 @@
         </svg>
       </div>
       <div class="flex-1 min-w-0">
-        <div class="text-[10px] font-mono-tech uppercase tracking-widest text-amber-300">Harmonic Resonance Decoded</div>
-        <div id="toast-title" class="text-xs sm:text-sm font-semibold text-white truncate">Fragment #1: The Glass Accord</div>
+        <div class="text-[10px] font-mono-tech uppercase tracking-widest text-amber-300">조화 공명 해독됨</div>
+        <div id="toast-title" class="text-xs sm:text-sm font-semibold text-white truncate">단편 #1: 유리 협약</div>
       </div>
     </div>
   </header>
@@ -637,7 +637,7 @@
        VIRTUAL MULTITOUCH JOYSTICKS (Bottom Left: Walk/Strafe, Bottom Right: Turn/Look)
        Supports true simultaneous multitouch via touch identifier tracking.
        ========================================================================= -->
-  <div id="joystick-left" class="joystick-zone" aria-label="Movement Joystick">
+  <div id="joystick-left" class="joystick-zone" aria-label="이동 조이스틱">
     <div class="joystick-ring-decor"></div>
     <span class="joystick-axis-label" style="top: 5px;">FWD</span>
     <span class="joystick-axis-label" style="bottom: 5px;">REV</span>
@@ -648,7 +648,7 @@
     </div>
   </div>
 
-  <div id="joystick-right" class="joystick-zone" aria-label="Turn Joystick">
+  <div id="joystick-right" class="joystick-zone" aria-label="회전 조이스틱">
     <div class="joystick-ring-decor"></div>
     <span class="joystick-axis-label" style="left: 6px;">L</span>
     <span class="joystick-axis-label" style="right: 6px;">R</span>
@@ -661,13 +661,13 @@
 
   <!-- Bottom Center Controls Hint (Desktop) -->
   <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-10 pointer-events-none hidden lg:flex items-center gap-3 glass-panel px-4 py-1.5 rounded-full text-[11px] font-mono-tech text-slate-300/90">
-    <span><strong class="text-sky-300">W/S</strong> or <strong class="text-sky-300">↑/↓</strong> Walk</span>
+    <span><strong class="text-sky-300">W/S</strong> 또는 <strong class="text-sky-300">↑/↓</strong> 걷기</span>
     <span class="text-slate-600">•</span>
-    <span><strong class="text-sky-300">A/D</strong> or <strong class="text-sky-300">←/→</strong> Turn</span>
+    <span><strong class="text-sky-300">A/D</strong> 또는 <strong class="text-sky-300">←/→</strong> 턴</span>
     <span class="text-slate-600">•</span>
-    <span><strong class="text-sky-300">Drag Mouse</strong> Look</span>
+    <span><strong class="text-sky-300">마우스 드래그</strong> 둘러보기</span>
     <span class="text-slate-600">•</span>
-    <span><strong class="text-amber-300">Approach Spires</strong> Decode Lore</span>
+    <span><strong class="text-amber-300">첨탑에 접근</strong> 전승 해독</span>
   </div>
 
   <!-- =========================================================================
@@ -678,11 +678,11 @@
       <!-- Modal Header -->
       <div class="p-5 sm:p-6 border-b border-slate-800/80 flex items-center justify-between bg-slate-900/50">
         <div>
-          <div class="text-[11px] font-mono-tech uppercase tracking-widest text-teal-400">Survey Automaton // Cartographer-04</div>
-          <h1 class="font-display text-xl sm:text-2xl font-bold text-white tracking-wide mt-0.5">ASTRALIS: THE SINGING STEPPE</h1>
+          <div class="text-[11px] font-mono-tech uppercase tracking-widest text-teal-400">측량 자동기계 // 지도 제작자-04</div>
+          <h1 class="font-display text-xl sm:text-2xl font-bold text-white tracking-wide mt-0.5">아스트랄리스: 노래하는 초원</h1>
         </div>
         <button id="btn-close-codex" class="glass-button rounded-xl px-3 py-1.5 text-xs font-mono-tech text-slate-300 hover:text-white">
-          ESC / Resume
+          ESC / 재개
         </button>
       </div>
 
@@ -690,20 +690,20 @@
       <div class="p-5 sm:p-6 overflow-y-auto codex-scroll space-y-5 text-sm leading-relaxed text-slate-300">
         <!-- Backstory Box -->
         <div class="p-4 rounded-xl bg-slate-900/70 border border-sky-500/25 space-y-2">
-          <div class="text-xs font-mono-tech uppercase tracking-wider text-sky-300 font-semibold">Expedition Lore & Telemetry Briefing</div>
+          <div class="text-xs font-mono-tech uppercase tracking-wider text-sky-300 font-semibold">탐험 전승 및 원격 측정 브리핑</div>
           <p class="text-xs sm:text-sm text-slate-300/95">
-            Four millennia ago, the <strong class="text-amber-300">Harmonic Architects</strong> of <strong class="text-teal-300">Vespera-9</strong> discovered that the tidally locked basalt crust of their world acted as a planetary acoustic resonator. Rather than perishing when their binary companion star fractured into the Orpheus Ring, they transmuted their civilization into towering <strong class="text-sky-300">Obsidian Spires</strong>, bioluminescent <strong class="text-teal-300">Lumen-Willows</strong>, and drifting <strong class="text-fuchsia-300">Aether-Leviathans</strong>.
+            사천 년 전, <strong class="text-amber-300">조화의 건축가들</strong> of <strong class="text-teal-300">베스페라-9</strong> 은 자기 세계의 조석 고정 현무암 지각이 행성 규모의 음향 공명기라는 것을 발견했습니다. 쌍성의 동반성이 오르페우스 고리로 부서질 때 멸망하는 대신, 그들은 문명을 우뚝 솟은 <strong class="text-sky-300">흑요석 첨탑</strong>, 생물발광 <strong class="text-teal-300">루멘 버드나무</strong>, 그리고 떠다니는 <strong class="text-fuchsia-300">에테르 레비아탄</strong>.
           </p>
           <p class="text-xs sm:text-sm text-slate-400">
-            Wander the infinite procedural steppe. Approach <strong class="text-amber-300">Harmonic Spires</strong> and <strong class="text-sky-300">Sunken Astrolabes</strong> to attune your receiver and unlock lost memories in the Archive below.
+            으로 변환했습니다. 끝없는 절차적 초원을 거닐며 접근하세요: <strong class="text-amber-300">조화 첨탑</strong> 에서 <strong class="text-sky-300">가라앉은 아스트롤라베</strong> 에 다가가 수신기를 조율하고 아래 기록 보관소의 잃어버린 기억을 해제하세요.
           </p>
         </div>
 
         <!-- Discovered Lore Entries List -->
         <div>
           <div class="flex items-center justify-between mb-3">
-            <h2 class="font-display text-sm font-semibold uppercase tracking-wider text-amber-300">Decoded Resonance Archive</h2>
-            <span id="modal-lore-progress" class="text-xs font-mono-tech text-sky-300">1 of 8 Decoded</span>
+            <h2 class="font-display text-sm font-semibold uppercase tracking-wider text-amber-300">해독된 공명 기록 보관소</h2>
+            <span id="modal-lore-progress" class="text-xs font-mono-tech text-sky-300">8개 중 1개 해독됨</span>
           </div>
           <div id="codex-entries-list" class="space-y-3"></div>
         </div>
@@ -712,10 +712,10 @@
       <!-- Modal Footer -->
       <div class="p-4 border-t border-slate-800/80 bg-slate-900/60 flex flex-wrap items-center justify-between gap-3">
         <div class="text-xs font-mono-tech text-slate-400">
-          100% Pure SVG Engine • Zero Canvas/WebGL • Multitouch Ready
+          100% 순수 SVG 엔진 • Canvas/WebGL 없음 • 멀티터치 지원
         </div>
         <button id="btn-enter-world" class="px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm bg-gradient-to-r from-sky-500 to-teal-400 text-slate-950 shadow-lg shadow-sky-500/25 hover:brightness-110 active:scale-95 transition">
-          Begin Exploration
+          탐험 시작
         </button>
       </div>
     </div>
@@ -734,59 +734,59 @@
       const LORE_ENTRIES = [
         {
           id: 0,
-          title: 'Log 01 // Awakening on the Basalt Mirror',
-          coords: 'Origin Sector (0, 0)',
+          title: '기록 01 // 현무암 거울 위의 각성',
+          coords: '기원 구역 (0, 0)',
           unlocked: true,
-          text: 'Systems online. Beneath my treads stretches the Singing Steppe of Vespera-9—an endless plain of vitrified basalt that hums at 432 Hertz under the tidal pull of the ringed giant Orpheus. Every spire on the horizon broadcasts a fragment of the Architects’ final symphony.'
+          text: '시스템 가동. 내 무한궤도 아래로 베스페라-9의 노래하는 초원이 펼쳐집니다. 고리 달린 거인 오르페우스의 조석력 아래 432헤르츠로 윙윙거리는 끝없는 유리질 현무암 평원입니다. 지평선의 모든 첨탑이 건축가들의 마지막 교향곡 한 조각을 송출합니다.'
         },
         {
           id: 1,
-          title: 'Log 02 // The Acoustic Transmutation',
-          coords: 'Harmonic Spire Attunement',
+          title: '기록 02 // 음향 변환',
+          coords: '조화 첨탑 조율',
           unlocked: false,
-          text: 'Flesh could not survive the Great Flare of the binary sun, but standing waves in crystalline silica endure forever. The Architects poured their neural patterns into these split-obsidian obelisks, turning architecture into eternal memory.'
+          text: '육신은 쌍성 태양의 대섬광에서 살아남지 못했지만, 결정질 실리카 속의 정상파는 영원히 남습니다. 건축가들은 신경 패턴을 이 갈라진 흑요석 오벨리스크에 부어 건축을 영원한 기억으로 바꾸었습니다.'
         },
         {
           id: 2,
-          title: 'Log 03 // Lumen-Willows of the Twilight Zone',
-          coords: 'Bioluminescent Grove',
+          title: '기록 03 // 황혼대의 루멘 버드나무',
+          coords: '생물발광 숲',
           unlocked: false,
           text: 'These glass-fronded trees do not photosynthesize light; they harvest seismic vibrations from the crust and convert them into cold cyan and magenta bioluminescence. Their hanging spore-lanterns chime softly whenever a traveler passes.'
         },
         {
           id: 3,
-          title: 'Log 04 // The Aether-Leviathans',
-          coords: 'Upper Steppe Currents',
+          title: '기록 04 // 에테르 레비아탄',
+          coords: '상층 초원 해류',
           unlocked: false,
-          text: 'Drifting between the spires are translucent medusa-forms woven from ionized aerogel. Originally engineered by the Architects as living atmospheric relays, they still migrate along magnetic ley lines, humming lullabies to an empty world.'
+          text: '첨탑 사이를 떠다니는 것은 이온화된 에어로겔로 엮은 반투명 해파리 형상입니다. 원래 건축가들이 살아 있는 대기 중계기로 만들었고, 지금도 자기 용선을 따라 이동하며 텅 빈 세계에 자장가를 흥얼거립니다.'
         },
         {
           id: 4,
-          title: 'Log 05 // Sunken Astrolabes of Caelum',
-          coords: 'Celestial Ring Ruin',
+          title: '기록 05 // 카엘룸의 가라앉은 아스트롤라베',
+          coords: '천상의 고리 유적',
           unlocked: false,
-          text: 'Each concentric archway was calibrated to track Caelum, the shattered moon. Walking through an Astrolabe’s threshold briefly aligns one’s chronometer with the era before the sky froze into perpetual dusk.'
+          text: '동심원 아치 하나하나가 부서진 달 카엘룸을 추적하도록 보정되어 있습니다. 아스트롤라베의 문턱을 지나면 하늘이 영원한 황혼으로 얼어붙기 이전 시대와 잠시 시계가 맞춰집니다.'
         },
         {
           id: 5,
-          title: 'Log 06 // Prism Reliquaries',
-          coords: 'Crystalline Outcrop',
+          title: '기록 06 // 프리즘 성유물함',
+          coords: '수정 노두',
           unlocked: false,
-          text: 'Where tectonic fault lines intersect, raw harmonic pressure crystallizes into multi-faceted cyan and amethyst shards. Smaller satellite crystals orbit the primary spire, suspended in localized diamagnetic fields.'
+          text: '지각 단층선이 만나는 곳에서 날것의 조화 압력이 청록과 자수정색의 다면 파편으로 결정화됩니다. 작은 위성 수정들이 국소 반자성장에 매달려 주 첨탑 주위를 돕니다.'
         },
         {
           id: 6,
-          title: 'Log 07 // Why the Steppe Never Ends',
-          coords: 'Deep Range Telemetry',
+          title: '기록 07 // 초원이 끝나지 않는 이유',
+          coords: '원거리 관측',
           unlocked: false,
-          text: 'Long-range scans confirm the steppe folds back through higher-dimensional acoustic refraction. A wanderer walking straight toward Orpheus could walk for ten thousand years and still discover unmapped spires rising from the mist.'
+          text: '장거리 스캔은 초원이 고차원 음향 굴절을 통해 안쪽으로 접혀 있음을 확인합니다. 오르페우스를 향해 곧장 걷는 방랑자는 만 년을 걸어도 안개 속에서 솟아오르는 미지의 첨탑을 계속 발견할 것입니다.'
         },
         {
           id: 7,
-          title: 'Log 08 // The Final Chord',
-          coords: 'Master Resonance Convergence',
+          title: '기록 08 // 마지막 화음',
+          coords: '마스터 공명 수렴',
           unlocked: false,
-          text: 'All eight primary harmonics have been recorded. The Architects did not vanish—their consciousness is the aurora overhead, the glow in the reeds, and the quiet rhythm of your footsteps across the glass plain.'
+          text: '여덟 개의 주 화음이 모두 기록되었습니다. 건축가들은 사라지지 않았습니다. 그들의 의식은 머리 위의 오로라이자 갈대 속의 빛이며, 유리 평원을 가로지르는 당신 발걸음의 고요한 리듬입니다.'
         }
       ];
 
@@ -1093,7 +1093,7 @@
 
         iconOff.classList.toggle('hidden', audioEnabled);
         iconOn.classList.toggle('hidden', !audioEnabled);
-        label.textContent = audioEnabled ? 'Synth: On' : 'Synth: Off';
+        label.textContent = audioEnabled ? '신스: 켜짐' : '신스: 꺼짐';
       }
 
       function playResonanceChime(freqBase = 528) {
