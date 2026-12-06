@@ -8,11 +8,11 @@ function syncSideTactics() {
   const selected = tower ? towerById[tower.type] : queued;
   const buildStatus = state.selectedTowerId
     ? `${selected.name} MK-${tower.level} selected`
-    : selected ? `${selected.name} queued` : "No tower design queued";
+    : selected ? `${selected.name} queued` : "대기 중인 타워 설계 없음";
   const signature = threatDefinition(forecast.signature);
   const laneStatus = state.phase === "combat"
     ? `${state.enemies.length} hostiles active`
-    : hover.reason || "Build ready";
+    : hover.reason || "건설 준비됨";
   const renderKey = [
     nextWave,
     forecast.operationLabel,
@@ -42,7 +42,7 @@ function syncSideTactics() {
   }
   els.sideTactics.innerHTML = `
     <div class="tactic-card">
-      <div class="tactic-heading"><span>${state.phase === "combat" ? "Active Zone" : "Next Zone"}</span><span>${forecast.kind}</span></div>
+      <div class="tactic-heading"><span>${state.phase === "combat" ? "활성 구역" : "다음 구역"}</span><span>${forecast.kind}</span></div>
       <div class="threat-band">
         <canvas class="threat-preview" width="320" height="168" aria-label="${signature.name} schematic"></canvas>
         <div class="mini-grid">
@@ -91,7 +91,7 @@ function renderSelectedTowerTactics(tower) {
   const canUpgrade = !maxed && state.credits >= cost;
   const refund = sellValue(tower);
   const nextStats = maxed ? null : getTowerStats({ ...tower, level: tower.level + 1 });
-  const upgradeState = maxed ? "MAXED" : canUpgrade ? "READY" : "NEED CREDITS";
+  const upgradeState = maxed ? "MAXED" : canUpgrade ? "READY" : "크레딧 필요";
   els.sideTactics.innerHTML = `
     <div class="tactic-card tower-command-card">
       <div class="tactic-heading"><span>Selected Tower</span><span>${def.role} MK-${tower.level}</span></div>
@@ -113,8 +113,8 @@ function renderSelectedTowerTactics(tower) {
       <div class="mini-grid">
         <span class="mini-chip ${canUpgrade ? "ready" : maxed ? "maxed" : "blocked"}">Upgrade<strong>${maxed ? "SYNCHED" : `$${fmt(cost)}`}</strong></span>
         <span class="mini-chip">Credits<strong>$${fmt(state.credits)}</strong></span>
-        <span class="mini-chip">Command<strong>${maxed ? "MAX SYNC" : canUpgrade ? "UPGRADE" : "HOLD"}</strong></span>
-        <span class="mini-chip">Recycle<strong>${isFullRefundEligible(tower) ? "FULL REFUND" : "70% RETURN"}</strong></span>
+        <span class="mini-chip">Command<strong>${maxed ? "최대 동기화" : canUpgrade ? "UPGRADE" : "HOLD"}</strong></span>
+        <span class="mini-chip">Recycle<strong>${isFullRefundEligible(tower) ? "전액 환불" : "70% RETURN"}</strong></span>
       </div>
     </div>
     <div class="tactic-card">
@@ -192,5 +192,5 @@ function towerSpecialCopy(tower, stats) {
   if (tower.type === "cryo") return `Prism shots slow enemies by ${Math.round(stats.slow * 100)}% and apply vulnerability for ${stats.vulnTime.toFixed(1)}s.`;
   if (tower.type === "mine") return `Mine layer maintains up to ${stats.mineLimit} armed charges with ${Math.round(stats.mineRadius)}m blast radius.`;
   if (tower.type === "jammer") return `Jammer suppresses armor, burrow, and phasing for ${stats.jamTime.toFixed(1)}s inside its field.`;
-  return "Tower systems nominal.";
+  return "타워 시스템 정상.";
 }

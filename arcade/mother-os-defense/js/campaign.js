@@ -275,7 +275,7 @@ function saveCampaign(campaign = currentState() && currentState().campaign) {
   try {
     window.localStorage.setItem(CAMPAIGN_STORAGE_KEY, JSON.stringify(campaign));
   } catch (error) {
-    if (typeof showToast === "function") showToast("Campaign save unavailable");
+    if (typeof showToast === "function") showToast("캠페인 저장을 사용할 수 없습니다");
   }
 }
 
@@ -1703,7 +1703,7 @@ function buildFacilityRunState(campaign, node) {
     logs: [
       `${operationLabel(operation)} indexed.`,
       `${facilityTypes[node.type].label} modifiers loaded.`,
-      "Build protocol active."
+      "건설 프로토콜 가동 중."
     ]
   };
 }
@@ -1749,7 +1749,7 @@ function buildCampaignMapState(campaign, selectedNodeId = campaign.selectedNodeI
     runStats: null,
     summary: previousState ? previousState.summary : null,
     gameOver: false,
-    logs: ["Campaign map online.", "Select an available facility."]
+    logs: ["캠페인 지도 온라인.", "사용 가능한 시설을 선택하세요."]
   };
 }
 
@@ -1774,15 +1774,15 @@ function selectCampaignNode(nodeId) {
 function startSelectedCampaignFacility() {
   const node = selectedCampaignNode();
   if (!node) {
-    showToast("Select a facility");
+    showToast("시설을 선택하세요");
     return;
   }
   if (node.secured) {
-    showToast("Facility already secured");
+    showToast("이미 확보한 시설입니다");
     return;
   }
   if (!canEnterCampaignNode(node)) {
-    showToast("Route not connected");
+    showToast("연결되지 않은 경로입니다");
     return;
   }
   state.campaign.currentNodeId = node.id;
@@ -1799,7 +1799,7 @@ function exitFacilityToCampaign() {
   state.campaign.selectedNodeId = nodeId;
   state.campaign.currentNodeId = null;
   enterCampaignMap(nodeId);
-  showToast("Facility run suspended");
+  showToast("시설 작전이 중단되었습니다");
 }
 
 function createCheckpointFromState() {
@@ -1889,16 +1889,16 @@ function buildFacilitySummary(node, runStats) {
     title: `${node.facility} Secured`,
     subtitle: `${type.label} / ${node.sectorCount} sectors neutralized`,
     stats: [
-      ["Enemies killed", runStats.kills || 0],
-      ["Bosses defeated", runStats.bossesDefeated || 0],
-      ["Credits earned", `$${fmt(runStats.creditsEarned || 0)}`],
-      ["Credits spent", `$${fmt(runStats.creditsSpent || 0)}`],
-      ["Credits recovered", `$${fmt(runStats.creditsRefunded || 0)}`],
-      ["Score gained", fmt(runStats.scoreGained || 0)],
-      ["Enemies leaked", runStats.enemiesLeaked || 0],
-      ["Core damage", runStats.leakDamage || 0],
-      ["Towers built", runStats.towersBuilt || 0],
-      ["Upgrades installed", runStats.upgrades || 0]
+      ["처치한 적", runStats.kills || 0],
+      ["쓰러뜨린 보스", runStats.bossesDefeated || 0],
+      ["벌어들인 크레딧", `$${fmt(runStats.creditsEarned || 0)}`],
+      ["쓴 크레딧", `$${fmt(runStats.creditsSpent || 0)}`],
+      ["회수한 크레딧", `$${fmt(runStats.creditsRefunded || 0)}`],
+      ["획득 점수", fmt(runStats.scoreGained || 0)],
+      ["놓친 적", runStats.enemiesLeaked || 0],
+      ["코어 피해", runStats.leakDamage || 0],
+      ["지은 타워", runStats.towersBuilt || 0],
+      ["설치한 업그레이드", runStats.upgrades || 0]
     ]
   };
 }

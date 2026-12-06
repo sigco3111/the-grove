@@ -18,11 +18,11 @@ function waveForecast(wave, operation = state.operation) {
     bossWave,
     count,
     threat,
-    kind: bossWave ? "BOSS ZONE" : "SECTOR",
+    kind: bossWave ? "보스 구역" : "SECTOR",
     signature,
     duration: formatDuration(seconds),
     note: bossWave
-      ? `${zone.facility} final sector. ${bossDef ? bossDef.name : "Boss signature"} is breaching the route.`
+      ? `${zone.facility} final sector. ${bossDef ? bossDef.name : "보스 신호"} is breaching the route.`
       : `Countdown route falls from Sector ${zone.sector} toward the Sector 1 boss zone.`
   };
 }
@@ -139,31 +139,31 @@ function isFullRefundEligible(tower) {
 
 function validatePlacement(x, y) {
   if (state.mode === "campaign") {
-    return { valid: false, reason: "Campaign map active" };
+    return { valid: false, reason: "캠페인 지도 활성" };
   }
   if (x < 34 || x > BOARD.width - 34 || y < 34 || y > BOARD.height - 34) {
-    return { valid: false, reason: "Outside grid" };
+    return { valid: false, reason: "격자 밖" };
   }
   if (state.towers.length >= state.towerCapacity) {
-    return { valid: false, reason: "Tower capacity full" };
+    return { valid: false, reason: "타워 수용량 가득 참" };
   }
   const pathHit = closestPathPoint(x, y);
   if (pathHit.distance < BOARD.pathWidth / 2 + 26) {
-    return { valid: false, reason: "Path conflict" };
+    return { valid: false, reason: "경로 충돌" };
   }
   for (const tower of state.towers) {
     if (Math.hypot(tower.x - x, tower.y - y) < 58) {
-      return { valid: false, reason: "Too close to tower" };
+      return { valid: false, reason: "타워와 너무 가까움" };
     }
   }
-  return { valid: true, reason: "Build ready" };
+  return { valid: true, reason: "건설 준비됨" };
 }
 
 function placeTower(x, y) {
   if (state.mode === "campaign") return;
   const def = towerById[state.placingType];
   if (!def) {
-    showToast("Select a tower design");
+    showToast("타워 설계를 선택하세요");
     return;
   }
   const placement = validatePlacement(x, y);
@@ -172,7 +172,7 @@ function placeTower(x, y) {
     return;
   }
   if (state.credits < def.cost) {
-    showToast("Insufficient credits");
+    showToast("크레딧 부족");
     playSound("leak");
     return;
   }
@@ -219,9 +219,9 @@ function clearSelection(showMessage = false) {
   const hadSelection = !!state.selectedTowerId || !!state.placingType;
   state.selectedTowerId = null;
   state.placingType = null;
-  hover.reason = "Select a tower design";
+  hover.reason = "타워 설계를 선택하세요";
   if (showMessage && hadSelection) {
-    showToast("Selection cleared");
+    showToast("선택 해제됨");
   }
 }
 
@@ -235,7 +235,7 @@ function queueBuild(type) {
   }
   state.placingType = type;
   state.selectedTowerId = null;
-  hover.reason = "Build ready";
+  hover.reason = "건설 준비됨";
   showToast(`${def.name} queued`);
 }
 
@@ -249,16 +249,16 @@ function upgradeSelected() {
   if (state.mode === "campaign") return;
   const tower = selectedTower();
   if (!tower) {
-    showToast("No tower selected");
+    showToast("선택한 타워 없음");
     return;
   }
   if (tower.level >= MAX_TOWER_LEVEL) {
-    showToast("Tower fully synchronized");
+    showToast("타워 완전 동기화");
     return;
   }
   const cost = upgradeCost(tower);
   if (state.credits < cost) {
-    showToast("Insufficient credits");
+    showToast("크레딧 부족");
     playSound("leak");
     return;
   }
@@ -304,8 +304,8 @@ function resetGame() {
     const node = campaign.nodes[state.facilityNodeId];
     state = buildFacilityRunState(campaign, node);
     resetRenderKeys();
-    log("Facility attempt restored to last secured sector.");
-    showToast("Facility retry restored");
+    log("시설 시도가 마지막으로 확보한 구역으로 복원되었습니다.");
+    showToast("시설 재시도 복원됨");
     return;
   }
   state = makeInitialState();
@@ -316,8 +316,8 @@ function resetGame() {
   inspectorRenderKey = "";
   logRenderKey = "";
   enemySpriteCache.clear();
-  log("Operation rebooted.");
-  showToast("Mother OS reboot complete");
+  log("작전이 재부팅되었습니다.");
+  showToast("Mother OS 재부팅 완료");
 }
 
 function generateWave(wave, operation) {
@@ -398,7 +398,7 @@ function startWave() {
   state.waveSpawned = 0;
   state.waveResolved = 0;
   log(`${state.wavePlan.operationLabel} inbound.`);
-  showToast(state.wavePlan.bossWave ? "Boss sector detected" : `Sector ${state.wavePlan.sector} launched`);
+  showToast(state.wavePlan.bossWave ? "보스 구역 감지" : `Sector ${state.wavePlan.sector} launched`);
   playSound("wave");
 }
 
@@ -524,7 +524,7 @@ function updateEnemies(dt) {
       addRunStat("enemiesLeaked", 1);
       addRunStat("leakDamage", enemy.leak);
       log(`${enemy.name} breached the core.`);
-      showToast("Core integrity compromised");
+      showToast("코어 무결성 훼손");
       playSound("leak");
       const end = pointAtDistance(path.total);
       addEffect({ type: "ring", x: end.x, y: end.y, radius: 18, maxRadius: 130, color: "#ff5f61", life: 0.7, maxLife: 0.7 });
@@ -794,8 +794,8 @@ function killEnemy(enemy) {
     const bossBonus = 85 + state.wave * 7;
     state.credits += bossBonus;
     addRunStat("creditsEarned", bossBonus);
-    log("Boss chassis dismantled.");
-    showToast("Boss dismantled");
+    log("보스 차체를 해체했습니다.");
+    showToast("보스 해체됨");
   }
 }
 
@@ -863,10 +863,10 @@ function checkWaveComplete() {
     addRunStat("creditsEarned", bonus);
     state.phase = "planning";
     log(`${clearedPlan ? clearedPlan.operationLabel : `Wave ${state.wave}`} cleared. Buffer +$${bonus}.`);
-    showToast(clearedPlan && clearedPlan.bossWave ? "Boss sector cleared" : `Sector ${clearedPlan ? clearedPlan.sector : state.wave} cleared`);
+    showToast(clearedPlan && clearedPlan.bossWave ? "보스 구역 소탕" : `Sector ${clearedPlan ? clearedPlan.sector : state.wave} cleared`);
     if (clearedPlan && clearedPlan.bossWave && state.lives < 25) {
       state.lives += 1;
-      log("Core integrity patched.");
+      log("코어 무결성이 복구되었습니다.");
     }
     advanceOperationAfterClear(clearedPlan);
     if (state.mode !== "campaign") {
@@ -882,8 +882,8 @@ function triggerGameOver() {
   state.gameOver = true;
   state.phase = "gameover";
   state.spawnQueue = [];
-  log("Mother OS link severed.");
-  showToast("Sector lost. Reboot available.");
+  log("Mother OS 연결이 끊어졌습니다.");
+  showToast("구역 상실. 재부팅할 수 있습니다.");
 }
 
 // Export for testing

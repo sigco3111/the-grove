@@ -20,7 +20,7 @@ function syncUI() {
   els.speedBtn.disabled = false;
   els.autoBtn.disabled = false;
   els.soundBtn.disabled = false;
-  els.linkStatus.textContent = state.gameOver ? "SYS LINK: SEVERED" : state.paused ? "SYS LINK: HOLD" : "SYS LINK: STABLE";
+  els.linkStatus.textContent = state.gameOver ? "시스템 연결: 끊김" : state.paused ? "시스템 연결: 보류" : "시스템 링크: 안정";
   els.creditsReadout.textContent = `$${fmt(state.credits)}`;
   els.livesReadout.textContent = `${state.lives}/${STARTING_LIVES}`;
   els.scoreReadout.textContent = fmt(state.score).padStart(6, "0");
@@ -83,7 +83,7 @@ function syncCampaignUI() {
   const available = visible.filter((item) => canEnterCampaignNode(item, campaign));
   const secured = visible.filter((item) => item.secured);
   const progress = visible.length ? Math.round(secured.length / visible.length * 100) : 0;
-  document.title = node ? `Mother OS: Campaign / ${node.facility}` : "Mother OS: Campaign Map";
+  document.title = node ? `Mother OS: Campaign / ${node.facility}` : "Mother OS: 캠페인 지도";
   els.resourceTitle.textContent = "캠페인 피드";
   els.creditsLabel.textContent = "확보됨";
   els.livesLabel.textContent = "경로";
@@ -91,7 +91,7 @@ function syncCampaignUI() {
   els.creditsReadout.textContent = `${secured.length}/${visible.length}`;
   els.livesReadout.textContent = `${available.length} ready`;
   els.scoreReadout.textContent = fmt(campaign.stats.totalScore || 0).padStart(6, "0");
-  els.linkStatus.textContent = "SURVEY MAP: STABLE";
+  els.linkStatus.textContent = "측량 지도: 안정";
   els.phaseReadout.textContent = "CAMPAIGN";
   els.activeReadout.textContent = String(available.length).padStart(2, "0");
   els.threatReadout.textContent = node && node.secured ? "SECURED" : node && canEnterCampaignNode(node, campaign) ? "AVAILABLE" : "LOCKED";

@@ -60,7 +60,7 @@ let pathPoints = DEFAULT_PATH_POINTS.map((point) => ({ ...point }));
 const facilityTypes = {
   tokamak: {
     label: "Tokamak Reactor",
-    desc: "Plasma infrastructure. Fast pressure and volatile returns.",
+    desc: "플라즈마 시설. 빠른 압력과 불안정한 보상.",
     glyph: "tokamak",
     color: "#ffcf5a",
     accent: "#85ff91",
@@ -77,7 +77,7 @@ const facilityTypes = {
   },
   radar: {
     label: "Radar Array",
-    desc: "Signal-dense approach. More phasing and burrowing threats.",
+    desc: "신호가 빽빽한 접근로. 위상 이동과 땅파기 위협이 더 많음.",
     glyph: "radar",
     color: "#d6c3ff",
     accent: "#7ce8ff",
@@ -94,7 +94,7 @@ const facilityTypes = {
   },
   annex: {
     label: "Annex Complex",
-    desc: "Layered civic grid. Balanced pressure from all vectors.",
+    desc: "겹겹의 도시 격자. 모든 방향에서 고른 압박.",
     glyph: "annex",
     color: "#85ff91",
     accent: "#d2ff78",
@@ -111,7 +111,7 @@ const facilityTypes = {
   },
   cryo: {
     label: "Bio Research Facility",
-    desc: "Containment domes. Slower lanes, resilient anomalies.",
+    desc: "격리 돔. 느린 경로, 끈질긴 이상체.",
     glyph: "bio",
     color: "#b8f7ff",
     accent: "#7ce8ff",
@@ -128,7 +128,7 @@ const facilityTypes = {
   },
   foundry: {
     label: "Mining Operation",
-    desc: "Excavation works. Fewer but harder armored chassis.",
+    desc: "굴착 공사장. 수는 적지만 더 단단한 장갑 차체.",
     glyph: "mining",
     color: "#d2ff78",
     accent: "#ffcf5a",
@@ -145,7 +145,7 @@ const facilityTypes = {
   },
   power: {
     label: "Power Plant",
-    desc: "High-output stacks. Heavy armor and unstable surges.",
+    desc: "고출력 굴뚝. 두꺼운 장갑과 불안정한 급등.",
     glyph: "power",
     color: "#ffcf5a",
     accent: "#d2ff78",
@@ -162,7 +162,7 @@ const facilityTypes = {
   },
   comms: {
     label: "Communications Hub",
-    desc: "Uplink nests. More mimics and signal anomalies.",
+    desc: "업링크 둥지. 모방체와 신호 이상체가 더 많음.",
     glyph: "comms",
     color: "#d6c3ff",
     accent: "#85ff91",
@@ -179,7 +179,7 @@ const facilityTypes = {
   },
   hydro: {
     label: "Hydroponics Farm",
-    desc: "Greenhouse corridors. Many light biological swarms.",
+    desc: "온실 복도. 가벼운 생체 무리가 많음.",
     glyph: "hydro",
     color: "#85ff91",
     accent: "#b9ffbd",
@@ -196,7 +196,7 @@ const facilityTypes = {
   },
   vehicle: {
     label: "Vehicle Depot",
-    desc: "Armored bays. Mixed packs with heavier walkers.",
+    desc: "장갑 정비 구역. 더 무거운 보행체가 섞인 무리.",
     glyph: "vehicle",
     color: "#7ce8ff",
     accent: "#ffcf5a",
@@ -213,7 +213,7 @@ const facilityTypes = {
   },
   satellite: {
     label: "Satellite Uplink",
-    desc: "Orbital relay. Fast phasing threats and weak armor.",
+    desc: "궤도 중계. 빠르게 위상 이동하는 위협, 약한 장갑.",
     glyph: "satellite",
     color: "#b8f7ff",
     accent: "#d6c3ff",
@@ -230,7 +230,7 @@ const facilityTypes = {
   },
   cargo: {
     label: "Storage Facility",
-    desc: "Dense storage blocks. Bigger packs, softer armor.",
+    desc: "빽빽한 저장 구역. 더 큰 무리, 더 무른 장갑.",
     glyph: "storage",
     color: "#7ce8ff",
     accent: "#b9ffbd",
@@ -247,7 +247,7 @@ const facilityTypes = {
   },
   command: {
     label: "Command Center",
-    desc: "Hardened control nexus. Elite-heavy final approach.",
+    desc: "강화된 관제 중추. 정예 위주의 최종 접근.",
     glyph: "command",
     color: "#ffcf5a",
     accent: "#d6c3ff",
@@ -271,7 +271,7 @@ const towerDefs = [
     id: "pulse",
     code: "01",
     name: "Pulse Needle",
-    desc: "High-rate kinetic piercing fire.",
+    desc: "고속 운동 관통 사격.",
     cost: 75,
     damage: 24,
     range: 138,
@@ -283,7 +283,7 @@ const towerDefs = [
     id: "arc",
     code: "02",
     name: "Arc Relay",
-    desc: "Chains lightning between targets.",
+    desc: "표적 사이로 번개를 이어 갑니다.",
     cost: 125,
     damage: 34,
     range: 140,
@@ -295,7 +295,7 @@ const towerDefs = [
     id: "cryo",
     code: "03",
     name: "Cryo Prism",
-    desc: "Slows and weakens enemies in range.",
+    desc: "범위 안의 적을 느리게 하고 약화시킵니다.",
     cost: 105,
     damage: 13,
     range: 132,
@@ -307,7 +307,7 @@ const towerDefs = [
     id: "mine",
     code: "04",
     name: "Mine Layer",
-    desc: "Deploys proximity mines on the path.",
+    desc: "경로에 근접 지뢰를 설치합니다.",
     cost: 95,
     damage: 78,
     range: 150,
@@ -319,7 +319,7 @@ const towerDefs = [
     id: "jammer",
     code: "05",
     name: "Signal Jammer",
-    desc: "Disrupts armor, burrow, and phasing.",
+    desc: "장갑, 땅파기, 위상 이동을 교란합니다.",
     cost: 110,
     damage: 17,
     range: 126,
@@ -333,7 +333,7 @@ const enemyDefs = {
   crawler: {
     code: "01",
     name: "Crawler Drone",
-    desc: "Fast, light armor. Swarm executor.",
+    desc: "빠르고 장갑이 얇다. 무리의 집행자.",
     hp: 54,
     speed: 68,
     armor: 0,
@@ -347,7 +347,7 @@ const enemyDefs = {
   beetle: {
     code: "02",
     name: "Shield Beetle",
-    desc: "Armored front shell. Jam to crack.",
+    desc: "장갑 앞 껍질. 교란하면 깨진다.",
     hp: 146,
     speed: 39,
     armor: 8,
@@ -361,7 +361,7 @@ const enemyDefs = {
   slime: {
     code: "03",
     name: "Split Slime",
-    desc: "Divides into smaller slimes on death.",
+    desc: "죽으면 더 작은 슬라임으로 갈라진다.",
     hp: 106,
     speed: 47,
     armor: 1.5,
@@ -375,7 +375,7 @@ const enemyDefs = {
   worm: {
     code: "04",
     name: "Burrower Worm",
-    desc: "Digs under fire. Mines still connect.",
+    desc: "사격 아래를 판다. 지뢰는 여전히 맞는다.",
     hp: 192,
     speed: 35,
     armor: 5,
@@ -388,8 +388,8 @@ const enemyDefs = {
   },
   wisp: {
     code: "05",
-    name: "Static Wisp",
-    desc: "Electrical anomaly. Unpredictable.",
+    name: "정전기 도깨비불",
+    desc: "전기 이상체. 예측할 수 없다.",
     hp: 118,
     speed: 74,
     armor: 0.5,
@@ -403,7 +403,7 @@ const enemyDefs = {
   juggernaut: {
     code: "06",
     name: "Juggernaut Walker",
-    desc: "Slow assault unit. Heavy armor.",
+    desc: "느린 돌격 유닛. 두꺼운 장갑.",
     hp: 468,
     speed: 28,
     armor: 15,
@@ -417,7 +417,7 @@ const enemyDefs = {
   phantom: {
     code: "07",
     name: "Phantom Mimic",
-    desc: "Copies defeated units' appearance.",
+    desc: "쓰러진 유닛의 모습을 베낀다.",
     hp: 208,
     speed: 52,
     armor: 3,
@@ -431,7 +431,7 @@ const enemyDefs = {
   mite: {
     code: "08",
     name: "Harvester Mite",
-    desc: "Low crawler with hooked mandibles.",
+    desc: "갈고리 턱을 가진 낮은 기어다니는 벌레.",
     hp: 162,
     speed: 55,
     armor: 4,
@@ -445,7 +445,7 @@ const enemyDefs = {
   leech: {
     code: "09",
     name: "Void Leech",
-    desc: "Armored tunnel leech with bite armor.",
+    desc: "물어뜯는 장갑을 두른 터널 거머리.",
     hp: 292,
     speed: 33,
     armor: 7.5,
@@ -459,7 +459,7 @@ const enemyDefs = {
   obelisk: {
     code: "10",
     name: "Obelisk Floater",
-    desc: "Crystal relay drifting over fire lanes.",
+    desc: "사격 경로 위를 떠도는 수정 중계기.",
     hp: 242,
     speed: 44,
     armor: 5,
@@ -476,7 +476,7 @@ const bossDefs = {
   hive: {
     code: "B-01",
     name: "The Hive Mother",
-    desc: "Brood sovereign with layered shell vents and hooked strike legs.",
+    desc: "겹겹의 껍질 배출구와 갈고리 타격 다리를 가진 무리의 군주.",
     hp: 620,
     speed: 24,
     armor: 16,
@@ -490,7 +490,7 @@ const bossDefs = {
   conduit: {
     code: "B-02",
     name: "The Conduit",
-    desc: "Segmented relay horror with turbine maw and dorsal armor spines.",
+    desc: "터빈 아가리와 등 장갑 가시를 가진 마디진 중계 괴물.",
     hp: 560,
     speed: 29,
     armor: 14,
@@ -504,7 +504,7 @@ const bossDefs = {
   colossus: {
     code: "B-03",
     name: "The Void Colossus",
-    desc: "Massive rupture chassis venting a vertical core breach.",
+    desc: "수직 코어 균열을 뿜어내는 거대한 파열 차체.",
     hp: 720,
     speed: 18,
     armor: 20,
@@ -518,7 +518,7 @@ const bossDefs = {
   harvester: {
     code: "B-04",
     name: "The Harvester",
-    desc: "Crystalline reaper chassis with scythe pylons and a live core.",
+    desc: "낫 기둥과 살아 있는 코어를 가진 수정 수확 차체.",
     hp: 640,
     speed: 25,
     armor: 17,

@@ -1874,7 +1874,7 @@ function drawCampaignSelectionPanel(campaign) {
   ctx.font = "10px Courier New, monospace";
   ctx.fillText(type.desc.toUpperCase().slice(0, 31), 14, 40);
   ctx.fillStyle = "#b9ffbd";
-  ctx.fillText(node.secured ? "STATUS: SECURED" : canEnterCampaignNode(node, campaign) ? `READY: SECTOR ${node.currentSector}` : "STATUS: ROUTE LOCKED", 14, 58);
+  ctx.fillText(node.secured ? "상태: 확보됨" : canEnterCampaignNode(node, campaign) ? `READY: SECTOR ${node.currentSector}` : "상태: 경로 잠김", 14, 58);
   ctx.fillText(`EXITS: ${node.plannedExitCount}  FACILITIES: ${campaign.stats.facilitiesSecured}`, 14, 73);
   ctx.restore();
 }
@@ -2593,7 +2593,7 @@ function drawPhaseOverlay() {
     ctx.fillStyle = state.gameOver ? "#ffb0b0" : "#c4f7ff";
     ctx.font = "700 24px Courier New, monospace";
     ctx.textAlign = "center";
-    ctx.fillText(state.gameOver ? "SECTOR LOST" : "SIMULATION PAUSED", BOARD.width / 2, BOARD.height / 2 + 8);
+    ctx.fillText(state.gameOver ? "구역 상실" : "시뮬레이션 일시정지", BOARD.width / 2, BOARD.height / 2 + 8);
   }
   ctx.restore();
 }
