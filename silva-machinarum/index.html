@@ -2301,7 +2301,7 @@ void main() {
     toggle.addEventListener('click', () => {
       userPaused = !userPaused;
       toggle.setAttribute('aria-pressed', String(userPaused));
-      const label = userPaused ? 'Resume the scene' : '장면 일시 정지';
+      const label = userPaused ? '장면 다시 시작' : '장면 일시 정지';
       toggle.setAttribute('aria-label', label);
       toggle.title = label;
       requestRender();
