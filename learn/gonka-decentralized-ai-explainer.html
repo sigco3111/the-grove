@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -1560,7 +1560,7 @@
 <div class="progress" id="progress"></div>
 
 <header class="topbar" aria-label="Page navigation">
-  <a class="brand" href="#top" aria-label="Back to top">
+  <a class="brand" href="#top" aria-label="맨 위로">
     <span class="brand-mark" aria-hidden="true"></span>
     <strong>Gonka explained</strong>
   </a>
@@ -1741,7 +1741,7 @@
         </div>
 
         <div class="foundation-grid reveal" aria-label="Four blockchain foundations">
-          <article class="foundation-card" data-step="1"><div class="icon">01</div><h3>Ledger</h3><p>An ordered record of events and balances. In a blockchain, many computers hold copies instead of trusting one database owner.</p></article>
+          <article class="foundation-card" data-step="1"><div class="icon">01</div><h3>장부</h3><p>An ordered record of events and balances. In a blockchain, many computers hold copies instead of trusting one database owner.</p></article>
           <article class="foundation-card" data-step="2"><div class="icon">02</div><h3>Block</h3><p>A batch of new ledger entries. A block can contain transfers, task records, signatures, commitments or votes. Accepted blocks extend the shared history.</p></article>
           <article class="foundation-card" data-step="3"><div class="icon">03</div><h3>Consensus</h3><p>The protocol rules computers use to agree on the accepted next block and therefore the accepted history. This is operational agreement, not general social consensus.</p></article>
           <article class="foundation-card" data-step="4"><div class="icon">04</div><h3>Voting weight</h3><p>The amount of influence a participant’s signature carries. “Majority” means more than half of total weight, not necessarily more than half of the people or machines.</p></article>
@@ -2056,7 +2056,7 @@
             <span class="section-index">04 / What the math implies</span>
             <h2>Shorter Sprints save energy, but make voting weights noisier.</h2>
           </div>
-          <p class="section-intro">A <strong>binomial count</strong> is simply the number of wins in repeated yes/no trials with the same win chance. If a Host completes <em>n</em> attempts and each wins with probability <em>p</em>, the long-run average is <em>np</em>. The <strong>standard deviation</strong>, roughly √<em>np(1−p)</em>, is the typical random distance from that average. Dividing that deviation by the average gives relative measurement noise, which falls only as 1/√hits. The design must collect enough hits to rank Hosts reliably without making validation expensive. The paper states the threshold but does not calibrate this tradeoff.</p>
+          <p class="section-intro">A <strong>binomial count</strong> is simply the number of wins in repeated yes/no trials with the same win chance. If a Host completes <em>n</em> attempts and each wins with probability <em>p</em>, the long-run average is <em>np</em>을 향해 내려갑니다. <strong>standard deviation</strong>, roughly √<em>np(1−p)</em>, is the typical random distance from that average. Dividing that deviation by the average gives relative measurement noise, which falls only as 1/√hits. The design must collect enough hits to rank Hosts reliably without making validation expensive. The paper states the threshold but does not calibrate this tradeoff.</p>
         </div>
 
         <div class="grid-3 reveal">
@@ -2449,7 +2449,7 @@
             <summary>Blockchain foundations</summary>
             <div class="glossary-grid">
               <article class="glossary-card" id="term-blockchain" data-term-key="blockchain" data-aliases="chain distributed ledger"><span class="origin">Background</span><h3>Blockchain</h3><p class="definition">A replicated ledger whose accepted history is extended in blocks under shared consensus rules. Cryptographic links and signatures make unauthorized changes detectable.</p><p class="in-paper"><strong>In this paper:</strong> the coordination and settlement layer for compute weights, assignments, commitments, payments and votes. The GPUs perform most AI work off-chain.</p></article>
-              <article class="glossary-card" id="term-ledger" data-term-key="ledger" data-aliases="record history"><span class="origin">Background</span><h3>Ledger</h3><p class="definition">The ordered record of balances, events and state changes that network nodes agree to maintain.</p><p class="in-paper"><strong>In this paper:</strong> records compute evidence, duties, rewards and governance outcomes.</p></article>
+              <article class="glossary-card" id="term-ledger" data-term-key="ledger" data-aliases="record history"><span class="origin">Background</span><h3>장부</h3><p class="definition">The ordered record of balances, events and state changes that network nodes agree to maintain.</p><p class="in-paper"><strong>In this paper:</strong> records compute evidence, duties, rewards and governance outcomes.</p></article>
               <article class="glossary-card" id="term-block" data-term-key="block" data-aliases="blocks block hash"><span class="origin">Background</span><h3>Block</h3><p class="definition">A batch of new ledger entries plus metadata linking it to prior accepted history.</p><p class="in-paper"><strong>In this paper:</strong> Sprints and randomness are scheduled relative to block intervals, and weighted signatures decide whether a candidate block is accepted.</p></article>
               <article class="glossary-card" id="term-consensus" data-term-key="consensus" data-aliases="consensus mechanism canonical"><span class="origin">Background</span><h3>Consensus</h3><p class="definition">The protocol process by which independent nodes agree on the accepted ledger history and reject conflicting alternatives.</p><p class="in-paper"><strong>Do not confuse with governance:</strong> consensus accepts current blocks; governance changes rules.</p></article>
               <article class="glossary-card" id="term-governance" data-term-key="governance" data-aliases="protocol voting proposal"><span class="origin">Background + paper-specific</span><h3>Governance</h3><p class="definition">Voting on protocol parameters, upgrades or rules rather than deciding one current transaction or block.</p><p class="in-paper"><strong>In this paper:</strong> votes are weighted by recent Proof of Compute, with most weight activated only after GNK collateral is locked.</p></article>
@@ -2470,7 +2470,7 @@
               <article class="glossary-card" id="term-sprint" data-term-key="sprint" data-aliases="sprints compute sprint"><span class="origin">Paper-specific</span><h3>Sprint</h3><p class="definition">The synchronized, time-bounded event in which all Hosts run the Transformer-based Proof-of-Work test. The paper gives about ten minutes as an illustrative duration.</p><p class="in-paper"><strong>Output:</strong> each Host’s valid-hit count determines its weight until the next Sprint.</p></article>
               <article class="glossary-card" id="term-proof-of-compute" data-term-key="proof-of-compute" data-aliases="poc proof of compute compute weight"><span class="origin">Paper-specific</span><h3>Proof of Compute (PoC) weight</h3><p class="definition">The numerical weight derived from validated computational evidence produced during the Sprint.</p><p class="in-paper"><strong>Used for:</strong> consensus, job allocation, validation duty, rewards and governance. It is the score produced by the proposed PoW mechanism, not a separate unrelated mechanism.</p></article>
               <article class="glossary-card" id="term-nonce" data-term-key="nonce" data-aliases="nonces trial number input seed"><span class="origin">Background + paper-specific</span><h3>Nonce</h3><p class="definition">An arbitrary number varied from attempt to attempt. It gives each computation trial a different input.</p><p class="in-paper"><strong>In the Sprint:</strong> nonce + Host identity seed + Sprint seed deterministically produce a Transformer input. Winning nonces are submitted as proofs.</p></article>
-              <article class="glossary-card" id="term-seed" data-term-key="seed" data-aliases="sprint seed node seed random seed"><span class="origin">Background</span><h3>Seed</h3><p class="definition">A starting value used by a deterministic pseudorandom process. The same seed and algorithm reproduce the same result.</p><p class="in-paper"><strong>Sprint Seed:</strong> shared and unpredictable; <strong>Node Seed:</strong> tied to a Host’s public key.</p></article>
+              <article class="glossary-card" id="term-seed" data-term-key="seed" data-aliases="sprint seed node seed random seed"><span class="origin">Background</span><h3>시드</h3><p class="definition">A starting value used by a deterministic pseudorandom process. The same seed and algorithm reproduce the same result.</p><p class="in-paper"><strong>Sprint Seed:</strong> shared and unpredictable; <strong>Node Seed:</strong> tied to a Host’s public key.</p></article>
               <article class="glossary-card" id="term-difficulty" data-term-key="difficulty" data-aliases="distance threshold target vector appropriate vector"><span class="origin">Paper-specific</span><h3>Target, threshold and difficulty</h3><p class="definition">A trial wins when its final output vector is close enough to a common Target Vector. The distance threshold controls how rarely that happens.</p><p class="in-paper"><strong>Illustrative setting:</strong> approximately one winning vector per 900 attempts.</p></article>
               <article class="glossary-card" id="term-epoch" data-term-key="epoch" data-aliases="cycle epochs cycles"><span class="origin">Paper-specific usage</span><h3>Epoch / cycle</h3><p class="definition">A bounded operating period. This tutorial uses it for the interval from one Sprint to the next, during which the latest compute weight remains active.</p><p class="in-paper"><strong>Caution:</strong> the document uses “cycle” and “epoch” in overlapping contexts rather than giving one strict global definition.</p></article>
             </div>

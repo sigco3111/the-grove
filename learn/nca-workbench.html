@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Neural Cellular Automata Workbench</title>
+<title>신경 셀룰러 오토마타 워크벤치</title>
 <meta name="description" content="A WebGL2 workbench where every cell runs the same small neural network over sixteen channels in one shader pass. Paint emitters, voids and anchors, scramble the hidden state, and trace any of the 5,376 weights.">
 <meta name="theme-color" content="#06090f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307101a'/%3E%3Crect x='4.5' y='4.5' width='5' height='5' rx='1' fill='%2335e3f4'/%3E%3Crect x='10.5' y='4.5' width='5' height='5' rx='1' fill='%23f4a92b'/%3E%3Crect x='16.5' y='4.5' width='5' height='5' rx='1' fill='%23ef4fd5'/%3E%3Crect x='22.5' y='4.5' width='5' height='5' rx='1' fill='%2356dcae'/%3E%3Cg fill='%238ea8ff'%3E%3Crect x='4.5' y='10.5' width='5' height='5' rx='1'/%3E%3Crect x='10.5' y='10.5' width='5' height='5' rx='1' opacity='.75'/%3E%3Crect x='16.5' y='10.5' width='5' height='5' rx='1' opacity='.55'/%3E%3Crect x='22.5' y='10.5' width='5' height='5' rx='1' opacity='.35'/%3E%3C/g%3E%3Cg fill='%23ffc978'%3E%3Crect x='4.5' y='16.5' width='5' height='5' rx='1' opacity='.35'/%3E%3Crect x='10.5' y='16.5' width='5' height='5' rx='1' opacity='.55'/%3E%3Crect x='16.5' y='16.5' width='5' height='5' rx='1' opacity='.75'/%3E%3Crect x='22.5' y='16.5' width='5' height='5' rx='1'/%3E%3C/g%3E%3Cg fill='%23b996ff'%3E%3Crect x='4.5' y='22.5' width='5' height='5' rx='1'/%3E%3Crect x='10.5' y='22.5' width='5' height='5' rx='1' opacity='.7'/%3E%3Crect x='16.5' y='22.5' width='5' height='5' rx='1' opacity='.45'/%3E%3Crect x='22.5' y='22.5' width='5' height='5' rx='1' opacity='.3'/%3E%3C/g%3E%3C/svg%3E">
@@ -462,7 +462,7 @@
 
 <div class="topbar">
   <div class="topbar-inner">
-    <a class="crumb" href="./">&larr; <span class="c-grove">The Grove /</span> Learn</a>
+    <a class="crumb" href="./">&larr; <span class="c-grove">The Grove /</span> 배우기</a>
     <span class="status" id="gpuStatusBadge"><i aria-hidden="true"></i><span id="gpuStatusText">WebGL2 &middot; 4 &times; RGBA16F targets</span></span>
     <dl class="meters" aria-label="Live performance">
       <div class="m-fps"><dt>fps</dt><dd id="telemetryFps">&mdash;</dd></div>
@@ -470,7 +470,7 @@
       <div><dt>steps</dt><dd id="telemetryTotalSteps">0</dd></div>
       <div class="m-mem"><dt>state</dt><dd id="telemetryVram">&mdash;</dd></div>
     </dl>
-    <button class="btn btn-ghost" id="btnShowShaderModal" type="button">Shaders</button>
+    <button class="btn btn-ghost" id="btnShowShaderModal" type="button">셰이더</button>
   </div>
 </div>
 
@@ -514,7 +514,7 @@
       </section>
 
       <section class="panel" aria-labelledby="h-run">
-        <header class="panel-head"><span class="idx">02</span><h2 id="h-run">Run</h2></header>
+        <header class="panel-head"><span class="idx">02</span><h2 id="h-run">실행</h2></header>
         <div class="run-top">
           <button class="btn btn-primary" id="btnTogglePause" type="button"></button>
           <button class="btn" id="btnStepOnce" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.6v8.8c0 .5.5.8.9.5l6.6-4.4c.4-.3.4-.8 0-1L4.4 3.1c-.4-.3-.9 0-.9.5z"/><rect x="11.5" y="3" width="2" height="10" rx="1"/></svg><span>Step</span></button>
@@ -536,7 +536,7 @@
     </div>
 
     <!-- CENTER: the field -->
-    <section class="stage" aria-label="Simulation">
+    <section class="stage" aria-label="시뮬레이션">
       <div class="stage-bar">
         <div class="seg" role="group" aria-label="Display">
           <button type="button" data-vis="0" aria-pressed="true">Composite</button>
@@ -633,7 +633,7 @@
 
   <section class="notes" aria-labelledby="how-title">
     <div class="notes-head">
-      <p class="eyebrow">How it works</p>
+      <p class="eyebrow">사용법</p>
       <h2 id="how-title">One update, start to finish</h2>
     </div>
 
@@ -689,7 +689,7 @@
       <h2 id="shaderTitle">GLSL ES 3.00 shaders</h2>
       <p>Each pass draws one full-screen triangle. The step and brush passes write all four state textures at once.</p>
     </div>
-    <button class="btn btn-ghost" id="btnCloseShaderModal" type="button">Close</button>
+    <button class="btn btn-ghost" id="btnCloseShaderModal" type="button">닫기</button>
   </div>
   <div class="seg dlg-tabs" role="group" aria-label="Shader">
     <button type="button" data-src="step" aria-pressed="true">Step</button>
@@ -1938,7 +1938,7 @@ void main() {
   const ICON_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.6v8.8c0 .5.5.8.9.5l6.8-4.4c.4-.3.4-.8 0-1L5.9 3.1c-.4-.3-.9 0-.9.5z"/></svg>';
   function setPaused(paused) {
     isPaused = paused;
-    pauseBtn.innerHTML = (paused ? ICON_PLAY : ICON_PAUSE) + `<span>${paused ? "Resume" : "Pause"}</span>`;
+    pauseBtn.innerHTML = (paused ? ICON_PLAY : ICON_PAUSE) + `<span>${paused ? "재개" : "일시정지"}</span>`;
   }
   pauseBtn.addEventListener("click", () => setPaused(!isPaused));
 

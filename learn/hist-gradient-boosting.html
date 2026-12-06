@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -328,7 +328,7 @@
       <div class="btn-row">
         <button class="btn" id="stepBtn">+1 Tree</button>
         <button class="btn secondary" id="playBtn">▶ Auto-boost</button>
-        <button class="btn ghost" id="resetBtn">↺ Reset</button>
+        <button class="btn ghost" id="resetBtn">↺ 초기화</button>
       </div>
     </div>
 
@@ -385,7 +385,7 @@
       </div>
     </div>
 
-    <footer>Part of <a href="../">Fun with AI</a> · Learn</footer>
+    <footer>소속: <a href="../">AI와 함께 놀기</a> · 배우기</footer>
   </div>
 
   <script>
@@ -753,7 +753,7 @@
   $('playBtn').addEventListener('click', () => {
     if (playing) { stopPlay(); return; }
     playing = true;
-    $('playBtn').textContent = '⏸ Pause';
+    $('playBtn').textContent = '⏸ 일시정지';
     playTimer = setInterval(() => {
       addTree();
       if (trees >= 60) stopPlay();

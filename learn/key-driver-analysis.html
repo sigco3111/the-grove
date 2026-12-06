@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -370,7 +370,7 @@ footer {
 <div id="progress"></div>
 
 <nav id="toc" aria-label="Sections">
-  <span class="toc-title">Field guide</span>
+  <span class="toc-title">도감</span>
   <ol id="toc-list"></ol>
 </nav>
 
@@ -598,7 +598,7 @@ footer {
       <div class="panel-title">Step 1 &middot; R&sup2; of every possible team &middot; Taste, Price, Speed</div>
       <p class="sm dim" style="margin-bottom:0.6rem">Eight teams, including the empty one. Each box is a separate small regression: the R&sup2; you get from exactly those drivers and nothing else.</p>
       <div class="chart-host" id="lattice"></div>
-      <p class="cap">Notice <span class="num">T</span> alone reaches 0.42 and <span class="num">P</span> alone reaches 0.47, but together they only reach 0.62 &mdash; not 0.89. The missing 0.27 is the overlap they share. Shapley's job is to divide it.</p>
+      <p class="cap">알림 <span class="num">T</span> alone reaches 0.42 and <span class="num">P</span> alone reaches 0.47, but together they only reach 0.62 &mdash; not 0.89. The missing 0.27 is the overlap they share. Shapley's job is to divide it.</p>
     </div>
 
     <div class="panel">
@@ -611,7 +611,7 @@ footer {
       </div>
       <div class="chart-host" id="accum" style="margin-top:0.9rem"></div>
       <div class="readout" id="ord-readout" aria-live="polite"></div>
-      <p class="nudge">walk <span class="num">T &rarr; P &rarr; S</span>, then walk <span class="num">S &rarr; P &rarr; T</span>. Taste is worth 0.42 in the first order and 0.10 in the last. Neither number is &ldquo;the&rdquo; importance of taste &mdash; that is exactly the problem Shapley solves.</p>
+      <p class="nudge">걷기 <span class="num">T &rarr; P &rarr; S</span>, then walk <span class="num">S &rarr; P &rarr; T</span>. Taste is worth 0.42 in the first order and 0.10 in the last. Neither number is &ldquo;the&rdquo; importance of taste &mdash; that is exactly the problem Shapley solves.</p>
     </div>
 
     <div class="panel">
@@ -648,7 +648,7 @@ footer {
       <div class="sec-num">06 &middot; the deliverable</div>
       <h2>Importance &times; performance</h2>
     </div>
-    <p>Importance alone does not tell you where to spend. A driver can be the most important thing in the model and already be excellent &mdash; improving it is expensive and nobody notices. You need importance <em>and</em> current performance, on one chart.</p>
+    <p>Importance alone does not tell you where to spend. A driver can be the most important thing in the model and already be excellent &mdash; improving it is expensive and nobody notices. You need importance <em>에서</em> current performance, on one chart.</p>
     <p>Performance is the plain average rating. Importance is the Shapley share. Cross them and the action is in the corners.</p>
 
     <div class="panel">
@@ -668,7 +668,7 @@ footer {
       <p class="cap">The dividing lines are the average performance across the five drivers (vertical) and an equal 20% share of importance (horizontal) &mdash; so the quadrants are relative to <em>this</em> shop, not absolute standards. The sliders move performance only; importance stays fixed, because it comes from the survey you already ran.</p>
     </div>
 
-    <p>In this dataset the verdict is unambiguous: <strong>price fairness</strong> is the single most important driver <em>and</em> the worst-rated. It is the only thing in the fix-first corner. Taste and staff friendliness are load-bearing and already strong &mdash; protect them, do not congratulate yourself into a redesign. Cleanliness scores well and moves little; keep it clean and stop there.</p>
+    <p>In this dataset the verdict is unambiguous: <strong>price fairness</strong> is the single most important driver <em>에서</em> the worst-rated. It is the only thing in the fix-first corner. Taste and staff friendliness are load-bearing and already strong &mdash; protect them, do not congratulate yourself into a redesign. Cleanliness scores well and moves little; keep it clean and stop there.</p>
     <div class="callout note sm">
       <b>Careful with the fix-first corner.</b> A low average can mean you are genuinely bad at it, or that the attribute is intrinsically hard to score well on &mdash; almost nobody rates price fairness a 10 anywhere. Compare against competitor benchmarks or your own history before reading a low mean as a failure.
     </div>
@@ -1002,7 +1002,7 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
   var DRIVERS = [
     { key: 'taste', name: 'Taste',              short: 'Taste',  code: 'Tst', letter: 'T', color: '#1d6f8b', mean: 8.2, sd: 1.20, halo: 0.68, warm: 0.00, w: 0.44 },
     { key: 'price', name: 'Price fairness',     short: 'Price',  code: 'Prc', letter: 'P', color: '#c2410c', mean: 5.8, sd: 1.75, halo: 0.64, warm: 0.00, w: 0.46 },
-    { key: 'speed', name: 'Speed of service',   short: 'Speed',  code: 'Spd', letter: 'S', color: '#a16207', mean: 6.6, sd: 1.60, halo: 0.58, warm: 0.30, w: 0.24 },
+    { key: 'speed', name: 'Speed of service',   short: '속도',  code: 'Spd', letter: 'S', color: '#a16207', mean: 6.6, sd: 1.60, halo: 0.58, warm: 0.30, w: 0.24 },
     { key: 'staff', name: 'Staff friendliness', short: 'Staff',  code: 'Stf', letter: 'F', color: '#0f766e', mean: 7.8, sd: 1.40, halo: 0.50, warm: 0.68, w: 0.42 },
     { key: 'clean', name: 'Cleanliness',        short: 'Clean',  code: 'Cln', letter: 'C', color: '#5b4bb7', mean: 8.2, sd: 1.25, halo: 0.44, warm: 0.78, w: 0.00 }
   ];

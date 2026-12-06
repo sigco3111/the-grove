@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -376,7 +376,7 @@ footer p { color: #5a708a; }
       <a href="#adiabatic">Adiabatic</a>
       <a href="#cycle">Cycle</a>
       <a href="#freezing">Freezing</a>
-      <a href="#sim">Simulator</a>
+      <a href="#sim">시뮬레이터</a>
     </div>
   </div>
 </nav>
@@ -491,13 +491,13 @@ footer p { color: #5a708a; }
           <tr><td class="mono">R</td><td>Universal gas constant</td><td class="mono">8.314 J/(mol·K)</td></tr>
           <tr><td class="mono">T</td><td>Temperature (absolute)</td><td class="mono">kelvin (K)</td></tr>
         </table>
-        <p>The equation says: <strong>if you know any three of these, you can compute the fourth</strong>. Compress a fixed amount of gas into half its volume without changing its temperature, and the pressure doubles. Squeeze it <em>and</em> hold pressure constant, and the temperature must drop. Every gas interaction in a refrigerator obeys this rule.</p>
+        <p>The equation says: <strong>if you know any three of these, you can compute the fourth</strong>. Compress a fixed amount of gas into half its volume without changing its temperature, and the pressure doubles. Squeeze it <em>에서</em> hold pressure constant, and the temperature must drop. Every gas interaction in a refrigerator obeys this rule.</p>
       </div>
       <div>
         <h3>The two special cases</h3>
         <p>Real refrigerators manipulate <code>P</code>, <code>V</code>, and <code>T</code> along two idealized paths:</p>
         <p><strong class="text-hot">Isothermal</strong> — temperature held constant. Heat is allowed to flow in or out freely, so changes in <code>V</code> are balanced by changes in <code>P</code> with no temperature change. <span class="small">This is what the condenser coil approximates: hot gas dumps heat to the room while slowly condensing at roughly constant temperature.</span></p>
-        <p><strong class="text-cold">Adiabatic</strong> — no heat flows in or out. Changes happen too fast, or the container is too well insulated, for heat exchange. Here <code>P</code>, <code>V</code>, <em>and</em> <code>T</code> all change together. <span class="small">This is what happens inside the compressor and the expansion valve.</span></p>
+        <p><strong class="text-cold">Adiabatic</strong> — no heat flows in or out. Changes happen too fast, or the container is too well insulated, for heat exchange. Here <code>P</code>, <code>V</code>, <em>에서</em> <code>T</code> all change together. <span class="small">This is what happens inside the compressor and the expansion valve.</span></p>
         <p>The next section is about why adiabatic processes are the magic behind cooling.</p>
       </div>
     </div>
@@ -729,7 +729,7 @@ footer p { color: #5a708a; }
         <text x="550" y="195" fill="#4dd0e1" font-size="10" font-family="JetBrains Mono">④</text>
       </svg>
       <div class="cycle-controls">
-        <button class="toggle-btn active" id="cyclePlayBtn">⏸ Pause</button>
+        <button class="toggle-btn active" id="cyclePlayBtn">⏸ 일시정지</button>
         <button class="toggle-btn" id="cycleStepBackBtn">◀ Step</button>
         <button class="toggle-btn" id="cycleStepFwdBtn">Step ▶</button>
         <div class="cycle-step-display" id="cycleStepDisplay">
@@ -791,7 +791,7 @@ footer p { color: #5a708a; }
             <input type="range" id="waterMassSlider" min="0.1" max="3" step="0.1" value="1">
           </div>
           <div class="slider-row">
-            <label>Simulation speed <span><span id="simSpeed">5</span>×</span></label>
+            <label>시뮬레이션 속도 <span><span id="simSpeed">5</span>×</span></label>
             <input type="range" id="simSpeedSlider" min="1" max="20" step="1" value="5">
           </div>
           <button class="toggle-btn" id="resetWater">↻ Reset water</button>
@@ -833,7 +833,7 @@ footer p { color: #5a708a; }
             <label>Room temperature <span><span id="simRoom">22</span> °C</span></label>
             <input type="range" id="simRoomSlider" min="10" max="40" step="1" value="22">
           </div>
-          <button class="toggle-btn" id="simToggle">⏸ Pause</button>
+          <button class="toggle-btn" id="simToggle">⏸ 일시정지</button>
           <div class="gauge">
             <div class="gauge-label">Compressor outlet</div>
             <div class="gauge-value temp"><span id="simT1">75</span> °C <span class="tag hot" style="margin-left:6px;">high P</span></div>
@@ -1345,7 +1345,7 @@ footer p { color: #5a708a; }
 
   document.getElementById('cyclePlayBtn').addEventListener('click', (e) => {
     playing = !playing;
-    e.target.textContent = playing ? '⏸ Pause' : '▶ Play';
+    e.target.textContent = playing ? '⏸ 일시정지' : '▶ Play';
   });
   document.getElementById('cycleStepFwdBtn').addEventListener('click', () => {
     setStep(stepIdx + 1);
@@ -1850,7 +1850,7 @@ footer p { color: #5a708a; }
   });
   document.getElementById('simToggle').addEventListener('click', (e) => {
     running = !running;
-    e.target.textContent = running ? '⏸ Pause' : '▶ Play';
+    e.target.textContent = running ? '⏸ 일시정지' : '▶ Play';
   });
   draw();
 })();

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>China · Population Density Explorer</title>
+<title>중국 · 인구 밀도 탐색기</title>
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
 <script>
 /* Strip the South China Sea inset box (and any non-province features) from the bundled map data */
@@ -114,23 +114,23 @@
 <body>
 
 <header>
-  <h1><span class="grad">China</span> <span class="dot">·</span> Population Density Explorer</h1>
-  <p class="sub">34 province-level divisions · major cities · people per km² (2020 census)</p>
+  <h1><span class="grad">중국</span> <span class="dot">·</span> 인구 밀도 탐색기</h1>
+  <p class="sub">성급 행정구 34곳 · 주요 도시 · 인구 / km² (2020년 인구 조사)</p>
 </header>
 
 <div class="kpis">
-  <div class="kpi"><div class="v">1.44 B</div><div class="l">Total population (incl. HK, Macau, Taiwan)</div></div>
-  <div class="kpi"><div class="v">34</div><div class="l">Province-level divisions</div></div>
-  <div class="kpi"><div class="v">≈20,600/km²</div><div class="l">Densest — Macau</div></div>
-  <div class="kpi"><div class="v">≈3/km²</div><div class="l">Sparsest — Tibet</div></div>
+  <div class="kpi"><div class="v">1.44 B</div><div class="l">총인구 (홍콩, 마카오, 대만 포함)</div></div>
+  <div class="kpi"><div class="v">34</div><div class="l">성급 행정구</div></div>
+  <div class="kpi"><div class="v">≈20,600/km²</div><div class="l">가장 조밀 — 마카오</div></div>
+  <div class="kpi"><div class="v">≈3/km²</div><div class="l">가장 희박 — 티베트</div></div>
 </div>
 
 <main>
   <div id="mapWrap">
     <div id="toolbar">
-      <div class="tbtn on" id="btnDensity">Color: Density</div>
-      <div class="tbtn" id="btnPop">Color: Population</div>
-      <div class="tbtn on" id="btnCities">City markers</div>
+      <div class="tbtn on" id="btnDensity">색: 밀도</div>
+      <div class="tbtn" id="btnPop">색: 인구</div>
+      <div class="tbtn on" id="btnCities">도시 표시</div>
       <div class="tbtn" id="btnReset">Reset zoom</div>
     </div>
     <div id="map"></div>

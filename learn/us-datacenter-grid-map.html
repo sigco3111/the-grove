@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -37,7 +37,7 @@ h2{font:650 32px/1.15 system-ui,sans-serif;letter-spacing:-1px}.section-no{color
 <body>
 <a class="skip" href="#atlas">Skip to interactive map</a>
 <div class="wrap">
-<header class="topbar"><a class="brand" href="index.html">The Grove / Learn</a><nav class="toplinks" aria-label="Page sections"><a href="#simulator">Scenarios</a><a href="#atlas">Atlas</a><a href="#sources">Sources</a><button type="button" class="motion-button" id="motionToggle" aria-pressed="false">Pause motion</button></nav></header>
+<header class="topbar"><a class="brand" href="index.html">The Grove / Learn</a><nav class="toplinks" aria-label="페이지 구성"><a href="#simulator">Scenarios</a><a href="#atlas">아틀라스</a><a href="#sources">Sources</a><button type="button" class="motion-button" id="motionToggle" aria-pressed="false">Pause motion</button></nav></header>
 <main>
 <section class="hero" aria-labelledby="title">
 <div><div class="eyebrow">The American compute buildout / November 2026</div><h1 id="title">Power meets<br><em>permission.</em></h1><p class="intro">The next wave of AI infrastructure has two gates to pass: electricity and public consent. Explore the evidence. Then change the assumptions.</p><div class="hero-actions"><a class="primary-link" href="#simulator">Test the 2030 buildout ↗</a><a class="secondary-link" href="#atlas">Explore the evidence map →</a></div></div>
@@ -68,7 +68,7 @@ h2{font:650 32px/1.15 system-ui,sans-serif;letter-spacing:-1px}.section-no{color
 <svg id="buildoutChart" class="buildout-chart" viewBox="0 0 680 235" role="img" aria-labelledby="buildoutTitle buildoutDesc"><title id="buildoutTitle">Illustrative capacity completed from 2027 through 2034</title><desc id="buildoutDesc">The original pipeline is scheduled evenly through 2030. The scenario moves exposed surviving capacity later and removes canceled capacity.</desc><defs><linearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#64f4d1" stop-opacity=".25"/><stop offset="1" stop-color="#64f4d1" stop-opacity=".015"/></linearGradient><pattern id="futureHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line y2="8" stroke="#ffca7b" stroke-opacity=".07"/></pattern></defs><g id="buildoutPlot"></g></svg>
 <div class="chart-key"><span><i></i>Your scenario</span><span><i class="baseline"></i>Original schedule</span><span><i class="cutoff"></i>End-2030 cutoff</span></div>
 <p class="model-readout" id="modelReadout"></p><p class="sr-only" id="modelAnnouncement" aria-live="polite" aria-atomic="true"></p>
-<details class="model-table"><summary>Year-by-year values</summary><table><caption>Illustrative cumulative new capacity, GW · year end</caption><thead><tr><th scope="col">Year</th><th scope="col">Original</th><th scope="col">Scenario</th><th scope="col">Shortfall</th></tr></thead><tbody id="modelTableBody"></tbody></table></details>
+<details class="model-table"><summary>Year-by-year values</summary><table><caption>Illustrative cumulative new capacity, GW · year end</caption><thead><tr><th scope="col">연도</th><th scope="col">Original</th><th scope="col">Scenario</th><th scope="col">Shortfall</th></tr></thead><tbody id="modelTableBody"></tbody></table></details>
 </div></div>
 <details class="sim-assumptions"><summary>Assumptions & math — a hypothetical cohort, separate from the published forecasts</summary><p>Before disruption, the entire assumed pipeline opens at a constant rate from January 2027 through December 2030. Exposure is spread evenly across that schedule. Cancellations apply only to exposed capacity; every surviving exposed project receives the same added delay. Unexposed capacity keeps its original opening date.</p><p><code>Canceled = pipeline × exposure × cancellation rate</code><br><code>Deferred beyond 2030 = pipeline × exposure × (1 − cancellation rate) × delay months / 48</code><br><code>Online by end-2030 = pipeline − canceled − deferred</code></p><p>Percentages are fractions in these formulas; delay is limited to 0–48 months. Deferred projects eventually open by end-2034 in this model. No replacement projects, relocation, operating ramp, retirements or additional grid delays are modeled. Displayed values are rounded. This is new capacity in GW, not annual electricity in TWh; it does not revise the Berkeley Lab/EPRI forecasts or the mapped CBRE inventory.</p></details>
 <noscript><p class="noscript">JavaScript is required to change the illustrative scenario. The displayed example assumes 10 GW, 60% exposure, 24 months of delay and 10% cancellation of exposed capacity.</p></noscript>

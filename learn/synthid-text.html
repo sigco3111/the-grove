@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -708,7 +708,7 @@
           <div class="formula" aria-label="Educational context seed and keyed g-value">r<sub>t</sub> = Hash(key, recent context) &nbsp; · &nbsp; g<sub>ℓ</sub>(x, r<sub>t</sub>) = Hash(r<sub>t</sub>, token x, layer ℓ) mod 2</div>
           <p>The same inputs always reproduce the same bits. A different key, context, token, or layer recomputes them; a new bit may still happen to equal the old one. A 1 gives that candidate an advantage during one comparison. A 0 leaves the candidate in the draw but gives no advantage over a competing 1.</p>
           <p>The vocabulary has no permanent favored set. The assignments are recomputed as the generated sentence changes, which spreads the signal across many context-dependent choices.</p>
-          <p class="source-note">The published experiments use a four-token context window and mostly fair random g-bits, with 0 and 1 equally likely before watermark selection. See the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11499265/" target="_blank" rel="noreferrer">Nature paper</a> and <a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-024-08025-4/MediaObjects/41586_2024_8025_MOESM1_ESM.pdf" target="_blank" rel="noreferrer">supplement</a>.</p>
+          <p class="source-note">The published experiments use a four-token context window and mostly fair random g-bits, with 0 and 1 equally likely before watermark selection. See the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11499265/" target="_blank" rel="noreferrer">Nature paper</a> 에서 <a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-024-08025-4/MediaObjects/41586_2024_8025_MOESM1_ESM.pdf" target="_blank" rel="noreferrer">supplement</a>.</p>
         </div>
 
         <div class="lab-card" aria-labelledby="g-lab-title">
@@ -1015,7 +1015,7 @@
       </div>
       <div class="comparison-wrap">
         <table class="comparison-table">
-          <thead><tr><th>Approach</th><th>Where it acts</th><th>Core idea</th><th>Strength</th><th>Important limit</th></tr></thead>
+          <thead><tr><th>접근</th><th>Where it acts</th><th>Core idea</th><th>Strength</th><th>Important limit</th></tr></thead>
           <tbody>
             <tr class="current"><td>SynthID-Text, two-candidate</td><td>Token sampling</td><td>Context-keyed comparisons reshape the winner distribution</td><td>Preserves the base distribution after the paper’s stated averaging</td><td>Needs the matching private configuration; edits weaken evidence</td></tr>
             <tr><td>Soft greenlist</td><td>Before softmax</td><td>Add a keyed bias to selected token logits</td><td>Simple detector with adjustable bias strength</td><td>Changes the fixed-key token distribution by design</td></tr>
@@ -1075,7 +1075,7 @@
 
   <footer class="lesson-footer">
     <p>Built as an inspectable teaching model. No text leaves your browser; no Gemini verification is performed.</p>
-    <div class="footer-links"><a href="./">Learn index</a><a href="../">The Grove</a><a href="#top">Back to top</a></div>
+    <div class="footer-links"><a href="./">Learn index</a><a href="../">더 그로브</a><a href="#top">맨 위로</a></div>
   </footer>
   <script type="module" src="synthid-text.js"></script>
 </body>

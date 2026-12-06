@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cellular Learning Automata — Visual Explainer</title>
+  <title>셀룰러 학습 오토마타 — 시각적 설명</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@500;700&family=Inter:wght@400;500;600&display=swap');
 
@@ -424,51 +424,51 @@
   <div class="gradient-bg"></div>
 
   <div class="content">
-    <a href="index.html" class="back-link">&larr; Return to Utils</a>
+    <a href="index.html" class="back-link">← 유틸로 돌아가기</a>
 
-    <h1><span>Cellular Learning</span> Automata</h1>
-    <p class="tagline">Emergent intelligence through distributed reinforcement learning</p>
+    <h1><span>셀룰러 학습</span> 오토마타</h1>
+    <p class="tagline">분산 강화 학습으로 나타나는 창발적 지능</p>
 
     <div class="controls">
       <div class="ctl">
-        <label>Objective / Environment</label>
+        <label>목표 / 환경</label>
         <div class="select-wrapper">
           <select id="exampleSelect">
-            <option value="consensus">Global Consensus</option>
-            <option value="checkerboard">Anti-Coordination (Checkerboard)</option>
-            <option value="stripes">Anisotropy (Horizontal Stripes)</option>
-            <option value="border">Dual Border (Coordinate-based)</option>
-            <option value="primes">Prime Numbers (Coordinate-based)</option>
-            <option value="corgi">Corgi Pattern (Coordinate-based)</option>
+            <option value="consensus">전역 합의</option>
+            <option value="checkerboard">반조율 (체커보드)</option>
+            <option value="stripes">이방성 (가로 줄무늬)</option>
+            <option value="border">이중 테두리 (좌표 기반)</option>
+            <option value="primes">소수 (좌표 기반)</option>
+            <option value="corgi">코기 무늬 (좌표 기반)</option>
           </select>
         </div>
       </div>
       <div class="ctl">
-        <label>Grid Size: <span id="sizeVal">40</span></label>
+        <label>격자 크기: <span id="sizeVal">40</span></label>
         <input type="range" id="gridSize" min="10" max="100" step="10" value="40">
       </div>
       <div class="ctl">
-        <label data-tooltip="Learning rate for positive reinforcement">Reward Rate (α): <span id="alphaVal">0.10</span></label>
+        <label data-tooltip="Learning rate for positive reinforcement">보상률 (α): <span id="alphaVal">0.10</span></label>
         <input type="range" id="alpha" min="0.01" max="0.5" step="0.01" value="0.10">
       </div>
       <div class="ctl">
-        <label data-tooltip="Learning rate for negative reinforcement">Penalty Rate (β): <span id="betaVal">0.05</span></label>
+        <label data-tooltip="Learning rate for negative reinforcement">벌칙률 (β): <span id="betaVal">0.05</span></label>
         <input type="range" id="beta" min="0.00" max="0.5" step="0.01" value="0.05">
       </div>
       <div class="btn-row">
-        <button class="btn primary" id="playBtn">▶ Run Simulation</button>
-        <button class="btn" id="stepBtn">+1 Epoch</button>
-        <button class="btn ghost" id="resetBtn">↺ Reset</button>
+        <button class="btn primary" id="playBtn">▶ 시뮬레이션 실행</button>
+        <button class="btn" id="stepBtn">+1 에폭</button>
+        <button class="btn ghost" id="resetBtn">↺ 초기화</button>
       </div>
     </div>
 
     <div class="status">
       <div class="status-item">
-        <span data-tooltip="One full update cycle for all cells">Epoch:</span> 
+        <span data-tooltip="One full update cycle for all cells">에폭:</span> 
         <b id="epochCount" class="val-cyan">0</b>
       </div>
       <div class="status-item">
-        <span data-tooltip="Percentage of cells receiving a reward this epoch">Global Objective (Rewards):</span> 
+        <span data-tooltip="Percentage of cells receiving a reward this epoch">전역 목표 (보상):</span> 
         <b id="consistency" class="val-green">0.0%</b>
       </div>
     </div>
@@ -476,8 +476,8 @@
     <div class="panels">
       <div class="panel p-action">
         <div class="panel-header">
-          <h2><span class="badge">1</span> Discrete Actions</h2>
-          <p class="sub">The physical choice (Blue vs Orange) made by each cell this epoch, sampled from its probability distribution.</p>
+          <h2><span class="badge">1</span> 이산 행동</h2>
+          <p class="sub">이번 에폭에 각 셀이 확률 분포에서 뽑아 고른 물리적 선택(파랑 대 주황).</p>
         </div>
         <div class="canvas-container">
           <canvas id="cvAction"></canvas>
@@ -485,8 +485,8 @@
       </div>
       <div class="panel p-prob">
         <div class="panel-header">
-          <h2><span class="badge">2</span> Internal Probabilities</h2>
-          <p class="sub">The cell's confidence. Brighter blue = strongly prefers Blue. Brighter orange = strongly prefers Orange. Grey = uncertain.</p>
+          <h2><span class="badge">2</span> 내부 확률</h2>
+          <p class="sub">셀의 확신. 밝은 파랑 = 파랑을 강하게 선호. 밝은 주황 = 주황을 강하게 선호. 회색 = 불확실.</p>
         </div>
         <div class="canvas-container">
           <canvas id="cvProb"></canvas>
@@ -494,8 +494,8 @@
       </div>
       <div class="panel p-reward">
         <div class="panel-header">
-          <h2><span class="badge">3</span> Local Environment Score</h2>
-          <p class="sub">Green cells satisfied the local objective (Reward). Red cells failed (Penalty). This is the immediate feedback signal.</p>
+          <h2><span class="badge">3</span> 지역 환경 점수</h2>
+          <p class="sub">초록 셀은 지역 목표를 만족했고(보상) 빨강 셀은 실패했습니다(벌칙). 이것이 즉각적인 피드백 신호입니다.</p>
         </div>
         <div class="canvas-container">
           <canvas id="cvReward"></canvas>
@@ -503,8 +503,8 @@
       </div>
       <div class="panel p-loss">
         <div class="panel-header">
-          <h2><span class="badge">4</span> Global Objective Over Time</h2>
-          <p class="sub">The total percentage of rewarded cells. As local cells minimize their own penalties, the system maximizes this global metric.</p>
+          <h2><span class="badge">4</span> 시간에 따른 전역 목표</h2>
+          <p class="sub">보상받은 셀의 전체 비율. 지역 셀들이 자기 벌칙을 최소화할수록 시스템은 이 전역 지표를 최대화합니다.</p>
         </div>
         <div class="canvas-container cv-wide">
           <canvas id="cvLoss"></canvas>
@@ -513,21 +513,21 @@
     </div>
 
     <div class="tutorial-section">
-      <h2 class="explain-title">How It Works: <span>The Math & Theory</span></h2>
+      <h2 class="explain-title">작동 방식: <span>수학과 이론</span></h2>
       <div class="cards">
         
         <div class="card k1">
-          <h3><span class="card-icon">🧠</span> 1. Learning Automata (LA)</h3>
-          <p>A Learning Automaton is a fundamental reinforcement learning agent. It maintains a probability vector over a set of actions (here, Blue and Orange). </p>
-          <p style="margin-top: 0.8rem">In each epoch, it:
-            <br>1. Selects an action based on its probabilities.
-            <br>2. Receives a response from the environment (Reward or Penalty).
-            <br>3. Updates its probabilities to favor actions that yield rewards.
+          <h3><span class="card-icon">🧠</span> 1. 학습 오토마타 (LA)</h3>
+          <p>학습 오토마타는 기본적인 강화 학습 에이전트입니다. 행동 집합(여기서는 파랑과 주황)에 대한 확률 벡터를 유지합니다. </p>
+          <p style="margin-top: 0.8rem">각 에폭마다:
+            <br>1. 확률에 따라 행동을 고릅니다.
+            <br>2. 환경으로부터 반응(보상 또는 벌칙)을 받습니다.
+            <br>3. 보상을 낳는 행동을 선호하도록 확률을 갱신합니다.
           </p>
         </div>
 
         <div class="card k2">
-          <h3><span class="card-icon">🔄</span> 2. The L<sub>R-P</sub> Update Rule</h3>
+          <h3><span class="card-icon">🔄</span> 2. The L<sub>R-P</sub> 갱신 규칙</h3>
           <p>This simulation uses the <strong>Linear Reward-Penalty</strong> algorithm. It dictates how probabilities change based on feedback.</p>
           <div class="math-block">
             If action <em>i</em> gets a REWARD (α):<br>
@@ -544,30 +544,30 @@
         </div>
 
         <div class="card k3">
-          <h3><span class="card-icon">🎯</span> 3. The Local Reward (Score)</h3>
-          <p id="descLocalTheory">In a Cellular LA, the "environment" is simply the neighboring cells. The Local Score is how a single cell evaluates its choice against its neighbors.</p>
+          <h3><span class="card-icon">🎯</span> 3. 지역 보상 (점수)</h3>
+          <p id="descLocalTheory">셀룰러 LA에서 “환경”은 단지 이웃 셀입니다. 지역 점수는 한 셀이 이웃에 비춰 자기 선택을 평가하는 방식입니다.</p>
           <div class="math-block" id="descLocalMath">
             Score = Σ δ(Action, Neighbor_j)<br>
-            Reward if Score ≥ 4
-            <span class="comment">δ = 1 if colors match, 0 otherwise.</span>
+            점수 ≥ 4이면 보상
+            <span class="comment">δ = 색이 같으면 1, 아니면 0.</span>
           </div>
-          <p id="descLocalText">For Global Consensus, a cell is rewarded if it chooses the same color as the majority of its 8 neighbors (Moore neighborhood).</p>
+          <p id="descLocalText">전역 합의에서는 8개 이웃(무어 이웃)의 다수와 같은 색을 고르면 셀이 보상을 받습니다.</p>
         </div>
 
         <div class="card k4">
-          <h3><span class="card-icon">🌐</span> 4. The Global Objective</h3>
+          <h3><span class="card-icon">🌐</span> 4. 전역 목표</h3>
           <p>The magic of CLA is that no cell knows the global state. They only see their immediate neighbors. However, a <strong>Global Objective Function</strong> emerges.</p>
           <div class="math-block" id="descGlobalMath">
-            Objective(J) = Maximize Total Matches
-            <span class="comment">System naturally forms large color domains.</span>
+            Objective(J) = 총 일치 최대화
+            <span class="comment">시스템이 자연스럽게 큰 색 영역을 이룹니다.</span>
           </div>
-          <p id="descGlobalText">By greedily trying to maximize their own local rewards, the cells collectively minimize the energy of the entire grid. This is how decentralized, distributed agents solve complex optimization tasks like graph coloring, image processing, or pathfinding.</p>
+          <p id="descGlobalText">각자의 지역 보상을 탐욕적으로 최대화하려 하면서 셀들은 집합적으로 전체 격자의 에너지를 최소화합니다. 이렇게 분산된 에이전트가 그래프 색칠, 이미지 처리, 경로 탐색 같은 복잡한 최적화 문제를 풉니다.</p>
         </div>
 
       </div>
     </div>
 
-    <footer>Designed with ☕ & Math — Part of <a href="../">Fun with AI</a></footer>
+    <footer>커피 ☕와 수학으로 설계 — 소속: <a href="../">AI와 함께 놀기</a></footer>
   </div>
 
   <script>
@@ -820,7 +820,7 @@
     ctx.font = '10px "Share Tech Mono"';
     ctx.fillText('100%', 8, 16);
     ctx.fillText('0%', 16, h - 24);
-    ctx.fillText('Epoch Timeline →', w / 2 - 40, h - 6);
+    ctx.fillText('에폭 타임라인 →', w / 2 - 40, h - 6);
 
     // curve
     ctx.strokeStyle = '#4dd0e1';
@@ -869,35 +869,35 @@
   function updateTutorialMath() {
     const val = $('exampleSelect').value;
     if (val === 'consensus') {
-      $('descLocalMath').innerHTML = `Score = Σ δ(Action, Neighbor_j)<br>Reward if Score ≥ 4<span class="comment">δ = 1 if colors match, 0 otherwise.</span>`;
-      $('descLocalText').innerHTML = `For Global Consensus, a cell is rewarded if it chooses the same color as the majority of its 8 neighbors (Moore neighborhood).`;
-      $('descGlobalMath').innerHTML = `Objective(J) = Maximize Total Matches<span class="comment">System naturally forms large solid color domains.</span>`;
-      $('descGlobalText').innerHTML = `By greedily trying to maximize their own local rewards, the cells collectively minimize the energy of the entire grid, reaching a consensus state.`;
+      $('descLocalMath').innerHTML = `Score = Σ δ(Action, Neighbor_j)<br>점수 ≥ 4이면 보상<span class="comment">δ = 색이 같으면 1, 아니면 0.</span>`;
+      $('descLocalText').innerHTML = `전역 합의에서는 8개 이웃(무어 이웃)의 다수와 같은 색을 고르면 셀이 보상을 받습니다.`;
+      $('descGlobalMath').innerHTML = `Objective(J) = 총 일치 최대화<span class="comment">시스템이 자연스럽게 큰 단색 영역을 이룹니다.</span>`;
+      $('descGlobalText').innerHTML = `각자의 지역 보상을 탐욕적으로 최대화하려 하면서 셀들은 집합적으로 전체 격자의 에너지를 최소화해 합의 상태에 이릅니다.`;
     } else if (val === 'checkerboard') {
-      $('descLocalMath').innerHTML = `Score = Σ δ(Action, Cardinal_j)<br>Reward if Score ≤ 1<span class="comment">δ = 1 if colors match. Focuses on N,S,E,W.</span>`;
-      $('descLocalText').innerHTML = `For Anti-Coordination, a cell is rewarded if it <strong>differs</strong> from its 4 cardinal neighbors (North, South, East, West).`;
-      $('descGlobalMath').innerHTML = `Objective(J) = Minimize Adjacent Matches<span class="comment">System self-organizes into an alternating checkerboard.</span>`;
-      $('descGlobalText').innerHTML = `Cells must locally coordinate to break symmetry. The global objective is to maximize the alternating pattern across the grid without any central planning.`;
+      $('descLocalMath').innerHTML = `Score = Σ δ(Action, Cardinal_j)<br>점수 ≤ 1이면 보상<span class="comment">δ = 색이 같으면 1. 동서남북에 집중.</span>`;
+      $('descLocalText').innerHTML = `반조율에서는 4개의 방위 이웃(북, 남, 동, 서)과 <strong>다른</strong> 색을 고르면 셀이 보상을 받습니다.`;
+      $('descGlobalMath').innerHTML = `Objective(J) = 인접 일치 최소화<span class="comment">시스템이 스스로 교차하는 체커보드를 이룹니다.</span>`;
+      $('descGlobalText').innerHTML = `셀들은 대칭을 깨기 위해 지역적으로 조율해야 합니다. 전역 목표는 중앙 계획 없이 격자 전체의 교차 패턴을 최대화하는 것입니다.`;
     } else if (val === 'stripes') {
-      $('descLocalMath').innerHTML = `Score = Matches(E,W) + Differs(N,S)<br>Reward if Score ≥ 3<span class="comment">Score combines horizontal matches and vertical mismatches.</span>`;
-      $('descLocalText').innerHTML = `For Anisotropic rules, a cell is rewarded if it <strong>matches</strong> its East/West neighbors, but <strong>differs</strong> from its North/South neighbors.`;
-      $('descGlobalMath').innerHTML = `Objective(J) = Maximize Directional Variance<span class="comment">System naturally forms stable horizontal stripes.</span>`;
-      $('descGlobalText').innerHTML = `This introduces directional preference (anisotropy) into the environment. The local scoring explicitly shapes the global objective to form specific geometric patterns.`;
+      $('descLocalMath').innerHTML = `Score = Matches(E,W) + Differs(N,S)<br>점수 ≥ 3이면 보상<span class="comment">점수는 가로 일치와 세로 불일치를 합친 값.</span>`;
+      $('descLocalText').innerHTML = `이방성 규칙에서는 동/서 이웃과 <strong>같고</strong> 남/북 이웃과 <strong>다른</strong> 색을 고르면 셀이 보상을 받습니다.`;
+      $('descGlobalMath').innerHTML = `Objective(J) = 방향 분산 최대화<span class="comment">시스템이 자연스럽게 안정된 가로 줄무늬를 이룹니다.</span>`;
+      $('descGlobalText').innerHTML = `이는 환경에 방향 선호(이방성)를 도입합니다. 지역 점수가 전역 목표를 특정 기하 패턴으로 명시적으로 빚어냅니다.`;
     } else if (val === 'border') {
-      $('descLocalMath').innerHTML = `Dist = min(x, y, size-1-x, size-1-y)<br>Target = 1 if Dist ∈ {2,4} else 0<br>Reward if Action == Target<span class="comment">Cells learn their expected role based on location.</span>`;
-      $('descLocalText').innerHTML = `In this environment, cells receive a reward if their choice matches a predefined coordinate-based pattern, creating a structure that respects the grid boundaries.`;
-      $('descGlobalMath').innerHTML = `Objective(J) = Target Structure Match<span class="comment">System constructs a dual border pattern.</span>`;
-      $('descGlobalText').innerHTML = `Instead of interacting with neighbors, each cell independently learns the optimal action for its specific coordinates, collectively generating a complex macro-structure.`;
+      $('descLocalMath').innerHTML = `Dist = min(x, y, size-1-x, size-1-y)<br>Target = 1 if Dist ∈ {2,4} else 0<br>Reward if Action == Target<span class="comment">셀은 위치에 따라 기대되는 역할을 배웁니다.</span>`;
+      $('descLocalText').innerHTML = `이 환경에서 셀은 선택이 미리 정해진 좌표 기반 패턴과 일치하면 보상을 받아, 격자 경계를 존중하는 구조를 만듭니다.`;
+      $('descGlobalMath').innerHTML = `Objective(J) = 목표 구조 일치<span class="comment">시스템이 이중 테두리 패턴을 만듭니다.</span>`;
+      $('descGlobalText').innerHTML = `이웃과 상호작용하는 대신 각 셀이 자기 좌표에 맞는 최적 행동을 독립적으로 학습하여, 집합적으로 복잡한 거시 구조를 만들어 냅니다.`;
     } else if (val === 'primes') {
-      $('descLocalMath').innerHTML = `Index = y * size + x<br>Target = 1 if isPrime(Index) else 0<br>Reward if Action == Target<span class="comment">Cells learn based on their absolute index.</span>`;
-      $('descLocalText').innerHTML = `Here, each cell determines if its 1D index (from left-to-right, top-to-bottom) is a prime number. Cells with a prime index must choose action 1 (blue).`;
-      $('descGlobalMath').innerHTML = `Objective(J) = Prime Number Sieve<span class="comment">System reveals the distribution of primes.</span>`;
-      $('descGlobalText').innerHTML = `Each decentralized cell learns the primality of its own index independently. The resulting global pattern visualizes the density and spacing of prime numbers across the grid.`;
+      $('descLocalMath').innerHTML = `Index = y * size + x<br>Target = 1 if isPrime(Index) else 0<br>Reward if Action == Target<span class="comment">셀은 자신의 절대 인덱스에 따라 배웁니다.</span>`;
+      $('descLocalText').innerHTML = `여기서 각 셀은 자신의 1차원 인덱스(왼쪽에서 오른쪽, 위에서 아래)가 소수인지 판단합니다. 소수 인덱스의 셀은 행동 1(파랑)을 골라야 합니다.`;
+      $('descGlobalMath').innerHTML = `Objective(J) = 소수 체<span class="comment">시스템이 소수의 분포를 드러냅니다.</span>`;
+      $('descGlobalText').innerHTML = `분산된 각 셀이 자기 인덱스의 소수 여부를 독립적으로 학습합니다. 결과로 나타나는 전역 패턴은 격자 전체에서 소수의 밀도와 간격을 보여 줍니다.`;
     } else if (val === 'corgi') {
-      $('descLocalMath').innerHTML = `(sx, sy) = mapToSprite(x, y)<br>Target = 1 if Sprite[sy][sx] == '#'<br>Reward if Action == Target<span class="comment">Coordinate mapping to a 16x12 sprite.</span>`;
-      $('descLocalText').innerHTML = `Cells determine their target state by mapping their grid coordinates to a scaled and centered pixel-art Corgi sprite.`;
-      $('descGlobalMath').innerHTML = `Objective(J) = Corgi Formation<span class="comment">The grid collectively assembles a dog.</span>`;
-      $('descGlobalText').innerHTML = `By independently learning their mapped target from the underlying sprite template, the cells naturally form the shape of a Corgi!`;
+      $('descLocalMath').innerHTML = `(sx, sy) = mapToSprite(x, y)<br>Target = 1 if Sprite[sy][sx] == '#'<br>Reward if Action == Target<span class="comment">16x12 스프라이트로 좌표 매핑.</span>`;
+      $('descLocalText').innerHTML = `셀은 격자 좌표를 크기 조정되고 가운데 정렬된 픽셀아트 코기 스프라이트에 대응시켜 목표 상태를 정합니다.`;
+      $('descGlobalMath').innerHTML = `Objective(J) = 코기 형성<span class="comment">격자가 집합적으로 개를 조립합니다.</span>`;
+      $('descGlobalText').innerHTML = `바탕 스프라이트 템플릿에서 대응된 목표를 각자 독립적으로 학습하여, 셀들은 자연스럽게 코기의 모양을 이룹니다!`;
     }
   }
 
@@ -905,7 +905,7 @@
   function stopPlay() {
     playing = false;
     if (playTimer) { clearInterval(playTimer); playTimer = null; }
-    $('playBtn').innerHTML = '▶ Run Simulation';
+    $('playBtn').innerHTML = '▶ 시뮬레이션 실행';
     $('playBtn').classList.remove('ghost');
     $('playBtn').classList.add('primary');
   }
@@ -914,7 +914,7 @@
   $('playBtn').addEventListener('click', () => {
     if (playing) { stopPlay(); return; }
     playing = true;
-    $('playBtn').innerHTML = '⏸ Pause';
+    $('playBtn').innerHTML = '⏸ 일시정지';
     $('playBtn').classList.remove('primary');
     $('playBtn').classList.add('ghost');
     playTimer = setInterval(() => { stepEpoch(); }, 120);

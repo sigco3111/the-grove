@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Life on a Turing Machine</title>
+<title>튜링 머신 위의 생명</title>
 <meta name="description" content="A one-tape Turing machine computes Conway's Game of Life a square at a time. Watch the tape, the controller and both generations at once, from single steps to a million a second.">
 <meta property="og:site_name" content="The Grove">
 <meta property="og:type" content="video.other">
@@ -307,15 +307,15 @@ footer.colophon p { margin: 0 0 .7em; }
 </head>
 <body>
 <header class="masthead" id="masthead">
-  <a class="back" href="./">Learn</a>
-  <h1>Life on a Turing Machine</h1>
+  <a class="back" href="./">배우기</a>
+  <h1>튜링 머신 위의 생명</h1>
   <p class="dek">One head, one tape and a table of rules, computing Conway&rsquo;s Game of Life a square at a time.</p>
 </header>
 
 <main>
   <section class="console" id="machine" aria-label="The machine">
     <figure class="panel" id="panel-now">
-      <figcaption class="panel-head"><h2>Generation <span id="gen-now">0</span></h2><p id="now-meta"></p></figcaption>
+      <figcaption class="panel-head"><h2>세대 <span id="gen-now">0</span></h2><p id="now-meta"></p></figcaption>
       <div class="stage"><canvas id="cv-now" role="img" aria-label="The current generation"></canvas></div>
     </figure>
 
@@ -344,7 +344,7 @@ footer.colophon p { margin: 0 0 .7em; }
     </section>
 
     <figure class="panel" id="panel-next">
-      <figcaption class="panel-head"><h2>Generation <span id="gen-next">1</span></h2><p id="next-meta"></p></figcaption>
+      <figcaption class="panel-head"><h2>세대 <span id="gen-next">1</span></h2><p id="next-meta"></p></figcaption>
       <div class="stage"><canvas id="cv-next" role="img" aria-label="The next generation, written one cell at a time"></canvas></div>
     </figure>
 
@@ -370,14 +370,14 @@ footer.colophon p { margin: 0 0 .7em; }
 
     <div class="transport" role="group" aria-label="Machine controls">
       <div class="keys">
-        <button class="key run" id="btn-run" type="button"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span>Run</span></button>
+        <button class="key run" id="btn-run" type="button"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span>실행</span></button>
         <button class="key" id="btn-step" type="button">Step</button>
         <button class="key" id="btn-cell" type="button">Finish cell</button>
         <button class="key" id="btn-gen" type="button">Finish generation</button>
         <button class="key" id="btn-undo" type="button">Undo step</button>
         <button class="key" id="btn-reset" type="button">Reset</button>
       </div>
-      <label class="speed">Speed <input id="speed" type="range" min="0" max="1000" step="1" aria-describedby="speed-out"><output id="speed-out" for="speed"></output></label>
+      <label class="speed">속도 <input id="speed" type="range" min="0" max="1000" step="1" aria-describedby="speed-out"><output id="speed-out" for="speed"></output></label>
       <label class="pick">Start from <select id="pattern"></select></label>
       <label class="pick">Board <select id="size"></select></label>
     </div>
@@ -407,9 +407,9 @@ footer.colophon p { margin: 0 0 .7em; }
 
     <h2>Eight errands for every cell</h2>
     <ol>
-      <li><b>Scan</b> moves right until it finds a square that still holds a plain <span class="sq">0</span> or <span class="sq">1</span>, and marks it: <span class="sq">0</span> becomes <span class="sq mark">0*</span>, <span class="sq">1</span> becomes <span class="sq mark">1*</span>. The state now remembers the cell&rsquo;s old value.</li>
+      <li><b>Scan</b> moves right until it finds a square that still holds a plain <span class="sq">0</span> 또는 <span class="sq">1</span>, and marks it: <span class="sq">0</span> becomes <span class="sq mark">0*</span>, <span class="sq">1</span> becomes <span class="sq mark">1*</span>. The state now remembers the cell&rsquo;s old value.</li>
       <li><b>Go</b> walks to the next neighbour, counting the squares down in its state.</li>
-      <li><b>Read</b> adds the neighbour&rsquo;s old value to the live count the state carries. An <span class="sq">X</span> adds nothing.</li>
+      <li><b>읽기</b> adds the neighbour&rsquo;s old value to the live count the state carries. An <span class="sq">X</span> adds nothing.</li>
       <li><b>Home</b> walks back until it sees the mark. Go, Read and Home repeat for all eight neighbours, from north-west to south-east.</li>
       <li><b>Print</b> replaces the mark with a pair, the old value and the new one side by side in one square.</li>
     </ol>
@@ -450,7 +450,7 @@ footer.colophon p { margin: 0 0 .7em; }
 
 <footer class="colophon">
   <p>Sources: A. M. Turing, <a href="https://doi.org/10.1112/plms/s2-42.1.230">&ldquo;On Computable Numbers, with an Application to the Entscheidungsproblem&rdquo;</a>, <i>Proceedings of the London Mathematical Society</i> 42 (1936&ndash;37). Martin Gardner, <a href="https://doi.org/10.1038/scientificamerican1070-120">&ldquo;Mathematical Games&rdquo;</a>, <i>Scientific American</i>, October 1970. <a href="https://conwaylife.com/wiki/Paul_Rendell">Paul Rendell</a> on the LifeWiki.</p>
-  <p>Everything runs in your browser. Read <a href="conway-turing-engine.js">the machine</a> and <a href="conway-turing-machine.js">the page</a>, or go <a href="./">back to Learn</a>.</p>
+  <p>Everything runs in your browser. Read <a href="conway-turing-engine.js">the machine</a> 에서 <a href="conway-turing-machine.js">the page</a>, or go <a href="./">back to Learn</a>.</p>
 </footer>
 
 <script type="module" src="conway-turing-machine.js"></script>
