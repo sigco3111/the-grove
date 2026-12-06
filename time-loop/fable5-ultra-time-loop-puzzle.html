@@ -204,7 +204,7 @@ const LEVELS = [
     // the flown parlor flat to the spike (RRRRRRRRR).
     solution: ['UUUUX', 'RRRRRRRRR'],
     brief: [
-      'Half hour, love. It’s just us.',
+      '반 시간 남았어요, 자기. 이제 우리뿐이에요.',
       'One flat between the practical and its spike. The counterweight',
       'pedal holds it out — while somebody is standing on it.',
       '한 번에 두 곳에 설 수는 없습니다. 하지만 전에 연습해 본 적이 있지요.',
@@ -1130,7 +1130,7 @@ function drawTitle() {
     '스태프는 오래전에 떠났지만 오래된 극장은 기억해요. 등을 켜 둔 채로',
     '당신의 차례를 돌리세요. 가랜드가 이미 해 둔 모든 차례를 다시 돌릴 겁니다',
     'right alongside you — count for count, exactly as you did it.',
-    'Memory doesn’t improvise. Don’t make a liar of it.',
+    '기억은 즉흥으로 하지 않아요. 기억을 거짓말쟁이로 만들지 마세요.',
   ], CANVAS_W / 2, 316, 26, 'italic 16.5px Georgia, serif', PAL.chalk, 'center', 0.85);
   const blink = 0.45 + 0.4 * Math.sin(nowMs / 500);
   drawLines(['— any key. we are at half hour —'], CANVAS_W / 2, 690, 0,
@@ -1195,7 +1195,7 @@ function drawPassFullOverlay() {
   cx.fillStyle = PAL.paper; cx.strokeStyle = PAL.gaffer; cx.lineWidth = 5;
   rr(x, y, W, H, 4); cx.fill(); cx.stroke();
   cx.fillStyle = PAL.gaffer; cx.font = 'italic 26px Georgia, serif'; cx.textAlign = 'left';
-  cx.fillText('That’s four passes, love.', x + 26, y + 42);
+  cx.fillText('네 번째 패스예요, 자기.', x + 26, y + 42);
   drawLines([
     '극장은 기억을 네 개만 품습니다. 전환은',
     '이뤄지지 않고, 이것을 기억할 자리도 남지 않았어요.',
@@ -1251,12 +1251,12 @@ function drawEnding(tMs) {
     cx.restore();
   }
   const lines = [];
-  if (t > 1) lines.push('…and curtain. That’s the changeover. That’s the show.');
+  if (t > 1) lines.push('…그리고 막. 이게 무대 전환이에요. 이게 공연이에요.');
   if (t > 4) lines.push('모두 수고했어요. 그래요, 모두. 인사하세요. 네 번이나 그럴 자격이 있으니까.');
   if (t > 7) lines.push('내일 아침 가랜드를 철거합니다. 세트, 레일, 무대 바닥까지.');
   if (t > 10) lines.push('하지만 오늘 밤은 아니에요. 오늘 밤 극장은 우리가 한 모든 것으로 가득하고,');
   if (t > 12.5) lines.push('등불이 켜져 있는 한 박자 하나까지 똑같이 그것을 다시 합니다.');
-  if (t > 15.5) lines.push('Leave it burning, love.');
+  if (t > 15.5) lines.push('타오르게 두세요, 자기.');
   drawLines(lines, CANVAS_W / 2, 170, 30, 'italic 17px Georgia, serif', PAL.chalk, 'center', 0.92);
   if (t > 18) {
     const blink = 0.45 + 0.4 * Math.sin(nowMs / 500);
@@ -1567,7 +1567,7 @@ function drawSelftestOverlay() {
   });
   cx.font = 'italic 15px Georgia, serif';
   cx.fillStyle = st.allOK ? '#5a6844' : PAL.gaffer;
-  cx.fillText(st.allOK ? '모든 패스가 버팁니다. 열어도 좋습니다.' : 'Something tears. We do not open.', x + 24, y + H - 18);
+  cx.fillText(st.allOK ? '모든 패스가 버팁니다. 열어도 좋습니다.' : '무언가 찢어진다. 우리는 열지 않는다.', x + 24, y + H - 18);
 }
 
 /* ------------------------------------------------------------------ */

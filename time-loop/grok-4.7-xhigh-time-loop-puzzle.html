@@ -885,30 +885,30 @@ HOUSE RULES (deterministic; documented where the brief left a choice)
     const blocked = simulate(hearth, ['U']);
     const novice = blocked.world.actors[0];
     if (novice.x !== hearth.start.x || novice.y !== hearth.start.y || hearth && blocked.world.actors[0].inputs.length !== 1) {
-      bad('A step into timber still has to spend itself on the threshold.');
+      bad('목재 안으로 들어서는 한 걸음도 문턱에서 제 몫을 다 써야 한다.');
     }
 
     const share = simulate(hearth, ['.', '.']);
     if (!share.paradox || share.paradox.kneading !== 1 || share.paradox.tick !== 1) {
-      bad('Two bodies standing the first step on the threshold did not break the draught.');
+      bad('첫 걸음에 문턱에 선 두 몸은 통풍을 깨뜨리지 못했다.');
     } else if (share.paradox.message.indexOf('expected') < 0 || share.paradox.message.indexOf('actual') < 0) {
-      bad('The draught spoke, but not of what was expected and what was actual.');
+      bad('통풍은 말했지만, 기대한 것과 실제의 것에 대해서는 아니었다.');
     }
 
     const raced = simulate(hearth, ['DDDDRRRRRU....', 'RRRRRDDD..']);
     if (!raced.paradox) {
-      bad('Standing on the morning hearth-stone ahead of the first hand did not break the draught.');
+      bad('첫 손보다 앞서 아침 화덕돌 위에 서 있어도 통풍은 깨지지 않았다.');
     } else if (raced.paradox.kneading !== 1 || raced.paradox.message.indexOf('tick') < 0) {
-      bad('The broken kneading was not named with its tick.');
-    } else lines.push('A lied-to hand lets go, and names the kneading and the tick.');
+      bad('깨진 반죽은 그 틱과 함께 이름이 불리지 않았다.');
+    } else lines.push('속은 손은 놓아 버리고, 반죽과 틱의 이름을 댄다.');
 
     const count = LEVELS[2];
     const early = simulate(count, [count.solution[0], count.solution[1], 'RRRRRRRRDDDDDRDDRRR']);
     if (!early.paradox || early.paradox.kneading !== 2 || early.paradox.tick !== 19) {
-      bad('Shoving the trough ahead of the second hand did not break kneading 2 on tick 19.');
+      bad('두 번째 손보다 앞서 여물통을 미는 것은 19번째 틱의 반죽 2를 깨뜨리지 않았다.');
     } else if (early.paradox.message.indexOf('having shoved') < 0 || early.paradox.message.indexOf('dough trough was not') < 0 || early.paradox.message.indexOf('expected') < 0 || early.paradox.message.indexOf('actual') < 0) {
-      bad('The early shove was not told as a trough the shoulder remembered.');
-    } else lines.push('An early shove lies to the second hand, and the draught names the tick.');
+      bad('이른 밀침은 어깨가 기억하는 여물통으로 말해지지 않았다.');
+    } else lines.push('이른 밀침은 두 번째 손에게 거짓말을 하고, 통풍은 그 틱의 이름을 댄다.');
 
     if (pass) {
       lines.unshift('리허설이 버팁니다.');

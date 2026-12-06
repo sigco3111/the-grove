@@ -170,7 +170,7 @@ RULES DECIDED WHERE THE BRIEF WAS SILENT
   <div id="between" class="card"></div>
   <div id="ending" class="card"></div>
   <div id="testout"></div>
-  <div id="test" title="Runs every air through its intended solution, unseen.">the repairer's bench test</div>
+  <div id="test" title="모든 선율을 의도한 해법에 따라 보이지 않게 돌려 봅니다.">the repairer's bench test</div>
 </div>
 <script>
 'use strict';
@@ -331,7 +331,7 @@ const AIR_DEFS = [
   // Turn 2: step aside of the first figure, stand on the near treadle.
   // Turn 3: let them pass, then key, curtain, curtain, escapement.
   solution: 'DDDDDR' + 'RRRRRRRR' + 'X' + 'RDDD' + 'X' + 'WDDR' + 'RRRRRRR' + 'RRU' + 'DLLL' + 'DDDD' + 'LDDRD',
-  intro: 'Two curtains this time, and a painted flat on casters. A flat weights a treadle as well as a foot does, and it stays where it is shoved. Remember that the pinned move before you do, oldest first. If one of them wants the tile you are standing on, she cannot have it, and that is a snag. Give them room, and if you must, hold a note.',
+  intro: '이번엔 커튼이 둘이고, 바퀴 달린 칠한 판자가 하나 있다. 판자는 발만큼이나 페달에 무게를 싣고, 밀어 놓은 자리에 그대로 머문다. 당신보다 앞서 고정된 움직임을 오래된 것부터 차례로 기억하라. 그중 하나가 당신이 선 칸을 원하면 그녀는 그 칸을 가질 수 없고, 그것이 걸림이다. 서로 자리를 내주고, 필요하면 한 박자 쉬어라.',
   hint: 'A flat on a treadle holds a curtain as well as a foot does. Let the pinned move first; hold a note when they need your tile.',
   outro: '셋이 함께였고, 혼자서는 아무도 해내지 못했을 겁니다. 이제 판자 세트는 한 번 거기 놓았기 때문에 매 바퀴 발판 위에 앉아 있고, 황동은 그 밀기를 기억합니다.' },
 
@@ -678,7 +678,7 @@ function drawPlates(st, now){
   // the pinned, in order of their turns
   const py0 = BY+466;
   ctx.font=`italic 12px ${FONT}`; ctx.textAlign='left'; ctx.textBaseline='top'; ctx.fillStyle='rgba(232,204,122,.7)';
-  ctx.fillText(st.pinned.length ? 'Beside you on the stage:' : 'You dance alone this turn.', x+4, py0);
+  ctx.fillText(st.pinned.length ? 'Beside you on the stage:' : '이번 차례엔 혼자 춤춥니다.', x+4, py0);
   st.pinned.forEach((p,i)=>{ const yy = py0+22+i*40; drawFigure(x+22, yy+16, {kind:'pinned', facing:1, walk:0, phase:i, now, index:i, hasKey:p.hasKey, snagged:!!(st.snag&&st.snag.idx===i)});
     ctx.font=`italic 12px ${FONT}`; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.fillStyle = (st.snag&&st.snag.idx===i)?P.copper:'rgba(239,227,198,.8)';
     ctx.fillText(`Turn ${ROMAN[p.rec.turn-1]}, pinned in brass`, x+48, yy+14); });

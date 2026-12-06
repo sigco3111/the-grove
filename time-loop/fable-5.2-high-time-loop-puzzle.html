@@ -609,7 +609,7 @@ function narrate(L, before, after, tok) {
   if (after.turned) {
     n = after.shades;
     out.push('The hour is taken again. ' + cap(ORD[after.casting - 1]) + ' casting. ' +
-      (after.shades - mine === 1 ? 'Your shade gets up from the Threshold.' : 'Your shades get up from the Threshold, eldest first.'));
+      (after.shades - mine === 1 ? '당신의 그림자가 문턱에서 일어선다.' : '당신의 그림자들이 문턱에서, 맏이부터 차례로 일어선다.'));
     if (n >= MAX_SHADES) out.push(TEXT.courts.great.last);
     else if (after.casting === 2 && T.second) out.push(!T.secondNeeds || after.recs[after.recs.length - 1].outs.indexOf(T.secondNeeds) >= 0 ? T.second : TEXT.secondPlain);
   }
@@ -660,17 +660,17 @@ function eclipseEntry(L, S) {
     lines: [act1, 'Expected: ' + exp + '.', 'Found: ' + found + '.'],
     close: '태양은 한 시간을 두 가지로 말하지 않습니다. 해는 들어갔고, 이것이 취소될 때까지 들어가 있을 것입니다.',
     choices: 'Z는 방금 한 일을 취소합니다. B 두 번은 이번 주조를 취소합니다. R 두 번은 안뜰을 처음부터 시작합니다.',
-    choicesTouch: 'Unsay what you last did, unsay the casting, or begin again.'
+    choicesTouch: '방금 한 일을 되돌리거나, 던진 것을 되돌리거나, 처음부터 다시 시작하세요.'
   };
 }
 function spentEntry(L, S) {
   return {
-    head: 'The hour is spent.',
+    head: '시간이 다 쓰였다.',
     where: cap(ORD[S.casting - 1]) + ' casting, mark ' + HOUR + '.',
     lines: ['안뜰은 그림자 넷을 견딥니다. 이미 넷이 서 있습니다. 이번 주조는 다섯째를 남길 수 없고, 바늘이 꽂히지 않은 채 끝났습니다.'],
-    close: 'Nothing is broken. Nothing is finished either.',
+    close: '부서진 것은 없다. 끝난 것도 없다.',
     choices: 'Z는 방금 한 일을 취소합니다. B 두 번은 이번 주조를 취소합니다. R 두 번은 안뜰을 처음부터 시작합니다.',
-    choicesTouch: 'Unsay what you last did, unsay the casting, or begin again.'
+    choicesTouch: '방금 한 일을 되돌리거나, 던진 것을 되돌리거나, 처음부터 다시 시작하세요.'
   };
 }
 function wonEntry(L, S) {
@@ -1778,8 +1778,8 @@ function frame(now) {
 }
 function drawProofs(now) {
   var pr = game.proofs, lines = pr.items.map(function (it) { return (it.ok ? 'Proved. ' : 'Not proved. ') + it.text; });
-  lines.unshift(pr.all ? 'Every proof holds: ' + pr.items.length + ' of ' + pr.items.length + '.' : 'A proof has failed. Read down.');
-  var keep = game.modeAt; drawSheetSmall(now, 'Proofs', lines, game.touch ? 'Touch the page to shut the proofs.' : 'Any key shuts the proofs.', !pr.all);
+  lines.unshift(pr.all ? 'Every proof holds: ' + pr.items.length + ' of ' + pr.items.length + '.' : '증명 하나가 실패했습니다. 아래를 읽어 보세요.');
+  var keep = game.modeAt; drawSheetSmall(now, 'Proofs', lines, game.touch ? '화면을 터치하면 증명이 닫힙니다.' : '아무 키나 누르면 증명이 닫힙니다.', !pr.all);
   game.modeAt = keep;
 }
 function drawSheetSmall(now, title, paras, foot, bad) {

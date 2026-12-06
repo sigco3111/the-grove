@@ -2373,7 +2373,7 @@ window.addEventListener('keydown', function(e){
   if (e.code === 'KeyR'){ e.preventDefault(); ringChange(); return; }
   if (e.code === 'KeyZ'){ e.preventDefault(); undo(); return; }
   if (e.code === 'KeyN'){ e.preventDefault(); newWatch(); return; }
-  if (e.code === 'KeyM'){ G.muted = !G.muted; G.entry = G.muted ? 'The bell-pull is tied. The rock is quieter than it was.' : 'The bell-pull is loose.'; return; }
+  if (e.code === 'KeyM'){ G.muted = !G.muted; G.entry = G.muted ? '종 줄이 묶여 있다. 바위가 전보다 조용하다.' : '종 줄이 풀려 있다.'; return; }
   if (e.code === 'KeyH'){
     const k = sheet.querySelector('.keys');
     if (k) k.style.display = k.style.display === 'none' ? '' : 'none';

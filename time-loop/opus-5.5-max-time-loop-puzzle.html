@@ -743,7 +743,7 @@ const TXT = {
     'lie-1': '당신이 지우는 획마다 나는 파피루스에서 긁어내고, 그 뒤에 적힌 것도 함께 사라집니다. 다시 쓸 수 없는 것은 아무것도 잃지 않습니다.',
     'late': '배가 시간의 끝에 거의 다 왔습니다. 도착하면 시간이 되돌아갑니다.',
     'no-clay': '상자가 비었습니다. 이번 차례를 적을 곳이 남지 않았습니다. 끝내거나 무언가를 지우세요.',
-    'nothing-yet': 'There is nothing to write yet. Take a step first.',
+    'nothing-yet': '아직 적을 것이 없습니다. 먼저 한 걸음 내디디세요.',
     'same-square': '당신과 응답자 하나가 같은 획에 한 칸으로 들어섰습니다. 과거가 먼저 움직이고, 손위가 나머지보다 먼저입니다. 그래서 그것이 칸을 차지했고 당신은 서 있던 자리에 머물렀습니다.',
     'tamit-1': '작은 것을 보세요. 그 글은 당신 글 아래 파피루스에 있고, 한 획도 빠짐없이 끝까지 있습니다.',
     'tamit-2': '그녀가 이제 문에서 기다립니다. 어디에 서 있든 그녀에게 자리를 남기세요.',
@@ -754,7 +754,7 @@ const TXT = {
   lieKeys: 'Z: I wipe the last stroke   ·   X: I wipe this turning   ·   R: the hour from the beginning',
   spentTitle: 'No clay left',
   spentText: n => 'The barque has reached the end of the ' + ordinal(n) + ' turning, and there is no answerer left in your box to write it on. The hour cannot turn again.',
-  wonKey: 'Press Enter for the next hour.',
+  wonKey: '다음 시간으로 가려면 엔터를 누르세요.',
   lastKey: 'Press Enter.',
 
   boxTitle: 'Your answerers',
@@ -810,7 +810,7 @@ const TXT = {
     start: 'the threshold, where every turning begins',
   },
   selfTitle: 'I check my own record',
-  selfRunning: 'Reading every hour through, stroke by stroke...',
+  selfRunning: '모든 시간을 한 획씩 읽어 내려가는 중…',
   selfKeys: 'Enter를 누르면 기록을 치웁니다.',
   selfLabels: {
     solution: 'the written way through reaches the gate',
@@ -906,28 +906,28 @@ function behindWords(L, s, a, item) {
 function actualWords(L, s, lie, item) {
   const e = lie.expected, a = lie.actual;
   if (a.k === 'bump') {
-    if (a.by === 'body') return a.who === s.recs.length ? 'You were standing there.' : cap(answererName(s.recs[a.who])) + ' was standing there.';
+    if (a.by === 'body') return a.who === s.recs.length ? '당신이 그곳에 서 있었다.' : cap(answererName(s.recs[a.who])) + ' was standing there.';
     if (a.by === 'door') return 'The Door of the ' + SIGN_WORD[L.doors[a.door].sign] + ' was down.';
     if (a.by === 'weight') {
       const [what, were] = behindWords(L, s, a, item);
       return (e.k === 'push' ? 'The bull-weight would not move: ' : 'A bull-weight lay there and would not move: ') + what + ' ' + were + ' behind it.';
     }
-    if (a.by === 'pool') return 'It was open water.';
-    return 'Stone was in the way.';
+    if (a.by === 'pool') return '열린 물이었다.';
+    return '돌이 길을 막고 있었다.';
   }
   const it = s.recs[lie.body].who === 'tamit' ? 'she' : 'it';
   if (a.k === 'push' && e.k === 'push') {
-    if (e.sink && !a.sink) return 'The pool there was already a footing, so the weight did not sink.';
-    if (!e.sink && a.sink) return 'The weight went into open water and sank, which nobody wrote.';
-    return 'The weight went somewhere else.';
+    if (e.sink && !a.sink) return '그곳 웅덩이는 이미 발판이라서 추는 가라앉지 않았다.';
+    if (!e.sink && a.sink) return '추가 열린 물로 들어가 가라앉았는데, 아무도 그렇게 적지 않았다.';
+    return '추가 다른 곳으로 갔다.';
   }
   if (a.k === 'push') return 'A bull-weight lay there, and ' + it + ' shoved it ' + DIR_WORD[a.d] + ', which nobody wrote.';
   if (a.k === 'walk') {
-    if (e.k === 'push') return 'There was no bull-weight there to shove.';
+    if (e.k === 'push') return '그곳엔 밀 수 있는 황소 추가 없었다.';
     if (e.k === 'bump') return 'Nothing stopped ' + (it === 'she' ? 'her' : 'it') + ', and ' + it + ' walked on.';
     return cap(it) + ' walked somewhere else.';
   }
-  if (a.k === 'grasp') return e.k === 'take' ? cap(item) + ' was not there.' : 'The hands were empty.';
+  if (a.k === 'grasp') return e.k === 'take' ? cap(item) + ' was not there.' : '손이 비어 있었다.';
   if (a.k === 'take') return cap(item) + ' was lying there, and ' + it + ' took it up.';
   return cap(it) + ' went otherwise.';
 }
@@ -947,10 +947,10 @@ function shortWords(o, s) {
 }
 
 const TAMIT_MEMORY = {
-  body: 'In what she wrote, nobody stands in her way.',
-  door: 'In what she wrote, somebody holds that door up for her.',
-  weight: 'In what she wrote, there is no stone on that road.',
-  push: 'In what she wrote, there is no stone on that road.',
+  body: '그녀가 적은 대로라면 아무도 그녀의 길을 막지 않는다.',
+  door: '그녀가 적은 대로라면 누군가 그녀를 위해 그 문을 잡아 준다.',
+  weight: '그녀가 적은 대로라면 그 길에 돌은 없다.',
+  push: '그녀가 적은 대로라면 그 길에 돌은 없다.',
 };
 
 function describeLie(L, s) {
@@ -3511,7 +3511,7 @@ function renderCard(g, t, dt) {
   yy += drawText(g, '{' + H.name + '}', x + 24, yy, fs * 2.2, inner, { base: 'italic' });
   yy += drawText(g, 'whose gate is ' + H.gate, x + 24, yy, fs, inner, { base: 'italic', color: rgba(P.ink, 0.75) }) + fs * 0.6;
   for (const p of H.intro) yy += drawText(g, p, x + 24, yy, fs * 1.02, inner) + fs * 0.6;
-  drawText(g, 'Press Enter, or touch, to walk the hour.', x + 24, yy + fs * 0.2, fs * 0.92, inner, { base: 'italic', color: P.red });
+  drawText(g, '엔터를 누르거나 터치해서 시간을 걸어 보세요.', x + 24, yy + fs * 0.2, fs * 0.92, inner, { base: 'italic', color: P.red });
   g.globalAlpha = 1;
 }
 function drawNumeralRoman(g, s, x, y, px) { g.font = font(px, 'italic'); g.fillStyle = rgba(P.red, 0.8); g.textAlign = 'right'; g.fillText(s, x, y); g.textAlign = 'left'; }
