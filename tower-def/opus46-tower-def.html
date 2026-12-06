@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🐚 Bubble Reef TD</title>
+<title>🐚 버블 리프 TD</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap');
 
@@ -153,7 +153,7 @@ canvas{border-radius:16px;box-shadow:0 0 40px rgba(85,239,196,0.15),0 8px 32px r
     </div>
 
     <div id="wave-btn-wrap">
-      <button id="wave-btn" onclick="launchWave()">🌊 Wave 1</button>
+      <button id="wave-btn" onclick="launchWave()">🌊 웨이브 1</button>
       <button id="speed-btn" onclick="cycleSpeed()">▶ 1×</button>
     </div>
   </div>
@@ -163,18 +163,18 @@ canvas{border-radius:16px;box-shadow:0 0 40px rgba(85,239,196,0.15),0 8px 32px r
 <div class="overlay" id="ov-start">
   <div class="overlay-card">
     <span class="big-emoji">🐚</span>
-    <h1>Bubble Reef</h1>
+    <h1>버블 리프</h1>
     <div class="sub">타워 디펜스</div>
-    <p>Dark creatures from the deep are invading your coral reef! Build sea creature defenders along the sandy path to protect the reef heart. Survive all 20 waves!</p>
-    <button class="btn-go" onclick="beginGame()">Dive In! 🫧</button>
+    <p>깊은 곳의 어두운 생물들이 산호초를 침공하고 있어요! 모래길을 따라 바다 생물 수호자를 세워 산호 심장을 지키세요. 20웨이브를 모두 버티세요!</p>
+    <button class="btn-go" onclick="beginGame()">뛰어들기! 🫧</button>
   </div>
 </div>
 <div class="overlay" id="ov-end" style="display:none">
   <div class="overlay-card">
     <span class="big-emoji" id="end-emoji">💀</span>
-    <h1 id="end-title">Reef Fallen</h1>
-    <p id="end-text">The deep sea creatures overwhelmed your reef.</p>
-    <button class="btn-go" onclick="location.reload()">🔄 Try Again</button>
+    <h1 id="end-title">산호초 함락</h1>
+    <p id="end-text">심해 생물들이 산호초를 압도했습니다.</p>
+    <button class="btn-go" onclick="location.reload()">🔄 다시 도전</button>
   </div>
 </div>
 
@@ -188,72 +188,72 @@ let canvas,ctx,G; // G = game state
 
 const TOWERS=[
   {
-    id:'puffer',emoji:'🐡',name:'Pufferfish',tag:'Burst damage',
+    id:'puffer',emoji:'🐡',name:'Pufferfish',tag:'폭발 피해',
     cost:45,color:'#fdcb6e',range:100,dmg:12,rate:1.0,pspd:5,pcol:'#fdcb6e',
     upgrades:[
-      {cost:35,dmg:20,range:110,name:'Spiky Puffer'},
+      {cost:35,dmg:20,range:110,name:'가시 복어'},
       {cost:70,dmg:32,range:120,rate:0.85,name:'Blowfish'},
-      {cost:140,dmg:52,range:135,rate:0.7,name:'Sea Urchin'},
-      {cost:260,dmg:80,range:155,rate:0.55,name:'Spike Lord'}
+      {cost:140,dmg:52,range:135,rate:0.7,name:'성게'},
+      {cost:260,dmg:80,range:155,rate:0.55,name:'가시 군주'}
     ]
   },
   {
-    id:'jelly',emoji:'🪼',name:'Jellyfish',tag:'Slows & stings',
+    id:'jelly',emoji:'🪼',name:'Jellyfish',tag:'둔화 & 쏘기',
     cost:55,color:'#a29bfe',range:95,dmg:6,rate:1.2,pspd:4,pcol:'#a29bfe',
     slow:0.5,slowDur:2.0,
     upgrades:[
-      {cost:45,dmg:10,slow:0.45,slowDur:2.5,name:'Moon Jelly'},
-      {cost:90,dmg:16,slow:0.35,slowDur:3.0,range:110,name:'Box Jelly'},
-      {cost:170,dmg:26,slow:0.25,slowDur:3.5,range:125,name:'War-o-War'},
-      {cost:300,dmg:42,slow:0.15,slowDur:4.0,range:145,name:'Kraken Jelly'}
+      {cost:45,dmg:10,slow:0.45,slowDur:2.5,name:'보름달 해파리'},
+      {cost:90,dmg:16,slow:0.35,slowDur:3.0,range:110,name:'상자 해파리'},
+      {cost:170,dmg:26,slow:0.25,slowDur:3.5,range:125,name:'전쟁 포르투갈 군함'},
+      {cost:300,dmg:42,slow:0.15,slowDur:4.0,range:145,name:'크라켄 해파리'}
     ]
   },
   {
-    id:'clam',emoji:'🦪',name:'Clam Cannon',tag:'Splash pearls',
+    id:'clam',emoji:'🦪',name:'조개 대포',tag:'범위 진주',
     cost:75,color:'#ffeaa7',range:115,dmg:28,rate:2.2,pspd:3.5,pcol:'#ffeaa7',
     splash:45,
     upgrades:[
-      {cost:60,dmg:45,splash:55,name:'Pearl Mortar'},
-      {cost:120,dmg:72,splash:65,range:125,name:'Giant Clam'},
-      {cost:210,dmg:110,splash:80,range:140,name:'Oyster Bomb'},
-      {cost:370,dmg:175,splash:100,range:160,name:'Abyssal Clam'}
+      {cost:60,dmg:45,splash:55,name:'진주 박격포'},
+      {cost:120,dmg:72,splash:65,range:125,name:'대왕 조개'},
+      {cost:210,dmg:110,splash:80,range:140,name:'굴 폭탄'},
+      {cost:370,dmg:175,splash:100,range:160,name:'심연 조개'}
     ]
   },
   {
-    id:'eel',emoji:'🐍',name:'Electric Eel',tag:'연쇄 번개',
+    id:'eel',emoji:'🐍',name:'전기뱀장어',tag:'연쇄 번개',
     cost:90,color:'#74b9ff',range:110,dmg:18,rate:1.6,pspd:99,pcol:'#74b9ff',
     chain:2,chainR:55,
     upgrades:[
-      {cost:65,dmg:28,chain:3,name:'Storm Eel'},
-      {cost:125,dmg:44,chain:4,chainR:70,name:'Thunder Serpent'},
+      {cost:65,dmg:28,chain:3,name:'폭풍 뱀장어'},
+      {cost:125,dmg:44,chain:4,chainR:70,name:'천둥 뱀'},
       {cost:220,dmg:68,chain:5,chainR:85,range:130,name:'Voltfin'},
-      {cost:390,dmg:100,chain:7,chainR:105,range:150,name:'Leviathan Eel'}
+      {cost:390,dmg:100,chain:7,chainR:105,range:150,name:'리바이어던 뱀장어'}
     ]
   },
   {
-    id:'octo',emoji:'🐙',name:'Octopus',tag:'Poison ink',
+    id:'octo',emoji:'🐙',name:'Octopus',tag:'독 잉크',
     cost:65,color:'#fd79a8',range:100,dmg:8,rate:1.4,pspd:4,pcol:'#fd79a8',
     dot:5,dotDur:3,
     upgrades:[
-      {cost:50,dmg:13,dot:9,dotDur:3.5,name:'Ink Sprayer'},
-      {cost:100,dmg:20,dot:15,dotDur:4,range:115,name:'Toxic Octo'},
-      {cost:185,dmg:32,dot:24,dotDur:4.5,range:130,name:'Kraken Jr.'},
-      {cost:340,dmg:50,dot:40,dotDur:5,range:150,name:'Elder Kraken'}
+      {cost:50,dmg:13,dot:9,dotDur:3.5,name:'잉크 분사기'},
+      {cost:100,dmg:20,dot:15,dotDur:4,range:115,name:'독 문어'},
+      {cost:185,dmg:32,dot:24,dotDur:4.5,range:130,name:'크라켄 주니어'},
+      {cost:340,dmg:50,dot:40,dotDur:5,range:150,name:'장로 크라켄'}
     ]
   }
 ];
 
 const ENEMIES=[
   {id:'shrimp',emoji:'🦐',name:'Shrimp',hp:35,spd:1.3,reward:5,col:'#fab1a0',sz:0.55},
-  {id:'fish',emoji:'🐟',name:'Swift Fish',hp:25,spd:2.4,reward:6,col:'#74b9ff',sz:0.5},
+  {id:'fish',emoji:'🐟',name:'날쌘 물고기',hp:25,spd:2.4,reward:6,col:'#74b9ff',sz:0.5},
   {id:'crab',emoji:'🦀',name:'Crab',hp:70,spd:1.1,reward:9,col:'#e17055',sz:0.65},
   {id:'squid',emoji:'🦑',name:'Squid',hp:55,spd:1.9,reward:8,col:'#a29bfe',sz:0.6},
-  {id:'turtle',emoji:'🐢',name:'Sea Turtle',hp:150,spd:0.7,reward:14,col:'#55efc4',sz:0.75},
+  {id:'turtle',emoji:'🐢',name:'바다거북',hp:150,spd:0.7,reward:14,col:'#55efc4',sz:0.75},
   {id:'shark',emoji:'🦈',name:'Shark',hp:120,spd:1.6,reward:16,col:'#636e72',sz:0.8},
   {id:'angler',emoji:'🐠',name:'Anglerfish',hp:90,spd:2.1,reward:13,col:'#ffeaa7',sz:0.6},
   {id:'whale',emoji:'🐋',name:'Whale',hp:500,spd:0.45,reward:35,col:'#0984e3',sz:1.1},
-  {id:'seahorse',emoji:'🐴',name:'Dark Seahorse',hp:70,spd:2.6,reward:12,col:'#6c5ce7',sz:0.5},
-  {id:'kraken',emoji:'👾',name:'Deep Kraken',hp:1000,spd:0.55,reward:100,col:'#2d3436',sz:1.3}
+  {id:'seahorse',emoji:'🐴',name:'어두운 해마',hp:70,spd:2.6,reward:12,col:'#6c5ce7',sz:0.5},
+  {id:'kraken',emoji:'👾',name:'심해 크라켄',hp:1000,spd:0.55,reward:100,col:'#2d3436',sz:1.3}
 ];
 
 function buildWaves(){
@@ -455,8 +455,8 @@ function refreshUI(){
     c.classList.toggle('cant-afford',G.pearls<TOWERS[i].cost&&G.selType!==i);
   });
   const wb=document.getElementById('wave-btn');
-  if(G.waving){wb.disabled=true;wb.textContent='⚔️ Defending...';}
-  else if(G.waveNum>=20){wb.disabled=true;wb.textContent='🎉 Victory!';}
+  if(G.waving){wb.disabled=true;wb.textContent='⚔️ 방어 중...';}
+  else if(G.waveNum>=20){wb.disabled=true;wb.textContent='🎉 승리!';}
   else{wb.disabled=false;wb.textContent=`🌊 Wave ${G.waveNum+1}`;}
 }
 
@@ -483,7 +483,7 @@ function showUpgradePanel(t){
     const u=type.upgrades[t.level];
     ub.disabled=G.pearls<u.cost;
     ub.textContent=`⬆ ${u.name} (🦪${u.cost})`;
-  }else{ub.disabled=true;ub.textContent='✨ Max Level';}
+  }else{ub.disabled=true;ub.textContent='✨ 최대 레벨';}
 
   document.getElementById('btn-sell').textContent=`🗑 Sell (🦪${Math.floor(t.totalCost*0.6)})`;
   p.classList.add('show');
@@ -709,7 +709,7 @@ function hitE(e,p){
 function endScreen(win){
   const o=document.getElementById('ov-end');o.style.display='flex';
   document.getElementById('end-emoji').textContent=win?'🐚':'💀';
-  document.getElementById('end-title').textContent=win?'Reef Saved!':'Reef Fallen';
+  document.getElementById('end-title').textContent=win?'산호초를 지켰어요!':'산호초 함락';
   document.getElementById('end-text').textContent=win
     ?`All 20 waves defeated! The reef is safe. Score: ${G.score}`
     :`Overwhelmed on wave ${G.waveNum}. Score: ${G.score}`;

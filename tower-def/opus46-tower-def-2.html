@@ -145,7 +145,7 @@ canvas{position:absolute;top:0;left:0}
     <div class="menu-item">File</div>
     <div class="menu-item">Home</div>
     <div class="menu-item active">Insert</div>
-    <div class="menu-item">Page Layout</div>
+    <div class="menu-item">페이지 레이아웃</div>
     <div class="menu-item">Formulas</div>
     <div class="menu-item">데이터</div>
     <div class="menu-item">Review</div>
@@ -157,8 +157,8 @@ canvas{position:absolute;top:0;left:0}
       <!-- Tower buttons injected here -->
     </div>
     <div class="ribbon-group" style="flex-direction:column;align-items:stretch">
-      <button class="wave-btn" id="wave-btn" onclick="launchWave()">▶ RUN Wave 1</button>
-      <button class="ribbon-btn" id="speed-btn" onclick="cycleSpeed()" style="font-size:10px;justify-content:center">Speed: 1×</button>
+      <button class="wave-btn" id="wave-btn" onclick="launchWave()">▶ 웨이브 1 실행</button>
+      <button class="ribbon-btn" id="speed-btn" onclick="cycleSpeed()" style="font-size:10px;justify-content:center">속도: 1×</button>
     </div>
   </div>
 
@@ -183,13 +183,13 @@ canvas{position:absolute;top:0;left:0}
   <!-- Status Bar -->
   <div id="statusbar">
     <div class="left">
-      <div class="status-item">📋 Sheet1</div>
+      <div class="status-item">📋 시트1</div>
       <div class="status-item" id="status-mode">준비</div>
     </div>
     <div class="right">
-      <div class="status-item">¢ELLS: <b id="st-gold">200</b></div>
-      <div class="status-item">INTEGRITY: <b id="st-hp">25</b></div>
-      <div class="status-item">WAVE: <b id="st-wave">0/20</b></div>
+      <div class="status-item">셀: <b id="st-gold">200</b></div>
+      <div class="status-item">무결성: <b id="st-hp">25</b></div>
+      <div class="status-item">웨이브: <b id="st-wave">0/20</b></div>
     </div>
   </div>
 </div>
@@ -197,16 +197,16 @@ canvas{position:absolute;top:0;left:0}
 <!-- Start Dialog -->
 <div class="overlay" id="ov-start">
   <div class="start-dialog">
-    <div class="sd-title">📊 Microsoft Excel - Getting Started</div>
+    <div class="sd-title">📊 Microsoft Excel - 시작하기</div>
     <div class="sd-body">
       <div class="big">📊</div>
-      <h2>SPREADSHEET DEFENSE</h2>
+      <h2>스프레드시트 디펜스</h2>
       <div class="sub">Budget_Q4_FINAL_v3_REAL.xlsx</div>
-      <p>CRITICAL: Your spreadsheet has been infected with errors. Corrupted data is flowing through the cells. You must insert defensive formulas along the data path to neutralize errors before they reach the output cell and corrupt your entire workbook.</p>
-      <div class="note">⚠️ <b>IT Department Notice:</b> Insert formulas from the ribbon toolbar into cells adjacent to the highlighted data path. Upgrade formulas between waves via the Format Cells dialog. Survive 20 waves to save your Q4 budget report.</div>
+      <p>위급: 스프레드시트가 오류에 감염되었습니다. 손상된 데이터가 셀 사이로 흘러들고 있습니다. 오류가 출력 셀에 닿아 통합 문서 전체를 망가뜨리기 전에, 데이터 경로를 따라 방어 수식을 삽입해 무력화해야 합니다.</p>
+      <div class="note">⚠️ <b>IT 부서 공지:</b> 리본 도구 모음의 수식을 강조된 데이터 경로 옆 셀에 삽입하세요. 웨이브 사이에 셀 서식 대화상자로 수식을 업그레이드하세요. 20웨이브를 버텨 4분기 예산 보고서를 지키세요.</div>
     </div>
     <div class="sd-footer">
-      <button class="dlg-btn primary" onclick="beginGame()" style="padding:8px 32px;font-size:13px">OK - Open Workbook</button>
+      <button class="dlg-btn primary" onclick="beginGame()" style="padding:8px 32px;font-size:13px">확인 - 통합 문서 열기</button>
     </div>
   </div>
 </div>
@@ -217,11 +217,11 @@ canvas{position:absolute;top:0;left:0}
     <div class="sd-title" id="end-dlg-title">📊 Microsoft Excel</div>
     <div class="sd-body">
       <div class="big" id="end-emoji">💀</div>
-      <h2 id="end-title">WORKBOOK CORRUPTED</h2>
-      <p id="end-text">Too many errors reached the output cell. Your Q4 budget is beyond recovery.</p>
+      <h2 id="end-title">통합 문서 손상됨</h2>
+      <p id="end-text">너무 많은 오류가 출력 셀에 도달했습니다. 4분기 예산은 복구할 수 없습니다.</p>
     </div>
     <div class="sd-footer">
-      <button class="dlg-btn primary" onclick="location.reload()">Revert to Saved</button>
+      <button class="dlg-btn primary" onclick="location.reload()">저장된 상태로 되돌리기</button>
     </div>
   </div>
 </div>
@@ -230,7 +230,7 @@ canvas{position:absolute;top:0;left:0}
 <div id="dialog-overlay">
   <div id="dialog">
     <div id="dialog-titlebar">
-      <span id="dlg-title">Format Cells</span>
+      <span id="dlg-title">셀 서식</span>
       <span class="close-x" onclick="closeDlg()">✕</span>
     </div>
     <div id="dialog-body"></div>
@@ -253,7 +253,7 @@ let cv,cx,G;
 
 const TOWERS=[
   {
-    id:'sum',fn:'SUM()',name:'SUM',tag:'Reliable damage',
+    id:'sum',fn:'SUM()',name:'SUM',tag:'믿음직한 피해',
     cost:40,col:'#217346',range:110,dmg:11,rate:0.9,pspd:6,pcol:'#217346',
     upgrades:[
       {cost:35,dmg:19,range:120,name:'SUMIF()'},
@@ -263,7 +263,7 @@ const TOWERS=[
     ]
   },
   {
-    id:'vlookup',fn:'VLOOKUP()',name:'VLOOKUP',tag:'Heavy single hit',
+    id:'vlookup',fn:'VLOOKUP()',name:'VLOOKUP',tag:'묵직한 단일 타격',
     cost:70,col:'#4472c4',range:130,dmg:35,rate:2.4,pspd:4,pcol:'#4472c4',
     upgrades:[
       {cost:55,dmg:55,range:140,name:'HLOOKUP()'},
@@ -273,7 +273,7 @@ const TOWERS=[
     ]
   },
   {
-    id:'if',fn:'IF()',name:'IF',tag:'Slows data flow',
+    id:'if',fn:'IF()',name:'IF',tag:'데이터 흐름 둔화',
     cost:55,col:'#ed7d31',range:100,dmg:7,rate:1.1,pspd:5,pcol:'#ed7d31',
     slow:0.5,slowDur:2.0,
     upgrades:[
@@ -284,7 +284,7 @@ const TOWERS=[
     ]
   },
   {
-    id:'rand',fn:'RAND()',name:'RAND',tag:'Splash recalculation',
+    id:'rand',fn:'RAND()',name:'RAND',tag:'범위 재계산',
     cost:80,col:'#c00000',range:105,dmg:30,rate:2.2,pspd:3.5,pcol:'#c00000',
     splash:45,
     upgrades:[
@@ -295,7 +295,7 @@ const TOWERS=[
     ]
   },
   {
-    id:'macro',fn:'MACRO',name:'MACRO',tag:'Persistent corruption',
+    id:'macro',fn:'MACRO',name:'MACRO',tag:'지속 손상',
     cost:65,col:'#7030a0',range:100,dmg:8,rate:1.3,pspd:4.5,pcol:'#7030a0',
     dot:6,dotDur:3,
     upgrades:[
@@ -314,10 +314,10 @@ const ENEMIES=[
   {id:'val',label:'#VALUE!',name:'#VALUE!',hp:50,spd:1.8,reward:7,col:'#4472c4',sz:0.6},
   {id:'name',label:'#NAME?',name:'#NAME?',hp:130,spd:0.8,reward:14,col:'#7030a0',sz:0.8},
   {id:'null',label:'#NULL!',name:'#NULL!',hp:85,spd:2.0,reward:12,col:'#375623',sz:0.6},
-  {id:'circ',label:'CIRCULAR',name:'Circular Ref',hp:200,spd:0.9,reward:18,col:'#bf8f00',sz:0.85},
+  {id:'circ',label:'CIRCULAR',name:'순환 참조',hp:200,spd:0.9,reward:18,col:'#bf8f00',sz:0.85},
   {id:'num',label:'#NUM!',name:'#NUM!',hp:100,spd:2.4,reward:15,col:'#c55a11',sz:0.6},
-  {id:'corrupt',label:'CORRUPT',name:'Corrupt Cell',hp:450,spd:0.5,reward:32,col:'#333333',sz:1.0},
-  {id:'bsod',label:'BSOD',name:'Blue Screen',hp:1200,spd:0.5,reward:100,col:'#0078d4',sz:1.3}
+  {id:'corrupt',label:'CORRUPT',name:'손상된 셀',hp:450,spd:0.5,reward:32,col:'#333333',sz:1.0},
+  {id:'bsod',label:'BSOD',name:'블루 스크린',hp:1200,spd:0.5,reward:100,col:'#0078d4',sz:1.3}
 ];
 
 function buildWaves(){
@@ -479,15 +479,15 @@ function refreshUI(){
   document.getElementById('st-gold').textContent=G.gold;
   document.getElementById('st-hp').textContent=G.hp;
   document.getElementById('st-wave').textContent=`${G.waveNum}/20`;
-  document.getElementById('status-mode').textContent=G.waving?'CALCULATING...':'READY';
+  document.getElementById('status-mode').textContent=G.waving?'계산 중...':'READY';
 
   document.querySelectorAll('.tower-btn').forEach((b,i)=>{
     b.classList.toggle('disabled',G.gold<TOWERS[i].cost&&G.selType!==i);
   });
 
   const wb=document.getElementById('wave-btn');
-  if(G.waving){wb.disabled=true;wb.textContent='⏳ CALCULATING...';}
-  else if(G.waveNum>=20){wb.disabled=true;wb.textContent='✅ WORKBOOK SAVED';}
+  if(G.waving){wb.disabled=true;wb.textContent='⏳ 계산 중...';}
+  else if(G.waveNum>=20){wb.disabled=true;wb.textContent='✅ 통합 문서 저장됨';}
   else{wb.disabled=false;wb.textContent=`▶ RUN Wave ${G.waveNum+1}`;}
 
   updateFormula();
@@ -692,8 +692,8 @@ function hitE(e,p){
 function endScreen(win){
   document.getElementById('ov-end').style.display='flex';
   document.getElementById('end-emoji').textContent=win?'✅':'💀';
-  document.getElementById('end-title').textContent=win?'WORKBOOK SAVED':'WORKBOOK CORRUPTED';
-  document.getElementById('end-dlg-title').textContent=win?'📊 File Saved Successfully':'📊 Critical Error';
+  document.getElementById('end-title').textContent=win?'통합 문서 저장됨':'통합 문서 손상됨';
+  document.getElementById('end-dlg-title').textContent=win?'📊 파일을 저장했습니다':'📊 치명적 오류';
   document.getElementById('end-text').textContent=win
     ?`All errors neutralized. Q4 budget saved. Final score: ¢${G.score}`
     :`Errors overwhelmed your formulas on wave ${G.waveNum}. The spreadsheet is beyond repair. Score: ¢${G.score}`;

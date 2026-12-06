@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-<title>3 AM — A Sleep Defense Game</title>
+<title>새벽 3시 — 수면 방어 게임</title>
 <style>
   :root {
     --bg-0: #0a0618;
@@ -430,7 +430,7 @@
 <div id="app">
   <div id="game-wrap">
     <canvas id="game"></canvas>
-    <div id="clock">3:17 AM</div>
+    <div id="clock">새벽 3:17</div>
     <div id="top-hud">
       <div class="stat-group">
         <div class="stat-badge"><span class="icon">💤</span><span class="label">Rest</span><span id="lives">20</span></div>
@@ -441,27 +441,27 @@
         <div class="stat-badge"><span class="icon">⭐</span><span class="label">Peace</span><span id="score">0</span></div>
       </div>
     </div>
-    <div id="wave-banner"><div id="wave-banner-title">Hour 1</div><div class="sub" id="wave-banner-sub"></div></div>
-    <button id="start-btn">▶ Begin the Night</button>
+    <div id="wave-banner"><div id="wave-banner-title">1시간째</div><div class="sub" id="wave-banner-sub"></div></div>
+    <button id="start-btn">▶ 밤 시작</button>
     <button id="speed-btn">⏩ 1×</button>
-    <button id="new-game-btn">🔄 New Night</button>
+    <button id="new-game-btn">🔄 새 밤</button>
     <div class="hint" id="hint"></div>
     <div id="modal">
       <div class="modal-card">
         <h2 id="modal-title">아침</h2>
         <p id="modal-body"></p>
-        <button class="btn" id="modal-btn">Try Tomorrow Night</button>
+        <button class="btn" id="modal-btn">내일 밤에 다시 도전</button>
       </div>
     </div>
   </div>
 
   <div id="side">
     <div class="panel">
-      <div class="title-big">Sleep Defense</div>
-      <div class="subtitle">It's 3 AM. Your thoughts won't shut up.</div>
-      <h3 style="margin-top:4px;">Coping Mechanisms</h3>
+      <div class="title-big">수면 방어</div>
+      <div class="subtitle">새벽 3시. 생각이 입을 다물지 않는다.</div>
+      <h3 style="margin-top:4px;">대처 기술</h3>
       <div class="tower-grid" id="tower-grid"></div>
-      <p style="color: var(--muted); font-size: 11px; margin: 8px 0 0 0; font-style:italic;">Click one, then place it along the neural pathway.</p>
+      <p style="color: var(--muted); font-size: 11px; margin: 8px 0 0 0; font-style:italic;">하나를 클릭한 뒤 신경 경로를 따라 배치하세요.</p>
     </div>
 
     <div class="panel" id="selected-panel">
@@ -475,17 +475,17 @@
       </div>
       <div class="flavor" id="sel-flavor"></div>
       <div id="sel-stats"></div>
-      <button class="btn" id="upgrade-btn">⬆ Practice More</button>
-      <button class="btn secondary" id="sell-btn">↩ Abandon</button>
+      <button class="btn" id="upgrade-btn">⬆ 더 연습</button>
+      <button class="btn secondary" id="sell-btn">↩ 포기</button>
     </div>
 
     <div class="panel">
-      <h3>Next Hour</h3>
-      <div id="wave-preview" style="color: var(--muted); font-size: 12px;">Press Begin.</div>
+      <h3>다음 시간</h3>
+      <div id="wave-preview" style="color: var(--muted); font-size: 12px;">시작을 누르세요.</div>
     </div>
 
     <div class="panel">
-      <h3>The Rules</h3>
+      <h3>규칙</h3>
       <p style="color: var(--muted); font-size: 11px; margin: 0; line-height: 1.6;">
         Intrusive thoughts march down your neural pathway toward waking consciousness. Stop them with coping techniques. If they reach your waking mind, you lose <em>rest</em>. Survive until dawn — hour 20 — and you get to sleep.
       </p>
@@ -674,10 +674,10 @@ function posAtDist(d) {
 // -------- Towers: Coping Mechanisms --------
 const TOWERS = {
   breath: {
-    name: 'Deep Breaths',
+    name: '심호흡',
     icon: '🫁',
-    desc: 'Fast, steady, single-target. The classic.',
-    flavor: 'In for four, hold for seven, out for eight.',
+    desc: '빠르고 꾸준한 단일 대상. 고전.',
+    flavor: '넷을 세며 들이쉬고, 일곱을 세며 멈추고, 여덟을 세며 내쉰다.',
     color: '#8fd9ff',
     color2: '#4a9cd4',
     cost: 50,
@@ -692,8 +692,8 @@ const TOWERS = {
   meditation: {
     name: 'Meditation',
     icon: '🧘',
-    desc: 'Calming aura — slows and damages nearby thoughts.',
-    flavor: 'Notice the thought. Let it pass. Do not engage.',
+    desc: '진정 오라 — 근처 생각을 둔화시키고 피해를 줍니다.',
+    flavor: '생각을 알아차려라. 지나가게 두어라. 상대하지 마라.',
     color: '#c9a4ff',
     color2: '#6b4aa8',
     cost: 80,
@@ -707,8 +707,8 @@ const TOWERS = {
   melatonin: {
     name: 'Melatonin',
     icon: '💊',
-    desc: 'Splash damage — hits whole clusters of thoughts.',
-    flavor: 'Should have taken this two hours ago.',
+    desc: '범위 피해 — 생각 덩어리 전체를 칩니다.',
+    flavor: '두 시간 전에 먹었어야 했는데.',
     color: '#ff9ec7',
     color2: '#b85585',
     cost: 110,
@@ -721,10 +721,10 @@ const TOWERS = {
     projectile: 'pill',
   },
   reframe: {
-    name: 'CBT Reframe',
+    name: '인지행동 재구성',
     icon: '💭',
-    desc: 'Chains cognitive restructuring between related thoughts.',
-    flavor: 'Is this thought true? Is it helpful? Let\'s examine the evidence.',
+    desc: '관련된 생각들 사이에 인지 재구조화를 연쇄합니다.',
+    flavor: '이 생각이 사실인가? 도움이 되는가? 증거를 살펴보자.',
     color: '#ffd76a',
     color2: '#b88a20',
     cost: 130,
@@ -736,10 +736,10 @@ const TOWERS = {
     ],
   },
   whitenoise: {
-    name: 'White Noise',
+    name: '백색 소음',
     icon: '📻',
-    desc: 'Long-range piercing shhh that drowns out a whole line.',
-    flavor: 'Brown noise is better, actually. But we work with what we have.',
+    desc: '한 줄 전체를 덮는 장거리 관통 쉿 소리.',
+    flavor: '사실 갈색 소음이 더 낫다. 하지만 있는 걸로 해야지.',
     color: '#b8b8d4',
     color2: '#5a5a78',
     cost: 160,
@@ -769,84 +769,84 @@ function towerTotalCost(type, tier) {
 // Each enemy type has a pool of "taglines" that float above them on spawn
 const ENEMIES = {
   worry: {
-    name: 'Minor Worry',
+    name: '사소한 걱정',
     hp: 40, speed: 55, bounty: 7,
     color: '#9cb4c9', secondary:'#556575', size: 14, armor: 0,
-    taglines: ['did I lock the door', 'did I reply to Kevin', 'that email', 'am I drinking enough water', 'is that mole new', 'did I leave the stove on'],
+    taglines: ['문 잠갔나', '케빈한테 답장했나', '그 이메일', '물은 충분히 마시고 있나', '저 점 새로 생겼나', '가스레인지 껐나'],
   },
   cringe: {
-    name: 'Cringe Memory',
+    name: '흑역사',
     hp: 22, speed: 105, bounty: 9,
     color: '#ff9ec7', secondary:'#b55585', size: 11, armor: 0,
-    taglines: ['remember 7th grade', 'that thing you said in 2008', 'the wrong name', 'called teacher "mom"', 'waved back at nobody', 'pushed a pull door'],
+    taglines: ['중학교 1학년 때', '2008년에 네가 한 그 말', '잘못 부른 이름', '선생님을 "엄마"라고 불렀다', '아무도 없는데 손을 흔들었다', '미는 문을 당겼다'],
   },
   work: {
-    name: 'Work Anxiety',
+    name: '업무 불안',
     hp: 180, speed: 38, bounty: 20,
     color: '#4a6478', secondary:'#2a3a48', size: 18, armor: 0.35,
-    taglines: ['the deadline', 'that slack message', 'Q4 planning', 'my manager\'s tone', 'the standup tomorrow', 'the PR I never merged'],
+    taglines: ['마감', '그 슬랙 메시지', '4분기 계획', '팀장님 말투', '내일 스탠드업', '머지 안 한 PR'],
   },
   todo: {
-    name: 'To-Do Swarm',
+    name: '할 일 떼',
     hp: 12, speed: 75, bounty: 3,
     color: '#ffd76a', secondary:'#886a20', size: 9, armor: 0,
-    taglines: ['laundry', 'taxes', 'dentist', 'call mom', 'renew passport', 'oil change', 'water the plants', 'replace batteries', 'that one email', 'vacuum', 'reply to group chat'],
+    taglines: ['laundry', 'taxes', 'dentist', '엄마한테 전화', '여권 갱신', '엔진오일 교체', '화분 물 주기', '건전지 교체', '그 메일 하나', 'vacuum', '단톡방 답장'],
   },
   regret: {
-    name: 'Old Regret',
+    name: '오래된 후회',
     hp: 95, speed: 50, bounty: 16,
     color: '#8a6a9a', secondary:'#4a3055', size: 15, armor: 0.25, slowResist: 0.6,
-    taglines: ['should have said yes', 'should have said no', 'that apartment you didn\'t take', 'the job you turned down', 'you should have called', 'the friendship you let fade'],
+    taglines: ['좋다고 했어야 했는데', '싫다고 했어야 했는데', '계약 안 한 그 집', '거절한 그 일자리', '전화했어야 했는데', '멀어지게 둔 그 우정'],
   },
   dread: {
-    name: 'Existential Dread',
+    name: '실존적 공포',
     hp: 320, speed: 30, bounty: 30,
     color: '#2a1a3a', secondary:'#0a0510', size: 20, armor: 0.45,
-    taglines: ['what is the point', 'heat death of the universe', 'everyone you love will die', 'are you wasting your life', 'what if this is all there is', 'time is passing'],
+    taglines: ['무슨 의미가 있지', '우주의 열죽음', '사랑하는 모든 사람은 죽는다', '인생을 낭비하고 있나', '이게 전부라면 어쩌지', '시간이 흐르고 있다'],
   },
   ghost: {
-    name: 'Ghost of an Ex',
+    name: '전 애인의 유령',
     hp: 70, speed: 90, bounty: 18,
     color: '#d4c4ff', secondary:'#7a6aa0', size: 13, armor: 0, slowResist: 0.3,
-    taglines: ['wonder what they\'re doing', 'should I check their instagram', 'remember the trip to Maine', 'I could just text', 'no I shouldn\'t', 'but what if'],
+    taglines: ['지금 뭐 하고 있을까', '인스타 볼까', '메인 여행 기억나', '그냥 문자할까', '아니 하지 말자', '근데 만약에'],
   },
   sunday: {
-    name: 'The Sunday Scaries',
+    name: '일요일 불안',
     hp: 2200, speed: 35, bounty: 200,
     color: '#ff6b6b', secondary:'#8c2b2b', size: 26, armor: 0.4, slowResist: 0.5,
-    taglines: ['monday is coming', 'you didn\'t do anything this weekend', 'the week ahead', 'so much to do', 'you\'re going to be tired'],
+    taglines: ['월요일이 온다', '주말에 아무것도 안 했어', '다가올 한 주', '할 게 너무 많아', '피곤할 거야'],
   },
   threeAM: {
-    name: 'The 3 AM Spiral',
+    name: '새벽 3시의 소용돌이',
     hp: 7500, speed: 32, bounty: 600,
     color: '#1a0a2a', secondary:'#ff6b9d', size: 32, armor: 0.5, slowResist: 0.7,
-    taglines: ['everything is wrong', 'your life is off track', 'you\'re falling behind', 'nobody really likes you', 'you should be further along by now'],
+    taglines: ['다 잘못됐어', '인생이 궤도를 벗어났어', '뒤처지고 있어', '아무도 널 진짜 안 좋아해', '지금쯤 더 앞서 있어야 했는데'],
   },
 };
 
-// -------- Waves: "Hours of the Night" --------
+// -------- Waves: "밤의 시간들" --------
 // Each wave gets a theme/title that feels like a stage of insomnia
 const WAVE_TITLES = [
-  { t: 'Hour 1: Just Lying Here',             s: 'A few small worries creep in.' },
-  { t: 'Hour 2: Can\'t Get Comfortable',      s: 'Flip the pillow. Still thinking.' },
-  { t: 'Hour 3: Cringe Highlight Reel',       s: 'Your brain picks this moment to remember EVERYTHING.' },
-  { t: 'Hour 4: Tomorrow\'s Problems',        s: 'Work stuff you can\'t solve at 11 PM.' },
-  { t: 'Hour 5: The To-Do List',              s: 'A hundred small tasks descend on you at once.' },
-  { t: 'Hour 6: Cringe + Urgency',            s: 'Old memories riding on modern anxiety.' },
-  { t: 'Hour 7: The Regrets Arrive',          s: 'Meditation barely slows them — they resist.' },
-  { t: 'Hour 8: Everything At Once',          s: 'All of it. All at the same time.' },
-  { t: 'Hour 9: Tomorrow\'s Meetings',        s: 'Work anxiety stacks higher.' },
-  { t: 'Hour 10: The Sunday Scaries Arrive',  s: '⚠ Something big is here. ⚠' },
-  { t: 'Hour 11: Ghosts of Exes Past',        s: 'Should not check their Instagram. Will anyway.' },
-  { t: 'Hour 12: Regret Spiral',              s: 'All the roads not taken.' },
-  { t: 'Hour 13: To-Do Tsunami',              s: 'Every task you\'ve ever put off.' },
-  { t: 'Hour 14: Existential Creep',          s: 'The universe is very big and you are very small.' },
-  { t: 'Hour 15: Ghosts + Regrets',           s: 'Slow-resistant. Bring reframes.' },
-  { t: 'Hour 16: Pre-Dawn Panic',             s: 'Work + dread + runners. Brutal.' },
-  { t: 'Hour 17: The Dread Parade',           s: 'Existential dread in formation.' },
-  { t: 'Hour 18: Regret + Swarm',             s: 'Death by a thousand "remembers."' },
-  { t: 'Hour 19: The Scaries Return',         s: '⚠ Another Scaries — and they brought friends.' },
-  { t: 'Hour 20: 3 AM',                       s: '⚠⚠ The Spiral. Everything, everywhere, all at once.' },
+  { t: '1시간째: 그냥 누워 있다',             s: '작은 걱정이 몇 개 스며든다.' },
+  { t: '2시간째: 편하게 눕지 못한다',      s: '베개를 뒤집는다. 여전히 생각 중.' },
+  { t: '3시간째: 흑역사 하이라이트',       s: '뇌가 하필 이때 모든 것을 기억해 낸다.' },
+  { t: '4시간째: 내일의 문제',        s: '밤 11시에는 풀 수 없는 업무.' },
+  { t: '5시간째: 할 일 목록',              s: '작은 일 백 개가 한꺼번에 덮친다.' },
+  { t: '6시간째: 흑역사 + 조급함',            s: '옛 기억이 현대의 불안을 타고 온다.' },
+  { t: '7시간째: 후회가 도착한다',          s: '명상으로는 거의 늦춰지지 않는다. 저항한다.' },
+  { t: '8시간째: 한꺼번에 전부',          s: '전부. 한꺼번에.' },
+  { t: '9시간째: 내일의 회의',        s: '업무 불안이 더 높이 쌓인다.' },
+  { t: '10시간째: 일요일 불안 도착',  s: '⚠ 큰 게 왔다. ⚠' },
+  { t: '11시간째: 지난 연인들의 유령',        s: '인스타를 보면 안 된다. 어차피 볼 것이다.' },
+  { t: '12시간째: 후회의 소용돌이',              s: '가지 않은 모든 길.' },
+  { t: '13시간째: 할 일 쓰나미',              s: '지금껏 미룬 모든 일.' },
+  { t: '14시간째: 실존의 기어듦',          s: '우주는 매우 크고 당신은 매우 작다.' },
+  { t: '15시간째: 유령 + 후회',           s: '둔화 저항. 재구성을 챙기세요.' },
+  { t: '16시간째: 동트기 전 공황',             s: '업무 + 공포 + 달리기꾼. 잔혹하다.' },
+  { t: '17시간째: 공포의 퍼레이드',           s: '대열을 맞춘 실존적 공포.' },
+  { t: '18시간째: 후회 + 떼',             s: '‘기억나’ 천 번에 죽는다.' },
+  { t: '19시간째: 불안이 돌아온다',         s: '⚠ 또 다른 불안 — 친구들까지 데려왔다.' },
+  { t: '20시간째: 새벽 3시',                       s: '⚠⚠ 소용돌이. 모든 것이, 모든 곳에, 한꺼번에.' },
 ];
 
 const WAVES = [
@@ -994,7 +994,7 @@ function upgradeSelected() {
   t.tier++;
   t.totalSpent += cost;
   t.pulse = 1;
-  spawnFloater(t.x, t.y - 20, `Deeper Practice!`, '#7ee0c0');
+  spawnFloater(t.x, t.y - 20, `더 깊은 연습!`, '#7ee0c0');
   updateHud(); updateSelectedPanel();
 }
 
@@ -1329,7 +1329,7 @@ function drawStars() {
 }
 
 function drawPath() {
-  // The "neural pathway": a glowing synaptic line with pulses traveling along it
+  // The "신경 경로": a glowing synaptic line with pulses traveling along it
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
 
@@ -2111,14 +2111,14 @@ function updateStartBtn() {
     btn.classList.add('hidden');
   } else {
     btn.classList.remove('hidden');
-    btn.textContent = Game.wave === 0 ? '▶ Begin the Night' : `▶ Begin Hour ${Game.wave + 1}`;
+    btn.textContent = Game.wave === 0 ? '▶ 밤 시작' : `▶ Begin Hour ${Game.wave + 1}`;
   }
 }
 
 function updateWavePreview() {
   const next = Game.wave + (Game.waveActive ? 0 : 1);
   const el = document.getElementById('wave-preview');
-  if (next > WAVES.length) { el.textContent = 'You survived the night!'; return; }
+  if (next > WAVES.length) { el.textContent = '밤을 버텨냈어요!'; return; }
   const def = WAVES[next - 1];
   const info = WAVE_TITLES[next - 1];
   const counts = {};
@@ -2178,18 +2178,18 @@ function updateSelectedPanel() {
   const rowHTML = (k, v) => `<div class="stat-row"><span>${k}</span><span class="v">${v}</span></div>`;
 
   if (t.type === 'meditation') {
-    rows.push(rowHTML('Damage per pulse', stats.damage));
-    rows.push(rowHTML('Slow strength', `${Math.round(stats.slow * 100)}%`));
-    rows.push(rowHTML('Pulse rate', `${stats.fireRate.toFixed(1)}/s`));
+    rows.push(rowHTML('펄스당 피해', stats.damage));
+    rows.push(rowHTML('둔화 강도', `${Math.round(stats.slow * 100)}%`));
+    rows.push(rowHTML('펄스 속도', `${stats.fireRate.toFixed(1)}/s`));
     rows.push(rowHTML('Range', Math.round(stats.range)));
   } else if (t.type === 'reframe') {
     rows.push(rowHTML('Damage', stats.damage));
-    rows.push(rowHTML('Chain depth', stats.chains));
+    rows.push(rowHTML('연쇄 깊이', stats.chains));
     rows.push(rowHTML('발사 속도', `${stats.fireRate.toFixed(1)}/s`));
     rows.push(rowHTML('Range', Math.round(stats.range)));
   } else if (t.type === 'melatonin') {
     rows.push(rowHTML('Damage', stats.damage));
-    rows.push(rowHTML('Splash radius', Math.round(stats.splash)));
+    rows.push(rowHTML('범위 반경', Math.round(stats.splash)));
     rows.push(rowHTML('발사 속도', `${stats.fireRate.toFixed(2)}/s`));
     rows.push(rowHTML('Range', Math.round(stats.range)));
   } else if (t.type === 'whitenoise') {
@@ -2202,13 +2202,13 @@ function updateSelectedPanel() {
     rows.push(rowHTML('발사 속도', `${stats.fireRate.toFixed(1)}/s`));
     rows.push(rowHTML('Range', Math.round(stats.range)));
   }
-  rows.push(rowHTML('Thoughts dispelled', t.kills));
-  rows.push(rowHTML('Total damage', Math.round(t.totalDamage)));
+  rows.push(rowHTML('쫓아낸 생각', t.kills));
+  rows.push(rowHTML('총 피해', Math.round(t.totalDamage)));
   document.getElementById('sel-stats').innerHTML = rows.join('');
 
   const upBtn = document.getElementById('upgrade-btn');
   if (t.tier >= 3) {
-    upBtn.textContent = '⭐ Mastered';
+    upBtn.textContent = '⭐ 숙달';
     upBtn.disabled = true;
   } else {
     const cost = base.tiers[t.tier + 1].upgCost;
@@ -2231,11 +2231,11 @@ function endGame(won) {
   Game.gameOver = true;
   Game.won = won;
   const modal = document.getElementById('modal');
-  document.getElementById('modal-title').textContent = won ? '☀️ Dawn.' : '😵 You\'re up all night.';
+  document.getElementById('modal-title').textContent = won ? '☀️ 새벽.' : '😵 밤을 꼴딱 샜어요.';
   document.getElementById('modal-body').textContent = won
     ? `The sun is up. You slept. Peace: ${Game.score}.  Tomorrow night, they'll be back.`
     : `The thoughts overwhelmed you at hour ${Game.wave}. You're going to be exhausted tomorrow. Peace earned: ${Game.score}.`;
-  document.getElementById('modal-btn').textContent = won ? 'Face Another Night' : 'Try Tomorrow Night';
+  document.getElementById('modal-btn').textContent = won ? '또 다른 밤에 맞서기' : '내일 밤에 다시 도전';
   modal.classList.add('show');
   updateStartBtn();
 }

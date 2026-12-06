@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Tidepool Tactics — Defenders of the Droplet</title>
+<title>타이드풀 택틱스 — 물방울의 수호자</title>
 <style>
   /* ---------- Palette ---------- */
   :root{
@@ -222,7 +222,7 @@
         <div class="stat"><div class="egg"></div><span id="lifeVal">20</span></div>
       </div>
       <div class="stat wavebox">
-        <div><span id="waveVal">Wave 0</span> <span class="sub">/ 24</span></div>
+        <div><span id="waveVal">웨이브 0</span> <span class="sub">/ 24</span></div>
         <div class="sub" id="phaseVal">Ready</div>
         <div id="nextPreview"></div>
       </div>
@@ -243,7 +243,7 @@
     <div id="toast"></div>
 
     <div id="sendWrap" class="hud">
-      <button id="sendBtn"><span class="shell">🐚</span> <span id="sendLbl">Send Wave 1</span></button>
+      <button id="sendBtn"><span class="shell">🐚</span> <span id="sendLbl">웨이브 1 보내기</span></button>
     </div>
 
     <div id="tray" class="hud"></div>
@@ -253,14 +253,14 @@
     <!-- Start overlay -->
     <div class="overlay" id="startOverlay">
       <h1 class="title">물웅덩이 전술</h1>
-      <div class="subtitle">✦ Defenders of the Droplet ✦</div>
-      <div class="tag">One drop of ocean. A thousand tiny teeth. Hold the roe until the tide turns.</div>
+      <div class="subtitle">✦ 물방울의 수호자 ✦</div>
+      <div class="tag">바다 한 방울. 작은 이빨 천 개. 조수가 바뀔 때까지 알을 지켜라.</div>
       <div class="howto">
-        <div>🌊 <b>Read the tide.</b> The gauge on the right rises &amp; falls on a ~30s cycle. At <b>HIGH TIDE</b> enemies swim <b>faster</b> and splash/chain towers reach farther. At <b>썰물</b> enemies crawl exposed, take <b>drying damage</b>, and your Sun income &amp; sun-towers surge. Every <b>tide flip</b> fires a free synchronized volley!</div>
-        <div style="margin-top:8px;">🛡 <b>Play:</b> Tap a hero in the tray, then tap open water beside the silt current to place it. Tap a placed hero to <b>upgrade</b> (4 tiers) or sell. Press <span class="k">🐚 Send Wave</span> when you're ready — sending early pays bonus Sun.</div>
+        <div>🌊 <b>조수를 읽어라.</b> The gauge on the right rises &amp; falls on a ~30s cycle. At <b>HIGH TIDE</b> enemies swim <b>faster</b> and splash/chain towers reach farther. At <b>썰물</b> enemies crawl exposed, take <b>drying damage</b>, and your Sun income &amp; sun-towers surge. Every <b>tide flip</b> fires a free synchronized volley!</div>
+        <div style="margin-top:8px;">🛡 <b>플레이:</b> Tap a hero in the tray, then tap open water beside the silt current to place it. Tap a placed hero to <b>upgrade</b> (4 tiers) or sell. Press <span class="k">🐚 웨이브 보내기</span> when you're ready — sending early pays bonus Sun.</div>
         <div style="margin-top:8px;">🥚 Don't let the marauders reach the <b>amber roe</b> at the current's end. Survive all <b>24 waves</b> and the eggs hatch free.</div>
       </div>
-      <button class="bigbtn" id="startBtn">Dive In ▸</button>
+      <button class="bigbtn" id="startBtn">뛰어들기 ▸</button>
     </div>
 
     <!-- End overlay -->
@@ -268,15 +268,15 @@
       <h1 class="title" id="endTitle">승리!</h1>
       <div class="subtitle" id="endSub"></div>
       <div class="tag" id="endTag"></div>
-      <button class="bigbtn" id="restartBtn">Play Again ↺</button>
+      <button class="bigbtn" id="restartBtn">다시 플레이 ↺</button>
     </div>
   </div>
 
   <!-- Portrait rotate hint (phones only) -->
   <div id="rotate">
     <div class="rot-emoji">🔄</div>
-    <div class="rot-title">Rotate your device</div>
-    <div class="rot-sub">Tidepool Tactics plays best in landscape.</div>
+    <div class="rot-title">기기를 회전하세요</div>
+    <div class="rot-sub">타이드풀 택틱스는 가로 화면에서 가장 잘 플레이됩니다.</div>
   </div>
 </div>
 
@@ -312,39 +312,39 @@ function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
 // ================================================================
 const TOWERS = {
   tardy: {
-    name:'Tardy', title:'Tardigrade', role:'Sniper · Pierce', color:'#FFD24C', accent:'#c98a12',
-    desc:'Unkillable water-bear sniper. Longest range, huge single hits, pierces armor. Immune to slow / stun / displace.',
+    name:'Tardy', title:'Tardigrade', role:'저격 · 관통', color:'#FFD24C', accent:'#c98a12',
+    desc:'죽지 않는 물곰 저격수. 최장 사거리, 큰 단일 타격, 방어구 관통. 둔화/기절/밀림에 면역.',
     target:'strongest',
     levels:[
       {cost:85,  dmg:42,  range:210, fire:1400, pierce:8,  pierceTargets:1, splash:0},
-      {up:'Sharpened Stylet', cost:70, dmg:58, pierce:12, pierceTargets:2,
-        note:'Dart pierces a 2nd enemy behind the target.'},
-      {up:'Cryptobiosis Focus', cost:110, dmg:74, lowCrit:3.0,
-        note:'At LOW TIDE it charges — its next shot is a 3× crit.'},
-      {up:'Tun-Shell Anchor', cost:150, dmg:96, splash:55, splashPct:0.4, hardImmune:true,
+      {up:'벼린 침', cost:70, dmg:58, pierce:12, pierceTargets:2,
+        note:'다트가 대상 뒤의 두 번째 적을 관통합니다.'},
+      {up:'휴면 집중', cost:110, dmg:74, lowCrit:3.0,
+        note:'썰물에 충전됩니다 — 다음 사격이 3배 치명타.'},
+      {up:'껍질 닻', cost:150, dmg:96, splash:55, splashPct:0.4, hardImmune:true,
         note:'Hits splash (55px). Immune to ALL enemy displace/disable.'},
       {up:'Space-Bear', cost:240, dmg:130, fire:1150, execute:0.20, bossTrue:40,
-        note:'Instantly executes non-boss enemies under 20% HP (+3 Sun). Bonus true dmg to bosses.'},
+        note:'체력 20% 미만의 비보스 적을 즉시 처형합니다(+3 태양). 보스에게는 추가 고정 피해.'},
     ],
   },
   splashcap: {
-    name:'Splashcap', title:'Radiolarian', role:'Splash · AoE', color:'#C9F5FF', accent:'#3aa0c2',
-    desc:'Glass-shelled lobber. Weak single hits but shreds tight clusters. Burst radius +35% at HIGH TIDE.',
+    name:'Splashcap', title:'Radiolarian', role:'범위 · 광역', color:'#C9F5FF', accent:'#3aa0c2',
+    desc:'유리 껍질 투척수. 단일 타격은 약하지만 밀집한 무리를 찢습니다. 밀물에 폭발 반경 +35%.',
     target:'cluster',
     levels:[
       {cost:110, dmg:26, range:190, fire:1650, burst:70, bubbles:1},
-      {up:'Twin Lob', cost:85, bubbles:2, dmg:24, fire:1750,
-        note:'Fires two bubbles for wider coverage.'},
-      {up:'Silica Shrapnel', cost:120, burst:78, dust:14, dustMs:3000,
-        note:'Bursts leave a glass-dust field that damages over time.'},
-      {up:'Resonant Shell', cost:170, dmg:34, highBurst:0.70, stagger:400,
+      {up:'쌍둥이 투척', cost:85, bubbles:2, dmg:24, fire:1750,
+        note:'거품 두 개를 쏴 더 넓게 덮습니다.'},
+      {up:'실리카 파편', cost:120, burst:78, dust:14, dustMs:3000,
+        note:'폭발이 시간이 지나며 피해를 주는 유리 가루 지대를 남깁니다.'},
+      {up:'공명 껍질', cost:170, dmg:34, highBurst:0.70, stagger:400,
         note:'High-tide burst bonus +35%→+70%; bursts briefly stagger light foes.'},
-      {up:'Supernova Bloom', cost:250, dmg:44, superEvery:6, superMult:3.0, knock:90,
-        note:'Every 6th shot is a giant bubble: 3× radius, +150% dmg, knockback.'},
+      {up:'초신성 개화', cost:250, dmg:44, superEvery:6, superMult:3.0, knock:90,
+        note:'6번째 사격마다 거대 거품: 3배 반경, +150% 피해, 넉백.'},
     ],
   },
   frost: {
-    name:'Frost', title:'Copepod Chiller', role:'Slow · Control', color:'#B9E6FF', accent:'#4f9fd6',
+    name:'Frost', title:'요각류 냉각기', role:'Slow · Control', color:'#B9E6FF', accent:'#4f9fd6',
     desc:'Exhales a chilling cone. Little damage but stacks Chill (slows foes) and makes them take extra damage.',
     target:'cone',
     levels:[

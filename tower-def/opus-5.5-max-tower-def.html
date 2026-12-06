@@ -851,61 +851,61 @@ const TOWERS = {
   heron: {
     key: 'heron', name: '마담 스닙', epithet: 'Tailor-Heron', role: '빠르고 가까운 가위질', cost: 70,
     targets: true,
-    lore: 'A river heron who sulked about fish until Orrin gave her a tailor\'s shears for a beak. She hasn\'t sulked since. She does have opinions.',
+    lore: '오린이 부리 대신 재단 가위를 달아 주기 전까지 물고기 타령으로 부루퉁하던 강 왜가리. 그 뒤로는 부루퉁하지 않다. 대신 의견이 많다.',
     tiers: [
-      { name: '마담 스닙', text: 'Lunges down her neck and snips the shadow in reach.', dmg: 11, rate: 1.6, range: 1.55 },
-      { name: 'Whetstone Beak', cost: 55, text: 'Forty strokes on the whetstone, one for each night of the Dark. Sharper, quicker snips.', dmg: 17, rate: 1.85, range: 1.6 },
-      { name: 'Pinking Edge', cost: 90, text: 'Zig-zag blades. Every snip frays the shadow, which keeps unravelling (stacks three deep, slips past glaze).', dmg: 21, rate: 1.9, range: 1.65, fray: 0.5 },
-      { name: 'Second Neck', cost: 140, text: 'Orrin carved her a second head so she\'d have someone to argue with. Snips two shadows at once.', dmg: 27, rate: 2.0, range: 1.7, fray: 0.5, twin: true },
-      { name: 'The Last Alteration', cost: 230, text: 'Every fourth snip is a clean cut: triple damage, and any lesser shadow left under a fifth of itself is sent home outright.', dmg: 36, rate: 2.15, range: 1.75, fray: 0.6, twin: true, clean: true },
+      { name: '마담 스닙', text: '목을 길게 뻗어 닿는 그림자를 싹둑 자릅니다.', dmg: 11, rate: 1.6, range: 1.55 },
+      { name: '숫돌 부리', cost: 55, text: '숫돌에 마흔 번, 어둠의 밤마다 한 번씩. 더 날카롭고 빠른 싹둑.', dmg: 17, rate: 1.85, range: 1.6 },
+      { name: '핑킹 날', cost: 90, text: '지그재그 칼날. 싹둑마다 그림자가 올이 풀려 계속 풀어진다(최대 3중첩, 유약 무시).', dmg: 21, rate: 1.9, range: 1.65, fray: 0.5 },
+      { name: '두 번째 목', cost: 140, text: '오린은 말다툼할 상대가 있도록 머리를 하나 더 깎아 주었다. 그림자 둘을 동시에 자릅니다.', dmg: 27, rate: 2.0, range: 1.7, fray: 0.5, twin: true },
+      { name: '마지막 수선', cost: 230, text: '네 번째 싹둑마다 깔끔한 절단: 3배 피해, 체력 5분의 1 미만의 하급 그림자는 즉시 집으로 돌려보냅니다.', dmg: 36, rate: 2.15, range: 1.75, fray: 0.6, twin: true, clean: true },
     ],
   },
   glim: {
-    key: 'glim', name: 'Old Glim', epithet: 'Lamplighter', role: 'Burning light, reveals the Faint', cost: 90,
+    key: 'glim', name: '올드 글림', epithet: 'Lamplighter', role: '타오르는 빛, 희미한 것을 드러냄', cost: 90,
     targets: false,
-    lore: 'Glim lit every lamp in Umberfold for sixty winters. He\'ll tell you so. Now he carries just one, and it\'s enough.',
+    lore: '글림은 예순 번의 겨울 동안 엄버폴드의 모든 등불을 켰다. 본인이 그렇게 말한다. 이제 등불 하나만 들고 있지만 그걸로 충분하다.',
     tiers: [
-      { name: 'Old Glim', text: 'His lantern burns every shadow in its circle, and slips past glaze. Nothing hides in it.', dps: 9, range: 1.45 },
-      { name: 'Brass Chimney', cost: 70, text: 'A taller chimney throws a wider, hotter circle.', dps: 14, range: 1.8 },
-      { name: 'Pitch & Tallow', cost: 105, text: 'Shadows in his light are scorched and take 15% more from every puppet.', dps: 19, range: 1.85, scorch: 0.15 },
-      { name: 'Seven Wicks', cost: 160, text: 'Seven wicks, one breath. Every few seconds the lantern flares for a heavy burst.', dps: 27, range: 1.95, scorch: 0.15, flare: 48, flareEvery: 3 },
-      { name: 'The Lighthouse', cost: 280, text: 'He always wanted to keep a lighthouse. Twin beams now sweep the screen far beyond his circle.', dps: 36, range: 2.05, scorch: 0.2, flare: 70, flareEvery: 2.6, beam: 150, beamRange: 4.4 },
+      { name: '올드 글림', text: '그의 등불은 원 안의 모든 그림자를 태우며 유약을 무시한다. 그 안에는 아무것도 숨지 못한다.', dps: 9, range: 1.45 },
+      { name: '놋쇠 굴뚝', cost: 70, text: '더 높은 굴뚝이 더 넓고 뜨거운 원을 던집니다.', dps: 14, range: 1.8 },
+      { name: '피치와 수지', cost: 105, text: '그의 빛 속 그림자는 그을려 모든 인형에게 15% 더 많은 피해를 받습니다.', dps: 19, range: 1.85, scorch: 0.15 },
+      { name: '심지 일곱', cost: 160, text: '심지 일곱, 숨 하나. 몇 초마다 등불이 타올라 묵직한 폭발을 일으킵니다.', dps: 27, range: 1.95, scorch: 0.15, flare: 48, flareEvery: 3 },
+      { name: '등대', cost: 280, text: '그는 늘 등대지기가 되고 싶었다. 이제 쌍둥이 빔이 그의 원을 훨씬 넘어 스크린을 쓸어 갑니다.', dps: 36, range: 2.05, scorch: 0.2, flare: 70, flareEvery: 2.6, beam: 150, beamRange: 4.4 },
     ],
   },
   bramble: {
-    key: 'bramble', name: 'Bramble', epithet: 'Drum-Bear', role: 'Pulses that slow a crowd', cost: 110,
+    key: 'bramble', name: 'Bramble', epithet: 'Drum-Bear', role: '무리를 늦추는 펄스', cost: 110,
     targets: false,
-    lore: 'Bought from a travelling fair for three coppers and a song. The drum was the song.',
+    lore: '순회 장터에서 동전 세 닢과 노래 한 곡에 샀다. 그 노래가 북이었다.',
     tiers: [
-      { name: 'Bramble', text: 'Each beat ripples the paper, bruising and slowing every shadow nearby.', dmg: 16, rate: 0.6, range: 1.55, slow: 0.3 },
-      { name: 'Taut Hide', cost: 80, text: 'Tighten the skin, deepen the beat. Harder, wider pulses.', dmg: 24, rate: 0.62, range: 1.85, slow: 0.35 },
-      { name: 'Double Beat', cost: 120, text: 'Ba-bum. Every beat has an echo at two-thirds strength.', dmg: 30, rate: 0.65, range: 1.9, slow: 0.35, double: 0.6 },
-      { name: 'Thunder Skin', cost: 180, text: 'Hit hard enough and a shadow forgets to walk for a moment (dazes).', dmg: 40, rate: 0.7, range: 2.0, slow: 0.4, double: 0.6, daze: 0.5 },
-      { name: 'The Mountain Drum', cost: 300, text: 'Every fourth beat the mountains answer: a huge boom that shoves shadows back and reveals the Faint.', dmg: 55, rate: 0.75, range: 2.1, slow: 0.45, double: 0.65, daze: 0.6, boom: true },
+      { name: 'Bramble', text: '박동마다 종이가 일렁이며 근처 모든 그림자에 멍을 들이고 늦춥니다.', dmg: 16, rate: 0.6, range: 1.55, slow: 0.3 },
+      { name: '팽팽한 가죽', cost: 80, text: '가죽을 조이면 박동이 깊어진다. 더 강하고 넓은 펄스.', dmg: 24, rate: 0.62, range: 1.85, slow: 0.35 },
+      { name: '이중 박동', cost: 120, text: '두둥. 모든 박동에 3분의 2 세기의 메아리가 따른다.', dmg: 30, rate: 0.65, range: 1.9, slow: 0.35, double: 0.6 },
+      { name: '천둥 가죽', cost: 180, text: '충분히 세게 치면 그림자가 잠시 걷는 것을 잊는다(혼절).', dmg: 40, rate: 0.7, range: 2.0, slow: 0.4, double: 0.6, daze: 0.5 },
+      { name: '산의 북', cost: 300, text: '네 번째 박동마다 산이 대답한다. 그림자를 밀쳐내고 희미한 것을 드러내는 거대한 굉음.', dmg: 55, rate: 0.75, range: 2.1, slow: 0.45, double: 0.65, daze: 0.6, boom: true },
     ],
   },
   lune: {
-    key: 'lune', name: 'Lune', epithet: 'Mirror-Bearer', role: 'Long piercing beam', cost: 140,
+    key: 'lune', name: 'Lune', epithet: 'Mirror-Bearer', role: '긴 관통 빔', cost: 140,
     targets: true,
-    lore: 'She holds up a moon so the lamp can see itself. Orrin never said who he modelled her on. He never had to.',
+    lore: '그녀는 등불이 스스로를 볼 수 있게 달을 든다. 오린은 누구를 본떴는지 말한 적이 없다. 말할 필요도 없었다.',
     tiers: [
-      { name: 'Lune', text: 'Catches Old Sun in her mirror and throws it down a line, through everything. Stronger the nearer she stands to the lamp.', dmg: 50, rate: 0.5, range: 3.4, width: 0.34 },
-      { name: 'Polished Silver', cost: 110, text: 'Silvered by hand the old way, with tin and patience. Brighter and longer.', dmg: 80, rate: 0.52, range: 3.9, width: 0.36 },
-      { name: '불타는 유리', cost: 165, text: 'What she looks at smoulders: beams set shadows burning.', dmg: 105, rate: 0.55, range: 4.1, width: 0.38, burn: 0.4 },
-      { name: 'Twin Moons', cost: 240, text: 'A second mirror for her other hand. Two beams, two targets.', dmg: 125, rate: 0.58, range: 4.3, width: 0.4, burn: 0.4, twin: true },
-      { name: 'Eclipse', cost: 380, text: 'Every third look is the one you don\'t forget: a vast beam at triple strength that no umbrella can shade.', dmg: 160, rate: 0.62, range: 4.6, width: 0.42, burn: 0.45, twin: true, eclipse: true },
+      { name: 'Lune', text: '거울에 오래된 태양을 잡아 모든 것을 꿰뚫는 선으로 내리쏜다. 등불에 가까이 설수록 강하다.', dmg: 50, rate: 0.5, range: 3.4, width: 0.34 },
+      { name: '닦은 은', cost: 110, text: '주석과 인내로 옛 방식대로 손수 은을 입혔다. 더 밝고 더 길다.', dmg: 80, rate: 0.52, range: 3.9, width: 0.36 },
+      { name: '불타는 유리', cost: 165, text: '그녀가 바라본 것은 그을린다: 빔이 그림자를 불태웁니다.', dmg: 105, rate: 0.55, range: 4.1, width: 0.38, burn: 0.4 },
+      { name: '쌍둥이 달', cost: 240, text: '다른 손을 위한 두 번째 거울. 빔 둘, 대상 둘.', dmg: 125, rate: 0.58, range: 4.3, width: 0.4, burn: 0.4, twin: true },
+      { name: 'Eclipse', cost: 380, text: '세 번째 시선마다 잊지 못할 한 번: 어떤 우산도 가리지 못하는 3배 위력의 거대한 빔.', dmg: 160, rate: 0.62, range: 4.6, width: 0.42, burn: 0.45, twin: true, eclipse: true },
     ],
   },
   teller: {
-    key: 'teller', name: 'The Teller', epithet: 'Narrator', role: 'Strengthens nearby puppets', cost: 120,
+    key: 'teller', name: '이야기꾼', epithet: 'Narrator', role: '근처 인형 강화', cost: 120,
     targets: true,
-    lore: 'Carved by Orrin Moth in his fortieth winter, in his own likeness, so there would always be someone to begin the story.',
+    lore: '오린 모스가 마흔 번째 겨울에 자신을 본떠 깎았다. 이야기를 시작할 사람이 늘 있도록.',
     tiers: [
-      { name: 'The Teller', text: 'Puppets in his circle hit 15% harder. He flicks letters at shadows himself.', dmg: 8, rate: 1.1, range: 2.3, aura: 1.75, buffDmg: 0.15, buffRate: 0 },
-      { name: 'Rhyme & Meter', cost: 90, text: 'Puppets keep time to his voice: +15% speed as well.', dmg: 12, rate: 1.2, range: 2.4, aura: 1.9, buffDmg: 0.15, buffRate: 0.15 },
-      { name: 'Foreshadowing', cost: 130, text: 'He knows who\'s coming before they do: reveals the Faint in his circle, and nearby puppets reach further.', dmg: 16, rate: 1.25, range: 2.5, aura: 2.0, buffDmg: 0.18, buffRate: 0.15, buffRange: 0.1, reveal: true },
-      { name: 'Plot Twist', cost: 190, text: 'Now and then the strongest shadow in reach turns around and walks back, for no reason it can explain.', dmg: 20, rate: 1.3, range: 2.6, aura: 2.1, buffDmg: 0.2, buffRate: 0.18, buffRange: 0.12, reveal: true, twist: 5.5 },
-      { name: 'Once Upon a Time', cost: 300, text: 'The best version of the story: a bigger boost, letters that leap between shadows, and half again the coppers for shadows sent home in his circle.', dmg: 26, rate: 1.4, range: 2.7, aura: 2.3, buffDmg: 0.3, buffRate: 0.25, buffRange: 0.15, reveal: true, twist: 4.5, bounty: 0.5, chain: 2 },
+      { name: '이야기꾼', text: '그의 원 안 인형이 15% 더 세게 때립니다. 그는 직접 그림자에게 글자를 튕깁니다.', dmg: 8, rate: 1.1, range: 2.3, aura: 1.75, buffDmg: 0.15, buffRate: 0 },
+      { name: '운율과 박자', cost: 90, text: '인형이 그의 목소리에 박자를 맞춥니다: 속도도 +15%.', dmg: 12, rate: 1.2, range: 2.4, aura: 1.9, buffDmg: 0.15, buffRate: 0.15 },
+      { name: 'Foreshadowing', cost: 130, text: '그는 오기도 전에 누가 올지 안다: 원 안의 희미한 것을 드러내고 근처 인형의 사거리가 늘어납니다.', dmg: 16, rate: 1.25, range: 2.5, aura: 2.0, buffDmg: 0.18, buffRate: 0.15, buffRange: 0.1, reveal: true },
+      { name: '반전', cost: 190, text: '이따금 사거리 내 가장 강한 그림자가 이유도 모른 채 돌아서서 되걸어갑니다.', dmg: 20, rate: 1.3, range: 2.6, aura: 2.1, buffDmg: 0.2, buffRate: 0.18, buffRange: 0.12, reveal: true, twist: 5.5 },
+      { name: '옛날 옛적에', cost: 300, text: '이야기의 최고 판본: 더 큰 강화, 그림자 사이를 뛰는 글자, 그의 원 안에서 집으로 돌려보낸 그림자의 동전 50% 추가.', dmg: 26, rate: 1.4, range: 2.7, aura: 2.3, buffDmg: 0.3, buffRate: 0.25, buffRange: 0.15, reveal: true, twist: 4.5, bounty: 0.5, chain: 2 },
     ],
   },
 };
@@ -914,136 +914,136 @@ const TOWER_ORDER = ['heron', 'glim', 'bramble', 'lune', 'teller'];
 // --------------------------------------------------------- loose shadows
 const SHADOWS = {
   wanderer: { name: 'Wanderer', hp: 44, speed: 1.25, reward: 4, lamp: 1, size: 0.42, anim: 1.5,
-    lore: 'Somebody\'s. Coat, hat, somewhere to be.', ability: 'Walks the road at an honest pace.' },
+    lore: '누군가의 것. 외투, 모자, 가야 할 곳.', ability: '정직한 걸음으로 길을 걷는다.' },
   moth: { name: '나방', hp: 15, speed: 2.1, reward: 2, lamp: 1, size: 0.3, anim: 5,
-    lore: 'They would follow the lamp even if they had bodies.', ability: 'Fast and fragile. Arrives in clouds.' },
-  cat: { name: 'The Baker\'s Cat', hp: 38, speed: 1.55, reward: 4, lamp: 1, size: 0.38, anim: 2.2, pounce: true,
-    lore: 'Rude, as noted.', ability: 'Pounces forward in quick bursts.' },
+    lore: '몸이 있었더라도 등불을 따랐을 것이다.', ability: '빠르고 연약하다. 구름처럼 도착한다.' },
+  cat: { name: '빵집 고양이', hp: 38, speed: 1.55, reward: 4, lamp: 1, size: 0.38, anim: 2.2, pounce: true,
+    lore: '무례함. 앞서 언급한 대로.', ability: '빠르게 연달아 앞으로 덮친다.' },
   bicycle: { name: 'Penny-Farthing', hp: 75, speed: 2.35, reward: 7, lamp: 1, size: 0.48, anim: 1.6, momentum: true,
-    lore: 'Lunet\'s. Nobody has ridden it since. It still thinks it\'s late for something.', ability: 'Very fast. Slows only half take hold.' },
+    lore: '루네의 것. 그 뒤로 아무도 타지 않았다. 아직도 뭔가에 늦었다고 생각한다.', ability: '매우 빠름. 둔화는 절반만 먹힌다.' },
   teapot: { name: 'Teapot', hp: 115, speed: 0.95, reward: 8, lamp: 1, size: 0.4, anim: 2, armor: 5,
-    lore: 'Cracked in three places and still glazed.', ability: 'Glazed: every hit is blunted. Lantern light, burns and fraying slip past.' },
+    lore: '세 군데 금이 갔는데도 유약은 그대로다.', ability: '유약: 모든 타격이 무뎌집니다. 등불 빛, 화상, 올 풀림은 무시합니다.' },
   umbrella: { name: 'Umbrella', hp: 85, speed: 1.15, reward: 7, lamp: 1, size: 0.44, anim: 1.2, canopy: 1.15,
-    lore: 'It isn\'t raining.', ability: 'Shelters itself and its neighbours: light does half damage beneath it.' },
+    lore: '비는 오지 않는다.', ability: '자신과 이웃을 가린다: 그 아래에서는 빛이 절반 피해만 줍니다.' },
   wardrobe: { name: 'Wardrobe', hp: 380, speed: 0.62, reward: 20, lamp: 3, size: 0.62, anim: 1.1, armor: 2, brood: ['moth', 4],
-    lore: 'Everything we couldn\'t bear to throw out.', ability: 'Slow, heavy, lightly glazed. Four moths fly out when it goes home.' },
+    lore: '차마 버리지 못한 모든 것.', ability: '느리고 무겁고 가볍게 유약 칠해짐. 집으로 돌아가면 나방 넷이 날아오릅니다.' },
   crow: { name: 'Crow', hp: 52, speed: 1.3, reward: 5, lamp: 1, size: 0.38, anim: 2.4, hop: true,
-    lore: 'Crows keep their own counsel and their own schedule.', ability: 'Hops ahead along the road and can\'t be touched mid-air.' },
-  faint: { name: 'The Faint', hp: 62, speed: 1.25, reward: 7, lamp: 1, size: 0.42, anim: 1.1, faint: true,
-    lore: 'Almost gone already.', ability: 'Unseen until lit: Old Glim, the Teller\'s Foreshadowing, a Mountain Drum boom or a passing mirror beam will show it.' },
+    lore: '까마귀는 자기만의 생각과 자기만의 일정을 지킨다.', ability: '길을 따라 앞으로 뛰며, 공중에 있는 동안은 건드릴 수 없습니다.' },
+  faint: { name: '희미한 것', hp: 62, speed: 1.25, reward: 7, lamp: 1, size: 0.42, anim: 1.1, faint: true,
+    lore: '이미 거의 사라졌다.', ability: '불이 켜지기 전엔 보이지 않음: 올드 글림, 이야기꾼의 복선, 산의 북 굉음, 지나가는 거울 빔이 드러냅니다.' },
   mourner: { name: 'Mourner', hp: 100, speed: 1.0, reward: 9, lamp: 1, size: 0.44, anim: 1, heal: 0.07,
-    lore: 'Grief keeps things whole long after they should have come apart.', ability: 'Mends nearby shadows every few seconds.' },
+    lore: '슬픔은 흩어졌어야 할 시간이 지난 뒤에도 모든 것을 온전히 붙든다.', ability: '몇 초마다 근처 그림자를 치유합니다.' },
   ox: { name: 'Plough-Ox', hp: 300, speed: 0.8, reward: 16, lamp: 2, size: 0.58, anim: 1, armor: 4, stubborn: true,
-    lore: 'Enormous and patient.', ability: 'Heavily glazed. Ignores slows, dazes, pushes and plot twists.' },
+    lore: '거대하고 인내심이 강하다.', ability: '두꺼운 유약. 둔화, 혼절, 밀침, 반전을 무시합니다.' },
   gossip: { name: 'Gossip', hp: 105, speed: 1.15, reward: 6, lamp: 1, size: 0.46, anim: 1.6, brood: ['whisper', 2],
-    lore: 'Two heads, one coat, a great deal to say.', ability: 'Splits into two Whispers when sent home.' },
+    lore: '머리 둘, 외투 하나, 할 말은 많다.', ability: '집으로 돌려보내면 속삭임 둘로 갈라집니다.' },
   whisper: { name: 'Whisper', hp: 34, speed: 1.8, reward: 2, lamp: 1, size: 0.3, anim: 3,
-    lore: 'Half a rumour runs twice as fast.', ability: 'Small and quick.' },
-  clock: { name: 'The Clock That Would Not Strike', short: 'Grandfather Clock', hp: 2100, at: 8, speed: 0.4, reward: 120, lamp: 8, size: 0.95, scale: 1.35, anim: 0.8, armor: 4, boss: true, chime: 7,
-    lore: 'Stopped at twenty past four.', ability: 'Its chime freezes every puppet nearby for a moment.' },
-  ferry: { name: 'The Last Ferry', short: 'The Last Ferry', hp: 7000, at: 16, speed: 0.34, reward: 160, lamp: 10, size: 1.1, scale: 1.25, anim: 0.6, armor: 3, boss: true, passengers: 5, brood: ['wanderer', 6],
-    lore: 'There\'s always one too few.', ability: 'Drops a passenger every few seconds. Six more spill out when it goes home.' },
-  master: { name: 'The Shadow in the Wings', short: 'The Shadow in the Wings', hp: 32000, at: 24, speed: 0.28, reward: 0, lamp: 20, size: 1.05, scale: 1.45, anim: 0.7, armor: 6, boss: true, summon: 8,
-    lore: '(The page is blank except for a small drawing of a moth.)', ability: 'Summons moths and the Faint from its coat, and bows twice. The last shadow of the night.' },
+    lore: '반쪽짜리 소문은 두 배로 빨리 달린다.', ability: '작고 빠르다.' },
+  clock: { name: '울리지 않는 시계', short: '할아버지 시계', hp: 2100, at: 8, speed: 0.4, reward: 120, lamp: 8, size: 0.95, scale: 1.35, anim: 0.8, armor: 4, boss: true, chime: 7,
+    lore: '네 시 이십 분에 멈췄다.', ability: '종소리가 근처 모든 인형을 잠시 얼립니다.' },
+  ferry: { name: '마지막 나룻배', short: '마지막 나룻배', hp: 7000, at: 16, speed: 0.34, reward: 160, lamp: 10, size: 1.1, scale: 1.25, anim: 0.6, armor: 3, boss: true, passengers: 5, brood: ['wanderer', 6],
+    lore: '늘 하나가 모자란다.', ability: '몇 초마다 승객을 떨어뜨립니다. 집으로 돌아가면 여섯이 더 쏟아집니다.' },
+  master: { name: '무대 옆의 그림자', short: '무대 옆의 그림자', hp: 32000, at: 24, speed: 0.28, reward: 0, lamp: 20, size: 1.05, scale: 1.45, anim: 0.7, armor: 6, boss: true, summon: 8,
+    lore: '(The page is blank except for a small drawing of a moth.)', ability: '외투에서 나방과 희미한 것을 불러내고 두 번 절한다. 밤의 마지막 그림자.' },
 };
 const SHADOW_ORDER = ['wanderer', 'moth', 'cat', 'teapot', 'umbrella', 'crow', 'clock', 'wardrobe', 'faint', 'bicycle', 'mourner', 'ox', 'gossip', 'whisper', 'ferry', 'master'];
 
 // ------------------------------------------------------ the prompt book
 // cast: [shadow, count, seconds between, delay before first]
 const SCENES = [
-  { title: 'Dusk', dir: 'The lamp is lit. The screen is bare. Somewhere in the dark, a coat is walking.',
-    note: 'Bow to the screen, never to the audience. They\'re only people. The screen is everything.',
+  { title: 'Dusk', dir: '등불이 켜졌다. 스크린은 비어 있다. 어둠 어딘가에서 외투 한 벌이 걷고 있다.',
+    note: '스크린에게 절하라, 관객에게는 절하지 마라. 그들은 그저 사람이다. 스크린이 전부다.',
     cast: [['wanderer', 8, 1.4, 0]] },
-  { title: 'The Lamplighter\'s Round', dir: 'Enter townsfolk, going home the long way.',
-    note: 'Glim will tell you he lit every lamp in Umberfold. He did. Let him tell you anyway.',
+  { title: '점등원의 순회', dir: '마을 사람들 등장, 먼 길로 집에 간다.',
+    note: '글림은 엄버폴드의 모든 등불을 자기가 켰다고 말할 것이다. 사실이다. 그래도 말하게 두라.',
     cast: [['wanderer', 10, 1.15, 0], ['moth', 6, 0.55, 7]] },
-  { title: 'Moths at the Window', dir: 'A cloud of small wings against the glass.',
-    note: 'Moths love the lamp more than we do. Forgive them. They don\'t know it\'s the same thing that burns.',
+  { title: '창가의 나방', dir: '유리창에 부딪히는 작은 날개 구름.',
+    note: '나방은 우리보다 등불을 더 사랑한다. 용서하라. 타는 것도 같은 것임을 모른다.',
     cast: [['moth', 18, 0.42, 0], ['wanderer', 5, 1.8, 3]] },
-  { title: 'The Baker\'s Cat', dir: 'Something quick along the rooftops.',
-    note: 'The baker\'s cat has had nine shadows. This one is the rudest.',
+  { title: '빵집 고양이', dir: '지붕 위를 빠르게 지나가는 무언가.',
+    note: '빵집 고양이는 그림자가 아홉 개였다. 이건 가장 무례하다.',
     cast: [['cat', 10, 1.0, 0], ['wanderer', 6, 1.4, 3]] },
-  { title: 'A Teapot, Cracked', dir: 'Crockery, walking. Nobody questions it.',
-    note: 'Glaze turns a blade. Burn it slow, or hit it hard.',
+  { title: '금 간 찻주전자', dir: '걸어 다니는 그릇. 아무도 의문을 갖지 않는다.',
+    note: '유약은 칼날을 튕겨 낸다. 천천히 태우거나 세게 때려라.',
     cast: [['wanderer', 8, 1.0, 0], ['teapot', 6, 2.0, 2]] },
-  { title: 'Umbrellas in the Square', dir: 'It is not raining. They open anyway.',
-    note: 'An umbrella keeps off light as well as rain. Snip and Bramble don\'t mind the shade.',
+  { title: '광장의 우산들', dir: '비는 오지 않는다. 그래도 펼친다.',
+    note: '우산은 비뿐 아니라 빛도 막는다. 스닙과 브램블은 그늘을 개의치 않는다.',
     cast: [['wanderer', 10, 0.9, 0], ['umbrella', 6, 2.0, 1.5], ['moth', 8, 0.45, 9]] },
-  { title: 'The Crow\'s Wager', dir: 'Crows, betting on which of them gets there first.',
-    note: 'Crows hop. Put your light where they land, not where they leave.',
+  { title: '까마귀의 내기', dir: '누가 먼저 도착할지 내기하는 까마귀들.',
+    note: '까마귀는 뛴다. 떠나는 곳이 아니라 내려앉는 곳에 빛을 두어라.',
     cast: [['crow', 10, 1.1, 0], ['cat', 8, 1.0, 5]] },
-  { title: 'The Clock That Would Not Strike', dir: 'Enter the town clock, stopped at twenty past four.',
-    note: 'It stopped the night of the flood. I never had the heart to wind it.',
+  { title: '울리지 않는 시계', dir: '네 시 이십 분에 멈춘 마을 시계 등장.',
+    note: '홍수가 난 밤에 멈췄다. 차마 태엽을 감을 수 없었다.',
     cast: [['wanderer', 12, 1.1, 0], ['clock', 1, 0, 4], ['teapot', 4, 3, 8]] },
-  { title: 'What the Wardrobe Kept', dir: 'Heavy furniture, full of old coats and older moths.',
-    note: 'Everything we couldn\'t bear to throw out. Mind what flies out when it opens.',
+  { title: '옷장이 간직한 것', dir: '낡은 외투와 더 낡은 나방으로 가득한 묵직한 가구.',
+    note: '차마 버리지 못한 모든 것. 열릴 때 무엇이 날아오르는지 조심하라.',
     cast: [['wanderer', 6, 1.4, 0], ['wardrobe', 3, 6, 2], ['moth', 14, 0.4, 5]] },
-  { title: 'Those Who Fade', dir: 'Shadows so thin you can read through them.',
-    note: 'Some of them are nearly gone already. Only light will show you where. Keep Glim near the road.',
+  { title: '사라져 가는 것들', dir: '너무 얇아 속이 읽히는 그림자.',
+    note: '일부는 이미 거의 사라졌다. 빛만이 어디 있는지 알려 준다. 글림을 길 가까이 두어라.',
     cast: [['wanderer', 10, 1.0, 0], ['faint', 12, 1.1, 2]] },
-  { title: 'The Penny-Farthing Race', dir: 'A bicycle with no rider, in a great hurry.',
-    note: 'Lunet\'s. Nobody has ridden it since. Its shadow still thinks it\'s late for something.',
+  { title: '페니파딩 경주', dir: '탄 사람 없이 몹시 서두르는 자전거.',
+    note: '루네의 것. 그 뒤로 아무도 타지 않았다. 그림자는 아직도 뭔가에 늦었다고 생각한다.',
     cast: [['bicycle', 10, 1.15, 0], ['cat', 10, 0.85, 4]] },
-  { title: 'The Mourners\' Song', dir: 'Veiled figures, singing under their breath.',
-    note: 'Grief keeps things whole long after they should have come apart. Send the mourners home first.',
+  { title: '애도자의 노래', dir: '베일 쓴 인물들이 숨죽여 노래한다.',
+    note: '슬픔은 흩어졌어야 할 시간이 지난 뒤에도 모든 것을 온전히 붙든다. 애도자부터 집으로 보내라.',
     cast: [['wanderer', 14, 0.8, 0], ['mourner', 5, 3, 2], ['teapot', 5, 2.2, 5]] },
-  { title: 'The Ox in the Snow', dir: 'Something enormous and patient.',
-    note: 'No drum ever moved an ox. Don\'t waste your breath. Spend your coppers.',
+  { title: '눈 속의 황소', dir: '거대하고 인내심 강한 무언가.',
+    note: '북으로 황소를 움직인 적은 없다. 숨 낭비 마라. 동전을 써라.',
     cast: [['umbrella', 8, 1.6, 0], ['ox', 5, 4, 2]] },
-  { title: 'Gossip', dir: 'Two heads, one coat, a great deal to say.',
-    note: 'Cut a rumour in half and you get two rumours.',
+  { title: 'Gossip', dir: '머리 둘, 외투 하나, 할 말은 많다.',
+    note: '소문을 반으로 자르면 소문 둘이 된다.',
     cast: [['gossip', 10, 1.4, 0], ['moth', 16, 0.35, 6]] },
-  { title: 'Intermission of Moths', dir: 'The house lights stay down. The moths come anyway.',
-    note: 'Lunet used to say the moths come to see how it ends. I used to say it doesn\'t.',
+  { title: '나방의 막간', dir: '객석 조명은 꺼진 채다. 그래도 나방은 온다.',
+    note: '루네는 나방이 결말을 보러 온다고 말하곤 했다. 나는 결말 같은 건 없다고 말하곤 했다.',
     cast: [['moth', 40, 0.22, 0], ['faint', 10, 1.2, 4], ['crow', 8, 1.3, 8]] },
-  { title: 'The Last Ferry', dir: 'The river, the ferry, the passengers. All of them.',
-    note: 'Forty-four winters. I still count the passengers every time, and there\'s always one too few.',
+  { title: '마지막 나룻배', dir: '강, 나룻배, 승객들. 전부.',
+    note: '마흔네 번의 겨울. 지금도 매번 승객을 세는데, 늘 하나가 모자란다.',
     cast: [['wanderer', 16, 1.0, 0], ['ferry', 1, 0, 3], ['mourner', 3, 5, 10]] },
-  { title: 'Weathervane', dir: 'Everything that turns with the wind, turning at once.',
-    note: 'When they all come fast, don\'t chase them. Make the road long.',
+  { title: 'Weathervane', dir: '바람 따라 도는 모든 것이 한꺼번에 돈다.',
+    note: '모두 빠르게 오면 쫓지 마라. 길을 길게 만들어라.',
     cast: [['cat', 14, 0.7, 0], ['bicycle', 12, 0.9, 3], ['crow', 10, 1.0, 6]] },
-  { title: 'The Hall of Umbrellas', dir: 'Shade inside shade inside shade.',
-    note: 'Bring the scissors. Light is no use under a roof.',
+  { title: '우산의 전당', dir: '그늘 속의 그늘 속의 그늘.',
+    note: '가위를 가져와라. 지붕 아래서는 빛이 소용없다.',
     cast: [['umbrella', 10, 1.4, 0], ['teapot', 10, 1.4, 1], ['ox', 4, 5, 4]] },
-  { title: 'The Long Procession', dir: 'Every shadow in town, in a line, as if to a wedding.',
-    note: 'Or the other thing. They look the same from behind.',
+  { title: '긴 행렬', dir: '마을의 모든 그림자가 결혼식에 가듯 줄지어 선다.',
+    note: '아니면 다른 것에. 뒤에서 보면 똑같다.',
     cast: [['wanderer', 20, 0.7, 0], ['gossip', 8, 2, 4], ['mourner', 6, 3, 6], ['wardrobe', 3, 8, 8], ['faint', 10, 1.5, 12], ['bicycle', 10, 1.2, 18]] },
-  { title: 'Frost on the Screen', dir: 'The paper stiffens. The lamp hisses.',
-    note: 'My hands are slower than they were, Little Wick. Yours won\'t be. That\'s the whole trick of it.',
+  { title: '스크린의 서리', dir: '종이가 뻣뻣해진다. 등불이 쉿 소리를 낸다.',
+    note: '내 손은 예전보다 느려졌단다, 꼬마 심지야. 네 손은 그렇지 않을 거다. 그게 이 일의 비결이야.',
     cast: [['gossip', 12, 1.2, 0], ['mourner', 6, 2.5, 2], ['faint', 14, 0.9, 5], ['ox', 5, 4, 8]] },
-  { title: 'The Understudies', dir: 'Parts played by whoever is standing nearest.',
-    note: 'Every part in this play has been played by someone who wasn\'t ready. Most of them were wonderful.',
+  { title: '대역들', dir: '가장 가까이 선 사람이 맡는 배역.',
+    note: '이 극의 모든 배역은 준비되지 않은 누군가가 맡았다. 대부분 훌륭했다.',
     cast: [['wardrobe', 6, 4, 0], ['umbrella', 10, 1.5, 2], ['crow', 14, 0.8, 6], ['teapot', 10, 1.3, 10]] },
-  { title: 'Everything Loose at Once', dir: 'All of it. Now.',
-    note: 'If the lamp gutters, don\'t blame the lamp.',
+  { title: '느슨한 모든 것이 한꺼번에', dir: '전부. 지금.',
+    note: '등불이 깜빡이면 등불을 탓하지 마라.',
     cast: [['wanderer', 20, 0.5, 0], ['moth', 30, 0.25, 2], ['cat', 12, 0.8, 4], ['bicycle', 12, 0.9, 7], ['teapot', 8, 1.6, 9], ['umbrella', 8, 1.6, 11], ['gossip', 8, 1.8, 13], ['ox', 4, 5, 15]] },
-  { title: 'The Hour Before', dir: 'The darkest hour, which is always this one.',
-    note: 'It\'s darkest here. It\'s always darkest here. Then it isn\'t.',
+  { title: '그 직전의 시간', dir: '가장 어두운 시간. 언제나 바로 이 시간이다.',
+    note: '여기가 가장 어둡다. 언제나 여기가 가장 어둡다. 그러다 아니게 된다.',
     cast: [['faint', 18, 0.75, 0], ['mourner', 6, 2.6, 3], ['ox', 6, 4, 5], ['umbrella', 10, 1.3, 8], ['teapot', 10, 1.3, 10], ['bicycle', 12, 0.85, 14]] },
-  { title: 'The Shadow in the Wings', dir: 'Enter, from the wings, a tall figure holding rods.',
+  { title: '무대 옆의 그림자', dir: '무대 옆에서 막대를 든 키 큰 인물 등장.',
     note: '', moth: true,
     cast: [['wanderer', 20, 0.9, 0], ['master', 1, 0, 6], ['moth', 30, 0.35, 10], ['faint', 12, 1.4, 14], ['mourner', 4, 5, 18], ['ox', 4, 6, 22]] },
 ];
 
 const ENCORE_NOTES = [
-  'Orrin never wrote an encore. The audience has decided to stay anyway.',
-  'The sun is up. Some shadows would rather not go home.',
-  'Keep the lamp lit until the last of them lets go.',
-  'Encores are for the audience. The screen doesn\'t care, but they do.',
+  '오린은 앙코르를 쓴 적이 없다. 관객은 그래도 남기로 했다.',
+  '해가 떴다. 어떤 그림자는 집에 가고 싶어 하지 않는다.',
+  '마지막 그림자가 손을 놓을 때까지 등불을 켜 두어라.',
+  '앙코르는 관객을 위한 것이다. 스크린은 상관없지만 그들은 상관한다.',
 ];
 
 const DIFFS = {
-  matinee: { key: 'matinee', name: 'Matinee', blurb: 'A forgiving house. More flame, more coppers.', lamp: 30, coppers: 320, hp: 0.85, reward: 1.1, count: 0.9 },
-  evening: { key: 'evening', name: 'Evening', blurb: 'The Long Night as Orrin staged it.', lamp: 20, coppers: 250, hp: 1, reward: 1, count: 1 },
-  longnight: { key: 'longnight', name: '긴 밤', blurb: 'A cold house. Tougher shadows, thinner purses.', lamp: 15, coppers: 250, hp: 1.22, reward: 0.95, count: 1.08 },
+  matinee: { key: 'matinee', name: 'Matinee', blurb: '너그러운 극장. 더 많은 불꽃, 더 많은 동전.', lamp: 30, coppers: 320, hp: 0.85, reward: 1.1, count: 0.9 },
+  evening: { key: 'evening', name: 'Evening', blurb: '오린이 연출한 대로의 긴 밤.', lamp: 20, coppers: 250, hp: 1, reward: 1, count: 1 },
+  longnight: { key: 'longnight', name: '긴 밤', blurb: '차가운 극장. 더 질긴 그림자, 더 얇은 지갑.', lamp: 15, coppers: 250, hp: 1.22, reward: 0.95, count: 1.08 },
 };
 
 const PROLOGUE = [
-  'Every winter the sun leaves Umberfold for forty days.',
-  'On the fortieth night the shadows forget whose they are. They come loose and crawl toward the last light still burning: Old Sun, the great lamp behind the Lanternwright screen.',
-  'For fifty-one winters Master Orrin Moth held them off with a shadow play that ran until dawn.',
-  'He died this afternoon, in his chair in the wings.',
-  'Tonight the lamp is yours, Little Wick.',
+  '해마다 겨울이면 태양은 마흔 날 동안 엄버폴드를 떠난다.',
+  '마흔 번째 밤에 그림자들은 누구의 것인지 잊는다. 풀려나 아직 타고 있는 마지막 빛, 랜턴라이트 스크린 뒤의 큰 등불 올드 선을 향해 기어간다.',
+  '쉰한 번의 겨울 동안 오린 모스 선생은 새벽까지 이어지는 그림자극으로 그것들을 막았다.',
+  '그는 오늘 오후, 무대 옆 의자에서 숨을 거뒀다.',
+  '오늘 밤 등불은 네 것이다, 꼬마 심지야.',
 ];
 
 // A harder house eases in: its extra toughness arrives over the first eight scenes.
@@ -1435,7 +1435,7 @@ function encoreDef(n) {
   }
   if (k % 3 === 0) cast.push([k % 6 === 0 ? 'ferry' : 'clock', 1, 0, 4]);
   return {
-    title: 'Encore ' + roman(k), dir: 'The sun is up. The audience will not leave.',
+    title: 'Encore ' + roman(k), dir: '해가 떴다. 관객이 떠나지 않는다.',
     note: ENCORE_NOTES[(k - 1) % ENCORE_NOTES.length], encore: true, cast,
   };
 }
@@ -1719,8 +1719,8 @@ function updateShadow(e, dt) {
     spawnShadow('wanderer', Math.max(0, e.s - 0.45));
   }
   if (d.summon) {
-    if (e.bowStage === 0 && e.hp < e.maxHp * 0.66) { e.bowStage = 1; e.bowT = 2.4; UI.toast('The shadow in the wings stops, and bows.'); }
-    else if (e.bowStage === 1 && e.hp < e.maxHp * 0.33) { e.bowStage = 2; e.bowT = 2.4; UI.toast('It bows again, lower this time.'); }
+    if (e.bowStage === 0 && e.hp < e.maxHp * 0.66) { e.bowStage = 1; e.bowT = 2.4; UI.toast('무대 옆의 그림자가 멈춰서 절한다.'); }
+    else if (e.bowStage === 1 && e.hp < e.maxHp * 0.33) { e.bowStage = 2; e.bowT = 2.4; UI.toast('이번엔 더 낮게, 다시 절한다.'); }
     if (e.bowT <= 0 && (e.abilityCd -= dt) <= 0) {
       e.abilityCd = d.summon;
       spawnShadow('moth', Math.max(0, e.s - 0.3), -0.12);
@@ -3740,9 +3740,9 @@ function bump(id, cls) { const n = $(id); n.classList.remove(cls); void n.offset
 
 function statTriple(type, st, t) {
   switch (type) {
-    case 'heron': return [['Snip', Math.round(st.dmg) + (st.twin ? ' ×2' : '')], ['Per sec', fmt(st.rate)], ['도달', fmt(st.range)]];
-    case 'glim': return [['Burn/s', Math.round(st.dps)], ['Circle', fmt(st.range)], st.flare ? ['Flare', Math.round(st.flare)] : ['Scorch', st.scorch ? '+' + Math.round(st.scorch * 100) + '%' : 'none']];
-    case 'bramble': return [['Beat', Math.round(st.dmg) + (st.double ? '+' : '')], ['Per sec', fmt(st.rate)], ['도달', fmt(st.range)]];
+    case 'heron': return [['Snip', Math.round(st.dmg) + (st.twin ? ' ×2' : '')], ['초당', fmt(st.rate)], ['도달', fmt(st.range)]];
+    case 'glim': return [['화상/초', Math.round(st.dps)], ['Circle', fmt(st.range)], st.flare ? ['Flare', Math.round(st.flare)] : ['Scorch', st.scorch ? '+' + Math.round(st.scorch * 100) + '%' : 'none']];
+    case 'bramble': return [['Beat', Math.round(st.dmg) + (st.double ? '+' : '')], ['초당', fmt(st.rate)], ['도달', fmt(st.range)]];
     case 'lune': {
       const lb = t ? t.lampBonus : 1;
       return [['Beam', Math.round(st.dmg * lb) + (st.twin ? ' ×2' : '')], ['도달', fmt(st.range)], ['Lamp', t ? '+' + Math.round((lb - 1) * 100) + '%' : 'up to +30%']];
@@ -3812,8 +3812,8 @@ const UI = {
     $('panel').classList.toggle('inspecting', !!t);
     this.sellArmT = 0;
     if (!type) {
-      box.innerHTML = '<div class="empty">Choose a puppet from <b>the Company</b>, then press it to any lit square beside the road. Select a placed puppet to upgrade, re-block or strike it.'
-        + '<br><br>Every shadow you send home earns coppers from the audience. Between scenes, you can spend them.</div>';
+      box.innerHTML = '<div class="empty">인형을 <b>극단</b>에서 고른 뒤 길 옆의 불 켜진 칸에 누르세요. 배치한 인형을 선택하면 업그레이드, 재배치, 철거를 할 수 있습니다.'
+        + '<br><br>집으로 돌려보낸 그림자마다 관객에게서 동전을 얻습니다. 장면 사이에 쓸 수 있습니다.</div>';
       return;
     }
     const T = TOWERS[type], tier = t ? t.tier : 1;
@@ -3887,10 +3887,10 @@ const UI = {
         + '<button class="btn curtain-btn" type="button" disabled><span id="sceneLeft">The scene is playing</span></button>';
     } else if (ph === 'dawn' || (ph === 'over' && G.won)) {
       box.classList.add('compact');
-      box.innerHTML = '<div><div class="kicker">The Long Night</div><div class="title">Dawn</div><div class="dir">Thin gold light through the paper.</div></div>';
+      box.innerHTML = '<div><div class="kicker">긴 밤</div><div class="title">새벽</div><div class="dir">종이를 통과하는 가는 금빛.</div></div>';
     } else {
       box.classList.add('compact');
-      box.innerHTML = '<div><div class="kicker">The Long Night</div><div class="title">The lamp is out</div><div class="dir">The screen is dark.</div></div>';
+      box.innerHTML = '<div><div class="kicker">긴 밤</div><div class="title">등불이 꺼졌다</div><div class="dir">스크린이 어둡다.</div></div>';
     }
   },
 
@@ -3900,7 +3900,7 @@ const UI = {
     else if (G.phase === 'intermission') { num = G.scene ? 'Intermission · after ' + sceneLabel(G.scene) : '막이 오르기 전'; ttl = 'Next: ' + sceneDef(G.scene + 1).title; }
     else if (G.phase === 'scene') { num = sceneLabel(G.scene) + (G.scene <= SCENES.length ? ' of ' + roman(SCENES.length) : ''); ttl = sceneDef(G.scene).title; }
     else if (G.phase === 'dawn' || G.won) { num = '긴 밤'; ttl = 'Dawn'; }
-    else { num = '긴 밤'; ttl = 'The lamp gutters'; }
+    else { num = '긴 밤'; ttl = '등불이 깜빡인다'; }
     $('hudSceneNum').textContent = num;
     $('hudSceneTitle').textContent = ttl;
   },
@@ -3962,7 +3962,7 @@ const UI = {
       if (G.coppers < T.cost) return T.name + ' needs ' + (T.cost - G.coppers) + ' more coppers';
       return TOUCHY ? 'Tap a lit square, then tap again to place ' + T.name : 'Click a lit square to place ' + T.name + ' · right-click or Esc cancels';
     }
-    if (G.phase === 'intermission' && G.scene === 0 && !G.towers.length) return 'Choose a puppet from the Company to begin';
+    if (G.phase === 'intermission' && G.scene === 0 && !G.towers.length) return '극단에서 인형을 골라 시작하세요';
     return '';
   },
   toast(msg, warn) {
@@ -3985,7 +3985,7 @@ const UI = {
   onPerformanceStart() {
     this.hud = {};
     this.renderInspector(); this.renderNext(); this.refreshCompany();
-    this.intertitle('The Long Night of Umberfold', 'Place your puppets, then raise the curtain', 2.6, true);
+    this.intertitle('엄버폴드의 긴 밤', '인형을 배치한 뒤 막을 올리세요', 2.6, true);
   },
   onSceneStart(n) {
     this.intertitle(sceneLabel(n), sceneDef(n).title, 2.4);
@@ -3993,32 +3993,32 @@ const UI = {
   onSceneEnd(n, bonus, flawless) {
     this.toast(sceneLabel(n) + ' ends · +' + bonus + ' coppers' + (flawless ? ' (a flawless scene)' : ''));
   },
-  onDawn() { this.intertitle('Dawn', 'The first sunrise in forty days', 4.5); },
-  onGutter() { this.intertitle('The lamp gutters', 'Old Sun is out', 3); },
+  onDawn() { this.intertitle('Dawn', '마흔 날 만의 첫 일출', 4.5); },
+  onGutter() { this.intertitle('등불이 깜빡인다', '올드 선이 꺼졌다', 3); },
 
   showEnd(won) {
     const s = G.stats;
     const mins = Math.max(1, Math.round((performance.now() - s.start) / 60000));
     const encoreRun = G.encore;
-    $('endTitle').textContent = won ? 'Dawn' : encoreRun ? 'The Encore Ends' : 'The Lamp Gutters';
+    $('endTitle').textContent = won ? 'Dawn' : encoreRun ? '앙코르 종료' : '등불이 깜빡인다';
     $('endText').innerHTML = won
-      ? 'The last shadow stops at the edge of the light. You would swear it bows. Then it is gone, and through the paper, thin and gold, comes the first sunrise in forty days.<br><br>In the front row, a moth settles on the empty chair.'
+      ? '마지막 그림자가 빛의 가장자리에서 멈춘다. 절하는 게 분명하다. 그러고는 사라지고, 종이 너머로 가늘고 금빛인 마흔 날 만의 첫 일출이 들어온다.<br><br>앞줄, 빈 의자에 나방 한 마리가 내려앉는다.'
       : encoreRun
-        ? 'Old Sun burns down at last, long after the sun came up. The audience goes home the long way, each of them trailing a shadow that knows exactly whose it is.'
-        : 'Old Sun gutters. In the dark every shadow in Umberfold sits down to wait for morning, and not one of them remembers whose it is.<br><br>The prompt book is still open where you left it. The play can be performed again.';
+        ? '올드 선이 마침내 다 타 들어간다. 해가 뜨고도 한참 뒤에. 관객은 먼 길로 집에 가고, 저마다 자기 것임을 정확히 아는 그림자를 끌고 간다.'
+        : '올드 선이 깜빡인다. 어둠 속에서 엄버폴드의 모든 그림자가 아침을 기다리며 앉고, 누구의 것인지 기억하는 그림자는 하나도 없다.<br><br>대본은 당신이 둔 그대로 펼쳐져 있다. 연극은 다시 공연할 수 있다.';
     const reached = encoreRun ? sceneLabel(G.scene) : won ? 'All ' + SCENES.length : sceneLabel(G.scene);
     $('endStats').innerHTML = [
       [won ? 'Scenes' : '도달', reached],
-      ['Sent home', s.home],
-      ['Coppers earned', s.earned],
-      ['Flame lost', s.lost],
-      ['Puppets placed', s.placed],
+      ['집으로 보냄', s.home],
+      ['번 동전', s.earned],
+      ['잃은 불꽃', s.lost],
+      ['배치한 인형', s.placed],
       ['Minutes', mins],
     ].map(r => '<div><b>' + r[1] + '</b><span>' + r[0] + '</span></div>').join('');
     let acts = '';
-    if (won) acts += '<button class="btn gilt" data-end="encore" type="button">Encore: keep the lamp lit</button>';
-    acts += '<button class="btn" data-end="again" type="button">Perform again, same road</button>';
-    acts += '<button class="btn ghost" data-end="new" type="button">A new night</button>';
+    if (won) acts += '<button class="btn gilt" data-end="encore" type="button">앙코르: 등불을 계속 켜 두기</button>';
+    acts += '<button class="btn" data-end="again" type="button">같은 길로 다시 공연</button>';
+    acts += '<button class="btn ghost" data-end="new" type="button">새로운 밤</button>';
     $('endActions').innerHTML = acts;
     setTimeout(() => { $('endScreen').classList.add('show'); const b = $('endActions').querySelector('button'); if (b) b.focus(); }, 300);
   },
@@ -4097,12 +4097,12 @@ const UI = {
       case 'night':
         html = PROLOGUE.map(p => '<p class="lore">' + p + '</p>').join('')
           + '<h4>How the play works</h4><ul class="how">'
-          + '<li>Choose a puppet from <b>the Company</b> and press it to any lit square that isn\'t the road.</li>'
-          + '<li>Loose shadows walk the road toward <b>Old Sun</b>, the lamp at the centre of the screen. Each one that arrives dims the flame. If the flame goes out, the play is over.</li>'
-          + '<li>Every shadow you send home earns <b>coppers</b> from the audience, and a whole scene earns more. A scene where nothing reaches the lamp earns a little extra.</li>'
-          + '<li>Each puppet has <b>four upgrades</b>. Between scenes you can also <b>re-block</b> (move) any puppet for free, and anything you bought since the last curtain refunds in full.</li>'
-          + '<li>Glazed shadows shrug off small hits, the Faint can only be seen in light, and umbrellas shade their neighbours from light. Read the cast list before each scene.</li>'
-          + '<li>Hold the screen through twenty-four scenes, until dawn.</li></ul>'
+          + '<li>인형을 <b>극단</b>에서 골라 길이 아닌 불 켜진 칸에 누르세요.</li>'
+          + '<li>풀려난 그림자는 화면 중앙의 등불 <b>올드 선</b>을 향해 길을 걷습니다. 하나가 도착할 때마다 불꽃이 약해집니다. 불꽃이 꺼지면 연극은 끝납니다.</li>'
+          + '<li>집으로 돌려보낸 그림자마다 관객에게서 <b>동전</b>을 얻고, 장면 전체를 마치면 더 얻습니다. 등불에 아무것도 닿지 않은 장면은 조금 더 얻습니다.</li>'
+          + '<li>인형마다 <b>업그레이드 4개</b>가 있습니다. 장면 사이에는 인형을 무료로 <b>재배치</b>(이동)할 수 있고, 지난 막 이후 구매한 것은 전액 환불됩니다.</li>'
+          + '<li>유약 칠한 그림자는 약한 공격을 튕겨 내고, 희미한 것은 빛 속에서만 보이며, 우산은 이웃을 빛에서 가립니다. 장면마다 출연진 목록을 읽으세요.</li>'
+          + '<li>스물네 장면 동안, 새벽까지 스크린을 지키세요.</li></ul>'
           + '<h4>Keys</h4><div class="keys">'
           + '<kbd>1 – 5</kbd><span>Choose a puppet</span><kbd>Space</kbd><span>Raise the curtain, or pause mid-scene</span>'
           + '<kbd>U</kbd><span>Upgrade the selected puppet</span><kbd>S</kbd><span>Strike (sell); press twice to confirm</span>'
@@ -4126,13 +4126,13 @@ const UI = {
           const S = SHADOWS[k], seen = G.seen.has(k);
           if (!seen) return '<div class="entry unseen"><div class="portrait"><img alt="" src="' + iconURL(k) + '"></div><div><div class="en">Not yet on the screen</div><div class="ea">You haven\'t met this shadow yet.</div></div></div>';
           return '<div class="entry"><div class="portrait"><img alt="" src="' + iconURL(k) + '"></div><div>'
-            + '<div class="en">' + S.name + (S.boss ? '<small>SCENE BOSS</small>' : '') + '</div>'
+            + '<div class="en">' + S.name + (S.boss ? '<small>장면 보스</small>' : '') + '</div>'
             + '<div class="ea">' + S.ability + '</div><div class="ea lore">' + S.lore + '</div></div></div>';
         }).join('');
         break;
       case 'margins': {
         const upto = Math.max(G.furthest, Math.min(G.scene, SCENES.length));
-        html = '<p class="lore">Notes in Orrin Moth\'s hand, found in the margins of the prompt book. More appear as the night goes on.</p><div class="note-list">';
+        html = '<p class="lore">대본 여백에서 발견된 오린 모스의 손글씨 메모. 밤이 깊어지면 더 나타납니다.</p><div class="note-list">';
         for (let i = 0; i < SCENES.length; i++) {
           const sc = SCENES[i];
           if (i < upto) {
@@ -4172,7 +4172,7 @@ const UI = {
       setSpeed(1);
       this.hud = {};
       this.renderInspector(); this.renderNext(); this.refreshCompany();
-      this.intertitle('The Long Night resumes', 'After ' + sceneLabel(G.scene) + ': ' + sceneDef(G.scene).title, 2.6, true);
+      this.intertitle('긴 밤이 이어집니다', 'After ' + sceneLabel(G.scene) + ': ' + sceneDef(G.scene).title, 2.6, true);
       updateUrl();
     });
     $('btnReroll').addEventListener('click', () => {
@@ -4235,7 +4235,7 @@ const UI = {
     window.addEventListener('resize', () => { view.dirty = true; });
     window.addEventListener('pagehide', () => { if (G.phase === 'intermission') saveRun(); });
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden && G.phase === 'scene' && !G.paused) { G.paused = true; this.toast('Paused while you were away'); }
+      if (document.hidden && G.phase === 'scene' && !G.paused) { G.paused = true; this.toast('자리를 비운 사이 일시정지되었습니다'); }
     });
   },
 };
@@ -4243,7 +4243,7 @@ const UI = {
 function bestLabel(k) {
   const b = store.get('best.' + k, null);
   if (!b) return '';
-  if (b.won) return b.encore ? 'Dawn reached · ' + b.encore + ' encore' + (b.encore === 1 ? '' : 's') : 'Dawn reached';
+  if (b.won) return b.encore ? 'Dawn reached · ' + b.encore + ' encore' + (b.encore === 1 ? '' : 's') : '새벽 도달';
   return b.scene ? 'Best: Scene ' + roman(b.scene) : '';
 }
 
@@ -4265,7 +4265,7 @@ function startEncore() {
   G.phase = 'intermission';
   G.dawnT = 0;
   UI.hud = {};
-  UI.toast('The audience refuses to leave. Keep the lamp lit.');
+  UI.toast('관객이 떠나길 거부합니다. 등불을 계속 켜 두세요.');
 }
 function updateUrl() {
   try { const u = new URL(location.href); u.searchParams.set('night', G.seed); history.replaceState(null, '', u); } catch (e) { /* file:// in some browsers */ }
@@ -4351,11 +4351,11 @@ function onPointerDown(e) {
       const t = G.moving;
       if (t.cx === cx && t.cy === cy) { G.moving = null; selectTower(t); return; }
       if (movePuppet(t, cx, cy)) { G.moving = null; selectTower(t); }
-      else { UI.toast(G.cells[cy * COLS + cx] ? 'Puppets can\'t stand on the road.' : 'That square is taken.', true); sfx('nope'); }
+      else { UI.toast(G.cells[cy * COLS + cx] ? '인형은 길 위에 설 수 없습니다.' : '그 칸은 이미 사용 중입니다.', true); sfx('nope'); }
       return;
     }
     const T = TOWERS[type];
-    if (!canBuildAt(cx, cy)) { UI.toast(G.cells[cy * COLS + cx] ? 'Puppets can\'t stand on the road.' : 'That square is taken.', true); sfx('nope'); return; }
+    if (!canBuildAt(cx, cy)) { UI.toast(G.cells[cy * COLS + cx] ? '인형은 길 위에 설 수 없습니다.' : '그 칸은 이미 사용 중입니다.', true); sfx('nope'); return; }
     if (G.coppers < T.cost) { UI.toast('Need ' + (T.cost - G.coppers) + ' more coppers for ' + T.name + '.', true); sfx('nope'); return; }
     const t = buildPuppet(type, cx, cy);
     if (t) {
@@ -4408,7 +4408,7 @@ function onKey(e) {
       else { UI.sellArmT = 2.5; UI.toast('Press S again to strike ' + TOWERS[G.selected.type].name + ' for ' + sellValue(G.selected) + ' coppers.'); }
       break;
     case 'm':
-      if (G.selected && G.phase !== 'intermission') UI.toast('Puppets can only be re-blocked between scenes.');
+      if (G.selected && G.phase !== 'intermission') UI.toast('인형은 장면 사이에만 재배치할 수 있습니다.');
       else beginMove();
       break;
     case 't':
