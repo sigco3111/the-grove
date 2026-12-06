@@ -310,9 +310,9 @@ const AIR_DEFS = [
   // Turn 1: walk to the treadle and let the air run out on it.
   // Turn 2: through the curtain (held by the pinned), lift the key, out again, down to the escapement.
   solution: 'DDDDRX' + 'RRRRRRRR' + 'DDDD' + 'L' + 'RUUU' + 'LLLLL' + 'DDDDDDD' + 'R',
-  intro: 'Someone has wound us and gone. Listen: the air is thirty-six notes long, and then the cylinder comes round and it all begins again. Watch what the brass does with your steps. The key lies behind the curtain, and the curtain holds only while its treadle is weighted. You cannot stand on a treadle and walk through a curtain in the same turn. Nobody can. But next turn you will not be alone.',
-  hint: 'Stand on the treadle and let the air run out. Next turn, a brass figure will do it for you.',
-  outro: 'There. The figure that held the treadle was you, one turn ago, stamped in brass. She will do it again as often as the cylinder asks. That is what the cylinder keeps.' },
+  intro: '누군가 태엽을 감아 놓고 가 버렸어요. 들어 보세요. 선율은 서른여섯 음이고, 그다음 원통이 한 바퀴 돌아 처음부터 다시 시작합니다. 황동이 당신의 걸음으로 무엇을 하는지 지켜보세요.',
+  hint: '발판 위에 서서 선율이 다 흐르게 두세요. 다음 바퀴에는 황동 인형이 대신 해 줍니다.',
+  outro: '됐어요. 발판을 붙들던 인형은 한 바퀴 전의 당신이, 황동으로 찍힌 모습이었어요. 원통이 요구하는 만큼 몇 번이고 다시 해 줄 겁니다. 원통이 간직하는 게 바로 그것이에요.' },
 
 { name:'Air the Second', title:'Four Hands',
   map:[ '##############',
@@ -333,7 +333,7 @@ const AIR_DEFS = [
   solution: 'DDDDDR' + 'RRRRRRRR' + 'X' + 'RDDD' + 'X' + 'WDDR' + 'RRRRRRR' + 'RRU' + 'DLLL' + 'DDDD' + 'LDDRD',
   intro: 'Two curtains this time, and a painted flat on casters. A flat weights a treadle as well as a foot does, and it stays where it is shoved. Remember that the pinned move before you do, oldest first. If one of them wants the tile you are standing on, she cannot have it, and that is a snag. Give them room, and if you must, hold a note.',
   hint: 'A flat on a treadle holds a curtain as well as a foot does. Let the pinned move first; hold a note when they need your tile.',
-  outro: 'Three of you, and not one of you could have done it alone. The flat sits on its treadle every turn now because you put it there once, and the brass remembers the shove.' },
+  outro: '셋이 함께였고, 혼자서는 아무도 해내지 못했을 겁니다. 이제 판자 세트는 한 번 거기 놓았기 때문에 매 바퀴 발판 위에 앉아 있고, 황동은 그 밀기를 기억합니다.' },
 
 { name:'Air the Third', title:'The Mercy of the Comb',
   map:[ '##############',
@@ -354,7 +354,7 @@ const AIR_DEFS = [
   solution: 'DD' + 'RRRRR' + 'UU' + 'DD' + 'LLLL' + 'X' + 'W' + 'DDDDDDD' + 'RRRRRR' + 'RRRR' + 'X'
           + 'RRRR' + 'WWWWW' + 'R' + 'RRRRR' + 'LLLLL' + 'DD' + 'RR' + 'DDDDD' + 'RR' + 'UU' + 'R' + 'U',
   intro: 'The last air, and the longest walk. You will see the quick way at once: straight along the top, through the flat, to the curtain. Do not take it. That flat is not scenery to you any more; it is a promise you made to a turn that has not happened yet. Protect what the pinned expect to find. Wait, if waiting is what it costs.',
-  hint: 'The quick way east breaks the promise. Hold your notes until the first figure has made her shove and stepped clear.',
+  hint: '동쪽 지름길은 약속을 어깁니다. 첫 번째 인형이 밀고 비켜설 때까지 음을 쥐고 계세요.',
   outro: '' }
 ];
 const AIRS = AIR_DEFS.map(parseAir);
@@ -405,7 +405,7 @@ function runSelfTest(){
   ok('A fifth finished turn halts the box with a full comb', full.full && full.recs.length===4);
   // Same tile, same note: the pinned resolve first, oldest first; the dancer is the one blocked.
   const clash = simulate(AIRS[0], 'DDDDRX'.split('').concat(['D']));
-  ok('A same-tile clash is resolved by the documented order (pinned first)', clash.dancer.x===2 && clash.dancer.y===2 && clash.pinned[0].y===3 && !clash.snag);
+  ok('같은 칸의 충돌은 문서화된 순서(고정된 쪽이 먼저)로 해결됩니다', clash.dancer.x===2 && clash.dancer.y===2 && clash.pinned[0].y===3 && !clash.snag);
   return out;
 }
 // @@AIRS-END
@@ -688,7 +688,7 @@ function drawLegend(){
   ctx.font=`italic 12px ${FONT}`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillStyle='rgba(239,227,198,.42)';
   ctx.fillText(items.slice(0,4).join('   ·   '), CW/2, BY+12*TILE+34);
   ctx.fillText(items.slice(4).join('   ·   '), CW/2, BY+12*TILE+52);
-  ctx.fillStyle='rgba(232,204,122,.5)'; ctx.font=`13px ${FONT}`; ctx.fillText('The pinned move first, oldest first. What they expect to find, they must find.', CW/2, BY+12*TILE+76);
+  ctx.fillStyle='rgba(232,204,122,.5)'; ctx.font=`13px ${FONT}`; ctx.fillText('고정된 움직임이 먼저, 가장 오래된 것부터. 그들이 있으리라 기대한 것은 반드시 있어야 합니다.', CW/2, BY+12*TILE+76);
 }
 // Ambient: the lamp above the open lid, and the dust that drifts through its light.
 const MOTES = Array.from({length:70}, (_,i)=>({ x:hash2(i,1), y:hash2(i,2), s:0.4+hash2(i,3)*0.9, f:0.3+hash2(i,4)*0.8, ph:hash2(i,5)*7, a:0.15+hash2(i,6)*0.35 }));

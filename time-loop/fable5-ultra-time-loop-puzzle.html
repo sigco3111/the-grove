@@ -207,7 +207,7 @@ const LEVELS = [
       'Half hour, love. It’s just us.',
       'One flat between the practical and its spike. The counterweight',
       'pedal holds it out — while somebody is standing on it.',
-      'You can’t stand two places at once. But you’ve rehearsed before.',
+      '한 번에 두 곳에 설 수는 없습니다. 하지만 전에 연습해 본 적이 있지요.',
       'Run a pass. Then run another one alongside it.',
     ],
     map: [
@@ -1123,12 +1123,12 @@ function drawTitle() {
   drawGhostLamp(CANVAS_W / 2, 560, 1.5);
   drawDustFull();
   drawLines(['CHANGEOVER'], CANVAS_W / 2, 210, 0, 'italic 64px Georgia, serif', PAL.tape);
-  drawLines(['the Garland Theatre · the last night · one stagehand short of four'],
+  drawLines(['가랜드 극장 · 마지막 밤 · 무대 담당 한 명 모자란 넷'],
     CANVAS_W / 2, 248, 0, 'italic 16px Georgia, serif', PAL.copper, 'center', 0.9);
   drawLines([
-    'Forty counts of blackout between the acts. That’s the whole job, love.',
-    'The crew’s long gone, but old houses remember: leave the lamp burning,',
-    'run your pass, and the Garland will run every pass you’ve already made',
+    '막과 막 사이 암전이 마흔 박자. 그게 일의 전부야, 자기.',
+    '스태프는 오래전에 떠났지만 오래된 극장은 기억해요. 등을 켜 둔 채로',
+    '당신의 차례를 돌리세요. 가랜드가 이미 해 둔 모든 차례를 다시 돌릴 겁니다',
     'right alongside you — count for count, exactly as you did it.',
     'Memory doesn’t improvise. Don’t make a liar of it.',
   ], CANVAS_W / 2, 316, 26, 'italic 16.5px Georgia, serif', PAL.chalk, 'center', 0.85);
@@ -1180,7 +1180,7 @@ function drawHoldOverlay(snap) {
     'Tonight it finds:  ' + h.found + '.',
   ], x + 26, y + 116, 26, 'italic 15.5px Georgia, serif', '#4d3f2e', 'left');
   drawLines([
-    h.refused ? 'The house will not take this pass — run out to count forty, it tears.'
+    h.refused ? '극장은 이번 차례를 받아주지 않습니다. 마흔 박자를 넘기면 찢어집니다.'
               : 'History holds, or the curtain never rises.',
   ], x + 26, y + 176, 0, 'italic 15px Georgia, serif', '#4d3f2e', 'left', 0.85);
   drawLines([
@@ -1209,7 +1209,7 @@ function drawWonOverlay(levelIndex) {
   cx.fillStyle = 'rgba(24,17,11,0.55)';
   cx.fillRect(0, 0, CANVAS_W, CANVAS_H);
   const lines = [
-    ['That’s the parlor set. Clean. See — you were never short of crew.',
+    ['거실 세트 끝. 깔끔해요. 봐요, 당신은 한 번도 일손이 모자란 적이 없었어요.',
      'You just hadn’t met them yet.'],
     ['The piano’s on its mark and nobody walked through anybody.',
      'One cue left. The big one.'],
@@ -1252,8 +1252,8 @@ function drawEnding(tMs) {
   }
   const lines = [];
   if (t > 1) lines.push('…and curtain. That’s the changeover. That’s the show.');
-  if (t > 4) lines.push('Good work, everyone. Yes — everyone. Take the bow, you earned it four times over.');
-  if (t > 7) lines.push('They’re striking the Garland in the morning. The set, the rail, the boards.');
+  if (t > 4) lines.push('모두 수고했어요. 그래요, 모두. 인사하세요. 네 번이나 그럴 자격이 있으니까.');
+  if (t > 7) lines.push('내일 아침 가랜드를 철거합니다. 세트, 레일, 무대 바닥까지.');
   if (t > 10) lines.push('But not tonight. Tonight the house is full of everything we did,');
   if (t > 12.5) lines.push('doing it again, count for count, whenever the lamp is lit.');
   if (t > 15.5) lines.push('Leave it burning, love.');

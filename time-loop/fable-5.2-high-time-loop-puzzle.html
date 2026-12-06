@@ -658,8 +658,8 @@ function eclipseEntry(L, S) {
     head: 'Eclipse.',
     where: cap(ORD[S.casting - 1]) + ' casting, mark ' + (h.mark + 1) + '.',
     lines: [act1, 'Expected: ' + exp + '.', 'Found: ' + found + '.'],
-    close: 'The sun will not tell one hour two ways. It has gone in, and will stay in until this is unsaid.',
-    choices: 'Z unsays what you last did. B, twice, unsays this casting. R, twice, begins the court again.',
+    close: '태양은 한 시간을 두 가지로 말하지 않습니다. 해는 들어갔고, 이것이 취소될 때까지 들어가 있을 것입니다.',
+    choices: 'Z는 방금 한 일을 취소합니다. B 두 번은 이번 주조를 취소합니다. R 두 번은 안뜰을 처음부터 시작합니다.',
     choicesTouch: 'Unsay what you last did, unsay the casting, or begin again.'
   };
 }
@@ -667,9 +667,9 @@ function spentEntry(L, S) {
   return {
     head: 'The hour is spent.',
     where: cap(ORD[S.casting - 1]) + ' casting, mark ' + HOUR + '.',
-    lines: ['The court bears four shades, and four are standing in it. This casting cannot leave a fifth, and it has run out with the style unseated.'],
+    lines: ['안뜰은 그림자 넷을 견딥니다. 이미 넷이 서 있습니다. 이번 주조는 다섯째를 남길 수 없고, 바늘이 꽂히지 않은 채 끝났습니다.'],
     close: 'Nothing is broken. Nothing is finished either.',
-    choices: 'Z unsays what you last did. B, twice, unsays this casting. R, twice, begins the court again.',
+    choices: 'Z는 방금 한 일을 취소합니다. B 두 번은 이번 주조를 취소합니다. R 두 번은 안뜰을 처음부터 시작합니다.',
     choicesTouch: 'Unsay what you last did, unsay the casting, or begin again.'
   };
 }
@@ -1670,7 +1670,7 @@ function runProofs() {
   (function () {
     var L = parseCourt(COURTS[0]);
     put(simulate(L, 'EEEE').status === 'play' && simulate(L, 'EEEEE').status === 'spent' && simulate(L, 'EEEEER').used === 5, 'I. Four shades borne; the fifth casting spends the hour and takes no more keys.');
-    put(simulate(L, 'RUUUE' + 'R').last.code === 'B' && simulate(L, 'RUUUE' + 'R').status === 'play', 'I. One flag wanted by two: the elder has it, the younger spends a mark.');
+    put(simulate(L, 'RUUUE' + 'R').last.code === 'B' && simulate(L, 'RUUUE' + 'R').status === 'play', 'I. 두 사람이 원한 한 칸: 손윗사람이 차지하고 손아랫사람은 표 하나를 씁니다.');
   })();
   return { all: all, items: out };
 }

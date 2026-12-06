@@ -1806,9 +1806,9 @@ function tangleLines(d) {
   var lyric;
   if (exp === "M" && act === "B") lyric = "The turf kept that way clear, and now it is taken. " + d.actual.desc.replace(/^blocked — /, "The way is blocked: ");
   else if (exp === "V" && act === "B") lyric = "The turf kept the wain rolling there, and it cannot roll. " + d.actual.desc.replace(/^blocked — /, "It is stopped: ");
-  else if (exp === "G" && (act === "M" || act === "B")) lyric = "The turf kept the garland waiting on its trestle, and someone had already shouldered it.";
+  else if (exp === "G" && (act === "M" || act === "B")) lyric = "잔디는 화환이 받침대 위에서 기다리는 것을 간직했는데, 누군가 이미 어깨에 멨습니다.";
   else if (exp === "M" && act === "G") lyric = "The turf kept that mark bare, and the garland stands on it now.";
-  else if (exp === "M" && act === "V") lyric = "The turf kept that mark clear, and the wain stands in it now — and it rolls.";
+  else if (exp === "M" && act === "V") lyric = "잔디는 그 표시가 비어 있는 것을 간직했는데, 이제 수레가 그 위에 서 있고, 그리고 굴러갑니다.";
   else if (exp === "B" && act === "M") lyric = "The turf kept that way blocked, and it stands open. That is worse.";
   else if (exp === "B" && act === "V") lyric = "The turf kept that way blocked, and the wain has gone from it.";
   else lyric = "What the turf kept and what the green gives no longer agree.";

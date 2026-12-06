@@ -144,7 +144,7 @@
 </style>
 </head>
 <body>
-<canvas id="wall" aria-label="The wall on which I keep the record of your night, Hori: walk with the arrow keys, stand with Space, take up with E, write a turning down with Enter, wipe a stroke with Z." role="img"></canvas>
+<canvas id="wall" aria-label="당신의 밤 기록을 새기는 벽, 호리: 방향키로 걷고, Space로 서고, E로 들고, Enter로 한 차례를 적고, Z로 한 획을 지웁니다." role="img"></canvas>
 <script>
 (function () {
 "use strict";
@@ -664,17 +664,17 @@ const ITEM = {
 
 const TXT = {
   title: '목소리에 참되게',
-  subtitle: 'being the night of Hori, outline-draughtsman of the Place of Truth, as I recorded it',
+  subtitle: '진리의 장소의 윤곽 화가 호리의 밤, 내가 기록한 대로',
   titleLines: [
     'I am {Thoth}, who keeps the record of the dead, and this record is yours.',
-    'You are Hori, who drew the outlines in the Place of Truth. For thirty years you painted the night on the walls of kings. You died with your own tomb still in red sketch.',
-    'Now you must walk the night you painted. Each hour turns back on itself until you pass its gate, and every turning you spend I will write onto one of the four answerers you made with your own hands. They will do it again, exactly, beside you.',
+    '당신은 진리의 장소에서 윤곽을 그린 호리입니다. 삼십 년 동안 왕들의 벽에 밤을 그렸습니다. 자신의 무덤은 붉은 밑그림인 채로 죽었습니다.',
+    '이제 당신이 그린 밤을 걸어야 합니다. 관문을 지날 때까지 매 시간은 제자리로 돌아오고, 당신이 쓰는 모든 차례를 나는 당신이 손수 만든 응답자 넷 중 하나에 적어 둡니다. 그들은 당신 곁에서 정확히 그대로 다시 합니다.',
     'Clay does what is written. See that it can.',
   ],
   begin: 'Press Enter, or touch the wall, and I will open the record.',
   resume: h => 'Press Enter to return to ' + h + '. Press N to begin the night again.',
   back: h => 'Press Enter to go back into ' + h + '; your record of it is as you left it.',
-  again: 'The night is done, and true. Press Enter to walk it again from the first hour.',
+  again: '밤이 끝났고, 참되었습니다. 엔터를 눌러 첫 시간부터 다시 걸으세요.',
   hourPick: 'Or press the number of an hour you have already crossed:',
   selfTestLink: 'T: let me check my own record',
   footer: 'True of voice: what the gods call one whose every word held.',
@@ -684,12 +684,12 @@ const TXT = {
       name: 'The First Hour', gate: 'She Who Asks Your Name',
       intro: [
         'The first hour of the night: the one you painted on other men\'s walls forty times. Its gate is kept by {She Who Asks Your Name}, and she does not open for a man who cannot answer her.',
-        'Your name came loose from you on the threshold. It is lying somewhere in this hour, scratched on a flake of limestone in your own hand.',
-        'The barque of Ra rows forty-two strokes through every hour. When the forty-second falls, the hour turns back to its beginning, and you with it.',
+        '당신의 이름이 문턱에서 떨어져 나갔습니다. 이 시간 어딘가에, 당신 자신의 필적으로 석회암 조각에 긁혀 있습니다.',
+        '라의 배는 매 시간 마흔두 번 노를 젓습니다. 마흔두 번째가 떨어지면 시간은 처음으로 돌아가고, 당신도 함께 돌아갑니다.',
       ],
       won: [
         '{She Who Asks Your Name} asks, and you answer her. The gate opens.',
-        'Behind you the mud one stands where its writing ended. I gather it up for the next hour.',
+        '당신 뒤에 진흙 인형이 글이 끝난 자리에 서 있습니다. 다음 시간을 위해 내가 거두어 둡니다.',
       ],
     },
     IV: {
@@ -697,7 +697,7 @@ const TXT = {
       intro: [
         'The fourth hour belongs to {Sokar}, and to sand: even the barque has to be dragged through it. Your shadow slipped away from you when the light went, and it is lying somewhere ahead, waiting to be picked up like a dropped cloak.',
         'The doors of Sokar hang from balances. A man in the pan will lift a door; so will one of Sokar\'s bull-weights, which do not tire.',
-        'Have you noticed? This hour has its black lines. When you came into the first it was red sketch only.',
+        '알아채셨나요? 이 시간에는 검은 선이 있습니다. 첫 시간에 들어왔을 때는 붉은 밑그림뿐이었습니다.',
       ],
       won: [
         'Your shadow is at your heels again, where it belongs.',
@@ -708,11 +708,11 @@ const TXT = {
       name: 'The Seventh Hour', gate: 'She Whose Knife Is in the Serpent',
       intro: [
         'The seventh hour, and the worst. {Apep} lies here, the one who unmakes, pinned with knives by Isis and Serqet while the barque goes by. He has drunk the river down to its pools to strand us. You cannot swim; a bull-weight shoved into a pool will sink and leave a footing.',
-        'Your ba has gone to roost beyond the water. And mind what you make true in this hour: he hears lies first.',
-        'Someone is painting your tomb, Hori. The colour came in while you were in the fourth hour. They hold the brush the way you do.',
+        '당신의 바는 물 건너 횃대로 갔습니다. 이 시간에 무엇을 참으로 만드는지 조심하세요. 그가 거짓말을 가장 먼저 듣습니다.',
+        '누군가 당신의 무덤을 그리고 있습니다, 호리. 당신이 네 번째 시간에 있는 동안 색이 들어왔습니다. 그들은 당신처럼 붓을 쥡니다.',
       ],
       won: [
-        'Your ba settles on your shoulder and will not look at the serpent. Neither should you.',
+        '당신의 바가 어깨에 앉아 뱀을 보려 하지 않습니다. 당신도 보지 마세요.',
         '{She Whose Knife Is in the Serpent} lifts it, a little, and you pass.',
       ],
     },
@@ -720,33 +720,33 @@ const TXT = {
       name: 'The Twelfth Hour', gate: 'the Balance of the Two Truths',
       intro: [
         'The twelfth hour, the last: the {Hall of the Two Truths}, where hearts are weighed. The forty-two assessors sit along the walls. Your heart is in the shrine of the Scarab; the Balance waits behind the Door of the Feather.',
-        'Your box has four niches. Tonight one of them holds a figure you did not make: small, lopsided, pressed from canal mud, the writing on it a child\'s. I know the hand. So do you.',
-        'It was written before you came, and it is already walking. I cannot unwrite it, and you must not make it a liar.',
+        '당신의 상자에는 감실이 넷 있습니다. 오늘 밤 그중 하나에는 당신이 만들지 않은 인형이 있습니다. 작고 삐뚤고 운하의 진흙으로 빚었으며, 적힌 글씨는 아이의 것입니다. 나는 그 손을 압니다. 당신도 압니다.',
+        '그것은 당신이 오기 전에 쓰였고 이미 걷고 있습니다. 나는 그것을 지울 수 없고, 당신은 그것을 거짓말쟁이로 만들어서는 안 됩니다.',
       ],
       won: ['You set your heart in the pan of the Balance.'],
     },
   },
 
   hints: {
-    'start-I': 'You walk with the arrows, or with W, A, S and D. Every step, and every stroke you stand still with Space, is one stroke of the barque\'s oars.',
-    'pan': 'The pan sinks under you, and on the far side of the wall a door rises on its beam. It will fall again when the pan is empty.',
+    'start-I': '방향키 또는 W, A, S, D로 걷습니다. 한 걸음, 그리고 Space로 서 있는 한 획이 모두 배의 노 한 번입니다.',
+    'pan': '발판이 당신 아래로 가라앉고, 벽 반대편에서 문이 들보를 타고 올라갑니다. 발판이 비면 다시 내려옵니다.',
     'door-fell': 'A man cannot stand in a pan and walk through the door it holds up. Wipe back with Z to the stroke when you stood on the pan, or walk back onto it, and press Enter there. I will write your turning onto an answerer; when the hour turns back it will do all you did and stop on the pan, holding the door for you.',
-    'turned-1': 'I have written your turning on the mud one. It cannot see you. It will do what you did, stroke for stroke, so do not stand where it must step.',
+    'turned-1': '당신의 한 차례를 진흙 인형에 적었습니다. 그것은 당신을 보지 못합니다. 당신이 한 일을 획 하나하나 그대로 할 것이니, 그것이 디뎌야 할 곳에 서지 마세요.',
     'turned': 'Written. Each answerer keeps its own turning; the papyrus below shows every stroke of it.',
     'item-here': 'There is {item}. Press E to take it up.',
     'item-taken': 'Now carry it to the gate.',
-    'item-set': 'You have set it down. An answerer can take it up again, if that is what is written.',
+    'item-set': '내려놓았습니다. 그렇게 적혀 있다면 응답자가 다시 집어 들 수 있습니다.',
     'gate-empty': '{keeper} asks. You have nothing yet to answer her with.',
-    'weight': 'A bull-weight of Sokar. Walk into it and it slides ahead of you. It holds a pan as well as a man does, and never gets bored.',
-    'pool': 'Open water. You cannot wade it. A bull-weight shoved in will sink and leave you a footing until the hour turns.',
-    'ankh': 'The Door of the Ankh hangs from two pans. Both must be weighed at once.',
-    'lie-1': 'Each stroke you wipe, I scrape off the papyrus, and whatever was written after it goes too. Nothing is lost that you cannot write again.',
-    'late': 'The barque is nearly at the end of the hour. When it gets there, the hour turns back.',
-    'no-clay': 'Your box is empty: there is nothing left to write this turning on. Finish it, or wipe something away.',
+    'weight': '소카르의 황소 추. 걸어 들어가면 앞으로 미끄러집니다. 사람만큼 발판을 잘 누르고, 지루해하지도 않습니다.',
+    'pool': '트인 물. 건널 수 없습니다. 황소 추를 밀어 넣으면 가라앉아 시간이 돌아올 때까지 디딜 곳이 되어 줍니다.',
+    'ankh': '앙크의 문은 발판 둘에 매달려 있습니다. 둘을 동시에 눌러야 합니다.',
+    'lie-1': '당신이 지우는 획마다 나는 파피루스에서 긁어내고, 그 뒤에 적힌 것도 함께 사라집니다. 다시 쓸 수 없는 것은 아무것도 잃지 않습니다.',
+    'late': '배가 시간의 끝에 거의 다 왔습니다. 도착하면 시간이 되돌아갑니다.',
+    'no-clay': '상자가 비었습니다. 이번 차례를 적을 곳이 남지 않았습니다. 끝내거나 무언가를 지우세요.',
     'nothing-yet': 'There is nothing to write yet. Take a step first.',
-    'same-square': 'You and an answerer stepped into one square on the same stroke. The past moves first, the eldest before the rest, so it took the square and you stood where you were.',
-    'tamit-1': 'Watch the little one. Its writing is in the papyrus below yours, every stroke of it, all the way to the end.',
-    'tamit-2': 'She is waiting at the door now. Wherever she stands, leave her room.',
+    'same-square': '당신과 응답자 하나가 같은 획에 한 칸으로 들어섰습니다. 과거가 먼저 움직이고, 손위가 나머지보다 먼저입니다. 그래서 그것이 칸을 차지했고 당신은 서 있던 자리에 머물렀습니다.',
+    'tamit-1': '작은 것을 보세요. 그 글은 당신 글 아래 파피루스에 있고, 한 획도 빠짐없이 끝까지 있습니다.',
+    'tamit-2': '그녀가 이제 문에서 기다립니다. 어디에 서 있든 그녀에게 자리를 남기세요.',
   },
 
   lieTitle: 'The record is false',
@@ -774,9 +774,9 @@ const TXT = {
   ending: [
     ['The Weighing', 'Anubis lifts your heart from the pan where you set it and hangs it on the beam. On the other side, the Feather. Ammit lies at the foot of the Balance with her crocodile head on her paws, hoping.'],
     ['레벨', 'The beam swings, and swings less, and stops. Level. I write it: {Hori, outline-draughtsman of the Place of Truth, true of voice.}'],
-    ['The answerers', 'Every answerer you had did what was written on it, and not one of them was made a liar. That is rarer than you would think.'],
-    ['What she wrote', 'Here is what is written on the little one, in a child\'s hand, red for the first words as you taught her:', '_O answerer, if my father Hori is called to do any work in the West, you will say: Here I am. He walks in front of me to the Place of Truth. He holds the door. He waits at the gate. He drew me a cat herding geese._', 'She had already written that you held the door. It only remained for you to hold it.'],
-    ['Khepri', 'The barque comes up out of the twelfth hour as Khepri, the scarab, rolling the sun ahead of him. Above, in the Place of Truth, your daughter is finishing your tomb the way you showed her: red grid first, then black, then colour. She paints your name last.'],
+    ['The answerers', '당신의 응답자는 모두 적힌 대로 했고, 누구도 거짓말쟁이가 되지 않았습니다. 생각보다 드문 일입니다.'],
+    ['What she wrote', '작은 아이에게 적힌 글이 여기 있습니다. 당신이 가르친 대로, 첫 글귀는 붉은색으로, 아이의 필체로:', '_O answerer, if my father Hori is called to do any work in the West, you will say: Here I am. He walks in front of me to the Place of Truth. He holds the door. He waits at the gate. He drew me a cat herding geese._', '그녀는 당신이 문을 붙들었다고 이미 적어 두었습니다. 당신이 그것을 붙들기만 하면 되었습니다.'],
+    ['Khepri', '배가 열두 번째 시간에서 해를 앞으로 굴리는 풍뎅이 케프리로 떠오릅니다. 위쪽 진리의 장소에서 당신의 딸이 당신이 보여 준 방식대로 무덤을 마무리합니다. 붉은 격자, 다음에 검은 선, 그다음 색. 이름은 마지막에 그립니다.'],
     ['', 'Here the record of Hori ends. I have kept it carefully.'],
   ],
   endingKey: 'Press Enter.',
@@ -784,7 +784,7 @@ const TXT = {
 
   // the same words for a hand on glass instead of keys
   touch: {
-    'start-I': 'You walk by swiping the floor, or with the footprint tablets. Every step, and every stroke you stand still, is one stroke of the barque\'s oars.',
+    'start-I': '바닥을 쓸어 걷거나 발자국 판으로 걷습니다. 한 걸음, 그리고 서 있는 한 획이 모두 배의 노 한 번입니다.',
     'item-here': 'There is {item}. Touch Take / set down to take it up.',
     'door-fell': 'A man cannot stand in a pan and walk through the door it holds up. Wipe back to the stroke when you stood on the pan, or walk back onto it, and touch Write it down there. I will write your turning onto an answerer; when the hour turns back it will do all you did and stop on the pan, holding the door for you.',
     restartConfirm: 'Touch Begin again once more and I will wipe the whole hour.',
@@ -797,7 +797,7 @@ const TXT = {
     hourPick: 'Or touch an hour you have already crossed:',
     resume: h => 'Touch the wall to return to ' + h + '.',
     back: h => 'Touch the wall to go back into ' + h + '; your record of it is as you left it.',
-    again: 'The night is done, and true. Touch the wall to walk it again from the first hour.',
+    again: '밤이 끝났고, 참되었습니다. 벽을 터치해 첫 시간부터 다시 걸으세요.',
   },
   restartArmed: 'Once more wipes all',
   inHour: 'In this hour',
@@ -818,7 +818,7 @@ const TXT = {
     undo: 'wiped to the first stroke and written again, the same',
     lie: 'a planted lie is caught where it is told',
     'needs-clay': 'no one passes this hour alone',
-    'elder-first': 'two step into one square: the elder takes it, the younger is stopped',
+    'elder-first': '둘이 한 칸에 들어오면 손위가 차지하고 손아래는 멈춥니다',
     'standing-in-the-way': 'standing where the past must step is a lie',
     'leaving-is-not-gone': 'a square you are leaving is still yours when the past arrives',
     'threshold-holds-many': 'the threshold holds any number',

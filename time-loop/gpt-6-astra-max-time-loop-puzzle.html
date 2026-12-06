@@ -110,7 +110,7 @@ The global Kiln API also exposes pure make/step/run/selfTest for headless use.
 <div class="folio">
 <header class="masthead"><span><span class="mark" aria-hidden="true">◒</span><span class="imprint">A story told by a cooling kiln</span></span><span class="small">I remember what your hands forget.</span></header>
 <section id="title" class="title-scene" aria-labelledby="game-title">
-<canvas id="title-art" aria-label="A sunlit hill kiln, a potter in a red apron, and little unfired birds." role="img"></canvas>
+<canvas id="title-art" aria-label="햇살 비치는 언덕 가마, 붉은 앞치마의 도공, 굽지 않은 작은 새들." role="img"></canvas>
 <div class="title-copy"><p class="eyebrow">Come closer. There is still a little warmth.</p><h1 id="game-title">A kiln of<br>small <em>mercies.</em></h1><p class="invitation">The valley took their houses.<br>I kept their unfinished goodbyes.</p><button class="primary" id="begin">Come in, potter <span aria-hidden="true">↗</span></button><p class="footnote">Three chambers. Thirty-six footfalls per firing.<br>Take your rest. I move only when you do.</p></div>
 <div class="title-bottom"><span>A potter's work, remembered in ash.</span><span>Made of clay, patience &amp; second chances.</span></div>
 </section>
@@ -123,7 +123,7 @@ The global Kiln API also exposes pure make/step/run/selfTest for headless use.
 <section class="ledger" aria-label="The footfalls I keep"><div class="ledger-heading"><h3>The footfalls I keep</h3><p id="ledger-note">Your first firing · room for four rubbings</p></div><canvas id="ledger" role="img" aria-label="A paper ledger of the inputs remembered in each firing."></canvas></section>
 <div class="controls"><span>Step <kbd>↑↓←→</kbd> 또는 <kbd>WASD</kbd></span><span>Rest <kbd>Space</kbd></span><span>Keep <kbd>Enter</kbd></span><span>Unmake a footfall <kbd>Z</kbd></span><span>Unmake a firing <kbd>Backspace</kbd></span><span>Ask me <kbd>?</kbd></span></div>
 </main>
-<section id="ending" class="title-scene ending" hidden aria-labelledby="ending-title"><canvas id="ending-art" role="img" aria-label="The old kiln cools on the hill while three white birds fly over the reservoir."></canvas><div class="title-copy"><p class="eyebrow">The third bird has found its voice.</p><h1 id="ending-title">At last,<br>I can <em>cool.</em></h1><p class="invitation">You set the three birds on my sill. One sings a name. One asks forgiveness. The smallest says, simply, <em>home.</em></p><p class="invitation">Below us, their voices carry over the reservoir. You cannot bring the valley back. But you have let it finish speaking.</p><p class="footnote">You leave my door open to the morning.<br>For the first time in years, I remember nothing.<br>Thank you, potter.</p><button class="primary" id="again">Sit with me again</button></div><div class="title-bottom"><span>Every earlier kindness, left intact.</span><span>Here ends my firing book.</span></div></section>
+<section id="ending" class="title-scene ending" hidden aria-labelledby="ending-title"><canvas id="ending-art" role="img" aria-label="옛 가마가 언덕 위에서 식어 가고 흰 새 세 마리가 저수지 위를 납니다."></canvas><div class="title-copy"><p class="eyebrow">The third bird has found its voice.</p><h1 id="ending-title">At last,<br>I can <em>cool.</em></h1><p class="invitation">You set the three birds on my sill. One sings a name. One asks forgiveness. The smallest says, simply, <em>home.</em></p><p class="invitation">우리 아래에서 새들의 목소리가 저수지 위로 퍼집니다. 골짜기를 되돌릴 수는 없습니다. 하지만 당신은 그것이 말을 끝마치게 해 주었습니다.</p><p class="footnote">You leave my door open to the morning.<br>For the first time in years, I remember nothing.<br>Thank you, potter.</p><button class="primary" id="again">Sit with me again</button></div><div class="title-bottom"><span>Every earlier kindness, left intact.</span><span>Here ends my firing book.</span></div></section>
 <button id="test-button" hidden>Let me check my memory</button>
 <div id="announcement" class="sr-only" aria-live="polite"></div>
 </div>
@@ -142,14 +142,14 @@ const levels=[];
 const l=room(0,'A bird for the absent','They left a name inside this bird. Lend me three steps north; I will make a helper of them. Then bring a heart-coal to my songmouth.');
 carve(l,1,1,5,10);carve(l,7,1,10,10);carve(l,6,5,6,5);shelf(l,'1,1','2,1','4,1','5,1','1,4','4,4','10,9','10,10');
 l.treads=[{id:'breath',name:'First bellows',x:2,y:6}];l.gates=[{id:'swallow',name:'Swallow jaw',x:6,y:5,treads:['breath']}];l.boxes=[{id:'ochre',name:'ochre sagger',x:4,y:3}];l.coal={x:8,y:7};l.goal={x:9,y:2};
-l.hints=['Walk north three times. Keep those footfalls. Your sootling will stay on my bellows while you work.','In the next firing, set off east. Give your earlier feet room; find the raised jaw halfway up my dividing wall.','Take the heart-coal from its little dish, then carry it to the bird beneath my upper arch.'];
+l.hints=['북쪽으로 세 번 걸으세요. 그 발걸음을 간직하세요. 작업하는 동안 당신의 숯검댕이가 내 풀무 위에 있을 겁니다.','In the next firing, set off east. Give your earlier feet room; find the raised jaw halfway up my dividing wall.','작은 접시에서 심장 숯을 집어 위쪽 아치 아래의 새에게 가져가세요.'];
 l.solution='UUU|RRRUUUURRDDRUUUUUR';levels.push(l);
 }
 {
 const l=room(1,'A bird for forgiveness','This one asks more of us. My first jaw needs a foot. My second needs two breaths: a sagger below, a sootling above. Teach your second hand the whole journey.');
 carve(l,1,1,3,10);carve(l,5,1,7,10);carve(l,9,1,10,10);carve(l,4,8,4,8);carve(l,8,4,8,4);shelf(l,'1,1','3,2','5,1','7,1','7,9','10,10');
 l.treads=[{id:'first',name:'First bellows',x:2,y:6},{id:'low',name:'Lower bellows',x:6,y:6},{id:'high',name:'Upper bellows',x:6,y:2}];l.gates=[{id:'firstjaw',name:'First jaw',x:4,y:8,treads:['first']},{id:'secondjaw',name:'Two-breath jaw',x:8,y:4,treads:['low','high']}];l.boxes=[{id:'ochre',name:'ochre sagger',x:6,y:7}];l.coal={x:9,y:5};l.goal={x:10,y:2};
-l.hints=['Keep the same three northward steps as before. My first bellows will remember them.','In your second firing: wait once, east, north, east three times, then north to push the sagger onto the lower tread. Go around its right side to the upper tread, and keep that work.','In your third firing, wait four beats at my broad hearth. Follow through the first jaw, then take the clear west aisle through my middle chamber. Your two sootlings will finish the rest.'];
+l.hints=['전과 같이 북쪽으로 세 걸음을 유지하세요. 내 첫 번째 풀무가 그것을 기억할 겁니다.','In your second firing: wait once, east, north, east three times, then north to push the sagger onto the lower tread. Go around its right side to the upper tread, and keep that work.','In your third firing, wait four beats at my broad hearth. Follow through the first jaw, then take the clear west aisle through my middle chamber. Your two sootlings will finish the rest.'];
 l.solution='UUU|WRURRRURUUUULU|WWWWRURRUUUURRRRDUUUR';levels.push(l);
 }
 {
