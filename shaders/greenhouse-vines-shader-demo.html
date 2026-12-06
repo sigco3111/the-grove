@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#060c07" />
-  <title>Greenhouse Vines — Living Dialog Border Shader</title>
+  <title>온실 덩굴 — 살아 있는 대화상자 테두리 셰이더</title>
   <style>
     :root {
       color-scheme: dark;
@@ -217,75 +217,67 @@
   </style>
 </head>
 <body>
-  <a class="back" href="./">&larr; shaders</a>
+  <a class="back" href="./">← 셰이더</a>
 
   <main class="page">
-    <p class="eyebrow">WebGL border experiment 03</p>
-    <h1>Greenhouse Vines</h1>
+    <p class="eyebrow">WebGL 테두리 실험 03</p>
+    <h1>온실 덩굴</h1>
     <p class="lede">
-      The living border from the greenhouse to-do dialogs, pulled out on its own. One
-      fragment shader on one canvas grows five leafed strands around the panel — some
-      reading as in front of the glass, some behind it — so the frame weaves itself
-      together without a second context or a single texture.
+      온실 할 일 대화상자의 살아 있는 테두리를 따로 떼어 낸 것입니다. 캔버스 하나의 프래그먼트 셰이더 하나가 패널 둘레에 잎 달린 줄기 다섯 가닥을 키웁니다. 일부는 유리 앞에, 일부는 뒤에 있는 것처럼 보여 두 번째 컨텍스트나 텍스처 하나 없이 프레임이 스스로 짜입니다.
     </p>
 
     <section class="stage">
       <section class="gh-panel" id="panel" aria-labelledby="demo-title">
         <div class="gh-panel-inner">
           <header class="gh-head">
-            <p class="gh-eyebrow">Panel</p>
-            <h2 id="demo-title">A rectangle, framed</h2>
+            <p class="gh-eyebrow">패널</p>
+            <h2 id="demo-title">사각형 하나, 틀에 담아</h2>
             <p class="gh-sub">
-              The border knows nothing about what it wraps — only this panel&rsquo;s
-              rectangle, its corner radius, and how far the canvas may reach past
-              each edge.
+              테두리는 감싸는 내용을 전혀 모릅니다. 이 패널의 사각형, 모서리 반지름, 각 가장자리 밖으로 캔버스가 닿을 수 있는 거리만 압니다.
             </p>
           </header>
 
           <p class="gh-body">
-            Whatever sits here is ordinary page content, drawn above the strands and
-            never touched by them. Change the panel&rsquo;s size and the border re-wraps
-            it — the geometry is parametrised by arc length around the rectangle rather
-            than cut to fit, so there is no seam to line up and no artwork to redraw.
+            여기 있는 것은 모두 평범한 페이지 콘텐츠로, 줄기 위에 그려지며 줄기가 건드리지 않습니다. 패널 크기를 바꾸면 테두리가 다시 감쌉니다. 기하는 맞춰 자르는 것이 아니라 사각형 둘레의 호 길이로 매개변수화되어 있어 맞출 이음매도 다시 그릴 그림도 없습니다.
           </p>
 
-          <p class="gh-meta">One fragment shader &middot; one canvas &middot; no textures</p>
+          <p class="gh-meta">프래그먼트 셰이더 하나 · 캔버스 하나 · 텍스처 없음</p>
         </div>
       </section>
-      <div class="fallback" id="fallback">This demo requires WebGL.</div>
+      <div class="fallback" id="fallback">이 데모에는 WebGL이 필요합니다.</div>
     </section>
   </main>
 
-  <section class="controls" aria-label="Shader controls">
+  <section class="controls" aria-label="셰이더 컨트롤">
     <div class="control">
-      <label for="growth">Growth <output id="growthOut">1.00</output></label>
+      <label for="growth">성장 <output id="growthOut">1.00</output></label>
       <input id="growth" type="range" min="0" max="1" value="1" step="0.01" />
     </div>
     <div class="control">
-      <label for="speed">Drift <output id="speedOut">1.00×</output></label>
+      <label for="speed">흐름 <output id="speedOut">1.00×</output></label>
       <input id="speed" type="range" min="0" max="3" value="1" step="0.05" />
     </div>
     <div class="control">
-      <label for="strands">Strands <output id="strandsOut">5</output></label>
+      <label for="strands">줄기 <output id="strandsOut">5</output></label>
       <input id="strands" type="range" min="1" max="5" value="5" step="1" />
     </div>
     <div class="control">
-      <label for="glow">Glow <output id="glowOut">1.00</output></label>
+      <label for="glow">광채 <output id="glowOut">1.00</output></label>
       <input id="glow" type="range" min="0" max="2.5" value="1" step="0.05" />
     </div>
     <div class="control">
-      <label for="panelW">Panel <output id="panelWOut">460px</output></label>
+      <label for="panelW">패널 <output id="panelWOut">460px</output></label>
       <input id="panelW" type="range" min="240" max="520" value="460" step="1" />
     </div>
     <div class="actions">
-      <button id="pause" class="action" type="button">Pause</button>
-      <button id="regrow" class="action" type="button">Regrow</button>
-      <button id="reseed" class="action" type="button">Reseed</button>
-      <button id="download" class="action download" type="button" title="Download these vines, set the way they are now, as a page of their own">
+      <button id="pause" class="action" type="button">일시정지</button>
+      <button id="regrow" class="action" type="button">다시 자라기</button>
+      <button id="reseed" class="action" type="button">시드 다시 뽑기</button>
+      <button id="download" class="action download" type="button" title="지금 상태 그대로 이 덩굴을 별도 페이지로 다운로드">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-        Download
+        다운로드
       </button>
     </div>
   </section>
@@ -879,7 +871,7 @@
     }
 
     function showPaused() {
-      pauseButton.textContent = engine.paused ? "Resume" : "Pause";
+      pauseButton.textContent = engine.paused ? "재개" : "일시정지";
     }
 
     growthInput.addEventListener("input", () => {

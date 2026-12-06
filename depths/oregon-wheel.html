@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>The Oregon Wheel</title>
+  <title>오리건 휠</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Quicksand:wght@500;600;700&display=swap');
 
@@ -879,22 +879,21 @@
   <div class="particles" id="particles" aria-hidden="true"></div>
 
   <main class="page">
-    <a class="back-link" href="index.html">&larr; back to the depths</a>
+    <a class="back-link" href="index.html">← 깊은 곳으로 돌아가기</a>
 
     <header class="hero">
-      <span class="eyebrow">Journey selector live roster</span>
-      <h1>The Oregon Wheel</h1>
+      <span class="eyebrow">여정 선택기 실시간 명단</span>
+      <h1>오리건 휠</h1>
       <p>
-        A fuller, louder, more tactile journey picker. Spin through the current roster, let the wheel chatter under the pointer,
-        and land on a winner that actually feels chosen instead of merely displayed.
+        더 풍성하고 요란하고 촉감 있는 여정 선택기. 현재 명단을 돌려 보고, 바늘 아래서 휠이 달각거리는 소리를 듣고, 그저 표시되는 것이 아니라 정말 뽑혔다고 느껴지는 당첨자에 멈추세요.
       </p>
     </header>
 
     <section class="stage">
       <section class="panel wheel-panel">
         <div class="wheel-topline">
-          <h2>Spin Chamber</h2>
-          <span class="count-chip" id="journeyCount">0 journeys</span>
+          <h2>스핀 챔버</h2>
+          <span class="count-chip" id="journeyCount">여정 0개</span>
         </div>
 
         <div class="wheel-display" id="wheelDisplay">
@@ -904,58 +903,58 @@
           <div class="pointer" id="pointer" aria-hidden="true"></div>
 
           <div class="wheel-shell">
-            <canvas id="wheel" aria-label="Journey selection wheel"></canvas>
-            <div class="hub-label" aria-hidden="true"><span>Spin<br />Fate</span></div>
+            <canvas id="wheel" aria-label="여정 선택 휠"></canvas>
+            <div class="hub-label" aria-hidden="true"><span>돌리기<br />운명</span></div>
           </div>
 
           <div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
         </div>
 
         <div class="winner-strip" aria-live="polite">
-          <span class="winner-strip__label" id="winnerLabel">Preview target</span>
+          <span class="winner-strip__label" id="winnerLabel">미리보기 대상</span>
           <span class="winner-strip__value" id="winnerValue">Standard</span>
         </div>
       </section>
 
       <aside class="panel control-panel">
-        <h2>Control Deck</h2>
+        <h2>컨트롤 덱</h2>
 
         <div class="stats-grid">
           <div class="stat">
-            <span class="stat-label">Roster</span>
+            <span class="stat-label">명단</span>
             <span class="stat-value" id="statRoster">0</span>
           </div>
           <div class="stat">
-            <span class="stat-label">Current Slot</span>
+            <span class="stat-label">현재 칸</span>
             <span class="stat-value" id="statSlot">01</span>
           </div>
           <div class="stat">
-            <span class="stat-label">Spin Count</span>
+            <span class="stat-label">돌린 횟수</span>
             <span class="stat-value" id="statSpins">0</span>
           </div>
         </div>
 
         <section class="active-card" id="activeCard">
-          <div class="active-kicker" id="activeKicker">Preview mode</div>
+          <div class="active-kicker" id="activeKicker">미리보기 모드</div>
           <h2 class="active-title" id="activeTitle">Standard</h2>
           <p class="active-description" id="activeDescription"></p>
           <div class="active-meta">
-            <span class="badge" id="activeBadge">🌲 Journey 01</span>
-            <span class="badge" id="activeState">Awaiting spin</span>
+            <span class="badge" id="activeBadge">🌲 여정 01</span>
+            <span class="badge" id="activeState">돌리기를 기다리는 중</span>
             <span class="badge" id="activeMeta" hidden></span>
           </div>
         </section>
 
         <div class="control-actions">
-          <button class="button-primary" id="spinBtn" type="button">Spin the wheel</button>
-          <button class="button-secondary" id="shuffleBtn" type="button">Shuffle order</button>
+          <button class="button-primary" id="spinBtn" type="button">휠 돌리기</button>
+          <button class="button-secondary" id="shuffleBtn" type="button">순서 섞기</button>
         </div>
 
-        <p class="panel-note">Click a journey below to preview it, or press <kbd>Space</kbd> to spin. Shuffle only changes wheel order, not the roster itself.</p>
+        <p class="panel-note">아래 여정을 클릭해 미리 보거나, 돌리려면 다음을 누르세요 <kbd>Space</kbd> . 섞기는 휠 순서만 바꾸며 명단 자체는 바꾸지 않습니다.</p>
 
         <div class="roster-head">
-          <h3>Journey Roster</h3>
-          <span class="roster-hint">Click to inspect</span>
+          <h3>여정 명단</h3>
+          <span class="roster-hint">클릭해서 살펴보기</span>
         </div>
 
         <div class="roster" id="roster" aria-live="polite"></div>
@@ -967,127 +966,127 @@
     const journeysDefault = [
       {
         title: "Standard",
-        description: "The Endless Trail. Make critical choices until only one remains.",
+        description: "끝없는 길. 하나만 남을 때까지 중대한 선택을 하세요.",
         icon: "🌲"
       },
       {
         title: "A Day At The Zoo",
-        description: "A pleasant walk through a splendid zoo.",
+        description: "멋진 동물원을 즐겁게 산책합니다.",
         icon: "🦁"
       },
       {
         title: "Arcade Quest",
-        description: "A flashback to the classics of yonder.",
+        description: "옛 시절 고전 게임의 추억.",
         icon: "🕹️"
       },
       {
         title: "Day Job: Office Life",
-        description: "A day in the life of your average office worker!",
+        description: "평범한 회사원의 하루!",
         icon: "💼"
       },
       {
         title: "Fear and Loathing in Oregon",
-        description: "Desert heat. Bad trips. Worse choices. Reality melts away fast.",
+        description: "사막의 열기. 나쁜 환각. 더 나쁜 선택. 현실이 빠르게 녹아내립니다.",
         icon: "🏜️"
       },
       {
         title: "Hollywood Hellscape",
-        description: "Discover old Hollywood icons with hellish ambition.",
+        description: "지옥 같은 야망을 품은 옛 할리우드 아이콘을 만나 보세요.",
         icon: "🎬"
       },
       {
         title: "Magic School",
-        description: "Spell your way through exams, chaos, and magical misfires in this entirely original magical adventure.",
+        description: "시험, 혼란, 마법 오작동을 주문으로 헤쳐 가는 완전 오리지널 마법 모험.",
         icon: "🪄"
       },
       {
         title: "Planet Penguin Episode 1",
-        description: "A mindbending sci-fi journey, escape a time loop and find your way to the legendary homeworld of the penguins.",
+        description: "정신이 아찔해지는 SF 여정. 타임 루프를 탈출해 전설의 펭귄 고향 행성에 이르세요.",
         icon: "🐧"
       },
       {
         title: "Planet Penguin Episode 2",
-        description: "Explore and discover the truth about Planet Penguin in a futuristic cityscape. Is it a Dystopia or Utopia? You decide.",
+        description: "미래 도시에서 펭귄 행성의 진실을 탐험하고 알아내세요. 디스토피아일까요 유토피아일까요? 당신이 정하세요.",
         icon: "🏙️"
       },
       {
         title: "Potato's Day Out",
-        description: "It's a perfect day for ice-cream. Help Mr. Potato acquire a scoop or two.",
+        description: "아이스크림 먹기 딱 좋은 날입니다. 포테이토 씨가 한두 스쿱을 얻도록 도와주세요.",
         icon: "🥔"
       },
       {
         title: "Sojourn Through Japan",
-        description: "Build your reputation amongst the locals and learn a thing or two about the land.",
+        description: "현지인들 사이에서 평판을 쌓고 이 땅에 대해 한두 가지 배워 보세요.",
         icon: "⛩️"
       },
       {
         title: "St Patricks",
-        description: "Follow the clovers through chaos and charm in a lucky green misadventure.",
+        description: "클로버를 따라 혼란과 매력을 지나는 행운의 초록빛 소동.",
         icon: "🍀"
       },
       {
         title: "Starless Night",
-        description: "A night in the most magical place on earth takes a turn for the worse when the stars start to fade.",
+        description: "지구에서 가장 마법 같은 곳의 하룻밤이 별이 희미해지기 시작하면서 나쁜 쪽으로 흘러갑니다.",
         icon: "🌠"
       },
       {
         title: "The Gallery",
-        description: "Art meets agony. Only the best survive and earn some Art of their own.",
+        description: "예술이 고통을 만납니다. 최고만 살아남아 자신만의 예술을 얻습니다.",
         icon: "🎨"
       },
       {
         title: "The Journeyverse #1",
-        description: "The Journeyverse - Episode 1.",
+        description: "저니버스 - 에피소드 1.",
         icon: "🧭"
       },
       {
         title: "The Journeyverse #2",
-        description: "The Journeyverse - Episode 2.",
+        description: "저니버스 - 에피소드 2.",
         icon: "🚪"
       },
       {
         title: "The Journeyverse #3",
-        description: "The Journeyverse - Episode 3.",
+        description: "저니버스 - 에피소드 3.",
         icon: "🚀"
       },
       {
         title: "The Journeyverse #4",
-        description: "The Journeyverse - Episode 4.",
+        description: "저니버스 - 에피소드 4.",
         icon: "🛰️"
       },
       {
         title: "The Journeyverse #5",
-        description: "The Journeyverse - Episode 5.",
+        description: "저니버스 - 에피소드 5.",
         icon: "🌌"
       },
       {
         title: "The Lion, the Witch and the Delorean",
-        description: "One moment you're sipping tea with fauns, the next you're racing through time to stop the end of magic itself.",
+        description: "한순간에는 파우누스들과 차를 마시고, 다음 순간에는 마법의 종말을 막으려고 시간을 가로질러 질주합니다.",
         icon: "🦁"
       },
       {
         title: "The Strange Case",
-        description: "Help Dr. Jekyll contain a monstrous transformation that threatens to destroy his soul in not so jolly England.",
+        description: "지킬 박사가 영혼을 파괴할 괴물 같은 변신을 억제하도록 그다지 즐겁지 않은 영국에서 도와주세요.",
         icon: "🧪"
       },
       {
         title: "Two Tickets to Paris",
-        description: "Romance, mystery, and baguette fueled exploration across the city of lights.",
+        description: "빛의 도시 파리를 로맨스, 미스터리, 바게트로 달리는 탐험.",
         icon: "🗼"
       },
       {
         title: "Voyage to Tobago",
-        description: "An all inclusive trip to the Isles Beneath the Sun.",
+        description: "태양 아래 섬들로 떠나는 올 인클루시브 여행.",
         icon: "🌴"
       },
       {
         title: "Wonderland",
-        description: "Logic left this land long ago. Make sense of nonsense.",
+        description: "논리는 오래전에 이 땅을 떠났습니다. 말도 안 되는 것에서 말이 되는 것을 찾으세요.",
         icon: "🐇"
       },
       {
         title: "Woodstock",
-        description: "A psychedelic trail of peace, love, and unexpected madness.",
+        description: "평화, 사랑, 뜻밖의 광기로 이어진 사이키델릭한 길.",
         icon: "🎸"
       },
       {
@@ -1197,11 +1196,11 @@
       updateAccent(index);
       updateCounts();
 
-      activeKickerEl.textContent = mode === "winner" ? "Chosen by the wheel" : mode === "spinning" ? "Wheel in motion" : "Preview mode";
+      activeKickerEl.textContent = mode === "winner" ? "휠이 선택했습니다" : mode === "spinning" ? "휠이 돌아가는 중" : "미리보기 모드";
       activeTitleEl.textContent = journey.title;
-      activeDescriptionEl.textContent = journey.description || "No additional blurb was provided for this journey in the supplied screenshots.";
+      activeDescriptionEl.textContent = journey.description || "제공된 스크린샷에는 이 여정에 대한 추가 소개글이 없었습니다.";
       activeBadgeEl.textContent = `${journey.icon} Journey ${String(index + 1).padStart(2, "0")}`;
-      activeStateEl.textContent = mode === "winner" ? "Winner locked" : mode === "spinning" ? "Spinning..." : "Awaiting spin";
+      activeStateEl.textContent = mode === "winner" ? "당첨자 확정" : mode === "spinning" ? "돌아가는 중..." : "돌리기를 기다리는 중";
 
       if (journey.meta) {
         activeMetaEl.hidden = false;
@@ -1211,7 +1210,7 @@
         activeMetaEl.textContent = "";
       }
 
-      winnerLabelEl.textContent = mode === "winner" ? "Wheel selected" : mode === "spinning" ? "Fate is turning" : "Preview target";
+      winnerLabelEl.textContent = mode === "winner" ? "휠 선택됨" : mode === "spinning" ? "운명이 돌고 있습니다" : "미리보기 대상";
       winnerValueEl.textContent = journey.title;
 
       Array.from(rosterEl.children).forEach((child, rosterIndex) => {
@@ -1221,7 +1220,7 @@
 
     function renderRoster() {
       rosterEl.innerHTML = journeys.map((journey, index) => {
-        const description = journey.description || "No additional blurb provided.";
+        const description = journey.description || "추가 소개글이 없습니다.";
         return `
           <button type="button" class="journey-pill${index === state.activeIndex ? " is-active" : ""}" data-index="${index}">
             <span class="journey-pill__num">${String(index + 1).padStart(2, "0")}</span>
@@ -1419,7 +1418,7 @@
       wheelDisplay.classList.toggle("is-spinning", isSpinning);
       spinBtn.disabled = isSpinning;
       shuffleBtn.disabled = isSpinning;
-      spinBtn.textContent = isSpinning ? "Spinning..." : "Spin the wheel";
+      spinBtn.textContent = isSpinning ? "돌아가는 중..." : "휠 돌리기";
     }
 
     function spin() {

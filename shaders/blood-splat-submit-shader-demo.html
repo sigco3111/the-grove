@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="ko" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#131722" />
-  <title>Blood Splat Submit — WebGL Impact-Spatter Demo</title>
+  <title>Blood Splat Submit — WebGL 충격 스패터 데모</title>
   <style>
     :root {
       --accent: #2563eb;
@@ -484,11 +484,11 @@
   </style>
 </head>
 <body>
-  <a class="back" href="./">&larr; shaders</a>
+  <a class="back" href="./">← 셰이더</a>
 
   <header class="masthead">
-    <p class="kicker">Procedural WebGL study</p>
-    <h1>Blood Splat Submit</h1>
+    <p class="kicker">절차적 WebGL 습작</p>
+    <h1>블러드 스플랫 제출</h1>
     <p class="subtitle">
       An ordinary web form with an unfortunate submit handler. The button is a plain
       HTML <code>&lt;button&gt;</code>; the blood is a WebGL overlay rendered behind it.
@@ -500,8 +500,8 @@
 
   <main class="stage">
     <form class="demo-card" id="demoForm" novalidate>
-      <h2>Contact us</h2>
-      <p class="lede">We usually reply within two business days.</p>
+      <h2>문의하기</h2>
+      <p class="lede">보통 이틀 영업일 안에 답장드립니다.</p>
       <div class="field">
         <label for="f-name">Name</label>
         <input id="f-name" type="text" autocomplete="off" placeholder="Ada Lovelace" />
@@ -510,14 +510,14 @@
         <label for="f-email">Email</label>
         <input id="f-email" type="email" autocomplete="off" placeholder="ada@example.com" />
       </div>
-      <button class="submit-btn" id="submit" type="submit">Submit</button>
+      <button class="submit-btn" id="submit" type="submit">제출</button>
     </form>
   </main>
 
-  <aside class="panel" aria-label="Splatter lab controls">
+  <aside class="panel" aria-label="스패터 실험실 컨트롤">
     <div class="panel-head">
-      <span class="panel-title">Splatter lab</span>
-      <span class="phase" id="phase" data-phase="ready" aria-live="polite"><i></i><b id="phaseText">ready</b></span>
+      <span class="panel-title">스패터 실험실</span>
+      <span class="phase" id="phase" data-phase="ready" aria-live="polite"><i></i><b id="phaseText">준비됨</b></span>
     </div>
 
     <div class="seg" role="group" aria-label="Theme">
@@ -525,52 +525,51 @@
       <button id="themeLight" type="button">Light</button>
     </div>
 
-    <section aria-label="Splatter shape">
+    <section aria-label="스패터 모양">
       <h2>Splatter</h2>
-      <label class="ctl"><span class="row"><span class="name">Amount</span><output id="o-amount"></output></span>
-        <input id="s-amount" type="range" min="0" max="2" step="0.01" value="1" aria-label="Amount of blood"></label>
-      <label class="ctl"><span class="row"><span class="name">Impact velocity</span><output id="o-velocity"></output></span>
-        <input id="s-velocity" type="range" min="0.3" max="2.5" step="0.01" value="1" aria-label="Impact velocity"></label>
-      <label class="ctl"><span class="row"><span class="name">Spread</span><output id="o-spread"></output></span>
-        <input id="s-spread" type="range" min="0.5" max="1.8" step="0.01" value="1" aria-label="Splatter spread"></label>
-      <label class="ctl"><span class="row"><span class="name">Mist</span><output id="o-mist"></output></span>
-        <input id="s-mist" type="range" min="0" max="2" step="0.01" value="1" aria-label="Fine mist"></label>
-      <label class="ctl"><span class="row"><span class="name">Drips</span><output id="o-drips"></output></span>
-        <input id="s-drips" type="range" min="0" max="2" step="0.01" value="0.35" aria-label="Gravity drips"></label>
+      <label class="ctl"><span class="row"><span class="name">양</span><output id="o-amount"></output></span>
+        <input id="s-amount" type="range" min="0" max="2" step="0.01" value="1" aria-label="피의 양"></label>
+      <label class="ctl"><span class="row"><span class="name">충격 속도</span><output id="o-velocity"></output></span>
+        <input id="s-velocity" type="range" min="0.3" max="2.5" step="0.01" value="1" aria-label="충격 속도"></label>
+      <label class="ctl"><span class="row"><span class="name">퍼짐</span><output id="o-spread"></output></span>
+        <input id="s-spread" type="range" min="0.5" max="1.8" step="0.01" value="1" aria-label="스패터 퍼짐"></label>
+      <label class="ctl"><span class="row"><span class="name">안개</span><output id="o-mist"></output></span>
+        <input id="s-mist" type="range" min="0" max="2" step="0.01" value="1" aria-label="고운 안개"></label>
+      <label class="ctl"><span class="row"><span class="name">흘러내림</span><output id="o-drips"></output></span>
+        <input id="s-drips" type="range" min="0" max="2" step="0.01" value="0.35" aria-label="중력에 따른 흘러내림"></label>
     </section>
 
-    <section aria-label="Lifecycle">
-      <h2>Lifecycle</h2>
-      <label class="ctl"><span class="row"><span class="name">Drying speed</span><output id="o-drying"></output></span>
-        <input id="s-drying" type="range" min="0.25" max="3" step="0.01" value="1" aria-label="Drying speed"></label>
-      <label class="ctl"><span class="row"><span class="name">Flaking</span><output id="o-flake"></output></span>
-        <input id="s-flake" type="range" min="0" max="2" step="0.01" value="1" aria-label="Amount of flaking"></label>
+    <section aria-label="수명">
+      <h2>수명</h2>
+      <label class="ctl"><span class="row"><span class="name">마르는 속도</span><output id="o-drying"></output></span>
+        <input id="s-drying" type="range" min="0.25" max="3" step="0.01" value="1" aria-label="마르는 속도"></label>
+      <label class="ctl"><span class="row"><span class="name">벗겨짐</span><output id="o-flake"></output></span>
+        <input id="s-flake" type="range" min="0" max="2" step="0.01" value="1" aria-label="벗겨지는 양"></label>
     </section>
 
-    <section aria-label="Behaviour">
-      <h2>Behaviour</h2>
-      <label class="check"><input id="c-auto" type="checkbox" /> <span>Auto re-enable</span></label>
-      <label class="ctl"><span class="row"><span class="name">Restore delay</span><output id="o-delay"></output></span>
-        <input id="s-delay" type="range" min="4" max="30" step="1" value="14" aria-label="Auto re-enable delay" disabled></label>
+    <section aria-label="동작">
+      <h2>동작</h2>
+      <label class="check"><input id="c-auto" type="checkbox" /> <span>자동 재활성화</span></label>
+      <label class="ctl"><span class="row"><span class="name">복원 지연</span><output id="o-delay"></output></span>
+        <input id="s-delay" type="range" min="4" max="30" step="1" value="14" aria-label="자동 재활성화 지연" disabled></label>
     </section>
 
     <div class="actions">
-      <button id="reenable" class="primary" type="button" disabled>Re-enable</button>
-      <button id="reset" class="ghost" type="button">Reset</button>
-      <button id="download" class="action download" type="button" title="Download this splat, set the way it is now, as a page of its own">
+      <button id="reenable" class="primary" type="button" disabled>다시 활성화</button>
+      <button id="reset" class="ghost" type="button">초기화</button>
+      <button id="download" class="action download" type="button" title="지금 상태 그대로 이 얼룩을 별도 페이지로 다운로드">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-        Download
+        다운로드
       </button>
     </div>
 
-    <p class="hint">Tip: click Submit on the card. “Re-enable” fast-forwards the drying
-      and flaking so the button comes back to life — quickly, but not instantly.</p>
+    <p class="hint">팁: 카드의 제출을 클릭하세요. "다시 활성화"는 마름과 벗겨짐을 빨리 감아 버튼을 되살립니다. 빠르지만 즉시는 아닙니다.</p>
   </aside>
 
   <div id="fallback" class="fallback">
-    This demo needs WebGL. Open it in a current version of Safari, Chrome, Firefox, or Edge.
+    이 데모에는 WebGL이 필요합니다. 최신 Safari, Chrome, Firefox, Edge에서 여세요.
   </div>
 
   <script>

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#f4edda" />
-  <title>Typewriter Letter Drift — Border Shader</title>
+  <title>타자기 글자 표류 — 테두리 셰이더</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap');
 
@@ -246,11 +246,11 @@
   <div class="grain" aria-hidden="true"></div>
   <div class="vignette" aria-hidden="true"></div>
 
-  <a class="back" href="./">&larr; shaders</a>
+  <a class="back" href="./">← 셰이더</a>
 
   <main class="page">
-    <p class="eyebrow">WebGL border experiment 04</p>
-    <h1>Typewriter Letter Drift</h1>
+    <p class="eyebrow">WebGL 테두리 실험 04</p>
+    <h1>타자기 글자 표류</h1>
     <p class="lede">
       The border that types itself around every card on the Learn index, pulled out on
       its own. Letters from a typewriter face are rasterized once into a texture atlas,
@@ -264,11 +264,10 @@
       <section class="card" id="panel" aria-labelledby="demo-title">
         <div class="card-inner">
           <header>
-            <p class="card-tag">Specimen</p>
-            <h2 id="demo-title">A filing card, re-typed nightly</h2>
+            <p class="card-tag">표본</p>
+            <h2 id="demo-title">매일 밤 다시 타이핑되는 색인 카드</h2>
             <p class="card-sub">
-              The border knows nothing about what it wraps — only this card&rsquo;s
-              rectangle and how far past each edge the canvas may reach.
+              테두리는 감싸는 내용을 전혀 모릅니다. 이 카드의 사각형과 각 가장자리 밖으로 캔버스가 닿을 수 있는 거리만 압니다.
             </p>
           </header>
 
@@ -280,42 +279,42 @@
             frames; the whole drift is a pure function of time.
           </p>
 
-          <p class="card-meta">Two passes &middot; one 64-glyph atlas &middot; no state</p>
+          <p class="card-meta">패스 두 번 · 64글리프 아틀라스 하나 · 상태 없음</p>
         </div>
       </section>
-      <div class="fallback" id="fallback">This demo requires WebGL.</div>
+      <div class="fallback" id="fallback">이 데모에는 WebGL이 필요합니다.</div>
     </section>
   </main>
 
-  <section class="controls" aria-label="Shader controls">
+  <section class="controls" aria-label="셰이더 컨트롤">
     <div class="control">
-      <label for="glyphs">Glyphs <output id="glyphsOut">118</output></label>
+      <label for="glyphs">글리프 <output id="glyphsOut">118</output></label>
       <input id="glyphs" type="range" min="16" max="170" value="118" step="2" />
     </div>
     <div class="control">
-      <label for="speed">Drift <output id="speedOut">1.00&times;</output></label>
+      <label for="speed">흐름 <output id="speedOut">1.00&times;</output></label>
       <input id="speed" type="range" min="0" max="3" value="1" step="0.05" />
     </div>
     <div class="control">
-      <label for="ink">Ink <output id="inkOut">1.00</output></label>
+      <label for="ink">잉크 <output id="inkOut">1.00</output></label>
       <input id="ink" type="range" min="0.3" max="1.8" value="1" step="0.05" />
     </div>
     <div class="control">
-      <label for="glow">Aura <output id="glowOut">1.00</output></label>
+      <label for="glow">오라 <output id="glowOut">1.00</output></label>
       <input id="glow" type="range" min="0" max="2.5" value="1" step="0.05" />
     </div>
     <div class="control">
-      <label for="panelW">Card <output id="panelWOut">460px</output></label>
+      <label for="panelW">카드 <output id="panelWOut">460px</output></label>
       <input id="panelW" type="range" min="260" max="520" value="460" step="1" />
     </div>
     <div class="actions">
-      <button id="pause" class="action" type="button">Pause</button>
-      <button id="reseed" class="action" type="button">Re-ink</button>
-      <button id="download" class="action download" type="button" title="Download this drift, set the way it is now, as a page of its own">
+      <button id="pause" class="action" type="button">일시정지</button>
+      <button id="reseed" class="action" type="button">다시 잉크</button>
+      <button id="download" class="action download" type="button" title="지금 상태 그대로 이 표류를 별도 페이지로 다운로드">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-        Download
+        다운로드
       </button>
     </div>
   </section>
@@ -850,7 +849,7 @@
     }
 
     function showPaused() {
-      pauseButton.textContent = engine.paused ? "Resume" : "Pause";
+      pauseButton.textContent = engine.paused ? "재개" : "일시정지";
     }
 
     glyphsInput.addEventListener("input", () => {

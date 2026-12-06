@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <title>Slot Betting Tracker</title>
+  <title>슬롯 베팅 트래커</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -51,24 +51,24 @@
   </style>
 </head>
 <body>
-  <h1>Slot Betting Tracker</h1>
+  <h1>슬롯 베팅 트래커</h1>
   <div>
-    <label for="baseBet">Base Bet (≤31,250):</label>
+    <label for="baseBet">기본 베팅 (≤31,250):</label>
     <input type="number" id="baseBet" value="5000" min="1" max="31250" step="1">
-    <label for="maxBet" style="margin-left: 20px;">Max Bet:</label>
+    <label for="maxBet" style="margin-left: 20px;">최대 베팅:</label>
     <input type="number" id="maxBet" value="250000" min="1">
-    <button id="resetSession">Reset Session</button>
+    <button id="resetSession">세션 초기화</button>
   </div>
   <div id="dashboard" style="margin-top: 15px;">
-    <p>Current Bet: <span id="currentBet" class="status"></span></p>
-    <p>Session Profit/Loss: <span id="profit" class="status"></span></p>
-    <p>Ladder Step: <span id="ladder" class="status"></span> <span id="ladderHint"></span></p>
-    <p>Next Bet: <span id="nextBet" class="status"></span></p>
-    <p>Max Bet Shot Ready: <span id="shotReady" class="status"></span></p>
-    <button id="takeShot" disabled>Take Max Bet Shot</button>
+    <p>현재 베팅: <span id="currentBet" class="status"></span></p>
+    <p>세션 손익: <span id="profit" class="status"></span></p>
+    <p>사다리 단계: <span id="ladder" class="status"></span> <span id="ladderHint"></span></p>
+    <p>다음 베팅: <span id="nextBet" class="status"></span></p>
+    <p>최대 베팅 샷 준비됨: <span id="shotReady" class="status"></span></p>
+    <button id="takeShot" disabled>최대 베팅 샷 쓰기</button>
   </div>
   <div id="controls" style="margin-top: 10px;">
-    <button id="btnLoss">Record Loss (0×)</button>
+    <button id="btnLoss">손실 기록 (0×)</button>
     <button id="btnPush">Record Eggplant (1×)</button>
     <button id="btnHeart">Record Hearts (2×)</button>
     <button id="btnCherry">Record Cherries (3×)</button>
@@ -119,7 +119,7 @@
         }
         // Shot ready if profit >= max bet
         if (profit >= maxBet) {
-          shotReadySpan.textContent = 'Yes';
+          shotReadySpan.textContent = '예';
           takeShotBtn.disabled = false;
         } else {
           shotReadySpan.textContent = 'No';

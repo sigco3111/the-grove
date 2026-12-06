@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#fbfaf8" />
-  <title>Signal Swell — Plexus Wave Shader</title>
+  <title>시그널 스웰 — 플렉서스 파도 셰이더</title>
   <script>
     // Settle the theme before first paint: a linked or saved choice, else the system's.
     (() => {
@@ -405,57 +405,55 @@
   </style>
 </head>
 <body>
-  <canvas id="gl" aria-label="A network mesh rising and falling like a slow swell, binary digits flickering over its far crest while the near rows melt out of focus"></canvas>
+  <canvas id="gl" aria-label="느린 너울처럼 오르내리는 그물망. 먼 마루 위에서는 이진수가 깜박이고 가까운 줄은 초점에서 녹아내립니다."></canvas>
 
-  <a class="back" href="./">&larr; shaders</a>
+  <a class="back" href="./">← 셰이더</a>
 
   <header class="masthead">
-    <p class="kicker">Procedural WebGL study</p>
-    <h1>Signal Swell</h1>
+    <p class="kicker">절차적 WebGL 습작</p>
+    <h1>신호의 너울</h1>
     <p class="subtitle">
-      A plexus of nodes and edges riding a slow swell, bits flickering over the
-      far crest, and a lens shallow enough that only one band holds focus.
-      Click anywhere on the swell to pull focus there.
+      느린 너울을 타는 노드와 간선의 플렉서스. 먼 마루 위에서 비트가 깜박이고, 한 띠에만 초점이 맞을 만큼 얕은 렌즈. 너울 어디든 클릭해 그곳으로 초점을 당기세요.
     </p>
   </header>
 
-  <section class="controls" aria-label="Shader controls">
+  <section class="controls" aria-label="셰이더 컨트롤">
     <div class="control">
-      <label for="focus">Focus <output id="focusOut">8.4</output></label>
+      <label for="focus">초점 <output id="focusOut">8.4</output></label>
       <input id="focus" type="range" min="2.4" max="12" value="8.4" step="0.1" />
     </div>
     <div class="control">
-      <label for="aperture">Aperture <output id="apertureOut">1.00</output></label>
+      <label for="aperture">조리개 <output id="apertureOut">1.00</output></label>
       <input id="aperture" type="range" min="0" max="2.5" value="1" step="0.05" />
     </div>
     <div class="control">
-      <label for="swell">Swell <output id="swellOut">1.00</output></label>
+      <label for="swell">너울 <output id="swellOut">1.00</output></label>
       <input id="swell" type="range" min="0" max="2" value="1" step="0.05" />
     </div>
     <div class="actions">
-      <button id="pause" class="action" type="button">Pause</button>
-      <button id="download" class="action download" type="button" title="Download this swell, set the way it is now, as a page of its own">
+      <button id="pause" class="action" type="button">일시정지</button>
+      <button id="download" class="action download" type="button" title="지금 상태 그대로 이 너울을 별도 페이지로 다운로드">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-        Download
+        다운로드
       </button>
     </div>
 
     <div class="scheme">
       <div class="ink-group">
-        <span class="label" id="inkLabel">Ink <output id="paletteOut">Signal Orange</output></span>
+        <span class="label" id="inkLabel">잉크 <output id="paletteOut">Signal Orange</output></span>
         <div class="swatch-row">
           <div id="swatches" class="swatches" role="radiogroup" aria-labelledby="inkLabel"></div>
-          <label class="swatch custom" title="Pick any ink">
-            <input id="customInk" type="color" value="#2fb5c8" aria-label="Pick a custom ink" />
+          <label class="swatch custom" title="아무 잉크나 고르세요">
+            <input id="customInk" type="color" value="#2fb5c8" aria-label="사용자 지정 잉크 고르기" />
             <span class="chip" aria-hidden="true"></span>
           </label>
         </div>
       </div>
       <div class="theme-group">
         <span class="label" aria-hidden="true">Theme <output id="themeOut">Light</output></span>
-        <button id="theme" class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Dark theme">
+        <button id="theme" class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="어두운 테마">
           <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="4.3" fill="currentColor" />
             <path d="M12 2.6v2.3M12 19.1v2.3M2.6 12h2.3M19.1 12h2.3M5.4 5.4l1.6 1.6M17 17l1.6 1.6M5.4 18.6 7 17M17 7l1.6-1.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" fill="none" />
@@ -469,7 +467,7 @@
   </section>
 
   <div id="fallback" class="fallback">
-    This demo needs WebGL. Open it in a current version of Safari, Chrome, Firefox, or Edge.
+    이 데모에는 WebGL이 필요합니다. 최신 Safari, Chrome, Firefox, Edge에서 여세요.
   </div>
 
   <script>
@@ -916,7 +914,7 @@
       let palette = PALETTES.find(p => p.id === saved.palette);
       if (!palette && saved.palette === "custom" && /^#[0-9a-f]{6}$/i.test(saved.custom || "")) {
         const on = paper => ({ paper, ink: rgbHex(legibleInk(hexRGB(saved.custom), hexRGB(paper))) });
-        palette = { id: "custom", name: "Custom", light: on(CUSTOM_PAPER.light), dark: on(CUSTOM_PAPER.dark) };
+        palette = { id: "custom", name: "사용자 지정", light: on(CUSTOM_PAPER.light), dark: on(CUSTOM_PAPER.dark) };
       }
       palette = palette || PALETTES.find(p => p.id === DEFAULT_PALETTE);
       const look = palette[theme];
@@ -1402,7 +1400,7 @@
     }
 
     function showPaused() {
-      pauseButton.textContent = engine.paused ? "Resume" : "Pause";
+      pauseButton.textContent = engine.paused ? "재개" : "일시정지";
     }
 
     focusInput.addEventListener("input", () => setFocus(Number(focusInput.value)));
@@ -1583,7 +1581,7 @@
   </style>
 </head>
 <body>
-  <canvas id="swell" aria-label="A network mesh rising and falling like a slow swell, binary digits flickering over its far crest while the near rows melt out of focus"></canvas>
+  <canvas id="swell" aria-label="느린 너울처럼 오르내리는 그물망. 먼 마루 위에서는 이진수가 깜박이고 가까운 줄은 초점에서 녹아내립니다."></canvas>
 
   <script>
   // The settings. SignalSwell reads them as it starts; swell.set() changes them after.

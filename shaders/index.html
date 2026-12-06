@@ -410,7 +410,7 @@
     });
     if (!gl) {
       document.body.classList.add("no-webgl");
-      glState.textContent = "unavailable — showing stills";
+      glState.textContent = "사용 불가 — 정지 이미지 표시";
       return;
     }
 
@@ -1403,7 +1403,7 @@
     } catch (error) {
       console.error("Shader gallery:", error);
       document.body.classList.add("no-webgl");
-      glState.textContent = "unavailable — showing stills";
+      glState.textContent = "사용 불가 — 정지 이미지 표시";
       return;
     }
 
@@ -1584,7 +1584,7 @@
     canvas.addEventListener("webglcontextlost", e => {
       e.preventDefault();
       document.body.classList.add("no-webgl");
-      glState.textContent = "context lost — showing stills";
+      glState.textContent = "컨텍스트 소실 — 정지 이미지 표시";
     });
 
     if (reducedMotion) {

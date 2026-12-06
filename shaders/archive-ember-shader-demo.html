@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0d0907" />
-  <title>Archive Ember — Antique Paper Burn Shader</title>
+  <title>아카이브 엠버 — 고서 종이 불타기 셰이더</title>
   <style>
     :root {
       color-scheme: dark;
@@ -237,42 +237,41 @@
   </style>
 </head>
 <body>
-  <canvas id="gl" aria-label="Procedural antique paper burning slowly from its edges"></canvas>
+  <canvas id="gl" aria-label="가장자리부터 천천히 타들어 가는 절차적 고서 종이"></canvas>
 
-  <a class="back" href="./">&larr; shaders</a>
+  <a class="back" href="./">← 셰이더</a>
 
   <header class="masthead">
-    <p class="kicker">Procedural WebGL study</p>
-    <h1>Archive Ember</h1>
+    <p class="kicker">절차적 WebGL 습작</p>
+    <h1>아카이브 엠버</h1>
     <p class="subtitle">
-      A single fragment shader builds the paper grain, foxing, ink, charring,
-      embers, smoke, drifting sparks, and the advancing burn front.
+      프래그먼트 셰이더 하나가 종이 결, 곰팡이 얼룩, 잉크, 숯, 불씨, 연기, 떠다니는 불똥, 번져 가는 불길 전선을 만듭니다.
     </p>
   </header>
 
-  <section class="controls" aria-label="Shader controls">
+  <section class="controls" aria-label="셰이더 컨트롤">
     <div class="control">
-      <label for="speed">Burn speed <output id="speedOut">1.00×</output></label>
+      <label for="speed">타는 속도 <output id="speedOut">1.00×</output></label>
       <input id="speed" type="range" min="0.2" max="2.2" value="1" step="0.05" />
     </div>
     <div class="control">
-      <label for="heat">Ember heat <output id="heatOut">1.00</output></label>
+      <label for="heat">불씨 열기 <output id="heatOut">1.00</output></label>
       <input id="heat" type="range" min="0.35" max="1.8" value="1" step="0.05" />
     </div>
     <div class="actions">
-      <button id="pause" class="action" type="button">Pause</button>
-      <button id="restart" class="action" type="button">Restart</button>
-      <button id="download" class="action download" type="button" title="Download this burning page, set the way it is now, as a page of its own">
+      <button id="pause" class="action" type="button">일시정지</button>
+      <button id="restart" class="action" type="button">다시 시작</button>
+      <button id="download" class="action download" type="button" title="지금 상태 그대로 이 타는 페이지를 별도 페이지로 다운로드">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-        Download
+        다운로드
       </button>
     </div>
   </section>
 
   <div id="fallback" class="fallback">
-    This demo needs WebGL. Open it in a current version of Safari, Chrome, Firefox, or Edge.
+    이 데모에는 WebGL이 필요합니다. 최신 Safari, Chrome, Firefox, Edge에서 여세요.
   </div>
 
   <script>
@@ -813,7 +812,7 @@
     }
 
     function showPaused() {
-      pauseButton.textContent = engine.paused ? "Resume" : "Pause";
+      pauseButton.textContent = engine.paused ? "재개" : "일시정지";
     }
 
     speedInput.addEventListener("input", () => {
@@ -918,10 +917,10 @@
       const num = (value, digits) => String(Number(Number(value).toFixed(digits)));
       const rows = [
         ["speed", num(look.speed, 2), "how fast the front eats inward, from 0.2 to 2.2; 0 holds it where it is"],
-        ["heat", num(look.heat, 2), "how hot the embers, glow and sparks burn, from 0.35 to 1.8"],
-        ["interactive", String(look.interactive !== false), "the page tilts a little after the pointer"],
+        ["heat", num(look.heat, 2), "불씨, 빛, 불똥이 얼마나 뜨겁게 타는지, 0.35에서 1.8까지"],
+        ["interactive", String(look.interactive !== false), "포인터를 따라 페이지가 살짝 기운다"],
         ["time", num(look.time, 2), "seconds since the page caught; the flicker, smoke and sparks run on it"],
-        ["progress", num(look.progress, 5), "how far in the front has burned, from 0.006 (just caught) to 0.435 (a last scrap)"]
+        ["progress", num(look.progress, 5), "불길이 얼마나 안쪽까지 탔는지, 0.006(막 불붙음)에서 0.435(마지막 조각)까지"]
       ];
       const lines = rows.map(([key, value], i) => "    " + key + ": " + value + (i < rows.length - 1 ? "," : ""));
       const width = Math.max(...lines.map(line => line.length)) + 2;
@@ -981,7 +980,7 @@
   </style>
 </head>
 <body>
-  <canvas id="ember" aria-label="Procedural antique paper burning slowly from its edges"></canvas>
+  <canvas id="ember" aria-label="가장자리부터 천천히 타들어 가는 절차적 고서 종이"></canvas>
 
   <script>
   // The settings. ArchiveEmber reads them as it starts; ember.set() changes them after.

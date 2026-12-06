@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#07101a" />
-  <title>Holographic Formula Drift — Glyph Border Shader</title>
+  <title>홀로그래픽 수식 표류 — 글리프 테두리 셰이더</title>
   <style>
     :root {
       color-scheme: dark;
@@ -196,22 +196,22 @@
   </style>
 </head>
 <body>
-  <a class="back" href="./">&larr; shaders</a>
+  <a class="back" href="./">← 셰이더</a>
 
   <main class="page">
-    <p class="eyebrow">WebGL border experiment 02</p>
-    <h1>Holographic Formula Drift</h1>
-    <p class="lede">Procedural numerals and formula marks float freely around the table edge in three axes — drifting along and across the clean geometric border, sinking away into dim haze or surfacing bright and sharp — and blend with whatever page background sits behind them.</p>
+    <p class="eyebrow">WebGL 테두리 실험 02</p>
+    <h1>홀로그램 수식 표류</h1>
+    <p class="lede">절차적 숫자와 수식 기호가 표 가장자리 둘레에서 세 축으로 자유롭게 떠다닙니다. 깔끔한 기하 테두리를 따라, 가로질러 흐르다 어두운 안개 속으로 가라앉거나 밝고 선명하게 떠오르며, 뒤에 놓인 페이지 배경과 섞입니다.</p>
 
     <section class="shader-shell" id="shaderShell">
       <div class="table-card" id="tableCard">
         <div class="table-heading">
-          <div><strong>Transient field registry</strong><span>Normalized samples from the orbital inference lattice</span></div>
-          <div class="live">Signal active</div>
+          <div><strong>일시적 필드 레지스트리</strong><span>궤도 추론 격자에서 정규화한 샘플</span></div>
+          <div class="live">신호 활성</div>
         </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Vector</th><th>Expression</th><th>Phase</th><th>Amplitude</th><th>Coherence</th><th>State</th></tr></thead>
+            <thead><tr><th>Vector</th><th>Expression</th><th>상</th><th>Amplitude</th><th>Coherence</th><th>State</th></tr></thead>
             <tbody>
               <tr><td class="mono">Ω-041</td><td class="mono formula">Σ(n=0→∞) λⁿ / n!</td><td>+42.7°</td><td>0.883</td><td>97.2%</td><td><span class="status">Locked</span></td></tr>
               <tr><td class="mono">Δ-118</td><td class="mono formula">∂ψ/∂t = iħ∇²ψ</td><td>−13.4°</td><td>0.641</td><td>89.6%</td><td><span class="status">Tracking</span></td></tr>
@@ -223,23 +223,23 @@
           </table>
         </div>
       </div>
-      <div class="fallback" id="fallback">This demo requires WebGL.</div>
+      <div class="fallback" id="fallback">이 데모에는 WebGL이 필요합니다.</div>
     </section>
   </main>
 
-  <section class="controls" aria-label="Shader controls">
-    <div class="control"><label for="speed">Drift <output id="speedOut">1.00×</output></label><input id="speed" type="range" min="0.15" max="2.5" value="1" step="0.05" /></div>
+  <section class="controls" aria-label="셰이더 컨트롤">
+    <div class="control"><label for="speed">흐름 <output id="speedOut">1.00×</output></label><input id="speed" type="range" min="0.15" max="2.5" value="1" step="0.05" /></div>
     <div class="control"><label for="density">Density <output id="densityOut">1.00</output></label><input id="density" type="range" min="0.55" max="1.65" value="1" step="0.05" /></div>
-    <div class="control"><label for="glow">Glow <output id="glowOut">1.00</output></label><input id="glow" type="range" min="0.25" max="2" value="1" step="0.05" /></div>
+    <div class="control"><label for="glow">광채 <output id="glowOut">1.00</output></label><input id="glow" type="range" min="0.25" max="2" value="1" step="0.05" /></div>
     <div class="actions">
-      <button type="button" id="pause" class="action">Pause</button>
+      <button type="button" id="pause" class="action">일시정지</button>
       <button type="button" id="theme" class="action">Light</button>
-      <button type="button" id="reseed" class="action">Reseed</button>
-      <button id="download" class="action download" type="button" title="Download this border, set the way it is now, as a page of its own">
+      <button type="button" id="reseed" class="action">시드 다시 뽑기</button>
+      <button id="download" class="action download" type="button" title="지금 상태 그대로 이 테두리를 별도 페이지로 다운로드">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-        Download
+        다운로드
       </button>
     </div>
   </section>
@@ -887,7 +887,7 @@
     }
 
     function showPaused() {
-      pauseButton.textContent = engine.paused ? "Resume" : "Pause";
+      pauseButton.textContent = engine.paused ? "재개" : "일시정지";
     }
 
     speedInput.addEventListener("input", () => {

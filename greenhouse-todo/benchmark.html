@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Greenhouse · Browser benchmark</title>
+  <title>온실 · 브라우저 벤치마크</title>
   <style>
     :root { font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #25372e; background: #f1f2ec; font-synthesis: none; --line: #d6ded3; --muted: #607065; --green: #254e3c; }
     * { box-sizing: border-box; }
@@ -79,59 +79,59 @@
 <body>
 <main>
   <header>
-    <div><p class="eyebrow">Greenhouse / Performance lab</p><h1>Measure the walk.</h1><p class="intro">A repeatable route. Real frame intervals. Evidence you can inspect.</p></div>
-    <span class="tag">Browser QA · memory-only scenario</span>
+    <div><p class="eyebrow">온실 / 성능 실험실</p><h1>걸음을 측정하세요.</h1><p class="intro">반복 가능한 경로. 실제 프레임 간격. 직접 확인할 수 있는 증거.</p></div>
+    <span class="tag">브라우저 QA · 메모리 전용 시나리오</span>
   </header>
   <div class="workspace">
     <section class="panel settings" aria-labelledby="scenario-heading">
-      <h2 id="scenario-heading">01 / Scenario</h2>
+      <h2 id="scenario-heading">01 / 시나리오</h2>
       <div class="settings-grid">
-        <label class="field">Plant mix<select id="mix"><option value="mixed">Mixed greenhouse</option><option value="growing">Growing plants</option><option value="flowers">Completed flowers</option></select></label>
+        <label class="field">식물 구성<select id="mix"><option value="mixed">혼합 온실</option><option value="growing">자라는 식물</option><option value="flowers">완성된 꽃</option></select></label>
         <div class="paired">
-          <label class="field">Plants<input id="count" type="number" min="0" max="120" step="1" value="120"></label>
-          <label class="field">Sample<select id="duration"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="60">60 seconds</option></select></label>
+          <label class="field">식물<input id="count" type="number" min="0" max="120" step="1" value="120"></label>
+          <label class="field">샘플<select id="duration"><option value="15">15초</option><option value="30" selected>30초</option><option value="60">60초</option></select></label>
         </div>
-        <label class="field">Movement route<select id="route"><option value="aisle">Aisle and task plants</option><option value="forest">Four walls and forest canopy</option></select></label>
-        <label class="field">Lighting<select id="light"><option value="day">Daylight</option><option value="dusk">Dusk</option><option value="night">Night</option></select></label>
-        <label class="field">Internal viewport<select id="resolution"><option value="1920x1080" selected>1920 × 1080 · Full HD</option><option value="1280x720">1280 × 720 · HD</option></select></label>
-        <label class="field">p99 review threshold<select id="threshold"><option value="16.67" selected>16.67 ms · 60 FPS target</option><option value="20">20 ms · relaxed</option><option value="33.34">33.34 ms · relaxed</option></select></label>
+        <label class="field">이동 경로<select id="route"><option value="aisle">통로와 작업 식물</option><option value="forest">사방 벽과 숲 캐노피</option></select></label>
+        <label class="field">조명<select id="light"><option value="day">낮</option><option value="dusk">해질녘</option><option value="night">밤</option></select></label>
+        <label class="field">내부 뷰포트<select id="resolution"><option value="1920x1080" selected>1920 × 1080 · Full HD</option><option value="1280x720">1280 × 720 · HD</option></select></label>
+        <label class="field">p99 검토 임계값<select id="threshold"><option value="16.67" selected>16.67 ms · 60 FPS 목표</option><option value="20">20 ms · 완화</option><option value="33.34">33.34 ms · 완화</option></select></label>
       </div>
-      <button id="load" class="wide" disabled>Load scenario only</button>
-      <div class="run-row"><button id="run" class="primary" disabled>Run benchmark</button><button id="stop" disabled>Stop</button></div>
-      <label class="check"><input id="restore" type="checkbox" checked>Restore camera &amp; sun after run</label>
+      <button id="load" class="wide" disabled>시나리오만 불러오기</button>
+      <div class="run-row"><button id="run" class="primary" disabled>벤치마크 실행</button><button id="stop" disabled>스톱</button></div>
+      <label class="check"><input id="restore" type="checkbox" checked>실행 후 카메라와 태양 복원</label>
       <hr class="rule">
-      <p class="fine">5 s visible warmup covers one whole route. Both routes move at 8 m/s with 0.55 s turns and 1.6 m eye height. Aisle: 15 s loop, task inspections within |x| ≤ 1.75 m. Forest: 20 s loop along all four walls at |x| ≤ 6.7 m, including a canopy inspection.</p>
-      <p class="fine">The app’s <code>?benchmark=1</code> mode owns storage isolation. This harness never reads or writes saved tasks and never starts audio.</p>
+      <p class="fine">5초의 가시 워밍업이 경로 전체를 한 번 돕니다. 두 경로 모두 8 m/s로 움직이고 회전은 0.55초, 눈높이는 1.6 m입니다. 통로: 15초 루프, |x| ≤ 1.75 m 안에서 작업 점검. 숲: 네 벽을 따라 |x| ≤ 6.7 m로 20초 루프, 캐노피 점검 포함.</p>
+      <p class="fine">앱의 <code>?benchmark=1</code> 모드가 저장소 격리를 맡습니다. 이 하네스는 저장된 작업을 읽거나 쓰지 않고 오디오도 시작하지 않습니다.</p>
     </section>
-    <section class="panel viewer" aria-label="Benchmark viewport">
-      <div class="toolbar"><span class="toolbar-label" id="viewport-label">02 / 1920 × 1080 · scaled preview</span><div class="button-group" aria-label="Lighting"><button data-light="day" aria-pressed="true" disabled>Daylight</button><button data-light="dusk" aria-pressed="false" disabled>Dusk</button><button data-light="night" aria-pressed="false" disabled>Night</button></div></div>
+    <section class="panel viewer" aria-label="벤치마크 뷰포트">
+      <div class="toolbar"><span class="toolbar-label" id="viewport-label">02 / 1920 × 1080 · 축소 미리보기</span><div class="button-group" aria-label="조명"><button data-light="day" aria-pressed="true" disabled>낮</button><button data-light="dusk" aria-pressed="false" disabled>해질녘</button><button data-light="night" aria-pressed="false" disabled>밤</button></div></div>
       <div class="stage" id="stage">
         <!-- Set only by benchmark.js, after installing the iframe lifecycle listener.
              Serve this directory over HTTP and open benchmark.html. No saved-data setup. -->
-        <iframe id="greenhouse" title="Greenhouse benchmark scene" tabindex="-1" allow="autoplay 'none'; microphone 'none'; camera 'none'; geolocation 'none'"></iframe>
-        <div class="stage-note" id="stage-note">Connecting to the greenhouse…<br>Waiting for the memory-only benchmark hooks.</div>
+        <iframe id="greenhouse" title="온실 벤치마크 장면" tabindex="-1" allow="autoplay 'none'; microphone 'none'; camera 'none'; geolocation 'none'"></iframe>
+        <div class="stage-note" id="stage-note">온실에 연결하는 중…<br>메모리 전용 벤치마크 훅을 기다리는 중.</div>
       </div>
-      <div class="toolbar"><span class="toolbar-label">Stable screenshot poses</span><div class="button-group"><button data-pose="entry" disabled>Aisle</button><button data-pose="left" disabled>Left bench</button><button data-pose="right" disabled>Right bench</button><button data-pose="reverse" disabled>Reverse</button><button id="reset-view" disabled>Reset view</button></div></div>
-      <div class="toolbar"><span class="toolbar-label">Forest enclosure</span><div class="button-group"><button data-pose="forest-left" disabled>West forest</button><button data-pose="forest-right" disabled>East forest</button><button data-pose="forest-front" disabled>Entrance forest</button><button data-pose="forest-back" disabled>Rear forest</button><button data-pose="canopy" disabled>Canopy</button></div></div>
-      <div class="status-row"><span id="status" role="status" data-state="connecting">Waiting for app initialization…</span><span id="progress-label">—</span></div>
-      <progress id="progress" max="1" value="0" aria-label="Benchmark progress"></progress>
+      <div class="toolbar"><span class="toolbar-label">안정적인 스크린샷 자세</span><div class="button-group"><button data-pose="entry" disabled>통로</button><button data-pose="left" disabled>왼쪽 작업대</button><button data-pose="right" disabled>오른쪽 작업대</button><button data-pose="reverse" disabled>반대로</button><button id="reset-view" disabled>보기 초기화</button></div></div>
+      <div class="toolbar"><span class="toolbar-label">숲 울타리</span><div class="button-group"><button data-pose="forest-left" disabled>서쪽 숲</button><button data-pose="forest-right" disabled>동쪽 숲</button><button data-pose="forest-front" disabled>입구 숲</button><button data-pose="forest-back" disabled>뒤쪽 숲</button><button data-pose="canopy" disabled>캐노피</button></div></div>
+      <div class="status-row"><span id="status" role="status" data-state="connecting">앱 초기화를 기다리는 중…</span><span id="progress-label">—</span></div>
+      <progress id="progress" max="1" value="0" aria-label="벤치마크 진행"></progress>
     </section>
   </div>
-  <section class="metrics" aria-label="Latest result">
-    <div class="metric"><span>Average FPS</span><strong id="fps">—</strong><span>observed callbacks</span></div>
-    <div class="metric"><span>1% low FPS</span><strong id="low">—</strong><span>1000 / p99 interval</span></div>
-    <div class="metric"><span>p95 frame</span><strong id="p95">—</strong><span>milliseconds</span></div>
-    <div class="metric"><span>p99 frame</span><strong id="p99">—</strong><span>milliseconds</span></div>
-    <div class="metric"><span>Worst frame</span><strong id="worst">—</strong><span>milliseconds</span></div>
-    <div class="metric"><span>Worst rolling 1 s</span><strong id="rolling">—</strong><span>callbacks per second</span></div>
+  <section class="metrics" aria-label="최근 결과">
+    <div class="metric"><span>평균 FPS</span><strong id="fps">—</strong><span>관측된 콜백</span></div>
+    <div class="metric"><span>1% 최저 FPS</span><strong id="low">—</strong><span>1000 / p99 간격</span></div>
+    <div class="metric"><span>p95 프레임</span><strong id="p95">—</strong><span>밀리초</span></div>
+    <div class="metric"><span>p99 프레임</span><strong id="p99">—</strong><span>밀리초</span></div>
+    <div class="metric"><span>최악 프레임</span><strong id="worst">—</strong><span>밀리초</span></div>
+    <div class="metric"><span>최악의 롤링 1초</span><strong id="rolling">—</strong><span>초당 콜백</span></div>
   </section>
   <div class="evidence">
-    <section class="panel" aria-labelledby="pacing-heading"><h2 id="pacing-heading">03 / Frame pacing</h2><p id="verdict">No sample yet. Load a scene to inspect it, or run to collect evidence.</p><div class="budget"><div><span>Intervals &gt; 16.67 ms</span><strong id="over16">—</strong></div><div><span>Intervals &gt; 20 ms</span><strong id="over20">—</strong></div><div><span>Intervals &gt; 33.34 ms</span><strong id="over33">—</strong></div><div><span>Sample / requested / frames</span><strong id="sample-size">—</strong></div><div><span>CPU / GPU mean, ms</span><strong id="cpu-gpu">—</strong></div><div><span>Draw calls / triangles, mean</span><strong id="render-counts">—</strong></div></div><p class="fine">Targets: 60 FPS = 16.667 ms; 90 = 11.111 ms; 120 = 8.333 ms. A 60 Hz scheduler can jitter around 16.67 ms. Threshold counts describe pacing; they do not prove a hard 60 FPS guarantee or GPU presentation rate.</p></section>
-    <section class="panel" aria-labelledby="environment-heading"><h2 id="environment-heading">04 / Test environment</h2><dl id="hardware"><dt>Renderer</dt><dd>Waiting for WebGL…</dd></dl><details><summary>Method &amp; limits</summary><p>Native requestAnimationFrame timestamps from the iframe measure actual callback intervals, including long stalls. Warmup and hidden intervals are excluded. Returning to a visible iframe starts a fresh 5 s warmup and a new sample segment. Rolling windows never bridge those gaps.</p><p>Percentiles use nearest rank. The 1% low is 1000 / p99, not the mean of the slowest 1%. Rolling FPS counts callbacks in every full one-second window, including windows immediately before a callback after a stall. Partial runs remain partial.</p><p>CPU, GPU, calls and triangles are the latest optional app frameMetrics snapshots; absent values stay null. GPU timings can lag. No timing-query, renderer, fetch or XHR interception is installed. Random scene animation and hardware load can still differ between runs. Screenshot buttons hold camera and sun, not animation time.</p></details></section>
+    <section class="panel" aria-labelledby="pacing-heading"><h2 id="pacing-heading">03 / 프레임 페이싱</h2><p id="verdict">아직 샘플이 없습니다. 장면을 불러와 살펴보거나, 실행해 증거를 수집하세요.</p><div class="budget"><div><span>간격 &gt; 16.67 ms</span><strong id="over16">—</strong></div><div><span>간격 &gt; 20 ms</span><strong id="over20">—</strong></div><div><span>간격 &gt; 33.34 ms</span><strong id="over33">—</strong></div><div><span>샘플 / 요청 / 프레임</span><strong id="sample-size">—</strong></div><div><span>CPU / GPU 평균, ms</span><strong id="cpu-gpu">—</strong></div><div><span>드로 콜 / 삼각형, 평균</span><strong id="render-counts">—</strong></div></div><p class="fine">Targets: 60 FPS = 16.667 ms; 90 = 11.111 ms; 120 = 8.333 ms. A 60 Hz scheduler can jitter around 16.67 ms. Threshold counts describe pacing; they do not prove a hard 60 FPS guarantee or GPU presentation rate.</p></section>
+    <section class="panel" aria-labelledby="environment-heading"><h2 id="environment-heading">04 / 테스트 환경</h2><dl id="hardware"><dt>렌더러</dt><dd>WebGL을 기다리는 중…</dd></dl><details><summary>방법과 한계</summary><p>iframe의 네이티브 requestAnimationFrame 타임스탬프로 긴 정지를 포함한 실제 콜백 간격을 측정합니다. 워밍업과 숨김 상태의 간격은 제외합니다. iframe이 다시 보이면 새 5초 워밍업과 새 샘플 구간이 시작됩니다. 롤링 창은 그 틈을 이어 붙이지 않습니다.</p><p>백분위는 최근접 순위를 씁니다. 1% 최저는 1000 / p99이며 가장 느린 1%의 평균이 아닙니다. 롤링 FPS는 정지 직후 콜백 바로 앞 창을 포함해 완전한 1초 창마다 콜백을 셉니다. 일부만 실행한 결과는 일부로 남습니다.</p><p>CPU, GPU, calls and triangles are the latest optional app frameMetrics snapshots; absent values stay null. GPU timings can lag. No timing-query, renderer, fetch or XHR interception is installed. Random scene animation and hardware load can still differ between runs. Screenshot buttons hold camera and sun, not animation time.</p></details></section>
   </div>
-  <section class="panel" aria-labelledby="report-heading"><div class="report-head"><h2 id="report-heading">05 / Evidence JSON</h2><button id="download" disabled>Download JSON</button></div><details><summary>Inspect complete report and raw frame samples</summary><pre id="report" tabindex="0" aria-label="Read-only benchmark JSON">{"status":"connecting","samples":[]}</pre></details></section>
-  <details><summary id="error-summary">Diagnostics · no observed errors</summary><ol id="errors"></ol><p class="fine">Iframe errors, unhandled rejections, console warnings/errors, resource error events and observable HTTP failures are collected. Listeners attach as soon as the same-origin document is discoverable; earlier startup messages may be missed. Cross-origin HTTP status can be unavailable. No server interception is used.</p></details>
-  <footer>Keep the viewport visible for the whole run. Scrolling it offscreen pauses sampling. Viewport changes are recorded and prevent a comparable-run verdict. JSON stays in this page until you explicitly download it.</footer>
+  <section class="panel" aria-labelledby="report-heading"><div class="report-head"><h2 id="report-heading">05 / 증거 JSON</h2><button id="download" disabled>JSON 다운로드</button></div><details><summary>전체 보고서와 원시 프레임 샘플 살펴보기</summary><pre id="report" tabindex="0" aria-label="Read-only benchmark JSON">{"status":"connecting","samples":[]}</pre></details></section>
+  <details><summary id="error-summary">진단 · 관측된 오류 없음</summary><ol id="errors"></ol><p class="fine">Iframe errors, unhandled rejections, console warnings/errors, resource error events and observable HTTP failures are collected. Listeners attach as soon as the same-origin document is discoverable; earlier startup messages may be missed. Cross-origin HTTP status can be unavailable. No server interception is used.</p></details>
+  <footer>실행하는 동안 뷰포트를 계속 보이게 두세요. 화면 밖으로 스크롤하면 샘플링이 멈춥니다. 뷰포트 변경은 기록되며 비교 가능한 실행이라는 판정을 막습니다. JSON은 명시적으로 다운로드하기 전까지 이 페이지에 머뭅니다.</footer>
 </main>
 </body>
 </html>

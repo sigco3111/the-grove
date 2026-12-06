@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#050403" />
-  <title>Stillroom Shaft — Sunlight and Dust Shader</title>
+  <title>정적의 방 광선 — 햇빛과 먼지 셰이더</title>
   <style>
     :root {
       color-scheme: dark;
@@ -231,41 +231,40 @@
   </style>
 </head>
 <body>
-  <canvas id="gl" aria-label="A dark still room cut by a single shaft of sunlight, with dust motes in the air"></canvas>
+  <canvas id="gl" aria-label="한 줄기 햇빛이 가르는 어둡고 고요한 방, 공기 중의 먼지 알갱이"></canvas>
 
-  <a class="back" href="./">&larr; shaders</a>
+  <a class="back" href="./">← 셰이더</a>
 
   <header class="masthead">
-    <p class="kicker">Procedural WebGL study</p>
-    <h1>Stillroom Shaft</h1>
+    <p class="kicker">절차적 WebGL 습작</p>
+    <h1>방 안의 빛줄기</h1>
     <p class="subtitle">
-      A dark, still room. One ray of late sun from the upper left.
-      Dust hanging in the air. Stark contrast — almost nothing else.
+      어둡고 고요한 방. 왼쪽 위에서 비치는 늦은 햇살 한 줄기. 공기 중에 떠 있는 먼지. 강한 대비, 그 밖에는 거의 아무것도 없습니다.
     </p>
   </header>
 
-  <section class="controls" aria-label="Shader controls">
+  <section class="controls" aria-label="셰이더 컨트롤">
     <div class="control">
-      <label for="shaft">Shaft <output id="shaftOut">1.00</output></label>
+      <label for="shaft">광선 <output id="shaftOut">1.00</output></label>
       <input id="shaft" type="range" min="0.25" max="1.8" value="1" step="0.05" />
     </div>
     <div class="control">
-      <label for="dust">Dust <output id="dustOut">1.00</output></label>
+      <label for="dust">먼지 <output id="dustOut">1.00</output></label>
       <input id="dust" type="range" min="0" max="2.2" value="1" step="0.05" />
     </div>
     <div class="actions">
-      <button id="pause" class="action" type="button">Pause</button>
-      <button id="download" class="action download" type="button" title="Download this room, set the way it is now, as a page of its own">
+      <button id="pause" class="action" type="button">일시정지</button>
+      <button id="download" class="action download" type="button" title="지금 상태 그대로 이 방을 별도 페이지로 다운로드">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-        Download
+        다운로드
       </button>
     </div>
   </section>
 
   <div id="fallback" class="fallback">
-    This demo needs WebGL. Open it in a current version of Safari, Chrome, Firefox, or Edge.
+    이 데모에는 WebGL이 필요합니다. 최신 Safari, Chrome, Firefox, Edge에서 여세요.
   </div>
 
   <script>
@@ -727,7 +726,7 @@
     /* ---------------- controls ---------------- */
 
     function showPaused() {
-      pauseButton.textContent = engine.paused ? "Resume" : "Pause";
+      pauseButton.textContent = engine.paused ? "재개" : "일시정지";
     }
 
     shaftInput.addEventListener("input", () => {
@@ -881,7 +880,7 @@
   </style>
 </head>
 <body>
-  <canvas id="room" aria-label="A dark still room cut by a single shaft of sunlight, with dust motes in the air"></canvas>
+  <canvas id="room" aria-label="한 줄기 햇빛이 가르는 어둡고 고요한 방, 공기 중의 먼지 알갱이"></canvas>
 
   <script>
   // The settings. StillroomShaft reads them as it starts; room.set() changes them after.
