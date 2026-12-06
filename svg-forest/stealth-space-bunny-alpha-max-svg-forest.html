@@ -930,7 +930,7 @@
           <div><kbd>W</kbd><kbd>S</kbd><span>걷기 / 물러나기</span></div>
           <div><kbd>A</kbd><kbd>D</kbd><span>step sideways</span></div>
           <div><kbd>←</kbd><kbd>→</kbd><span>돌기</span></div>
-          <div><kbd>드래그</kbd><span>look with mouse</span></div>
+          <div><kbd>드래그</kbd><span>마우스로 둘러보기</span></div>
         </div>
         <div class="button-row">
           <button id="start-button" class="modal-button primary" type="button">숲으로 들어가기</button>
@@ -957,7 +957,7 @@
           <div><kbd>←</kbd><kbd>→</kbd><span>돌기</span></div>
           <div><kbd>드래그</kbd><span>mouse look</span></div>
           <div><kbd>Esc</kbd><span>일시정지 / 재개</span></div>
-          <div><kbd>H</kbd><span>open this guide</span></div>
+          <div><kbd>H</kbd><span>이 안내 열기</span></div>
         </div>
         <div class="button-row">
           <button id="resume-button" class="modal-button primary" type="button">길로 돌아가기</button>
@@ -1802,7 +1802,7 @@
           }
         }
         const checks = [
-          ["pure SVG scene", document.querySelectorAll("canvas, img, video, object, embed").length === 0],
+          ["순수 SVG 장면", document.querySelectorAll("canvas, img, video, object, embed").length === 0],
           ["fixed sprite pool", spritePool.length === POOL_SIZE],
           ["visible set within pool", activeEntities.length <= spritePool.length],
           ["bounded chunk cache", chunkCache.size <= MAX_CACHE_CHUNKS],

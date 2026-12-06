@@ -2019,7 +2019,7 @@ function layoutIntro() {
     const tl = t.getComputedTextLength();
     if (tl > w * 0.96) { tfs *= w * 0.96 / tl; t.setAttribute('font-size', r1(tfs)); t.setAttribute('y', r1(y0 + tfs)); }
     const st = mk('text', { x: x0 + w / 2, y: y0 + tfs + fs * 1.6, 'text-anchor': 'middle', 'font-size': r1(fs * 0.95), fill: '#9fd3c8', 'font-style': 'italic' }, content);
-    st.textContent = 'a walk across the floor of the world';
+    st.textContent = "세상 바닥을 가로지르는 산책";
     // ornament: a small galleon hanging from a wave line
     const oy = y0 + tfs + fs * 2.9, cx = x0 + w / 2;
     let wave = `M${r1(cx - 70)} ${r1(oy)}`;
