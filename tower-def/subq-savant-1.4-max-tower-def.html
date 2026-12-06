@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WICK &amp; WING — a tower defense in the glasshouse</title>
+<title>심지와 날개 — 온실 속 타워 디펜스</title>
 <meta name="description" content="Vesper Hollow keeps one lamp. You are the Keeper of the Wicks. Five lights, four deepenings each, twenty-four tides of moths, and a hexagonal glasshouse roof that is never the same twice.">
 <meta name="theme-color" content="#070810">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21c-4-2-7-6-7-10 0-3 2-5 4-5 1.6 0 2.6 1 3 2 .4-1 1.4-2 3-2 2 0 4 2 4 5 0 4-3 8-7 10z' fill='%23ffc46b'/%3E%3Ccircle cx='12' cy='8' r='1.6' fill='%23fff3d6'/%3E%3C/svg%3E">
@@ -248,16 +248,16 @@ img{-webkit-user-drag:none}
     </main>
     <aside id="panel">
       <div class="panel-top">
-        <h2 class="panel-title" id="panelTitle">The Glasshouse</h2>
-        <button class="panel-x" id="panelX" hidden aria-label="Back to shelf">&#10005;</button>
+        <h2 class="panel-title" id="panelTitle">온실</h2>
+        <button class="panel-x" id="panelX" hidden aria-label="선반으로 돌아가기">&#10005;</button>
       </div>
       <div class="panel-scroll">
         <div class="shop" id="shopList"></div>
         <div class="inspect" id="inspect" hidden></div>
       </div>
       <div class="panel-foot">
-        <p class="hint" id="hint">Choose a light from the shelf, then tap a hex pane.</p>
-        <button class="primary" id="waveBtn">Begin Tide 1</button>
+        <p class="hint" id="hint">선반에서 등불을 고른 뒤 육각 유리판을 누르세요.</p>
+        <button class="primary" id="waveBtn">1번째 밀물 시작</button>
         <div class="progress" id="waveProg" hidden><i id="waveProgFill"></i></div>
       </div>
     </aside>
@@ -335,72 +335,72 @@ const TILE = (() => {
 
 // ── the moths ─────────────────────────────────────────────────────
 const ENEMY_KINDS = {
-  dusk:    { name: 'Dusk Moth',    hp: 34,  spd: 1.55, armor: 0, bounty: 6,  leak: 1, r: 0.42, body: '#cbb8a2', wing: '#8b7a68', traits: [] },
+  dusk:    { name: '해질녘 나방',    hp: 34,  spd: 1.55, armor: 0, bounty: 6,  leak: 1, r: 0.42, body: '#cbb8a2', wing: '#8b7a68', traits: [] },
   flutter: { name: 'Flutterling',  hp: 19,  spd: 2.65, armor: 0, bounty: 5,  leak: 1, r: 0.32, body: '#ffe6bb', wing: '#e0a05a', traits: ['erratic'] },
   soot:    { name: '그을음 나방',    hp: 92,  spd: 0.98, armor: 5, bounty: 10, leak: 2, r: 0.52, body: '#78737f', wing: '#3d3945', traits: [] },
   glass:   { name: 'Glasswing',    hp: 54,  spd: 1.95, armor: 7, bounty: 12, leak: 1, r: 0.42, body: '#cdeaf3', wing: '#7fb6c9', traits: [] },
   cinder:  { name: '잿불 나방',  hp: 66,  spd: 1.32, armor: 1, bounty: 9,  leak: 1, r: 0.44, body: '#ffab6b', wing: '#c2522a', traits: ['splits'] },
-  hollow:  { name: 'Hollow Moth',  hp: 148, spd: 1.04, armor: 2, bounty: 14, leak: 2, r: 0.46, body: '#cdb6f4', wing: '#7a5ea8', traits: ['noslow', 'fireproof'] },
-  drifter: { name: 'Pale Drifter', hp: 90,  spd: 1.18, armor: 1, bounty: 12, leak: 1, r: 0.40, body: '#eef0e4', wing: '#a8c2b2', traits: ['healer'] },
-  thief:   { name: 'Wax Thief',    hp: 78,  spd: 2.18, armor: 0, bounty: 8,  leak: 1, r: 0.38, body: '#ffd9a3', wing: '#b4863f', traits: ['thief'] },
-  regent:  { name: 'Regent Moth',  hp: 760, spd: 0.80, armor: 6, bounty: 80, leak: 4, r: 0.74, body: '#ffe9a8', wing: '#c98a2e', traits: ['boss', 'spawner'] },
+  hollow:  { name: '텅 빈 나방',  hp: 148, spd: 1.04, armor: 2, bounty: 14, leak: 2, r: 0.46, body: '#cdb6f4', wing: '#7a5ea8', traits: ['noslow', 'fireproof'] },
+  drifter: { name: '창백한 표류자', hp: 90,  spd: 1.18, armor: 1, bounty: 12, leak: 1, r: 0.40, body: '#eef0e4', wing: '#a8c2b2', traits: ['healer'] },
+  thief:   { name: '밀랍 도둑',    hp: 78,  spd: 2.18, armor: 0, bounty: 8,  leak: 1, r: 0.38, body: '#ffd9a3', wing: '#b4863f', traits: ['thief'] },
+  regent:  { name: '섭정 나방',  hp: 760, spd: 0.80, armor: 6, bounty: 80, leak: 4, r: 0.74, body: '#ffe9a8', wing: '#c98a2e', traits: ['boss', 'spawner'] },
 };
 
 // ── the lights ────────────────────────────────────────────────────
 const TOWER_TYPES = {
   candle: {
-    name: 'Candlewick', role: 'Quick single flame · sets them burning', cost: 60, hue: '#ffc46b',
-    blurb: 'A stub of tallow with a stubborn flame. It remembers every moth it has ever lit.',
+    name: 'Candlewick', role: '빠른 단일 불꽃 · 불을 붙입니다', cost: 60, hue: '#ffc46b',
+    blurb: '고집 센 불꽃을 지닌 수지 양초 토막. 자신이 불붙인 모든 나방을 기억합니다.',
     base: { range: 4.2, rate: 1.25, dmg: 9, burn: 3.5, burnTime: 2.2, shots: 1 },
     ups: [
-      { name: 'Trim the Wick', cost: 50, desc: 'A faster flame: +30% cadence.', mod: { rate: 1.3 } },
-      { name: "Beekeeper's Tallow", cost: 85, desc: 'Burns more than twice as hot, and lingers.', mod: { burn: 2.2, burnTime: 1.6 } },
-      { name: 'Double Flame', cost: 140, desc: 'Two flames per breath.', mod: { shots: 1 } },
+      { name: '심지 다듬기', cost: 50, desc: '더 빠른 불꽃: 발사 속도 +30%.', mod: { rate: 1.3 } },
+      { name: "양봉가의 수지", cost: 85, desc: '두 배 넘게 뜨겁게 타오르고 오래 남습니다.', mod: { burn: 2.2, burnTime: 1.6 } },
+      { name: '이중 불꽃', cost: 140, desc: '한 숨에 불꽃 두 개.', mod: { shots: 1 } },
       { name: 'Vespers', cost: 220, desc: '+35% power; a moth that dies burning sets its neighbours alight.', mod: { dmg: 1.35, deathfire: 1 } },
     ],
   },
   bramble: {
-    name: 'Bramble Lantern', role: 'Chills them · roots them in place', cost: 80, hue: '#86e3c4',
-    blurb: 'A lantern hung in thorns. The thorns are patient and have very long memories.',
+    name: '가시 랜턴', role: '둔화시킴 · 제자리에 묶음', cost: 80, hue: '#86e3c4',
+    blurb: '가시덤불에 걸린 랜턴. 가시는 참을성이 많고 기억이 아주 깁니다.',
     base: { range: 3.9, slow: 0.30, tick: 2.2, dmg: 7, rootEvery: 3.4, rootTime: 0.55, roots: 1 },
     ups: [
-      { name: 'Thicker Thicket', cost: 70, desc: 'They crawl 12% slower through it.', mod: { slow: 0.12 } },
-      { name: 'Thorns', cost: 110, desc: 'The prickle bites twice as hard.', mod: { tick: 2.2, dmg: 1.8 } },
-      { name: 'Wider Boughs', cost: 150, desc: '+30% reach.', mod: { range: 1.3 } },
-      { name: 'Sleeping Garden', cost: 230, desc: 'Roots hold more of them, and far longer.', mod: { rootTime: 1.7, roots: 2, dmg: 1.4 } },
+      { name: '더 촘촘한 덤불', cost: 70, desc: '12% 더 느리게 기어갑니다.', mod: { slow: 0.12 } },
+      { name: 'Thorns', cost: 110, desc: '가시가 두 배 세게 찌릅니다.', mod: { tick: 2.2, dmg: 1.8 } },
+      { name: '더 넓은 가지', cost: 150, desc: '사거리 +30%.', mod: { range: 1.3 } },
+      { name: '잠든 정원', cost: 230, desc: '뿌리가 더 많이, 훨씬 오래 붙잡습니다.', mod: { rootTime: 1.7, roots: 2, dmg: 1.4 } },
     ],
   },
   prism: {
-    name: 'Prism', role: 'Splitting beam · leaps between them', cost: 105, hue: '#b7a3f2',
+    name: 'Prism', role: '갈라지는 빔 · 사이를 뛰어넘음', cost: 105, hue: '#b7a3f2',
     blurb: 'A shard of cut glass that refuses to keep a secret. Light goes in; several lights come out.',
     base: { range: 4.9, rate: 0.58, dmg: 15, chains: 2, chainRange: 1.9, decay: 0.72 },
     ups: [
-      { name: 'New Facet', cost: 90, desc: 'The beam leaps to one more moth.', mod: { chains: 1 } },
-      { name: 'Deeper Cut', cost: 130, desc: '+45% beam damage.', mod: { dmg: 1.45 } },
-      { name: 'Spectrum', cost: 185, desc: 'Loses less per jump, and reaches further between them.', mod: { decay: 0.12, chainRange: 0.6 } },
+      { name: '새 단면', cost: 90, desc: '빔이 나방 하나 더 건너뜁니다.', mod: { chains: 1 } },
+      { name: '더 깊은 베기', cost: 130, desc: '빔 피해 +45%.', mod: { dmg: 1.45 } },
+      { name: 'Spectrum', cost: 185, desc: '도약마다 덜 약해지고, 사이 거리가 더 멀어집니다.', mod: { decay: 0.12, chainRange: 0.6 } },
       { name: 'Sunbreak', cost: 260, desc: '+20% damage; every fifth beam breaks across everything in range.', mod: { dmg: 1.2, sunbreak: 1 } },
     ],
   },
   bellows: {
-    name: 'Bellows', role: 'Pushes them back · hits the whole ring', cost: 130, hue: '#e58aa7',
-    blurb: 'An old lung of leather and brass that argues with the wind, and usually wins.',
+    name: 'Bellows', role: '밀어냄 · 고리 전체를 타격', cost: 130, hue: '#e58aa7',
+    blurb: '바람과 다투고 대개 이기는, 가죽과 놋쇠로 된 오래된 허파.',
     base: { range: 3.6, rate: 0.55, dmg: 11, knock: 0.9 },
     ups: [
-      { name: 'Stronger Draft', cost: 95, desc: 'Pushes them further back along the path.', mod: { knock: 0.6 } },
-      { name: 'Hot Air', cost: 125, desc: '+60% pulse damage, and it scorches.', mod: { dmg: 1.6, burn: 4 } },
-      { name: 'Even Breath', cost: 165, desc: '+55% cadence.', mod: { rate: 1.55 } },
-      { name: '돌풍', cost: 240, desc: 'The gust stuns them where they stand.', mod: { stun: 0.45, knock: 0.5, dmg: 1.2 } },
+      { name: '더 센 바람', cost: 95, desc: '경로를 따라 더 멀리 밀어냅니다.', mod: { knock: 0.6 } },
+      { name: '뜨거운 공기', cost: 125, desc: '파동 피해 +60%, 그을립니다.', mod: { dmg: 1.6, burn: 4 } },
+      { name: '고른 숨결', cost: 165, desc: '발사 속도 +55%.', mod: { rate: 1.55 } },
+      { name: '돌풍', cost: 240, desc: '돌풍이 그 자리에서 기절시킵니다.', mod: { stun: 0.45, knock: 0.5, dmg: 1.2 } },
     ],
   },
   mirror: {
-    name: 'Watching Mirror', role: 'Long reach · one heavy verdict', cost: 150, hue: '#7fc8d8',
-    blurb: 'A mirror that has decided it is an eye. It takes its time, and then it takes everything.',
+    name: '지켜보는 거울', role: '먼 사거리 · 묵직한 한 번의 판결', cost: 150, hue: '#7fc8d8',
+    blurb: '스스로 눈이라고 결심한 거울. 한참 뜸을 들이다 모든 것을 가져갑니다.',
     base: { range: 6.4, rate: 0.36, dmg: 58, shots: 1 },
     ups: [
       { name: 'Focus', cost: 120, desc: '피해 +35%.', mod: { dmg: 1.35 } },
-      { name: 'Long Sight', cost: 150, desc: '+35% reach.', mod: { range: 1.35 } },
-      { name: 'Twin Faces', cost: 210, desc: 'Two verdicts at once.', mod: { shots: 1 } },
-      { name: 'The Verdict', cost: 300, desc: 'Pierces; +60% damage against the strongest in reach.', mod: { pierce: 1, dmg: 1.5, exec: 1 } },
+      { name: '먼 시야', cost: 150, desc: '사거리 +35%.', mod: { range: 1.35 } },
+      { name: '쌍둥이 얼굴', cost: 210, desc: '판결이 동시에 두 번.', mod: { shots: 1 } },
+      { name: '판결', cost: 300, desc: 'Pierces; +60% damage against the strongest in reach.', mod: { pierce: 1, dmg: 1.5, exec: 1 } },
     ],
   },
 };
@@ -408,22 +408,22 @@ const TOWER_ORDER = ['candle', 'bramble', 'prism', 'bellows', 'mirror'];
 
 // ── favors (one-shot kindnesses left on the step between tides) ──
 const FAVOR_POOL = [
-  { id: 'wick',   name: 'A Fresh Wick',  desc: 'The lamp takes one more hit tonight.', cost: 55, apply: (G) => { G.light += 1; } },
-  { id: 'tallow', name: 'Extra Tallow',  desc: 'Someone left wax on the step. Take it.', cost: 30, apply: (G) => { G.wax += 65; } },
-  { id: 'steady', name: 'Steady Hand',   desc: 'Every light burns 10% brighter, for good.', cost: 85, apply: (G) => { G.perma.dmg += 0.10; } },
-  { id: 'polish', name: 'Glass Polish',  desc: 'Every pane is clearer: +8% reach, for good.', cost: 75, apply: (G) => { G.perma.range += 0.08; } },
-  { id: 'hush',   name: 'Hush the Draft', desc: 'Next tide, the moths come 10% slower.', cost: 60, apply: (G) => { G.perma.nextSlow *= 0.9; } },
-  { id: 'sweet',  name: 'Sweet Smoke',  desc: 'Next tide, they arrive 15% more fragile.', cost: 70, apply: (G) => { G.perma.nextHp *= 0.85; } },
-  { id: 'quick',  name: 'Quick Hands',   desc: 'All lights reload 8% faster, for good.', cost: 90, apply: (G) => { G.perma.rate += 0.08; } },
-  { id: 'thrift', name: 'Thrift',        desc: 'The ledger balances: +1 wax for every moth ever lit.', cost: 45, apply: (G) => { G.perma.killBonus += 1; } },
+  { id: 'wick',   name: '새 심지',  desc: '오늘 밤 램프가 한 번 더 버팁니다.', cost: 55, apply: (G) => { G.light += 1; } },
+  { id: 'tallow', name: '추가 수지',  desc: '누군가 계단에 밀랍을 두고 갔습니다. 가져가세요.', cost: 30, apply: (G) => { G.wax += 65; } },
+  { id: 'steady', name: '안정된 손',   desc: '모든 등불이 영구히 10% 더 밝게 탑니다.', cost: 85, apply: (G) => { G.perma.dmg += 0.10; } },
+  { id: 'polish', name: '유리 닦기',  desc: '모든 유리판이 맑아집니다: 영구 사거리 +8%.', cost: 75, apply: (G) => { G.perma.range += 0.08; } },
+  { id: 'hush',   name: '바람 잠재우기', desc: '다음 밀물에 나방이 10% 느리게 옵니다.', cost: 60, apply: (G) => { G.perma.nextSlow *= 0.9; } },
+  { id: 'sweet',  name: '달콤한 연기',  desc: '다음 밀물에 15% 더 약해져서 도착합니다.', cost: 70, apply: (G) => { G.perma.nextHp *= 0.85; } },
+  { id: 'quick',  name: '빠른 손',   desc: '모든 등불이 영구히 8% 빠르게 재장전합니다.', cost: 90, apply: (G) => { G.perma.rate += 0.08; } },
+  { id: 'thrift', name: 'Thrift',        desc: '장부가 맞춰집니다: 불붙인 나방마다 밀랍 +1.', cost: 45, apply: (G) => { G.perma.killBonus += 1; } },
 ];
 
 // ── the tides ────────────────────────────────────────────────────
 const WAVE_NAMES = [
-  'First Draught', 'The Waxing', 'Saltwind', 'Ashes in the Rye', 'The Long Kitchen', 'Glass Hour',
-  'The Hungry Door', 'Regent of Small Things', 'Paper Tides', 'Smoke Ladder', 'The Quiet Choir', 'Moth Feast',
-  'Candlemas', 'The Hollow Census', 'Wickfall', 'Regent of Wide Wings', 'Salt and Honey', 'The Late Lamps',
-  'Thorn Procession', 'Ember Court', 'The Thinning', 'Wax and Bone', 'Last Draught', 'The Final Regent',
+  '첫 모금', '차오름', 'Saltwind', '호밀 속의 재', '긴 부엌', '유리 시간',
+  '굶주린 문', '작은 것들의 섭정', '종이 밀물', '연기 사다리', '고요한 합창', '나방 잔치',
+  'Candlemas', '텅 빈 인구조사', 'Wickfall', '넓은 날개의 섭정', '소금과 꿀', '늦은 램프들',
+  '가시 행렬', '불씨 궁정', '솎아내기', '밀랍과 뼈', '마지막 모금', '최후의 섭정',
 ];
 
 function buildWaves() {
@@ -690,7 +690,7 @@ function startWave() {
   G.phase = 'wave';
   G.waveIndex++;
   sfx('horn');
-  banner('Tide ' + wv.n + ' — ' + wv.name, wv.n === G.waves.length ? 'The last of them.' : 'They come from the salt door.');
+  banner('Tide ' + wv.n + ' — ' + wv.name, wv.n === G.waves.length ? '그들 중 마지막.' : '소금 문에서 옵니다.');
   syncHud(); renderPanel();
 }
 
@@ -1577,9 +1577,9 @@ const $ = (id) => document.getElementById(id);
 const el = {};
 
 const LORE_INTRO = [
-  ['The Hollow', 'Vesper Hollow is a town that keeps one lamp. Not for light — for company. Every night the moths come in from the salt flats, and every night the Keeper decides which of them get to be near the flame.'],
-  ['You are the Keeper', 'You inherit a glasshouse roof, a shelf of five lights, and a ledger that counts one thing: how long the lamp stays lit. Tonight the tide comes in twenty-four parts.'],
-  ['What you do', 'Set lights on the dark panes. Between tides, buy from the shelf and deepen what you own. When the wax runs out, so do you. Every night the roof is laid differently.'],
+  ['텅 빈 마을', 'Vesper Hollow is a town that keeps one lamp. Not for light — for company. Every night the moths come in from the salt flats, and every night the Keeper decides which of them get to be near the flame.'],
+  ['당신은 지킴이입니다', 'You inherit a glasshouse roof, a shelf of five lights, and a ledger that counts one thing: how long the lamp stays lit. Tonight the tide comes in twenty-four parts.'],
+  ['할 일', 'Set lights on the dark panes. Between tides, buy from the shelf and deepen what you own. When the wax runs out, so do you. Every night the roof is laid differently.'],
 ];
 
 function bindEls() {
@@ -1627,7 +1627,7 @@ function renderInspect() {
   const tw = G.sel.tower;
   if (!tw) {
     el.inspect.hidden = true; el.shop.style.display = '';
-    el.panelTitle.textContent = 'The Glasshouse'; el.panelX.hidden = true;
+    el.panelTitle.textContent = '온실'; el.panelX.hidden = true;
     return;
   }
   const T = TOWER_TYPES[tw.type];

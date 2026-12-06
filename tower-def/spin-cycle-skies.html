@@ -2412,10 +2412,10 @@
         ctx.fillStyle = "#25223b";
         ctx.font = "950 22px ui-rounded, system-ui";
         ctx.textAlign = "center";
-        ctx.fillText("Tap a tower card, then place it beside the track", 500, 68);
+        ctx.fillText("타워 카드를 누른 뒤 트랙 옆에 놓으세요", 500, 68);
         ctx.fillStyle = "#6d6785";
         ctx.font = "800 14px ui-rounded, system-ui";
-        ctx.fillText("Every new run generates a fresh stitched route", 500, 92);
+        ctx.fillText("매 판 새로 꿰맨 경로가 생성됩니다", 500, 92);
         ctx.restore();
       }
       if (state.paused) {
@@ -2461,7 +2461,7 @@
       if (state.selectedBuild) {
         placeTower(pos.x, pos.y);
       } else {
-        showToast("Choose a tower card or tap an existing tower.");
+        showToast("타워 카드를 고르거나 설치된 타워를 누르세요.");
       }
     });
 
