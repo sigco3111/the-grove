@@ -105,12 +105,12 @@ const TOWER_TYPES = {
   },
   prism: {
     name:'정전기 왜가리',cost:135,color:'#f4db85',role:'연쇄 / 젖은 대상 선호',
-    description:'A brass bird patiently gathers lightning. Its arcs hit harder on wet enemies.',
+    description:'놋쇠 새가 참을성 있게 번개를 모읍니다. 젖은 적에게 아크가 더 세게 꽂힙니다.',
     upgrades:[
-      {name:'Copper Plumage',cost:85,description:'Lightning jumps to three enemies.'},
-      {name:'Storm in the Throat',cost:125,description:'Four links and stronger wet-target damage.'},
-      {name:'A Flock of One',cost:185,description:'Five linked strikes, faster and farther.'},
-      {name:'The Heron Remembers',cost:260,description:'Six arcs. Double damage against wet enemies.'}
+      {name:'구리 깃털',cost:85,description:'번개가 적 세 명에게 건너뜁니다.'},
+      {name:'목구멍 속 폭풍',cost:125,description:'연결 4개, 젖은 대상에 대한 피해 증가.'},
+      {name:'한 마리의 무리',cost:185,description:'연결 번개 5회, 더 빠르고 더 멀리.'},
+      {name:'왜가리는 기억한다',cost:260,description:'아크 6회. 젖은 적에게 2배 피해.'}
     ],
     levels:[
       {damage:16,rate:.9,range:122,chain:2,chainRange:90,wetMult:1.55},
@@ -121,13 +121,13 @@ const TOWER_TYPES = {
     ]
   },
   barometer: {
-    name:'Moon Sieve',cost:160,color:'#efad92',role:'Long range / ignores armor',
-    description:'Sifts moonlight into a single heavy drop. Always seeks the strongest foe.',
+    name:'달 체',cost:160,color:'#efad92',role:'장거리 / 방어구 무시',
+    description:'달빛을 걸러 무거운 물방울 하나로 만듭니다. 언제나 가장 강한 적을 노립니다.',
     upgrades:[
-      {name:'Fine Moonmesh',cost:100,description:'Heavier drops and a longer sightline.'},
-      {name:'Low Tide in the Sky',cost:145,description:'Pressure strikes deal 20% more damage to bosses.'},
-      {name:'A Drop of Gravity',cost:215,description:'Greatly increased impact and reach.'},
-      {name:'The Ocean Above',cost:295,description:'Devastating drops; 40% bonus damage to bosses.'}
+      {name:'고운 달그물',cost:100,description:'더 무거운 물방울과 더 긴 시선.'},
+      {name:'하늘의 썰물',cost:145,description:'압력 타격이 보스에게 20% 더 큰 피해를 줍니다.'},
+      {name:'중력 한 방울',cost:215,description:'충격과 사거리가 크게 증가.'},
+      {name:'위에 있는 바다',cost:295,description:'Devastating drops; 40% bonus damage to bosses.'}
     ],
     levels:[
       {damage:50,rate:.42,range:195,armorPierce:1,bossMult:1},
@@ -140,18 +140,18 @@ const TOWER_TYPES = {
 };
 
 const ENEMY_TYPES = {
-  dust:{name:'Dustling',color:'#ddc398',hp:36,speed:78,armor:0,reward:5,leak:1,description:'A small thirst with many small feet.'},
-  skater:{name:'Glass Skater',color:'#a6d6d4',hp:31,speed:129,armor:0,reward:6,leak:1,description:'Fragile and very fast. The loom catches its stride.'},
-  salt:{name:'Saltback',color:'#f0e4ca',hp:120,speed:48,armor:6,reward:9,leak:2,description:'Slow mineral armor. Rain softens its shell.'},
-  jar:{name:'Thirst Jar',color:'#d79772',hp:148,speed:59,armor:3,reward:10,leak:2,split:2,description:'Breaks into two unrewarded Dustlings when defeated.'},
-  moth:{name:'Cinder Moth',color:'#d4a3d2',hp:78,speed:96,armor:0,reward:8,leak:1,regen:3.8,description:'Heals itself in dry air. Getting wet stops regeneration.'},
-  mirage:{name:'Mirage Stilt',color:'#afa9e5',hp:128,speed:72,armor:2,reward:10,leak:2,sprint:1.8,description:'Sprints in shimmering bursts. Rain interrupts the mirage.'},
-  boss:{name:'Noon Bell',color:'#e7ac63',hp:800,speed:34,armor:8,reward:60,leak:5,boss:true,description:'A walking monument to endless summer. Moonlight ignores its armor.'}
+  dust:{name:'Dustling',color:'#ddc398',hp:36,speed:78,armor:0,reward:5,leak:1,description:'작은 발이 많은 작은 갈증.'},
+  skater:{name:'유리 스케이터',color:'#a6d6d4',hp:31,speed:129,armor:0,reward:6,leak:1,description:'연약하고 매우 빠릅니다. 베틀이 그 걸음을 붙잡습니다.'},
+  salt:{name:'Saltback',color:'#f0e4ca',hp:120,speed:48,armor:6,reward:9,leak:2,description:'느린 광물 방어구. 비가 껍질을 무르게 합니다.'},
+  jar:{name:'갈증 항아리',color:'#d79772',hp:148,speed:59,armor:3,reward:10,leak:2,split:2,description:'처치되면 보상 없는 먼지 요정 둘로 깨집니다.'},
+  moth:{name:'잿불 나방',color:'#d4a3d2',hp:78,speed:96,armor:0,reward:8,leak:1,regen:3.8,description:'건조한 공기에서 스스로 회복합니다. 젖으면 재생이 멈춥니다.'},
+  mirage:{name:'신기루 죽마',color:'#afa9e5',hp:128,speed:72,armor:2,reward:10,leak:2,sprint:1.8,description:'아른거리는 폭발로 질주합니다. 비가 신기루를 끊습니다.'},
+  boss:{name:'정오의 종',color:'#e7ac63',hp:800,speed:34,armor:8,reward:60,leak:5,boss:true,description:'끝없는 여름을 향해 걷는 기념비. 달빛은 방어구를 무시합니다.'}
 };
 
 const WAVES = (() => {
-  const names = ['유리 위의 먼지','The Hurried Thirst','Salt Footsteps','A Jar With No Bottom','Things That Find the Light','The First Empty Bell','The Unremembered Garden','Footprints Between Flowers','Orchard of Empty Cups','Wings in the Seed Vault','Everyone Is Thirsty','A Bell for the Last Orchard','The Sun’s Long Shadow','Salt in the Clockwork','An Inventory of Absence','The Horizon Runs Away','Everything the Summer Kept','Noon Without End','A Change in the Pressure','The Glass Begins to Sing','Thirst Remembers Its Name','All the Roads to Water','One Drop From Morning','The Last Noon'];
-  const lore = ['The first dust remembers the shape of rain.','It is easier to run than to remember the sea.','Summer has left footprints in salt.','Some vessels can never be filled.','Even a cinder knows to follow a light.','One bell tolls. Vesper takes another step.','A garden does not vanish all at once.','The paths remain after the flowers leave.','Every cup was made for something worth keeping.','There are seeds that have never seen a cloud.','Thirst has learned to walk together.','The orchard is gone. Its rain is still here.','At noon, the shadow finally reaches us.','Someone once measured time by the tides.','The Bureau has counted everything except hope.','The horizon is only a place that keeps moving.','Summer returns what it could not swallow.','Three bells. Still, the little ocean answers.','A needle trembles. Something in the air has changed.','Listen. That is the glass remembering a wave.','It was never only water they were looking for.','Every dry road leads to this small sea.','One drop is enough to begin a weather system.','The last noon meets the first possibility of morning.'];
+  const names = ['유리 위의 먼지','서두르는 갈증','소금 발자국','바닥 없는 항아리','빛을 찾아내는 것들','첫 번째 빈 종','기억되지 않는 정원','꽃 사이의 발자국','빈 잔의 과수원','씨앗 저장고의 날개','모두가 목마르다','마지막 과수원을 위한 종','태양의 긴 그림자','태엽 속의 소금','부재의 목록','도망치는 지평선','여름이 간직한 모든 것','끝없는 정오','기압의 변화','유리가 노래하기 시작한다','갈증이 제 이름을 기억한다','물로 가는 모든 길','아침까지 한 방울','마지막 정오'];
+  const lore = ['첫 먼지는 비의 모양을 기억한다.','바다를 기억하는 것보다 달리는 편이 쉽다.','여름은 소금 속에 발자국을 남겼다.','어떤 그릇은 결코 채워질 수 없다.','잿불조차 빛을 따라갈 줄 안다.','종이 한 번 울린다. 베스퍼가 한 걸음 더 나아간다.','정원은 한꺼번에 사라지지 않는다.','꽃이 떠난 뒤에도 길은 남는다.','모든 잔은 간직할 가치가 있는 무언가를 위해 만들어졌다.','구름을 한 번도 본 적 없는 씨앗이 있다.','갈증은 함께 걷는 법을 배웠다.','과수원은 사라졌다. 그 비는 아직 여기 있다.','정오에, 그림자가 마침내 우리에게 닿는다.','누군가는 한때 밀물과 썰물로 시간을 쟀다.','관리국은 희망만 빼고 모든 것을 세었다.','지평선은 계속 움직이는 자리일 뿐이다.','여름은 삼키지 못한 것을 돌려준다.','종이 세 번. 그래도 작은 바다는 대답한다.','바늘이 떨린다. 공기 속의 무언가가 달라졌다.','들어 보라. 유리가 파도를 기억하는 소리다.','그들이 찾던 것은 결코 물만이 아니었다.','모든 마른 길은 이 작은 바다로 이어진다.','한 방울이면 기상 체계를 시작하기에 충분하다.','마지막 정오가 아침의 첫 가능성과 만난다.'];
   const G=(type,count,gap=1,delay=0)=>({type,count,gap,delay});
   const sets = [
     [G('dust',10,1.05)],
@@ -195,7 +195,7 @@ class RainGame {
     this.phase='build'; this.wave=0; this.money=320; this.lives=20;
     this.towers=[];this.enemies=[];this.effects=[];this.kills=0;
     this.rainReady=false;this.waveReward=0;this.totalEarned=320;
-    this.spawnRemaining=0;this.lastEvent='The Heartsea is safe. Build the first instruments.';
+    this.spawnRemaining=0;this.lastEvent='하트시는 안전합니다. 첫 도구를 만드세요.';
     this._nextTower=1;this._nextEnemy=1;this._spawnQueue=[];this._waveTime=0;this._spawnCursor=0;
     this._makeMap();return {ok:true};
   }
@@ -272,35 +272,35 @@ class RainGame {
   }
 
   build(type,spotId){
-    if(this.phase!=='build')return{ok:false,reason:'Build between waves.'};
-    const def=TOWER_TYPES[type];if(!def)return{ok:false,reason:'Unknown instrument.'};
-    const spot=this.spots.find(s=>s.id===String(spotId));if(!spot)return{ok:false,reason:'Choose a building pad.'};
-    if(this.towers.some(t=>t.spotId===spot.id))return{ok:false,reason:'That pad already has an instrument.'};
-    if(this.money<def.cost)return{ok:false,reason:'Not enough condensate.'};
+    if(this.phase!=='build')return{ok:false,reason:'웨이브 사이에 건설하세요.'};
+    const def=TOWER_TYPES[type];if(!def)return{ok:false,reason:'알 수 없는 도구.'};
+    const spot=this.spots.find(s=>s.id===String(spotId));if(!spot)return{ok:false,reason:'건설 부지를 고르세요.'};
+    if(this.towers.some(t=>t.spotId===spot.id))return{ok:false,reason:'그 부지에는 이미 도구가 있습니다.'};
+    if(this.money<def.cost)return{ok:false,reason:'응축수가 부족합니다.'};
     const tower={id:this._nextTower++,type,level:0,spotId:spot.id,x:spot.x,y:spot.y,cooldown:0,spent:def.cost,kills:0};
     this.money-=def.cost;this.towers.push(tower);this.lastEvent=`${def.name} is listening for weather.`;
     return{ok:true,tower};
   }
 
   upgrade(towerId){
-    if(this.phase!=='build')return{ok:false,reason:'Upgrade between waves.'};
-    const tower=this.towers.find(t=>t.id===towerId);if(!tower)return{ok:false,reason:'Select an instrument.'};
-    const upgrade=TOWER_TYPES[tower.type].upgrades[tower.level];if(!upgrade)return{ok:false,reason:'This instrument is fully restored.'};
-    if(this.money<upgrade.cost)return{ok:false,reason:'Not enough condensate.'};
+    if(this.phase!=='build')return{ok:false,reason:'웨이브 사이에 업그레이드하세요.'};
+    const tower=this.towers.find(t=>t.id===towerId);if(!tower)return{ok:false,reason:'도구를 선택하세요.'};
+    const upgrade=TOWER_TYPES[tower.type].upgrades[tower.level];if(!upgrade)return{ok:false,reason:'이 도구는 완전히 복원되었습니다.'};
+    if(this.money<upgrade.cost)return{ok:false,reason:'응축수가 부족합니다.'};
     this.money-=upgrade.cost;tower.spent+=upgrade.cost;tower.level++;this.lastEvent=upgrade.name+' restored.';
     return{ok:true,tower};
   }
 
   sell(towerId){
-    if(this.phase!=='build')return{ok:false,reason:'Reclaim instruments between waves.'};
-    const tower=this.towers.find(t=>t.id===towerId);if(!tower)return{ok:false,reason:'Select an instrument.'};
+    if(this.phase!=='build')return{ok:false,reason:'웨이브 사이에 도구를 회수하세요.'};
+    const tower=this.towers.find(t=>t.id===towerId);if(!tower)return{ok:false,reason:'도구를 선택하세요.'};
     const refund=Math.floor(tower.spent*.7);this.money+=refund;this.towers=this.towers.filter(t=>t!==tower);
     this.lastEvent=`${refund} condensate reclaimed.`;return{ok:true,refund};
   }
 
   startWave(){
-    if(this.phase!=='build')return{ok:false,reason:'Finish this wave first.'};
-    if(this.wave>=WAVES.length)return{ok:false,reason:'The expedition is complete.'};
+    if(this.phase!=='build')return{ok:false,reason:'먼저 이 웨이브를 끝내세요.'};
+    if(this.wave>=WAVES.length)return{ok:false,reason:'탐험이 완료되었습니다.'};
     this.wave++;this.phase='wave';this._waveTime=0;this._spawnCursor=0;this._spawnQueue=[];
     this.waveReward=WAVES[this.wave-1].reward;this.rainReady=true;
     let at=.4;
@@ -370,11 +370,11 @@ class RainGame {
   }
 
   useRain(){
-    if(this.phase!=='wave')return{ok:false,reason:'Save the emergency rain for a wave.'};
-    if(!this.rainReady)return{ok:false,reason:'Emergency rain recharges next wave.'};
+    if(this.phase!=='wave')return{ok:false,reason:'비상 비는 웨이브를 위해 아껴 두세요.'};
+    if(!this.rainReady)return{ok:false,reason:'비상 비는 다음 웨이브에 충전됩니다.'};
     this.rainReady=false;
     for(const e of this.enemies.slice()){if(!e.dead){e.wet=Math.max(e.wet,5);e.slow=Math.max(e.slow,.4);e.slowTime=Math.max(e.slowTime,3.5);this._damage(e,16+this.wave*2.6,null,1);}}
-    this._effect('rain',480,290,'#a6e5ed',{radius:560});this.lastEvent='A little ocean becomes a little rain.';
+    this._effect('rain',480,290,'#a6e5ed',{radius:560});this.lastEvent='작은 바다가 작은 비가 됩니다.';
     return{ok:true};
   }
 
@@ -401,7 +401,7 @@ class RainGame {
       e.distance+=e.speed*(1-e.slow)*(e.sprinting?def.sprint:1)*dt;
       if(e.distance>=this.pathLength){
         e.dead=true;e.leaked=true;this.lives=Math.max(0,this.lives-e.leak);this.lastEvent=`${def.name} reached the Heartsea.`;
-        if(this.lives===0){this.phase='lost';this.rainReady=false;this.lastEvent='The Heartsea has fallen silent. A new route is still possible.';this.enemies=this.enemies.filter(n=>!n.dead);return;}
+        if(this.lives===0){this.phase='lost';this.rainReady=false;this.lastEvent='하트시가 침묵에 빠졌습니다. 그래도 새로운 경로는 아직 가능합니다.';this.enemies=this.enemies.filter(n=>!n.dead);return;}
       }else Object.assign(e,this.pointAt(e.distance));
     }
     for(const tower of this.towers){
@@ -411,7 +411,7 @@ class RainGame {
     this.enemies=this.enemies.filter(e=>!e.dead);
     if(this.spawnRemaining===0&&this.enemies.length===0){
       this.money+=this.waveReward;this.totalEarned+=this.waveReward;this.rainReady=false;
-      if(this.wave===WAVES.length){this.phase='won';this.lastEvent='Somewhere beyond the glass, the first rain begins.';}
+      if(this.wave===WAVES.length){this.phase='won';this.lastEvent='유리 너머 어딘가에서 첫 비가 시작됩니다.';}
       else{this.phase='build';this.lastEvent=`Wave ${this.wave} sheltered. +${this.waveReward} condensate. Restore your instruments.`;}
     }
   }
@@ -456,8 +456,8 @@ const RainkeeperArt = (() => {
     for(let i=0;i<2350;i++){c.globalAlpha=.025+rand()*.055;c.fillStyle=i%4?'#d7e8b6':'#010f15';const s=rand()*1.35+.35;c.fillRect(rand()*W,rand()*H,s,s);}c.globalAlpha=1;
     c.strokeStyle='rgba(151,181,130,.18)';c.lineWidth=.6;c.strokeRect(15.5,15.5,W-31,H-31);
     for(let x=34;x<W-25;x+=26){line(c,x,15,x,19,'#4d7661',.6);line(c,x,H-15,x,H-19,'#4d7661',.6);}for(let y=34;y<H-25;y+=26){line(c,15,y,19,y,'#4d7661',.6);line(c,W-15,y,W-19,y,'#4d7661',.6);}
-    label(c,'VESPER’S MIGRATION',34,22,9,'#c2cda8','Georgia');label(c,'AN ATLAS OF THE LAST OCEAN',34,32,7,'#94af95');
-    c.textAlign='right';label(c,'THE GLASS ESTUARY',925,32,8,'#b2c2a0');c.textAlign='left';
+    label(c,'베스퍼의 이주',34,22,9,'#c2cda8','Georgia');label(c,'마지막 바다의 지도책',34,32,7,'#94af95');
+    c.textAlign='right';label(c,'유리 하구',925,32,8,'#b2c2a0');c.textAlign='left';
     line(c,35,37,192,37,'rgba(120,157,127,.32)',.65);line(c,818,42,925,42,'rgba(120,157,127,.25)',.65);
     // Constellation of lost lakes.
     const stars=[[700,30],[723,42],[745,26],[760,35],[785,24]];for(let i=1;i<stars.length;i++)line(c,...stars[i-1],...stars[i],'#446c60',.6);stars.forEach((p,i)=>ellipse(c,...p,i===2?1.7:1, i===2?1.7:1,'#a3b08b'));
@@ -474,8 +474,8 @@ const RainkeeperArt = (() => {
       else if(i%3===1){ellipse(c,x,y,1+rand()*2.7,.7+rand()*1.5,'#557a64');ellipse(c,x+4,y-3,1,.6,'#a2a774');}
       else{c.save();c.translate(x,y);c.rotate(rand()*3);for(let j=0;j<3;j++){ellipse(c,j*3,0,1.2,3.5,'#627b58');}c.restore();}
     }
-    label(c,'≈  ONE THIMBLE : ONE SEA',33,544,7,'#668c79');label(c,'FIELD NOTES / KEEP SOMETHING ALIVE',33,555,7,'#668c79');
-    c.textAlign='right';label(c,'All water remembers.',925,546,11,'#a4b691','Georgia');c.textAlign='left';
+    label(c,'≈  ONE THIMBLE : ONE SEA',33,544,7,'#668c79');label(c,'현장 노트 / 무언가를 살려 두세요',33,555,7,'#668c79');
+    c.textAlign='right';label(c,'모든 물은 기억한다.',925,546,11,'#a4b691','Georgia');c.textAlign='left';
     return canvas;
   }
   function drawTrack(c,g,time,reduced){
@@ -498,7 +498,7 @@ const RainkeeperArt = (() => {
     c.restore();
     // A miniature tide gate marks the start, without obscuring the route.
     const a=points[0];c.save();c.translate(a.x,a.y);ellipse(c,0,0,16,11,'#274840','#9e9d67',1.5);ellipse(c,0,0,10,6,'#0a282a','#6f8769',1);poly(c,[[-14,-9],[-20,-31],[19,-31],[13,-9]],'#254e47','#b4ac70',1.2);ellipse(c,0,-31,20,6,'#0b2d30','#bcba80',1.2);ellipse(c,0,-31,14,3,'#406f60');line(c,-12,-25,-9,-13,'#6a8d71',.8);line(c,12,-25,9,-13,'#6a8d71',.8);c.restore();
-    label(c,'THE DRY',a.x+26,a.y-28,8,'#b6bd91');label(c,'INGRESS',a.x+26,a.y-17,6.5,'#779785');
+    label(c,'메마름',a.x+26,a.y-28,8,'#b6bd91');label(c,'INGRESS',a.x+26,a.y-17,6.5,'#779785');
   }
   function snail(c,t,reduced){
     c.save();
@@ -538,7 +538,7 @@ const RainkeeperArt = (() => {
     c.save();c.translate(sx,sy);c.rotate(-.22);ellipse(c,0,0,rx,ry,null,'#d0d3a1',1.4);ellipse(c,0,0,rx-3,ry-3,null,'rgba(138,194,164,.5)',.6);c.restore();
     // Field-tag and a delicate identifying leader.
     line(c,859,484,850,497,'#668e78',.7);line(c,850,497,811,497,'#668e78',.7);
-    label(c,'VESPER',808,511,11,'#d8d7a9','Georgia');label(c,'a sea, still walking',808,523,7.5,'#87ac95','Georgia');c.restore();
+    label(c,'VESPER',808,511,11,'#d8d7a9','Georgia');label(c,'여전히 걷는 바다',808,523,7.5,'#87ac95','Georgia');c.restore();
   }
   function base(c,x,y,col,level){
     ellipse(c,x,y+10,21,10,'rgba(0,20,22,.46)');ellipse(c,x,y+6,18,9,'#213f37','#86916b',1);ellipse(c,x,y+4,16,7,'#315349','#adab72',.8);ellipse(c,x,y+3,10,4,'#193d3a','#5d8370',.7);
@@ -679,13 +679,13 @@ let sound = false, audioContext, toastTimer, lastFrame = 0, lastUI = 0, visualTi
 let shopKey = '', inspectorKey = '', docksKey = '', lastLives = game.lives, best = 0;
 try {best=Number(localStorage.getItem('rainkeeper.best'))||0;}catch{}
 const ACTS = [
- {name:'Borrowed Water',watch:'첫 번째 당직',text:'Vesper is sleeping. Her shell catches the first silver threads of condensation. Even an ocean begins again one drop at a time.'},
- {name:'The Unremembered Garden',watch:'THE ORCHARD WATCH',text:'Beyond the glass, an orchard still holds its branches as if expecting fruit. Someone in the Bureau opens a drawer marked SEEDS.'},
- {name:'The Sun’s Long Shadow',watch:'THE LONG NOON',text:'The barometer is falling, but there are no clouds. Beneath your feet, the Heartsea has begun to move toward the light.'},
- {name:'Weather, At Last',watch:'THE LAST WATCH',text:'A bead of water gathers outside the shell. Not a leak. Not a mistake. The ocean is trying to become rain again.'}
+ {name:'빌린 물',watch:'첫 번째 당직',text:'베스퍼는 잠들어 있습니다. 그녀의 껍데기가 응결의 첫 은빛 실을 붙잡습니다. 바다조차 한 방울씩 다시 시작합니다.'},
+ {name:'기억되지 않는 정원',watch:'과수원 당직',text:'유리 너머에서 과수원은 아직도 열매를 기다리듯 가지를 들고 있습니다. 관리국의 누군가가 \'씨앗\'이라 적힌 서랍을 엽니다.'},
+ {name:'태양의 긴 그림자',watch:'긴 정오',text:'기압계는 떨어지는데 구름은 없습니다. 발밑에서 하트시가 빛을 향해 움직이기 시작했습니다.'},
+ {name:'마침내, 날씨',watch:'마지막 당직',text:'껍데기 밖에 물방울이 맺힙니다. 누수도, 실수도 아닙니다. 바다가 다시 비가 되려 합니다.'}
 ];
-const FRAGMENTS=['A teaspoon is an official unit of hope.','The ocean is small. It has not forgotten how to be deep.','Station rule 01: no drop is expendable.','Vesper’s name means evening. Someone was planning ahead.','All brass instruments are polished with reclaimed moonlight.','The seed drawer has no lock.','Report actual thunder immediately.','Weather is what happens when water refuses to stay put.'];
-const roleText={needle:'Rapid hail · single target',kettle:'Rain splash · applies wet',bell:'Dew field · slows crowds',prism:'Lightning · loves wet targets',barometer:'Moonlight · pierces armor'};
+const FRAGMENTS=['찻숟가락 하나는 공식적인 희망의 단위다.','바다는 작다. 그래도 깊어지는 법을 잊지 않았다.','관리소 규칙 01: 버려도 되는 물방울은 없다.','베스퍼라는 이름은 저녁이라는 뜻이다. 누군가 앞일을 계획했다.','모든 놋쇠 도구는 되찾은 달빛으로 닦는다.','씨앗 서랍에는 자물쇠가 없다.','실제 천둥은 즉시 보고하라.','날씨란 물이 가만히 있기를 거부할 때 생기는 일이다.'];
+const roleText={needle:'빠른 우박 · 단일 대상',kettle:'빗물 튀김 · 젖음 부여',bell:'이슬 들판 · 무리 둔화',prism:'번개 · 젖은 대상 선호',barometer:'달빛 · 방어구 관통'};
 const glyphs={dust:'✹',skater:'◇',salt:'⬡',jar:'◡',moth:'⋈',mirage:'⌁',boss:'◉'};
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function icon(type){
@@ -707,9 +707,9 @@ function tone(kind='build'){
 function updateSound(){$('soundBtn').setAttribute('aria-pressed',String(sound));$('soundBtn').setAttribute('aria-label',sound?'소리 끄기':'소리 켜기');$('soundText').textContent=sound?'On':'꺼짐'}
 function clearSelection(){selected=null;buildType=null;hoverSpot=null;invalidate();renderUI()}
 function invalidate(){shopKey='';inspectorKey='';docksKey=''}
-function mutate(result,success){if(!result?.ok){announce(result?.reason||'That action is not available right now.');return false}if(success)announce(success);tone();invalidate();renderUI();return true}
+function mutate(result,success){if(!result?.ok){announce(result?.reason||'지금은 사용할 수 없는 동작입니다.');return false}if(success)announce(success);tone();invalidate();renderUI();return true}
 function chooseInstrument(type){
- if(game.phase!=='build'){announce('The workshop reopens between weather fronts.');return}
+ if(game.phase!=='build'){announce('공방은 기상 전선 사이에 다시 열립니다.');return}
  selected=null;buildType=buildType===type?null:type;hoverSpot=null;invalidate();renderUI();
  if(buildType&&innerWidth<851){$('mapViewport').scrollIntoView({behavior:reducedMotion?'instant':'smooth',block:'center'});announce(TOWER_TYPES[buildType].name+' selected. Tap a brass dock. Use + to zoom, or choose a dock by number.')}
 }
@@ -717,7 +717,7 @@ function dockClick(id){
  const tower=game.towers.find(t=>t.spotId===id);
  if(tower){selected=tower.id;buildType=null;hoverSpot=null;invalidate();renderUI();return}
  if(buildType){const type=buildType;if(mutate(game.build(type,id),TOWER_TYPES[type].name+' stationed.')){selected=game.towers.find(t=>t.spotId===id)?.id??null;buildType=null;invalidate();renderUI()}}
- else if(game.phase==='build'){announce('Choose one of the five instruments, then place it here.');$('shop').querySelector('button')?.focus({preventScroll:true})}
+ else if(game.phase==='build'){announce('다섯 도구 중 하나를 고른 뒤 여기에 배치하세요.');$('shop').querySelector('button')?.focus({preventScroll:true})}
 }
 function renderShop(){
  const key=[game.phase,buildType,Math.floor(game.money)].join('|');if(key===shopKey)return;shopKey=key;
@@ -730,7 +730,7 @@ function renderDocks(){
   $('docks').dataset.seed=String(game.seed);$('docks').replaceChildren();
   for(const spot of game.spots){const b=document.createElement('button');b.className='dock';b.dataset.spot=String(spot.id);b.style.left=spot.x/960*100+'%';b.style.top=spot.y/580*100+'%';b.textContent=String(spot.id).padStart(2,'0');b.addEventListener('click',()=>dockClick(spot.id));b.addEventListener('pointerenter',()=>{hoverSpot=spot.id});b.addEventListener('pointerleave',()=>{hoverSpot=null});b.addEventListener('focus',()=>{hoverSpot=spot.id});b.addEventListener('blur',()=>{hoverSpot=null});$('docks').append(b)}
  }
- $('docks').querySelectorAll('button').forEach(b=>{const tower=game.towers.find(t=>String(t.spotId)===b.dataset.spot);b.classList.toggle('occupied',!!tower);b.classList.toggle('ready',!!buildType&&!tower&&game.phase==='build');b.classList.toggle('selected',!!tower&&tower.id===selected);b.setAttribute('aria-label','Dock '+b.dataset.spot+(tower?': '+TOWER_TYPES[tower.type].name+', refit '+tower.level+' of 4. Inspect instrument.':': empty. '+(buildType?'Place '+TOWER_TYPES[buildType].name+'.':'Choose an instrument first.')));b.setAttribute('aria-pressed',String(!!tower&&tower.id===selected))});
+ $('docks').querySelectorAll('button').forEach(b=>{const tower=game.towers.find(t=>String(t.spotId)===b.dataset.spot);b.classList.toggle('occupied',!!tower);b.classList.toggle('ready',!!buildType&&!tower&&game.phase==='build');b.classList.toggle('selected',!!tower&&tower.id===selected);b.setAttribute('aria-label','Dock '+b.dataset.spot+(tower?': '+TOWER_TYPES[tower.type].name+', refit '+tower.level+' of 4. Inspect instrument.':': empty. '+(buildType?'Place '+TOWER_TYPES[buildType].name+'.':'먼저 도구를 고르세요.')));b.setAttribute('aria-pressed',String(!!tower&&tower.id===selected))});
  const previous=$('siteSelect').value;
  $('siteSelect').innerHTML=game.spots.filter(s=>!game.towers.some(t=>t.spotId===s.id)).map(s=>'<option value="'+s.id+'">Dock '+String(s.id).padStart(2,'0')+'</option>').join('');if([...$('siteSelect').options].some(o=>o.value===previous))$('siteSelect').value=previous;
  $('placement').hidden=!buildType||game.phase!=='build';
@@ -742,9 +742,9 @@ function renderInspector(){
  const focusedId=$('inspector').contains(document.activeElement)?document.activeElement.id:null;
  if(tower){
   const d=TOWER_TYPES[tower.type],s=game.stats(tower),up=d.upgrades[tower.level];
-  $('inspector').innerHTML='<div class="selection-title"><span class="eyebrow">DOCK '+String(tower.spotId).padStart(2,'0')+' · REFIT '+tower.level+' / 4</span><button class="cancel" id="cancelSelection" aria-label="Close instrument details">×</button></div><h3>'+esc(d.name)+'</h3><div class="specs"><span>Damage<b>'+Math.round(s.damage)+'</b></span><span>Reach<b>'+Math.round(s.range)+'</b></span><span>Rate / sec<b>'+Number(s.rate).toFixed(1)+'</b></span></div><ol class="upgrade-list">'+d.upgrades.map((u,i)=>'<li class="'+(i<tower.level?'complete':i===tower.level?'current':'')+'"><span class="upgrade-dot">'+(i<tower.level?'✓':i+1)+'</span>'+esc(u.name)+'<span class="upgrade-price">'+(i<tower.level?'fitted':u.cost+' ◈')+'</span></li>').join('')+'</ol>'+(up?'<p class="upgrade-description">'+esc(up.description)+'</p><button class="refit" id="upgradeBtn" '+(game.phase!=='build'||game.money<up.cost?'disabled':'')+'>'+(game.phase!=='build'?'Refit after this front':'Refit instrument · '+up.cost+' ◈')+'</button>':'<p class="upgrade-description">Bureau masterpiece. All four refits are installed.</p>')+'<button class="sell" id="sellBtn" '+(game.phase!=='build'?'disabled':'')+'>Salvage instrument · recover '+Math.floor(tower.spent*.7)+' ◈</button>';
+  $('inspector').innerHTML='<div class="selection-title"><span class="eyebrow">DOCK '+String(tower.spotId).padStart(2,'0')+' · REFIT '+tower.level+' / 4</span><button class="cancel" id="cancelSelection" aria-label="Close instrument details">×</button></div><h3>'+esc(d.name)+'</h3><div class="specs"><span>Damage<b>'+Math.round(s.damage)+'</b></span><span>Reach<b>'+Math.round(s.range)+'</b></span><span>Rate / sec<b>'+Number(s.rate).toFixed(1)+'</b></span></div><ol class="upgrade-list">'+d.upgrades.map((u,i)=>'<li class="'+(i<tower.level?'complete':i===tower.level?'current':'')+'"><span class="upgrade-dot">'+(i<tower.level?'✓':i+1)+'</span>'+esc(u.name)+'<span class="upgrade-price">'+(i<tower.level?'fitted':u.cost+' ◈')+'</span></li>').join('')+'</ol>'+(up?'<p class="upgrade-description">'+esc(up.description)+'</p><button class="refit" id="upgradeBtn" '+(game.phase!=='build'||game.money<up.cost?'disabled':'')+'>'+(game.phase!=='build'?'이번 전선 후에 개조':'Refit instrument · '+up.cost+' ◈')+'</button>':'관리국의 걸작. 개조 4개가 모두 설치되었습니다.')+'<button class="sell" id="sellBtn" '+(game.phase!=='build'?'disabled':'')+'>Salvage instrument · recover '+Math.floor(tower.spent*.7)+' ◈</button>';
   $('upgradeBtn')?.addEventListener('click',()=>mutate(game.upgrade(tower.id),up.name+' fitted.'));
-  $('sellBtn').addEventListener('click',()=>{if(mutate(game.sell(tower.id),'Instrument salvaged.'))clearSelection()});
+  $('sellBtn').addEventListener('click',()=>{if(mutate(game.sell(tower.id),'도구를 해체했습니다.'))clearSelection()});
  }else if(buildType){
   const d=TOWER_TYPES[buildType];
   $('inspector').innerHTML='<div class="selection-title"><span class="eyebrow">READY TO STATION · '+d.cost+' ◈</span><button class="cancel" id="cancelSelection" aria-label="Cancel placement">×</button></div><h3>'+esc(d.name)+'</h3><p>'+esc(d.description)+'</p><div class="little-rule"></div><p class="hint">Choose a <em>numbered brass dock</em> on the atlas. Hover or focus a dock to see its reach.</p><p>Four refits available between fronts.</p>';
@@ -762,15 +762,15 @@ function renderUI(){
  const n=waveNumber(),wave=WAVES[n-1];
  $('waveValue').textContent=String(n).padStart(2,'0');$('moneyValue').textContent=Math.floor(game.money);$('livesValue').textContent=game.lives;
  $('seedLabel').textContent='ATLAS NO. '+(/^\d+$/.test(game.seed)?Number(game.seed).toString(36):game.seed).toUpperCase();
- $('phaseLabel').textContent=game.phase==='wave'?(paused?'WEATHER ON HOLD':'FRONT IN PROGRESS · '+game.enemies.length+' ON THE CHANNEL'):game.phase==='build'?'다음 기상 전선 · 건설 & 개조':game.phase==='won'?'FIELD REPORT · RAIN OBSERVED':'FIELD REPORT · OCEAN LOST';
- $('waveName').textContent=game.phase==='won'?'Tomorrow expected.':game.phase==='lost'?'There will be another watch.':wave.name;
+ $('phaseLabel').textContent=game.phase==='wave'?(paused?'날씨 보류':'FRONT IN PROGRESS · '+game.enemies.length+' ON THE CHANNEL'):game.phase==='build'?'다음 기상 전선 · 건설 & 개조':game.phase==='won'?'현장 보고서 · 비 관측됨':'현장 보고서 · 바다를 잃음';
+ $('waveName').textContent=game.phase==='won'?'내일을 기대합니다.':game.phase==='lost'?'또 다른 당직이 있을 것입니다.':wave.name;
  const counts={};for(const group of wave.groups){counts[group.type]=(counts[group.type]||0)+group.count}
  $('enemyPreview').innerHTML=game.phase==='wave'?'<span><b>'+game.spawnRemaining+'</b> still approaching</span><span><b>'+game.kills+'</b> drought creatures dispersed</span>':Object.entries(counts).map(([t,c])=>'<span title="'+esc(ENEMY_TYPES[t].description)+'">'+(glyphs[t]||'◇')+' <b>'+c+'</b> '+esc(ENEMY_TYPES[t].name)+'</span>').join('');
  const start=$('startBtn');start.disabled=false;
- start.innerHTML=game.phase==='wave'?(paused?'Resume the watch <b>▷</b>':'Pause the weather <b>Ⅱ</b>'):game.phase==='won'||game.phase==='lost'?'Read the field report <b>↗</b>':'Open the channel <b>→</b>';
- $('pauseBtn').disabled=game.phase!=='wave';$('pauseBtn').textContent=paused?'▷':'Ⅱ';$('pauseBtn').setAttribute('aria-label',paused?'Resume the wave':'웨이브 일시정지');$('pauseCurtain').hidden=!(paused&&game.phase==='wave');
- $('rainBtn').disabled=game.phase!=='wave'||!game.rainReady||paused;$('rainHint').textContent=game.phase==='wave'&&!game.rainReady?'Rain borrowed · returns next front':'전선 전체를 적시고 둔화 · 웨이브당 1회';
- $('mapHint').innerHTML=game.phase==='wave'?'<span>Watch the channel.</span> Borrow rain when the drought gathers.':selected?'<span>Instrument selected.</span> Refit it between weather fronts.':buildType?'<span>Choose a brass dock.</span> '+(innerWidth<=520?'Zoom in for larger docks.':'Its circle shows your instrument’s reach.'):'<span>01.</span> Choose an instrument, then a brass dock.';
+ start.innerHTML=game.phase==='wave'?(paused?'당직 재개 <b>▷</b>':'날씨 일시정지 <b>Ⅱ</b>'):game.phase==='won'||game.phase==='lost'?'현장 보고서 읽기 <b>↗</b>':'수로 열기 <b>→</b>';
+ $('pauseBtn').disabled=game.phase!=='wave';$('pauseBtn').textContent=paused?'▷':'Ⅱ';$('pauseBtn').setAttribute('aria-label',paused?'웨이브 재개':'웨이브 일시정지');$('pauseCurtain').hidden=!(paused&&game.phase==='wave');
+ $('rainBtn').disabled=game.phase!=='wave'||!game.rainReady||paused;$('rainHint').textContent=game.phase==='wave'&&!game.rainReady?'빌린 비 · 다음 전선에 복귀':'전선 전체를 적시고 둔화 · 웨이브당 1회';
+ $('mapHint').innerHTML=game.phase==='wave'?'<span>수로를 지켜보세요.</span> 가뭄이 모이면 비를 빌리세요.':selected?'<span>도구를 선택했습니다.</span> 기상 전선 사이에 개조하세요.':buildType?'<span>Choose a brass dock.</span> '+(innerWidth<=520?'확대하면 거치대가 더 커집니다.':'원은 도구의 사거리를 보여 줍니다.'):'<span>01.</span> 도구를 고른 뒤 놋쇠 거치대를 고르세요.';
  if(!$('waveTrack').children.length)$('waveTrack').innerHTML=WAVES.map((w,i)=>'<span class="wave-tick '+((i+1)%6===0?'boss':'')+'" title="'+(i+1)+'. '+esc(w.name)+'"></span>').join('');
  [...$('waveTrack').children].forEach((el,i)=>{const done=i<game.wave-(game.phase==='wave'||game.phase==='lost'?1:0);el.classList.toggle('done',done);el.classList.toggle('active',i===n-1&&!done)});
  $('watchLabel').textContent=ACTS[currentAct()].watch;$('loreQuote').textContent='“'+FRAGMENTS[Math.floor(game.wave/3)%FRAGMENTS.length]+'”';$('bestLabel').textContent=best?'BEST WATCH: '+best+' / 24 FRONTS':'24 FRONTS. ONE OCEAN.';
@@ -782,20 +782,20 @@ function startAction(){
  if(document.querySelector('dialog[open]'))return;
  if(game.phase==='wave'){togglePause();return}
  if(game.phase==='won'||game.phase==='lost'){showResult();return}
- if(!game.towers.length){announce('Station at least one instrument before opening the channel.');$('shop').querySelector('button')?.focus();return}
+ if(!game.towers.length){announce('수로를 열기 전에 도구를 한 개 이상 배치하세요.');$('shop').querySelector('button')?.focus();return}
  if(mutate(game.startWave())){buildType=null;paused=false;lastPhase=game.phase;invalidate();renderUI();announce('Front '+game.wave+': '+WAVES[game.wave-1].name)}
 }
-function rainAction(){if(paused||document.querySelector('dialog[open]'))return;if(mutate(game.useRain(),'Borrowed rain. Everything on the channel is soaked.'))tone('rain')}
+function rainAction(){if(paused||document.querySelector('dialog[open]'))return;if(mutate(game.useRain(),'빌린 비. 수로 위의 모든 것이 흠뻑 젖었습니다.'))tone('rain')}
 function openDialog(id){if(game.phase==='wave')paused=true;renderUI();if(!$(id).open)$(id).showModal()}
 function newAtlas(seed=freshSeed()){
- document.querySelectorAll('dialog[open]').forEach(d=>d.close());game.reset(seed);selected=null;buildType=null;hoverSpot=null;paused=false;lastPhase=game.phase;lastLives=game.lives;lastFrame=0;invalidate();renderUI();$('mapViewport').scrollLeft=0;announce('A fresh atlas. The ocean is counting on you.');
+ document.querySelectorAll('dialog[open]').forEach(d=>d.close());game.reset(seed);selected=null;buildType=null;hoverSpot=null;paused=false;lastPhase=game.phase;lastLives=game.lives;lastFrame=0;invalidate();renderUI();$('mapViewport').scrollLeft=0;announce('새 지도책. 바다가 당신을 믿고 있습니다.');
 }
 function requestNew(){if(game.wave||game.towers.length)openDialog('confirmDialog');else newAtlas()}
 function showResult(){
- const won=game.phase==='won';$('resultEyebrow').textContent=won?'24 / 24 · ALL FRONTS WEATHERED':'THE BUREAU RECORDS EVERY WATCH';$('resultTitle').textContent=won?'Rain observed.':'The glass falls quiet.';$('resultSymbol').textContent=won?'☂':'◌';
- $('resultStory').textContent=won?'For the first time in seventy years, Vesper casts her shadow in a puddle. The Bureau records a smaller, more useful fact: Rain observed. Seeds issued. Tomorrow expected.':'The Heartsea has fallen silent, but a drop remains in your instruments. The Bureau will begin again. It always has.';
+ const won=game.phase==='won';$('resultEyebrow').textContent=won?'24 / 24 · ALL FRONTS WEATHERED':'관리국은 모든 당직을 기록합니다';$('resultTitle').textContent=won?'비가 관측되었다.':'유리가 고요해진다.';$('resultSymbol').textContent=won?'☂':'◌';
+ $('resultStory').textContent=won?'칠십 년 만에 처음으로 베스퍼가 웅덩이에 그림자를 드리웁니다. 관리국은 더 작지만 더 쓸모 있는 사실을 기록합니다: 비 관측됨. 씨앗 지급됨. 내일 기대됨.':'하트시는 침묵에 빠졌지만 도구 안에는 한 방울이 남아 있습니다. 관리국은 다시 시작할 것입니다. 늘 그래 왔듯이.';
  $('resultNumbers').innerHTML='<span>FRONTS WEATHERED<b>'+Math.max(0,game.wave-(won?0:1))+' / 24</b></span><span>DROUGHT DISPERSED<b>'+game.kills+'</b></span><span>INSTRUMENTS<b>'+game.towers.length+'</b></span>';
- $('resultTip').textContent=won?'The seed drawer has no lock. Thank you for keeping the small weather.':'Field advice: place instruments near bends to keep enemies in range. Soak Saltbacks to soften their armor, and pair rain with lightning. Keep condensate for refits.';openDialog('resultDialog');
+ $('resultTip').textContent=won?'씨앗 서랍에는 자물쇠가 없습니다. 작은 날씨를 지켜 주셔서 감사합니다.':'현장 조언: 굽이 근처에 도구를 놓아 적을 사거리 안에 두세요. 솔트백을 적셔 방어구를 무르게 하고, 비와 번개를 짝지으세요. 응축수는 개조를 위해 남겨 두세요.';openDialog('resultDialog');
 }
 function buildGuide(){
  $('guideBody').innerHTML='<p class="story">At the end of the Long Summer, the last ocean climbed inside a glass snail. We called her Vesper.</p><p>Her shell holds a miniature water cycle. Evaporation rises, the winding channel catches it, and every borrowed drop returns to the Heartsea. A thousand tiny weather stations keep that impossible promise. Tonight, the drought has learned the route.</p><p>The creatures approaching are what remains of the broken water cycle: walking salt, brittle wings, vessels that cannot be filled. Hold the channel through <strong>24 fronts in four acts</strong>. The ocean must survive long enough to become rain again.</p><h3>Your first watch</h3><ol class="controls-list"><li>Choose an instrument and click a numbered brass dock. On a phone, zoom in for larger docks and drag the atlas, or use the dock selector below it.</li><li>Click <strong>Open the channel</strong> when you are ready. Every front waits for you; there is no intermission timer.</li><li>Dispersing drought earns condensate. Click a stationed instrument between fronts to install any of its <strong>four sequential refits</strong>, or salvage it for 70% of its total cost.</li><li><strong>Wet</strong> enemies are vulnerable to lightning. Rain also softens armor and interrupts some drought abilities. Dew slows crowds, buying the other instruments time.</li><li><strong>Borrowed rain</strong> soaks and slows the whole channel once each front. Use it when a large group arrives.</li><li>Leaked creatures drain the Heartsea. Large creatures cost more reserve. Protect all 24 fronts to bring back the rain.</li></ol><p><strong>Keyboard:</strong> 1–5 choose instruments · Tab then Enter chooses a dock · Space starts or pauses · R borrows rain · Esc cancels placement. Buttons and the dock selector work without pointing at the map.</p><p>Use <strong>1×</strong> to cycle through three speeds, <strong>＋</strong> to enlarge the atlas, and <strong>New atlas</strong> for another random route. Opening the guide or leaving this browser tab pauses the watch. Sound starts muted. Refresh begins a new expedition; only your best completed front is saved when browser storage is available.</p><h3>Instruments of the Bureau</h3><div class="guide-grid">'+typeIds.map(id=>'<div class="guide-item"><strong>'+esc(TOWER_TYPES[id].name)+'</strong><p>'+esc(TOWER_TYPES[id].description)+'</p><p><b>Four refits:</b> '+TOWER_TYPES[id].upgrades.map(u=>esc(u.name)).join(' → ')+'</p></div>').join('')+'</div><h3>Visitors from the Long Summer</h3><div class="guide-grid">'+Object.entries(ENEMY_TYPES).map(([id,e])=>'<div class="guide-item"><strong>'+(glyphs[id]||'◇')+' '+esc(e.name)+'</strong><p>'+esc(e.description)+'</p><small>Base vitality '+e.hp+' · pace '+e.speed+' · reserve loss '+e.leak+'</small></div>').join('')+'</div><h3>Four watches</h3><div class="guide-grid">'+ACTS.map((a,i)=>'<div class="guide-item"><small>FRONTS '+(i*6+1)+'–'+(i*6+6)+'</small><p><strong>'+a.name+'</strong></p><p>'+a.text+'</p></div>').join('')+'</div><p style="margin-top:25px"><em>Weather is what happens when water refuses to stay put.</em></p>';
@@ -805,7 +805,7 @@ $('soundBtn').addEventListener('click',()=>{sound=!sound;updateSound();tone()});
 $('newBtn').addEventListener('click',requestNew);$('confirmNew').addEventListener('click',()=>newAtlas());$('resultNewBtn').addEventListener('click',()=>newAtlas());$('retryBtn').addEventListener('click',()=>newAtlas(game.seed));
 $('startBtn').addEventListener('click',startAction);$('pauseBtn').addEventListener('click',togglePause);$('resumeBtn').addEventListener('click',togglePause);$('rainBtn').addEventListener('click',rainAction);
 $('speedBtn').addEventListener('click',()=>{speed=speed%3+1;$('speedBtn').textContent=speed+'×';$('speedBtn').setAttribute('aria-label','Game speed '+speed+' times. Click to change.')});
-$('zoomBtn').addEventListener('click',()=>{zoomed=!zoomed;$('mapInner').style.width=zoomed?Math.max($('mapViewport').clientWidth*1.5,innerWidth<=520?740:0)+'px':'100%';$('zoomBtn').textContent=zoomed?'−':'＋';$('zoomBtn').setAttribute('aria-label',zoomed?'Zoom atlas out':'Zoom atlas in');resizeCanvas()});
+$('zoomBtn').addEventListener('click',()=>{zoomed=!zoomed;$('mapInner').style.width=zoomed?Math.max($('mapViewport').clientWidth*1.5,innerWidth<=520?740:0)+'px':'100%';$('zoomBtn').textContent=zoomed?'−':'＋';$('zoomBtn').setAttribute('aria-label',zoomed?'지도책 축소':'지도책 확대');resizeCanvas()});
 $('placeBtn').addEventListener('click',()=>{const spot=game.spots.find(s=>String(s.id)===$('siteSelect').value);if(spot)dockClick(spot.id)});
 $('siteSelect').addEventListener('change',()=>{hoverSpot=game.spots.find(s=>String(s.id)===$('siteSelect').value)?.id??null});
 for(const d of document.querySelectorAll('dialog')){d.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>d.close()));d.addEventListener('close',()=>renderUI())}

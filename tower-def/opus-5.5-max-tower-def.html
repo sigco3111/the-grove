@@ -3834,7 +3834,7 @@ const UI = {
     if (t) {
       const afford = next && G.coppers >= next.cost;
       html += '<div class="insp-actions">'
-        + '<button class="btn" data-act="upgrade" type="button"' + (afford ? '' : ' disabled') + '>' + (next ? 'Upgrade · ' + next.cost : 'Fully restored') + '<span class="kbd">U</span></button>'
+        + '<button class="btn" data-act="upgrade" type="button"' + (afford ? '' : ' disabled') + '>' + (next ? 'Upgrade · ' + next.cost : '완전히 복원됨') + '<span class="kbd">U</span></button>'
         + '<button class="btn ghost" data-act="sell" type="button">Strike · +' + sellValue(t) + '<span class="kbd">S</span></button>'
         + (G.phase === 'intermission' ? '<button class="btn ghost wide" data-act="move" type="button">Re-block: move it for free<span class="kbd">M</span></button>' : '')
         + '</div>';

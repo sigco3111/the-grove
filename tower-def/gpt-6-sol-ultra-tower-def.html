@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101d2b">
   <meta name="description" content="An offline tower defense game about saving the small sounds that make a city feel like home.">
-  <title>The Museum of Lost Sounds — Tower Defense</title>
+  <title>사라진 소리 박물관 — 타워 디펜스</title>
   <style>
     :root{--night:#101d2b;--night2:#192c3e;--paper:#f2ecdd;--paper2:#e7ddca;--ink:#203044;--muted:#657486;--copper:#e5a26b;--coral:#ef786a;--mint:#91ddcc;--blue:#93c8e4;--line:rgba(246,239,221,.16);--shadow:0 24px 70px rgba(1,8,16,.32)}
     *{box-sizing:border-box}
@@ -127,28 +127,28 @@
 <body>
   <div class="page">
     <header class="masthead">
-      <div class="brand"><div class="brand-record" aria-hidden="true"></div><div><p class="kicker">The night shift · Archive no. 07</p><h1>The Museum of <em>Lost Sounds</em></h1></div></div>
-      <div class="masthead-right"><span class="edition">A small, strange defense game</span><p>Keep one sound alive, and the city may remember the rest.</p><a class="toplink" href="index.html">← Back to the arcade</a></div>
+      <div class="brand"><div class="brand-record" aria-hidden="true"></div><div><p class="kicker">야간 근무 · 기록 보관 번호 07</p><h1>사라진 <em>소리 박물관</em></h1></div></div>
+      <div class="masthead-right"><span class="edition">작고 기묘한 방어 게임</span><p>소리 하나를 살려 두면, 도시가 나머지를 기억할지도 모릅니다.</p><a class="toplink" href="index.html">← 아케이드로 돌아가기</a></div>
     </header>
     <main class="layout">
-      <section class="stage" aria-label="Game board and wave controls">
+      <section class="stage" aria-label="게임판과 웨이브 조작">
         <div class="stage-top">
-          <div class="stage-id"><span class="serial">07</span><div><strong>Wax record hall</strong><small id="route-label">Route newly etched</small></div></div>
+          <div class="stage-id"><span class="serial">07</span><div><strong>밀랍 음반 전시실</strong><small id="route-label">새로 새겨진 경로</small></div></div>
           <div class="hud"><span class="hud-item"><span class="dot"></span> Archive <b id="lives">20</b></span><span class="hud-item coin"><span class="dot"></span> Copper <b id="money">190</b></span><span class="hud-item">기억 <b id="memories">0/20</b></span></div>
         </div>
-        <div class="canvas-wrap"><canvas id="board" tabindex="0" aria-describedby="board-hint" aria-label="Museum defense board. Select an instrument, then choose a numbered empty plinth. Use arrow keys and Enter to play with the keyboard."></canvas><div class="board-callout" id="board-hint" role="status" aria-live="polite" aria-atomic="true">Select an instrument, then tap a numbered plinth to place it. The glowing groove is the Hush's route.</div></div>
+        <div class="canvas-wrap"><canvas id="board" tabindex="0" aria-describedby="board-hint" aria-label="박물관 방어판. 도구를 선택한 뒤 번호가 붙은 빈 받침대를 고르세요. 방향키와 Enter로 키보드 플레이도 가능합니다."></canvas><div class="board-callout" id="board-hint" role="status" aria-live="polite" aria-atomic="true">도구를 선택한 뒤 번호가 붙은 받침대를 탭해 배치하세요. 빛나는 홈이 '정적'의 경로입니다.</div></div>
         <div class="transport">
-          <div class="transport-main"><div class="wave-title"><div class="eyebrow" id="wave-kicker">Preparation · wave 01 of 20</div><h2 id="wave-title">The kettle settles</h2><p id="wave-desc">Ada kept the sound of a kettle clicking off. It meant someone was home to hear it.</p></div><div class="transport-actions"><button id="start-btn" class="primary" type="button">Begin wave ↗</button><button id="speed-btn" class="quiet-btn" type="button" aria-label="Toggle wave speed" disabled>1×</button><button id="pause-btn" class="quiet-btn" type="button" disabled>일시정지</button></div></div>
-          <div class="underbar"><span id="status-line">The workshop is open. Place instruments before the Hush arrives.</span><div class="enemy-line" id="enemy-line" aria-label="Upcoming enemy types"></div></div>
+          <div class="transport-main"><div class="wave-title"><div class="eyebrow" id="wave-kicker">준비 · 웨이브 01 / 20</div><h2 id="wave-title">주전자가 잠잠해진다</h2><p id="wave-desc">에이다는 주전자가 딸깍 꺼지는 소리를 간직했다. 누군가 그 소리를 들으러 집에 있다는 뜻이었다.</p></div><div class="transport-actions"><button id="start-btn" class="primary" type="button">웨이브 시작 ↗</button><button id="speed-btn" class="quiet-btn" type="button" aria-label="웨이브 속도 전환" disabled>1×</button><button id="pause-btn" class="quiet-btn" type="button" disabled>일시정지</button></div></div>
+          <div class="underbar"><span id="status-line">공방이 열려 있습니다. 정적이 오기 전에 도구를 배치하세요.</span><div class="enemy-line" id="enemy-line" aria-label="다가오는 적 종류"></div></div>
         </div>
       </section>
-      <aside class="side" aria-label="Museum workshop">
-        <section class="sidebar-panel shop" aria-label="Instruments for building"><div class="panel-head"><h3>The workshop</h3><span class="smallcaps">Five instruments</span></div><div class="shop-intro">Choose an instrument, then an empty numbered plinth. Four restorations are available for each one.</div><div class="shop-list" id="shop-list"></div></section>
-        <section class="sidebar-panel inspector" aria-label="선택한 도구"><div class="panel-head"><h3>Conservation desk</h3><span class="smallcaps">Inspect · restore</span></div><div class="inspector-body" id="inspector-body"></div></section>
-        <section class="sidebar-panel ledger" aria-label="Museum ledger"><div class="panel-head"><h3>장부</h3><span class="smallcaps">Fragments recovered</span></div><div class="ledger-body"><p class="entry-number" id="entry-number">Curator's note · 00</p><blockquote id="ledger-quote">“The city did not go silent all at once. It simply stopped noticing.”</blockquote><p id="ledger-detail">Ada Vale put a glass jar beside the last record player and began collecting what everyone else had left behind.</p><div class="ledger-rule" id="ledger-rule" aria-label="Twenty memories to recover"></div></div></section>
+      <aside class="side" aria-label="박물관 공방">
+        <section class="sidebar-panel shop" aria-label="건설용 도구"><div class="panel-head"><h3>공방</h3><span class="smallcaps">도구 다섯 가지</span></div><div class="shop-intro">도구를 고른 뒤 번호가 붙은 빈 받침대를 고르세요. 각 도구마다 복원 4단계가 가능합니다.</div><div class="shop-list" id="shop-list"></div></section>
+        <section class="sidebar-panel inspector" aria-label="선택한 도구"><div class="panel-head"><h3>보존 데스크</h3><span class="smallcaps">점검 · 복원</span></div><div class="inspector-body" id="inspector-body"></div></section>
+        <section class="sidebar-panel ledger" aria-label="박물관 장부"><div class="panel-head"><h3>장부</h3><span class="smallcaps">되찾은 조각</span></div><div class="ledger-body"><p class="entry-number" id="entry-number">큐레이터의 메모 · 00</p><blockquote id="ledger-quote">"도시는 한꺼번에 조용해진 것이 아니다. 그저 알아채기를 멈췄을 뿐이다."</blockquote><p id="ledger-detail">에이다 베일은 마지막 레코드플레이어 옆에 유리병을 두고, 모두가 두고 간 것들을 모으기 시작했습니다.</p><div class="ledger-rule" id="ledger-rule" aria-label="되찾아야 할 기억 스무 개"></div></div></section>
       </aside>
     </main>
-    <footer class="microfooter"><span>Made to be opened directly in a browser. No download, network, or account needed.</span><span><button id="sound-btn" class="quiet-btn" type="button" style="min-height:28px;padding:4px 9px;margin-right:7px">소리 꺼짐</button><button id="route-btn" class="quiet-btn" type="button" style="min-height:28px;padding:4px 9px">New route</button></span></footer>
+    <footer class="microfooter"><span>브라우저에서 바로 열 수 있게 만들어졌습니다. 다운로드, 네트워크, 계정이 필요 없습니다.</span><span><button id="sound-btn" class="quiet-btn" type="button" style="min-height:28px;padding:4px 9px;margin-right:7px">소리 꺼짐</button><button id="route-btn" class="quiet-btn" type="button" style="min-height:28px;padding:4px 9px">새 경로</button></span></footer>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
@@ -164,43 +164,43 @@
     const roman = ['I','II','III','IV'];
 
     const TOWERS = [
-      {id:'fork',name:'Tuning Fork',role:'Quick · precise',symbol:'♩',color:'#a6e8df',cost:55,desc:'A recovered tuning fork rings directly through one Hush creature. The fastest instrument in the archive.',upgrades:[['Bright Prongs',38,'Sharper first strike'],['Overtone',58,'A longer, clearer reach'],['Harmonic Split',84,'Faster double resonance'],['Perfect Pitch',122,'The note that never misses']]},
-      {id:'kettle',name:'Kettle Choir',role:'Splash · clusters',symbol:'♨',color:'#ffc391',cost:90,desc:'A tiny porcelain kettle whistles a warm burst across groups of intruders.',upgrades:[['Hotter Steam',52,'Stronger boiling burst'],['Rolling Boil',76,'Wider splash radius'],['Whistle Jet',108,'Quicker whistle cycle'],['Tea-Time Tempest',152,'A room-filling chorus']]},
-      {id:'loom',name:'Echo Loom',role:'Slow · control',symbol:'≋',color:'#acc9ff',cost:80,desc:'Threads an old melody through the groove, slowing every creature caught in its refrain.',upgrades:[['Wider Thread',45,'Reaches further'],['지속음',68,'A stronger lingering slow'],['Double Echo',98,'More frequent refrains'],['Endless Refrain',145,'The whole room remembers']]},
-      {id:'needle',name:'Needle Press',role:'Pierce · long range',symbol:'◈',color:'#f6a3ad',cost:105,desc:'A record needle cuts one straight line through every creature in its path.',upgrades:[['Fine Point',62,'Deeper first cut'],['Deep Cut',88,'More range and weight'],['Through the Groove',124,'Faster piercing strokes'],['Master Recording',178,'A nearly unbreakable line']]},
-      {id:'jar',name:'Bell Jar',role:'Aura · support',symbol:'♧',color:'#d7d69b',cost:95,desc:'A glass jar pulses stored music and helps nearby instruments find their tempo.',upgrades:[['Clearer Glass',55,'A wider shared frequency'],['Resonant Rim',78,'Quicker pulses'],['Shared Frequency',112,'A stronger tempo for neighbors'],['Grand Carillon',162,'The archive sings together']]}
+      {id:'fork',name:'소리굽쇠',role:'빠르고 · 정밀함',symbol:'♩',color:'#a6e8df',cost:55,desc:'되찾은 소리굽쇠가 정적의 생물 하나를 곧장 꿰뚫어 울립니다. 기록 보관소에서 가장 빠른 도구입니다.',upgrades:[['밝은 갈래',38,'더 날카로운 첫 타격'],['Overtone',58,'더 길고 선명한 사거리'],['조화 분할',84,'더 빠른 이중 공명'],['절대음감',122,'빗나가지 않는 음']]},
+      {id:'kettle',name:'주전자 합창단',role:'범위 · 무리',symbol:'♨',color:'#ffc391',cost:90,desc:'작은 도자기 주전자가 침입자 무리 위로 따뜻한 증기를 휘파람처럼 뿜습니다.',upgrades:[['더 뜨거운 증기',52,'더 강한 끓는 폭발'],['펄펄 끓음',76,'더 넓은 범위 반경'],['휘파람 분사',108,'더 빠른 휘파람 주기'],['티타임 폭풍',152,'방을 가득 채우는 합창']]},
+      {id:'loom',name:'에코 베틀',role:'둔화 · 제어',symbol:'≋',color:'#acc9ff',cost:80,desc:'옛 선율을 홈 사이로 엮어, 후렴에 붙잡힌 모든 생물을 둔화시킵니다.',upgrades:[['더 넓은 실',45,'더 멀리 닿음'],['지속음',68,'더 강한 지속 둔화'],['이중 메아리',98,'더 잦은 후렴'],['끝없는 후렴',145,'방 전체가 기억한다']]},
+      {id:'needle',name:'바늘 프레스',role:'관통 · 장거리',symbol:'◈',color:'#f6a3ad',cost:105,desc:'레코드 바늘이 경로상의 모든 생물을 지나는 직선 하나를 긋습니다.',upgrades:[['가는 끝',62,'더 깊은 첫 절단'],['깊은 절단',88,'더 긴 사거리와 무게'],['홈을 가로질러',124,'더 빠른 관통 스트로크'],['마스터 녹음',178,'거의 끊기지 않는 선']]},
+      {id:'jar',name:'벨 자',role:'오라 · 지원',symbol:'♧',color:'#d7d69b',cost:95,desc:'유리병이 저장된 음악으로 맥동하며 근처 도구가 박자를 찾도록 돕습니다.',upgrades:[['더 맑은 유리',55,'더 넓은 공유 주파수'],['공명 테두리',78,'더 빠른 맥동'],['공유 주파수',112,'이웃에게 더 강한 박자'],['대카리용',162,'기록 보관소가 함께 노래한다']]}
     ];
     const ENEMIES = {
       wax:{name:'Waxwalker',color:'#cf95ac',hp:62,speed:57,armor:0,reward:7,leak:1},
-      moth:{name:'Hush Moth',color:'#a7d5e3',hp:31,speed:105,armor:0,reward:7,leak:1},
-      felt:{name:'Felt Giant',color:'#bca57b',hp:170,speed:35,armor:6,reward:18,leak:2},
+      moth:{name:'정적 나방',color:'#a7d5e3',hp:31,speed:105,armor:0,reward:7,leak:1},
+      felt:{name:'펠트 거인',color:'#bca57b',hp:170,speed:35,armor:6,reward:18,leak:2},
       skip:{name:'Skipjack',color:'#f2b16b',hp:75,speed:73,armor:1,reward:10,leak:1},
-      wisp:{name:'Static Wisp',color:'#afaceb',hp:82,speed:83,armor:1,reward:12,leak:1},
+      wisp:{name:'정전기 도깨비불',color:'#afaceb',hp:82,speed:83,armor:1,reward:12,leak:1},
       conductor:{name:'Conductor',color:'#ee818c',hp:230,speed:45,armor:4,reward:26,leak:2},
-      silence:{name:'The Grand Silence',color:'#edc190',hp:960,speed:30,armor:9,reward:120,leak:6}
+      silence:{name:'대침묵',color:'#edc190',hp:960,speed:30,armor:9,reward:120,leak:6}
     };
     // [type, count, seconds between spawns, first spawn at seconds]
     const WAVES = [
-      {title:'The kettle settles',memory:'A kettle clicking off',note:'Ada kept this one because it meant someone was home to hear it.',groups:[['wax',8,.85,0]]},
-      {title:'Chalk on the curb',memory:'Chalk along a curb',note:'Two small hands once drew a doorway on the pavement. The city walked around it for a week.',groups:[['wax',9,.75,0],['moth',5,.55,2.5]]},
-      {title:'Rain under red cloth',memory:'Rain beneath a red umbrella',note:'She remembered sharing the dry half without ever being asked.',groups:[['moth',14,.47,0],['wax',7,.8,3]]},
-      {title:'Coins in a pocket',memory:'Coins in a coat pocket',note:'There were always exactly three. One for the train, one for bread, one for luck.',groups:[['felt',4,1.8,0],['wax',12,.57,1.5]]},
-      {title:'Bicycle bell at dusk',memory:'A bicycle bell at dusk',note:'It rang twice from the corner. The second ring was only for her.',groups:[['skip',9,.64,0],['moth',8,.52,3]]},
-      {title:'The bakery door',memory:'A bakery door opening',note:'Warm air, a brass bell, and someone who never forgot her order.',groups:[['felt',7,1.1,0],['wax',12,.54,2]]},
-      {title:'Before the first train',memory:'The first train before sunrise',note:'The platform was empty except for a promise neither of them spoke aloud.',groups:[['wisp',8,.69,0],['moth',12,.45,2],['wax',8,.7,4]]},
-      {title:'Spoon against a cup',memory:'A spoon against a cup',note:'A private signal: stay five minutes longer.',groups:[['conductor',2,3,0],['wax',16,.45,1],['felt',5,1.2,3]]},
-      {title:'Footsteps returning',memory:'Footsteps choosing to turn back',note:'The footsteps faded, stopped, then came back up the stairs.',groups:[['skip',13,.46,0],['wisp',9,.59,2],['moth',8,.42,5]]},
-      {title:'A letter, twice opened',memory:'A letter unfolded twice',note:'The paper creased differently the second time. Hope has a sound of its own.',groups:[['felt',10,.85,0],['conductor',3,2.4,1],['moth',12,.45,4]]},
-      {title:'Laughter through the floor',memory:'Laughter through a floorboard',note:'They never learned the neighbor’s name. They knew her laugh by heart.',groups:[['wax',21,.36,0],['moth',17,.32,2],['wisp',5,.8,6]]},
-      {title:'Three minutes slow',memory:'A clock three minutes slow',note:'Ada left it that way. Three more minutes together mattered.',groups:[['wisp',14,.48,0],['skip',13,.43,2],['felt',5,1,6]]},
-      {title:'Glass in winter',memory:'Glass ringing in winter',note:'The archive had begun to ring back when touched. It was learning their names.',groups:[['felt',12,.76,0],['wax',18,.37,2],['conductor',3,2.4,4]]},
-      {title:'A difficult name',memory:'Someone practicing a difficult name',note:'She practiced until the vowels felt like a key that fit.',groups:[['moth',24,.3,0],['skip',17,.38,2],['wisp',8,.6,6]]},
-      {title:'The last garden gate',memory:'A garden gate clicking shut',note:'It was never locked. That was the part she wanted to remember.',groups:[['conductor',5,1.7,0],['wisp',12,.45,1],['felt',10,.8,4]]},
-      {title:'An unsent message',memory:'A voicemail never sent',note:'The waveform remained on Ada’s screen long after the phone went dark.',groups:[['felt',14,.66,0],['wax',20,.34,2],['moth',14,.34,5]]},
-      {title:'Two honest sentences',memory:'The hush between two honest sentences',note:'Even silence can mean: I am listening.',groups:[['skip',20,.31,0],['wisp',14,.43,1.5],['conductor',5,1.7,5]]},
-      {title:'The key pauses',memory:'A key pausing at the lock',note:'Ada had heard that pause each night. She built a museum so it could happen once more.',groups:[['felt',17,.58,0],['conductor',5,1.7,2],['moth',19,.31,4]]},
-      {title:'Someone waits inside',memory:'One person waiting inside',note:'She finally understood the jars were never for the city alone.',groups:[['wax',20,.3,0],['moth',18,.3,1],['skip',15,.38,2],['wisp',12,.43,4],['felt',11,.7,7],['conductor',4,1.8,9]]},
-      {title:'The door opens',memory:'A door opening for someone expected',note:'The last record plays. Somewhere, a latch lifts. The city remembers how to welcome someone home.',groups:[['wax',20,.29,0],['moth',18,.29,1],['skip',16,.37,2],['wisp',14,.4,4],['felt',12,.69,6],['conductor',5,1.7,9],['silence',1,0,16]]}
+      {title:'주전자가 잠잠해진다',memory:'딸깍 꺼지는 주전자',note:'에이다는 누군가 그 소리를 들으러 집에 있다는 뜻이어서 이것을 간직했다.',groups:[['wax',8,.85,0]]},
+      {title:'연석 위의 분필',memory:'연석을 따라 그은 분필',note:'작은 두 손이 한때 보도 위에 문을 그렸다. 도시는 일주일 동안 그것을 돌아서 걸었다.',groups:[['wax',9,.75,0],['moth',5,.55,2.5]]},
+      {title:'붉은 천 아래의 비',memory:'빨간 우산 아래의 비',note:'그녀는 아무도 청하지 않았는데 마른 쪽 절반을 나눠 쓰던 일을 기억했다.',groups:[['moth',14,.47,0],['wax',7,.8,3]]},
+      {title:'주머니 속의 동전',memory:'코트 주머니 속의 동전',note:'늘 딱 세 개였다. 하나는 기차, 하나는 빵, 하나는 행운.',groups:[['felt',4,1.8,0],['wax',12,.57,1.5]]},
+      {title:'해질녘의 자전거 벨',memory:'해질녘 자전거 벨 소리',note:'모퉁이에서 두 번 울렸다. 두 번째는 오직 그녀만을 위한 것이었다.',groups:[['skip',9,.64,0],['moth',8,.52,3]]},
+      {title:'빵집 문',memory:'열리는 빵집 문',note:'따뜻한 공기, 놋쇠 종, 그리고 그녀의 주문을 잊은 적 없던 사람.',groups:[['felt',7,1.1,0],['wax',12,.54,2]]},
+      {title:'첫 열차 전에',memory:'해뜨기 전의 첫 열차',note:'승강장은 비어 있었다. 둘 다 입 밖에 내지 않은 약속만 빼고.',groups:[['wisp',8,.69,0],['moth',12,.45,2],['wax',8,.7,4]]},
+      {title:'잔에 닿는 숟가락',memory:'컵에 부딪히는 숟가락 소리',note:'둘만의 신호: 5분만 더 있어 줘.',groups:[['conductor',2,3,0],['wax',16,.45,1],['felt',5,1.2,3]]},
+      {title:'돌아오는 발소리',memory:'되돌아가기로 한 발소리',note:'발소리가 멀어지다 멈추더니, 다시 계단을 올라왔다.',groups:[['skip',13,.46,0],['wisp',9,.59,2],['moth',8,.42,5]]},
+      {title:'두 번 펼친 편지',memory:'두 번 펼쳐진 편지',note:'종이는 두 번째에 다르게 접혔다. 희망에는 자기만의 소리가 있다.',groups:[['felt',10,.85,0],['conductor',3,2.4,1],['moth',12,.45,4]]},
+      {title:'바닥 너머의 웃음',memory:'마룻바닥 너머의 웃음소리',note:'이웃의 이름은 끝내 몰랐다. 하지만 그녀의 웃음은 외우고 있었다.',groups:[['wax',21,.36,0],['moth',17,.32,2],['wisp',5,.8,6]]},
+      {title:'3분 느린 시계',memory:'3분 느린 시계',note:'에이다는 그대로 두었다. 함께하는 3분이 더 소중했다.',groups:[['wisp',14,.48,0],['skip',13,.43,2],['felt',5,1,6]]},
+      {title:'겨울의 유리',memory:'겨울에 울리는 유리',note:'기록 보관소는 닿으면 되울리기 시작했다. 그들의 이름을 배우고 있었다.',groups:[['felt',12,.76,0],['wax',18,.37,2],['conductor',3,2.4,4]]},
+      {title:'어려운 이름',memory:'어려운 이름을 연습하는 사람',note:'그녀는 모음이 딱 맞는 열쇠처럼 느껴질 때까지 연습했다.',groups:[['moth',24,.3,0],['skip',17,.38,2],['wisp',8,.6,6]]},
+      {title:'마지막 정원 대문',memory:'딸깍 닫히는 정원 대문',note:'잠긴 적은 한 번도 없었다. 그 점이 그녀가 기억하고 싶은 부분이었다.',groups:[['conductor',5,1.7,0],['wisp',12,.45,1],['felt',10,.8,4]]},
+      {title:'보내지 못한 메시지',memory:'끝내 보내지 않은 음성 메시지',note:'전화가 꺼진 뒤에도 에이다의 화면에는 파형이 오래 남아 있었다.',groups:[['felt',14,.66,0],['wax',20,.34,2],['moth',14,.34,5]]},
+      {title:'두 개의 솔직한 문장',memory:'두 솔직한 문장 사이의 정적',note:'침묵조차 이런 뜻일 수 있다: 듣고 있어요.',groups:[['skip',20,.31,0],['wisp',14,.43,1.5],['conductor',5,1.7,5]]},
+      {title:'멈추는 열쇠',memory:'자물쇠 앞에서 멈칫하는 열쇠',note:'에이다는 매일 밤 그 멈칫함을 들었다. 그것이 한 번 더 일어나도록 박물관을 지었다.',groups:[['felt',17,.58,0],['conductor',5,1.7,2],['moth',19,.31,4]]},
+      {title:'누군가 안에서 기다린다',memory:'안에서 기다리는 한 사람',note:'그녀는 마침내 병들이 도시만을 위한 것이 아니었음을 깨달았다.',groups:[['wax',20,.3,0],['moth',18,.3,1],['skip',15,.38,2],['wisp',12,.43,4],['felt',11,.7,7],['conductor',4,1.8,9]]},
+      {title:'문이 열린다',memory:'기다리던 사람을 위해 열리는 문',note:'마지막 음반이 재생된다. 어딘가에서 빗장이 올라간다. 도시는 누군가를 집으로 맞이하는 법을 기억한다.',groups:[['wax',20,.29,0],['moth',18,.29,1],['skip',16,.37,2],['wisp',14,.4,4],['felt',12,.69,6],['conductor',5,1.7,9],['silence',1,0,16]]}
     ];
 
     let W=1000,H=620,dpr=1, route=[],routeLength=0,pads=[],background=null,routeNo=0,boardMobile=false;
@@ -219,7 +219,7 @@
         osc.type='sine';osc.frequency.setValueAtTime(frequency,now);osc.frequency.exponentialRampToValueAtTime(frequency*.78,now+duration);
         gain.gain.setValueAtTime(volume,now);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
         osc.connect(gain).connect(audioContext.destination);osc.start(now);osc.stop(now+duration+.01);
-      }catch{soundOn=false;$('sound-btn').textContent='Sound unavailable'}
+      }catch{soundOn=false;$('sound-btn').textContent='소리를 사용할 수 없음'}
     }
     function seeded(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
     function catmull(a,b,c,d,t){return .5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t*t*t)}
@@ -292,7 +292,7 @@
       if(!selectedTower&&!selectedType){area.innerHTML='<div class="empty-inspector"><div class="empty-mark">◎</div><strong>Everything has a place.</strong><p>Select an instrument to prepare a plinth, or tap one already in the hall to restore or sell it. Build and restore between waves.</p></div>';return}
       const t=selectedTower,def=TOWERS.find(x=>x.id===(t?.type||selectedType)),level=t?.level||0;
       const next=def.upgrades[level],canAct=phase==='prep';
-      area.innerHTML=`<div class="inspect-lead"><span class="tower-icon" style="--accent:${def.color}">${def.symbol}</span><div><h4>${def.name}</h4><p>${t?`Plinth ${String(t.pad.id).padStart(2,'0')} · ${level===0?'Original':`Restoration ${roman[level-1]}`}`:'Ready for a plinth'}</p></div></div><p class="inspect-desc">${def.desc}</p><div class="levels-label">Four restorations ${t?'· '+level+' / 4':''}</div><div class="levels">${def.upgrades.map((_,i)=>`<span class="${i<level?'on':''}"></span>`).join('')}</div><ol class="upgrade-list">${def.upgrades.map((u,i)=>`<li class="${i<level?'done':i===level?'now':''}"><span class="num">${roman[i]}</span><span>${u[0]}${i===level?` · ${u[2]}`:''}</span><span>${i<level?'✓':`◈ ${u[1]}`}</span></li>`).join('')}</ol><div class="inspect-buttons">${t?`<button type="button" class="primary" id="upgrade-btn" ${!canAct||!next||money<next[1]?'disabled':''}>${next?`Restore · ◈ ${next[1]}`:'Fully restored'}</button><button type="button" class="quiet-btn" id="sell-btn" ${!canAct?'disabled':''}>Sell · ◈ ${Math.floor(t.invested*.7)}</button>`:`<button type="button" class="primary" id="inspect-place" ${!canAct?'disabled':''}>Choose a plinth · ◈ ${def.cost}</button>`}</div>`;
+      area.innerHTML=`<div class="inspect-lead"><span class="tower-icon" style="--accent:${def.color}">${def.symbol}</span><div><h4>${def.name}</h4><p>${t?`Plinth ${String(t.pad.id).padStart(2,'0')} · ${level===0?'Original':`Restoration ${roman[level-1]}`}`:'받침대 준비 완료'}</p></div></div><p class="inspect-desc">${def.desc}</p><div class="levels-label">Four restorations ${t?'· '+level+' / 4':''}</div><div class="levels">${def.upgrades.map((_,i)=>`<span class="${i<level?'on':''}"></span>`).join('')}</div><ol class="upgrade-list">${def.upgrades.map((u,i)=>`<li class="${i<level?'done':i===level?'now':''}"><span class="num">${roman[i]}</span><span>${u[0]}${i===level?` · ${u[2]}`:''}</span><span>${i<level?'✓':`◈ ${u[1]}`}</span></li>`).join('')}</ol><div class="inspect-buttons">${t?`<button type="button" class="primary" id="upgrade-btn" ${!canAct||!next||money<next[1]?'disabled':''}>${next?`Restore · ◈ ${next[1]}`:'완전히 복원됨'}</button><button type="button" class="quiet-btn" id="sell-btn" ${!canAct?'disabled':''}>Sell · ◈ ${Math.floor(t.invested*.7)}</button>`:`<button type="button" class="primary" id="inspect-place" ${!canAct?'disabled':''}>Choose a plinth · ◈ ${def.cost}</button>`}</div>`;
       $('upgrade-btn')?.addEventListener('click',upgradeSelected);
       $('sell-btn')?.addEventListener('click',sellSelected);
       $('inspect-place')?.addEventListener('click',()=>$('board').focus());
@@ -300,7 +300,7 @@
       if(focusedAction==='sell-btn')$('sell-btn')?.focus({preventScroll:true});
     }
     function renderLedger(){
-      if(wave===0){$('entry-number').textContent='Curator’s note · 00';$('ledger-quote').textContent='“The city did not go silent all at once. It simply stopped noticing.”';$('ledger-detail').textContent='Ada Vale put a glass jar beside the last record player and began collecting what everyone else had left behind.'}
+      if(wave===0){$('entry-number').textContent='큐레이터의 메모 · 00';$('ledger-quote').textContent='"도시는 한꺼번에 조용해진 것이 아니다. 그저 알아채기를 멈췄을 뿐이다."';$('ledger-detail').textContent='에이다 베일은 마지막 레코드플레이어 옆에 유리병을 두고, 모두가 두고 간 것들을 모으기 시작했습니다.'}
       else{const w=WAVES[wave-1];$('entry-number').textContent=`Restored sound · ${String(wave).padStart(2,'0')} / 20`;$('ledger-quote').textContent=`“${w.memory}.”`;$('ledger-detail').textContent=w.note}
       $('ledger-rule').innerHTML=Array.from({length:20},(_,i)=>`<span class="${i<wave?'restored':''}"></span>`).join('');
       $('ledger-rule').setAttribute('aria-label',`${wave} of 20 memories recovered`);
@@ -311,42 +311,42 @@
       if(phase==='prep'){
         const w=WAVES[wave];$('wave-kicker').textContent=`Preparation · wave ${String(wave+1).padStart(2,'0')} of 20`;
         $('wave-title').textContent=w.title;$('wave-desc').textContent=`Protect the jar holding ${w.memory.toLowerCase()}. The groove is freshly etched for tonight.`;
-        $('status-line').textContent='Workshop open: build, restore, or sell. Begin when you are ready.';
-        start.textContent='Begin wave ↗';start.disabled=false;speedBtn.disabled=true;pauseBtn.disabled=true;pauseBtn.textContent='일시정지';
+        $('status-line').textContent='공방 열림: 건설, 복원, 판매가 가능합니다. 준비되면 시작하세요.';
+        start.textContent='웨이브 시작 ↗';start.disabled=false;speedBtn.disabled=true;pauseBtn.disabled=true;pauseBtn.textContent='일시정지';
         const unique=[...new Set(w.groups.map(g=>g[0]))];$('enemy-line').innerHTML=unique.map(id=>`<span class="enemy-chip" style="--chip:${ENEMIES[id].color}"><i></i>${ENEMIES[id].name}</span>`).join('');
-        $('board-hint').textContent=selectedType?`Placing ${TOWERS.find(t=>t.id===selectedType).name}. Tap an empty numbered plinth.`:'Select an instrument, then tap a numbered plinth. Tap a built instrument to restore it.';
+        $('board-hint').textContent=selectedType?`Placing ${TOWERS.find(t=>t.id===selectedType).name}. Tap an empty numbered plinth.`:'도구를 선택한 뒤 번호가 붙은 받침대를 탭하세요. 지어진 도구를 탭하면 복원합니다.';
       }else if(phase==='wave'){
         $('wave-kicker').textContent=`Now playing · wave ${String(wave+1).padStart(2,'0')} of 20`;
-        $('wave-title').textContent=WAVES[wave].title;$('wave-desc').textContent='The Hush is on the groove. The workshop will reopen when the last creature has passed.';
+        $('wave-title').textContent=WAVES[wave].title;$('wave-desc').textContent='정적이 홈 위에 있습니다. 마지막 생물이 지나가면 공방이 다시 열립니다.';
         $('status-line').textContent=`${events.length-eventIndex} waiting · ${enemies.length} on the groove${paused?' · paused':''}`;
-        start.textContent='Wave underway';start.disabled=true;speedBtn.disabled=false;pauseBtn.disabled=false;pauseBtn.textContent=paused?'재개':'일시정지';
-        $('board-hint').textContent=paused?'The record is paused. Resume when ready.':'Listen closely. Restoration resumes between waves.';
+        start.textContent='웨이브 진행 중';start.disabled=true;speedBtn.disabled=false;pauseBtn.disabled=false;pauseBtn.textContent=paused?'재개':'일시정지';
+        $('board-hint').textContent=paused?'음반이 일시정지되었습니다. 준비되면 재개하세요.':'귀 기울여 보세요. 복원은 웨이브 사이에 재개됩니다.';
       }else{
-        const won=phase==='victory';$('wave-kicker').textContent=won?'Archive complete · 20 of 20':'Archive lost · shift ended';
-        $('wave-title').textContent=won?'The city remembers.':'The record fell silent.';
-        $('wave-desc').textContent=won?'Ada opens the museum doors. Outside, a city full of small sounds is waiting.':'The Hush reached the final record. Ada can etch another route and begin again.';
-        $('status-line').textContent=won?'Twenty sounds returned to the city.':'Every collection can begin again.';
-        start.textContent='Begin a new shift ↗';start.disabled=false;speedBtn.disabled=true;pauseBtn.disabled=true;
-        $('enemy-line').innerHTML='';$('board-hint').textContent=won?'The last jar holds the sound of someone coming home.':'A new route will be different.';
+        const won=phase==='victory';$('wave-kicker').textContent=won?'기록 보관소 완료 · 20 / 20':'기록 보관소 상실 · 근무 종료';
+        $('wave-title').textContent=won?'도시는 기억한다.':'음반이 침묵했다.';
+        $('wave-desc').textContent=won?'에이다가 박물관 문을 엽니다. 밖에는 작은 소리들로 가득한 도시가 기다리고 있습니다.':'정적이 마지막 음반에 닿았습니다. 에이다는 다른 경로를 새겨 다시 시작할 수 있습니다.';
+        $('status-line').textContent=won?'스무 개의 소리가 도시로 돌아왔습니다.':'모든 수집은 다시 시작할 수 있습니다.';
+        start.textContent='새 근무 시작 ↗';start.disabled=false;speedBtn.disabled=true;pauseBtn.disabled=true;
+        $('enemy-line').innerHTML='';$('board-hint').textContent=won?'마지막 병에는 누군가 집에 돌아오는 소리가 담겨 있습니다.':'새 경로는 달라질 것입니다.';
       }
       speedBtn.textContent=`${speed}×`;
       renderHUD();renderShop();renderInspector();renderLedger();
     }
     function selectType(id){selectedType=selectedType===id?null:id;selectedTower=null;padCursor=null;
       if(selectedType)tone(420,.08);renderShop();renderInspector();
-      $('board-hint').textContent=selectedType?`${TOWERS.find(t=>t.id===selectedType).name} selected. Tap an empty numbered plinth.`:'Tap a built instrument to inspect it, or choose another instrument.';
+      $('board-hint').textContent=selectedType?`${TOWERS.find(t=>t.id===selectedType).name} selected. Tap an empty numbered plinth.`:'지어진 도구를 탭해 점검하거나, 다른 도구를 고르세요.';
     }
     function selectTower(t){selectedTower=t;selectedType=null;padCursor=t.pad;renderShop();renderInspector();
       $('board-hint').textContent=`${TOWERS.find(x=>x.id===t.type).name} on plinth ${t.pad.id}. Restore it at the conservation desk.`;tone(490,.075);
     }
-    function upgradeSelected(){const t=selectedTower;if(!t||phase!=='prep'||t.level>=4)return;const upgrade=TOWERS.find(x=>x.id===t.type).upgrades[t.level];if(money<upgrade[1])return toast('Not enough copper for that restoration.');
+    function upgradeSelected(){const t=selectedTower;if(!t||phase!=='prep'||t.level>=4)return;const upgrade=TOWERS.find(x=>x.id===t.type).upgrades[t.level];if(money<upgrade[1])return toast('그 복원에 필요한 구리가 부족합니다.');
       money-=upgrade[1];t.invested+=upgrade[1];t.level++;recalcBuffs();renderHUD();renderInspector();renderShop();tone(620,.15);toast(`${upgrade[0]} restored.`);
     }
-    function sellSelected(){const t=selectedTower;if(!t||phase!=='prep')return;money+=Math.floor(t.invested*.7);t.pad.tower=null;towers=towers.filter(x=>x!==t);selectedTower=null;padCursor=null;recalcBuffs();renderHUD();renderInspector();renderShop();tone(280,.11);toast('Instrument returned to the conservation desk.');}
+    function sellSelected(){const t=selectedTower;if(!t||phase!=='prep')return;money+=Math.floor(t.invested*.7);t.pad.tower=null;towers=towers.filter(x=>x!==t);selectedTower=null;padCursor=null;recalcBuffs();renderHUD();renderInspector();renderShop();tone(280,.11);toast('도구가 보존 데스크로 돌아갔습니다.');}
     function tryPad(p){if(!p)return;
       if(p.tower){selectTower(p.tower);return}
-      if(!selectedType){toast('Choose an instrument in the workshop first.');return}
-      if(phase!=='prep'){toast('The workshop reopens after the wave.');return}
+      if(!selectedType){toast('먼저 공방에서 도구를 고르세요.');return}
+      if(phase!=='prep'){toast('공방은 웨이브가 끝난 뒤 다시 열립니다.');return}
       const def=TOWERS.find(t=>t.id===selectedType);if(money<def.cost){toast(`You need ${def.cost-money} more copper.`);return}
       const t={id:uid(),type:def.id,x:p.x,y:p.y,pad:p,level:0,invested:def.cost,cooldown:.25,buff:0,look:-Math.PI/2};
       money-=def.cost;p.tower=t;towers.push(t);recalcBuffs();selectedTower=t;selectedType=null;padCursor=p;renderHUD();renderShop();renderInspector();
@@ -374,7 +374,7 @@
       if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].includes(e.key)){
         e.preventDefault();const delta=(e.key==='ArrowRight'||e.key==='ArrowDown')?1:-1;
         let i=padCursor?pads.indexOf(padCursor):-1;i=(i+delta+pads.length)%pads.length;padCursor=pads[i];hoverPad=padCursor;
-        $('board-hint').textContent=`Plinth ${padCursor.id}, ${padCursor.tower?'occupied':'empty'}. Press Enter to ${padCursor.tower?'inspect':'place an instrument'}.`;
+        $('board-hint').textContent=`Plinth ${padCursor.id}, ${padCursor.tower?'occupied':'empty'}. Press Enter to ${padCursor.tower?'inspect':'도구 배치'}.`;
         canvas.setAttribute('aria-label',`Museum defense board. Plinth ${padCursor.id} is ${padCursor.tower?'occupied':'empty'}. Use arrow keys to move and Enter to select.`);
       }else if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!padCursor)padCursor=pads[0];tryPad(padCursor)}
       else if(e.key==='Escape'){e.preventDefault();selectedType=null;selectedTower=null;hoverPad=null;renderShop();renderInspector()}
@@ -383,10 +383,10 @@
     $('speed-btn').addEventListener('click',()=>{speed=speed===1?2:1;$('speed-btn').textContent=`${speed}×`;tone(speed===2?590:390,.08)});
     $('pause-btn').addEventListener('click',()=>{if(phase!=='wave')return;paused=!paused;renderWave()});
     $('sound-btn').addEventListener('click',()=>{soundOn=!soundOn;$('sound-btn').textContent=soundOn?'소리 켜짐':'소리 꺼짐';tone(660,.15)});
-    $('route-btn').addEventListener('click',()=>{if((wave>0||towers.length||phase==='wave')&&!confirm('Begin a new shift? This clears the current archive and builds.'))return;resetGame()});
+    $('route-btn').addEventListener('click',()=>{if((wave>0||towers.length||phase==='wave')&&!confirm('새 근무를 시작할까요? 현재 기록 보관소와 건설물이 초기화됩니다.'))return;resetGame()});
     function resetGame(){towers=[];enemies=[];effects=[];events=[];eventIndex=0;elapsed=0;phase='prep';wave=0;money=190;lives=20;selectedType=null;selectedTower=null;hoverPad=null;padCursor=null;speed=1;paused=false;buildRoute();renderWave();toast(`New groove ${routeNo} etched.`)}
 
-    function startWave(){if(phase!=='prep')return;if(!towers.length){toast('Install at least one instrument before beginning.');return}
+    function startWave(){if(phase!=='prep')return;if(!towers.length){toast('시작하기 전에 도구를 한 개 이상 설치하세요.');return}
       events=WAVES[wave].groups.flatMap(([type,count,gap,at])=>Array.from({length:count},(_,i)=>({type,time:at+i*gap}))).sort((a,b)=>a.time-b.time);
       eventIndex=0;elapsed=0;enemies=[];phase='wave';paused=false;selectedType=null;selectedTower=null;padCursor=null;for(const t of towers)t.cooldown=Math.min(t.cooldown,.32);
       renderWave();tone(330,.16);setTimeout(()=>tone(440,.16),105);
@@ -424,8 +424,8 @@
       }
       return false;
     }
-    function clearWave(){const cleared=wave+1;wave++;money+=36+cleared*10;phase=wave>=WAVES.length?'victory':'prep';paused=false;speed=1;renderWave();tone(523,.23);setTimeout(()=>tone(659,.23),160);setTimeout(()=>tone(784,.3),320);toast(phase==='victory'?'The museum is whole again.':`Sound ${String(cleared).padStart(2,'0')} restored · +${36+cleared*10} copper`)}
-    function defeat(){phase='defeat';paused=false;renderWave();tone(190,.4);toast('The Hush reached the final record.');}
+    function clearWave(){const cleared=wave+1;wave++;money+=36+cleared*10;phase=wave>=WAVES.length?'victory':'prep';paused=false;speed=1;renderWave();tone(523,.23);setTimeout(()=>tone(659,.23),160);setTimeout(()=>tone(784,.3),320);toast(phase==='victory'?'박물관이 다시 온전해졌습니다.':`Sound ${String(cleared).padStart(2,'0')} restored · +${36+cleared*10} copper`)}
+    function defeat(){phase='defeat';paused=false;renderWave();tone(190,.4);toast('정적이 마지막 음반에 닿았습니다.');}
     function update(dt){visualTime+=dt;if(phase!=='wave'||paused){effects=effects.filter(e=>(e.t-=dt)>0);return}
       dt*=speed;elapsed+=dt;
       while(eventIndex<events.length&&events[eventIndex].time<=elapsed)spawn(events[eventIndex++].type);
@@ -468,7 +468,7 @@
       const begin=pointOnRoute(44),end=pointOnRoute(routeLength-42);
       for(const [p,letter,color] of [[begin,'A','#b5dedb'],[end,'B','#f0b6a2']]){c.fillStyle=color;c.beginPath();c.arc(p.x,p.y,19,0,TAU);c.fill();c.fillStyle='#183044';c.font='700 13px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(letter,p.x,p.y+1)}
       c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle='rgba(240,225,202,.49)';c.font='700 10px system-ui';
-      c.fillText('ENTRANCE / THE HUSH',35,45);c.fillText('LAST PLAYABLE RECORD',35,H-33);
+      c.fillText('입구 / 정적',35,45);c.fillText('마지막 재생 가능한 음반',35,H-33);
       c.textAlign='right';c.fillText(`GROOVE NO. ${routeNo}`,W-35,H-33);
     }
     function disc(c,x,y,r,fill,stroke){c.beginPath();c.arc(x,y,r,0,TAU);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.stroke()}}
@@ -534,10 +534,10 @@
       else if(e.kind==='line'){ctx.strokeStyle=e.color;ctx.shadowColor=e.color;ctx.shadowBlur=9;ctx.lineWidth=e.width;ctx.beginPath();ctx.moveTo(e.x1,e.y1);ctx.lineTo(e.x2,e.y2);ctx.stroke()}
       else{ctx.fillStyle=e.color;ctx.fillRect(e.x,e.y,3.5,3.5)}ctx.restore()}}
     function drawOverlay(){if(!paused&&phase!=='victory'&&phase!=='defeat')return;ctx.save();ctx.fillStyle='rgba(6,16,28,.72)';ctx.fillRect(0,0,W,H);
-      ctx.textAlign='center';ctx.fillStyle='#dfa56f';ctx.font='700 13px system-ui';ctx.fillText(paused?'THE RECORD IS PAUSED':phase==='victory'?'ALL TWENTY SOUNDS RESTORED':'THE ARCHIVE IS QUIET',W/2,H/2-35);
+      ctx.textAlign='center';ctx.fillStyle='#dfa56f';ctx.font='700 13px system-ui';ctx.fillText(paused?'음반이 일시정지됨':phase==='victory'?'스무 개의 소리 전부 복원됨':'기록 보관소가 고요하다',W/2,H/2-35);
       ctx.fillStyle='#fff2da';ctx.font=`italic ${Math.min(42,W*.055)}px Georgia`;
-      ctx.fillText(paused?'A moment between notes':phase==='victory'?'The city remembers':'Begin again, curator',W/2,H/2+10);
-      ctx.fillStyle='#bbcad0';ctx.font='12px system-ui';ctx.fillText(paused?'Use Resume below to keep playing.':phase==='victory'?'The sound of a door opening is safe.':'A fresh groove is waiting.',W/2,H/2+39);ctx.restore()}
+      ctx.fillText(paused?'음과 음 사이의 순간':phase==='victory'?'도시는 기억한다':'다시 시작하세요, 큐레이터',W/2,H/2+10);
+      ctx.fillStyle='#bbcad0';ctx.font='12px system-ui';ctx.fillText(paused?'아래의 재개를 눌러 계속 플레이하세요.':phase==='victory'?'문이 열리는 소리는 안전합니다.':'새 홈이 기다리고 있습니다.',W/2,H/2+39);ctx.restore()}
     function draw(){if(!background)return;ctx.clearRect(0,0,W,H);ctx.drawImage(background,0,0,W,H);drawPads();for(const t of towers)drawTower(t);for(const e of enemies)drawEnemy(e);drawEffects();
       const p=hoverPad||padCursor;if(p&&!p.tower&&selectedType&&phase==='prep'){
         const t={type:selectedType,level:0};ctx.save();ctx.fillStyle='rgba(172,235,217,.07)';ctx.strokeStyle='rgba(172,235,217,.35)';ctx.setLineDash([7,7]);ctx.beginPath();ctx.arc(p.x,p.y,stats(t).range,0,TAU);ctx.fill();ctx.stroke();ctx.restore();

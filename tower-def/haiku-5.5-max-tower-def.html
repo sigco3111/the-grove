@@ -474,7 +474,7 @@ const BELLS = {
       { name: 'Bright Brass', cost: 58, text: 'Clapper strikes harder: damage 6 → 9.', apply: s => { s.dmg = 9; } },
       { name: 'Quickened Wrist', cost: 91, text: 'Rings faster: every 0.55 s → 0.42 s.', apply: s => { s.interval = 0.42; } },
       { name: 'Twin Clappers', cost: 143, text: 'Each ring also strikes a neighbour within 1.2 cells for half damage.', apply: s => { s.twin = true; } },
-      { name: 'Perfect Pitch', cost: 208, text: 'A quarter of rings land true for double damage. Reach +0.4.', apply: s => { s.crit = 0.25; s.range += 0.4; } },
+      { name: '절대음감', cost: 208, text: 'A quarter of rings land true for double damage. Reach +0.4.', apply: s => { s.crit = 0.25; s.range += 0.4; } },
     ],
     lore: 'Every apprentice learns on a handbell first. Quick hands, a small voice, and a ring that finds the gap in the fog. It is the first bell a Ringer is trusted with, and the last one put down.',
   },
@@ -490,7 +490,7 @@ const BELLS = {
     lore: 'The Vale’s heaviest voice. Its ring rolls over the fields like wind through barley, and everything it touches remembers being struck. It was cast for the Evening Peal and never meant to be quiet.',
   },
   fork: {
-    name: 'Tuning Fork', role: 'Support · slow', pitch: 9, note: 'A', cost: 80, color: '#7fd6c6',
+    name: '소리굽쇠', role: 'Support · slow', pitch: 9, note: 'A', cost: 80, color: '#7fd6c6',
     base: { range: 2.2, slow: 0.35, slowTime: 1.0, vuln: 0, dps: 3 },
     tiers: [
       { name: 'Long Hum', cost: 65, text: 'The hum lingers 2 s after an enemy leaves its reach.', apply: s => { s.slowTime = 2.0; } },
