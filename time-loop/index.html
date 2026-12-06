@@ -1414,7 +1414,7 @@
         function renderProviderMenu() {
             let html = '<li role="option" data-value="all"' +
                 (state.provider === 'all' ? ' class="active"' : '') +
-                '><span>All Providers</span><span class="count">' + cards.length + '</span></li>';
+                '><span>모든 제공사</span><span class="count">' + cards.length + '</span></li>';
             presentProviders.forEach(p => {
                 html += '<li role="option" data-value="' + p + '"' +
                     (state.provider === p ? ' class="active"' : '') + '>' +
@@ -1423,7 +1423,7 @@
             });
             providerDD.querySelector('.dropdown-menu').innerHTML = html;
             setToggle(providerDD, state.provider === 'all'
-                ? '<span>All Providers</span>'
+                ? '<span>모든 제공사</span>'
                 : logo(PROVIDERS[state.provider].logo) + '<span>' + PROVIDERS[state.provider].name + '</span>');
         }
 
@@ -1431,7 +1431,7 @@
             const models = modelsFor(state.provider);
             const allLabel = state.provider === 'all'
                 ? '모든 모델'
-                : 'All ' + PROVIDERS[state.provider].name + ' Models';
+                : PROVIDERS[state.provider].name + ' 전체 모델';
             let html = '<li role="option" data-value="all"' +
                 (state.model === 'all' ? ' class="active"' : '') +
                 '><span>' + allLabel + '</span></li>';

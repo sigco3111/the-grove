@@ -2706,18 +2706,18 @@ void main() {
         const setToggle = (dd, html) => { dd.querySelector('.dd-current').innerHTML = html; };
 
         function renderProviderMenu() {
-            let html = option('all', state.provider === 'all', '<span>All Providers</span><span class="count">' + cards.length + '</span>');
+            let html = option('all', state.provider === 'all', '<span>모든 제공사</span><span class="count">' + cards.length + '</span>');
             presentProviders.forEach(p => {
                 html += option(p, state.provider === p, logo(PROVIDERS[p].logo) + '<span>' + PROVIDERS[p].name + '</span><span class="count">' + countProvider(p) + '</span>');
             });
             providerDD.querySelector('.dropdown-menu').innerHTML = html;
             setToggle(providerDD, state.provider === 'all'
-                ? '<span>All Providers</span>'
+                ? '<span>모든 제공사</span>'
                 : logo(PROVIDERS[state.provider].logo) + '<span>' + PROVIDERS[state.provider].name + '</span>');
         }
 
         function renderModelMenu() {
-            const allLabel = state.provider === 'all' ? '모든 모델' : 'All ' + PROVIDERS[state.provider].name + ' Models';
+            const allLabel = state.provider === 'all' ? '모든 모델' : PROVIDERS[state.provider].name + ' 전체 모델';
             let html = option('all', state.model === 'all', '<span>' + allLabel + '</span>');
             modelsFor(state.provider).forEach(m => {
                 const p = providerOf(m);
