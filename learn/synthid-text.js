@@ -180,7 +180,7 @@ function renderVectorStage() {
     <span class="bar-track" aria-hidden="true"><span class="vector-bar" style="--value:${current[index].toFixed(6)}"></span></span>
     <span class="vector-value">${current[index].toFixed(3)}</span>
   </div>`).join('');
-  $('#vector-stage-label').textContent = vectorStage === 0 ? 'Base distribution' : `After g-layer ${vectorStage}`;
+  $('#vector-stage-label').textContent = vectorStage === 0 ? '기본 분포' : `After g-layer ${vectorStage}`;
   $('#vector-back').disabled = vectorStage === 0;
   $('#vector-next').disabled = vectorStage === G_LAYERS.length;
   if (vectorStage === 0) {
@@ -676,7 +676,7 @@ function updateMotionControl() {
   const button = $('#motion-toggle');
   if (!button) return;
   button.setAttribute('aria-pressed', String(motionPaused));
-  button.textContent = motionPaused ? 'Resume motion' : 'Pause motion';
+  button.textContent = motionPaused ? '모션 재개' : '모션 멈춤';
   heroController?.sync();
 }
 

@@ -686,13 +686,13 @@ const MOVES = { '-1': 'L', 0: 'S', 1: 'R' };
 
 function stateWords(q, m) {
   switch (q.f) {
-    case SCAN: return 'Scan: moving right to the next square that still holds a plain 0 or 1.';
+    case SCAN: return '스캔: 아직 평범한 0 또는 1이 있는 다음 칸으로 오른쪽 이동.';
     case GO: return `Go: walking to the ${DIRECTION_NAMES[q.j]} neighbour, ${plural(q.d, 'square')} to the ${m.program.offsets[q.j] < 0 ? 'left' : 'right'}.`;
     case READ: return `Read: adding the ${DIRECTION_NAMES[q.j]} neighbour’s old value to the count.`;
-    case HOME: return 'Home: walking back to the marked cell.';
-    case PRINT: return 'Print: writing the old and new values side by side.';
-    case BACK: return q.m === 0 ? 'Back: rewinding to ⟨ before the commit sweep.' : 'Back: rewinding to ⟨ to start the next generation.';
-    default: return 'Commit: keeping the new half of every pair.';
+    case HOME: return '홈: 표시된 칸으로 되돌아갑니다.';
+    case PRINT: return '출력: 이전 값과 새 값을 나란히 씁니다.';
+    case BACK: return q.m === 0 ? '되감기: 커밋 스윕 전의 ⟨로 되돌립니다.' : '되감기: 다음 세대를 시작하기 위해 ⟨로 되돌립니다.';
+    default: return '커밋: 모든 쌍에서 새 값 절반을 남깁니다.';
   }
 }
 
@@ -703,7 +703,7 @@ function cellName(m, p) {
 
 function storyText(m) {
   const t = m.last();
-  if (!t) return ui.note || 'Ready. Scan starts at the left end. Press Step to watch one move at a time, or Run.';
+  if (!t) return ui.note || '준비됨. 스캔은 왼쪽 끝에서 시작합니다. 단계를 눌러 한 동작씩 보거나 실행을 누르세요.';
   const S = m.program.states, q = S[t.state], nq = S[t.next], at = `square ${t.at}`;
   switch (t.event) {
     case EV_MARK: return `Found a cell at ${at}${cellName(m, t.at)} and marked it ${SYMBOLS[t.write]}. Next, its north-west neighbour.`;
@@ -712,7 +712,7 @@ function storyText(m) {
       const nv = nextValue(t.write);
       return `Printed ${SYMBOLS[t.write]} at ${at}: ${q.o ? 'alive' : 'dead'} with ${plural(q.c, 'live neighbour')}, so ${nv ? 'alive' : 'dead'} next generation.`;
     }
-    case EV_ALL_DONE: return 'Scan reached ⟩, so every cell holds a pair. Rewind, then commit.';
+    case EV_ALL_DONE: return '스캔이 ⟩에 도달해 모든 칸이 쌍을 가집니다. 되감은 뒤 커밋하세요.';
     case EV_GENERATION: return `Generation ${m.generation} is on the tape. Rewinding to start the next one.`;
   }
   switch (q.f) {
@@ -720,8 +720,8 @@ function storyText(m) {
     case GO: return nq.f === READ ? `Arrived at the ${DIRECTION_NAMES[q.j]} neighbour, ${at}.` : `Walking ${t.move < 0 ? 'left' : 'right'}: ${plural(q.d - 1, 'square')} to the ${DIRECTION_NAMES[q.j]} neighbour.`;
     case HOME:
       if (!isMark(t.symbol)) return `Walking ${t.move < 0 ? 'left' : 'right'}, back toward the mark.`;
-      return nq.f === PRINT ? 'Back at the mark with all eight neighbours counted.' : `Back at the mark. Next, the ${DIRECTION_NAMES[nq.j]} neighbour.`;
-    case BACK: return t.symbol === LEFT_END ? (q.m === 0 ? 'At ⟨. The commit sweep starts.' : 'At ⟨. Scan starts the next generation.') : 'Rewinding left.';
+      return nq.f === PRINT ? '여덟 이웃을 모두 센 뒤 표시된 칸으로 돌아왔습니다.' : `Back at the mark. Next, the ${DIRECTION_NAMES[nq.j]} neighbour.`;
+    case BACK: return t.symbol === LEFT_END ? (q.m === 0 ? '⟨에 있습니다. 커밋 스윕이 시작됩니다.' : '⟨에 있습니다. 다음 세대 스캔이 시작됩니다.') : '왼쪽으로 되감는 중.';
     case COMMIT: return isPair(t.symbol) ? `Commit: ${SYMBOLS[t.symbol]} → ${SYMBOLS[t.write]} at ${at}.` : `Commit passes ${SYMBOLS[t.symbol]}.`;
   }
   return '';
@@ -774,7 +774,7 @@ function updateWords() {
   updateRegister(q);
   setText(els.stateWords, `<span class="formal">${stateHTML(q)}</span> ${stateWords(q, m)}`, true);
   const t = m.peek();
-  setText(els.delta, t.next < 0 ? 'No rule here: the machine would halt.'
+  setText(els.delta, t.next < 0 ? '여기에 해당하는 규칙이 없습니다. 기계가 멈춥니다.'
     : `δ(${stateHTML(q)}, ${sq(t.symbol)}) = (${sq(t.write)}, ${MOVES[t.move]}, ${stateHTML(m.program.states[t.next])})`, true);
   setText(els.story, fast ? fastStory(m) : storyText(m));
   const politeness = ui.playing ? 'off' : 'polite';
@@ -820,8 +820,8 @@ function buildFold() {
   };
   const offsets = [-stride - 1, -stride, -stride + 1, -1, 1, stride - 1, stride, stride + 1];
   const S = 46, bx = 8, by = 8;
-  const boardSvg = [`<svg viewBox="0 0 ${(n + 5) * S + 16} ${(n + 2) * S + 16}" role="img" aria-label="The board folded into rows">`];
-  const lineW = 20, lineSvg = [`<svg viewBox="0 0 ${L * lineW + 16} 150" role="img" aria-label="The same squares as one tape">`];
+  const boardSvg = [`<svg viewBox="0 0 ${(n + 5) * S + 16} ${(n + 2) * S + 16}" role="img" aria-label="행으로 접힌 보드">`];
+  const lineW = 20, lineSvg = [`<svg viewBox="0 0 ${L * lineW + 16} 150" role="img" aria-label="같은 칸들을 하나의 테이프로">`];
   for (let p = 0; p < L; p++) {
     const { r, c } = where(p), s = sym(p), x = bx + (c + 1) * S, y = by + r * S;
     const data = s === '';
@@ -839,7 +839,7 @@ function buildFold() {
   boardEl.innerHTML = boardSvg.join('');
   lineEl.innerHTML = lineSvg.join('');
   boardEl.tabIndex = 0;
-  boardEl.setAttribute('aria-label', 'Folded board. Use the arrow keys to choose a cell.');
+  boardEl.setAttribute('aria-label', '접힌 보드. 화살표 키로 칸을 고르세요.');
 
   let selected = 1 + 3 * stride + 3; // the middle cell
   const signed = o => (o > 0 ? '+' + o : '−' + -o);
@@ -929,7 +929,7 @@ async function runCheck() {
     if (b % 30 === 29) { out.textContent = `${boards} boards checked…`; await new Promise(r => setTimeout(r, 0)); }
   }
   const secs = (performance.now() - t0) / 1000;
-  out.textContent = `${boards} random boards from 3 × 3 to 12 × 12, ${fmt(gens)} generations: ${bad === 0 ? 'no mismatches' : plural(bad, 'mismatch', 'mismatches')}. The machine took ${fmt(steps)} steps in ${secs.toFixed(2)} seconds.`;
+  out.textContent = `${boards} random boards from 3 × 3 to 12 × 12, ${fmt(gens)} generations: ${bad === 0 ? '불일치 없음' : plural(bad, 'mismatch', 'mismatches')}. The machine took ${fmt(steps)} steps in ${secs.toFixed(2)} seconds.`;
   btn.disabled = false;
 }
 
@@ -958,8 +958,8 @@ function load(board) {
 function setPlaying(on) {
   ui.playing = on;
   els.run.classList.toggle('on', on);
-  els.run.querySelector('span').textContent = on ? 'Pause' : 'Run';
-  els.run.setAttribute('aria-label', on ? 'Pause' : 'Run');
+  els.run.querySelector('span').textContent = on ? '일시정지' : '실행';
+  els.run.setAttribute('aria-label', on ? '일시정지' : '실행');
   els.run.querySelector('svg').innerHTML = on ? '<path d="M2 1h3v10H2zM7 1h3v10H7z"/>' : '<path d="M2 1l9 5-9 5z"/>';
   ui.dirty = true;
 }
@@ -1104,7 +1104,7 @@ $('cv-now').addEventListener('click', e => {
   board[i] ^= 1;
   setPlaying(false);
   load(board);
-  ui.note = 'Edited. The machine starts again from generation 0 with this board.';
+  ui.note = '수정되었습니다. 기계가 이 보드로 0세대부터 다시 시작합니다.';
   draw(0);
 });
 

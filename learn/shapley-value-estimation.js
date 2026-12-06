@@ -3,9 +3,9 @@
  * ------------------------------------------------------------------ */
 
 const FEATURES = [
-  { id: "size", name: "Size", short: "S", color: "#4ecdc4", cls: "size" },
+  { id: "size", name: "크기", short: "S", color: "#4ecdc4", cls: "size" },
   { id: "loc", name: "Location", short: "L", color: "#8b9cff", cls: "loc" },
-  { id: "age", name: "Age", short: "A", color: "#e889a8", cls: "age" }
+  { id: "age", name: "나이", short: "A", color: "#e889a8", cls: "age" }
 ];
 const N = 3;
 const NCOAL = 1 << N;
@@ -895,48 +895,48 @@ function refitKernel() {
 function buildQuiz() {
   const items = [
     {
-      q: "You drop Location from this house and the price falls by $35k. Why is that not Location’s Shapley value?",
+      q: "이 집에서 Location을 빼면 가격이 3.5만 달러 떨어집니다. 이것이 Location의 섀플리 값이 아닌 이유는?",
       options: [
-        "Because $35k is one marginal contribution — Location arriving last — not the average over every team it could join.",
-        "Because Shapley values are always percentages, never dollars.",
-        "Because you must standardize features before dropping them.",
-        "Because efficiency forbids any single-feature ablation."
+        "3.5만 달러는 하나의 한계 기여(Location이 마지막에 들어온 경우)일 뿐, Location이 합류할 수 있는 모든 팀에 대한 평균이 아니기 때문입니다.",
+        "섀플리 값은 항상 달러가 아니라 퍼센트이기 때문입니다.",
+        "특성을 빼기 전에 표준화해야 하기 때문입니다.",
+        "효율성 공리가 단일 특성 제거를 금지하기 때문입니다."
       ],
       good: 0,
       why: "Ablating one feature measures v(N) − v(N \\ {i}), the last-in gift. Shapley averages that gift with the first-in gift and every in-between team. Those numbers differ when features interact."
     },
     {
-      q: "The three Shapley values on this page add up to prediction minus baseline. What does that guarantee?",
+      q: "이 페이지의 세 섀플리 값을 더하면 예측값 빼기 기준값이 됩니다. 이것은 무엇을 보장할까요?",
       options: [
-        "That the model is linear.",
-        "That the leftover pie is fully allocated — no credit invented or discarded.",
-        "That the features are independent in the data.",
-        "That the sampling estimate has converged."
+        "모델이 선형이라는 것.",
+        "남은 파이가 모두 배분되어 크레딧이 새로 생기거나 버려지지 않는다는 것.",
+        "데이터에서 특성들이 독립이라는 것.",
+        "표본 추정이 수렴했다는 것."
       ],
       good: 1,
-      why: "Efficiency is an accounting identity of the definition (and of KernelSHAP’s constraint). It does not say the model is linear, the features are independent, or that a Monte Carlo estimate is tight."
+      why: "효율성은 정의(그리고 KernelSHAP 제약)의 회계 항등식입니다. 모델이 선형이라거나, 특성이 독립이라거나, 몬테카를로 추정이 정확하다는 뜻은 아닙니다."
     },
     {
-      q: "A 40-feature gradient-boosted model needs Shapley values at scoring time. Why not enumerate?",
+      q: "특성 40개짜리 그래디언트 부스팅 모델은 예측 시점에 섀플리 값이 필요합니다. 왜 전부 나열하지 않을까요?",
       options: [
-        "Because Shapley is undefined for more than ten features.",
+        "특성이 열 개를 넘으면 섀플리가 정의되지 않기 때문입니다.",
         "Because 2⁴⁰ coalitions cannot be evaluated; we sample orders or coalitions, or use TreeSHAP’s tree structure.",
-        "Because boosting already is a Shapley estimator.",
-        "Because negative values would cancel in the sum."
+        "부스팅 자체가 이미 섀플리 추정기이기 때문입니다.",
+        "음수 값이 합계에서 상쇄되기 때문입니다."
       ],
       good: 1,
-      why: "The definition is fine for any n. The wall is computational. Permutation sampling, KernelSHAP, and TreeSHAP are three ways to approximate or compute the same average without listing the power set."
+      why: "정의는 어떤 n에서도 유효합니다. 장벽은 계산입니다. 순열 샘플링, KernelSHAP, TreeSHAP은 멱집합을 나열하지 않고 같은 평균을 근사하거나 계산하는 세 가지 방법입니다."
     },
     {
-      q: "Age’s Shapley value is negative for this house. What does that literally mean?",
+      q: "이 집에서 Age의 섀플리 값은 음수입니다. 문자 그대로 무슨 뜻일까요?",
       options: [
-        "The feature should be removed from the training set.",
-        "On average over join-orders, setting Age to this house’s value (instead of the baseline) lowered the model’s price.",
-        "Age is not statistically significant.",
-        "The estimator failed the dummy axiom."
+        "그 특성을 학습 데이터에서 제거해야 한다는 뜻.",
+        "합류 순서 전체에 걸쳐 평균하면, Age를 기준값 대신 이 집의 값으로 설정했을 때 모델의 가격이 낮아졌다는 뜻.",
+        "Age가 통계적으로 유의하지 않다는 뜻.",
+        "추정기가 더미 공리를 만족하지 못했다는 뜻."
       ],
       good: 1,
-      why: "Sign is the sign of the average marginal. A negative φ says this house’s Age pulled the prediction down from the baseline, not that Age is a useless column."
+      why: "부호는 평균 한계 기여의 부호입니다. 음의 φ는 이 집의 Age가 예측을 기준값보다 끌어내렸다는 뜻이지, Age가 쓸모없는 열이라는 뜻이 아닙니다."
     }
   ];
   const host = els.quiz;
@@ -1030,7 +1030,7 @@ function refresh() {
   drawBars(els["ks-chart"], state.ksPhi, FEATURES.map((f) => f.name), FEATURES.map((f) => f.color), phi);
   const ksErr = Math.max(...phi.map((p, i) => Math.abs(p - state.ksPhi[i])));
   els["ks-cap"].textContent = "Sample of " + (state.ksSample ? state.ksSample.length : 6)
-    + " interior coalitions. Max |φ̂ − φ| = " + fmtNum(ksErr, 2) + "k. Ghost bars are exact Shapley.";
+    + " interior coalitions. Max |φ̂ − φ| = " + fmtNum(ksErr, 2) + "개 표본. 흐린 막대는 정확한 섀플리 값입니다.";
 
   drawBeeswarm(els["bee-chart"]);
   updateExplosion();
@@ -1040,12 +1040,12 @@ function refresh() {
 
 function updateStageCopy() {
   const modes = {
-    idle: ["Coalition lattice", "Eight teams. Empty corner is the baseline; the opposite corner is this house. Vertex brightness is v(S)."],
-    coalition: ["Toggle a team", "Each vertex is v(S). An edge is one feature arriving. The chips below highlight that feature’s four possible arrivals."],
-    order: ["A join-order is a path", "Empty → full in three edges. The gift at each edge is that feature’s credit for this walk only."],
-    shapley: ["Average every arrival", "Highlight a feature to see its four edges. The Shapley value is the weighted average of those four gifts."],
-    sample: ["Monte Carlo walks", "Random paths accumulate. The running mean of arrival gifts converges to Shapley."],
-    kernel: ["Kernel weights on teams", "Near-empty and near-full vertices matter most to the regression. Middling teams shrink."]
+    idle: ["연합 격자", "Eight teams. Empty corner is the baseline; the opposite corner is this house. Vertex brightness is v(S)."],
+    coalition: ["Toggle a team", "각 꼭짓점은 v(S)입니다. 변 하나는 특성 하나가 들어오는 것입니다. 아래 칩은 그 특성이 들어올 수 있는 네 가지 경우를 강조합니다."],
+    order: ["합류 순서는 하나의 경로", "빈 팀에서 가득 찬 팀까지 세 변. 각 변의 선물은 이번 걷기에서만 그 특성이 받는 크레딧입니다."],
+    shapley: ["모든 도착을 평균하기", "특성을 강조해 네 개의 변을 보세요. 섀플리 값은 그 네 선물의 가중 평균입니다."],
+    sample: ["몬테카를로 걷기", "무작위 경로가 쌓입니다. 도착 선물의 이동 평균이 섀플리 값으로 수렴합니다."],
+    kernel: ["팀에 대한 커널 가중치", "거의 빈 꼭짓점과 거의 찬 꼭짓점이 회귀에서 가장 중요합니다. 중간 팀은 가중치가 줄어듭니다."]
   };
   const pair = modes[state.mode] || modes.idle;
   els["stage-mode"].textContent = pair[0];
@@ -1732,9 +1732,9 @@ generateHouses();
 wire();
 try {
   const proof = selfTest();
-  console.info("Shapley self-test ok", proof.phi);
+  console.info("섀플리 자체 테스트 통과", proof.phi);
 } catch (err) {
-  console.error("Shapley self-test failed", err);
+  console.error("섀플리 자체 테스트 실패", err);
 }
 refresh();
 requestAnimationFrame(frame);
@@ -1761,7 +1761,7 @@ import("three").then(function (THREE) {
     refresh();
   });
 }).catch(function (err) {
-  console.warn("Coalition lattice using 2D fallback", err);
+  console.warn("연합 격자를 2D 대체 화면으로 표시합니다", err);
   lattice.useFallback();
   refresh();
 });

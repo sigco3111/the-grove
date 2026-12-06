@@ -74,7 +74,7 @@
   }
 
   function combination(svg) {
-    scaffold(svg, 'Illustrative combination treatment: survival protection is blocked, some abnormal cells die, and some abnormal cells remain. Blood production may still be low.');
+    scaffold(svg, '예시 병합 치료: 생존 보호가 차단되고, 일부 비정상 세포는 죽고, 일부는 남습니다. 혈액 생성은 여전히 낮을 수 있습니다.');
     initialBlood(svg);
     const positions = [[99, 118], [216, 125], [151, 225]];
     const cells = positions.map(([x, y]) => sprite(svg, 'blast', x, y, 74));
@@ -86,13 +86,13 @@
     sprite(svg, 'blast', 313, 230, 63);
     sprite(svg, 'stem', 306, 110, 49);
     const drugs = positions.map(([x]) => medicine(svg, x, 63));
-    const action = label(svg, 26, 282, 'Survival protection blocked', { fill: C.teal, 'font-size': 20 });
+    const action = label(svg, 26, 282, '생존 보호 차단됨', { fill: C.teal, 'font-size': 20 });
     return {
       beats: [
-        { at: 0, label: 'Survival', title: 'Leukemia cells resist dying.', text: 'The gold outlines represent a survival protein that helps these cells persist.' },
-        { at: .24, label: 'Block protection', title: 'The combination acts in two ways.', text: 'Azacitidine or decitabine changes cell regulation. Venetoclax blocks BCL-2 survival protection.' },
-        { at: .53, label: 'Cell death', title: 'Some abnormal cells die.', text: 'With survival protection blocked, vulnerable cells break down. This is one possible treatment effect.' },
-        { at: .86, label: 'Reassess', title: 'Fewer abnormal cells does not mean normal blood yet.', text: 'Some leukemia can remain. Blood counts may stay low and need close monitoring and support.' }
+        { at: 0, label: '생존', title: '백혈병 세포는 죽지 않으려 버팁니다.', text: '금색 윤곽은 이 세포들이 버티도록 돕는 생존 단백질을 나타냅니다.' },
+        { at: .24, label: '보호 차단', title: '병합 치료는 두 가지로 작용합니다.', text: '아자시티딘이나 데시타빈은 세포 조절을 바꿉니다. 베네토클락스는 BCL-2 생존 보호를 차단합니다.' },
+        { at: .53, label: '세포 사멸', title: '일부 비정상 세포가 죽습니다.', text: '생존 보호가 차단되면 취약한 세포가 분해됩니다. 가능한 치료 효과 중 하나입니다.' },
+        { at: .86, label: '재평가', title: '비정상 세포가 줄어도 아직 정상 혈액은 아닙니다.', text: '일부 백혈병은 남을 수 있습니다. 혈구 수치가 낮게 유지될 수 있어 면밀한 관찰과 지지 치료가 필요합니다.' }
       ],
       render(p) {
         positions.forEach(([x, y], i) => {
@@ -108,7 +108,7 @@
   }
 
   function targeted(svg) {
-    scaffold(svg, 'IDH-targeted treatment example: an abnormal immature cell matures and moves toward the blood. Other abnormal cells remain. The drug does not repair the gene mutation.');
+    scaffold(svg, 'IDH 표적 치료 예시: 비정상적인 미성숙 세포가 성숙해 혈액으로 향합니다. 다른 비정상 세포는 남습니다. 이 약은 유전자 돌연변이를 고치지 않습니다.');
     initialBlood(svg);
     sprite(svg, 'blast', 88, 232, 57);
     sprite(svg, 'blast', 310, 239, 59);
@@ -116,14 +116,14 @@
     const mature = sprite(svg, 'white', 171, 157, 91);
     const ring = element(svg, 'circle', { cx: 171, cy: 157, r: 61, stroke: C.gold, 'stroke-width': 2, 'stroke-dasharray': '5 5', fill: 'none' });
     const drug = medicine(svg, 171, 66);
-    label(svg, 25, 282, 'IDH example: a cell can mature', { 'font-size': 20, fill: C.teal });
+    label(svg, 25, 282, 'IDH 예시: 세포가 성숙할 수 있습니다', { 'font-size': 20, fill: C.teal });
     arrow(svg, 265, 157, 380, 157);
     return {
       beats: [
-        { at: 0, label: 'Immature', title: 'A maturation block keeps the cell immature.', text: 'This example shows an AML cell with an IDH mutation. Other targets work differently.' },
-        { at: .22, label: 'Match target', title: 'A matching medicine blocks the altered protein.', text: 'An IDH inhibitor can help release the maturation block. It does not edit the DNA back to normal.' },
-        { at: .48, label: 'Mature', title: 'The cell develops a more mature form.', text: 'Watch its large, simple nucleus change shape as it matures. Maturation is different from killing the cell.' },
-        { at: .84, label: 'Reassess', title: 'Maturation is one possible response.', text: 'Other abnormal cells can remain. Treatment response and side effects still need monitoring.' }
+        { at: 0, label: '미성숙', title: '성숙 차단이 세포를 미성숙 상태로 둡니다.', text: '이 예시는 IDH 돌연변이가 있는 AML 세포를 보여 줍니다. 다른 표적은 다르게 작동합니다.' },
+        { at: .22, label: '표적 맞추기', title: '맞는 약이 변형된 단백질을 차단합니다.', text: 'IDH 억제제는 성숙 차단을 푸는 데 도움이 될 수 있습니다. DNA를 정상으로 되돌려 편집하지는 않습니다.' },
+        { at: .48, label: 'Mature', title: '세포가 더 성숙한 형태로 발달합니다.', text: '크고 단순한 핵이 성숙하며 모양이 바뀌는 것을 보세요. 성숙은 세포를 죽이는 것과 다릅니다.' },
+        { at: .84, label: '재평가', title: '성숙은 가능한 반응 중 하나입니다.', text: '다른 비정상 세포는 남을 수 있습니다. 치료 반응과 부작용은 계속 관찰해야 합니다.' }
       ],
       render(p) {
         const arrival = phase(p, .14, .35), change = phase(p, .36, .65), travel = phase(p, .66, .96);
@@ -137,21 +137,21 @@
   }
 
   function mds(svg) {
-    scaffold(svg, 'Selected MDS blood-building treatment example: developing red cells mature and enter the bloodstream, while abnormal marrow cells remain.');
+    scaffold(svg, '선별한 MDS 조혈 치료 예시: 발달 중인 적혈구가 성숙해 혈류로 들어가고, 비정상 골수 세포는 남습니다.');
     initialBlood(svg);
     sprite(svg, 'irregular', 76, 234, 61);
     sprite(svg, 'irregular', 150, 245, 47);
-    label(svg, 24, 282, 'Abnormal marrow cells remain', { 'font-size': 20 });
+    label(svg, 24, 282, '비정상 골수 세포가 남음', { 'font-size': 20 });
     const positions = [[103, 119], [219, 142], [310, 101]];
     const precursors = positions.map(([x, y]) => sprite(svg, 'stem', x, y, 63));
     const reds = positions.map(([x, y]) => sprite(svg, 'red', x, y, 61));
     const drugs = positions.map(([x]) => medicine(svg, x, 65));
     return {
       beats: [
-        { at: 0, label: 'Low output', title: 'Too few useful red cells reach the blood.', text: 'In MDS, developing cells can struggle to mature. The abnormal marrow population is still present.' },
-        { at: .22, label: 'Help production', title: 'Help the red-cell pathway.', text: 'In selected MDS, ESAs stimulate red-cell production; luspatercept supports red-cell maturation.' },
-        { at: .46, label: 'Mature', title: 'More red cells can finish developing.', text: 'This schematic shows a possible benefit: more oxygen-carrying cells enter the blood.' },
-        { at: .87, label: 'More red cells', title: 'Improve anemia without erasing the disease.', text: 'Some people need fewer transfusions. These medicines do not necessarily remove the abnormal marrow cells.' }
+        { at: 0, label: '낮은 생산', title: '쓸 만한 적혈구가 혈액에 너무 적게 도달합니다.', text: 'MDS에서는 발달 중인 세포가 성숙하기 어려울 수 있습니다. 비정상 골수 집단은 여전히 있습니다.' },
+        { at: .22, label: '생산 돕기', title: '적혈구 경로를 돕습니다.', text: 'In selected MDS, ESAs stimulate red-cell production; luspatercept supports red-cell maturation.' },
+        { at: .46, label: 'Mature', title: '더 많은 적혈구가 발달을 마칠 수 있습니다.', text: '이 도식은 가능한 이점을 보여 줍니다. 산소를 나르는 세포가 혈액에 더 많이 들어옵니다.' },
+        { at: .87, label: '더 많은 적혈구', title: '질병을 없애지 않고 빈혈을 개선합니다.', text: '일부 사람은 수혈이 줄어듭니다. 이 약들이 비정상 골수 세포를 반드시 없애는 것은 아닙니다.' }
       ],
       render(p) {
         positions.forEach(([x, y], i) => {
@@ -178,13 +178,13 @@
     const surviving = sprite(svg, 'stem', 178, 214, 51);
     const newRed = sprite(svg, 'red', 178, 214, 58);
     const drug = medicine(svg, 194, 64);
-    const note = label(svg, 25, 282, 'Healthy cells are affected too', { fill: C.rose, 'font-size': 20 });
+    const note = label(svg, 25, 282, '건강한 세포도 영향을 받습니다', { fill: C.rose, 'font-size': 20 });
     return {
       beats: [
-        { at: 0, label: 'Leukemia', title: 'Abnormal cells fill much of the marrow.', text: 'Intensive chemotherapy aims to sharply reduce the leukemia population.' },
-        { at: .2, label: 'Treat', title: 'Treatment damages dividing cells.', text: 'Leukemia cells die—but healthy blood-forming cells can be damaged too.' },
-        { at: .5, label: 'Low counts', title: 'Blood production can fall further at first.', text: 'This is why infection precautions, transfusions and close monitoring are often needed.' },
-        { at: .78, label: 'Recovery', title: 'Healthy production may recover later.', text: 'Recovery takes time and varies. Residual leukemia can remain, so marrow tests guide what happens next.' }
+        { at: 0, label: '백혈병', title: '비정상 세포가 골수의 많은 부분을 채웁니다.', text: '집중 항암화학요법은 백혈병 세포 집단을 크게 줄이는 것을 목표로 합니다.' },
+        { at: .2, label: 'Treat', title: '치료는 분열하는 세포를 손상시킵니다.', text: '백혈병 세포가 죽지만 건강한 조혈 세포도 손상될 수 있습니다.' },
+        { at: .5, label: '낮은 수치', title: '처음에는 혈액 생성이 더 떨어질 수 있습니다.', text: '그래서 감염 예방 수칙, 수혈, 면밀한 관찰이 자주 필요합니다.' },
+        { at: .78, label: 'Recovery', title: '건강한 생산은 나중에 회복될 수 있습니다.', text: '회복에는 시간이 걸리고 사람마다 다릅니다. 잔존 백혈병이 남을 수 있어 골수 검사가 다음 단계를 안내합니다.' }
       ],
       render(p) {
         dying.forEach((render, i) => render(phase(p, .22 + i * .035, .51 + i * .035)));
@@ -215,13 +215,13 @@
     const red = sprite(svg, 'red', 211, 166, 59);
     const immune = sprite(svg, 'white', 211, 166, 62);
     const platelets = sprite(svg, 'platelet', 211, 166, 29);
-    const donorLabel = label(svg, 455, 278, 'Donor cells', { fill: C.teal, 'font-size': 20 });
+    const donorLabel = label(svg, 455, 278, '공여 세포', { fill: C.teal, 'font-size': 20 });
     return {
       beats: [
-        { at: 0, label: 'Prepare', title: 'First, prepare the marrow.', text: 'Conditioning treatment reduces diseased and healthy blood-forming cells before donor cells are infused.' },
-        { at: .3, label: 'Donor cells', title: 'Donor stem cells arrive through the blood.', text: 'Watch a donor cell travel into the marrow and settle there. The teal outline identifies it.' },
-        { at: .56, label: 'Rebuild', title: 'The donor cells start a new blood supply.', text: 'Over time, donor stem cells can produce red cells, platelets and immune cells.' },
-        { at: .82, label: 'Immune defense', title: 'Donor immunity can attack leukemia too.', text: 'This may help control some remaining disease. Engraftment and immune recovery take time; infection and graft-versus-host disease remain important risks.' }
+        { at: 0, label: '준비', title: '먼저 골수를 준비합니다.', text: '전처치 치료는 공여 세포를 주입하기 전에 병든 조혈 세포와 건강한 조혈 세포를 줄입니다.' },
+        { at: .3, label: '공여 세포', title: '공여 줄기세포가 혈액을 타고 도착합니다.', text: '공여 세포가 골수로 이동해 자리 잡는 모습을 보세요. 청록색 윤곽이 그 세포를 표시합니다.' },
+        { at: .56, label: '재건', title: '공여 세포가 새 혈액 공급을 시작합니다.', text: '시간이 지나면 공여 줄기세포가 적혈구, 혈소판, 면역 세포를 만들 수 있습니다.' },
+        { at: .82, label: '면역 방어', title: '공여 면역이 백혈병도 공격할 수 있습니다.', text: 'This may help control some remaining disease. Engraftment and immune recovery take time; infection and graft-versus-host disease remain important risks.' }
       ],
       render(p) {
         dying.forEach((render, i) => render(phase(p, .05 + i * .02, .28 + i * .02)));
@@ -240,23 +240,23 @@
   }
 
   function support(svg) {
-    scaffold(svg, 'Transfusion example: donated red cells enter the bloodstream while abnormal marrow cells remain unchanged. Supportive care treats the effects of the disease rather than eliminating it.');
+    scaffold(svg, '수혈 예시: 헌혈받은 적혈구가 혈류로 들어가고 비정상 골수 세포는 변하지 않고 남습니다. 지지 치료는 질병을 없애지 않고 그 영향을 다룹니다.');
     [[89, 125], [202, 112], [298, 159], [146, 227], [302, 238]].forEach(([x, y], i) => sprite(svg, i === 4 ? 'irregular' : 'blast', x, y, 64));
     sprite(svg, 'red', 478, 244, 48);
-    label(svg, 24, 282, 'Marrow disease remains', { 'font-size': 20 });
+    label(svg, 24, 282, '골수 질환이 남음', { 'font-size': 20 });
     const bag = element(svg, 'g');
     element(bag, 'path', { d: 'M478 58H544L552 112Q552 120 543 120H478Q470 120 470 112Z', fill: '#f7f0e6', stroke: '#a36b77', 'stroke-width': 2 });
     element(bag, 'path', { d: 'M475 84H548V110Q549 116 542 116H479Q474 116 475 110Z', fill: '#ba6b78' });
     element(bag, 'path', { d: 'M492 58V50H530V58M511 120V155', fill: 'none', stroke: '#a36b77', 'stroke-width': 2 });
     const infusionArrow = arrow(svg, 511, 145, 511, 169, C.rose);
     const reds = Array.from({ length: 3 }, () => sprite(svg, 'red', 511, 150, 51));
-    const heading = label(svg, 449, 286, 'Transfusion', { 'font-size': 20, fill: C.rose });
+    const heading = label(svg, 449, 286, '수혈', { 'font-size': 20, fill: C.rose });
     return {
       beats: [
-        { at: 0, label: 'Low counts', title: 'Low blood counts can cause symptoms.', text: 'The abnormal marrow is still present. Supportive care helps manage its effects.' },
-        { at: .23, label: 'Transfuse', title: 'A transfusion supplies ready-made cells.', text: 'In this example, donated red cells enter the bloodstream. They do not have to be made by this marrow.' },
-        { at: .57, label: 'More oxygen', title: 'More red cells can carry oxygen.', text: 'Transfusions can help anemia symptoms. Other support includes infection treatment and symptom relief.' },
-        { at: .85, label: 'Support', title: 'Support helps without removing the leukemia.', text: 'The marrow cells remain unchanged here. Supportive care can accompany any disease-directed treatment.' }
+        { at: 0, label: '낮은 수치', title: '낮은 혈구 수치가 증상을 일으킬 수 있습니다.', text: '비정상 골수는 여전히 있습니다. 지지 치료가 그 영향을 관리하도록 돕습니다.' },
+        { at: .23, label: '수혈하기', title: '수혈은 만들어진 세포를 공급합니다.', text: '이 예시에서는 헌혈받은 적혈구가 혈류로 들어갑니다. 이 골수가 만들 필요가 없습니다.' },
+        { at: .57, label: '더 많은 산소', title: '더 많은 적혈구가 산소를 나를 수 있습니다.', text: '수혈은 빈혈 증상에 도움이 될 수 있습니다. 감염 치료와 증상 완화도 다른 지지 요법입니다.' },
+        { at: .85, label: '지지', title: '지지 치료는 백혈병을 없애지 않고 도움을 줍니다.', text: '이 경우 골수 세포는 변하지 않습니다. 지지 치료는 질병 중심 치료와 함께 할 수 있습니다.' }
       ],
       render(p) {
         opacity(bag, phase(p, .12, .24)); opacity(heading, phase(p, .12, .24)); opacity(infusionArrow, phase(p, .12, .24));
