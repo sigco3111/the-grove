@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <title>Degauss intro renderer</title>
@@ -93,8 +93,8 @@ function rawRun(seq, center, base, size, gap, color) {
 function burnIn() {
   // A VCR menu burned into the phosphor long ago.
   const o = { w: 700, c: AMBER, a: 0.085 };
-  txt('PRESS PLAY', 1008, 850, 44, { ...o, align: 'right' });
-  txt('ON TAPE', 1008, 900, 44, { ...o, align: 'right' });
+  txt('재생하세요', 1008, 850, 44, { ...o, align: 'right' });
+  txt('테이프로', 1008, 900, 44, { ...o, align: 'right' });
   cx.globalAlpha = o.a; cx.fillStyle = AMBER; cx.fillRect(72, 934, 936, 3); cx.globalAlpha = 1;
   txt('COUNTER 000', 72, 980, 30, { c: AMBER, a: o.a });
   txt('C90', 1008, 980, 30, { c: AMBER, a: o.a, align: 'right' });
@@ -116,10 +116,10 @@ function osd(t) {
   cx.globalAlpha = 1;
 }
 
-const SUBTITLE = 'a mixed-space typeface', TYPE_AT = 2.56, TYPE_CPS = 27;
+const SUBTITLE = '혼합 간격 서체', TYPE_AT = 2.56, TYPE_CPS = 27;
 function sceneTitle(t) {
-  txt('READY.', 72, 112, 38);
-  if (blink(t, 1)) cursor(72 + measure('READY.', 38) + 10, 114, 22, 36);
+  txt('준비됨.', 72, 112, 38);
+  if (blink(t, 1)) cursor(72 + measure('준비됨.', 38) + 10, 114, 22, 36);
   txt('C90  TYPE II', 1008, 112, 38, { align: 'right', c: DIM });
   burnIn();
   osd(t);
@@ -138,9 +138,9 @@ function sceneWidths(u) {
   const mc = clamp(m);
   const monoA = 1 - seg(u, 1.02, 1.12), mixA = seg(u, 1.1, 1.22);
   txt('monospace', 540, 200, 70, { w: 700, align: 'center', c: DIM, a: monoA });
-  txt('every glyph forced into one cell', 540, 262, 40, { align: 'center', c: FAINT, a: monoA });
+  txt('모든 글리프를 한 칸에 맞춤', 540, 262, 40, { align: 'center', c: FAINT, a: monoA });
   txt('mixed-space', 540, 200, 70, { w: 700, align: 'center', a: mixA });
-  txt('four fixed widths', 540, 262, 40, { align: 'center', c: AMBER, a: mixA });
+  txt('네 가지 고정 너비', 540, 262, 40, { align: 'center', c: AMBER, a: mixA });
   const size = 196, k = size / 1000;
   const units = [...WORD].map(adv);
   const widths = units.map(w => lerp(600, w, m) * k);
@@ -174,13 +174,13 @@ function legend(v) {
 }
 
 const LIGS = [
-  ['->', 'Rust  C++  PHP'], ['!=', 'every language'], ['=>', 'JavaScript  Scala'], ['|>', 'Elixir  F#  Elm'],
-  ['===', 'JavaScript  Ruby'], ['<=', 'every language'], ['<>', 'SQL  Haskell'],
+  ['->', 'Rust  C++  PHP'], ['!=', '모든 언어'], ['=>', 'JavaScript  Scala'], ['|>', 'Elixir  F#  Elm'],
+  ['===', 'JavaScript  Ruby'], ['<=', '모든 언어'], ['<>', 'SQL  Haskell'],
 ];
 const LIG_AT = 0.16; // seconds into each beat when the characters fuse
 function sceneLigatures(u) {
   txt('60 coding ligatures', 540, 190, 66, { w: 700, align: 'center' });
-  txt('each character keeps its own width', 540, 250, 40, { align: 'center', c: DIM });
+  txt('각 문자는 자기 너비를 유지합니다', 540, 250, 40, { align: 'center', c: DIM });
   const b = Math.min(LIGS.length - 1, Math.floor(u / BEAT)), v = u - b * BEAT;
   const [seq, langs] = LIGS[b];
   const size = 300, base = 632;
@@ -224,7 +224,7 @@ function sceneEnd(u, still = false) {
   txt('a free mixed-space font', 540, SUB_Y, 62, { align: 'center', a: a(0.2, 0.32) });
   const top = a(0.2, 0.3);
   if (still || blink(u, 1)) { cx.globalAlpha = top; cx.beginPath(); cx.arc(86, 100, 13, 0, Math.PI * 2); cx.fillStyle = REC; cx.fill(); cx.globalAlpha = 1; }
-  txt('OUT NOW', 112, 114, 38, { w: 700, a: top });
+  txt('지금 공개', 112, 114, 38, { w: 700, a: top });
   txt('MIT  v1.0', 1008, 114, 38, { align: 'right', c: DIM, a: top });
   const parts = [2, 3, 4, 6].map(r => r / 15 * 840), grow = a(0.36, 0.52);
   let x = 120;
