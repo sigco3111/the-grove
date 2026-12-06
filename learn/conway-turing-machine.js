@@ -904,7 +904,7 @@ function buildFold() {
 
 function buildSizes() {
   const rows = [5, 7, 10, 14, 16, 32, 100].map(n => `<tr><td>${n} × ${n}</td><td>${fmt(54 * n + 362)}</td><td>${fmt(stepsPerCell(n))}</td><td>${fmt(stepsPerGeneration(n))}</td><td>${fmt(4 * stepsPerGeneration(n))}</td></tr>`);
-  $('sizes').innerHTML = `<thead><tr><th scope="col">Board</th><th scope="col">States</th><th scope="col">Steps per cell</th><th scope="col">Steps per generation</th><th scope="col">Steps per glider move</th></tr></thead><tbody>${rows.join('')}</tbody>`;
+  $('sizes').innerHTML = `<thead><tr><th scope="col">판</th><th scope="col">States</th><th scope="col">Steps per cell</th><th scope="col">Steps per generation</th><th scope="col">Steps per glider move</th></tr></thead><tbody>${rows.join('')}</tbody>`;
   $('glider-cost').textContent = fmt(4 * stepsPerGeneration(14));
 }
 

@@ -309,35 +309,35 @@ footer.colophon p { margin: 0 0 .7em; }
 <header class="masthead" id="masthead">
   <a class="back" href="./">배우기</a>
   <h1>튜링 머신 위의 생명</h1>
-  <p class="dek">One head, one tape and a table of rules, computing Conway&rsquo;s Game of Life a square at a time.</p>
+  <p class="dek">머리 하나, 테이프 하나, 규칙표 하나로 콘웨이의 생명 게임을 한 칸씩 계산합니다.</p>
 </header>
 
 <main>
-  <section class="console" id="machine" aria-label="The machine">
+  <section class="console" id="machine" aria-label="기계">
     <figure class="panel" id="panel-now">
       <figcaption class="panel-head"><h2>세대 <span id="gen-now">0</span></h2><p id="now-meta"></p></figcaption>
-      <div class="stage"><canvas id="cv-now" role="img" aria-label="The current generation"></canvas></div>
+      <div class="stage"><canvas id="cv-now" role="img" aria-label="현재 세대"></canvas></div>
     </figure>
 
     <section class="panel controller" aria-labelledby="ctrl-title">
-      <header class="panel-head"><h2 id="ctrl-title">Controller</h2><p id="ctrl-meta"></p></header>
-      <div class="stage fsm-stage"><canvas id="cv-fsm" role="img" aria-label="State diagram of the controller"></canvas></div>
-      <div class="register" aria-label="What the controller remembers">
+      <header class="panel-head"><h2 id="ctrl-title">제어기</h2><p id="ctrl-meta"></p></header>
+      <div class="stage fsm-stage"><canvas id="cv-fsm" role="img" aria-label="제어기 상태도"></canvas></div>
+      <div class="register" aria-label="제어기가 기억하는 것">
         <div class="reg" id="reg-dir">
           <div class="reg-gauge"><div class="compass" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="self"></i><i></i><i></i><i></i><i></i></div></div>
-          <p class="reg-label">Neighbour</p><p class="reg-value"></p>
+          <p class="reg-label">이웃</p><p class="reg-value"></p>
         </div>
         <div class="reg" id="reg-dist">
           <div class="reg-gauge"><span class="odometer"></span></div>
-          <p class="reg-label">Squares to go</p><p class="reg-value"></p>
+          <p class="reg-label">남은 칸 수</p><p class="reg-value"></p>
         </div>
         <div class="reg" id="reg-count">
           <div class="reg-gauge"><div class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-          <p class="reg-label">Live neighbours</p><p class="reg-value"></p>
+          <p class="reg-label">살아 있는 이웃</p><p class="reg-value"></p>
         </div>
         <div class="reg" id="reg-old">
           <div class="reg-gauge"><span class="stone-chip" aria-hidden="true"></span></div>
-          <p class="reg-label">Cell was</p><p class="reg-value"></p>
+          <p class="reg-label">셀의 이전 상태</p><p class="reg-value"></p>
         </div>
       </div>
       <p class="state-words" id="state-words"></p>
@@ -345,112 +345,112 @@ footer.colophon p { margin: 0 0 .7em; }
 
     <figure class="panel" id="panel-next">
       <figcaption class="panel-head"><h2>세대 <span id="gen-next">1</span></h2><p id="next-meta"></p></figcaption>
-      <div class="stage"><canvas id="cv-next" role="img" aria-label="The next generation, written one cell at a time"></canvas></div>
+      <div class="stage"><canvas id="cv-next" role="img" aria-label="한 번에 셀 하나씩 쓰이는 다음 세대"></canvas></div>
     </figure>
 
     <section class="panel tape-panel" aria-labelledby="tape-title">
       <header class="panel-head">
-        <h2 id="tape-title">Tape</h2>
-        <ul class="legend" aria-label="Tape symbols">
-          <li><span class="sq">0</span><span class="sq">1</span> a cell</li>
+        <h2 id="tape-title">테이프</h2>
+        <ul class="legend" aria-label="테이프 기호">
+          <li><span class="sq">0</span><span class="sq">1</span> 셀 하나</li>
           <li><span class="sq mark">1*</span> marked</li>
-          <li><span class="sq">01</span> old, new</li>
-          <li><span class="sq">X</span> always dead</li>
-          <li><span class="sq">#</span> row end</li>
+          <li><span class="sq">01</span> 이전, 새것</li>
+          <li><span class="sq">X</span> 항상 죽음</li>
+          <li><span class="sq">#</span> 행의 끝</li>
           <li><span class="sq">&#10216;</span><span class="sq">&#10217;</span> ends</li>
         </ul>
         <p id="tape-meta"></p>
       </header>
-      <div class="stage tape-stage"><canvas id="cv-tape" role="img" aria-label="The tape around the head, and the whole tape below it"></canvas></div>
+      <div class="stage tape-stage"><canvas id="cv-tape" role="img" aria-label="머리 주변의 테이프와 그 아래 전체 테이프"></canvas></div>
       <div class="tape-lines">
         <p class="delta" id="delta"></p>
         <p class="story" id="story" aria-live="polite"></p>
       </div>
     </section>
 
-    <div class="transport" role="group" aria-label="Machine controls">
+    <div class="transport" role="group" aria-label="기계 조작">
       <div class="keys">
         <button class="key run" id="btn-run" type="button"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span>실행</span></button>
-        <button class="key" id="btn-step" type="button">Step</button>
-        <button class="key" id="btn-cell" type="button">Finish cell</button>
-        <button class="key" id="btn-gen" type="button">Finish generation</button>
-        <button class="key" id="btn-undo" type="button">Undo step</button>
-        <button class="key" id="btn-reset" type="button">Reset</button>
+        <button class="key" id="btn-step" type="button">한 단계</button>
+        <button class="key" id="btn-cell" type="button">셀 마치기</button>
+        <button class="key" id="btn-gen" type="button">세대 마치기</button>
+        <button class="key" id="btn-undo" type="button">단계 취소</button>
+        <button class="key" id="btn-reset" type="button">초기화</button>
       </div>
       <label class="speed">속도 <input id="speed" type="range" min="0" max="1000" step="1" aria-describedby="speed-out"><output id="speed-out" for="speed"></output></label>
-      <label class="pick">Start from <select id="pattern"></select></label>
-      <label class="pick">Board <select id="size"></select></label>
+      <label class="pick">시작 상태 <select id="pattern"></select></label>
+      <label class="pick">판 <select id="size"></select></label>
     </div>
   </section>
 
   <article class="notes" id="notes">
-    <h2>What the machine is</h2>
-    <p>In 1936 Alan Turing described the simplest machine that can carry out any calculation a person can do by following rules. It has a tape divided into squares, each holding one symbol. It has a head that looks at one square at a time, can replace its symbol, and can move one square left or right. It has a controller that is always in one of finitely many states. And it has a table: for every state and every symbol, what to write, which way to move and which state to enter next.</p>
-    <p>Nothing else is remembered. Anything bigger than a state has to be written on the tape, and that restriction is the point: if a machine this plain can do something, it can be done by following rules mechanically.</p>
+    <h2>기계란 무엇인가</h2>
+    <p>1936년 앨런 튜링은 사람이 규칙을 따라 할 수 있는 모든 계산을 수행할 수 있는 가장 단순한 기계를 설명했습니다. 이 기계에는 칸으로 나뉜 테이프가 있고, 각 칸에는 기호 하나가 들어 있습니다. 한 번에 한 칸을 보고, 기호를 바꾸고, 한 칸 왼쪽이나 오른쪽으로 움직일 수 있는 머리가 있습니다. 항상 유한한 상태 중 하나에 있는 제어기가 있습니다. 그리고 표가 있습니다. 상태와 기호마다 무엇을 쓰고, 어느 쪽으로 움직이고, 다음에 어떤 상태로 갈지가 적혀 있습니다.</p>
+    <p>그 밖에는 아무것도 기억하지 않습니다. 상태보다 큰 것은 테이프에 써야 하며, 그 제약이 핵심입니다. 이렇게 단순한 기계가 할 수 있다면, 규칙을 기계적으로 따라서 할 수 있다는 뜻입니다.</p>
     <p>The machine above is built exactly that way. When you pick a board size the page compiles the controller into a table, <span id="table-size">902 states by 13 symbols</span>, and from then on every step is a single lookup in it. Turing named his states with Fraktur letters, and so does this controller: scan <span class="frak">s</span>, go <span class="frak">g</span>, read <span class="frak">r</span>, home <span class="frak">h</span>, print <span class="frak">p</span>, back <span class="frak">b</span> and commit <span class="frak">c</span>.</p>
 
     <figure class="table-row" id="table-row">
       <p class="row-state" id="row-state"></p>
       <div class="scroll-x"><table id="row-table"></table></div>
-      <figcaption>The machine&rsquo;s table entries for the state it is in right now, one for each symbol it could read, following the machine above as it runs. The lit row is the symbol under the head. &ldquo;No rule&rdquo; means the machine never meets that symbol in that state. L, R and S are left, right and stay.</figcaption>
+      <figcaption>기계가 지금 있는 상태의 표 항목으로, 읽을 수 있는 기호마다 하나씩이며 위 기계가 돌아가는 대로 따라갑니다. 불이 켜진 행은 머리 아래의 기호입니다. “규칙 없음”은 그 상태에서 기계가 그 기호를 만나지 않는다는 뜻입니다. L, R, S는 왼쪽, 오른쪽, 제자리입니다.</figcaption>
     </figure>
 
-    <h2>A plane laid on a line</h2>
+    <h2>선 위에 놓인 평면</h2>
     <p>Life happens on a grid, but the tape is a single line, so the board is written out row by row, the way you read a page. Every row is wrapped in an <span class="sq">X</span> at each end, a row of <span class="sq">X</span> squares runs above and below the board, and <span class="sq">#</span> closes every row. The <span class="sq">X</span> squares are cells that are always dead, so the edge of the board needs no rules of its own.</p>
     <p>Because every row takes <i>n</i>&nbsp;+&nbsp;3 squares, the neighbour directly above any cell is always <i>n</i>&nbsp;+&nbsp;3 squares to its left, and the diagonal neighbours are one square to either side of that. The distances are the same for every cell, and that is what lets a finite controller count them.</p>
     <figure class="wide fold" id="fold">
       <div class="board-view" id="fold-board"></div>
       <div class="scroll-x"><div class="line-view" id="fold-line"></div></div>
-      <figcaption>A 5&nbsp;&times;&nbsp;5 board folded into rows of eight squares, and the same squares as one tape. Choose a cell to see where its eight neighbours lie and how far away they are.</figcaption>
+      <figcaption>여덟 칸씩 접어 행으로 만든 5 × 5 판과, 같은 칸을 하나의 테이프로 늘어놓은 모습. 셀을 고르면 여덟 이웃의 위치와 거리가 보입니다.</figcaption>
     </figure>
-    <p>Conway is said to have worked Life out by hand over lunches on a Go board, so the boards here are Go boards: black stones for the generation on the tape now, white stones for the one being written. The light is the head.</p>
+    <p>콘웨이는 점심시간에 바둑판 위에서 손으로 생명 게임을 만들었다고 합니다. 그래서 여기 판은 바둑판입니다. 검은 돌은 지금 테이프에 있는 세대, 흰 돌은 쓰이고 있는 세대입니다. 불빛이 머리입니다.</p>
 
-    <h2>Eight errands for every cell</h2>
+    <h2>셀마다 여덟 가지 심부름</h2>
     <ol>
-      <li><b>Scan</b> moves right until it finds a square that still holds a plain <span class="sq">0</span> 또는 <span class="sq">1</span>, and marks it: <span class="sq">0</span> becomes <span class="sq mark">0*</span>, <span class="sq">1</span> becomes <span class="sq mark">1*</span>. The state now remembers the cell&rsquo;s old value.</li>
-      <li><b>Go</b> walks to the next neighbour, counting the squares down in its state.</li>
+      <li><b>스캔</b> moves right until it finds a square that still holds a plain <span class="sq">0</span> 또는 <span class="sq">1</span>, and marks it: <span class="sq">0</span> becomes <span class="sq mark">0*</span>, <span class="sq">1</span> becomes <span class="sq mark">1*</span>. The state now remembers the cell&rsquo;s old value.</li>
+      <li><b>이동</b> walks to the next neighbour, counting the squares down in its state.</li>
       <li><b>읽기</b> adds the neighbour&rsquo;s old value to the live count the state carries. An <span class="sq">X</span> adds nothing.</li>
-      <li><b>Home</b> walks back until it sees the mark. Go, Read and Home repeat for all eight neighbours, from north-west to south-east.</li>
-      <li><b>Print</b> replaces the mark with a pair, the old value and the new one side by side in one square.</li>
+      <li><b>복귀</b> walks back until it sees the mark. Go, Read and Home repeat for all eight neighbours, from north-west to south-east.</li>
+      <li><b>출력</b> replaces the mark with a pair, the old value and the new one side by side in one square.</li>
     </ol>
-    <p>The new value follows Conway&rsquo;s rule: a cell is alive in the next generation if it has exactly three live neighbours, or if it is alive now and has exactly two.</p>
-    <p>Writing a pair instead of just the new value is what keeps the update simultaneous, as Life requires. The cells further right still need this cell&rsquo;s old value when they count their own neighbours, so it stays on the tape, in the first half of the pair, until every cell has been decided. Textbooks call this a two-track tape: each square still holds one symbol, but the symbol carries two values. The tape above draws the tracks one above the other, with the new value on a white stone.</p>
+    <p>새 값은 콘웨이의 규칙을 따릅니다. 살아 있는 이웃이 정확히 셋이거나, 지금 살아 있고 이웃이 정확히 둘이면 다음 세대에 살아 있습니다.</p>
+    <p>새 값만 쓰지 않고 쌍을 쓰는 것이 생명 게임이 요구하는 동시 갱신을 지켜 줍니다. 더 오른쪽의 셀들은 자기 이웃을 셀 때 이 셀의 이전 값이 아직 필요하므로, 모든 셀이 정해질 때까지 쌍의 앞쪽 절반에 테이프에 남아 있습니다. 교과서는 이를 2트랙 테이프라 부릅니다. 각 칸은 여전히 기호 하나를 담지만 그 기호가 두 값을 지닙니다. 위 테이프는 트랙을 위아래로 그리고, 새 값은 흰 돌로 표시합니다.</p>
 
-    <h2>Committing a generation</h2>
-    <p>When Scan reaches <span class="sq">&#10217;</span>, every cell holds a pair. Back rewinds to <span class="sq">&#10216;</span>, Commit sweeps right replacing each pair with its new half, so <span class="sq">01</span> becomes <span class="sq">1</span>, and Back rewinds once more to start the next generation. Watch the boards during the sweep: the white stones pour into the left-hand board as the head passes.</p>
+    <h2>한 세대 확정하기</h2>
+    <p>When Scan reaches <span class="sq">&#10217;</span>, every cell holds a pair. Back rewinds to <span class="sq">&#10216;</span>, Commit sweeps right replacing each pair with its new half, so <span class="sq">01</span> becomes <span class="sq">1</span>그리고 되감기는 다음 세대를 시작하려고 한 번 더 되감습니다. 훑는 동안 판을 지켜보세요. 머리가 지나갈 때 흰 돌이 왼쪽 판으로 쏟아집니다.</p>
 
-    <h2>How big the controller is</h2>
-    <p>The state has to carry everything the machine is in the middle of: which of the eight neighbours it is visiting, how many squares are left to walk, how many live neighbours it has counted, and the cell&rsquo;s old value. Counting every state the controller can reach gives <span class="formula">54<i>n</i> + 362</span> states for an <i>n</i>&nbsp;&times;&nbsp;<i>n</i> board.</p>
+    <h2>제어기의 크기</h2>
+    <p>상태는 기계가 진행 중인 모든 것을 담아야 합니다. 여덟 이웃 중 어느 이웃을 방문 중인지, 걸어야 할 칸이 몇 개 남았는지, 살아 있는 이웃을 몇 개 세었는지, 그리고 셀의 이전 값입니다. 제어기가 도달할 수 있는 모든 상태를 세면 다음과 같습니다 <span class="formula">54<i>n</i> + 362</span> states for an <i>n</i>&nbsp;&times;&nbsp;<i>n</i> board.</p>
     <div class="scroll-x"><table class="sizes" id="sizes"></table></div>
-    <p>Only the walking distance grows with the board, so strictly this page holds a family of machines, one for each size. A single machine for every size would have to measure its walks on the tape instead of counting them in its state, with extra marks and many more steps. The stay moves, S in the table, are a convenience: each could be replaced by one step right and one step back.</p>
+    <p>판 크기에 따라 늘어나는 것은 걷는 거리뿐이므로, 엄밀히 이 페이지는 크기마다 하나씩인 기계의 가족입니다. 모든 크기에 쓰는 단일 기계는 걸음을 상태로 세는 대신 테이프에서 재야 하며, 표시가 더 필요하고 단계도 훨씬 많아집니다. 표의 제자리(S) 이동은 편의상 둔 것이며, 각각 한 칸 오른쪽과 한 칸 되돌림으로 바꿀 수 있습니다.</p>
 
-    <h2>Why it is slow</h2>
-    <p>Each cell costs <span class="formula">58 + 12<i>n</i></span> steps, and almost all of them are walking: the three neighbours above and the three below are a whole row away, and the head goes there and back for each. A full generation takes <span class="formula">12<i>n</i><sup>3</sup> + 61<i>n</i><sup>2</sup> + 20<i>n</i> + 29</span> steps; the first is a little shorter because the machine starts at the left end instead of rewinding to it. Doubling the side of the board multiplies the work by about eight.</p>
+    <h2>왜 느린가</h2>
+    <p>Each cell costs <span class="formula">58 + 12<i>n</i></span> 단계가 필요하며 거의 전부 걷는 데 씁니다. 위의 이웃 셋과 아래의 이웃 셋은 한 행 전체만큼 멀어서 머리가 각각 갔다 돌아와야 합니다. 한 세대 전체는 다음이 필요합니다 <span class="formula">12<i>n</i><sup>3</sup> + 61<i>n</i><sup>2</sup> + 20<i>n</i> + 29</span> 단계. 첫 번째는 왼쪽 끝에서 시작해 되감을 필요가 없어 조금 짧습니다. 판의 한 변을 두 배로 하면 작업량은 약 여덟 배가 됩니다.</p>
     <p>A glider moves one cell every four generations. On a 14&nbsp;&times;&nbsp;14 board each of its diagonal steps costs <span id="glider-cost">180,772</span> tape steps.</p>
 
-    <h2>A glider at full speed</h2>
+    <h2>최고 속도의 글라이더</h2>
     <figure class="wide film" id="film">
       <video controls playsinline muted preload="metadata" width="1920" height="1080" poster="conway-turing-machine/poster.jpg" aria-describedby="film-caption">
         <source src="conway-turing-machine/glider-run.mp4" type="video/mp4">
       </video>
-      <figcaption id="film-caption">This page, recorded frame by frame in Chrome. The machine speeds up from 4 to 60,000 steps a second, and it still takes nearly two million steps, 40 seconds of film, for the glider to cross a 14&nbsp;&times;&nbsp;14 board, run into the corner and freeze into a block.</figcaption>
+      <figcaption id="film-caption">이 페이지를 Chrome에서 프레임 단위로 녹화했습니다. 기계가 초당 4단계에서 6만 단계까지 빨라져도, 글라이더가 14 × 14 판을 가로질러 모서리에 부딪혀 블록으로 굳기까지 거의 200만 단계, 영상으로 40초가 걸립니다.</figcaption>
     </figure>
 
-    <h2>Life can run a Turing machine, too</h2>
-    <p>The relationship runs both ways. Berlekamp, Conway and Guy showed in 1982 that Life can compute anything a Turing machine can, using streams of gliders as signals, and in 2000 Paul Rendell built a working Turing machine out of Life patterns. A Turing machine can run Life, and Life can run a Turing machine, slowly in both directions.</p>
+    <h2>생명 게임도 튜링 기계를 돌릴 수 있습니다</h2>
+    <p>관계는 양방향입니다. 1982년 벌컴프, 콘웨이, 가이는 글라이더 흐름을 신호로 삼아 생명 게임이 튜링 기계가 할 수 있는 모든 것을 계산할 수 있음을 보였고, 2000년 폴 렌델은 생명 게임 패턴으로 작동하는 튜링 기계를 만들었습니다. 튜링 기계가 생명 게임을 돌릴 수 있고 생명 게임이 튜링 기계를 돌릴 수 있습니다. 양쪽 모두 느리게요.</p>
 
-    <h2>Checked against plain Life</h2>
-    <p>The tape machine has been checked against an ordinary, direct implementation of Life: the same random boards, generation by generation, cell by cell. It also matches, step for step, the machine this page grew out of. You can run the first check here.</p>
+    <h2>일반 생명 게임과 대조해 확인</h2>
+    <p>테이프 기계는 일반적인 직접 구현의 생명 게임과 대조해 확인했습니다. 같은 무작위 판으로 세대별, 셀별로 비교했습니다. 이 페이지가 나온 원래 기계와도 단계마다 일치합니다. 첫 번째 확인은 여기서 직접 실행할 수 있습니다.</p>
     <div class="check">
-      <button class="key" id="btn-check" type="button">Run the check</button>
-      <output id="check-out" aria-live="polite">300 random boards, 6 generations each.</output>
+      <button class="key" id="btn-check" type="button">확인 실행</button>
+      <output id="check-out" aria-live="polite">무작위 판 300개, 각각 6세대.</output>
     </div>
   </article>
 </main>
 
 <footer class="colophon">
   <p>Sources: A. M. Turing, <a href="https://doi.org/10.1112/plms/s2-42.1.230">&ldquo;On Computable Numbers, with an Application to the Entscheidungsproblem&rdquo;</a>, <i>Proceedings of the London Mathematical Society</i> 42 (1936&ndash;37). Martin Gardner, <a href="https://doi.org/10.1038/scientificamerican1070-120">&ldquo;Mathematical Games&rdquo;</a>, <i>Scientific American</i>, October 1970. <a href="https://conwaylife.com/wiki/Paul_Rendell">Paul Rendell</a> on the LifeWiki.</p>
-  <p>Everything runs in your browser. Read <a href="conway-turing-engine.js">the machine</a> 에서 <a href="conway-turing-machine.js">the page</a>, or go <a href="./">back to Learn</a>.</p>
+  <p>모든 것은 브라우저에서 실행됩니다. 읽어 보세요 <a href="conway-turing-engine.js">the machine</a> 에서 <a href="conway-turing-machine.js">the page</a>, or go <a href="./">back to Learn</a>.</p>
 </footer>
 
 <script type="module" src="conway-turing-machine.js"></script>

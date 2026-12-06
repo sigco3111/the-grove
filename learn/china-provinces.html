@@ -131,62 +131,61 @@
       <div class="tbtn on" id="btnDensity">색: 밀도</div>
       <div class="tbtn" id="btnPop">색: 인구</div>
       <div class="tbtn on" id="btnCities">도시 표시</div>
-      <div class="tbtn" id="btnReset">Reset zoom</div>
+      <div class="tbtn" id="btnReset">확대 초기화</div>
     </div>
     <div id="map"></div>
-    <div id="fallback">Map could not be loaded.<br/>Please check your internet connection and reload.</div>
+    <div id="fallback">지도를 불러오지 못했습니다.<br/>인터넷 연결을 확인하고 새로고침하세요.</div>
     <div id="legend">
-      <div class="t" id="legendTitle">People per km² (log scale)</div>
+      <div class="t" id="legendTitle">km²당 인구 (로그 눈금)</div>
       <div id="legendBar"></div>
       <div id="legendTicks"></div>
     </div>
-    <div id="hint">🖱 Drag to pan · scroll to zoom · click a province · Esc resets</div>
+    <div id="hint">🖱 드래그로 이동 · 스크롤로 확대 · 성 클릭 · Esc로 초기화</div>
   </div>
   <div id="panel"></div>
 </main>
 
 <footer>
-  Population figures: Seventh National Population Census (2020) for mainland provinces; official estimates for Hong Kong, Macau and Taiwan.
-  Density = total population ÷ land area. City markers show prefecture-level administrative populations. Province outline: standard map of the PRC.
+  인구 수치: 본토 성은 제7차 전국 인구 조사(2020), 홍콩, 마카오, 대만은 공식 추정치
 </footer>
 
 <script>
 /* ---------------- Data (population in millions, area in km²) ---------------- */
 const DATA = {
-"北京":{en:"Beijing",pop:21.89,area:16410,capital:"Municipality (national capital)",blurb:"Imperial capital for 700+ years — seat of the Forbidden City.",cities:[["Beijing",21.9,[116.40,39.90]]]},
-"天津":{en:"Tianjin",pop:13.87,area:11920,capital:"Direct-administered municipality",blurb:"Northern port hub at the mouth of the Hai River.",cities:[["Tianjin",13.9,[117.20,39.08]]]},
-"河北":{en:"Hebei",pop:74.61,area:188800,capital:"Shijiazhuang",blurb:"Steel belt ringing Beijing; home of the Chengde summer palace.",cities:[["Shijiazhuang",11.24,[114.51,38.04]],["Handan",9.41,[114.54,36.62]],["Baoding",9.24,[115.46,38.87]],["Tangshan",7.72,[118.18,39.63]],["Cangzhou",7.30,[116.84,38.31]],["Xingtai",7.11,[114.50,37.07]]]},
-"山西":{en:"Shanxi",pop:34.92,area:156800,capital:"Taiyuan",blurb:"Coal country — walled Pingyao and the Yungang Grottoes.",cities:[["Taiyuan",5.31,[112.55,37.87]],["Linfen",3.98,[111.52,36.09]],["Datong",3.11,[113.30,40.08]]]},
-"内蒙古":{en:"Inner Mongolia",pop:24.05,area:1183000,capital:"Hohhot",blurb:"Grasslands and the Gobi — China's dairy heartland.",cities:[["Chifeng",4.04,[118.89,42.26]],["Hohhot",3.45,[111.75,40.84]],["Baotou",2.71,[109.83,40.65]]]},
-"辽宁":{en:"Liaoning",pop:42.59,area:148000,capital:"Shenyang",blurb:"Rustbelt-turned-port economy on the Bohai rim.",cities:[["Shenyang",9.07,[123.43,41.80]],["Dalian",7.45,[121.62,38.92]],["Anshan",3.33,[122.99,41.11]]]},
-"吉林":{en:"Jilin",pop:24.07,area:187400,capital:"Changchun",blurb:"Auto-making Changchun and the Korean-border highlands.",cities:[["Changchun",9.07,[125.32,43.89]],["Jilin City",3.62,[126.55,43.84]]]},
-"黑龙江":{en:"Heilongjiang",pop:31.85,area:454800,capital:"Harbin",blurb:"China's northernmost province — Harbin's ice festival.",cities:[["Harbin",10.01,[126.63,45.75]],["Qiqihar",4.07,[123.95,47.34]],["Daqing",2.78,[125.10,46.59]]]},
-"上海":{en:"Shanghai",pop:24.87,area:6340,capital:"Direct-administered municipality",blurb:"Global finance on the Bund — China's largest city.",cities:[["Shanghai",24.9,[121.47,31.23]]]},
-"江苏":{en:"Jiangsu",pop:84.75,area:102600,capital:"Nanjing",blurb:"Dense canal-and-lake economy of ancient Nanjing and Suzhou.",cities:[["Suzhou",12.75,[120.58,31.30]],["Nanjing",9.31,[118.78,32.06]],["Xuzhou",9.08,[117.28,34.26]],["Nantong",7.73,[120.86,31.98]],["Wuxi",7.46,[120.31,31.49]],["Changzhou",5.28,[119.97,31.78]]]},
-"浙江":{en:"Zhejiang",pop:64.57,area:105500,capital:"Hangzhou",blurb:"E-commerce capital Hangzhou; private-business engine.",cities:[["Hangzhou",12.20,[120.16,30.29]],["Wenzhou",9.57,[120.70,27.99]],["Ningbo",9.54,[121.55,29.88]]]},
-"安徽":{en:"Anhui",pop:61.03,area:140100,capital:"Hefei",blurb:"Yellow Mountain country; fast-rising Hefei tech hub.",cities:[["Hefei",9.37,[117.28,31.86]],["Fuyang",8.20,[115.81,32.89]],["Wuhu",3.64,[118.38,31.33]]]},
-"福建":{en:"Fujian",pop:41.54,area:124000,capital:"Fuzhou",blurb:"Tea, tulou roundhouses and Taiwan-facing ports.",cities:[["Quanzhou",8.78,[118.68,24.93]],["Fuzhou",8.29,[119.30,26.08]],["Xiamen",5.16,[118.09,24.48]]]},
-"江西":{en:"Jiangxi",pop:45.19,area:166900,capital:"Nanchang",blurb:"Porcelain town Jingdezhen and the Poyang wetlands.",cities:[["Ganzhou",8.97,[114.93,25.83]],["Shangrao",6.49,[117.97,28.45]],["Nanchang",6.26,[115.86,28.68]]]},
-"山东":{en:"Shandong",pop:101.53,area:157100,capital:"Jinan",blurb:"Confucius's homeland — beer, ports and 100 million people.",cities:[["Linyi",11.02,[118.35,35.10]],["Qingdao",10.08,[120.38,36.07]],["Weifang",9.39,[119.10,36.62]],["Jinan",9.20,[117.00,36.65]],["Heze",8.80,[115.48,35.23]],["Yantai",7.10,[121.45,37.46]]]},
-"河南":{en:"Henan",pop:99.37,area:167000,capital:"Zhengzhou",blurb:"Cradle of Chinese civilization on the Yellow River.",cities:[["Zhengzhou",12.60,[113.63,34.75]],["Nanyang",9.71,[112.53,32.99]],["Zhoukou",9.03,[114.70,33.63]],["Luoyang",7.06,[112.45,34.62]]]},
-"湖北":{en:"Hubei",pop:57.75,area:185900,capital:"Wuhan",blurb:"Wuhan, the 'Chicago of China', where the Han meets the Yangtze.",cities:[["Wuhan",12.45,[114.30,30.60]],["Xiangyang",5.26,[112.12,32.01]],["Yichang",4.02,[111.29,30.70]]]},
-"湖南":{en:"Hunan",pop:66.44,area:211800,capital:"Changsha",blurb:"Spicy cuisine, Mao's birthplace and Avatar's mountains.",cities:[["Changsha",10.05,[112.94,28.23]],["Hengyang",6.65,[112.57,26.90]],["Shaoyang",6.56,[111.47,27.24]],["Zhuzhou",3.90,[113.13,27.83]]]},
-"广东":{en:"Guangdong",pop:126.01,area:179700,capital:"Guangzhou",blurb:"Factory of the world — the Greater Bay Area megaregion.",cities:[["Guangzhou",18.68,[113.26,23.13]],["Shenzhen",17.56,[114.06,22.55]],["Dongguan",10.47,[113.75,23.02]],["Foshan",9.50,[113.12,23.02]],["Huizhou",6.04,[114.42,23.11]],["Zhongshan",4.42,[113.39,22.52]]]},
-"广西":{en:"Guangxi",pop:50.13,area:237600,capital:"Nanning",blurb:"Karst peaks of Guilin; ASEAN-facing coast.",cities:[["Nanning",8.74,[108.32,22.82]],["Yulin",5.80,[110.18,22.63]],["Guilin",4.93,[110.29,25.27]],["Liuzhou",4.16,[109.42,24.33]]]},
-"海南":{en:"Hainan",pop:10.08,area:35400,capital:"Haikou",blurb:"Tropical island resort — China's Hawaii.",cities:[["Haikou",2.87,[110.20,20.04]],["Sanya",1.03,[109.51,18.25]]]},
-"重庆":{en:"Chongqing",pop:32.05,area:82400,capital:"Direct-administered municipality",blurb:"Mountain megacity of 30M+ stacked above the Yangtze.",cities:[["Chongqing",32.1,[106.55,29.56]]]},
-"四川":{en:"Sichuan",pop:83.67,area:486000,capital:"Chengdu",blurb:"Pandas, hotpot and Chengdu's 20-million metro sprawl.",cities:[["Chengdu",20.94,[104.07,30.67]],["Nanchong",5.61,[106.08,30.78]],["Mianyang",4.87,[104.68,31.47]]]},
-"贵州":{en:"Guizhou",pop:38.56,area:176000,capital:"Guiyang",blurb:"Karst plateaus — home of the giant FAST radio telescope.",cities:[["Bijie",6.90,[105.29,27.30]],["Zunyi",6.61,[106.93,27.73]],["Guiyang",5.99,[106.63,26.65]]]},
-"云南":{en:"Yunnan",pop:47.21,area:394000,capital:"Kunming",blurb:"China's most ethnically diverse province, bordering SE Asia.",cities:[["Kunming",8.46,[102.83,24.88]],["Qujing",5.77,[103.80,25.49]],["Zhaotong",5.09,[103.72,27.34]]]},
-"西藏":{en:"Tibet",pop:3.65,area:1228400,capital:"Lhasa",blurb:"Roof of the world — average elevation above 4,000 m.",cities:[["Lhasa",0.87,[91.11,29.97]]]},
-"陕西":{en:"Shaanxi",pop:39.53,area:205800,capital:"Xi'an",blurb:"Terracotta Army and the eastern start of the Silk Road.",cities:[["Xi'an",12.95,[108.94,34.34]],["Xianyang",3.96,[108.71,34.33]],["Baoji",3.32,[107.14,34.36]]]},
-"甘肃":{en:"Gansu",pop:25.02,area:425800,capital:"Lanzhou",blurb:"Hexi Corridor deserts and the Mogao Caves.",cities:[["Lanzhou",4.36,[103.82,36.06]],["Tianshui",2.98,[105.72,34.58]]]},
-"青海":{en:"Qinghai",pop:5.92,area:722300,capital:"Xining",blurb:"Source of the Yellow, Yangtze and Mekong rivers.",cities:[["Xining",2.47,[101.77,36.64]]]},
-"宁夏":{en:"Ningxia",pop:7.20,area:66400,capital:"Yinchuan",blurb:"Hui heartland of goji fields between desert and loess.",cities:[["Yinchuan",2.86,[106.23,38.49]]]},
-"新疆":{en:"Xinjiang",pop:25.85,area:1664900,capital:"Ürümqi",blurb:"Vast, resource-rich crossroads of the ancient Silk Road.",cities:[["Kashgar",4.50,[75.99,39.47]],["Ürümqi",4.05,[87.62,43.82]],["Ili",2.78,[81.32,43.92]]]},
-"台湾":{en:"Taiwan",pop:23.60,area:36000,capital:"Taipei",blurb:"Semiconductor powerhouse across the strait.",cities:[["Taipei metro",7.00,[121.56,25.03]],["Taichung",2.82,[120.68,24.15]],["Kaohsiung",2.77,[120.30,22.62]]]},
-"香港":{en:"Hong Kong",pop:7.41,area:1106,capital:"Special Administrative Region",blurb:"Vertical harbour city — the densest great skyline on Earth.",cities:[["Hong Kong",7.41,[114.17,22.32]]]},
-"澳门":{en:"Macau",pop:0.68,area:33,capital:"Special Administrative Region",blurb:"A casino economy packed into 33 km² — the densest division.",cities:[["Macau",0.68,[113.54,22.19]]]}
+"北京":{en:"베이징",pop:21.89,area:16410,capital:"직할시 (수도)",blurb:"700년 넘게 이어진 제국의 수도 — 자금성이 있는 곳.",cities:[["베이징",21.9,[116.40,39.90]]]},
+"天津":{en:"톈진",pop:13.87,area:11920,capital:"직할시",blurb:"하이허 어귀의 북쪽 항구 거점.",cities:[["톈진",13.9,[117.20,39.08]]]},
+"河北":{en:"허베이",pop:74.61,area:188800,capital:"스자좡",blurb:"Steel belt ringing Beijing; home of the Chengde summer palace.",cities:[["스자좡",11.24,[114.51,38.04]],["한단",9.41,[114.54,36.62]],["바오딩",9.24,[115.46,38.87]],["탕산",7.72,[118.18,39.63]],["창저우",7.30,[116.84,38.31]],["싱타이",7.11,[114.50,37.07]]]},
+"山西":{en:"산시(山西)",pop:34.92,area:156800,capital:"타이위안",blurb:"석탄의 땅 — 성곽 도시 핑야오와 윈강 석굴.",cities:[["타이위안",5.31,[112.55,37.87]],["린펀",3.98,[111.52,36.09]],["다퉁",3.11,[113.30,40.08]]]},
+"内蒙古":{en:"내몽골",pop:24.05,area:1183000,capital:"후허하오터",blurb:"초원과 고비 — 중국의 낙농 중심지.",cities:[["츠펑",4.04,[118.89,42.26]],["후허하오터",3.45,[111.75,40.84]],["바오터우",2.71,[109.83,40.65]]]},
+"辽宁":{en:"랴오닝",pop:42.59,area:148000,capital:"선양",blurb:"러스트벨트에서 항구 경제로 바뀐 보하이만 연안.",cities:[["선양",9.07,[123.43,41.80]],["다롄",7.45,[121.62,38.92]],["안산",3.33,[122.99,41.11]]]},
+"吉林":{en:"지린",pop:24.07,area:187400,capital:"창춘",blurb:"자동차 도시 창춘과 한국 접경의 고원 지대.",cities:[["창춘",9.07,[125.32,43.89]],["지린시",3.62,[126.55,43.84]]]},
+"黑龙江":{en:"헤이룽장",pop:31.85,area:454800,capital:"하얼빈",blurb:"중국 최북단 성 — 하얼빈 빙등제.",cities:[["하얼빈",10.01,[126.63,45.75]],["치치하얼",4.07,[123.95,47.34]],["다칭",2.78,[125.10,46.59]]]},
+"上海":{en:"상하이",pop:24.87,area:6340,capital:"직할시",blurb:"와이탄의 글로벌 금융 — 중국 최대 도시.",cities:[["상하이",24.9,[121.47,31.23]]]},
+"江苏":{en:"장쑤",pop:84.75,area:102600,capital:"난징",blurb:"옛 난징과 쑤저우의 운하와 호수가 촘촘한 경제권.",cities:[["쑤저우",12.75,[120.58,31.30]],["난징",9.31,[118.78,32.06]],["쉬저우",9.08,[117.28,34.26]],["난퉁",7.73,[120.86,31.98]],["우시",7.46,[120.31,31.49]],["창저우(常州)",5.28,[119.97,31.78]]]},
+"浙江":{en:"저장",pop:64.57,area:105500,capital:"항저우",blurb:"E-commerce capital Hangzhou; private-business engine.",cities:[["항저우",12.20,[120.16,30.29]],["원저우",9.57,[120.70,27.99]],["닝보",9.54,[121.55,29.88]]]},
+"安徽":{en:"안후이",pop:61.03,area:140100,capital:"허페이",blurb:"Yellow Mountain country; fast-rising Hefei tech hub.",cities:[["허페이",9.37,[117.28,31.86]],["푸양",8.20,[115.81,32.89]],["우후",3.64,[118.38,31.33]]]},
+"福建":{en:"푸젠",pop:41.54,area:124000,capital:"푸저우",blurb:"차, 토루 원형 가옥, 대만을 마주한 항구.",cities:[["취안저우",8.78,[118.68,24.93]],["푸저우",8.29,[119.30,26.08]],["샤먼",5.16,[118.09,24.48]]]},
+"江西":{en:"장시",pop:45.19,area:166900,capital:"난창",blurb:"도자기 도시 징더전과 포양호 습지.",cities:[["간저우",8.97,[114.93,25.83]],["상라오",6.49,[117.97,28.45]],["난창",6.26,[115.86,28.68]]]},
+"山东":{en:"산둥",pop:101.53,area:157100,capital:"지난",blurb:"공자의 고향 — 맥주, 항구, 1억 인구.",cities:[["린이",11.02,[118.35,35.10]],["칭다오",10.08,[120.38,36.07]],["웨이팡",9.39,[119.10,36.62]],["지난",9.20,[117.00,36.65]],["허쩌",8.80,[115.48,35.23]],["옌타이",7.10,[121.45,37.46]]]},
+"河南":{en:"허난",pop:99.37,area:167000,capital:"정저우",blurb:"황허 유역 중국 문명의 요람.",cities:[["정저우",12.60,[113.63,34.75]],["난양",9.71,[112.53,32.99]],["저우커우",9.03,[114.70,33.63]],["뤄양",7.06,[112.45,34.62]]]},
+"湖北":{en:"후베이",pop:57.75,area:185900,capital:"우한",blurb:"‘중국의 시카고’ 우한, 한수이강이 양쯔강과 만나는 곳.",cities:[["우한",12.45,[114.30,30.60]],["샹양",5.26,[112.12,32.01]],["이창",4.02,[111.29,30.70]]]},
+"湖南":{en:"후난",pop:66.44,area:211800,capital:"창사",blurb:"매운 요리, 마오쩌둥의 고향, 아바타의 산.",cities:[["창사",10.05,[112.94,28.23]],["형양",6.65,[112.57,26.90]],["사오양",6.56,[111.47,27.24]],["주저우",3.90,[113.13,27.83]]]},
+"广东":{en:"광둥",pop:126.01,area:179700,capital:"광저우",blurb:"세계의 공장 — 광둥·홍콩·마카오 대만구 광역권.",cities:[["광저우",18.68,[113.26,23.13]],["선전",17.56,[114.06,22.55]],["둥관",10.47,[113.75,23.02]],["포산",9.50,[113.12,23.02]],["후이저우",6.04,[114.42,23.11]],["중산",4.42,[113.39,22.52]]]},
+"广西":{en:"광시",pop:50.13,area:237600,capital:"난닝",blurb:"Karst peaks of Guilin; ASEAN-facing coast.",cities:[["난닝",8.74,[108.32,22.82]],["위린",5.80,[110.18,22.63]],["구이린",4.93,[110.29,25.27]],["류저우",4.16,[109.42,24.33]]]},
+"海南":{en:"하이난",pop:10.08,area:35400,capital:"하이커우",blurb:"열대 섬 휴양지 — 중국의 하와이.",cities:[["하이커우",2.87,[110.20,20.04]],["싼야",1.03,[109.51,18.25]]]},
+"重庆":{en:"충칭",pop:32.05,area:82400,capital:"직할시",blurb:"양쯔강 위에 층층이 쌓인 3천만 이상의 산악 메가시티.",cities:[["충칭",32.1,[106.55,29.56]]]},
+"四川":{en:"쓰촨",pop:83.67,area:486000,capital:"청두",blurb:"판다, 훠궈, 2천만 규모로 뻗은 청두 광역권.",cities:[["청두",20.94,[104.07,30.67]],["난충",5.61,[106.08,30.78]],["몐양",4.87,[104.68,31.47]]]},
+"贵州":{en:"구이저우",pop:38.56,area:176000,capital:"구이양",blurb:"카르스트 고원 — 거대한 FAST 전파 망원경의 고향.",cities:[["비제",6.90,[105.29,27.30]],["쭌이",6.61,[106.93,27.73]],["구이양",5.99,[106.63,26.65]]]},
+"云南":{en:"윈난",pop:47.21,area:394000,capital:"쿤밍",blurb:"중국에서 민족 구성이 가장 다양한 성, 동남아와 접경.",cities:[["쿤밍",8.46,[102.83,24.88]],["취징",5.77,[103.80,25.49]],["자오퉁",5.09,[103.72,27.34]]]},
+"西藏":{en:"티베트",pop:3.65,area:1228400,capital:"라싸",blurb:"세계의 지붕 — 평균 해발 4,000 m 이상.",cities:[["라싸",0.87,[91.11,29.97]]]},
+"陕西":{en:"산시(陝西)",pop:39.53,area:205800,capital:"Xi'an",blurb:"병마용과 실크로드의 동쪽 시작점.",cities:[["Xi'an",12.95,[108.94,34.34]],["셴양",3.96,[108.71,34.33]],["바오지",3.32,[107.14,34.36]]]},
+"甘肃":{en:"간쑤",pop:25.02,area:425800,capital:"란저우",blurb:"허시 회랑 사막과 막고굴.",cities:[["란저우",4.36,[103.82,36.06]],["톈수이",2.98,[105.72,34.58]]]},
+"青海":{en:"칭하이",pop:5.92,area:722300,capital:"시닝",blurb:"황허, 양쯔강, 메콩강의 발원지.",cities:[["시닝",2.47,[101.77,36.64]]]},
+"宁夏":{en:"닝샤",pop:7.20,area:66400,capital:"인촨",blurb:"사막과 황토 사이 구기자밭이 있는 회족의 중심지.",cities:[["인촨",2.86,[106.23,38.49]]]},
+"新疆":{en:"신장",pop:25.85,area:1664900,capital:"우루무치",blurb:"고대 실크로드의 광대하고 자원이 풍부한 교차로.",cities:[["카슈가르",4.50,[75.99,39.47]],["우루무치",4.05,[87.62,43.82]],["일리",2.78,[81.32,43.92]]]},
+"台湾":{en:"대만",pop:23.60,area:36000,capital:"타이베이",blurb:"해협 건너의 반도체 강국.",cities:[["타이베이 광역권",7.00,[121.56,25.03]],["타이중",2.82,[120.68,24.15]],["가오슝",2.77,[120.30,22.62]]]},
+"香港":{en:"홍콩",pop:7.41,area:1106,capital:"특별행정구",blurb:"수직 항구 도시 — 지구에서 가장 밀집한 대형 스카이라인.",cities:[["홍콩",7.41,[114.17,22.32]]]},
+"澳门":{en:"마카오",pop:0.68,area:33,capital:"특별행정구",blurb:"33 km²에 빽빽이 들어찬 카지노 경제 — 가장 조밀한 행정구.",cities:[["마카오",0.68,[113.54,22.19]]]}
 };
 
 const density = d => d.pop * 1e6 / d.area;
@@ -382,7 +381,7 @@ function renderLegend(){
   const n=vals.length;
   const fmtT=v=>isD ? (v>=1000?(v/1000).toFixed(v>=10000?0:1)+'k':Math.round(v))
                     : v.toFixed(v<10?1:0)+'M';
-  document.getElementById('legendTitle').textContent=isD?'People per km² · quantile scale':'Population · quantile scale';
+  document.getElementById('legendTitle').textContent=isD?'km²당 인구 · 분위 눈금':'인구 · 분위 눈금';
   document.getElementById('legendTicks').innerHTML=[0,.25,.5,.75,1]
     .map(t=>`<span>${fmtT(vals[Math.round(t*(n-1))])}</span>`).join('');
   document.getElementById('legendBar').style.background=
