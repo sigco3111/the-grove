@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paper and ink: six directions</title>
+<title>종이와 잉크: 여섯 방향</title>
 <style>
 .board{--tx-tooth:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'256'%20height%3D'256'%3E%3Cfilter%20id%3D'f'%20filterUnits%3D'userSpaceOnUse'%20x%3D'-8'%20y%3D'-8'%20width%3D'272'%20height%3D'272'%20color-interpolation-filters%3D'sRGB'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.6'%20numOctaves%3D'4'%20seed%3D'8'%20stitchTiles%3D'stitch'%20x%3D'0'%20y%3D'0'%20width%3D'256'%20height%3D'256'%20result%3D'n'%2F%3E%3CfeTile%20in%3D'n'%20x%3D'-8'%20y%3D'-8'%20width%3D'272'%20height%3D'272'%20result%3D't'%2F%3E%3CfeDiffuseLighting%20in%3D't'%20surfaceScale%3D'0.5'%20diffuseConstant%3D'1'%20lighting-color%3D'white'%20result%3D'l'%3E%3CfeDistantLight%20azimuth%3D'235'%20elevation%3D'52'%2F%3E%3C%2FfeDiffuseLighting%3E%3CfeColorMatrix%20in%3D'l'%20type%3D'matrix'%20values%3D'0%200%200%200%200%200%200%200%200%200%200%200%200%200%200%20-1%200%200%200%200.788'%20result%3D'd'%2F%3E%3CfeColorMatrix%20in%3D'l'%20type%3D'matrix'%20values%3D'0%200%200%200%201%200%200%200%200%201%200%200%200%200%201%201%200%200%200%20-0.788'%20result%3D'w'%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D'd'%2F%3E%3CfeMergeNode%20in%3D'w'%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3Crect%20width%3D'256'%20height%3D'256'%20filter%3D'url(%23f)'%2F%3E%3C%2Fsvg%3E");--tx-tooth-coarse:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'256'%20height%3D'256'%3E%3Cfilter%20id%3D'f'%20filterUnits%3D'userSpaceOnUse'%20x%3D'-8'%20y%3D'-8'%20width%3D'272'%20height%3D'272'%20color-interpolation-filters%3D'sRGB'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.4'%20numOctaves%3D'4'%20seed%3D'3'%20stitchTiles%3D'stitch'%20x%3D'0'%20y%3D'0'%20width%3D'256'%20height%3D'256'%20result%3D'n'%2F%3E%3CfeTile%20in%3D'n'%20x%3D'-8'%20y%3D'-8'%20width%3D'272'%20height%3D'272'%20result%3D't'%2F%3E%3CfeDiffuseLighting%20in%3D't'%20surfaceScale%3D'0.7'%20diffuseConstant%3D'1'%20lighting-color%3D'white'%20result%3D'l'%3E%3CfeDistantLight%20azimuth%3D'235'%20elevation%3D'52'%2F%3E%3C%2FfeDiffuseLighting%3E%3CfeColorMatrix%20in%3D'l'%20type%3D'matrix'%20values%3D'0%200%200%200%200%200%200%200%200%200%200%200%200%200%200%20-1%200%200%200%200.788'%20result%3D'd'%2F%3E%3CfeColorMatrix%20in%3D'l'%20type%3D'matrix'%20values%3D'0%200%200%200%201%200%200%200%200%201%200%200%200%200%201%201%200%200%200%20-0.788'%20result%3D'w'%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D'd'%2F%3E%3CfeMergeNode%20in%3D'w'%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3Crect%20width%3D'256'%20height%3D'256'%20filter%3D'url(%23f)'%2F%3E%3C%2Fsvg%3E");--tx-cloud:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'512'%20height%3D'512'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%20color-interpolation-filters%3D'sRGB'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.009'%20numOctaves%3D'3'%20seed%3D'21'%20stitchTiles%3D'stitch'%20result%3D'n'%2F%3E%3CfeColorMatrix%20in%3D'n'%20type%3D'matrix'%20values%3D'0%200%200%200%200%200%200%200%200%200%200%200%200%200%200%20-0.08%200%200%200%200.040'%20result%3D'd'%2F%3E%3CfeColorMatrix%20in%3D'n'%20type%3D'matrix'%20values%3D'0%200%200%200%201%200%200%200%200%201%200%200%200%200%201%200.08%200%200%200%20-0.040'%20result%3D'w'%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D'd'%2F%3E%3CfeMergeNode%20in%3D'w'%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3Crect%20width%3D'512'%20height%3D'512'%20filter%3D'url(%23f)'%2F%3E%3C%2Fsvg%3E");--tx-speck:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'300'%20height%3D'300'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%20color-interpolation-filters%3D'sRGB'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'1.1'%20numOctaves%3D'2'%20seed%3D'5'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%2010%20-6.95'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'300'%20height%3D'300'%20filter%3D'url(%23f)'%2F%3E%3C%2Fsvg%3E");--tx-speck-heavy:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'300'%20height%3D'300'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%20color-interpolation-filters%3D'sRGB'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.9'%20numOctaves%3D'2'%20seed%3D'5'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%209%20-6.1'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'300'%20height%3D'300'%20filter%3D'url(%23f)'%2F%3E%3C%2Fsvg%3E");--tx-fleck:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'360'%20height%3D'360'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%20color-interpolation-filters%3D'sRGB'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.34%200.52'%20numOctaves%3D'2'%20seed%3D'13'%20stitchTiles%3D'stitch'%20result%3D'n1'%2F%3E%3CfeColorMatrix%20in%3D'n1'%20type%3D'matrix'%20values%3D'0%200%200%200%200.25%200%200%200%200%200.17%200%200%200%200%200.1%200%200%200%2016%20-11.5'%20result%3D't1'%2F%3E%3CfeColorMatrix%20in%3D't1'%20type%3D'matrix'%20values%3D'1%200%200%200%200%200%201%200%200%200%200%200%201%200%200%200%200%200%200.5%200'%20result%3D'f1'%2F%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.55%200.36'%20numOctaves%3D'2'%20seed%3D'22'%20stitchTiles%3D'stitch'%20result%3D'n2'%2F%3E%3CfeColorMatrix%20in%3D'n2'%20type%3D'matrix'%20values%3D'0%200%200%200%200.2%200%200%200%200%200.13%200%200%200%200%200.07%200%200%200%2016%20-11.7'%20result%3D't2'%2F%3E%3CfeColorMatrix%20in%3D't2'%20type%3D'matrix'%20values%3D'1%200%200%200%200%200%201%200%200%200%200%200%201%200%200%200%200%200%200.42%200'%20result%3D'f2'%2F%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.5%200.5'%20numOctaves%3D'2'%20seed%3D'36'%20stitchTiles%3D'stitch'%20result%3D'n3'%2F%3E%3CfeColorMatrix%20in%3D'n3'%20type%3D'matrix'%20values%3D'0%200%200%200%201%200%200%200%200%200.97%200%200%200%200%200.9%200%200%200%2016%20-11.6'%20result%3D't3'%2F%3E%3CfeColorMatrix%20in%3D't3'%20type%3D'matrix'%20values%3D'1%200%200%200%200%200%201%200%200%200%200%200%201%200%200%200%200%200%200.5%200'%20result%3D'f3'%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D'f1'%2F%3E%3CfeMergeNode%20in%3D'f2'%2F%3E%3CfeMergeNode%20in%3D'f3'%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3Crect%20width%3D'360'%20height%3D'360'%20filter%3D'url(%23f)'%2F%3E%3C%2Fsvg%3E")}
 /* ------------------------------------------------------------------
@@ -763,37 +763,37 @@ body{margin:0}
 </svg>
 
 <section id="intro">
-  <p class="note">Six readings of one brief: big shapes, flat ink, heavy paper. Nothing here is an image. The grain, the ink and every shape are SVG and CSS, so whichever sheet you like can turn straight into tokens and components.</p>
+  <p class="note">하나의 브리프에 대한 여섯 가지 해석: 큰 도형, 평평한 잉크, 두꺼운 종이. 여기엔 이미지가 하나도 없습니다. 결, 잉크, 모든 도형이 SVG와 CSS이므로 마음에 드는 시트는 곧바로 토큰과 컴포넌트가 될 수 있습니다.</p>
   <div class="contact">
-    <div class="stock card dir-a"><svg class="plate" viewBox="0 0 400 500" role="img" aria-label="A: a wide ultramarine field rising under a single arc"><use href="#pa"/></svg><p class="card-cap"><span>A</span><span>Monograph</span></p></div>
-    <div class="stock card dir-b"><svg class="plate" viewBox="0 0 400 500" role="img" aria-label="B: three quarters of a black disc with a red quarter turned away from it"><use href="#pb"/></svg><p class="card-cap"><span>B</span><span>Programme</span></p></div>
+    <div class="stock card dir-a"><svg class="plate" viewBox="0 0 400 500" role="img" aria-label="A: a wide ultramarine field rising under a single arc"><use href="#pa"/></svg><p class="card-cap"><span>A</span><span>모노그래프</span></p></div>
+    <div class="stock card dir-b"><svg class="plate" viewBox="0 0 400 500" role="img" aria-label="B: three quarters of a black disc with a red quarter turned away from it"><use href="#pb"/></svg><p class="card-cap"><span>B</span><span>프로그램</span></p></div>
     <div class="stock card dir-c"><svg class="plate" viewBox="0 0 400 500" role="img" aria-label="C: an owl built from twenty square tiles"><use href="#pc"/></svg><p class="card-cap"><span>C</span><span>Festival</span></p></div>
     <div class="stock card dir-d"><svg class="plate" viewBox="0 0 400 500" role="img" aria-label="D: four earth-colored bands turning a corner around an olive disc"><use href="#pd"/></svg><p class="card-cap"><span>D</span><span>Sunroom</span></p></div>
     <div class="stock card dir-e"><svg class="plate" viewBox="0 0 400 500" role="img" aria-label="E: a blue circle, a red square and a yellow triangle with their construction lines"><use href="#pe"/></svg><p class="card-cap"><span>e</span><span>primer</span></p></div>
-    <div class="stock card dir-f"><svg class="plate" viewBox="0 0 400 500" role="img" aria-label="F: blue, red and yellow inks overlapping inside crop marks"><use href="#pf"/></svg><p class="card-cap"><span>F</span><span>Proof</span></p></div>
+    <div class="stock card dir-f"><svg class="plate" viewBox="0 0 400 500" role="img" aria-label="F: blue, red and yellow inks overlapping inside crop marks"><use href="#pf"/></svg><p class="card-cap"><span>F</span><span>증명</span></p></div>
   </div>
 </section>
 <section id="finish">
-  <p class="note"><b>How analog?</b> Pick a press finish and every sheet on this page changes with it.</p>
-  <div class="finish" role="radiogroup" aria-label="Press finish">
-    <button class="stock fin fin-flat" type="button" role="radio" aria-checked="false" data-finish="flat"><svg viewBox="0 0 160 100" aria-hidden="true"><use href="#pm"/></svg><b>Flat</b><span>Screen color. No paper, no press.</span></button>
-    <button class="stock fin fin-stock" type="button" role="radio" aria-checked="false" data-finish="stock"><svg viewBox="0 0 160 100" aria-hidden="true"><use href="#pm"/></svg><b>Stock</b><span>The tooth of the sheet, clean ink.</span></button>
-    <button class="stock fin fin-press" type="button" role="radio" aria-checked="true" data-finish="press"><svg viewBox="0 0 160 100" aria-hidden="true"><use href="#pm"/></svg><b>Press</b><span>Tooth, plus pinholes in the solids.</span></button>
-    <button class="stock fin fin-proof" type="button" role="radio" aria-checked="false" data-finish="proof"><svg viewBox="0 0 160 100" aria-hidden="true"><use href="#pm"/></svg><b>Proof</b><span>Out of register, with a bitten edge.</span></button>
+  <p class="note"><b>얼마나 아날로그?</b> 인쇄 마감을 고르면 이 페이지의 모든 시트가 함께 바뀝니다.</p>
+  <div class="finish" role="radiogroup" aria-label="인쇄 마감">
+    <button class="stock fin fin-flat" type="button" role="radio" aria-checked="false" data-finish="flat"><svg viewBox="0 0 160 100" aria-hidden="true"><use href="#pm"/></svg><b>Flat</b><span>화면 색. 종이도 인쇄도 없음.</span></button>
+    <button class="stock fin fin-stock" type="button" role="radio" aria-checked="false" data-finish="stock"><svg viewBox="0 0 160 100" aria-hidden="true"><use href="#pm"/></svg><b>Stock</b><span>종이의 결과 깨끗한 잉크.</span></button>
+    <button class="stock fin fin-press" type="button" role="radio" aria-checked="true" data-finish="press"><svg viewBox="0 0 160 100" aria-hidden="true"><use href="#pm"/></svg><b>누르거나</b><span>결, 그리고 면 안의 핀홀.</span></button>
+    <button class="stock fin fin-proof" type="button" role="radio" aria-checked="false" data-finish="proof"><svg viewBox="0 0 160 100" aria-hidden="true"><use href="#pm"/></svg><b>증명</b><span>정합이 어긋나고 가장자리가 깨져 있습니다.</span></button>
   </div>
 </section>
 
 <section id="a">
-  <p class="note"><b>A.</b> The art-book reading. One enormous shape to a page, one ink at a time, and everything around it kept small and bookish.</p>
+  <p class="note"><b>A.</b> 아트북식 해석. 한 페이지에 거대한 도형 하나, 한 번에 잉크 하나, 그 주위는 모두 작고 책다운 크기로.</p>
   <div class="stock sheet dir-a">
     <div class="spread">
       <figure class="fig">
         <svg class="plate" viewBox="0 0 400 500" role="img" aria-label="A wide ultramarine field rising under a single arc"><use href="#pa"/></svg>
-        <figcaption>1. Blue curve. Ultramarine on natural stock.</figcaption>
+        <figcaption>1. 파란 곡선. 천연지 위의 울트라마린.</figcaption>
       </figure>
       <div class="notes">
-        <h3 class="title">Monograph</h3>
-        <p class="lede">A shape is only as large as the quiet around it.</p>
+        <h3 class="title">모노그래프</h3>
+        <p class="lede">도형의 크기는 그 주변의 고요함만큼만 크다.</p>
         <ul class="inks">
           <li><i class="chip sheetchip"></i><span>Natural stock</span><code>F2EDE0</code></li>
           <li><i class="chip" style="--c:var(--i1)"></i><span>Ultramarine</span><code>27409A</code></li>
@@ -805,59 +805,59 @@ body{margin:0}
         <div class="stock night"><i class="chip" style="--c:#EDE6D6"></i><i class="chip" style="--c:#4A66CC"></i><i class="chip" style="--c:#E2482F"></i><i class="chip" style="--c:#F2B21B"></i><i class="chip" style="--c:#2E9A6C"></i><span>Night stock</span></div>
         <p class="setin">Set in Baskerville, standing in for a book serif.</p>
         <ul class="rules">
-          <li>Corners stay square and nothing gets a border.</li>
-          <li>One ink to a page, with black for the words.</li>
-          <li>Captions in italic. No labels in capitals.</li>
+          <li>모서리는 각지고 어떤 것에도 테두리가 없습니다.</li>
+          <li>한 페이지에 잉크 하나, 글자는 검정으로.</li>
+          <li>캡션은 이탤릭. 대문자 라벨은 쓰지 않습니다.</li>
         </ul>
       </div>
     </div>
     <div class="use">
-    <article class="rec" aria-label="Now playing">
+    <article class="rec" aria-label="연주 중">
       <div class="sleeve"><svg viewBox="0 0 200 200" role="img" aria-label="A red field with one curved edge"><use href="#sa"/></svg></div>
       <div class="rec-meta">
-        <h4 class="rec-title">Plates 1–12</h4>
+        <h4 class="rec-title">도판 1–12</h4>
         <p class="rec-by">The Offset Quartet</p>
-        <p class="tags"><span>Jazz, 1974, stereo</span></p>
+        <p class="tags"><span>재즈, 1974, 스테레오</span></p>
       </div>
-      <div class="scrub" role="img" aria-label="1 minute 36 of 4 minutes 12"><i class="bar"></i><i class="fill"></i><i class="knob"></i></div>
+      <div class="scrub" role="img" aria-label="4분 12초 중 1분 36초"><i class="bar"></i><i class="fill"></i><i class="knob"></i></div>
       <div class="times"><span>1:36</span><span>4:12</span></div>
       <div class="transport">
-      <button class="tp prev" type="button" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-prev"/></svg></button>
-      <label class="tp play"><input type="checkbox" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-play"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-pause"/></svg></label>
-      <button class="tp next" type="button" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-next"/></svg></button>
+      <button class="tp prev" type="button" aria-label="이전 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-prev"/></svg></button>
+      <label class="tp play"><input type="checkbox" aria-label="재생"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-play"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-pause"/></svg></label>
+      <button class="tp next" type="button" aria-label="다음 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-next"/></svg></button>
       </div>
     </article>
     <div class="shelf">
-      <label class="field"><span>Find a record</span><input type="text" value="blue" spellcheck="false" autocomplete="off"></label>
+      <label class="field"><span>음반 찾기</span><input type="text" value="blue" spellcheck="false" autocomplete="off"></label>
       <div class="barrow">
-        <div class="seg" role="radiogroup" aria-label="Side">
-          <label><input type="radio" name="side-a" checked><span>Side A</span></label>
-          <label><input type="radio" name="side-a"><span>Side B</span></label>
+        <div class="seg" role="radiogroup" aria-label="면">
+          <label><input type="radio" name="side-a" checked><span>A면</span></label>
+          <label><input type="radio" name="side-a"><span>B면</span></label>
         </div>
-        <label class="tog"><input type="checkbox" checked><i></i><span>Shuffle</span></label>
+        <label class="tog"><input type="checkbox" checked><i></i><span>셔플</span></label>
       </div>
       <ol class="tracks">
         <li class="on"><span class="n">1</span><span class="t">Blue curve</span><span class="d">4:12</span></li>
         <li><span class="n">2</span><span class="t">Red field</span><span class="d">3:48</span></li>
         <li><span class="n">3</span><span class="t">Yellow edge</span><span class="d">5:05</span></li>
       </ol>
-      <div class="acts"><button class="btn primary" type="button">Add to shelf</button><button class="btn quiet" type="button">Share</button></div>
+      <div class="acts"><button class="btn primary" type="button">선반에 추가</button><button class="btn quiet" type="button">공유</button></div>
     </div>
   </div>
   </div>
 </section>
 
 <section id="b">
-  <p class="note"><b>B.</b> The Swiss reading. One square module, black with a single signal color, and the type doing most of the work.</p>
+  <p class="note"><b>B.</b> 스위스식 해석. 정사각 모듈 하나, 검정과 신호색 하나, 그리고 대부분을 해내는 글자.</p>
   <div class="stock sheet dir-b">
     <div class="spread">
       <figure class="fig">
         <svg class="plate" viewBox="0 0 400 500" role="img" aria-label="Three quarters of a black disc with a red quarter turned away from it, above the words Black, white and one red"><use href="#pb"/></svg>
-        <figcaption>2. Quarter turn. Black and signal red on white offset.</figcaption>
+        <figcaption>2. 4분의 1 회전. 흰 오프셋지 위의 검정과 신호 빨강.</figcaption>
       </figure>
       <div class="notes">
-        <h3 class="title">Programme</h3>
-        <p class="lede">Divide the page into equal squares. Everything lands on one.</p>
+        <h3 class="title">프로그램</h3>
+        <p class="lede">페이지를 같은 크기의 정사각형으로 나눕니다. 모든 것은 하나의 칸에 놓입니다.</p>
         <ul class="inks">
           <li><i class="chip sheetchip"></i><span>White offset</span><code>F4F2EC</code></li>
           <li><i class="chip" style="--c:var(--ink)"></i><span>Black</span><code>151413</code></li>
@@ -865,61 +865,61 @@ body{margin:0}
           <li><i class="chip" style="--c:var(--i2)"></i><span>Stone gray</span><code>B9B6AE</code></li>
         </ul>
         <div class="stock night"><i class="chip" style="--c:#F4F2EC"></i><i class="chip" style="--c:#E2371D"></i><i class="chip" style="--c:#8F8C85"></i><span>Night stock</span></div>
-        <p class="setin">Set in Helvetica Neue, standing in for a tight grotesque.</p>
+        <p class="setin">헬베티카 노이에로 조판, 단단한 그로테스크를 대신해서.</p>
         <ul class="rules">
-          <li>Every size is a multiple of one square.</li>
-          <li>Black carries the page. Red marks one thing.</li>
-          <li>Bold for names, regular for everything else.</li>
+          <li>모든 크기는 한 칸의 배수입니다.</li>
+          <li>검정이 페이지를 이끕니다. 빨강은 한 가지를 표시합니다.</li>
+          <li>이름은 볼드, 나머지는 레귤러.</li>
         </ul>
       </div>
     </div>
     <div class="use">
-    <article class="rec" aria-label="Now playing">
+    <article class="rec" aria-label="연주 중">
       <div class="sleeve"><svg viewBox="0 0 200 200" role="img" aria-label="Sixteen dots shrinking row by row, one of them red"><use href="#sb"/></svg></div>
       <div class="rec-meta">
-        <h4 class="rec-title">Plates 1–12</h4>
+        <h4 class="rec-title">도판 1–12</h4>
         <p class="rec-by">The Offset Quartet</p>
         <p class="tags"><span>Jazz</span><span>1974</span><span>Stereo</span></p>
       </div>
-      <div class="scrub" role="img" aria-label="1 minute 36 of 4 minutes 12"><i class="bar"></i><i class="fill"></i><i class="knob"></i></div>
+      <div class="scrub" role="img" aria-label="4분 12초 중 1분 36초"><i class="bar"></i><i class="fill"></i><i class="knob"></i></div>
       <div class="times"><span>1:36</span><span>4:12</span></div>
       <div class="transport">
-      <button class="tp prev" type="button" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-prev"/></svg></button>
-      <label class="tp play"><input type="checkbox" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-play"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-pause"/></svg></label>
-      <button class="tp next" type="button" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-next"/></svg></button>
+      <button class="tp prev" type="button" aria-label="이전 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-prev"/></svg></button>
+      <label class="tp play"><input type="checkbox" aria-label="재생"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-play"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-pause"/></svg></label>
+      <button class="tp next" type="button" aria-label="다음 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-next"/></svg></button>
       </div>
     </article>
     <div class="shelf">
-      <label class="field"><span>Find a record</span><input type="text" value="blue" spellcheck="false" autocomplete="off"></label>
+      <label class="field"><span>음반 찾기</span><input type="text" value="blue" spellcheck="false" autocomplete="off"></label>
       <div class="barrow">
-        <div class="seg" role="radiogroup" aria-label="Side">
-          <label><input type="radio" name="side-b" checked><span>Side A</span></label>
-          <label><input type="radio" name="side-b"><span>Side B</span></label>
+        <div class="seg" role="radiogroup" aria-label="면">
+          <label><input type="radio" name="side-b" checked><span>A면</span></label>
+          <label><input type="radio" name="side-b"><span>B면</span></label>
         </div>
-        <label class="tog"><input type="checkbox" checked><i></i><span>Shuffle</span></label>
+        <label class="tog"><input type="checkbox" checked><i></i><span>셔플</span></label>
       </div>
       <ol class="tracks">
         <li class="on"><span class="n">01</span><span class="t">Blue curve</span><span class="d">4:12</span></li>
         <li><span class="n">02</span><span class="t">Red field</span><span class="d">3:48</span></li>
         <li><span class="n">03</span><span class="t">Yellow edge</span><span class="d">5:05</span></li>
       </ol>
-      <div class="acts"><button class="btn primary" type="button">Add to shelf</button><button class="btn quiet" type="button">Share</button></div>
+      <div class="acts"><button class="btn primary" type="button">선반에 추가</button><button class="btn quiet" type="button">공유</button></div>
     </div>
   </div>
   </div>
 </section>
 
 <section id="c">
-  <p class="note"><b>C.</b> The poster reading. Every picture is built from one-square tiles, so illustration, icons and pattern all come out of the same box.</p>
+  <p class="note"><b>C.</b> 포스터식 해석. 모든 그림이 정사각 타일로 만들어지므로 일러스트, 아이콘, 패턴이 같은 상자에서 나옵니다.</p>
   <div class="stock sheet dir-c">
     <div class="spread">
       <figure class="fig">
         <svg class="plate" viewBox="0 0 400 500" role="img" aria-label="An owl built from twenty square tiles in pink, indigo, teal, mustard and vermilion"><use href="#pc"/></svg>
-        <figcaption>3. Night owl. Twenty tiles, six inks.</figcaption>
+        <figcaption>3. 밤 부엉이. 타일 스무 개, 잉크 여섯 가지.</figcaption>
       </figure>
       <div class="notes">
         <h3 class="title">Festival</h3>
-        <p class="lede">Twenty tiles, six inks, and any picture you like.</p>
+        <p class="lede">타일 스무 개, 잉크 여섯 가지, 그리고 원하는 어떤 그림이든.</p>
         <ul class="inks">
           <li><i class="chip sheetchip"></i><span>Rice-white stock</span><code>EFE6D3</code></li>
           <li><i class="chip" style="--c:var(--i1)"></i><span>Vermilion</span><code>DC4B2B</code></li>
@@ -932,59 +932,59 @@ body{margin:0}
         <div class="stock night"><i class="chip" style="--c:#EFE6D3"></i><i class="chip" style="--c:#DC4B2B"></i><i class="chip" style="--c:#EC9AA6"></i><i class="chip" style="--c:#2BA39A"></i><i class="chip" style="--c:#E2A52C"></i><span>Night stock</span></div>
         <p class="setin">Set in Bodoni 72 over Avenir Next: a sharp display serif and a plain sans.</p>
         <ul class="rules">
-          <li>Everything is drawn on one square tile.</li>
-          <li>A tile holds one shape and two inks.</li>
-          <li>Big pictures are tiles agreeing with each other.</li>
+          <li>모든 것은 하나의 정사각 타일 위에 그려집니다.</li>
+          <li>타일 하나는 도형 하나와 잉크 둘.</li>
+          <li>큰 그림은 서로 맞물리는 타일들입니다.</li>
         </ul>
       </div>
     </div>
     <div class="use">
-    <article class="rec" aria-label="Now playing">
+    <article class="rec" aria-label="연주 중">
       <div class="sleeve"><svg viewBox="0 0 200 200" role="img" aria-label="Sixteen square tiles, each holding one shape"><use href="#sc"/></svg></div>
       <div class="rec-meta">
-        <h4 class="rec-title">Plates 1–12</h4>
+        <h4 class="rec-title">도판 1–12</h4>
         <p class="rec-by">The Offset Quartet</p>
         <p class="tags"><span>Jazz</span><span>1974</span><span>Stereo</span></p>
       </div>
-      <div class="scrub" role="img" aria-label="1 minute 36 of 4 minutes 12"><i class="bar"></i><i class="fill"></i><i class="knob"></i></div>
+      <div class="scrub" role="img" aria-label="4분 12초 중 1분 36초"><i class="bar"></i><i class="fill"></i><i class="knob"></i></div>
       <div class="times"><span>1:36</span><span>4:12</span></div>
       <div class="transport">
-      <button class="tp prev" type="button" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-prev"/></svg></button>
-      <label class="tp play"><input type="checkbox" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-play"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-pause"/></svg></label>
-      <button class="tp next" type="button" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-next"/></svg></button>
+      <button class="tp prev" type="button" aria-label="이전 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-prev"/></svg></button>
+      <label class="tp play"><input type="checkbox" aria-label="재생"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-play"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-pause"/></svg></label>
+      <button class="tp next" type="button" aria-label="다음 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-next"/></svg></button>
       </div>
     </article>
     <div class="shelf">
-      <label class="field"><span>Find a record</span><input type="text" value="blue" spellcheck="false" autocomplete="off"></label>
+      <label class="field"><span>음반 찾기</span><input type="text" value="blue" spellcheck="false" autocomplete="off"></label>
       <div class="barrow">
-        <div class="seg" role="radiogroup" aria-label="Side">
-          <label><input type="radio" name="side-c" checked><span>Side A</span></label>
-          <label><input type="radio" name="side-c"><span>Side B</span></label>
+        <div class="seg" role="radiogroup" aria-label="면">
+          <label><input type="radio" name="side-c" checked><span>A면</span></label>
+          <label><input type="radio" name="side-c"><span>B면</span></label>
         </div>
-        <label class="tog"><input type="checkbox" checked><i></i><span>Shuffle</span></label>
+        <label class="tog"><input type="checkbox" checked><i></i><span>셔플</span></label>
       </div>
       <ol class="tracks">
         <li class="on"><span class="n">1</span><span class="t">Blue curve</span><span class="d">4:12</span></li>
         <li><span class="n">2</span><span class="t">Red field</span><span class="d">3:48</span></li>
         <li><span class="n">3</span><span class="t">Yellow edge</span><span class="d">5:05</span></li>
       </ol>
-      <div class="acts"><button class="btn primary" type="button">Add to shelf</button><button class="btn quiet" type="button">Share</button></div>
+      <div class="acts"><button class="btn primary" type="button">선반에 추가</button><button class="btn quiet" type="button">공유</button></div>
     </div>
   </div>
   </div>
 </section>
 
 <section id="d">
-  <p class="note"><b>D.</b> The seventies reading. Earth-tone bands that run across a surface and turn the corner around whatever they frame.</p>
+  <p class="note"><b>D.</b> 70년대식 해석. 표면을 가로지르다 감싸는 대상의 모서리를 도는 흙빛 띠.</p>
   <div class="stock sheet dir-d">
     <div class="spread">
       <figure class="fig">
         <svg class="plate" viewBox="0 0 400 500" role="img" aria-label="Four bands in chocolate, rust, pumpkin and gold turning a corner around an olive disc"><use href="#pd"/></svg>
-        <figcaption>4. Corner band. Four earth inks and an avocado.</figcaption>
+        <figcaption>4. 모서리 띠. 흙빛 잉크 네 가지와 아보카도.</figcaption>
       </figure>
       <div class="notes">
         <h3 class="title">Sunroom</h3>
-        <p class="lede">Let a stripe run until it meets a corner, then let it turn.</p>
+        <p class="lede">줄무늬가 모서리를 만날 때까지 달리다가 돌아서게 하세요.</p>
         <ul class="inks">
           <li><i class="chip sheetchip"></i><span>Oatmeal stock</span><code>E9DEC7</code></li>
           <li><i class="chip" style="--c:var(--i1)"></i><span>Chocolate</span><code>3A2618</code></li>
@@ -994,61 +994,61 @@ body{margin:0}
           <li><i class="chip" style="--c:var(--i5)"></i><span>Avocado</span><code>74783A</code></li>
         </ul>
         <div class="stock night"><i class="chip" style="--c:#E9DEC7"></i><i class="chip" style="--c:#C9562F"></i><i class="chip" style="--c:#E07B2A"></i><i class="chip" style="--c:#E9B43C"></i><i class="chip" style="--c:#8F9447"></i><span>Night stock</span></div>
-        <p class="setin">Set in American Typewriter, a soft slab drawn in 1974.</p>
+        <p class="setin">아메리칸 타이프라이터로 조판, 1974년에 그려진 부드러운 슬랩.</p>
         <ul class="rules">
-          <li>Every end is round: pills, arches, full circles.</li>
-          <li>Four bands travel together, darkest outside.</li>
-          <li>Bands frame things. They never run behind text.</li>
+          <li>모든 끝이 둥글습니다: 알약, 아치, 완전한 원.</li>
+          <li>네 개의 띠가 함께 달립니다. 가장 어두운 것이 바깥쪽.</li>
+          <li>띠는 사물을 감쌉니다. 글자 뒤로는 지나가지 않습니다.</li>
         </ul>
       </div>
     </div>
     <div class="use">
-    <article class="rec" aria-label="Now playing">
+    <article class="rec" aria-label="연주 중">
       <div class="sleeve"><svg viewBox="0 0 200 200" role="img" aria-label="Four nested arches in earth colors"><use href="#sd"/></svg></div>
       <div class="rec-meta">
-        <h4 class="rec-title">Plates 1–12</h4>
+        <h4 class="rec-title">도판 1–12</h4>
         <p class="rec-by">The Offset Quartet</p>
         <p class="tags"><span>Jazz</span><span>1974</span><span>Stereo</span></p>
       </div>
-      <div class="scrub" role="img" aria-label="1 minute 36 of 4 minutes 12"><i class="bar"></i><i class="fill"></i><i class="knob"></i></div>
+      <div class="scrub" role="img" aria-label="4분 12초 중 1분 36초"><i class="bar"></i><i class="fill"></i><i class="knob"></i></div>
       <div class="times"><span>1:36</span><span>4:12</span></div>
       <div class="transport">
-      <button class="tp prev" type="button" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-prev"/></svg></button>
-      <label class="tp play"><input type="checkbox" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-play"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-pause"/></svg></label>
-      <button class="tp next" type="button" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-next"/></svg></button>
+      <button class="tp prev" type="button" aria-label="이전 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-prev"/></svg></button>
+      <label class="tp play"><input type="checkbox" aria-label="재생"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-play"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-pause"/></svg></label>
+      <button class="tp next" type="button" aria-label="다음 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-next"/></svg></button>
       </div>
     </article>
     <div class="shelf">
-      <label class="field"><span>Find a record</span><input type="text" value="blue" spellcheck="false" autocomplete="off"></label>
+      <label class="field"><span>음반 찾기</span><input type="text" value="blue" spellcheck="false" autocomplete="off"></label>
       <div class="barrow">
-        <div class="seg" role="radiogroup" aria-label="Side">
-          <label><input type="radio" name="side-d" checked><span>Side A</span></label>
-          <label><input type="radio" name="side-d"><span>Side B</span></label>
+        <div class="seg" role="radiogroup" aria-label="면">
+          <label><input type="radio" name="side-d" checked><span>A면</span></label>
+          <label><input type="radio" name="side-d"><span>B면</span></label>
         </div>
-        <label class="tog"><input type="checkbox" checked><i></i><span>Shuffle</span></label>
+        <label class="tog"><input type="checkbox" checked><i></i><span>셔플</span></label>
       </div>
       <ol class="tracks">
         <li class="on"><span class="n">1</span><span class="t">Blue curve</span><span class="d">4:12</span></li>
         <li><span class="n">2</span><span class="t">Red field</span><span class="d">3:48</span></li>
         <li><span class="n">3</span><span class="t">Yellow edge</span><span class="d">5:05</span></li>
       </ol>
-      <div class="acts"><button class="btn primary" type="button">Add to shelf</button><button class="btn quiet" type="button">Share</button></div>
+      <div class="acts"><button class="btn primary" type="button">선반에 추가</button><button class="btn quiet" type="button">공유</button></div>
     </div>
   </div>
   </div>
 </section>
 
 <section id="e">
-  <p class="note"><b>E.</b> The classroom reading. Three shapes, three primaries, and thin construction lines that show how the picture was made.</p>
+  <p class="note"><b>E.</b> 교실식 해석. 세 도형, 세 가지 원색, 그림이 어떻게 만들어졌는지 보여 주는 가는 작도선.</p>
   <div class="stock sheet dir-e">
     <div class="spread">
       <figure class="fig">
         <svg class="plate" viewBox="0 0 400 500" role="img" aria-label="A blue circle, a red square and a yellow triangle on a ruled baseline, with their outlines and measurements drawn in thin black"><use href="#pe"/></svg>
-        <figcaption>fig. 5. three shapes on a line, with the construction left in.</figcaption>
+        <figcaption>그림 5. 선 위의 세 도형, 작도선을 그대로 남겨 둠.</figcaption>
       </figure>
       <div class="notes">
         <h3 class="title">primer</h3>
-        <p class="lede">a circle, a square and a triangle can say most things.</p>
+        <p class="lede">원, 정사각형, 삼각형만으로 대부분을 말할 수 있다.</p>
         <ul class="inks">
           <li><i class="chip sheetchip"></i><span>gray board</span><code>E3E0D6</code></li>
           <li><i class="chip" style="--c:var(--i1)"></i><span>red</span><code>D8392B</code></li>
@@ -1057,34 +1057,34 @@ body{margin:0}
           <li><i class="chip line" style="--c:var(--ink)"></i><span>black, for lines</span><code>171615</code></li>
         </ul>
         <div class="stock night"><i class="chip" style="--c:#D8392B"></i><i class="chip tri" style="--c:#F1BE1B"></i><i class="chip dot" style="--c:#3B6FCB"></i><i class="chip line" style="--c:#E3E0D6"></i><span>night stock</span></div>
-        <p class="setin">set in futura, standing in for a geometric sans. always lowercase.</p>
+        <p class="setin">푸투라로 조판, 기하학적 산세리프를 대신해서. 항상 소문자.</p>
         <ul class="rules">
-          <li>each shape has a job: circle selects, square holds, triangle moves.</li>
-          <li>color belongs to a shape, never to the words.</li>
-          <li>thin black lines explain. they don't decorate.</li>
+          <li>도형마다 역할이 있습니다: 원은 선택하고, 정사각형은 담고, 삼각형은 움직입니다.</li>
+          <li>색은 도형에 속하고, 글자에는 속하지 않습니다.</li>
+          <li>가는 검정 선은 설명하고, 장식하지 않습니다.</li>
         </ul>
       </div>
     </div>
     <div class="use">
-    <article class="rec" aria-label="Now playing">
+    <article class="rec" aria-label="연주 중">
       <div class="sleeve"><svg viewBox="0 0 200 200" role="img" aria-label="A triangle inside a circle inside a square"><use href="#se"/></svg></div>
       <div class="rec-meta">
         <h4 class="rec-title">plates 1–12</h4>
         <p class="rec-by">the offset quartet</p>
         <p class="tags"><span>jazz</span><span>1974</span><span>stereo</span></p>
       </div>
-      <div class="scrub" role="img" aria-label="1 minute 36 of 4 minutes 12"><i class="bar"></i><i class="fill"></i><i class="knob"></i></div>
+      <div class="scrub" role="img" aria-label="4분 12초 중 1분 36초"><i class="bar"></i><i class="fill"></i><i class="knob"></i></div>
       <div class="times"><span>1:36</span><span>4:12</span></div>
       <div class="transport">
-      <button class="tp shape" type="button" aria-label="Play"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="i2" d="M7 4L36 20L7 36Z"/></svg></button>
-      <button class="tp shape" type="button" aria-label="Stop"><svg viewBox="0 0 40 40" aria-hidden="true"><rect class="i1" x="6" y="6" width="28" height="28"/></svg></button>
+      <button class="tp shape" type="button" aria-label="재생"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="i2" d="M7 4L36 20L7 36Z"/></svg></button>
+      <button class="tp shape" type="button" aria-label="스톱"><svg viewBox="0 0 40 40" aria-hidden="true"><rect class="i1" x="6" y="6" width="28" height="28"/></svg></button>
       <button class="tp shape" type="button" aria-label="Record"><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="i3" cx="20" cy="20" r="15"/></svg></button>
       </div>
     </article>
     <div class="shelf">
       <label class="field"><span>find a record</span><input type="text" value="blue" spellcheck="false" autocomplete="off"></label>
       <div class="barrow">
-        <div class="seg" role="radiogroup" aria-label="Side">
+        <div class="seg" role="radiogroup" aria-label="면">
           <label><input type="radio" name="side-e" checked><span>side a</span></label>
           <label><input type="radio" name="side-e"><span>side b</span></label>
         </div>
@@ -1102,16 +1102,16 @@ body{margin:0}
 </section>
 
 <section id="f">
-  <p class="note"><b>F.</b> The print-shop reading. Three transparent inks make every other color by overlapping, and the printer's marks are left on the page.</p>
+  <p class="note"><b>F.</b> 인쇄소식 해석. 투명 잉크 세 가지가 겹쳐서 나머지 모든 색을 만들고, 인쇄 표시는 페이지에 남깁니다.</p>
   <div class="stock sheet dir-f">
     <div class="spread">
       <figure class="fig">
         <svg class="plate" viewBox="0 0 400 500" role="img" aria-label="A blue disc, a red disc and a yellow band overprinting inside crop marks, with a color bar below"><use href="#pf"/></svg>
-        <figcaption>6. Belly band. Three inks, seven colors.</figcaption>
+        <figcaption>6. 벨리 밴드. 잉크 세 가지, 일곱 가지 색.</figcaption>
       </figure>
       <div class="notes">
-        <h3 class="title">Proof</h3>
-        <p class="lede">Three inks on press. Every other color is an overlap.</p>
+        <h3 class="title">증명</h3>
+        <p class="lede">인쇄 중인 잉크는 세 가지. 나머지 색은 모두 겹침입니다.</p>
         <ul class="inks">
           <li><i class="chip sheetchip"></i><span>Natural stock</span><code>F3EEE3</code></li>
           <li><i class="chip" style="--c:var(--i1)"></i><span>Blue</span><code>1F5FB0</code></li>
@@ -1122,68 +1122,68 @@ body{margin:0}
           <li><i class="chip two" style="--c:var(--i2);--c2:var(--i3)"></i><span>Red over yellow</span><code>F24715</code></li>
         </ul>
         <div class="night"><i class="chip knock"></i><i class="chip" style="--c:var(--i2)"></i><i class="chip" style="--c:var(--i3)"></i><span>Night is a flood of blue</span></div>
-        <p class="setin">Set in DIN Condensed and Avenir Next Condensed: tall, narrow, made to overprint.</p>
+        <p class="setin">DIN 콘덴스드와 아방니르 넥스트 콘덴스드로 조판: 길고 좁고, 겹침인쇄를 위해 만든 서체.</p>
         <ul class="rules">
-          <li>No color is specified twice. Mix it by overlapping.</li>
-          <li>Selected, hovered, pressed: each state is one more ink.</li>
-          <li>Crop marks and color bars stay on the page.</li>
+          <li>같은 색을 두 번 지정하지 않습니다. 겹쳐서 섞으세요.</li>
+          <li>선택, 호버, 눌림: 각 상태는 잉크 하나가 더해진 것입니다.</li>
+          <li>재단선과 컬러 바가 페이지에 남습니다.</li>
         </ul>
       </div>
     </div>
     <div class="use">
-    <article class="rec" aria-label="Now playing">
+    <article class="rec" aria-label="연주 중">
       <div class="sleeve"><svg viewBox="0 0 200 200" role="img" aria-label="Blue and red bars crossing over a yellow disc"><use href="#sf"/></svg></div>
       <div class="rec-meta">
-        <h4 class="rec-title">Plates 1–12</h4>
+        <h4 class="rec-title">도판 1–12</h4>
         <p class="rec-by">The Offset Quartet</p>
         <p class="tags"><span>Jazz</span><span>1974</span><span>Stereo</span></p>
       </div>
-      <div class="scrub" role="img" aria-label="1 minute 36 of 4 minutes 12"><i class="bar"></i><i class="fill"></i><i class="knob"></i></div>
+      <div class="scrub" role="img" aria-label="4분 12초 중 1분 36초"><i class="bar"></i><i class="fill"></i><i class="knob"></i></div>
       <div class="times"><span>1:36</span><span>4:12</span></div>
       <div class="transport">
-      <button class="tp prev" type="button" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-prev"/></svg></button>
-      <label class="tp play"><input type="checkbox" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-play"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-pause"/></svg></label>
-      <button class="tp next" type="button" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-next"/></svg></button>
+      <button class="tp prev" type="button" aria-label="이전 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-prev"/></svg></button>
+      <label class="tp play"><input type="checkbox" aria-label="재생"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-play"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-pause"/></svg></label>
+      <button class="tp next" type="button" aria-label="다음 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-next"/></svg></button>
       </div>
     </article>
     <div class="shelf">
-      <label class="field"><span>Find a record</span><input type="text" value="blue" spellcheck="false" autocomplete="off"></label>
+      <label class="field"><span>음반 찾기</span><input type="text" value="blue" spellcheck="false" autocomplete="off"></label>
       <div class="barrow">
-        <div class="seg" role="radiogroup" aria-label="Side">
-          <label><input type="radio" name="side-f" checked><span>Side A</span></label>
-          <label><input type="radio" name="side-f"><span>Side B</span></label>
+        <div class="seg" role="radiogroup" aria-label="면">
+          <label><input type="radio" name="side-f" checked><span>A면</span></label>
+          <label><input type="radio" name="side-f"><span>B면</span></label>
         </div>
-        <label class="tog"><input type="checkbox" checked><i></i><span>Shuffle</span></label>
+        <label class="tog"><input type="checkbox" checked><i></i><span>셔플</span></label>
       </div>
       <ol class="tracks">
         <li class="on"><span class="n">1</span><span class="t">Blue curve</span><span class="d">4:12</span></li>
         <li><span class="n">2</span><span class="t">Red field</span><span class="d">3:48</span></li>
         <li><span class="n">3</span><span class="t">Yellow edge</span><span class="d">5:05</span></li>
       </ol>
-      <div class="acts"><button class="btn primary" type="button">Add to shelf</button><button class="btn quiet" type="button">Share</button></div>
+      <div class="acts"><button class="btn primary" type="button">선반에 추가</button><button class="btn quiet" type="button">공유</button></div>
     </div>
   </div>
   </div>
 </section>
 
 <section id="shared">
-  <p class="note"><b>Paper as the theme.</b> The same four inks on six stocks. Light and dark mode become a choice of sheet: on kraft the inks sink in and darken, and on charcoal they have to be opaque.</p>
+  <p class="note"><b>테마로서의 종이.</b> 같은 잉크 네 가지를 여섯 종류의 용지에. 라이트/다크 모드는 시트 선택이 됩니다. 크래프트지에서는 잉크가 스며 어두워지고, 차콜지에서는 불투명해야 합니다.</p>
   <div class="swatches">
-    <div class="stock paper paper-white"><p class="dots"><i></i><i></i><i></i><i></i></p><b>Bright white</b><span>Smooth and cool. The crispest edge.</span></div>
-    <div class="stock paper paper-natural"><p class="dots"><i></i><i></i><i></i><i></i></p><b>Natural</b><span>Felt finish, a little warm.</span></div>
-    <div class="stock paper paper-laid"><p class="dots"><i></i><i></i><i></i><i></i></p><b>Cream laid</b><span>Ribbed like old writing paper.</span></div>
-    <div class="stock paper paper-oat"><p class="dots"><i></i><i></i><i></i><i></i></p><b>Oatmeal</b><span>Flecked with fibre.</span></div>
-    <div class="stock paper paper-kraft"><p class="dots"><i></i><i></i><i></i><i></i></p><b>Kraft</b><span>Inks sink in and darken.</span></div>
-    <div class="stock paper paper-char"><p class="dots"><i></i><i></i><i></i><i></i></p><b>Charcoal</b><span>The night sheet. Opaque inks only.</span></div>
+    <div class="stock paper paper-white"><p class="dots"><i></i><i></i><i></i><i></i></p><b>Bright white</b><span>매끈하고 차갑습니다. 가장 선명한 가장자리.</span></div>
+    <div class="stock paper paper-natural"><p class="dots"><i></i><i></i><i></i><i></i></p><b>Natural</b><span>펠트 마감, 약간 따뜻함.</span></div>
+    <div class="stock paper paper-laid"><p class="dots"><i></i><i></i><i></i><i></i></p><b>Cream laid</b><span>오래된 편지지처럼 결이 있습니다.</span></div>
+    <div class="stock paper paper-oat"><p class="dots"><i></i><i></i><i></i><i></i></p><b>Oatmeal</b><span>섬유 조각이 점점이 박혀 있습니다.</span></div>
+    <div class="stock paper paper-kraft"><p class="dots"><i></i><i></i><i></i><i></i></p><b>Kraft</b><span>잉크가 스며들어 어두워집니다.</span></div>
+    <div class="stock paper paper-char"><p class="dots"><i></i><i></i><i></i><i></i></p><b>Charcoal</b><span>밤 시트. 불투명 잉크만.</span></div>
   </div>
 </section>
 <section id="depth">
-  <p class="note"><b>Depth without drop shadows.</b> Four ways to put one thing on top of another using only what a press can do.</p>
+  <p class="note"><b>드롭 섀도 없는 깊이.</b> 인쇄기가 할 수 있는 것만으로 하나를 다른 하나 위에 올리는 네 가지 방법.</p>
   <div class="stacks">
-    <div class="stock stack"><div class="demo d-over"><i class="a"></i><i class="b"></i></div><b>Overprint</b><span>Inks mix where they cross.</span></div>
-    <div class="stock stack"><div class="demo d-cut"><i class="a"></i><i class="b"></i></div><b>Cut paper</b><span>Opaque sheets. The top one wins.</span></div>
-    <div class="stock stack"><div class="demo d-plate"><i class="a"></i><i class="b"></i></div><b>Second plate</b><span>A hard offset block in another ink.</span></div>
-    <div class="stock stack"><div class="demo d-window"><i class="a"></i><i class="b"></i></div><b>Window</b><span>A die-cut hole onto the sheet below.</span></div>
+    <div class="stock stack"><div class="demo d-over"><i class="a"></i><i class="b"></i></div><b>Overprint</b><span>잉크가 교차하는 곳에서 섞입니다.</span></div>
+    <div class="stock stack"><div class="demo d-cut"><i class="a"></i><i class="b"></i></div><b>Cut paper</b><span>불투명한 시트. 맨 위의 것이 이깁니다.</span></div>
+    <div class="stock stack"><div class="demo d-plate"><i class="a"></i><i class="b"></i></div><b>Second plate</b><span>다른 잉크의 단단한 오프셋 블록.</span></div>
+    <div class="stock stack"><div class="demo d-window"><i class="a"></i><i class="b"></i></div><b>Window</b><span>아래 시트가 보이도록 도려낸 구멍.</span></div>
   </div>
 </section>
 
