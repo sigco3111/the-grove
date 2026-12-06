@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#07171b">
-<title>Afterweather · Municipal Weather Vault</title>
+<title>사후 날씨 · 시립 날씨 보관소</title>
 <style>
   :root {
     color-scheme: dark;
@@ -398,17 +398,17 @@
 <main class="app">
   <header class="masthead">
     <div>
-      <p class="label">Department of Deferred Weather</p>
+      <p class="label">지연된 날씨부</p>
       <h1>애프터웨더</h1>
-      <p class="tagline">Hold the vault. Give the city back its rain.</p>
+      <p class="tagline">보관소를 지키세요. 도시에 비를 돌려주세요.</p>
     </div>
     <div class="masthead-actions">
       <button class="control" id="guideButton" type="button">도감</button>
-      <button class="control" id="resetButton" type="button">Reset chart</button>
+      <button class="control" id="resetButton" type="button">해도 초기화</button>
     </div>
   </header>
 
-  <section class="shift" aria-label="Shift readouts">
+  <section class="shift" aria-label="근무 계기판">
     <div>
       <div class="readout"><span class="label">Front</span><strong id="ordinal" class="ordinal"></strong></div>
       <div class="front-meter" id="frontMeter" aria-hidden="true"></div>
@@ -416,7 +416,7 @@
     <div class="readout"><span class="label">Brass</span><strong class="brass-value" id="brass"></strong></div>
     <div class="readout"><span class="label">Seals</span><strong class="seal-value" id="seals"></strong></div>
     <div class="playback">
-      <button class="control" id="speed" type="button" aria-label="Change front speed">Pace ×1</button>
+      <button class="control" id="speed" type="button" aria-label="전선 속도 변경">속도 ×1</button>
       <button class="control" id="sound" type="button" aria-pressed="false">소리 꺼짐</button>
     </div>
   </section>
@@ -426,15 +426,15 @@
       <p class="label" id="briefLabel"></p>
       <h2 id="frontTitle"></h2>
       <p id="frontDetail"></p>
-      <div class="threats" id="threats" aria-label="Incoming fronts"></div>
+      <div class="threats" id="threats" aria-label="접근하는 전선"></div>
     </section>
 
     <section class="rack panel" aria-labelledby="rackTitle">
       <button class="primary front-action" id="frontAction" type="button"></button>
       <div class="rack-heading">
-        <h2 id="rackTitle">Instrument rack</h2>
-        <span aria-hidden="true">Keys 1–5</span>
-        <button class="workbench-link" type="button" id="workbenchLink" hidden>Workbench ↓</button>
+        <h2 id="rackTitle">도구 랙</h2>
+        <span aria-hidden="true">1–5 키</span>
+        <button class="workbench-link" type="button" id="workbenchLink" hidden>작업대 ↓</button>
       </div>
       <div class="instruments" id="instruments"></div>
     </section>
@@ -442,19 +442,19 @@
     <section class="chart-panel panel" aria-labelledby="chartTitle">
       <header class="chart-heading">
         <div class="chart-name">
-          <h2 id="chartTitle">Drainage chart</h2>
+          <h2 id="chartTitle">배수 해도</h2>
           <span class="chart-code" id="chartCode"></span>
         </div>
         <span class="phase label" id="phase"></span>
       </header>
       <div class="board" id="board">
         <canvas id="chart" aria-hidden="true"></canvas>
-        <div class="cells" id="cells" role="group" aria-label="Drainage chart sockets" aria-describedby="chartHelp"></div>
+        <div class="cells" id="cells" role="group" aria-label="배수 해도 소켓" aria-describedby="chartHelp"></div>
       </div>
       <p class="chart-help" id="chartHelp"></p>
     </section>
 
-    <section class="inspector panel" id="inspector" aria-label="Instrument workbench" hidden>
+    <section class="inspector panel" id="inspector" aria-label="도구 작업대" hidden>
       <div class="inspector-title"><h2 id="instrumentName" tabindex="-1"></h2><span class="label" id="instrumentLevel"></span></div>
       <div class="levels" id="levels" aria-hidden="true"></div>
       <p class="tower-detail" id="instrumentDetail"></p>
@@ -474,30 +474,30 @@
 </main>
 
 <dialog id="guide" aria-labelledby="guideHeading">
-  <p class="label">Municipal Weather Vault</p>
+  <p class="label">시립 날씨 보관소</p>
   <h2 id="guideHeading">도감</h2>
-  <p>Sixty-three years ago the Dry Act sent every inconvenient forecast to the vault. Streets stayed open. Garden plots became parking lots. Children learned thunder from library recordings.</p>
-  <p>Night custodian Iona Vale found a note in the file for the last rain cloud. The writer had hoped her daughter would live long enough to stand in the rain. Tonight Iona has propped open the release gate. Hold the Skylatch through twenty fronts while its pressure equalizes.</p>
-  <h3>Working the chart</h3>
+  <p>63년 전 가뭄법이 불편한 예보를 모두 보관소로 보냈다. 거리는 열려 있었고, 텃밭은 주차장이 되었으며, 아이들은 도서관 녹음으로 천둥을 배웠다.</p>
+  <p>야간 관리인 이오나 베일은 마지막 비구름의 서류철에서 쪽지를 발견했습니다. 쓴 사람은 딸이 비 속에 서 볼 만큼 오래 살기를 바랐습니다. 오늘 밤 이오나는 방출 게이트를 열어 두었습니다. 압력이 평형을 이룰 때까지 스무 개의 전선 동안 하늘 걸쇠를 지키세요.</p>
+  <h3>해도 다루기</h3>
   <ul>
-    <li>Choose an instrument, then place it in a dotted socket beside the drainage channel. The circle shows its reach.</li>
-    <li>During an intermission, select an installed instrument to upgrade or salvage it. Each has four upgrades. Clearing a front pays a stipend plus any brass the weather leaves behind.</li>
-    <li>Watch the forecast before releasing a front. Weather that reaches the Skylatch breaks seals. When all seals break, the vault floods.</li>
-    <li>Use <kbd class="key">1</kbd>–<kbd class="key">5</kbd> to choose an instrument. Arrow keys move between sockets and <kbd class="key">Enter</kbd> places or inspects. <kbd class="key">N</kbd> releases, pauses, or resumes a front. <kbd class="key">Esc</kbd> clears your selection.</li>
+    <li>도구를 고른 뒤 배수로 옆 점선 소켓에 배치하세요. 원은 사거리를 보여 줍니다.</li>
+    <li>휴식 중에 설치된 도구를 선택해 업그레이드하거나 해체할 수 있습니다. 각각 업그레이드가 4개 있습니다. 전선을 막으면 수당과 날씨가 남기고 간 놋쇠를 받습니다.</li>
+    <li>전선을 내보내기 전에 예보를 살피세요. 하늘 걸쇠에 닿은 날씨는 봉인을 깨뜨립니다. 봉인이 모두 깨지면 보관소가 잠깁니다.</li>
+    <li>Use <kbd class="key">1</kbd>–<kbd class="key">5</kbd> to choose an instrument. Arrow keys move between sockets and <kbd class="key">Enter</kbd> 배치 또는 점검합니다. <kbd class="key">N</kbd> 전선을 내보내거나, 일시정지하거나, 재개합니다. <kbd class="key">Esc</kbd> 선택을 해제합니다.</li>
   </ul>
-  <h3>Weather register</h3>
+  <h3>날씨 등록부</h3>
   <ul id="register"></ul>
-  <form method="dialog" class="dialog-actions"><button class="primary" type="submit">Back to chart</button></form>
+  <form method="dialog" class="dialog-actions"><button class="primary" type="submit">해도로 돌아가기</button></form>
 </dialog>
 
 <dialog id="reset" aria-labelledby="resetHeading">
-  <p class="label">Survey desk</p>
-  <h2 id="resetHeading">Redraw the chart?</h2>
-  <p>Retry this route from front one, or survey a newly generated drainage channel.</p>
+  <p class="label">조사 데스크</p>
+  <h2 id="resetHeading">해도를 다시 그릴까요?</h2>
+  <p>이 경로를 전선 1부터 다시 시도하거나, 새로 생성된 배수로를 조사하세요.</p>
   <form method="dialog" class="dialog-actions">
-    <button class="control" value="cancel" autofocus>Keep playing</button>
-    <button class="control" value="retry">Retry this chart</button>
-    <button class="primary" value="new">Survey new chart</button>
+    <button class="control" value="cancel" autofocus>계속 플레이</button>
+    <button class="control" value="retry">이 해도 다시 하기</button>
+    <button class="primary" value="new">새 해도 조사</button>
   </form>
 </dialog>
 
@@ -507,9 +507,9 @@
   <p id="reportText"></p>
   <div class="docket" id="docket"></div>
   <form method="dialog" class="dialog-actions">
-    <button class="control" value="inspect">Inspect chart</button>
-    <button class="control" value="retry">Retry this chart</button>
-    <button class="primary" value="new">Survey new chart</button>
+    <button class="control" value="inspect">해도 점검</button>
+    <button class="control" value="retry">이 해도 다시 하기</button>
+    <button class="primary" value="new">새 해도 조사</button>
   </form>
 </dialog>
 
@@ -529,40 +529,40 @@ const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
 const INSTRUMENTS = {
   prism: {
-    name: "Prism Lamp", color: "#f2ce84", role: "Cuts through rime", cost: 68,
-    detail: "Focuses a shard of borrowed daylight. Its beam bypasses armor.",
-    upgrades: ["Silver backing", "Triplet lens", "Arc filament", "Second sun"],
+    name: "프리즘 램프", color: "#f2ce84", role: "서리를 가른다", cost: 68,
+    detail: "빌려온 햇빛의 파편을 집속합니다. 빔이 방어구를 우회합니다.",
+    upgrades: ["은 뒷면", "삼중 렌즈", "아크 필라멘트", "두 번째 태양"],
     prices: [43, 67, 104, 155],
     damage: [23, 35, 52, 77, 114], range: [2.35, 2.48, 2.62, 2.82, 3.00], cycle: [.66, .63, .61, .58, .55]
   },
   hail: {
-    name: "Hail Foundry", color: "#fa987f", role: "Detonates in clusters", cost: 94,
-    detail: "Drops a pellet of bottled hail. Nearby fronts take 82% of the impact.",
-    upgrades: ["Tempered die", "Scatter mould", "Nickel shot", "Crowd breaker"],
+    name: "우박 주조소", color: "#fa987f", role: "군집으로 폭발한다", cost: 94,
+    detail: "병에 담긴 우박 알갱이를 떨어뜨립니다. 근처 전선이 충격의 82%를 받습니다.",
+    upgrades: ["담금질한 틀", "흩뿌리는 거푸집", "니켈 탄", "군중 파쇄기"],
     prices: [55, 83, 119, 168],
     damage: [37, 54, 78, 113, 158], range: [2.52, 2.66, 2.80, 2.99, 3.17], cycle: [1.27, 1.22, 1.18, 1.13, 1.06],
     radius: [.86, .99, 1.12, 1.25, 1.42]
   },
   cold: {
-    name: "Cold Spool", color: "#85dfe4", role: "Slows whole groups", cost: 76,
-    detail: "Unwinds a ribbon of February. Slows every front in range and lets fork arcs jump farther.",
-    upgrades: ["Copper winding", "Frost clutch", "Deep winter", "Snowbound"],
+    name: "냉기 실패", color: "#85dfe4", role: "무리 전체를 둔화", cost: 76,
+    detail: "2월의 리본을 풉니다. 범위 내 모든 전선을 둔화시키고 갈래 아크가 더 멀리 건너뛰게 합니다.",
+    upgrades: ["구리 권선", "서리 클러치", "깊은 겨울", "Snowbound"],
     prices: [43, 67, 100, 140],
     damage: [8, 12, 17, 24, 34], range: [1.72, 1.84, 1.96, 2.08, 2.25], cycle: [1.3, 1.25, 1.22, 1.17, 1.10],
     chill: [.26, .32, .39, .46, .52]
   },
   fork: {
-    name: "Storm Fork", color: "#c3a7ff", role: "Arcs between fronts", cost: 114,
-    detail: "Tunes thunder to a single note. Each arc jumps to a nearby front, with extra reach from chilled weather.",
-    upgrades: ["Bronze tines", "Third harmonic", "Flash circuit", "Roving thunder"],
+    name: "폭풍 갈래", color: "#c3a7ff", role: "전선 사이로 아크", cost: 114,
+    detail: "천둥을 단 하나의 음으로 조율합니다. 각 아크가 근처 전선으로 건너뛰며, 냉각된 날씨에서는 사거리가 늘어납니다.",
+    upgrades: ["청동 갈래", "세 번째 배음", "섬광 회로", "떠도는 천둥"],
     prices: [63, 94, 133, 180],
     damage: [30, 45, 65, 94, 134], range: [2.26, 2.41, 2.56, 2.72, 2.88], cycle: [.98, .92, .88, .84, .78],
     contacts: [3, 3, 4, 4, 5]
   },
   gauge: {
-    name: "Rain Gauge", color: "#a9e5aa", role: "Marks fronts for brass", cost: 72,
-    detail: "Seeds fronts with a drop of rain. Seeded weather takes extra damage and pays extra brass when distilled.",
-    upgrades: ["Sampling cup", "Fine capillary", "Cloud seed", "Rain dividend"],
+    name: "우량계", color: "#a9e5aa", role: "전선에 놋쇠 표식", cost: 72,
+    detail: "전선에 비 한 방울을 심습니다. 심어진 날씨는 추가 피해를 입고 증류되면 놋쇠를 더 줍니다.",
+    upgrades: ["표본 컵", "가는 모세관", "구름 씨앗", "비 배당금"],
     prices: [40, 62, 89, 130],
     damage: [14, 21, 31, 44, 63], range: [2.15, 2.28, 2.41, 2.56, 2.72], cycle: [.92, .86, .83, .78, .73],
     mark: [.17, .22, .27, .33, .40], bonus: [2, 3, 4, 5, 6]
@@ -570,47 +570,47 @@ const INSTRUMENTS = {
 };
 
 const WEATHER = {
-  drizzle: { name: "Drizzle", color: "#91e7d7", hp: 61, speed: 1.97, pay: 5, leak: 1, size: 12, note: "A steady drop of rain with no special defenses." },
-  sundog: { name: "Sundog", color: "#f7ca77", hp: 39, speed: 3.52, pay: 5, leak: 1, size: 11, note: "A flake of sunlight that crosses the chart at nearly twice Drizzle’s speed." },
-  rime: { name: "Rime Shell", color: "#a7cafd", hp: 144, speed: 1.4, pay: 9, leak: 2, size: 16, armor: .57, note: "A slow crystal that shrugs off 43% of ordinary damage. Prism Lamps pierce its shell." },
-  twin: { name: "Barometric Twin", color: "#f3a1a5", hp: 111, speed: 1.82, pay: 7, leak: 2, size: 14, note: "Two bubbles sharing a skin. Breaking it releases two fast Hiss." },
-  hiss: { name: "Hiss", color: "#ffc9c0", hp: 29, speed: 3.1, pay: 2, leak: 1, size: 8, note: "The fast-moving remnants of a Barometric Twin." },
-  fog: { name: "Pocket Fog", color: "#c4acff", hp: 158, speed: 1.57, pay: 10, leak: 2, size: 17, note: "Pulses every second to heal other fronts near it. It can’t heal other Pocket Fog." },
-  notice: { name: "Red Notice", color: "#ffad87", hp: 462, speed: 1.25, pay: 23, leak: 4, size: 22, armor: .75, chillResist: .45, note: "The vault’s automatic closure order made manifest. Heavily armored and resistant to chill." },
-  forecast: { name: "Last Forecast", color: "#ffe7a5", hp: 1190, speed: 1.24, pay: 60, leak: 12, size: 26, armor: .71, chillResist: .50, note: "The vault’s final safeguard. Once half its shell breaks, it rushes the Skylatch." }
+  drizzle: { name: "Drizzle", color: "#91e7d7", hp: 61, speed: 1.97, pay: 5, leak: 1, size: 12, note: "특별한 방어 없이 꾸준히 떨어지는 빗방울." },
+  sundog: { name: "Sundog", color: "#f7ca77", hp: 39, speed: 3.52, pay: 5, leak: 1, size: 11, note: "보슬비보다 거의 두 배 빠르게 해도를 가로지르는 햇빛 조각." },
+  rime: { name: "서리 껍질", color: "#a7cafd", hp: 144, speed: 1.4, pay: 9, leak: 2, size: 16, armor: .57, note: "일반 피해의 43%를 털어내는 느린 결정. 프리즘 램프는 껍질을 뚫습니다." },
+  twin: { name: "기압 쌍둥이", color: "#f3a1a5", hp: 111, speed: 1.82, pay: 7, leak: 2, size: 14, note: "한 껍질을 나눠 쓰는 거품 둘. 깨면 빠른 쉬익 둘이 풀려납니다." },
+  hiss: { name: "Hiss", color: "#ffc9c0", hp: 29, speed: 3.1, pay: 2, leak: 1, size: 8, note: "기압 쌍둥이의 빠르게 움직이는 잔해." },
+  fog: { name: "Pocket Fog", color: "#c4acff", hp: 158, speed: 1.57, pay: 10, leak: 2, size: 17, note: "매초 맥동해 근처의 다른 전선을 치유합니다. 다른 포켓 안개는 치유하지 못합니다." },
+  notice: { name: "붉은 통지서", color: "#ffad87", hp: 462, speed: 1.25, pay: 23, leak: 4, size: 22, armor: .75, chillResist: .45, note: "보관소의 자동 폐쇄 명령이 구현된 존재. 중장갑에 냉기에 강합니다." },
+  forecast: { name: "마지막 예보", color: "#ffe7a5", hp: 1190, speed: 1.24, pay: 60, leak: 12, size: 26, armor: .71, chillResist: .50, note: "보관소의 마지막 안전장치. 껍질이 절반 깨지면 하늘 걸쇠로 돌진합니다." }
 };
 
 const group = (count, spacing, ...pattern) => ({ count, spacing, pattern });
 const front = (title, hint, ...groups) => ({ title, hint, groups });
 const FRONTS = [
-  front("First Drizzle", "Install a Prism Lamp near a bend so it can see two passes.", group(8, .94, "drizzle")),
-  front("A False Sunrise", "Sundogs sprint between your instruments.", group(5, .72, "drizzle"), group(7, .50, "sundog")),
-  front("Turn to Rime", "Prism light pierces the crystals’ armor.", group(11, .73, "drizzle", "drizzle", "rime")),
-  front("Pressure for Two", "The pink pairs split into fast wisps. Leave room for a second hit.", group(8, .93, "twin", "drizzle")),
-  front("Choir in the Gutter", "A burst of fast weather strains single-target lamps.", group(15, .28, "sundog", "sundog", "drizzle"), group(3, .86, "twin")),
-  front("Borrowed Warmth", "Pocket Fog heals nearby fronts. Break up the group with hail.", group(16, .49, "fog", "drizzle", "twin", "drizzle", "rime")),
-  front("A White Afternoon", "Armor leads the way. Faster things follow close behind.", group(6, .78, "rime"), group(13, .33, "sundog", "drizzle", "twin")),
-  front("Red Ink", "The vault has issued a closure order. It takes four seals if it gets through.", group(1, 1.5, "notice"), group(16, .46, "rime", "sundog", "drizzle", "twin")),
-  front("Litter of Shivers", "Chill the split fronts to give Storm Forks extra reach.", group(8, .48, "twin"), group(14, .31, "sundog", "drizzle")),
-  front("The Wet Ledger", "Seed the crowd for extra brass before it reaches your heavy instruments.", group(24, .27, "drizzle", "drizzle", "fog", "sundog", "rime", "twin")),
-  front("February Unwound", "Hard rime comes in two packs with a rush of Sundogs between them.", group(5, .67, "rime"), group(10, .24, "sundog"), group(8, .51, "rime", "fog")),
-  front("Sun at Midnight", "Close spacing makes arc jumps especially effective.", group(28, .22, "sundog", "twin", "sundog", "drizzle", "fog")),
-  front("Rain Without End", "Fog moves inside a long column. Splash reaches the fronts sheltering it.", group(29, .35, "drizzle", "rime", "twin", "fog", "drizzle")),
-  front("Notice Served Twice", "A second order arrives behind the first. Keep your rear instruments staffed.", group(1, 1.2, "notice"), group(19, .39, "fog", "twin", "rime", "sundog"), group(1, .9, "notice")),
-  front("The Paper Ceiling", "A tight column of armored weather blankets the channel.", group(26, .31, "rime", "rime", "twin", "fog", "drizzle")),
-  front("Sundog Murmuration", "Watch the Skylatch end of the route when the fast column arrives.", group(5, .62, "twin", "fog"), group(26, .19, "sundog", "sundog", "twin")),
-  front("The Archive Opens", "Heavy fronts and splitters overlap all the way down the channel.", group(33, .28, "twin", "rime", "fog", "twin", "sundog")),
-  front("Condemnation", "A closure order in the middle of a crowded front soaks up damage.", group(10, .27, "rime", "sundog", "fog"), group(1, .2, "notice"), group(23, .24, "fog", "twin", "rime", "sundog")),
-  front("Pressure Drop", "Two closure orders race the last big surge of fast weather.", group(1, .7, "notice"), group(25, .19, "sundog", "twin", "sundog", "rime"), group(1, .4, "notice"), group(8, .38, "fog", "rime")),
-  front("The Last Forecast", "The vault’s final safeguard accelerates once its shell cracks.", group(6, .41, "rime", "fog", "twin"), group(1, .55, "forecast"), group(24, .29, "sundog", "twin", "fog", "rime"))
+  front("첫 보슬비", "굽이 근처에 프리즘 램프를 설치해 두 번 지나가는 길을 볼 수 있게 하세요.", group(8, .94, "drizzle")),
+  front("거짓 일출", "환일이 도구 사이를 질주합니다.", group(5, .72, "drizzle"), group(7, .50, "sundog")),
+  front("서리가 되다", "프리즘 빛이 결정의 방어구를 꿰뚫습니다.", group(11, .73, "drizzle", "drizzle", "rime")),
+  front("둘을 위한 압력", "분홍 쌍이 빠른 불꽃으로 갈라집니다. 두 번째 타격을 위한 자리를 남기세요.", group(8, .93, "twin", "drizzle")),
+  front("도랑의 합창", "빠른 날씨의 폭발이 단일 대상 램프를 압박합니다.", group(15, .28, "sundog", "sundog", "drizzle"), group(3, .86, "twin")),
+  front("빌려온 온기", "포켓 안개가 근처 전선을 치유합니다. 우박으로 무리를 흩으세요.", group(16, .49, "fog", "drizzle", "twin", "drizzle", "rime")),
+  front("하얀 오후", "방어구가 앞장섭니다. 더 빠른 것들이 바짝 뒤따릅니다.", group(6, .78, "rime"), group(13, .33, "sundog", "drizzle", "twin")),
+  front("붉은 잉크", "보관소가 폐쇄 명령을 내렸습니다. 통과하면 봉인 넷을 잃습니다.", group(1, 1.5, "notice"), group(16, .46, "rime", "sundog", "drizzle", "twin")),
+  front("떨림의 새끼들", "갈라진 전선을 냉각시켜 폭풍 갈래의 사거리를 늘리세요.", group(8, .48, "twin"), group(14, .31, "sundog", "drizzle")),
+  front("젖은 장부", "무리가 중무장 도구에 닿기 전에 씨를 뿌려 놋쇠를 더 얻으세요.", group(24, .27, "drizzle", "drizzle", "fog", "sundog", "rime", "twin")),
+  front("풀려난 2월", "단단한 서리가 두 무리로 오고 그 사이에 환일이 몰려듭니다.", group(5, .67, "rime"), group(10, .24, "sundog"), group(8, .51, "rime", "fog")),
+  front("한밤의 태양", "촘촘한 배치가 아크 도약을 특히 효과적으로 만듭니다.", group(28, .22, "sundog", "twin", "sundog", "drizzle", "fog")),
+  front("끝없는 비", "안개가 긴 대열 속에서 움직입니다. 범위 공격이 그것을 가리는 전선에 닿습니다.", group(29, .35, "drizzle", "rime", "twin", "fog", "drizzle")),
+  front("두 번 송달된 통지", "첫 명령 뒤로 두 번째 명령이 도착합니다. 후방 도구에도 사람을 두세요.", group(1, 1.2, "notice"), group(19, .39, "fog", "twin", "rime", "sundog"), group(1, .9, "notice")),
+  front("종이 천장", "빽빽한 장갑 날씨 대열이 수로를 뒤덮습니다.", group(26, .31, "rime", "rime", "twin", "fog", "drizzle")),
+  front("환일의 군무", "빠른 대열이 도착할 때 경로의 하늘 걸쇠 쪽을 주시하세요.", group(5, .62, "twin", "fog"), group(26, .19, "sundog", "sundog", "twin")),
+  front("기록 보관소가 열린다", "무거운 전선과 분열체가 수로 끝까지 겹칩니다.", group(33, .28, "twin", "rime", "fog", "twin", "sundog")),
+  front("Condemnation", "붐비는 전선 한가운데의 폐쇄 명령이 피해를 흡수합니다.", group(10, .27, "rime", "sundog", "fog"), group(1, .2, "notice"), group(23, .24, "fog", "twin", "rime", "sundog")),
+  front("압력 강하", "폐쇄 명령 둘이 마지막 거대한 빠른 날씨 쇄도와 경주합니다.", group(1, .7, "notice"), group(25, .19, "sundog", "twin", "sundog", "rime"), group(1, .4, "notice"), group(8, .38, "fog", "rime")),
+  front("마지막 예보", "보관소의 마지막 안전장치는 껍질이 갈라지면 가속합니다.", group(6, .41, "rime", "fog", "twin"), group(1, .55, "forecast"), group(24, .29, "sundog", "twin", "fog", "rime"))
 ];
 
 const LOG = [
-  [0, "Custodian’s log · 05:40", "“The last cloud had a tag on it. To my daughter, who has never stood in rain. No address. I’ve opened the Skylatch.”"],
-  [4, "Maintenance slip · year 18", "“The school asked to borrow a thunder recording for their spring concert. We issued a copy. The original shook the filing cabinet.”"],
-  [9, "The Dry Act · public comment", "“Our street flooded twice a year. Of course I signed. I thought they meant to fix the drains.”"],
-  [14, "Custodian’s log · 05:58", "“There are people waiting on the roof. One brought a colander. I don’t know who told them.”"],
-  [19, "Custodian’s log · 06:00", "“The hatch is sweating. I put my palm against it and someone on the other side put theirs down too.”"]
+  [0, "관리인 일지 · 05:40", "\"마지막 구름에는 꼬리표가 달려 있었다. 비 속에 서 본 적 없는 내 딸에게. 주소는 없었다. 나는 하늘 걸쇠를 열었다.\""],
+  [4, "정비 전표 · 18년차", "\"학교에서 봄 음악회에 쓸 천둥 녹음을 빌려 달라고 했다. 사본을 내줬다. 원본은 서류함을 흔들었다.\""],
+  [9, "가뭄법 · 공개 의견", "\"우리 거리는 일 년에 두 번 침수됐다. 당연히 서명했다. 배수로를 고치려는 줄 알았다.\""],
+  [14, "관리인 일지 · 05:58", "\"지붕 위에서 기다리는 사람들이 있다. 한 명은 체를 가져왔다. 누가 알려 줬는지 모르겠다.\""],
+  [19, "관리인 일지 · 06:00", "\"해치에 땀이 맺혔다. 손바닥을 대 보니 반대편의 누군가도 손을 댔다.\""]
 ];
 
 function randomFor(seed) {
@@ -756,8 +756,8 @@ class Shift {
 
   install(index, type) {
     const spec = INSTRUMENTS[type];
-    if (this.phase !== "ready") return "The chart is locked during a front.";
-    if (!this.chart.sockets[index]?.open || this.towers.has(index)) return "Choose an empty dotted socket.";
+    if (this.phase !== "ready") return "전선이 진행되는 동안 해도는 잠겨 있습니다.";
+    if (!this.chart.sockets[index]?.open || this.towers.has(index)) return "빈 점선 소켓을 고르세요.";
     if (this.brass < spec.cost) return "You need " + (spec.cost - this.brass) + " more brass.";
     this.brass -= spec.cost;
     this.towers.set(index, {
@@ -770,8 +770,8 @@ class Shift {
 
   upgrade(index) {
     const tower = this.towers.get(index);
-    if (this.phase !== "ready") return "Wait for the intermission.";
-    if (!tower || tower.level === 4) return "This instrument is fully tuned.";
+    if (this.phase !== "ready") return "휴식을 기다리세요.";
+    if (!tower || tower.level === 4) return "이 도구는 완전히 조율되었습니다.";
     const price = INSTRUMENTS[tower.type].prices[tower.level];
     if (this.brass < price) return "You need " + (price - this.brass) + " more brass.";
     this.brass -= price;
@@ -1591,7 +1591,7 @@ ui.sound.addEventListener("click", async () => {
       soundOn = true;
       playChime("fit");
     } catch {
-      announce("Sound is unavailable in this browser.", true);
+      announce("이 브라우저에서는 소리를 사용할 수 없습니다.", true);
     }
   }
   ui.sound.setAttribute("aria-pressed", String(soundOn));
@@ -1609,11 +1609,11 @@ function setText(element, value) {
 }
 
 function placementHelp() {
-  if (game.phase === "lost" || game.phase === "won") return "The shift has ended. Inspect an instrument or reset the chart.";
-  if (game.phase !== "ready") return "The chart is locked. Fit or tune instruments between fronts.";
+  if (game.phase === "lost" || game.phase === "won") return "근무가 끝났습니다. 도구를 점검하거나 해도를 초기화하세요.";
+  if (game.phase !== "ready") return "해도가 잠겼습니다. 전선 사이에 도구를 장착하거나 조율하세요.";
   if (chosen) return "Place " + INSTRUMENTS[chosen].name + " in an empty dotted socket. Esc clears the selection.";
-  if (selected !== null) return "Select an empty socket after choosing another instrument, or tune this one at the workbench.";
-  return "Choose an instrument, then place it in a dotted socket beside the channel.";
+  if (selected !== null) return "다른 도구를 고른 뒤 빈 소켓을 선택하거나, 작업대에서 이 도구를 조율하세요.";
+  return "도구를 고른 뒤 수로 옆 점선 소켓에 배치하세요.";
 }
 
 function updateStocks() {
@@ -1633,11 +1633,11 @@ function updateBrief() {
     meters[index].classList.toggle("current", index === game.front && !isOver);
   }
   ui.briefLabel.textContent = game.phase === "ready"
-    ? game.cleared === 0 ? "First dispatch" : "Intermission · +" + game.stipend + " brass"
-    : { running: "Front in transit", paused: "Front paused", won: "Shift complete", lost: "Shift ended" }[game.phase];
+    ? game.cleared === 0 ? "첫 출동" : "휴식 · +" + game.stipend + " brass"
+    : { running: "전선 이동 중", paused: "전선 일시정지", won: "근무 완료", lost: "근무 종료" }[game.phase];
   ui.frontTitle.textContent = current.title;
-  ui.frontDetail.textContent = game.phase === "won" ? "The last cloud is on its way to the city."
-    : game.phase === "lost" ? "A pressure surge breached the Skylatch." : current.hint;
+  ui.frontDetail.textContent = game.phase === "won" ? "마지막 구름이 도시로 가는 중입니다."
+    : game.phase === "lost" ? "압력 급증이 하늘 걸쇠를 뚫었습니다." : current.hint;
   ui.threats.replaceChildren();
   if (!isOver) {
     const threats = new Map();
@@ -1656,17 +1656,17 @@ function updateBrief() {
   ui.frontAction.classList.toggle("active", game.phase === "running");
   ui.frontAction.textContent = {
     ready: "Release front " + wordNumber(game.front + 1),
-    running: "Pause front",
-    paused: "Resume front",
-    lost: "View breach report",
-    won: "View shift report"
+    running: "전선 일시정지",
+    paused: "전선 재개",
+    lost: "돌파 보고서 보기",
+    won: "근무 보고서 보기"
   }[game.phase];
   if (game.phase === "running" || game.phase === "paused") updateRemaining();
   ui.phase.textContent = {
-    ready: "Open for fitting",
-    running: "In transit",
+    ready: "장착 가능",
+    running: "이동 중",
     paused: "일시정지됨",
-    won: "Rain released",
+    won: "비 방출됨",
     lost: "Breach"
   }[game.phase];
   ui.phase.classList.toggle("live", game.phase === "running");
@@ -1678,7 +1678,7 @@ function updateBrief() {
 
 function updateRemaining() {
   const value = game.remaining();
-  const prefix = game.phase === "paused" ? "일시정지됨" : "In transit";
+  const prefix = game.phase === "paused" ? "일시정지됨" : "이동 중";
   setText(ui.briefLabel, prefix + " · " + value + " remaining");
   lastRemaining = value;
 }
@@ -1735,14 +1735,14 @@ function updateWorkbench() {
   ui.salvage.setAttribute("aria-disabled", String(locked));
   ui.salvage.textContent = "Salvage +" + refund;
   if (level === 4) {
-    ui.nextUpgrade.textContent = "Fully tuned.";
+    ui.nextUpgrade.textContent = "완전 조율됨.";
   } else {
     const current = shortSpec(spec, level);
     const next = shortSpec(spec, level + 1);
     const changes = next.filter((entry, index) => entry[1] !== current[index][1]);
     ui.nextUpgrade.textContent = spec.upgrades[level] + " · " + changes.map(([key, value]) => key + " " + value).join(" · ");
     ui.upgrade.textContent = "Tune to " + ROMAN[level + 1] + " · " + price;
-    ui.upgrade.title = locked ? "Available between fronts" : price + " brass";
+    ui.upgrade.title = locked ? "전선 사이에 가능" : price + " brass";
   }
 }
 
@@ -1757,7 +1757,7 @@ function updateSelection() {
   for (const [index, button] of cells.entries()) {
     const tower = game.towers.get(index);
     const socket = game.chart.sockets[index];
-    const label = tower ? INSTRUMENTS[tower.type].name + " " + ROMAN[tower.level] : socket.open ? "empty socket" : "no socket";
+    const label = tower ? INSTRUMENTS[tower.type].name + " " + ROMAN[tower.level] : socket.open ? "빈 소켓" : "소켓 없음";
     const location = coordinate(socket) + ", " + label;
     if (button.getAttribute("aria-label") !== location) button.setAttribute("aria-label", location);
     if (tower) button.setAttribute("aria-pressed", String(index === selected));
@@ -1805,7 +1805,7 @@ function drawChart(seed) {
 
 function choose(type) {
   if (game.phase !== "ready") {
-    announce("Wait for the intermission to fit instruments.", true);
+    announce("도구를 장착하려면 휴식을 기다리세요.", true);
     return;
   }
   if (game.brass < INSTRUMENTS[type].cost) {
@@ -1827,7 +1827,7 @@ function inspectCell(index) {
   if (!chosen) {
     selected = null;
     updateSelection();
-    if (game.phase === "ready") announce("Choose an instrument from the rack first.");
+    if (game.phase === "ready") announce("먼저 랙에서 도구를 고르세요.");
     return;
   }
   const error = game.install(index, chosen);
@@ -1957,7 +1957,7 @@ ui.upgrade.addEventListener("click", () => {
 ui.salvage.addEventListener("click", () => {
   const refund = game.salvage(selected);
   if (refund === 0) {
-    announce("Wait for the intermission to salvage this instrument.", true);
+    announce("이 도구를 해체하려면 휴식을 기다리세요.", true);
     return;
   }
   const cell = cells[selected];
@@ -1983,10 +1983,10 @@ function openDialog(dialog) {
 
 function reportShift() {
   const won = game.phase === "won";
-  ui.reportTitle.textContent = won ? "The city remembers rain" : "The Skylatch gave way";
+  ui.reportTitle.textContent = won ? "도시는 비를 기억한다" : "하늘 걸쇠가 무너졌다";
   ui.reportText.textContent = won
-    ? "At 06:01 it began to rain. The dispatch desk took thousands of calls about leaks. By the time the first crew got there, the calls had turned into invitations."
-    : "Iona pulled the manual lever and held it down until the vault sealed. The note is back in its drawer. She’s left a pencil beside it for the next custodian.";
+    ? "06:01에 비가 내리기 시작했습니다. 접수 데스크는 누수 신고 전화를 수천 통 받았습니다. 첫 출동조가 도착할 무렵 그 전화들은 초대가 되어 있었습니다."
+    : "이오나는 수동 레버를 당겨 보관소가 잠길 때까지 눌러 두었습니다. 쪽지는 서랍 속으로 돌아갔습니다. 다음 관리인을 위해 그 옆에 연필을 하나 남겨 두었습니다.";
   ui.docket.replaceChildren();
   for (const readout of [game.cleared + " / 20 fronts cleared", game.seals + " seals intact", game.distilled + " distilled"]) {
     const item = document.createElement("span");

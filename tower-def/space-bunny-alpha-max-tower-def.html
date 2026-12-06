@@ -839,7 +839,7 @@
       <p class="dialog-lede">Stake the datum. Morning will not wait. A forgotten quarter is walking toward the last pin that gives it a place in the world.</p>
       <div class="dialog-rule"></div>
       <div class="dialog-grid">
-        <div class="dialog-step"><strong>Choose an instrument</strong><span>Five old field tools are available from the first stake.</span></div>
+        <div class="dialog-step"><strong>도구를 고르세요</strong><span>Five old field tools are available from the first stake.</span></div>
         <div class="dialog-step"><strong>Work between entries</strong><span>Fieldwork has no timer. Place, upgrade, or sell before opening the next entry.</span></div>
         <div class="dialog-step"><strong>Hold twenty seals</strong><span>Each breach erases a seal. Survive all 24 entries until the corrected map binds.</span></div>
       </div>
@@ -1471,7 +1471,7 @@
       panel.innerHTML = `<p class="inspector-code section-kicker">${data.code} / ${data.role}</p><h3 class="inspector-title">${data.name}</h3><p class="inspector-copy">${data.description}</p>
         <div class="stat-line">${statSummary(selectedTower).map(([label, value]) => `<div class="stat-cell"><span>${label}</span><strong>${value}</strong></div>`).join('')}</div>
         <div class="upgrade-preview">${upgrade ? `<span class="upgrade-name">Next · ${upgrade.name}</span><span class="upgrade-description">${upgrade.description}</span>` : '<span class="upgrade-name">Survey complete</span><span class="upgrade-description">All four field upgrades are fitted.</span>'}</div>
-        <div class="inspector-actions"><button class="inspector-button upgrade" id="upgradeButton" type="button" ${!upgrade || !affordable ? 'disabled' : ''}>${upgrade ? `Upgrade · ${cost}` : 'Fully upgraded'}</button><button class="inspector-button sell" id="sellButton" type="button" ${canEditFieldwork() ? '' : 'disabled'}>Sell · ${Math.floor(selectedTower.spent * .65)}</button></div>
+        <div class="inspector-actions"><button class="inspector-button upgrade" id="upgradeButton" type="button" ${!upgrade || !affordable ? 'disabled' : ''}>${upgrade ? `Upgrade · ${cost}` : '완전 업그레이드'}</button><button class="inspector-button sell" id="sellButton" type="button" ${canEditFieldwork() ? '' : 'disabled'}>Sell · ${Math.floor(selectedTower.spent * .65)}</button></div>
         ${canEditFieldwork() ? '' : '<div class="inspector-hint" style="margin-top:8px">Field record locked until the entry ends.</div>'}`;
       const upgradeButton = document.getElementById('upgradeButton');
       const sellButton = document.getElementById('sellButton');

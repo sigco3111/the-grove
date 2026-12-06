@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#17233b">
-  <title>Moonberry Meadow — Tower Defense</title>
+  <title>문베리 초원 — 타워 디펜스</title>
   <style>
     :root {
       --night: #17233b;
@@ -492,75 +492,75 @@
         <div class="brand-mark" aria-hidden="true">🌙</div>
         <div>
           <h1>문베리 메도우</h1>
-          <p>Night picnic patrol</p>
+          <p>밤 피크닉 순찰</p>
         </div>
       </div>
-      <a class="hub-link" href="index.html">← All missions</a>
+      <a class="hub-link" href="index.html">← 모든 미션</a>
     </header>
 
     <section class="statusbar" aria-label="게임 상태">
       <div class="stat"><span class="stat-icon">🌊</span><div><span class="stat-label">웨이브</span><span class="stat-value" id="waveValue">0 / 24</span></div></div>
-      <div class="stat"><span class="stat-icon">💛</span><div><span class="stat-label">Picnic hearts</span><span class="stat-value" id="livesValue">20</span></div></div>
-      <div class="stat"><span class="stat-icon">🌕</span><div><span class="stat-label">Moon chips</span><span class="stat-value" id="coinsValue">360</span></div></div>
-      <div class="stat"><span class="stat-icon">✨</span><div><span class="stat-label">Meadow score</span><span class="stat-value" id="scoreValue">0</span></div></div>
+      <div class="stat"><span class="stat-icon">💛</span><div><span class="stat-label">피크닉 하트</span><span class="stat-value" id="livesValue">20</span></div></div>
+      <div class="stat"><span class="stat-icon">🌕</span><div><span class="stat-label">달 칩</span><span class="stat-value" id="coinsValue">360</span></div></div>
+      <div class="stat"><span class="stat-icon">✨</span><div><span class="stat-label">초원 점수</span><span class="stat-value" id="scoreValue">0</span></div></div>
     </section>
 
     <main class="game-layout">
       <section>
         <div class="board-card">
-          <canvas id="gameCanvas" width="1920" height="1200" tabindex="0" aria-describedby="gameInstructions" aria-label="Moonberry Meadow game field. Select a tower, then use a pointer or the arrow keys and Enter to place it."></canvas>
+          <canvas id="gameCanvas" width="1920" height="1200" tabindex="0" aria-describedby="gameInstructions" aria-label="문베리 초원 게임판. 타워를 고른 뒤 포인터나 방향키와 Enter로 배치하세요."></canvas>
           <div class="board-top" aria-hidden="true">
-            <span class="phase-chip" id="phaseChip">Picnic break</span>
-            <span class="seed-chip" id="seedChip">Meadow 0000</span>
+            <span class="phase-chip" id="phaseChip">피크닉 휴식</span>
+            <span class="seed-chip" id="seedChip">초원 0000</span>
           </div>
           <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
           <div class="modal show" id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" aria-hidden="false">
             <div class="modal-card">
               <div class="modal-art" aria-hidden="true">🫐🌙🧺</div>
-              <h2 id="welcomeTitle">The moonberry tart needs you.</h2>
-              <p>Mischievous Munchlings found the midnight picnic. Build woodland gadgets beside the trail and keep every crumb safe.</p>
-              <div class="feature-row" aria-label="Game features">
-                <div class="feature"><span>🗺️</span>New trail every game</div>
-                <div class="feature"><span>🛠️</span>5 towers × 4 upgrades</div>
-                <div class="feature"><span>🌊</span>24 crafted waves</div>
+              <h2 id="welcomeTitle">문베리 타르트가 당신을 필요로 해요.</h2>
+              <p>장난꾸러기 먼칭들이 한밤의 피크닉을 찾아냈어요. 오솔길 옆에 숲속 장치를 지어 부스러기 하나까지 지키세요.</p>
+              <div class="feature-row" aria-label="게임 특징">
+                <div class="feature"><span>🗺️</span>매 게임 새 오솔길</div>
+                <div class="feature"><span>🛠️</span>타워 5종 × 업그레이드 4개</div>
+                <div class="feature"><span>🌊</span>정성껏 만든 24개 웨이브</div>
               </div>
-              <button class="btn primary" id="welcomeButton" type="button">Enter the meadow</button>
+              <button class="btn primary" id="welcomeButton" type="button">초원에 들어가기</button>
             </div>
           </div>
 
           <div class="modal" id="endModal" role="dialog" aria-modal="true" aria-labelledby="endTitle" aria-hidden="true">
             <div class="modal-card">
               <div class="modal-art" id="endArt" aria-hidden="true">🌟</div>
-              <h2 id="endTitle">Meadow saved!</h2>
+              <h2 id="endTitle">초원을 지켰어요!</h2>
               <p id="endCopy"></p>
-              <button class="btn primary" id="restartButton" type="button">Grow a new meadow</button>
+              <button class="btn primary" id="restartButton" type="button">새 초원 가꾸기</button>
             </div>
           </div>
         </div>
 
         <div class="controls">
-          <button class="btn primary start-btn" id="startWaveButton" type="button">Start wave 1</button>
+          <button class="btn primary start-btn" id="startWaveButton" type="button">웨이브 1 시작</button>
           <button class="btn secondary icon-btn" id="speedButton" type="button" aria-label="게임 속도 변경">1×</button>
           <button class="btn secondary icon-btn" id="pauseButton" type="button" aria-label="게임 일시정지">⏸</button>
           <button class="btn secondary icon-btn" id="soundButton" type="button" aria-label="소리 끄기">🔊</button>
         </div>
-        <p class="tipline" id="gameInstructions">Build, upgrade, and sell during picnic breaks. Shortcuts: 1–5 select towers · Arrow keys move the board cursor · Enter places · Space starts a wave · P pauses · Esc cancels.</p>
+        <p class="tipline" id="gameInstructions">피크닉 휴식 중에 건설, 업그레이드, 판매하세요. 단축키: 1–5 타워 선택 · 방향키 보드 커서 이동 · Enter 배치 · Space 웨이브 시작 · P 일시정지 · Esc 취소.</p>
       </section>
 
-      <aside class="sidebar" aria-label="Tower workshop">
+      <aside class="sidebar" aria-label="타워 작업실">
         <section class="panel tower-panel">
-          <div class="panel-head"><h2>Woodland workshop</h2><span>Build phase only</span></div>
+          <div class="panel-head"><h2>숲속 작업실</h2><span>건설 단계 전용</span></div>
           <div class="tower-grid" id="towerGrid"></div>
         </section>
 
         <section class="panel">
-          <div class="panel-head"><h2>Tower details</h2><span id="selectionLabel">Nothing selected</span></div>
+          <div class="panel-head"><h2>타워 상세</h2><span id="selectionLabel">선택 없음</span></div>
           <div class="inspector" id="inspector"></div>
         </section>
 
         <section class="panel">
-          <div class="panel-head"><h2>Trail forecast</h2><span id="forecastWave">웨이브 1</span></div>
+          <div class="panel-head"><h2>오솔길 예보</h2><span id="forecastWave">웨이브 1</span></div>
           <div class="forecast" id="forecast"></div>
         </section>
       </aside>
@@ -582,53 +582,53 @@
     const towerOrder = ['acorn', 'bubble', 'bakery', 'lantern', 'drum'];
     const TOWERS = {
       acorn: {
-        name: 'Acorn Popper', icon: '🌰', role: 'Quick, reliable shots', color: '#cf8450', cost: 80,
+        name: '도토리 포퍼', icon: '🌰', role: '빠르고 믿음직한 사격', color: '#cf8450', cost: 80,
         levels: [
-          { name: 'Twig Slinger', damage: 12, rate: .72, range: 122, bounces: 0, pierce: 0 },
-          { name: 'Double Scoop', cost: 55, note: 'Faster firing and harder acorns.', damage: 16, rate: .58, range: 126, bounces: 0, pierce: 0 },
-          { name: 'Snappy Spring', cost: 90, note: 'Longer reach with a powerful spring.', damage: 22, rate: .52, range: 150, bounces: 0, pierce: .1 },
-          { name: 'Ricochet Nuts', cost: 145, note: 'Acorns bounce to a second Munchling.', damage: 30, rate: .47, range: 156, bounces: 1, pierce: .25 },
-          { name: 'Golden Acorn', cost: 235, note: 'Blazing volleys bounce twice and crack armor.', damage: 43, rate: .38, range: 166, bounces: 2, pierce: .55 }
+          { name: '잔가지 투척기', damage: 12, rate: .72, range: 122, bounces: 0, pierce: 0 },
+          { name: '더블 스쿱', cost: 55, note: '더 빠른 발사와 더 단단한 도토리.', damage: 16, rate: .58, range: 126, bounces: 0, pierce: 0 },
+          { name: '스냅 스프링', cost: 90, note: '강력한 스프링으로 더 먼 사거리.', damage: 22, rate: .52, range: 150, bounces: 0, pierce: .1 },
+          { name: '튕기는 견과', cost: 145, note: '도토리가 두 번째 먼칭으로 튕깁니다.', damage: 30, rate: .47, range: 156, bounces: 1, pierce: .25 },
+          { name: '황금 도토리', cost: 235, note: '불타는 연발이 두 번 튕기며 방어구를 깨뜨립니다.', damage: 43, rate: .38, range: 166, bounces: 2, pierce: .55 }
         ]
       },
       bubble: {
-        name: 'Bubble Kettle', icon: '🫧', role: 'Splash damage and slows', color: '#789cf2', cost: 105,
+        name: '거품 주전자', icon: '🫧', role: '범위 피해와 둔화', color: '#789cf2', cost: 105,
         levels: [
-          { name: 'Gentle Fizz', damage: 7, rate: 1.2, range: 112, splash: 46, slow: .22, slowDur: 1.45, freeze: 0 },
-          { name: 'Bigger Bubbles', cost: 75, note: 'Bigger bubbles catch wider groups.', damage: 10, rate: 1.08, range: 118, splash: 56, slow: .26, slowDur: 1.6, freeze: 0 },
-          { name: 'Chilly Fizz', cost: 115, note: 'A colder, longer-lasting slow.', damage: 14, rate: .97, range: 132, splash: 63, slow: .34, slowDur: 2.1, freeze: 0 },
-          { name: 'Sticky Suds', cost: 175, note: 'Broad sticky splashes sometimes stop foes.', damage: 18, rate: .84, range: 142, splash: 72, slow: .41, slowDur: 2.4, freeze: .1 },
-          { name: 'Bubble Blizzard', cost: 270, note: 'Rapid giant bubbles can freeze a whole pack.', damage: 25, rate: .68, range: 155, splash: 84, slow: .49, slowDur: 2.8, freeze: .22 }
+          { name: '은은한 거품', damage: 7, rate: 1.2, range: 112, splash: 46, slow: .22, slowDur: 1.45, freeze: 0 },
+          { name: '더 큰 거품', cost: 75, note: '더 큰 거품이 더 넓은 무리를 잡습니다.', damage: 10, rate: 1.08, range: 118, splash: 56, slow: .26, slowDur: 1.6, freeze: 0 },
+          { name: '차가운 거품', cost: 115, note: '더 차갑고 오래가는 둔화.', damage: 14, rate: .97, range: 132, splash: 63, slow: .34, slowDur: 2.1, freeze: 0 },
+          { name: '끈적한 비누', cost: 175, note: '넓고 끈적한 물보라가 가끔 적을 멈춥니다.', damage: 18, rate: .84, range: 142, splash: 72, slow: .41, slowDur: 2.4, freeze: .1 },
+          { name: '거품 눈보라', cost: 270, note: '빠른 거대 거품이 무리 전체를 얼릴 수 있습니다.', damage: 25, rate: .68, range: 155, splash: 84, slow: .49, slowDur: 2.8, freeze: .22 }
         ]
       },
       bakery: {
-        name: 'Bramble Bakery', icon: '🥧', role: 'Heavy area damage', color: '#ef718e', cost: 140,
+        name: '가시덤불 제과점', icon: '🥧', role: '강력한 범위 피해', color: '#ef718e', cost: 140,
         levels: [
-          { name: 'Pocket Pie', damage: 32, rate: 1.82, range: 158, splash: 44, burn: 0, burnDur: 0 },
-          { name: 'Hearty Filling', cost: 100, note: 'Denser filling lands with extra force.', damage: 43, rate: 1.72, range: 164, splash: 48, burn: 0, burnDur: 0 },
-          { name: 'Wider Splatter', cost: 150, note: 'Long throws and a much wider berry splat.', damage: 54, rate: 1.55, range: 188, splash: 60, burn: 0, burnDur: 0 },
-          { name: 'Triple Tart', cost: 225, note: 'Hot jam keeps bubbling after each hit.', damage: 72, rate: 1.4, range: 194, splash: 66, burn: 10, burnDur: 3 },
-          { name: 'Meteor Meringue', cost: 345, note: 'Huge moon pies scorch everything nearby.', damage: 104, rate: 1.22, range: 210, splash: 78, burn: 17, burnDur: 3.5 }
+          { name: '포켓 파이', damage: 32, rate: 1.82, range: 158, splash: 44, burn: 0, burnDur: 0 },
+          { name: '푸짐한 속', cost: 100, note: '더 단단한 속이 추가 위력으로 떨어집니다.', damage: 43, rate: 1.72, range: 164, splash: 48, burn: 0, burnDur: 0 },
+          { name: '더 넓은 튀김', cost: 150, note: '긴 투척과 훨씬 넓은 베리 튀김.', damage: 54, rate: 1.55, range: 188, splash: 60, burn: 0, burnDur: 0 },
+          { name: '트리플 타르트', cost: 225, note: '뜨거운 잼이 적중 후에도 계속 끓습니다.', damage: 72, rate: 1.4, range: 194, splash: 66, burn: 10, burnDur: 3 },
+          { name: '유성 머랭', cost: 345, note: '거대한 달 파이가 근처 모든 것을 그을립니다.', damage: 104, rate: 1.22, range: 210, splash: 78, burn: 17, burnDur: 3.5 }
         ]
       },
       lantern: {
-        name: 'Firefly Lantern', icon: '🏮', role: 'Buffs nearby towers', color: '#f5c44e', cost: 125,
+        name: '반딧불 랜턴', icon: '🏮', role: '근처 타워 강화', color: '#f5c44e', cost: 125,
         levels: [
-          { name: 'Little Lantern', damage: 8, rate: 1.05, range: 116, aura: 108, haste: .08, rangeBoost: .06, chains: 0 },
-          { name: 'Bright Wick', cost: 90, note: 'Brighter sparks and a wider friendly aura.', damage: 12, rate: .93, range: 125, aura: 128, haste: .12, rangeBoost: .09, chains: 0 },
-          { name: 'Warm Glow', cost: 135, note: 'Nearby towers fire 17% faster and reach farther.', damage: 17, rate: .82, range: 138, aura: 145, haste: .17, rangeBoost: .12, chains: 1 },
-          { name: 'Festival Garland', cost: 205, note: 'Fireflies chain while the aura grows stronger.', damage: 24, rate: .72, range: 154, aura: 166, haste: .22, rangeBoost: .16, chains: 2 },
-          { name: 'Little Sun', cost: 315, note: 'A brilliant 28% haste aura with triple sparks.', damage: 33, rate: .59, range: 174, aura: 190, haste: .28, rangeBoost: .21, chains: 3 }
+          { name: '작은 랜턴', damage: 8, rate: 1.05, range: 116, aura: 108, haste: .08, rangeBoost: .06, chains: 0 },
+          { name: '밝은 심지', cost: 90, note: '더 밝은 불꽃과 더 넓은 아군 오라.', damage: 12, rate: .93, range: 125, aura: 128, haste: .12, rangeBoost: .09, chains: 0 },
+          { name: '따뜻한 빛', cost: 135, note: '근처 타워가 17% 더 빨리 쏘고 더 멀리 닿습니다.', damage: 17, rate: .82, range: 138, aura: 145, haste: .17, rangeBoost: .12, chains: 1 },
+          { name: '축제 화환', cost: 205, note: '반딧불이 연쇄하며 오라가 더 강해집니다.', damage: 24, rate: .72, range: 154, aura: 166, haste: .22, rangeBoost: .16, chains: 2 },
+          { name: '작은 태양', cost: 315, note: '불꽃 3개와 눈부신 28% 가속 오라.', damage: 33, rate: .59, range: 174, aura: 190, haste: .28, rangeBoost: .21, chains: 3 }
         ]
       },
       drum: {
-        name: 'Dandelion Drum', icon: '🥁', role: 'Armor-breaking pulses', color: '#83c991', cost: 135,
+        name: '민들레 북', icon: '🥁', role: '방어구 파괴 펄스', color: '#83c991', cost: 135,
         levels: [
-          { name: 'Soft Beat', damage: 12, rate: 1.45, range: 96, shred: .08, shredDur: 2, echo: 0 },
-          { name: 'Louder Beat', cost: 95, note: 'Stronger pulses soften more armor.', damage: 18, rate: 1.28, range: 104, shred: .14, shredDur: 2.4, echo: 0 },
-          { name: 'Quick Tempo', cost: 145, note: 'Faster rhythm reaches a wider crowd.', damage: 23, rate: 1.02, range: 119, shred: .2, shredDur: 2.8, echo: 0 },
-          { name: 'Cracking Chorus', cost: 220, note: 'Each pulse strips 32% armor.', damage: 31, rate: .84, range: 132, shred: .32, shredDur: 3.4, echo: .2 },
-          { name: 'Meadow Encore', cost: 335, note: 'Rapid pulses echo for a second burst.', damage: 43, rate: .66, range: 145, shred: .48, shredDur: 4, echo: .48 }
+          { name: '부드러운 박동', damage: 12, rate: 1.45, range: 96, shred: .08, shredDur: 2, echo: 0 },
+          { name: '더 큰 박동', cost: 95, note: '더 강한 펄스가 방어구를 더 약화시킵니다.', damage: 18, rate: 1.28, range: 104, shred: .14, shredDur: 2.4, echo: 0 },
+          { name: '빠른 템포', cost: 145, note: '빨라진 리듬이 더 넓은 무리에 닿습니다.', damage: 23, rate: 1.02, range: 119, shred: .2, shredDur: 2.8, echo: 0 },
+          { name: '갈라지는 합창', cost: 220, note: '펄스마다 방어구 32%를 깎습니다.', damage: 31, rate: .84, range: 132, shred: .32, shredDur: 3.4, echo: .2 },
+          { name: '초원 앙코르', cost: 335, note: '빠른 펄스가 두 번째 폭발로 메아리칩니다.', damage: 43, rate: .66, range: 145, shred: .48, shredDur: 4, echo: .48 }
         ]
       }
     };
@@ -638,36 +638,36 @@
       zipmunk: { name: 'Zipmunk', icon: '🐿️', hp: 30, speed: 77, reward: 8, leak: 1, color: '#e88a51', size: 14, armor: 0, slowResist: .2 },
       puddlepuff: { name: 'Puddlepuff', icon: '🟣', hp: 118, speed: 31, reward: 13, leak: 1, color: '#7f9bd9', size: 20, armor: .08, slowResist: 0 },
       tinytank: { name: 'Tinytank', icon: '🐢', hp: 165, speed: 28, reward: 18, leak: 2, color: '#4f9874', size: 20, armor: .42, slowResist: .1 },
-      moth: { name: 'Gloom Moth', icon: '🦋', hp: 84, speed: 53, reward: 13, leak: 1, color: '#695c9f', size: 17, armor: .05, slowResist: .72 },
-      split: { name: 'Marshmallow Mob', icon: '☁️', hp: 106, speed: 42, reward: 15, leak: 2, color: '#f4c9d7', size: 19, armor: 0, slowResist: 0, splits: true },
-      ogre: { name: 'Picnic Ogre', icon: '🥄', hp: 520, speed: 27, reward: 70, leak: 7, color: '#d76f8b', size: 29, armor: .2, slowResist: .45, boss: true }
+      moth: { name: '우울 나방', icon: '🦋', hp: 84, speed: 53, reward: 13, leak: 1, color: '#695c9f', size: 17, armor: .05, slowResist: .72 },
+      split: { name: '마시멜로 무리', icon: '☁️', hp: 106, speed: 42, reward: 15, leak: 2, color: '#f4c9d7', size: 19, armor: 0, slowResist: 0, splits: true },
+      ogre: { name: '피크닉 오우거', icon: '🥄', hp: 520, speed: 27, reward: 70, leak: 7, color: '#d76f8b', size: 29, armor: .2, slowResist: .45, boss: true }
     };
 
     const WAVE_BLUEPRINTS = [
-      { name: 'First Crumbs', groups: [['niblet', 8, .74]] },
-      { name: 'Berry Curious', groups: [['niblet', 12, .66]] },
-      { name: 'Quick Paws', groups: [['zipmunk', 5, .54], ['niblet', 9, .62], ['zipmunk', 4, .5]] },
-      { name: 'Purple Puddle', groups: [['puddlepuff', 5, .86], ['niblet', 10, .58]] },
-      { name: 'Moonlit Rush', groups: [['zipmunk', 10, .46], ['niblet', 12, .54]] },
-      { name: 'The Big Spoon', groups: [['niblet', 9, .56], ['ogre', 1, 0], ['zipmunk', 6, .5]] },
-      { name: 'Shell Parade', groups: [['tinytank', 5, .95], ['niblet', 13, .52]] },
+      { name: '첫 부스러기', groups: [['niblet', 8, .74]] },
+      { name: '베리 호기심', groups: [['niblet', 12, .66]] },
+      { name: '빠른 발', groups: [['zipmunk', 5, .54], ['niblet', 9, .62], ['zipmunk', 4, .5]] },
+      { name: '보라 웅덩이', groups: [['puddlepuff', 5, .86], ['niblet', 10, .58]] },
+      { name: '달빛 돌진', groups: [['zipmunk', 10, .46], ['niblet', 12, .54]] },
+      { name: '큰 숟가락', groups: [['niblet', 9, .56], ['ogre', 1, 0], ['zipmunk', 6, .5]] },
+      { name: '껍데기 퍼레이드', groups: [['tinytank', 5, .95], ['niblet', 13, .52]] },
       { name: 'Mothlight', groups: [['moth', 9, .62], ['zipmunk', 8, .48], ['moth', 5, .58]] },
-      { name: 'Soft Center', groups: [['split', 7, .72], ['niblet', 12, .5]] },
-      { name: 'Picnic Traffic', groups: [['puddlepuff', 8, .72], ['zipmunk', 12, .43], ['tinytank', 4, .86]] },
-      { name: 'Flutter & Scurry', groups: [['moth', 12, .52], ['zipmunk', 14, .4]] },
-      { name: 'Spoonful Trouble', groups: [['tinytank', 7, .82], ['ogre', 1, 0], ['split', 7, .64]] },
-      { name: 'Marshmallow March', groups: [['split', 12, .6], ['puddlepuff', 9, .67]] },
-      { name: 'Armored Midnight', groups: [['tinytank', 12, .72], ['moth', 10, .49]] },
+      { name: '부드러운 속', groups: [['split', 7, .72], ['niblet', 12, .5]] },
+      { name: '피크닉 교통체증', groups: [['puddlepuff', 8, .72], ['zipmunk', 12, .43], ['tinytank', 4, .86]] },
+      { name: '펄럭과 종종걸음', groups: [['moth', 12, .52], ['zipmunk', 14, .4]] },
+      { name: '한 숟갈의 말썽', groups: [['tinytank', 7, .82], ['ogre', 1, 0], ['split', 7, .64]] },
+      { name: '마시멜로 행진', groups: [['split', 12, .6], ['puddlepuff', 9, .67]] },
+      { name: '무장한 자정', groups: [['tinytank', 12, .72], ['moth', 10, .49]] },
       { name: '설탕 질주', groups: [['zipmunk', 22, .34], ['split', 10, .52], ['zipmunk', 12, .31]] },
-      { name: 'Blanket of Wings', groups: [['moth', 20, .42], ['puddlepuff', 12, .58], ['moth', 10, .38]] },
+      { name: '날개 담요', groups: [['moth', 20, .42], ['puddlepuff', 12, .58], ['moth', 10, .38]] },
       { name: 'Crumbquake', groups: [['tinytank', 14, .62], ['split', 13, .48], ['niblet', 18, .36]] },
-      { name: 'Double Helping', groups: [['ogre', 1, 0], ['zipmunk', 16, .34], ['ogre', 1, 0], ['moth', 14, .38]] },
-      { name: 'Puff & Plating', groups: [['puddlepuff', 18, .48], ['tinytank', 16, .57], ['split', 10, .45]] },
-      { name: 'Munchling Mixer', groups: [['niblet', 14, .3], ['zipmunk', 14, .3], ['moth', 14, .34], ['split', 10, .44]] },
-      { name: 'Tinytank Trail', groups: [['tinytank', 22, .48], ['puddlepuff', 14, .43]] },
+      { name: '두 접시째', groups: [['ogre', 1, 0], ['zipmunk', 16, .34], ['ogre', 1, 0], ['moth', 14, .38]] },
+      { name: '푸프와 도금', groups: [['puddlepuff', 18, .48], ['tinytank', 16, .57], ['split', 10, .45]] },
+      { name: '먼칭 믹서', groups: [['niblet', 14, .3], ['zipmunk', 14, .3], ['moth', 14, .34], ['split', 10, .44]] },
+      { name: '꼬마 탱크 길', groups: [['tinytank', 22, .48], ['puddlepuff', 14, .43]] },
       { name: 'Cloudburst', groups: [['split', 22, .4], ['moth', 18, .34], ['zipmunk', 18, .3]] },
-      { name: 'Last Snack Run', groups: [['zipmunk', 24, .27], ['tinytank', 16, .43], ['split', 18, .36], ['moth', 18, .3]] },
-      { name: 'The Grand Picnic Raid', groups: [['niblet', 18, .25], ['zipmunk', 18, .25], ['tinytank', 14, .38], ['split', 14, .34], ['ogre', 3, .7], ['moth', 20, .27]] }
+      { name: '마지막 간식 배달', groups: [['zipmunk', 24, .27], ['tinytank', 16, .43], ['split', 18, .36], ['moth', 18, .3]] },
+      { name: '대피크닉 습격', groups: [['niblet', 18, .25], ['zipmunk', 18, .25], ['tinytank', 14, .38], ['split', 14, .34], ['ogre', 3, .7], ['moth', 20, .27]] }
     ];
 
     const canvas = document.getElementById('gameCanvas');
@@ -984,7 +984,7 @@
       updateUI();
       dom.end.classList.remove('show');
       dom.end.setAttribute('aria-hidden', 'true');
-      showToast('A fresh trail has grown. Plan your defense!');
+      showToast('새 오솔길이 자라났어요. 방어를 계획하세요!');
     }
 
     function towerStats(tower) {
@@ -1009,9 +1009,9 @@
 
     function placeTower(type, point) {
       const def = TOWERS[type];
-      if (phase !== 'build') return showToast('The workshop reopens after this wave.');
+      if (phase !== 'build') return showToast('이 웨이브가 끝나면 작업실이 다시 열립니다.');
       if (coins < def.cost) return showToast(`You need ${def.cost - coins} more moon chips.`);
-      if (!isBuildable(point)) return showToast('Choose a clear patch farther from the trail.');
+      if (!isBuildable(point)) return showToast('오솔길에서 더 먼 빈터를 고르세요.');
       coins -= def.cost;
       const tower = { id: ++towerId, type, level: 0, x: point.x, y: point.y, cooldown: rand(0, .25), spent: def.cost, hasteBonus: 0, rangeBonus: 0, kick: 0 };
       towers.push(tower);
@@ -1027,8 +1027,8 @@
     function upgradeSelected() {
       const tower = selectedTower;
       if (!tower || !towers.includes(tower)) return;
-      if (phase !== 'build') return showToast('Upgrades happen during picnic breaks.');
-      if (tower.level >= 4) return showToast('This tower is already fully upgraded!');
+      if (phase !== 'build') return showToast('업그레이드는 피크닉 휴식 중에 가능합니다.');
+      if (tower.level >= 4) return showToast('이 타워는 이미 완전히 업그레이드되었어요!');
       const next = TOWERS[tower.type].levels[tower.level + 1];
       if (coins < next.cost) return showToast(`You need ${next.cost - coins} more moon chips.`);
       coins -= next.cost;
@@ -1071,7 +1071,7 @@
     }
 
     function startWave() {
-      if (dom.welcome.classList.contains('show')) return showToast('Enter the meadow before starting the first wave.');
+      if (dom.welcome.classList.contains('show')) return showToast('첫 웨이브를 시작하기 전에 초원에 들어가세요.');
       if (phase !== 'build' || wave >= TOTAL_WAVES) return;
       wave++;
       phase = 'wave';
@@ -1324,7 +1324,7 @@
       projectiles = [];
       if (!victory) enemies = [];
       dom.endArt.textContent = victory ? '🌟🧺🌟' : '🌧️🫐';
-      dom.endTitle.textContent = victory ? 'The moonberry tart is safe!' : 'The picnic was pinched.';
+      dom.endTitle.textContent = victory ? '문베리 타르트는 안전해요!' : '피크닉이 털렸어요.';
       dom.endCopy.textContent = victory
         ? `You guarded all 24 trailside raids with ${lives} picnic hearts left and scored ${score.toLocaleString()} meadow points.`
         : `The Munchlings slipped through on wave ${wave}. Your patrol scored ${score.toLocaleString()} points — a new trail is ready when you are.`;
@@ -1368,8 +1368,8 @@
       if (paused && phase === 'wave') {
         ctx.save();
         ctx.fillStyle = 'rgba(23,35,59,.5)'; ctx.fillRect(0, 0, FIELD_W, FIELD_H);
-        ctx.textAlign = 'center'; ctx.fillStyle = '#fff5d9'; ctx.font = '950 38px system-ui'; ctx.fillText('Picnic paused', FIELD_W / 2, FIELD_H / 2 - 5);
-        ctx.font = '700 15px system-ui'; ctx.fillText('Press P or the pause button to continue', FIELD_W / 2, FIELD_H / 2 + 27);
+        ctx.textAlign = 'center'; ctx.fillStyle = '#fff5d9'; ctx.font = '950 38px system-ui'; ctx.fillText('피크닉 일시정지', FIELD_W / 2, FIELD_H / 2 - 5);
+        ctx.font = '700 15px system-ui'; ctx.fillText('P나 일시정지 버튼을 눌러 계속하세요', FIELD_W / 2, FIELD_H / 2 + 27);
         ctx.restore();
       }
     }
@@ -1546,7 +1546,7 @@
       dom.coins.textContent = coins.toLocaleString();
       dom.score.textContent = score.toLocaleString();
       dom.seed.textContent = `Meadow ${String(seed % 10000).padStart(4, '0')}`;
-      dom.phase.textContent = phase === 'build' ? (wave ? 'Picnic break' : 'Planning time') : phase === 'wave' ? (paused ? '일시정지됨' : 'Munchlings incoming') : phase === 'won' ? 'Meadow saved' : 'Picnic lost';
+      dom.phase.textContent = phase === 'build' ? (wave ? '피크닉 휴식' : '계획 시간') : phase === 'wave' ? (paused ? '일시정지됨' : '먼칭 접근 중') : phase === 'won' ? '초원을 지켰어요' : '피크닉을 잃었어요';
       dom.start.disabled = phase !== 'build' || dom.welcome.classList.contains('show');
       dom.start.textContent = phase === 'wave' ? `Wave ${wave} in progress` : wave >= TOTAL_WAVES ? 'All waves cleared' : `Start wave ${wave + 1}`;
       dom.pause.disabled = phase !== 'wave';
@@ -1580,11 +1580,11 @@
     function renderInspector() {
       const tower = selectedTower && towers.includes(selectedTower) ? selectedTower : null;
       if (!tower) {
-        dom.selectionLabel.textContent = selectedBuild ? 'Ready to place' : 'Nothing selected';
+        dom.selectionLabel.textContent = selectedBuild ? '배치 준비 완료' : '선택 없음';
         const build = selectedBuild ? TOWERS[selectedBuild] : null;
         dom.inspector.innerHTML = build
           ? `<div class="empty-state"><div><div style="font-size:2rem;margin-bottom:5px">${build.icon}</div><strong>${build.name} ready</strong><br>Click any clear patch of grass. Press Esc to cancel.</div></div>`
-          : '<div class="empty-state">Choose a workshop card to build, or click a placed tower to inspect its upgrades.</div>';
+          : '<div class="empty-state">작업실 카드를 골라 건설하거나, 설치된 타워를 클릭해 업그레이드를 확인하세요.</div>';
         return;
       }
       const def = TOWERS[tower.type];
@@ -1597,9 +1597,9 @@
         <div class="inspector-title"><span class="big-icon" aria-hidden="true">${def.icon}</span><div><h3>${def.name}</h3><p>${def.levels[tower.level].name}</p></div></div>
         <div class="level-pips" aria-label="Upgrade level ${tower.level} of 4">${[0,1,2,3,4].map(i => `<i class="${i <= tower.level ? 'on' : ''}"></i>`).join('')}</div>
         <div class="stat-row"><div class="mini-stat"><b>${damageLabel}</b><span>Power</span></div><div class="mini-stat"><b>${Math.round(stats.effectiveRange)}</b><span>Range</span></div><div class="mini-stat"><b>${(1 / stats.effectiveRate).toFixed(1)}/s</b><span>Tempo</span></div></div>
-        <p class="next-upgrade">${next ? `<strong>Next: ${next.name}</strong> — ${next.note}` : '<strong>Masterwork complete.</strong> This tower has all four upgrades.'}</p>
+        <p class="next-upgrade">${next ? `<strong>Next: ${next.name}</strong> — ${next.note}` : '<strong>명작 완성.</strong> 이 타워는 업그레이드 4개를 모두 갖췄습니다.'}</p>
         <div class="button-row">
-          <button class="btn primary" type="button" data-action="upgrade" ${!next || !canEdit || coins < (next ? next.cost : Infinity) ? 'disabled' : ''}>${next ? `Upgrade · 🌕 ${next.cost}` : 'Fully upgraded'}</button>
+          <button class="btn primary" type="button" data-action="upgrade" ${!next || !canEdit || coins < (next ? next.cost : Infinity) ? 'disabled' : ''}>${next ? `Upgrade · 🌕 ${next.cost}` : '완전 업그레이드'}</button>
           <button class="btn danger" type="button" data-action="sell" ${!canEdit ? 'disabled' : ''}>Sell · 🌕 ${Math.floor(tower.spent * SELL_RATE)}</button>
         </div>`;
     }
@@ -1607,12 +1607,12 @@
     function renderForecast() {
       if (phase === 'won' || phase === 'lost') {
         dom.forecastWave.textContent = phase === 'won' ? 'Complete' : `Wave ${wave}`;
-        dom.forecast.innerHTML = `<h3 class="forecast-name">${phase === 'won' ? 'Moonberry morning' : 'Picnic packed up'}</h3><p class="forecast-note">${phase === 'won' ? 'All 24 Munchling raids are cleared.' : 'Grow a new meadow to try the trail again.'}</p>`;
+        dom.forecast.innerHTML = `<h3 class="forecast-name">${phase === 'won' ? '문베리 아침' : '피크닉 정리 완료'}</h3><p class="forecast-note">${phase === 'won' ? '먼칭 습격 24회를 모두 막았습니다.' : '새 초원을 가꿔 다시 도전하세요.'}</p>`;
         return;
       }
       const index = phase === 'wave' ? wave - 1 : Math.min(wave, TOTAL_WAVES - 1);
       const blueprint = WAVE_BLUEPRINTS[index];
-      if (!blueprint) { dom.forecast.innerHTML = '<p class="forecast-note">Every Munchling has gone home.</p>'; return; }
+      if (!blueprint) { dom.forecast.innerHTML = '<p class="forecast-note">먼칭이 모두 집으로 돌아갔어요.</p>'; return; }
       const counts = {};
       blueprint.groups.forEach(([type, count]) => counts[type] = (counts[type] || 0) + count);
       dom.forecastWave.textContent = `Wave ${index + 1}`;
@@ -1620,12 +1620,12 @@
     }
 
     function forecastAdvice(types) {
-      if (types.includes('ogre')) return 'Boss wave: armor breaking and focused damage will help.';
-      if (types.includes('tinytank')) return 'Armored shells resist ordinary hits. Drums and golden acorns shine.';
-      if (types.includes('zipmunk')) return 'Fast paws ahead. Slow bubbles near bends buy precious time.';
-      if (types.includes('split')) return 'Marshmallow mobs split apart. Splash damage keeps them tidy.';
-      if (types.includes('moth')) return 'Gloom moths resist slowing, so bring reliable damage.';
-      return 'A balanced patrol should handle this trail.';
+      if (types.includes('ogre')) return '보스 웨이브: 방어구 파괴와 집중 피해가 도움이 됩니다.';
+      if (types.includes('tinytank')) return '단단한 껍데기는 일반 공격에 저항합니다. 북과 황금 도토리가 빛납니다.';
+      if (types.includes('zipmunk')) return '빠른 발이 옵니다. 굽이 근처의 느린 거품이 귀한 시간을 벌어 줍니다.';
+      if (types.includes('split')) return '마시멜로 무리가 갈라집니다. 범위 피해로 깔끔히 정리하세요.';
+      if (types.includes('moth')) return '우울 나방은 둔화에 저항하니 믿음직한 피해를 준비하세요.';
+      return '균형 잡힌 순찰이면 이 오솔길을 감당할 수 있습니다.';
     }
 
     function canvasPoint(event) {
@@ -1638,8 +1638,8 @@
     }
 
     function selectBuild(type) {
-      if (phase !== 'build') return showToast('Wait for the next picnic break.');
-      if (coins < TOWERS[type].cost) return showToast('Not enough moon chips yet.');
+      if (phase !== 'build') return showToast('다음 피크닉 휴식을 기다리세요.');
+      if (coins < TOWERS[type].cost) return showToast('달 칩이 아직 부족합니다.');
       selectedBuild = selectedBuild === type ? null : type;
       selectedTower = null;
       playSound('select');
@@ -1683,7 +1683,7 @@
       dom.welcome.classList.remove('show');
       dom.welcome.setAttribute('aria-hidden', 'true');
       playSound('select');
-      showToast('Choose a tower, then use the pointer or keyboard to place it.');
+      showToast('타워를 고른 뒤 포인터나 키보드로 배치하세요.');
       updateUI();
       if (shouldFocus) {
         const firstTowerButton = dom.grid.querySelector('button');

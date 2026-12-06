@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e0b16">
-<title>Mourningbloom — The Last Moonseed</title>
+<title>애도꽃 — 마지막 달씨앗</title>
 <style>
   :root {
     --bg: #0c0912;
@@ -627,12 +627,12 @@
       </div>
       <div>
         <h1>MOURNINGBLOOM</h1>
-        <p>Guard the last Moonseed from the nursery below.</p>
+        <p>아래 보육원으로부터 마지막 달씨앗을 지키세요.</p>
       </div>
     </div>
 
     <div class="hud" aria-label="게임 상태">
-      <div class="hud-stat embers"><span class="label">Grave Embers</span><span class="value" id="embersValue">320</span></div>
+      <div class="hud-stat embers"><span class="label">무덤 불씨</span><span class="value" id="embersValue">320</span></div>
       <div class="hud-stat lumen"><span class="label">Moonseed</span><span class="value" id="livesValue">20 <small>lumen</small></span></div>
       <div class="hud-stat wave"><span class="label">웨이브</span><span class="value" id="waveValue">1 <small>/ 24</small></span></div>
       <div class="hud-stat kills"><span class="label">Banished</span><span class="value" id="killsValue">0</span></div>
@@ -640,14 +640,14 @@
   </header>
 
   <main class="game-shell">
-    <section class="stage-card" aria-label="Mourningbloom game board">
+    <section class="stage-card" aria-label="애도꽃 게임판">
       <div class="stage-head">
         <div class="wave-copy">
-          <div class="wave-kicker"><i class="state-dot" id="stateDot"></i><span id="stateLabel">Garden open</span></div>
-          <h2 id="waveTitle">Wave 1: First Little Funeral <span>— The dark has learned to toddle.</span></h2>
+          <div class="wave-kicker"><i class="state-dot" id="stateDot"></i><span id="stateLabel">정원 열림</span></div>
+          <h2 id="waveTitle">웨이브 1: 첫 작은 장례식 <span>— 어둠이 아장아장 걷는 법을 배웠다.</span></h2>
         </div>
         <div class="stage-actions">
-          <button class="icon-btn new-map" id="newGameBtn" title="Grow a new random garden" aria-label="Grow a new random garden">↻</button>
+          <button class="icon-btn new-map" id="newGameBtn" title="새 무작위 정원 가꾸기" aria-label="새 무작위 정원 가꾸기">↻</button>
           <button class="icon-btn" id="soundBtn" title="소리 전환" aria-label="소리 전환">♪</button>
           <button class="icon-btn" id="pauseBtn" title="일시정지" aria-label="일시정지" disabled>Ⅱ</button>
           <button class="icon-btn wide" id="speedBtn" title="게임 속도" aria-label="게임 속도 변경">1×</button>
@@ -655,16 +655,16 @@
       </div>
 
       <div class="canvas-wrap" id="canvasWrap">
-        <canvas id="gameCanvas" width="1200" height="720" aria-label="Tower defense battlefield"></canvas>
+        <canvas id="gameCanvas" width="1200" height="720" aria-label="타워 디펜스 전장"></canvas>
         <div class="canvas-vignette"></div>
         <div class="announcement" id="announcement"><strong></strong><span></span></div>
         <div class="placement-hint" id="placementHint"></div>
         <div class="end-overlay" id="endOverlay">
           <div class="end-card">
             <div class="end-symbol" id="endSymbol">☾</div>
-            <h3 id="endTitle">The Moonseed Sleeps</h3>
+            <h3 id="endTitle">달씨앗은 잠든다</h3>
             <p id="endCopy"></p>
-            <button class="primary-btn" id="restartBtn">Grow another garden</button>
+            <button class="primary-btn" id="restartBtn">또 다른 정원 가꾸기</button>
           </div>
         </div>
       </div>
@@ -672,7 +672,7 @@
       <div class="stage-foot">
         <div class="stage-help" id="stageHelp">
           <b>휴식:</b> choose a ward, then place it off the stitched road.
-          <span class="long"> Click a ward to inspect it. <span class="kbd">Esc</span> cancels placement. <span class="kbd">Space</span> starts or pauses.</span>
+          <span class="long"> 수호물을 클릭해 점검하세요. <span class="kbd">Esc</span> cancels placement. <span class="kbd">Space</span> starts or pauses.</span>
         </div>
         <button class="primary-btn" id="startWaveBtn">웨이브 1 시작</button>
       </div>
@@ -681,7 +681,7 @@
     <aside class="sidebar">
       <section class="panel shop-panel">
         <div class="panel-head">
-          <div><h3>Nursery Wards</h3><p>Build and upgrade between waves.</p></div>
+          <div><h3>보육원 수호물</h3><p>웨이브 사이에 건설하고 업그레이드하세요.</p></div>
           <span class="phase-pill" id="phasePill">막간</span>
         </div>
         <div class="shop-grid" id="towerShop"></div>
@@ -689,14 +689,14 @@
 
       <section class="panel inspector-panel">
         <div class="panel-head">
-          <div><h3>Ward Ledger</h3><p id="inspectorSubtitle">No ward selected.</p></div>
+          <div><h3>수호물 장부</h3><p id="inspectorSubtitle">선택된 수호물 없음.</p></div>
         </div>
         <div class="inspector-body" id="inspectorBody"></div>
       </section>
 
       <section class="panel wave-panel">
         <div class="panel-head">
-          <div><h3>Approaching Things</h3><p>A truthful but unhelpful census.</p></div>
+          <div><h3>다가오는 것들</h3><p>정확하지만 도움은 안 되는 인구 조사.</p></div>
         </div>
         <div class="wave-preview">
           <div class="preview-copy" id="wavePreviewCopy"></div>
@@ -760,96 +760,96 @@
 
   const TOWER_DEFS = {
     kitten: {
-      name: 'Coffin Kitten', role: 'Rapid needles', cost: 70, color: '#ff789a', icon: ICONS.kitten,
+      name: '관 속 새끼 고양이', role: '빠른 바늘', cost: 70, color: '#ff789a', icon: ICONS.kitten,
       base: { range: 158, cooldown: .44, damage: 9, projectileSpeed: 540, pierce: 1, critEvery: 0, critMult: 1, critChance: 0, armorPierce: 0, bossMultiplier: 1 },
       upgrades: [
-        { name: 'Nine Needles', cost: 48, desc: '+5 damage and +14 range.', apply: t => { t.damage += 5; t.range += 14; } },
-        { name: 'Rattleclaw', cost: 76, desc: 'Attacks 32% faster.', apply: t => { t.cooldown *= .68; } },
-        { name: 'Crypt Pounce', cost: 112, desc: 'Every fifth needle deals triple damage.', apply: t => { t.critEvery = 5; t.critMult = 3; } },
-        { name: 'Saint of Small Graves', cost: 185, desc: 'Needles pierce 3 foes; 18% wild critical chance.', apply: t => { t.pierce = 3; t.critChance = .18; t.damage += 5; } }
+        { name: '아홉 바늘', cost: 48, desc: '+5 피해, +14 사거리.', apply: t => { t.damage += 5; t.range += 14; } },
+        { name: 'Rattleclaw', cost: 76, desc: '공격 속도 32% 증가.', apply: t => { t.cooldown *= .68; } },
+        { name: '지하실 덮치기', cost: 112, desc: '다섯 번째 바늘마다 3배 피해.', apply: t => { t.critEvery = 5; t.critMult = 3; } },
+        { name: '작은 무덤의 성인', cost: 185, desc: 'Needles pierce 3 foes; 18% wild critical chance.', apply: t => { t.pierce = 3; t.critChance = .18; t.damage += 5; } }
       ]
     },
     wisp: {
-      name: 'Candle Wisp', role: 'Burn and splash', cost: 92, color: '#ffd27c', icon: ICONS.wisp,
+      name: '촛불 도깨비불', role: '화상 및 범위', cost: 92, color: '#ffd27c', icon: ICONS.wisp,
       base: { range: 146, cooldown: .74, damage: 7, projectileSpeed: 340, burnDps: 4, burnDuration: 3, splash: 0, splashFactor: .5, slow: 0, slowDuration: 0, burnSpread: 0, armorPierce: 0, bossMultiplier: 1 },
       upgrades: [
-        { name: 'Long Wick', cost: 62, desc: '+4 burn damage per second; burns last longer.', apply: t => { t.burnDps += 4; t.burnDuration += 1; } },
-        { name: 'Nursery Fire', cost: 96, desc: 'Flames burst, scorching nearby enemies.', apply: t => { t.splash = 52; t.splashFactor = .58; } },
-        { name: 'Cold Wax', cost: 136, desc: 'Hits slow movement by 20% for 2.8 seconds.', apply: t => { t.slow = .20; t.slowDuration = 2.8; } },
-        { name: 'Unbirthday Candle', cost: 208, desc: 'Greatly stronger fire; burning deaths spread to 2 foes.', apply: t => { t.damage += 10; t.burnDps += 8; t.burnSpread = 2; } }
+        { name: '긴 심지', cost: 62, desc: '+4 burn damage per second; burns last longer.', apply: t => { t.burnDps += 4; t.burnDuration += 1; } },
+        { name: '보육원의 불', cost: 96, desc: '불꽃이 터져 근처 적을 그을립니다.', apply: t => { t.splash = 52; t.splashFactor = .58; } },
+        { name: '차가운 밀랍', cost: 136, desc: '적중 시 2.8초간 이동 속도 20% 감소.', apply: t => { t.slow = .20; t.slowDuration = 2.8; } },
+        { name: '생일 아닌 날의 초', cost: 208, desc: 'Greatly stronger fire; burning deaths spread to 2 foes.', apply: t => { t.damage += 10; t.burnDps += 8; t.burnSpread = 2; } }
       ]
     },
     bell: {
-      name: 'Bellflower Nun', role: 'Area control', cost: 108, color: '#b08cff', icon: ICONS.bell,
+      name: '초롱꽃 수녀', role: '범위 제어', cost: 108, color: '#b08cff', icon: ICONS.bell,
       base: { range: 126, cooldown: 1.55, damage: 20, stun: 0, echo: 0, echoDelay: .35, armorPierce: 0, bossMultiplier: 1 },
       upgrades: [
-        { name: 'Bronze Petals', cost: 74, desc: '+9 pulse damage and +18 range.', apply: t => { t.damage += 9; t.range += 18; } },
-        { name: 'Nap Bell', cost: 112, desc: 'Each toll stuns every enemy struck.', apply: t => { t.stun = .34; } },
-        { name: 'Second Funeral', cost: 158, desc: 'Each toll echoes for 55% damage.', apply: t => { t.echo = .55; } },
-        { name: 'Abbess of the Hollow', cost: 224, desc: 'Massive damage; faster tolls; +35% damage to bosses.', apply: t => { t.damage += 31; t.cooldown *= .80; t.bossMultiplier = 1.35; } }
+        { name: '청동 꽃잎', cost: 74, desc: '+9 펄스 피해, +18 사거리.', apply: t => { t.damage += 9; t.range += 18; } },
+        { name: '낮잠 종', cost: 112, desc: '종이 울릴 때마다 맞은 모든 적이 기절합니다.', apply: t => { t.stun = .34; } },
+        { name: '두 번째 장례식', cost: 158, desc: '종소리마다 55% 피해로 메아리칩니다.', apply: t => { t.echo = .55; } },
+        { name: '텅 빈 곳의 수녀원장', cost: 224, desc: 'Massive damage; faster tolls; +35% damage to bosses.', apply: t => { t.damage += 31; t.cooldown *= .80; t.bossMultiplier = 1.35; } }
       ]
     },
     oracle: {
-      name: 'Mycelium Oracle', role: 'Chain hexes', cost: 122, color: '#79dfc0', icon: ICONS.oracle,
+      name: '균사 신탁', role: '연쇄 저주', cost: 122, color: '#79dfc0', icon: ICONS.oracle,
       base: { range: 176, cooldown: 1.07, damage: 13, chain: 2, chainRange: 102, slow: .20, slowDuration: 2, vuln: 0, vulnDuration: 0, vulnStacks: 1, stun: 0, armorPierce: 0, bossMultiplier: 1 },
       upgrades: [
-        { name: 'Sleep Spores', cost: 82, desc: 'Slow rises to 32% and lasts 3 seconds.', apply: t => { t.slow = .32; t.slowDuration = 3; } },
-        { name: 'Family Network', cost: 118, desc: 'Hex jumps to 4 enemies over a longer gap.', apply: t => { t.chain = 4; t.chainRange = 122; } },
-        { name: 'Tender Rot', cost: 164, desc: 'Hexes stack 8% vulnerability up to 3 times.', apply: t => { t.vuln = .08; t.vulnDuration = 4; t.vulnStacks = 3; } },
-        { name: 'The Cap Opens', cost: 238, desc: 'Six-way chain, more damage, and a brief root.', apply: t => { t.chain = 6; t.damage += 19; t.stun = .38; t.cooldown *= .84; } }
+        { name: '수면 포자', cost: 82, desc: '둔화가 32%로 오르고 3초간 지속됩니다.', apply: t => { t.slow = .32; t.slowDuration = 3; } },
+        { name: '가족 네트워크', cost: 118, desc: '저주가 더 먼 간격으로 적 4명에게 건너뜁니다.', apply: t => { t.chain = 4; t.chainRange = 122; } },
+        { name: '부드러운 부패', cost: 164, desc: '저주가 취약 8%를 최대 3회까지 쌓습니다.', apply: t => { t.vuln = .08; t.vulnDuration = 4; t.vulnStacks = 3; } },
+        { name: '갓이 열린다', cost: 238, desc: '6연쇄, 더 큰 피해, 잠깐의 뿌리 고정.', apply: t => { t.chain = 6; t.damage += 19; t.stun = .38; t.cooldown *= .84; } }
       ]
     },
     reaper: {
-      name: 'Marionette Reaper', role: 'Long-range execution', cost: 152, color: '#f0d9ae', icon: ICONS.reaper,
+      name: '꼭두각시 사신', role: '장거리 처형', cost: 152, color: '#f0d9ae', icon: ICONS.reaper,
       base: { range: 278, cooldown: 2.18, damage: 73, projectileSpeed: 900, armorPierce: 0, execute: 0, rewardBonus: 0, bossMultiplier: 1 },
       upgrades: [
-        { name: 'Longer Strings', cost: 98, desc: '+38 damage and +26 range.', apply: t => { t.damage += 38; t.range += 26; } },
-        { name: 'Bone Needle', cost: 142, desc: 'Ignores 65% of enemy armor.', apply: t => { t.armorPierce = .65; } },
-        { name: 'Cut the Thread', cost: 198, desc: 'Executes normal enemies below 18% health.', apply: t => { t.execute = .18; } },
-        { name: 'The Tiny End', cost: 282, desc: 'Enormous shot damage; marked kills yield bonus embers.', apply: t => { t.damage += 88; t.rewardBonus = 4; t.bossMultiplier = 1.25; t.cooldown *= .90; } }
+        { name: '더 긴 실', cost: 98, desc: '+38 피해, +26 사거리.', apply: t => { t.damage += 38; t.range += 26; } },
+        { name: '뼈 바늘', cost: 142, desc: '적 방어구의 65%를 무시합니다.', apply: t => { t.armorPierce = .65; } },
+        { name: '실을 끊다', cost: 198, desc: '체력 18% 미만의 일반 적을 처형합니다.', apply: t => { t.execute = .18; } },
+        { name: '작은 끝', cost: 282, desc: 'Enormous shot damage; marked kills yield bonus embers.', apply: t => { t.damage += 88; t.rewardBonus = 4; t.bossMultiplier = 1.25; t.cooldown *= .90; } }
       ]
     }
   };
 
   const ENEMY_DEFS = {
     gloam: { name: 'Gloamling', color: '#c998e8', hp: 55, speed: 65, radius: 15, reward: 7, leak: 1 },
-    skitter: { name: 'Velvet Skitter', color: '#ff85ad', hp: 36, speed: 112, radius: 11, reward: 6, leak: 1 },
-    husk: { name: 'Dumpling Husk', color: '#d9b48e', hp: 182, speed: 43, radius: 23, reward: 13, leak: 2, armor: .18 },
-    splitter: { name: 'Split-Pea Ghoul', color: '#8fddb0', hp: 105, speed: 62, radius: 18, reward: 11, leak: 1, split: 'crumb', splitCount: 3 },
-    crumb: { name: 'Ghoul Crumb', color: '#b9efc9', hp: 24, speed: 118, radius: 8, reward: 1, leak: 1 },
-    choir: { name: 'Choir Moth', color: '#f4c8ff', hp: 116, speed: 57, radius: 17, reward: 16, leak: 2, heal: 10, healRadius: 98 },
-    wax: { name: 'Wax Knight', color: '#ffd27c', hp: 172, speed: 52, radius: 20, reward: 17, leak: 2, shield: 92, armor: .08 },
-    devourer: { name: 'Bell Devourer', color: '#9a83d5', hp: 295, speed: 46, radius: 25, reward: 24, leak: 3, aoeResist: .42 },
-    pram: { name: 'Nightmare Pram', color: '#ed6f91', hp: 1580, speed: 31, radius: 35, reward: 125, leak: 7, armor: .10, boss: true },
-    eclipse: { name: 'Smiling Eclipse', color: '#c7a4ff', hp: 9400, speed: 24, radius: 49, reward: 1000, leak: 20, armor: .18, shield: 1100, boss: true }
+    skitter: { name: '벨벳 스키터', color: '#ff85ad', hp: 36, speed: 112, radius: 11, reward: 6, leak: 1 },
+    husk: { name: '만두 껍질', color: '#d9b48e', hp: 182, speed: 43, radius: 23, reward: 13, leak: 2, armor: .18 },
+    splitter: { name: '완두콩 구울', color: '#8fddb0', hp: 105, speed: 62, radius: 18, reward: 11, leak: 1, split: 'crumb', splitCount: 3 },
+    crumb: { name: '구울 부스러기', color: '#b9efc9', hp: 24, speed: 118, radius: 8, reward: 1, leak: 1 },
+    choir: { name: '합창 나방', color: '#f4c8ff', hp: 116, speed: 57, radius: 17, reward: 16, leak: 2, heal: 10, healRadius: 98 },
+    wax: { name: '밀랍 기사', color: '#ffd27c', hp: 172, speed: 52, radius: 20, reward: 17, leak: 2, shield: 92, armor: .08 },
+    devourer: { name: '종 포식자', color: '#9a83d5', hp: 295, speed: 46, radius: 25, reward: 24, leak: 3, aoeResist: .42 },
+    pram: { name: '악몽 유모차', color: '#ed6f91', hp: 1580, speed: 31, radius: 35, reward: 125, leak: 7, armor: .10, boss: true },
+    eclipse: { name: '웃는 일식', color: '#c7a4ff', hp: 9400, speed: 24, radius: 49, reward: 1000, leak: 20, armor: .18, shield: 1100, boss: true }
   };
 
   const wave = (name, blurb, groups, options = {}) => ({ name, blurb, groups, hp: options.hp || 1, speed: options.speed || 1, reward: options.reward || 1 });
   const WAVES = [
-    wave('First Little Funeral', 'The dark has learned to toddle.', [{type:'gloam', count:10, spacing:.78}]),
-    wave('Velvet Teeth', 'Some of them have discovered running.', [{type:'gloam', count:8, spacing:.65}, {type:'skitter', count:9, spacing:.45, delay:.5}], {hp:1.03}),
-    wave('A Hurry of Sins', 'Fast, pink, and absolutely unsupervised.', [{type:'skitter', count:22, spacing:.33}], {hp:1.06, speed:1.03}),
-    wave('The Heavy Children', 'They were knitted from old winter coats.', [{type:'husk', count:8, spacing:1.0}, {type:'gloam', count:12, spacing:.48}], {hp:1.08}),
-    wave('Crumbs Learn to Crawl', 'Every bad thought contains smaller bad thoughts.', [{type:'splitter', count:9, spacing:.82}, {type:'skitter', count:10, spacing:.38}], {hp:1.12}),
-    wave('The Pram at the Gate', 'It rocks itself. Do not look inside.', [{type:'gloam', count:10, spacing:.5}, {type:'pram', count:1, spacing:1}, {type:'skitter', count:8, spacing:.36}], {hp:1.03}),
-    wave('Candles With Legs', 'Polite armor. Rude intentions.', [{type:'wax', count:10, spacing:.78}, {type:'gloam', count:14, spacing:.42}], {hp:1.18}),
-    wave('The Choir Warms Up', 'Their hymn puts broken things back together.', [{type:'gloam', count:10, spacing:.42}, {type:'choir', count:6, spacing:.95}, {type:'husk', count:7, spacing:.9}], {hp:1.23}),
-    wave('A Thousand Soft Knuckles', 'The road is full of patient little fists.', [{type:'gloam', count:28, spacing:.28}, {type:'skitter', count:16, spacing:.27}], {hp:1.29, speed:1.04}),
-    wave('Bells Go Missing', 'Something has been eating the sound.', [{type:'devourer', count:8, spacing:1.0}, {type:'husk', count:11, spacing:.68}], {hp:1.30}),
-    wave('No One Tucked Them In', 'The nursery has stopped pretending to sleep.', [{type:'splitter', count:13, spacing:.58}, {type:'choir', count:7, spacing:.82}, {type:'skitter', count:15, spacing:.3}], {hp:1.35}),
-    wave('Second Cradle, Empty', 'Two wheels squeak. Four wheels answer.', [{type:'wax', count:8, spacing:.64}, {type:'pram', count:2, spacing:3.0}, {type:'choir', count:5, spacing:.8}], {hp:1.23}),
-    wave('Waxen Procession', 'They carry tiny shields for enormous grudges.', [{type:'wax', count:18, spacing:.55}, {type:'choir', count:6, spacing:.84}], {hp:1.46}),
-    wave('Mushroom Sermon', 'The dead roots are sharing one long idea.', [{type:'choir', count:9, spacing:.7}, {type:'splitter', count:18, spacing:.44}, {type:'husk', count:8, spacing:.72}], {hp:1.50}),
-    wave('Fleet of Tiny Coffins', 'No brakes. No licenses. Many teeth.', [{type:'skitter', count:48, spacing:.20}, {type:'husk', count:8, spacing:.66}], {hp:1.47, speed:1.10}),
-    wave('The Garden Bites Back', 'Everything comes at once, as families do.', [{type:'gloam', count:16, spacing:.28}, {type:'wax', count:10, spacing:.54}, {type:'splitter', count:12, spacing:.48}, {type:'devourer', count:6, spacing:.82}], {hp:1.63}),
-    wave('Hush Before the Moon', 'The large mouths have brought nurses.', [{type:'devourer', count:12, spacing:.76}, {type:'choir', count:9, spacing:.66}, {type:'wax', count:12, spacing:.5}], {hp:1.72}),
-    wave('Three Prams, No Mothers', 'All three are humming the same wrong lullaby.', [{type:'gloam', count:18, spacing:.28}, {type:'pram', count:3, spacing:2.6}, {type:'choir', count:6, spacing:.7}], {hp:1.52}),
-    wave('Black Confetti', 'When they burst, the pieces celebrate.', [{type:'splitter', count:25, spacing:.33}, {type:'gloam', count:30, spacing:.21}], {hp:1.78, speed:1.04}),
-    wave('The Choir Eats the Bell', 'Healing hymns behind walking fortresses.', [{type:'choir', count:12, spacing:.55}, {type:'devourer', count:12, spacing:.62}, {type:'wax', count:16, spacing:.42}], {hp:1.90}),
-    wave('All the Small Gods', 'Every nursery monster believes it is immortal.', [{type:'skitter', count:22, spacing:.2}, {type:'gloam', count:20, spacing:.22}, {type:'splitter', count:16, spacing:.33}, {type:'choir', count:8, spacing:.6}], {hp:2.02, speed:1.06}),
-    wave('Procession of Stitched Kings', 'Slow crowns. Thick coats. No mercy.', [{type:'husk', count:24, spacing:.44}, {type:'wax', count:18, spacing:.42}, {type:'devourer', count:9, spacing:.68}], {hp:2.16}),
-    wave('Nothing Left but Teeth', 'The nursery door has finally broken.', [{type:'skitter', count:42, spacing:.16}, {type:'splitter', count:22, spacing:.27}, {type:'wax', count:18, spacing:.34}, {type:'devourer', count:10, spacing:.52}], {hp:2.24, speed:1.10}),
-    wave('The Smiling Eclipse', 'The dead moon has come to collect its seed.', [{type:'choir', count:8, spacing:.5}, {type:'wax', count:12, spacing:.38}, {type:'eclipse', count:1, spacing:1}, {type:'pram', count:2, spacing:2.4}, {type:'devourer', count:8, spacing:.5}], {hp:1.80})
+    wave('첫 작은 장례식', '어둠이 아장아장 걷는 법을 배웠다.', [{type:'gloam', count:10, spacing:.78}]),
+    wave('벨벳 이빨', '몇몇은 달리기를 발견했다.', [{type:'gloam', count:8, spacing:.65}, {type:'skitter', count:9, spacing:.45, delay:.5}], {hp:1.03}),
+    wave('죄의 서두름', '빠르고, 분홍색이고, 완전히 방치되었다.', [{type:'skitter', count:22, spacing:.33}], {hp:1.06, speed:1.03}),
+    wave('무거운 아이들', '낡은 겨울 외투로 짜인 것들.', [{type:'husk', count:8, spacing:1.0}, {type:'gloam', count:12, spacing:.48}], {hp:1.08}),
+    wave('부스러기가 기어 다니는 법을 배운다', '모든 나쁜 생각은 더 작은 나쁜 생각을 품고 있다.', [{type:'splitter', count:9, spacing:.82}, {type:'skitter', count:10, spacing:.38}], {hp:1.12}),
+    wave('문 앞의 유모차', '스스로 흔들린다. 안을 들여다보지 마라.', [{type:'gloam', count:10, spacing:.5}, {type:'pram', count:1, spacing:1}, {type:'skitter', count:8, spacing:.36}], {hp:1.03}),
+    wave('다리 달린 초', '공손한 방어구. 무례한 속셈.', [{type:'wax', count:10, spacing:.78}, {type:'gloam', count:14, spacing:.42}], {hp:1.18}),
+    wave('합창단이 목을 푼다', '그들의 찬송은 부서진 것들을 도로 붙여 놓는다.', [{type:'gloam', count:10, spacing:.42}, {type:'choir', count:6, spacing:.95}, {type:'husk', count:7, spacing:.9}], {hp:1.23}),
+    wave('부드러운 주먹 천 개', '길은 인내하는 작은 주먹들로 가득하다.', [{type:'gloam', count:28, spacing:.28}, {type:'skitter', count:16, spacing:.27}], {hp:1.29, speed:1.04}),
+    wave('종이 사라진다', '무언가가 소리를 먹어 치우고 있다.', [{type:'devourer', count:8, spacing:1.0}, {type:'husk', count:11, spacing:.68}], {hp:1.30}),
+    wave('아무도 이불을 덮어 주지 않았다', '보육원은 자는 척을 그만두었다.', [{type:'splitter', count:13, spacing:.58}, {type:'choir', count:7, spacing:.82}, {type:'skitter', count:15, spacing:.3}], {hp:1.35}),
+    wave('두 번째 요람, 비어 있음', '바퀴 둘이 삐걱인다. 바퀴 넷이 응답한다.', [{type:'wax', count:8, spacing:.64}, {type:'pram', count:2, spacing:3.0}, {type:'choir', count:5, spacing:.8}], {hp:1.23}),
+    wave('밀랍 행렬', '거대한 원한을 위해 작은 방패를 든다.', [{type:'wax', count:18, spacing:.55}, {type:'choir', count:6, spacing:.84}], {hp:1.46}),
+    wave('버섯 설교', '죽은 뿌리들이 하나의 긴 생각을 나눈다.', [{type:'choir', count:9, spacing:.7}, {type:'splitter', count:18, spacing:.44}, {type:'husk', count:8, spacing:.72}], {hp:1.50}),
+    wave('작은 관의 함대', '브레이크도 면허도 없다. 이빨은 많다.', [{type:'skitter', count:48, spacing:.20}, {type:'husk', count:8, spacing:.66}], {hp:1.47, speed:1.10}),
+    wave('정원이 되받아 문다', '가족이 그렇듯 모든 것이 한꺼번에 온다.', [{type:'gloam', count:16, spacing:.28}, {type:'wax', count:10, spacing:.54}, {type:'splitter', count:12, spacing:.48}, {type:'devourer', count:6, spacing:.82}], {hp:1.63}),
+    wave('달 앞의 고요', '큰 입들이 간호사를 데려왔다.', [{type:'devourer', count:12, spacing:.76}, {type:'choir', count:9, spacing:.66}, {type:'wax', count:12, spacing:.5}], {hp:1.72}),
+    wave('유모차 셋, 엄마는 없다', '셋 다 같은 틀린 자장가를 흥얼거린다.', [{type:'gloam', count:18, spacing:.28}, {type:'pram', count:3, spacing:2.6}, {type:'choir', count:6, spacing:.7}], {hp:1.52}),
+    wave('검은 색종이', '터지면 조각들이 축하한다.', [{type:'splitter', count:25, spacing:.33}, {type:'gloam', count:30, spacing:.21}], {hp:1.78, speed:1.04}),
+    wave('합창단이 종을 먹는다', '걸어 다니는 요새 뒤의 치유 찬송.', [{type:'choir', count:12, spacing:.55}, {type:'devourer', count:12, spacing:.62}, {type:'wax', count:16, spacing:.42}], {hp:1.90}),
+    wave('모든 작은 신들', '보육원 괴물은 모두 자신이 불멸이라 믿는다.', [{type:'skitter', count:22, spacing:.2}, {type:'gloam', count:20, spacing:.22}, {type:'splitter', count:16, spacing:.33}, {type:'choir', count:8, spacing:.6}], {hp:2.02, speed:1.06}),
+    wave('꿰맨 왕들의 행렬', '느린 왕관. 두꺼운 외투. 자비는 없다.', [{type:'husk', count:24, spacing:.44}, {type:'wax', count:18, spacing:.42}, {type:'devourer', count:9, spacing:.68}], {hp:2.16}),
+    wave('이빨만 남았다', '보육원 문이 마침내 부서졌다.', [{type:'skitter', count:42, spacing:.16}, {type:'splitter', count:22, spacing:.27}, {type:'wax', count:18, spacing:.34}, {type:'devourer', count:10, spacing:.52}], {hp:2.24, speed:1.10}),
+    wave('웃는 일식', '죽은 달이 제 씨앗을 거두러 왔다.', [{type:'choir', count:8, spacing:.5}, {type:'wax', count:12, spacing:.38}, {type:'eclipse', count:1, spacing:1}, {type:'pram', count:2, spacing:2.4}, {type:'devourer', count:8, spacing:.5}], {hp:1.80})
   ];
 
   let game = null;
@@ -1016,14 +1016,14 @@
   }
 
   function newGame(force = false) {
-    if (!force && game && (game.waveIndex > 0 || game.towers.length > 0) && !confirm('Abandon this garden and grow a new random track?')) return;
+    if (!force && game && (game.waveIndex > 0 || game.towers.length > 0) && !confirm('이 정원을 버리고 새 무작위 트랙을 키울까요?')) return;
     game = freshGame();
     generatePath();
     generateDecor();
     buildTowerShop();
     hideEndOverlay();
     updateAllUI();
-    announce('The Moonseed is sleeping.', 'Place wards during intermission, then begin the first procession.', 4400);
+    announce('달씨앗이 잠들어 있습니다.', '휴식 중에 수호물을 배치한 뒤 첫 행렬을 시작하세요.', 4400);
     playSound('reset');
   }
 
@@ -1085,7 +1085,7 @@
     pauseBtn.disabled = true;
     endOverlay.classList.add('show');
     endSymbol.textContent = victory ? '☾' : '✦';
-    endTitle.textContent = victory ? 'The Moonseed Dreams On' : 'The Moonseed Went Dark';
+    endTitle.textContent = victory ? '달씨앗은 계속 꿈꾼다' : '달씨앗이 어두워졌다';
     endCopy.textContent = victory
       ? `All 24 processions were banished. ${game.kills} nursery things returned to the dark beneath the roots.`
       : `The garden held through ${game.waveIndex} full waves and banished ${game.kills} nursery things.`;
@@ -1169,7 +1169,7 @@
 
   function placeTower(type, x, y) {
     const def = TOWER_DEFS[type];
-    if (game.state !== 'intermission') return toast('<b>The wards are sealed.</b> Build only between waves.');
+    if (game.state !== 'intermission') return toast('<b>수호물이 봉인되었습니다.</b> 웨이브 사이에만 건설하세요.');
     if (game.embers < def.cost) return toast(`<b>Not enough grave embers.</b> ${def.name} costs ${def.cost}.`);
     if (!validPlacement(x, y)) return playSound('deny');
     const tower = {
@@ -1401,14 +1401,14 @@
       if (ratio <= .62 && !enemy.phase1) {
         enemy.phase1 = true;
         for (let i = 0; i < 6; i++) spawnEnemy('skitter', clamp(enemy.progress - .025 - i * .006, 0, 1), enemy.maxHp / ENEMY_DEFS.pram.hp * .72);
-        toast('<b>The pram opened.</b> Something fast climbed out.');
+        toast('<b>유모차가 열렸습니다.</b> 빠른 무언가가 기어 나왔습니다.');
       }
       if (ratio <= .29 && !enemy.phase2) {
         enemy.phase2 = true;
         enemy.speedMultiplier *= 1.42;
         enemy.shield += enemy.maxHp * .08;
         enemy.maxShield = Math.max(enemy.maxShield, enemy.shield);
-        toast('<b>The lullaby sped up.</b> So did the pram.');
+        toast('<b>자장가가 빨라졌습니다.</b> 유모차도 그렇습니다.');
       }
     }
     if (enemy.type === 'eclipse') {
@@ -1417,21 +1417,21 @@
         enemy.shield += 420;
         enemy.maxShield = Math.max(enemy.maxShield, enemy.shield);
         for (let i = 0; i < 10; i++) spawnEnemy('skitter', clamp(enemy.progress - .02 - i * .007, 0, 1), 1.7);
-        announce('The Eclipse blinked.', 'A shield closes over its smile.', 2400);
+        announce('일식이 눈을 깜빡였다.', '방패가 그 미소 위로 닫힌다.', 2400);
         game.screenShake = 8;
       }
       if (ratio <= .50 && !enemy.phase2) {
         enemy.phase2 = true;
         enemy.speedMultiplier *= 1.18;
         for (let i = 0; i < 5; i++) spawnEnemy('choir', clamp(enemy.progress - .035 - i * .014, 0, 1), 1.8);
-        toast('<b>Second face revealed.</b> The choir is healing it.');
+        toast('<b>두 번째 얼굴이 드러났습니다.</b> 합창단이 그것을 치유하고 있습니다.');
         game.screenShake = 10;
       }
       if (ratio <= .24 && !enemy.phase3) {
         enemy.phase3 = true;
         spawnEnemy('pram', clamp(enemy.progress - .09, 0, 1), 1.55);
         enemy.speedMultiplier *= 1.22;
-        announce('The dead moon is laughing.', 'Cut the thread before it reaches the Moonseed.', 2800);
+        announce('죽은 달이 웃고 있다.', '달씨앗에 닿기 전에 실을 끊으세요.', 2800);
         game.screenShake = 13;
       }
     }
@@ -1467,7 +1467,7 @@
 
     if (enemy.boss) {
       game.screenShake = 14;
-      announce(`${def.name} unmade.`, 'The stitched road exhales.', 2600);
+      announce(`${def.name} unmade.`, '꿰맨 길이 숨을 내쉰다.', 2600);
       playSound('bossDown');
     }
   }
@@ -1789,7 +1789,7 @@
       ctx.beginPath();ctx.moveTo(9,i*10-4);ctx.lineTo(25,i*10);ctx.lineTo(9,i*10+4);ctx.closePath();ctx.fill();
     }
     ctx.rotate(-start.angle);
-    ctx.fillStyle='rgba(243,234,223,.75)';ctx.font='800 12px '+UI_FONT;ctx.textAlign='center';ctx.fillText('THE MAW',0,59);
+    ctx.fillStyle='rgba(243,234,223,.75)';ctx.font='800 12px '+UI_FONT;ctx.textAlign='center';ctx.fillText('아가리',0,59);
     ctx.restore();
 
     ctx.save();
@@ -1992,7 +1992,7 @@
   }
 
   function drawPauseVeil() {
-    ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='rgba(6,4,9,.48)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#f3eadf';ctx.font='900 32px '+UI_FONT;ctx.textAlign='center';ctx.fillText('THE GARDEN IS HOLDING ITS BREATH',W/2,H/2-4);ctx.fillStyle='#b8adbf';ctx.font='600 15px '+UI_FONT;ctx.fillText('Press Space or the pause button to continue.',W/2,H/2+26);ctx.restore();
+    ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='rgba(6,4,9,.48)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#f3eadf';ctx.font='900 32px '+UI_FONT;ctx.textAlign='center';ctx.fillText('정원이 숨을 죽이고 있다',W/2,H/2-4);ctx.fillStyle='#b8adbf';ctx.font='600 15px '+UI_FONT;ctx.fillText('Space나 일시정지 버튼을 눌러 계속하세요.',W/2,H/2+26);ctx.restore();
   }
 
   function updateVisualLoop(now) {
@@ -2019,7 +2019,7 @@
 
   function chooseTowerType(type) {
     initAudio();
-    if (game.state !== 'intermission') return toast('<b>Wait for intermission.</b> The road is too hungry to build now.');
+    if (game.state !== 'intermission') return toast('<b>휴식을 기다리세요.</b> 길이 너무 굶주려 지금은 지을 수 없습니다.');
     const def=TOWER_DEFS[type];
     if(game.embers<def.cost) return toast(`<b>Not enough grave embers.</b> ${def.name} costs ${def.cost}.`);
     game.selectedTower=null;
@@ -2048,13 +2048,13 @@
 
   function updateWaveHeader() {
     const wi=Math.min(game.waveIndex,WAVES.length-1);const w=WAVES[wi];
-    if(game.state==='victory') waveTitle.innerHTML='The Moonseed Dreams On <span>— All processions banished.</span>';
-    else if(game.state==='gameover') waveTitle.innerHTML='The Garden Went Quiet <span>— Grow another track and try again.</span>';
+    if(game.state==='victory') waveTitle.innerHTML='달씨앗은 계속 꿈꾼다 <span>— 모든 행렬을 물리쳤습니다.</span>';
+    else if(game.state==='gameover') waveTitle.innerHTML='정원이 고요해졌다 <span>— 다른 트랙을 키워 다시 도전하세요.</span>';
     else waveTitle.innerHTML=`Wave ${game.waveIndex+1}: ${w.name} <span>— ${w.blurb}</span>`;
     stateDot.className='state-dot';
-    if(game.state==='wave'){stateLabel.textContent=game.paused?'Procession paused':'Procession in motion';stateDot.classList.add('live');phasePill.textContent=game.paused?'일시정지됨':'Wave live';phasePill.classList.add('live');}
-    else if(game.state==='intermission'){stateLabel.textContent='Garden open';phasePill.textContent='막간';phasePill.classList.remove('live');}
-    else{stateLabel.textContent=game.state==='victory'?'Moonseed safe':'Moonseed dark';stateDot.classList.add('done');phasePill.textContent=game.state==='victory'?'승리':'Ended';phasePill.classList.remove('live');}
+    if(game.state==='wave'){stateLabel.textContent=game.paused?'행렬 일시정지':'행렬 진행 중';stateDot.classList.add('live');phasePill.textContent=game.paused?'일시정지됨':'웨이브 진행';phasePill.classList.add('live');}
+    else if(game.state==='intermission'){stateLabel.textContent='정원 열림';phasePill.textContent='막간';phasePill.classList.remove('live');}
+    else{stateLabel.textContent=game.state==='victory'?'달씨앗 안전':'달씨앗 어둠';stateDot.classList.add('done');phasePill.textContent=game.state==='victory'?'승리':'Ended';phasePill.classList.remove('live');}
   }
 
   function updateShopAffordability() {
@@ -2072,14 +2072,14 @@
   function updateInspector() {
     const t=game.selectedTower;
     if(!t || !game.towers.includes(t)){
-      inspectorSubtitle.textContent='No ward selected.';
+      inspectorSubtitle.textContent='선택된 수호물 없음.';
       inspectorBody.innerHTML=`<div class="empty-inspector"><strong>Click a ward in the garden</strong> to inspect its range, targeting, and four-step upgrade path. Wards may be built, upgraded, or uprooted only during intermission.</div>`;
       return;
     }
     const def=TOWER_DEFS[t.type];
     inspectorSubtitle.textContent=`Tier ${t.tier} of 4 · ${def.role}`;
     const dps=(t.damage/t.cooldown).toFixed(1);
-    const targetLabel=t.targetMode==='first'?'First to seed':t.targetMode==='strong'?'Strongest':'Fastest';
+    const targetLabel=t.targetMode==='first'?'먼저 심기':t.targetMode==='strong'?'Strongest':'Fastest';
     const upgrades=def.upgrades.map((up,i)=>{
       const bought=i<t.tier;const next=i===t.tier;const canBuy=next&&game.state==='intermission'&&game.embers>=up.cost;
       const stateClass=bought?'bought':next?'next':'';
@@ -2087,11 +2087,11 @@
       return `<button class="upgrade-item ${stateClass}" data-upgrade="${i}" ${canBuy?'':'disabled'}><span class="tier-orb">${['I','II','III','IV'][i]}</span><span class="upgrade-copy"><b>${up.name}</b><span>${up.desc}</span></span><span class="upgrade-price">${price}</span></button>`;
     }).join('');
     inspectorBody.innerHTML=`
-      <div class="inspect-title"><div class="inspect-badge">${def.icon}</div><div><h4>${def.name}</h4><p>Spent ${t.spent} embers · ${t.tier===4?'Fully awakened':'Upgrade '+(t.tier+1)+' available'}</p></div></div>
+      <div class="inspect-title"><div class="inspect-badge">${def.icon}</div><div><h4>${def.name}</h4><p>Spent ${t.spent} embers · ${t.tier===4?'완전히 각성':'Upgrade '+(t.tier+1)+' available'}</p></div></div>
       <div class="stats-grid"><div class="mini-stat"><span>Damage</span><b>${Math.round(t.damage)}</b></div><div class="mini-stat"><span>Range</span><b>${Math.round(t.range)}</b></div><div class="mini-stat"><span>Base DPS</span><b>${dps}</b></div></div>
       <div class="target-row"><span>Target priority</span><button class="secondary-btn" id="targetModeBtn">${targetLabel} ↻</button></div>
       <div class="upgrade-list">${upgrades}</div>
-      <div class="inspect-actions"><button class="secondary-btn" id="sellTowerBtn" ${game.state==='intermission'?'':'disabled'}>Uproot +${Math.floor(t.spent*.68)}</button><button class="primary-btn" id="quickUpgradeBtn" ${t.tier<4&&game.state==='intermission'&&game.embers>=def.upgrades[t.tier].cost?'':'disabled'}>${t.tier<4?'Buy '+def.upgrades[t.tier].name:'Fully awakened'}</button></div>`;
+      <div class="inspect-actions"><button class="secondary-btn" id="sellTowerBtn" ${game.state==='intermission'?'':'disabled'}>Uproot +${Math.floor(t.spent*.68)}</button><button class="primary-btn" id="quickUpgradeBtn" ${t.tier<4&&game.state==='intermission'&&game.embers>=def.upgrades[t.tier].cost?'':'disabled'}>${t.tier<4?'Buy '+def.upgrades[t.tier].name:'완전히 각성'}</button></div>`;
     document.getElementById('targetModeBtn').addEventListener('click',()=>cycleTarget(t));
     document.getElementById('sellTowerBtn').addEventListener('click',()=>sellTower(t));
     document.getElementById('quickUpgradeBtn').addEventListener('click',()=>upgradeTower(t));
@@ -2099,7 +2099,7 @@
   }
 
   function updateWavePreview() {
-    if(game.state==='victory'){wavePreviewCopy.textContent='The census is empty. For now.';enemyChips.innerHTML='';return;}
+    if(game.state==='victory'){wavePreviewCopy.textContent='인구 조사가 비어 있습니다. 지금은.';enemyChips.innerHTML='';return;}
     const w=WAVES[Math.min(game.waveIndex,WAVES.length-1)];
     const counts={};w.groups.forEach(g=>counts[g.type]=(counts[g.type]||0)+g.count);
     wavePreviewCopy.textContent=`${w.blurb} Enemy health ×${w.hp.toFixed(2)}${w.speed!==1?`, speed ×${w.speed.toFixed(2)}`:''}. Bosses may change shape when wounded.`;
@@ -2111,11 +2111,11 @@
       startWaveBtn.disabled=false;startWaveBtn.textContent=`Begin Wave ${game.waveIndex+1}`;startWaveBtn.classList.remove('danger');pauseBtn.disabled=true;
       stageHelp.innerHTML='<b>Intermission:</b> choose a ward, then place it off the stitched road. <span class="long">Click a ward to inspect it. <span class="kbd">Esc</span> cancels placement. <span class="kbd">Space</span> starts.</span>';
     } else if(game.state==='wave'){
-      startWaveBtn.disabled=false;startWaveBtn.textContent=game.paused?'Resume Procession':'Pause Procession';pauseBtn.disabled=false;
+      startWaveBtn.disabled=false;startWaveBtn.textContent=game.paused?'행렬 재개':'행렬 일시정지';pauseBtn.disabled=false;
       stageHelp.innerHTML='<b>Procession:</b> wards fight on their own. Building and upgrades unlock after the road is clear. <span class="long"><span class="kbd">Space</span> pauses or resumes.</span>';
     } else {
-      startWaveBtn.disabled=true;startWaveBtn.textContent=game.state==='victory'?'Garden Saved':'Garden Lost';pauseBtn.disabled=true;
-      stageHelp.innerHTML=game.state==='victory'?'<b>Complete:</b> the Moonseed survived all 24 processions.':'<b>Ended:</b> the Moonseed has gone dark.';
+      startWaveBtn.disabled=true;startWaveBtn.textContent=game.state==='victory'?'정원을 지켰다':'정원을 잃었다';pauseBtn.disabled=true;
+      stageHelp.innerHTML=game.state==='victory'?'<b>완료:</b> 달씨앗이 24번의 행렬을 모두 버텨냈습니다.':'<b>종료:</b> 달씨앗이 어두워졌습니다.';
     }
     pauseBtn.classList.toggle('active',game.paused);
     pauseBtn.textContent=game.paused?'▶':'Ⅱ';

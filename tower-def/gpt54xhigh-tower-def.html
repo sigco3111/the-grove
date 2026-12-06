@@ -634,17 +634,17 @@
   <div class="page-shell">
     <header class="topbar">
       <div class="brand">
-        <span class="eyebrow">Standalone single-file tower defense</span>
+        <span class="eyebrow">단독 단일 파일 타워 디펜스</span>
         <h1>메도우 가드 TD</h1>
-        <p class="subtitle">Build a playful little gauntlet of towers on a fresh random track, hold twenty handcrafted-style waves and beyond, then spend each intermission tuning your lineup before the next bug parade arrives.</p>
+        <p class="subtitle">새 무작위 트랙 위에 장난스러운 타워 관문을 짓고, 손수 만든 듯한 20개 이상의 웨이브를 버티며, 다음 벌레 퍼레이드가 오기 전 휴식마다 라인업을 조율하세요.</p>
       </div>
       <div class="stat-strip">
         <div class="stat-card">
-          <span class="stat-label">Picnic Hearts</span>
+          <span class="stat-label">피크닉 하트</span>
           <strong class="stat-value" id="livesValue">18</strong>
         </div>
         <div class="stat-card">
-          <span class="stat-label">Sun Coins</span>
+          <span class="stat-label">태양 코인</span>
           <strong class="stat-value" id="goldValue">180</strong>
         </div>
         <div class="stat-card">
@@ -653,7 +653,7 @@
         </div>
         <div class="stat-card">
           <span class="stat-label">Track</span>
-          <strong class="stat-value" id="trackValue">Sunlit Hollow</strong>
+          <strong class="stat-value" id="trackValue">햇살 골짜기</strong>
         </div>
       </div>
     </header>
@@ -662,20 +662,20 @@
       <section class="panel stage-panel">
         <div class="stage-header">
           <div class="stage-tags">
-            <span class="tag" id="seedTag">Random Meadow Track</span>
-            <span class="tag">Intermission upgrades enabled</span>
+            <span class="tag" id="seedTag">무작위 초원 트랙</span>
+            <span class="tag">휴식 중 업그레이드 가능</span>
           </div>
-          <span class="phase-pill" id="phasePill">Build &amp; Upgrade</span>
+          <span class="phase-pill" id="phasePill">건설 &amp; 업그레이드</span>
         </div>
         <div class="canvas-frame">
-          <canvas id="gameCanvas" width="960" height="600" aria-label="Tower defense game board"></canvas>
+          <canvas id="gameCanvas" width="960" height="600" aria-label="타워 디펜스 게임판"></canvas>
         </div>
         <div class="stage-footer">
-          <p class="message-line" id="messageLine">Pick a tower, place it on the meadow, and send wave 1 when you are ready.</p>
+          <p class="message-line" id="messageLine">타워를 고르고 초원에 배치한 뒤, 준비되면 웨이브 1을 보내세요.</p>
           <div class="legend">
             <span><i style="background:#cfa36d"></i> Path</span>
             <span><i style="background:#8ed17c"></i> Meadow</span>
-            <span><i style="background:#ff8d6f"></i> Tower fire</span>
+            <span><i style="background:#ff8d6f"></i> 타워 사격</span>
           </div>
         </div>
       </section>
@@ -684,19 +684,19 @@
         <section class="panel content-panel">
           <div class="panel-head">
             <h2>Shop</h2>
-            <p class="panel-note">Five tower families, each with four upgrades.</p>
+            <p class="panel-note">다섯 타워 계열, 각각 업그레이드 4개.</p>
           </div>
           <div class="shop-grid" id="shopGrid"></div>
-          <p class="footer-tip">Tower placement and upgrades happen during intermission, so every cleared wave becomes a planning window.</p>
+          <p class="footer-tip">타워 배치와 업그레이드는 휴식 중에 이뤄지므로, 클리어한 웨이브마다 계획 시간이 됩니다.</p>
         </section>
 
         <section class="panel content-panel">
           <div class="panel-head">
             <h3>Selection</h3>
-            <p class="panel-note">Click a tower to inspect or upgrade it.</p>
+            <p class="panel-note">타워를 클릭해 점검하거나 업그레이드하세요.</p>
           </div>
           <div class="selection-card" id="selectionCard">
-            <div class="selection-empty">No tower selected. Pick a build card or click one on the field.</div>
+            <div class="selection-empty">선택된 타워 없음. 건설 카드를 고르거나 필드의 타워를 클릭하세요.</div>
           </div>
           <div class="action-row">
             <button class="action secondary" id="upgradeButton" disabled>Upgrade</button>
@@ -706,18 +706,18 @@
 
         <section class="panel content-panel">
           <div class="panel-head">
-            <h3>Wave Control</h3>
-            <p class="panel-note">Manual pacing between waves for upgrades and placement.</p>
+            <h3>웨이브 조작</h3>
+            <p class="panel-note">업그레이드와 배치를 위해 웨이브 사이에 수동으로 진행합니다.</p>
           </div>
           <div>
-            <p class="wave-title" id="waveTitle">Wave 1: Morning Mischief</p>
-            <p class="wave-subtitle" id="waveSubtitle">A gentle opener with quick little scouts and a few slimes.</p>
+            <p class="wave-title" id="waveTitle">웨이브 1: 아침의 장난</p>
+            <p class="wave-subtitle" id="waveSubtitle">빠른 꼬마 정찰병과 슬라임 몇 마리가 나오는 온화한 시작.</p>
           </div>
           <div class="incoming-list" id="incomingList"></div>
-          <div class="wave-reward" id="rewardLine">Clear bonus: 30 Sun Coins</div>
+          <div class="wave-reward" id="rewardLine">클리어 보너스: 태양 코인 30</div>
           <div class="action-row">
             <button class="action primary" id="startWaveButton">웨이브 1 시작</button>
-            <button class="action ghost" id="shuffleButton">Fresh Track</button>
+            <button class="action ghost" id="shuffleButton">새 트랙</button>
           </div>
         </section>
       </aside>
@@ -764,15 +764,15 @@
       berry: {
         id: "berry",
         label: "BB",
-        name: "Berry Blaster",
+        name: "베리 블래스터",
         accent: "#ef6f87",
         cost: 60,
-        summary: "Fast single-target pops with clean scaling.",
+        summary: "깔끔하게 강해지는 빠른 단일 대상 사격.",
         upgrades: [
-          "Riper berries add punch.",
-          "Longer vines extend reach.",
-          "Faster sling snaps between shots.",
-          "Overgrown berries hit hard."
+          "더 익은 베리가 위력을 더합니다.",
+          "더 긴 덩굴이 사거리를 늘립니다.",
+          "더 빠른 새총 당김이 사격 간격을 줄입니다.",
+          "웃자란 베리가 강하게 때립니다."
         ],
         levels: [
           { damage: 13, range: 150, fireRate: 1.35, shotSpeed: 460 },
@@ -786,15 +786,15 @@
       frost: {
         id: "frost",
         label: "FF",
-        name: "Frost Fan",
+        name: "서리 부채",
         accent: "#68bdf3",
         cost: 75,
-        summary: "Slows the lane so the whole team lands more shots.",
+        summary: "레인을 둔화시켜 팀 전체가 더 많이 맞히게 합니다.",
         upgrades: [
-          "Sharper flakes improve chill.",
-          "Longer gusts deepen the slow.",
-          "Faster spinning keeps coverage steady.",
-          "Blizzard petals lock enemies down."
+          "더 날카로운 조각이 냉기를 높입니다.",
+          "더 긴 바람이 둔화를 깊게 합니다.",
+          "더 빠른 회전이 방어 범위를 안정시킵니다.",
+          "눈보라 꽃잎이 적을 옭아맵니다."
         ],
         levels: [
           { damage: 8, range: 140, fireRate: 0.95, shotSpeed: 340, slow: 0.28, slowDuration: 1.3 },
@@ -811,12 +811,12 @@
         name: "도토리 대포",
         accent: "#ba8657",
         cost: 95,
-        summary: "Slow splash damage for dense packs and tanks.",
+        summary: "밀집 무리와 탱커를 위한 느린 범위 피해.",
         upgrades: [
-          "Packed shells explode wider.",
-          "A sturdier barrel adds range.",
-          "Faster crank speeds the reload.",
-          "Big acorns flatten clustered waves."
+          "꽉 찬 포탄이 더 넓게 폭발합니다.",
+          "더 튼튼한 포신이 사거리를 더합니다.",
+          "더 빠른 크랭크가 재장전을 앞당깁니다.",
+          "큰 도토리가 뭉친 웨이브를 납작하게 만듭니다."
         ],
         levels: [
           { damage: 28, range: 165, fireRate: 0.7, shotSpeed: 250, splash: 44 },
@@ -830,15 +830,15 @@
       spark: {
         id: "spark",
         label: "SP",
-        name: "Spark String",
+        name: "스파크 스트링",
         accent: "#8a84ff",
         cost: 115,
-        summary: "Chain lightning that clips multiple enemies at once.",
+        summary: "여러 적을 한꺼번에 스치는 체인 라이트닝.",
         upgrades: [
-          "Brighter coils add damage.",
-          "Longer strings add another jump.",
-          "Cracklier current reaches deeper packs.",
-          "Storm wiring shocks almost the whole lane."
+          "더 밝은 코일이 피해를 더합니다.",
+          "더 긴 줄이 도약을 한 번 더합니다.",
+          "더 지직거리는 전류가 깊은 무리까지 닿습니다.",
+          "폭풍 배선이 레인 거의 전체를 감전시킵니다."
         ],
         levels: [
           { damage: 18, range: 145, fireRate: 0.95, chains: 3, chainRange: 78 },
@@ -852,15 +852,15 @@
       sun: {
         id: "sun",
         label: "SB",
-        name: "Sunbeam Studio",
+        name: "선빔 스튜디오",
         accent: "#ffc14e",
         cost: 140,
-        summary: "Piercing beam tower for long sightlines and elites.",
+        summary: "긴 시선과 정예를 위한 관통 빔 타워.",
         upgrades: [
-          "Hotter rays cut through tougher hides.",
-          "Longer petals lengthen the beam.",
-          "Prismatic focus adds more pierce.",
-          "Solar bloom melts late-wave lanes."
+          "더 뜨거운 광선이 질긴 가죽을 가릅니다.",
+          "더 긴 꽃잎이 빔을 늘립니다.",
+          "프리즘 집속이 관통을 더합니다.",
+          "태양 꽃이 후반 웨이브 레인을 녹입니다."
         ],
         levels: [
           { damage: 30, range: 205, fireRate: 0.58, beamWidth: 14, pierce: 2 },
@@ -876,7 +876,7 @@
     const ENEMY_TYPES = {
       zip: {
         id: "zip",
-        name: "Zip Bug",
+        name: "지프 벌레",
         color: "#ffb56b",
         hp: 24,
         speed: 88,
@@ -888,7 +888,7 @@
       },
       slime: {
         id: "slime",
-        name: "Moss Slime",
+        name: "이끼 슬라임",
         color: "#7ad17d",
         hp: 56,
         speed: 58,
@@ -900,7 +900,7 @@
       },
       pogo: {
         id: "pogo",
-        name: "Pogo Puff",
+        name: "포고 퍼프",
         color: "#ff85ae",
         hp: 48,
         speed: 72,
@@ -913,7 +913,7 @@
       },
       shell: {
         id: "shell",
-        name: "Shell Roller",
+        name: "껍데기 롤러",
         color: "#7d9dc9",
         hp: 82,
         speed: 52,
@@ -927,7 +927,7 @@
       },
       brute: {
         id: "brute",
-        name: "Bark Brute",
+        name: "나무껍질 괴수",
         color: "#8a694f",
         hp: 150,
         speed: 36,
@@ -940,7 +940,7 @@
       },
       nest: {
         id: "nest",
-        name: "Nest Carrier",
+        name: "둥지 운반자",
         color: "#c6905b",
         hp: 94,
         speed: 46,
@@ -955,7 +955,7 @@
       },
       boss: {
         id: "boss",
-        name: "Boss Beetle",
+        name: "보스 딱정벌레",
         color: "#e36e63",
         hp: 420,
         speed: 34,
@@ -1000,7 +1000,7 @@
       spawnTimer: 0,
       intermission: true,
       gameOver: false,
-      message: "Pick a tower, place it on the meadow, and send wave 1 when you are ready."
+      message: "타워를 고르고 초원에 배치한 뒤, 준비되면 웨이브 1을 보내세요."
     };
 
     const shopButtons = new Map();
@@ -1385,7 +1385,7 @@
       phasePill.textContent = state.gameOver
         ? "게임 오버"
         : state.intermission
-          ? "Build & Upgrade"
+          ? "건설 & 업그레이드"
           : `Wave ${state.currentWave.number} Live`;
       phasePill.classList.toggle("live", !state.intermission && !state.gameOver);
       phasePill.classList.toggle("game-over", state.gameOver);
@@ -1414,7 +1414,7 @@
             <div class="mini-stat"><span>Rate</span><strong>${stats.fireRate.toFixed(2)}/s</strong></div>
             <div class="mini-stat"><span>Special</span><strong>${getTowerSpecialStat(type.id, stats)}</strong></div>
           </div>
-          <div class="selection-upgrade">${selectedTower.level < 4 ? `Next: ${type.upgrades[selectedTower.level]} Upgrade cost ${upgradeCost} Sun.` : "Fully upgraded. This tower has all four upgrade tiers installed."}</div>
+          <div class="selection-upgrade">${selectedTower.level < 4 ? `Next: ${type.upgrades[selectedTower.level]} Upgrade cost ${upgradeCost} Sun.` : "완전 업그레이드. 이 타워에는 4단계 업그레이드가 모두 설치되었습니다."}</div>
         `;
       } else if (state.selectedBuildType) {
         const type = TOWER_TYPES[state.selectedBuildType];
@@ -1450,7 +1450,7 @@
       sellButton.textContent = selectedTower ? `Sell (${Math.round(selectedTower.invested * 0.7)} Sun)` : "Sell";
 
       const panelWave = state.intermission || !state.currentWave ? getUpcomingWave() : state.currentWave;
-      waveTitle.textContent = `${state.intermission ? "웨이브" : "Live Wave"} ${panelWave.number}: ${panelWave.name}`;
+      waveTitle.textContent = `${state.intermission ? "웨이브" : "웨이브 진행"} ${panelWave.number}: ${panelWave.name}`;
       waveSubtitle.textContent = state.intermission
         ? panelWave.subtitle
         : `${panelWave.subtitle} Finish the lane to reopen tower upgrades.`;
@@ -1464,7 +1464,7 @@
         ? "웨이브 시작"
         : state.intermission
           ? `Start Wave ${panelWave.number}`
-          : "Wave Running";
+          : "웨이브 실행 중";
 
       uiDirty = false;
     }
@@ -1506,7 +1506,7 @@
       state.spawnTimer = 0;
       state.intermission = true;
       state.gameOver = false;
-      state.message = "Pick a tower, place it on the meadow, and send wave 1 when you are ready.";
+      state.message = "타워를 고르고 초원에 배치한 뒤, 준비되면 웨이브 1을 보내세요.";
       uiDirty = true;
     }
 
@@ -1521,11 +1521,11 @@
       if (!typeId) return;
       const towerType = TOWER_TYPES[typeId];
       if (!state.intermission) {
-        setMessage("Build and upgrade time opens after each wave clears.");
+        setMessage("건설과 업그레이드 시간은 웨이브를 클리어할 때마다 열립니다.");
         return;
       }
       if (!isBuildableCell(cellX, cellY)) {
-        setMessage("That patch is blocked. Pick a free meadow tile instead.");
+        setMessage("그 자리는 막혀 있습니다. 빈 초원 칸을 고르세요.");
         return;
       }
       if (state.gold < towerType.cost) {
@@ -1560,7 +1560,7 @@
       if (tower.level >= 4) return;
       const cost = type.upgradeCosts[tower.level];
       if (state.gold < cost) {
-        setMessage("Not enough Sun Coins for that upgrade.");
+        setMessage("그 업그레이드에 필요한 태양 코인이 부족합니다.");
         return;
       }
       state.gold -= cost;
@@ -1698,7 +1698,7 @@
         state.lives = 0;
         state.gameOver = true;
         state.intermission = false;
-        setMessage("The picnic is overrun. Hit Fresh Track to start a new defense.");
+        setMessage("피크닉이 점령당했습니다. 새 트랙을 눌러 새 방어를 시작하세요.");
       }
       uiDirty = true;
     }
@@ -2552,10 +2552,10 @@
       ctx.fillStyle = "#2f4c3c";
       ctx.textAlign = "center";
       ctx.font = "700 34px Trebuchet MS";
-      ctx.fillText("Picnic Overrun", WIDTH * 0.5, HEIGHT * 0.5 - 12);
+      ctx.fillText("피크닉 점령당함", WIDTH * 0.5, HEIGHT * 0.5 - 12);
       ctx.font = "20px Trebuchet MS";
       ctx.fillStyle = "#6f7d70";
-      ctx.fillText("Shuffle a fresh track and try a new build.", WIDTH * 0.5, HEIGHT * 0.5 + 26);
+      ctx.fillText("새 트랙을 섞어 새 구성을 시도하세요.", WIDTH * 0.5, HEIGHT * 0.5 + 26);
       ctx.restore();
     }
 

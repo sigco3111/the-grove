@@ -440,21 +440,21 @@
         <div class="logo-dot"></div>
         <div>
           <h1>버블 배스천 디펜스</h1>
-          <p>Random map each run. Build smart between waves.</p>
+          <p>매 판 무작위 지도. 웨이브 사이에 똑똑하게 지으세요.</p>
         </div>
       </div>
 
       <div class="stats">
-        <div class="pill" id="coinDisplay">Coins: 0</div>
-        <div class="pill" id="lifeDisplay">Lives: 0</div>
-        <div class="pill" id="waveDisplay">Wave: 0/0</div>
-        <div class="pill" id="phaseDisplay">Build Phase</div>
+        <div class="pill" id="coinDisplay">코인: 0</div>
+        <div class="pill" id="lifeDisplay">생명: 0</div>
+        <div class="pill" id="waveDisplay">웨이브: 0/0</div>
+        <div class="pill" id="phaseDisplay">건설 단계</div>
       </div>
 
       <div class="controls">
         <button id="startWaveBtn">웨이브 시작</button>
-        <button id="speedBtn">Speed x1</button>
-        <button id="restartBtn">Restart Run</button>
+        <button id="speedBtn">속도 x1</button>
+        <button id="restartBtn">다시 시작</button>
         <button id="newTrackBtn">새 길</button>
       </div>
     </header>
@@ -462,14 +462,14 @@
     <main class="layout">
       <aside class="card panel shop-panel">
         <h2>Towers</h2>
-        <p class="subtle">Pick a tower, then click the map to place it.</p>
+        <p class="subtle">타워를 고른 뒤 지도를 클릭해 배치하세요.</p>
         <div id="towerShop" class="tower-shop"></div>
       </aside>
 
       <section class="card field-panel">
         <div id="canvasWrap">
           <canvas id="gameCanvas"></canvas>
-          <div id="centerBanner">Build your first defenses and press Start Wave.</div>
+          <div id="centerBanner">첫 방어선을 짓고 웨이브 시작을 누르세요.</div>
         </div>
       </section>
 
@@ -486,7 +486,7 @@
     </main>
 
     <section class="card log-panel">
-      <h2>Field Log</h2>
+      <h2>현장 기록</h2>
       <ul id="eventLog"></ul>
     </section>
   </div>
@@ -509,7 +509,7 @@
           cost: 80,
           color: '#6ecf74',
           accent: '#3c9e50',
-          description: 'Rapid pea fire for nearby lanes.',
+          description: '근처 레인에 쏟아지는 빠른 완두 사격.',
           behavior: 'single',
           upgradeCosts: [65, 90, 125, 165],
           stats: [
@@ -522,11 +522,11 @@
         },
         puff: {
           key: 'puff',
-          name: 'Puff Mortar',
+          name: '퍼프 박격포',
           cost: 115,
           color: '#ffb062',
           accent: '#db7f37',
-          description: 'Pops clusters with splash blasts.',
+          description: '범위 폭발로 무리를 터뜨립니다.',
           behavior: 'splash',
           upgradeCosts: [85, 115, 150, 200],
           stats: [
@@ -539,11 +539,11 @@
         },
         spark: {
           key: 'spark',
-          name: 'Spark Wheel',
+          name: '스파크 휠',
           cost: 130,
           color: '#66d5ff',
           accent: '#3e95c7',
-          description: 'Lightning chains through nearby mobs.',
+          description: '번개가 근처 적들을 연쇄합니다.',
           behavior: 'chain',
           upgradeCosts: [95, 130, 170, 225],
           stats: [
@@ -556,11 +556,11 @@
         },
         chill: {
           key: 'chill',
-          name: 'Chill Teapot',
+          name: '칠 티팟',
           cost: 95,
           color: '#89baf9',
           accent: '#537fc0',
-          description: 'Slows enemies with frosty tea spray.',
+          description: '서리 낀 차 분무로 적을 둔화시킵니다.',
           behavior: 'slow',
           upgradeCosts: [70, 100, 135, 175],
           stats: [
@@ -573,11 +573,11 @@
         },
         luma: {
           key: 'luma',
-          name: 'Luma Cannon',
+          name: '루마 캐논',
           cost: 165,
           color: '#ffe07b',
           accent: '#c79f37',
-          description: 'Long-range stars with critical hits.',
+          description: '치명타가 터지는 장거리 별.',
           behavior: 'sniper',
           upgradeCosts: [120, 160, 210, 280],
           stats: [
@@ -653,7 +653,7 @@
         },
         brute: {
           key: 'brute',
-          name: 'Brute Ball',
+          name: '브루트 볼',
           hp: 320,
           speed: 37,
           reward: 30,
@@ -665,7 +665,7 @@
         },
         boss: {
           key: 'boss',
-          name: 'Royal Guzzler',
+          name: '왕실 대식가',
           hp: 950,
           speed: 30,
           reward: 90,
@@ -837,8 +837,8 @@
         state.selectedShop = Object.keys(TOWER_DEFS)[0];
 
         state.log = [];
-        pushLog(newTrack ? 'Fresh track generated. New run ready.' : 'Run restarted on current track.');
-        pushLog('Build defenses, then launch wave 1.');
+        pushLog(newTrack ? '새 트랙이 생성되었습니다. 새 판 준비 완료.' : '현재 트랙에서 다시 시작했습니다.');
+        pushLog('방어선을 짓고 웨이브 1을 시작하세요.');
         syncUI();
       }
 
@@ -963,12 +963,12 @@
 
       function formatWaveSummary(index) {
         if (index >= MAX_WAVES) {
-          return 'All waves complete.';
+          return '모든 웨이브 완료.';
         }
 
         const wave = state.waves[index];
         if (!wave) {
-          return 'Preparing...';
+          return '준비 중...';
         }
 
         const entries = Object.entries(wave.summary)
@@ -1008,7 +1008,7 @@
       function completeWave() {
         if (state.wave >= MAX_WAVES) {
           state.status = 'victory';
-          pushLog('All waves cleared. Victory!');
+          pushLog('모든 웨이브 클리어. 승리!');
           syncUI();
           return;
         }
@@ -1047,7 +1047,7 @@
         }
 
         if (!canPlaceTower(x, y)) {
-          pushLog('Cannot build there. Keep clear of road and towers.');
+          pushLog('거기엔 지을 수 없습니다. 길과 타워에서 떨어지세요.');
           syncUI();
           return;
         }
@@ -1258,7 +1258,7 @@
               state.status = 'defeat';
               state.phase = 'build';
               state.spawnQueue = [];
-              pushLog('The village was overrun.');
+              pushLog('마을이 점령당했습니다.');
             }
           }
         }
@@ -1423,7 +1423,7 @@
           state.coins += enemy.reward;
           addBurst(enemy.x, enemy.y, enemy.radius + 9, enemy.color, 0.26);
           if (enemy.type === 'boss') {
-            pushLog('Boss defeated!');
+            pushLog('보스 처치!');
           }
         }
 
@@ -1826,7 +1826,7 @@
         ctx.fillText(
           state.status === 'victory'
             ? 'You protected the kingdom through all ' + MAX_WAVES + ' waves.'
-            : 'Try a new setup and hold the line longer.',
+            : '새 구성을 시도해 더 오래 버텨 보세요.',
           WORLD_WIDTH / 2,
           WORLD_HEIGHT / 2 + 20
         );
@@ -1980,20 +1980,20 @@
         } else if (state.status === 'defeat') {
           phaseText = 'Defeat';
         } else if (state.phase === 'wave') {
-          phaseText = 'Wave In Progress';
+          phaseText = '웨이브 진행 중';
         } else if (state.wave === 0) {
-          phaseText = 'Opening Build';
+          phaseText = '시작 건설';
         } else if (state.buildCountdown !== null) {
           phaseText = 'Build ' + Math.max(0, Math.ceil(state.buildCountdown)) + 's';
         } else {
-          phaseText = 'Build Phase';
+          phaseText = '건설 단계';
         }
 
         els.phase.textContent = phaseText;
         els.phase.classList.toggle('good', state.status === 'victory');
         els.phase.classList.toggle('danger', state.status === 'defeat');
 
-        els.speed.textContent = state.gameSpeed === 1 ? 'Speed x1' : 'Speed x2';
+        els.speed.textContent = state.gameSpeed === 1 ? '속도 x1' : '속도 x2';
 
         const canStart = state.status === 'running' && state.phase === 'build' && state.wave < MAX_WAVES;
         els.startWave.disabled = !canStart;
@@ -2009,18 +2009,18 @@
         els.nextWaveInfo.textContent = formatWaveSummary(state.wave);
 
         if (state.status === 'victory') {
-          els.centerBanner.textContent = 'Victory! Press Restart Run or New Track to play again.';
+          els.centerBanner.textContent = '승리! 다시 하려면 다시 시작이나 새 트랙을 누르세요.';
         } else if (state.status === 'defeat') {
-          els.centerBanner.textContent = 'Defeat. Rebuild your strategy and try again.';
+          els.centerBanner.textContent = '패배. 전략을 다시 세워 도전하세요.';
         } else if (state.phase === 'wave') {
           const remaining = state.spawnQueue.length + state.enemies.length;
           els.centerBanner.textContent = 'Wave ' + state.wave + ' active. ' + remaining + ' enemies remaining.';
         } else if (state.wave === 0) {
-          els.centerBanner.textContent = 'Build your first defenses and press Start Wave.';
+          els.centerBanner.textContent = '첫 방어선을 짓고 웨이브 시작을 누르세요.';
         } else if (state.buildCountdown !== null) {
           els.centerBanner.textContent = 'Build phase. Next wave auto-starts in ' + Math.ceil(state.buildCountdown) + 's.';
         } else {
-          els.centerBanner.textContent = 'Build phase active. Upgrade and place towers.';
+          els.centerBanner.textContent = '건설 단계 진행 중. 타워를 업그레이드하고 배치하세요.';
         }
       }
 
@@ -2063,7 +2063,7 @@
         } else if (def.behavior === 'sniper') {
           extra = 'Crit: ' + Math.round(stats.crit * 100) + '%';
         } else {
-          extra = 'Precision single-target';
+          extra = '정밀 단일 대상';
         }
 
         let nextLine = '최대 레벨';
