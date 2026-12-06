@@ -2181,27 +2181,27 @@
             <span class="section-index">07 / 평판</span>
             <h2>신뢰는 감사 부담을 줄이며 얻습니다.</h2>
           </div>
-          <p class="section-intro">An <strong>executor</strong> is a Host while it performs an AI task. New executors begin with zero reputation and may have every task checked. In the high-volume regime, the paper proposes a linear reduction from 100% validation to 1% over <em>N</em> 일 또는 에포크(네트워크 주기)에 걸쳐 100% 검증에서 1%로 선형 감소하는 방식을 제안하며, 기본 예시는 30입니다. 부정이 적발되면 평판은 0으로 초기화됩니다. <span class="page-ref">pp. 9, 22–23</span></p>
+          <p class="section-intro">An <strong>executor</strong> is a Host while it performs an AI task. New executors begin with zero reputation and may have every task checked. In the high-volume regime, the paper proposes a linear reduction from 100% validation to 1% over <em>N</em> 일 또는 에포크(네트워크 주기)에 걸쳐 100% 검증에서 1%로 선형 감소하는 방식을 제안하며, 기본 예시는 30입니다. 부정이 적발되면 평판은 0으로 초기화됩니다. <span class="page-ref">9, 22~23쪽</span></p>
         </div>
 
         <div class="reputation-layout reveal">
           <article class="card curve-card">
-            <span class="tag mechanism">Published high-volume curve</span>
-            <div class="formula">v(d) = 1 − 0.99 × MIN(d, N) / N &nbsp;&nbsp; <span class="muted">with N = 30</span></div>
-            <div class="chart-wrap"><span class="chart-label">Validation probability over reputation age</span><canvas id="reputationChart" width="900" height="600"></canvas></div>
-            <p style="color:var(--faint);font-size:.82rem;margin:14px 0 0">The paper separately says low volume, at 100 or fewer requests per day or epoch, validates every task. It describes a linear medium-volume adjustment but does not give a complete formula.</p>
+            <span class="tag mechanism">공개된 대용량 곡선</span>
+            <div class="formula">v(d) = 1 − 0.99 × MIN(d, N) / N &nbsp;&nbsp; <span class="muted">N = 30일 때</span></div>
+            <div class="chart-wrap"><span class="chart-label">평판 기간에 따른 검증 확률</span><canvas id="reputationChart" width="900" height="600"></canvas></div>
+            <p style="color:var(--faint);font-size:.82rem;margin:14px 0 0">논문은 별도로, 하루 또는 에포크당 요청이 100건 이하인 소량 구간에서는 모든 작업을 검증한다고 말합니다. 중간 규모의 선형 조정도 설명하지만 완전한 식은 주지 않습니다.</p>
           </article>
           <article class="card">
-            <span class="tag implication">Executor economics</span>
-            <h3>Validation is paid from the executor’s reward.</h3>
-            <p>When a task is checked, the reward is split between the executor and validator or validators. Lower validation frequency therefore means higher expected take-home reward.</p>
+            <span class="tag implication">실행자의 경제성</span>
+            <h3>검증 비용은 실행자의 보상에서 나갑니다.</h3>
+            <p>작업이 검증되면 보상은 실행자와 검증자(들)가 나눠 가집니다. 따라서 검증 빈도가 낮을수록 실행자가 실제로 가져가는 기대 보상은 커집니다.</p>
             <div class="reward-stack">
-              <div class="reward-row"><small>New Host</small><div class="bar"><span style="width:50%"></span></div><b>50%</b></div>
-              <div class="reward-row"><small>Day 15</small><div class="bar"><span style="width:74.75%"></span></div><b>74.8%</b></div>
-              <div class="reward-row"><small>Day 30+</small><div class="bar"><span style="width:99.5%"></span></div><b>99.5%</b></div>
+              <div class="reward-row"><small>신규 Host</small><div class="bar"><span style="width:50%"></span></div><b>50%</b></div>
+              <div class="reward-row"><small>15일째</small><div class="bar"><span style="width:74.75%"></span></div><b>74.8%</b></div>
+              <div class="reward-row"><small>30일 이상</small><div class="bar"><span style="width:99.5%"></span></div><b>99.5%</b></div>
             </div>
-            <p style="margin-top:18px;color:var(--muted);font-size:.9rem">These are expected executor shares if each audited task is split 50/50 and the high-volume validation curve applies.</p>
-            <div class="statement" style="margin-top:18px;padding-left:60px;font-size:.95rem"><strong>Implication:</strong> reputation reduces network overhead, but it also gives incumbents a large margin advantage over new Hosts. A robust identity and reputation-transfer policy becomes economically important.</div>
+            <p style="margin-top:18px;color:var(--muted);font-size:.9rem">감사받는 작업을 50 대 50으로 나누고 대용량 검증 곡선이 적용된다고 할 때의 실행자 기대 몫입니다.</p>
+            <div class="statement" style="margin-top:18px;padding-left:60px;font-size:.95rem"><strong>시사점:</strong> 평판은 네트워크 부담을 줄이지만 기존 Host에게 신규 Host보다 큰 마진 우위도 줍니다. 견고한 신원 및 평판 이전 정책이 경제적으로 중요해집니다.</div>
           </article>
         </div>
       </div>
@@ -2211,22 +2211,22 @@
       <div class="shell">
         <div class="section-header reveal">
           <div>
-            <span class="section-index">08 / The hard trust problem</span>
-            <h2>AI output is not a block hash.</h2>
+            <span class="section-index">08 / 어려운 신뢰 문제</span>
+            <h2>AI 출력은 블록 해시가 아닙니다.</h2>
           </div>
-          <p class="section-intro">A block hash is a deterministic digital fingerprint: replaying the same calculation should produce the same value. Generative <strong>inference</strong>, meaning running a trained model to produce an answer, is harder to compare. Sampling, floating-point order, <strong>quantization</strong> (lower-precision number formats) and hardware kernels can yield different tokens or <strong>logits</strong> (the model’s raw next-token scores). The paper therefore proposes statistical judgments plus weighted-majority re-verification, but the acceptance test remains underspecified. <span class="page-ref">pp. 8–9</span></p>
+          <p class="section-intro">블록 해시는 결정론적인 디지털 지문입니다. 같은 계산을 다시 하면 같은 값이 나와야 합니다. 생성형 <strong>추론</strong>, meaning running a trained model to produce an answer, is harder to compare. Sampling, floating-point order, <strong>양자화</strong> (낮은 정밀도의 숫자 형식)와 하드웨어 커널은 서로 다른 토큰이나 <strong>로짓</strong> (모델이 낸 다음 토큰의 원시 점수)을 낼 수 있습니다. 그래서 논문은 통계적 판단과 가중 다수 재검증을 제안하지만 수용 기준은 아직 불충분하게 정의되어 있습니다. <span class="page-ref">8~9쪽</span></p>
         </div>
 
         <div class="trust-stack reveal">
-          <article class="trust-stage"><span class="index">01</span><h3>Flag</h3><p>A random validator or user challenge marks a result as suspicious. One mismatch is not enough to declare fraud.</p></article>
-          <article class="trust-stage"><span class="index">02</span><h3>Re-run</h3><p>Additional Hosts representing a majority of compute weight reproduce or statistically compare the result.</p></article>
-          <article class="trust-stage"><span class="index">03</span><h3>Threshold</h3><p>The system tolerates a limited error rate so hardware variance does not punish honest Hosts for one deviation.</p></article>
-          <article class="trust-stage"><span class="index">04</span><h3>Settle</h3><p>Consistent outliers can lose the cycle’s rewards and reputation. Honest differences must remain below a model-specific boundary.</p></article>
+          <article class="trust-stage"><span class="index">01</span><h3>표시</h3><p>무작위 검증자나 사용자의 이의 제기가 결과를 의심스럽다고 표시합니다. 불일치 한 번으로 부정을 선언하기에는 부족합니다.</p></article>
+          <article class="trust-stage"><span class="index">02</span><h3>재실행</h3><p>연산 가중치의 다수를 대표하는 추가 Host들이 결과를 재현하거나 통계적으로 비교합니다.</p></article>
+          <article class="trust-stage"><span class="index">03</span><h3>임계값</h3><p>하드웨어 편차 때문에 정직한 Host가 한 번의 어긋남으로 벌받지 않도록 시스템은 제한적인 오류율을 허용합니다.</p></article>
+          <article class="trust-stage"><span class="index">04</span><h3>정산</h3><p>일관되게 벗어나는 경우 그 주기의 보상과 평판을 잃을 수 있습니다. 정직한 차이는 모델별 경계 아래에 머물러야 합니다.</p></article>
         </div>
 
         <div class="grid-2" style="margin-top:18px">
-          <article class="card reveal"><span class="tag mechanism">What can be made deterministic</span><h3>Fixed model, fixed prompt, fixed seed, fixed decoding.</h3><p>Constrained inference can be close to reproducible when the protocol pins weights, quantization, tokenizer, sampling parameters and numerical implementation. The more freedom a Host has, the harder exact verification becomes.</p></article>
-          <article class="card reveal"><span class="tag open">What still needs a specification</span><h3>Equivalence, tolerances and adversarial edge cases.</h3><p>The white paper does not define whether validators compare exact tokens, logits, embeddings, task-specific scores or human judgments. Each option changes cost, false-positive risk and the attacks that remain possible.</p></article>
+          <article class="card reveal"><span class="tag mechanism">결정론적으로 만들 수 있는 것</span><h3>고정된 모델, 고정된 프롬프트, 고정된 시드, 고정된 디코딩.</h3><p>프로토콜이 가중치, 양자화, 토크나이저, 샘플링 매개변수, 수치 구현을 고정하면 제한된 추론은 거의 재현 가능할 수 있습니다. Host의 자유도가 클수록 정확한 검증은 어려워집니다.</p></article>
+          <article class="card reveal"><span class="tag open">아직 명세가 필요한 것</span><h3>동등성, 허용 오차, 적대적 경계 사례.</h3><p>백서는 검증자가 정확한 토큰, 로짓, 임베딩, 작업별 점수, 사람의 판단 중 무엇을 비교하는지 정의하지 않습니다. 각 선택지는 비용, 오탐 위험, 남는 공격 방식을 바꿉니다.</p></article>
         </div>
       </div>
     </section>
@@ -2235,21 +2235,21 @@
       <div class="shell">
         <div class="section-header reveal">
           <div>
-            <span class="section-index">09 / Inference product</span>
-            <h2>The user experience is meant to look ordinary.</h2>
+            <span class="section-index">09 / 추론 제품</span>
+            <h2>사용자 경험은 평범해 보이도록 설계됩니다.</h2>
           </div>
-          <p class="section-intro"><strong>Inference</strong> is the act of running a trained model on a new prompt to produce an output. Developers submit those requests through an API similar to centralized model APIs. The network chooses a Host running an approved open model, returns the output and accounts for cost. Underneath that familiar surface sit compute-weighted routing, locked pending rewards, validation and dispute handling. <span class="page-ref">pp. 10–11</span></p>
+          <p class="section-intro"><strong>추론</strong> 은 학습된 모델을 새 프롬프트에 실행해 출력을 만드는 일입니다. 개발자는 중앙집중형 모델 API와 비슷한 API로 요청을 보냅니다. 네트워크는 승인된 오픈 모델을 돌리는 Host를 골라 출력을 돌려주고 비용을 계산합니다. 익숙한 표면 아래에는 연산 가중치 기반 라우팅, 잠긴 보류 보상, 검증, 분쟁 처리가 있습니다. <span class="page-ref">10~11쪽</span></p>
         </div>
 
         <div class="grid-3 reveal">
-          <article class="card"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16v10H4zM8 3v4m8-4v4M8 17v4m8-4v4"/></svg></div><h3>Hosts</h3><p>Provide GPUs, execute inference, verify peers and receive both protocol emissions and user-paid work rewards.</p></article>
-          <article class="card"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 9 4 12l4 3m8-6 4 3-4 3M14 5l-4 14"/></svg></div><h3>Developers</h3><p>Choose supported open models, submit requests and set maximum compute cost through an API.</p></article>
-          <article class="card"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg></div><h3>Users</h3><p>Generate demand and can trigger paid challenges when output appears incorrect or malicious.</p></article>
+          <article class="card"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16v10H4zM8 3v4m8-4v4M8 17v4m8-4v4"/></svg></div><h3>Host</h3><p>GPU를 제공하고, 추론을 실행하고, 동료를 검증하며, 프로토콜 발행분과 사용자가 낸 작업 보상을 모두 받습니다.</p></article>
+          <article class="card"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 9 4 12l4 3m8-6 4 3-4 3M14 5l-4 14"/></svg></div><h3>개발자</h3><p>지원되는 오픈 모델을 고르고, 요청을 보내며, API로 최대 연산 비용을 설정합니다.</p></article>
+          <article class="card"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg></div><h3>사용자</h3><p>수요를 만들고, 출력이 잘못되었거나 악의적으로 보이면 유료 이의 제기를 일으킬 수 있습니다.</p></article>
         </div>
 
         <div class="grid-2" style="margin-top:18px">
-          <article class="card reveal"><span class="tag implication">Product advantage</span><h3>Open model access without one cloud gatekeeper.</h3><p>The network could make capacity and pricing more contestable while allowing developers to avoid a single provider’s model policy, account controls and margin structure.</p></article>
-          <article class="card reveal"><span class="tag open">Product gaps</span><h3>Privacy, latency and service levels are not solved by decentralization alone.</h3><p>The routing scheme hides a user’s IP from the executor through an intermediary Host, but the paper does not provide prompt confidentiality, trusted execution, end-to-end encryption for model inputs, latency guarantees or availability guarantees.</p></article>
+          <article class="card reveal"><span class="tag implication">제품의 장점</span><h3>하나의 클라우드 관문 없이 오픈 모델에 접근.</h3><p>네트워크는 역량과 가격을 더 경쟁적으로 만들 수 있고, 개발자가 한 제공자의 모델 정책, 계정 통제, 마진 구조를 피하게 해 줄 수 있습니다.</p></article>
+          <article class="card reveal"><span class="tag open">제품의 공백</span><h3>프라이버시, 지연 시간, 서비스 수준은 탈중앙화만으로 해결되지 않습니다.</h3><p>라우팅 방식은 중개 Host를 통해 실행자에게 사용자 IP를 숨기지만, 논문은 프롬프트 기밀성, 신뢰 실행 환경, 모델 입력의 종단간 암호화, 지연 시간 보장, 가용성 보장을 제공하지 않습니다.</p></article>
         </div>
       </div>
     </section>
@@ -2258,32 +2258,32 @@
       <div class="shell">
         <div class="section-header reveal">
           <div>
-            <span class="section-index">10 / Decentralized training</span>
-            <h2>Train locally for a long time, synchronize occasionally.</h2>
+            <span class="section-index">10 / 분산 훈련</span>
+            <h2>오래 로컬에서 훈련하고, 가끔 동기화합니다.</h2>
           </div>
-          <p class="section-intro">The training plan combines <strong>DiLoCo</strong> /daɪˈloʊkoʊ/, a low-communication training method, with blockchain coordination, proof-of-learning style audits and model <strong>sharding</strong>, which splits a large model across participants. DiLoCo lets Hosts take many local optimizer steps before synchronizing. “On-chain” coordination records the schedule and commitments in the shared ledger; bulk model data remains “off-chain” on the Hosts. <span class="page-ref">pp. 11, 24–26</span></p>
+          <p class="section-intro">훈련 계획은 <strong>DiLoCo</strong> /daɪˈloʊkoʊ/ (통신량이 적은 훈련 방법)에 블록체인 조정, 학습 증명 방식의 감사, 모델 <strong>샤딩</strong>, which splits a large model across participants. DiLoCo lets Hosts take many local optimizer steps before synchronizing. “On-chain” coordination records the schedule and commitments in the shared ledger; bulk model data remains “off-chain” on the Hosts. <span class="page-ref">11, 24~26쪽</span></p>
         </div>
 
         <div class="card reveal">
-          <span class="tag mechanism">DiLoCo pattern</span>
+          <span class="tag mechanism">DiLoCo 패턴</span>
           <div class="training-visual">
-            <div class="trainer"><strong>Host A</strong><div class="local-steps"><i></i><i></i><i></i><i></i><i></i></div><p style="color:var(--muted);font-size:.82rem;margin-top:18px">Many local AdamW steps on assigned data or model path.</p></div>
-            <div class="trainer"><strong>Host B</strong><div class="local-steps"><i></i><i></i><i></i><i></i><i></i></div><p style="color:var(--muted);font-size:.82rem;margin-top:18px">Works independently instead of exchanging gradients every step.</p></div>
-            <div class="trainer"><strong>Host C</strong><div class="local-steps"><i></i><i></i><i></i><i></i><i></i></div><p style="color:var(--muted);font-size:.82rem;margin-top:18px">Commits selected state hashes for later verification.</p></div>
-            <div class="trainer"><strong>Host D</strong><div class="local-steps"><i></i><i></i><i></i><i></i><i></i></div><p style="color:var(--muted);font-size:.82rem;margin-top:18px">May train only a model shard or Mixture-of-Experts path.</p></div>
+            <div class="trainer"><strong>Host A</strong><div class="local-steps"><i></i><i></i><i></i><i></i><i></i></div><p style="color:var(--muted);font-size:.82rem;margin-top:18px">배정된 데이터나 모델 경로에서 많은 로컬 AdamW 스텝.</p></div>
+            <div class="trainer"><strong>Host B</strong><div class="local-steps"><i></i><i></i><i></i><i></i><i></i></div><p style="color:var(--muted);font-size:.82rem;margin-top:18px">매 스텝 그래디언트를 교환하지 않고 독립적으로 작업.</p></div>
+            <div class="trainer"><strong>Host C</strong><div class="local-steps"><i></i><i></i><i></i><i></i><i></i></div><p style="color:var(--muted);font-size:.82rem;margin-top:18px">나중 검증을 위해 선택한 상태의 해시를 약속.</p></div>
+            <div class="trainer"><strong>Host D</strong><div class="local-steps"><i></i><i></i><i></i><i></i><i></i></div><p style="color:var(--muted);font-size:.82rem;margin-top:18px">모델 샤드 또는 전문가 혼합(MoE) 경로만 훈련할 수 있음.</p></div>
           </div>
-          <div class="sync-hub"><strong>Periodic outer synchronization</strong><br><span style="color:var(--muted)">On-chain records coordinate which Hosts participate, what role each has and when aggregation occurs. Bulk model state remains off-chain.</span></div>
+          <div class="sync-hub"><strong>주기적 외부 동기화</strong><br><span style="color:var(--muted)">온체인 기록이 어떤 Host가 참여하는지, 각자의 역할이 무엇인지, 집계가 언제 일어나는지 조율합니다. 대용량 모델 상태는 오프체인에 남습니다.</span></div>
         </div>
 
         <div class="grid-3" style="margin-top:18px">
-          <article class="card reveal"><span class="tag mechanism">Proof of learning</span><h3>Commit the before and after state.</h3><p>“Proof of Learning” is evidence that a claimed training update followed from a real training step. At pseudo-random checkpoints, a Host preserves previous weights, current weights and optimizer state, then writes their hashes, or digital fingerprints, on-chain. Validators can demand the large off-chain artifacts and check them against those commitments.</p></article>
-          <article class="card reveal"><span class="tag mechanism">Validator oversight</span><h3>Check the checkers.</h3><p>Validator judgments remain on-chain. Honeypot submissions and re-validation are intended to reveal lazy or colluding validators.</p></article>
-          <article class="card reveal"><span class="tag mechanism">Sharding</span><h3>Do not require every Host to hold the whole training model.</h3><p>Sharding divides model parameters among Hosts. The proposal points to Mixture-of-Experts (MoE), where only selected expert subnetworks run for a token, and path-composition research so each Host can train a subset while the combined model is much larger.</p></article>
+          <article class="card reveal"><span class="tag mechanism">학습 증명</span><h3>전과 후의 상태를 약속합니다.</h3><p>"학습 증명(Proof of Learning)"은 주장된 훈련 업데이트가 실제 훈련 스텝에서 나왔다는 증거입니다. 의사 난수 체크포인트에서 Host는 이전 가중치, 현재 가중치, 옵티마이저 상태를 보존하고 그 해시, 즉 디지털 지문을 온체인에 기록합니다. 검증자는 큰 오프체인 산출물을 요구해 그 약속값과 대조할 수 있습니다.</p></article>
+          <article class="card reveal"><span class="tag mechanism">검증자 감독</span><h3>검사자를 검사합니다.</h3><p>검증자의 판단은 온체인에 남습니다. 허니팟 제출과 재검증은 게으르거나 담합하는 검증자를 드러내기 위한 것입니다.</p></article>
+          <article class="card reveal"><span class="tag mechanism">샤딩</span><h3>모든 Host가 훈련 모델 전체를 가지도록 요구하지 않습니다.</h3><p>샤딩은 모델 매개변수를 Host들에게 나눕니다. 제안은 토큰마다 선택된 전문가 서브네트워크만 실행되는 전문가 혼합(MoE)과 경로 합성 연구를 언급합니다. 각 Host는 일부만 훈련하면서도 결합된 모델은 훨씬 커질 수 있습니다.</p></article>
         </div>
 
         <div class="grid-2" style="margin-top:18px">
-          <article class="card reveal"><span class="tag implication">What this buys</span><h3>Lower communication and no permanent central coordinator.</h3><p>Periodic synchronization makes geographic distribution more plausible. On-chain coordination can survive individual coordinator failure and creates an auditable schedule.</p></article>
-          <article class="card reveal"><span class="tag open">What remains research</span><h3>Validation cost, data integrity and integrated scaling.</h3><p>Checking optimizer transitions can itself be expensive. A valid-looking step can still use poisoned data or optimize the wrong objective. The paper provides an architecture direction, not end-to-end empirical results for untrusted large-scale training.</p></article>
+          <article class="card reveal"><span class="tag implication">얻는 것</span><h3>낮은 통신량과 영구적인 중앙 조정자 없음.</h3><p>주기적 동기화는 지리적 분산을 더 현실적으로 만듭니다. 온체인 조정은 개별 조정자의 실패에도 버틸 수 있고 감사 가능한 일정을 만듭니다.</p></article>
+          <article class="card reveal"><span class="tag open">아직 연구가 필요한 것</span><h3>검증 비용, 데이터 무결성, 통합 확장.</h3><p>옵티마이저 전이를 검사하는 일 자체가 비쌀 수 있습니다. 그럴듯해 보이는 스텝도 오염된 데이터를 쓰거나 엉뚱한 목표를 최적화할 수 있습니다. 논문은 아키텍처 방향을 제시할 뿐, 신뢰할 수 없는 대규모 훈련에 대한 종단간 실증 결과는 제시하지 않습니다.</p></article>
         </div>
       </div>
     </section>
@@ -2292,35 +2292,35 @@
       <div class="shell">
         <div class="section-header reveal">
           <div>
-            <span class="section-index">11 / Economics</span>
-            <h2>Users pay for work. Emissions subsidize the network.</h2>
+            <span class="section-index">11 / 경제성</span>
+            <h2>사용자는 일에 대해 지불합니다. 발행분은 네트워크를 보조합니다.</h2>
           </div>
-          <p class="section-intro">The paper describes two reward streams denominated in GNK. <strong>Token emission</strong> means the protocol creates new coins: these “Reward Coins” are allocated by the Proof of Compute weight produced in the last Sprint. Separate “Work Coins” are developer payments for actual inference. Emission declines on a Bitcoin-style schedule, and 20% of inference revenue is reserved for future training. <span class="page-ref">pp. 11–12</span></p>
+          <p class="section-intro">논문은 GNK로 표시되는 두 가지 보상 흐름을 설명합니다. <strong>토큰 발행</strong> 은 프로토콜이 새 코인을 만든다는 뜻입니다. 이 "보상 코인"은 지난 스프린트에서 나온 Proof of Compute 가중치에 따라 배분됩니다. 별도의 "작업 코인"은 실제 추론에 대해 개발자가 내는 대금입니다. 발행량은 비트코인식 일정으로 줄어들고, 추론 수익의 20%는 향후 훈련용으로 따로 둡니다. <span class="page-ref">11~12쪽</span></p>
         </div>
 
         <div class="sankey reveal">
           <div class="sankey-source">
-            <span class="tag paper">Revenue sources</span>
-            <h3>GNK inflow</h3>
-            <div class="target-line"><span>Protocol emission</span><strong>Reward Coins</strong></div>
-            <div class="target-line"><span>Developer payments</span><strong>Work Coins</strong></div>
+            <span class="tag paper">수익원</span>
+            <h3>GNK 유입</h3>
+            <div class="target-line"><span>프로토콜 발행</span><strong>보상 코인</strong></div>
+            <div class="target-line"><span>개발자 지급</span><strong>작업 코인</strong></div>
           </div>
           <div class="sankey-flow" aria-hidden="true"><div class="flow-band"></div><div class="flow-band training"></div></div>
           <div class="sankey-targets">
-            <span class="tag implication">Distribution</span>
-            <h3>Where value goes</h3>
-            <div class="target-line"><span>Execution + validation</span><strong>Hosts</strong></div>
-            <div class="target-line"><span>Inference revenue reserve</span><strong>20% training</strong></div>
+            <span class="tag implication">분배</span>
+            <h3>가치가 가는 곳</h3>
+            <div class="target-line"><span>실행 + 검증</span><strong>Host</strong></div>
+            <div class="target-line"><span>추론 수익 적립</span><strong>20% 훈련</strong></div>
           </div>
         </div>
 
         <div class="grid-3" style="margin-top:18px">
-          <article class="card reveal"><span class="tag implication">The subsidy effect</span><h3>Cheap service is partly paid by token issuance.</h3><p>Early emissions can let customers pay less than the full hardware cost while Hosts still earn enough. The cost does not disappear. It is transferred to <strong>token dilution</strong>, meaning each existing coin represents a smaller share of a larger supply, and to whoever values or buys GNK.</p></article>
-          <article class="card reveal"><span class="tag open">Demand dependency</span><h3>Scarcity is not demand.</h3><p>A declining emission schedule does not mechanically raise token value. Host economics improve only if real usage, fee revenue or external token demand grows fast enough as issuance falls.</p></article>
-          <article class="card reveal"><span class="tag implication">Gas-like execution</span><h3>Running out of compute can consume the payment.</h3><p>“Gas” is blockchain terminology for metered execution cost. EIP-1559 is Ethereum’s fee-market design; the paper borrows its idea of a protocol-adjusted price and a user-specified maximum. If compute is exhausted before completion, the task is canceled and spent coins are not refunded.</p></article>
+          <article class="card reveal"><span class="tag implication">보조금 효과</span><h3>저렴한 서비스는 일부를 토큰 발행으로 충당합니다.</h3><p>초기 발행분 덕분에 고객은 하드웨어 전체 비용보다 적게 내면서도 Host는 충분히 벌 수 있습니다. 비용이 사라지는 것은 아닙니다. 그것은 다음으로 넘어갑니다: <strong>토큰 희석</strong>, meaning each existing coin represents a smaller share of a larger supply, and to whoever values or buys GNK.</p></article>
+          <article class="card reveal"><span class="tag open">수요 의존성</span><h3>희소성은 수요가 아닙니다.</h3><p>발행량이 줄어든다고 토큰 가치가 기계적으로 오르지는 않습니다. 발행이 줄어드는 만큼 실제 사용량, 수수료 수익, 외부 토큰 수요가 충분히 빨리 늘어야만 Host의 경제성이 좋아집니다.</p></article>
+          <article class="card reveal"><span class="tag implication">가스 같은 실행</span><h3>연산이 바닥나면 결제금이 소진될 수 있습니다.</h3><p>“Gas” is blockchain terminology for metered execution cost. EIP-1559 is Ethereum’s fee-market design; the paper borrows its idea of a protocol-adjusted price and a user-specified maximum. If compute is exhausted before completion, the task is canceled and spent coins are not refunded.</p></article>
         </div>
 
-        <div class="statement reveal"><strong>Cold-start tension:</strong> low request volume causes more validation and more dummy work, which raises cost. Lower prices may depend on token subsidy, while token value depends on future demand. A launch plan must break that loop with committed workloads, subsidized liquidity or both.</div>
+        <div class="statement reveal"><strong>초기 시동의 긴장:</strong> 요청량이 적으면 검증과 더미 작업이 늘어 비용이 오릅니다. 낮은 가격은 토큰 보조금에 달려 있을 수 있고 토큰 가치는 미래 수요에 달려 있습니다. 출시 계획은 확정된 워크로드, 보조된 유동성, 또는 둘 다로 이 고리를 끊어야 합니다.</div>
       </div>
     </section>
 
@@ -2328,24 +2328,24 @@
       <div class="shell">
         <div class="section-header reveal">
           <div>
-            <span class="section-index">12 / Governance</span>
-            <h2>Compute earns influence. Capital unlocks most of it.</h2>
+            <span class="section-index">12 / 거버넌스</span>
+            <h2>연산이 영향력을 얻고, 자본이 그 대부분을 엽니다.</h2>
           </div>
-          <p class="section-intro"><strong>거버넌스</strong> means voting to change protocol parameters or rules; it is distinct from consensus about the current ledger. The paper makes governance compute-weighted rather than purely coin-holder weighted. Only 20% of a Host’s Proof of Compute weight is active automatically. Activating the remaining 80% requires GNK <strong>collateral</strong>, coins locked as economic exposure. <span class="page-ref">paper p. 13</span></p>
+          <p class="section-intro"><strong>거버넌스</strong> means voting to change protocol parameters or rules; it is distinct from consensus about the current ledger. The paper makes governance compute-weighted rather than purely coin-holder weighted. Only 20% of a Host’s Proof of Compute weight is active automatically. Activating the remaining 80% requires GNK <strong>담보</strong>, coins locked as economic exposure. <span class="page-ref">논문 13쪽</span></p>
         </div>
 
         <div class="governance reveal">
           <article class="card donut-wrap">
-            <div class="donut" aria-label="20 percent active compute weight and 80 percent collateral-unlocked weight">
-              <div class="donut-center"><div><b>20%</b><span>active by default<br>80% needs GNK collateral</span></div></div>
+            <div class="donut" aria-label="활성 연산 가중치 20%와 담보로 풀리는 가중치 80%">
+              <div class="donut-center"><div><b>20%</b><span>기본 활성<br>80%는 GNK 담보 필요</span></div></div>
             </div>
-            <div class="legend" style="justify-content:center"><span class="tag mechanism">Compute earned</span><span class="tag paper">Capital activated</span></div>
+            <div class="legend" style="justify-content:center"><span class="tag mechanism">연산으로 획득</span><span class="tag paper">자본으로 활성화</span></div>
           </article>
           <div class="thresholds">
-            <article class="threshold"><b>33.4%</b><div><strong>Quorum</strong><p>Quorum is the minimum participation required for a vote to count. At least this fraction of active compute-derived voting weight must participate or the proposal is invalid.</p></div></article>
-            <article class="threshold"><b>&gt;50%</b><div><strong>Majority threshold</strong><p>More than half of weighted votes that choose Yes or No must approve; abstentions are excluded from this calculation.</p></div></article>
-            <article class="threshold"><b>33.4%</b><div><strong>Veto threshold</strong><p><em>NoWithVeto</em> is a special rejection vote. If it reaches this share of non-abstaining weight, the proposal fails even when ordinary Yes votes would otherwise win.</p></div></article>
-            <article class="card"><span class="tag implication">Motivation and consequence</span><h3>Collateral limits hit-and-run governance, but reintroduces wealth.</h3><p>Requiring GNK makes it costly to rent compute briefly and govern without exposure. It also favors large, well-capitalized Hosts. The design is not pure “one compute unit, one vote”; it is compute-weighted influence gated by capital.</p></article>
+            <article class="threshold"><b>33.4%</b><div><strong>정족수</strong><p>정족수는 투표가 유효하려면 필요한 최소 참여입니다. 활성 연산 기반 투표 가중치의 이 비율 이상이 참여해야 하며, 그렇지 않으면 안건은 무효입니다.</p></div></article>
+            <article class="threshold"><b>&gt;50%</b><div><strong>과반 기준</strong><p>More than half of weighted votes that choose Yes or No must approve; abstentions are excluded from this calculation.</p></div></article>
+            <article class="threshold"><b>33.4%</b><div><strong>거부권 기준</strong><p><em>NoWithVeto</em> 는 특별한 반대 투표입니다. 기권하지 않은 가중치 중 이 비율에 이르면 일반 찬성표가 이기더라도 안건은 부결됩니다.</p></div></article>
+            <article class="card"><span class="tag implication">동기와 결과</span><h3>담보는 치고 빠지는 거버넌스를 막지만 부를 다시 끌어들입니다.</h3><p>Requiring GNK makes it costly to rent compute briefly and govern without exposure. It also favors large, well-capitalized Hosts. The design is not pure “one compute unit, one vote”; it is compute-weighted influence gated by capital.</p></article>
           </div>
         </div>
       </div>
@@ -2355,46 +2355,46 @@
       <div class="shell">
         <div class="section-header reveal">
           <div>
-            <span class="section-index">13 / Claim audit</span>
-            <h2>The mechanisms are clearer than the evidence.</h2>
+            <span class="section-index">13 / 주장 감사</span>
+            <h2>메커니즘은 증거보다 분명합니다.</h2>
           </div>
-          <p class="section-intro">The white paper is an architectural proposal. It gives enough detail to understand the intended system, but not enough empirical or economic evidence to establish its strongest cost, utilization, security and scaling claims. The table below separates each claim from the mechanism offered and the missing proof.</p>
+          <p class="section-intro">백서는 아키텍처 제안입니다. 의도한 시스템을 이해하기에는 충분히 자세하지만, 가장 강한 비용, 가동률, 보안, 확장 주장을 입증할 만한 실증이나 경제적 근거는 충분하지 않습니다. 아래 표는 각 주장을 제시된 메커니즘과 부족한 증명으로 나눕니다.</p>
         </div>
 
-        <div class="audit-table reveal" role="table" aria-label="Claims, mechanisms and missing evidence">
-          <div class="audit-row header" role="row"><div class="audit-cell" role="columnheader">Claim</div><div class="audit-cell" role="columnheader">Mechanism in the paper</div><div class="audit-cell" role="columnheader">Evidence still needed</div></div>
-          <div class="audit-row" role="row"><div class="audit-cell"><strong>Almost 100% meaningful compute</strong><p>The paper contrasts Gonka with continuous PoW and high staking rewards.</p></div><div class="audit-cell"><strong>Short Sprint + 1–10% spot checks</strong><p>Most of the cycle is reserved for inference or training.</p></div><div class="audit-cell open"><strong>Measured end-to-end overhead</strong><p>Sprint, dummy tasks, proof replay, disputes, chain coordination, idle capacity and failed jobs all consume resources.</p></div></div>
-          <div class="audit-row" role="row"><div class="audit-cell"><strong>Lower cost than centralized clouds</strong><p>The paper suggests subsidies and competition can reduce prices materially.</p></div><div class="audit-cell"><strong>Open provider market + token emission</strong><p>Hosts compete and protocol rewards offset hardware cost.</p></div><div class="audit-cell open"><strong>A complete cost model</strong><p>Hardware, power, bandwidth, token volatility, audit cost, developer acquisition, latency and margin need benchmarked numbers.</p></div></div>
-          <div class="audit-row" role="row"><div class="audit-cell"><strong>Fair compute-weighted representation</strong><p>Sprint proof count approximates transformer throughput.</p></div><div class="audit-cell"><strong>Random model + hit-count PoW</strong><p>Unpredictable parameters block precomputation.</p></div><div class="audit-cell open"><strong>Correlation with production work</strong><p>The benchmark must predict real throughput across models, context lengths, quantization, batching and hardware classes.</p></div></div>
-          <div class="audit-row" role="row"><div class="audit-cell"><strong>Trustworthy inference with little repetition</strong><p>Random audits, majority rechecks, escrow and reputation deter fraud.</p></div><div class="audit-cell"><strong>Probabilistic verification</strong><p>Repeated cheating raises the chance of losing the entire cycle reward.</p></div><div class="audit-cell open"><strong>Attack-calibrated parameters</strong><p>Audit selection, output equivalence, slashing amount, false-positive rate and collusion resistance need adversarial testing.</p></div></div>
-          <div class="audit-row" role="row"><div class="audit-cell"><strong>Large-scale decentralized training</strong><p>DiLoCo, on-chain coordination, proof of learning and sharding are combined.</p></div><div class="audit-cell"><strong>Low-frequency sync + state commitments</strong><p>Hosts train locally and expose selected artifacts on demand.</p></div><div class="audit-cell open"><strong>An integrated prototype</strong><p>The paper does not report a full untrusted multi-Host training run, validation overhead, convergence or poisoning resistance.</p></div></div>
-          <div class="audit-row" role="row"><div class="audit-cell"><strong>Censorship resistance</strong><p>Compute is distributed among independent Hosts.</p></div><div class="audit-cell"><strong>No single cloud operator</strong><p>Open-source models can run across a global network.</p></div><div class="audit-cell open"><strong>Control-plane analysis</strong><p>Model admission, software releases, governance capture, sanctions, gateway concentration and data availability can still centralize control.</p></div></div>
+        <div class="audit-table reveal" role="table" aria-label="주장, 메커니즘, 부족한 증거">
+          <div class="audit-row header" role="row"><div class="audit-cell" role="columnheader">주장</div><div class="audit-cell" role="columnheader">논문의 메커니즘</div><div class="audit-cell" role="columnheader">아직 필요한 증거</div></div>
+          <div class="audit-row" role="row"><div class="audit-cell"><strong>거의 100% 의미 있는 연산</strong><p>논문은 Gonka를 지속적인 PoW 및 높은 스테이킹 보상과 대비합니다.</p></div><div class="audit-cell"><strong>짧은 스프린트 + 1~10% 무작위 점검</strong><p>주기의 대부분은 추론이나 훈련에 쓰입니다.</p></div><div class="audit-cell open"><strong>측정된 종단간 오버헤드</strong><p>스프린트, 더미 작업, 증명 재실행, 분쟁, 체인 조정, 유휴 용량, 실패한 작업이 모두 자원을 소모합니다.</p></div></div>
+          <div class="audit-row" role="row"><div class="audit-cell"><strong>중앙집중형 클라우드보다 낮은 비용</strong><p>논문은 보조금과 경쟁이 가격을 크게 낮출 수 있다고 봅니다.</p></div><div class="audit-cell"><strong>열린 제공자 시장 + 토큰 발행</strong><p>Host들이 경쟁하고 프로토콜 보상이 하드웨어 비용을 상쇄합니다.</p></div><div class="audit-cell open"><strong>완전한 비용 모델</strong><p>하드웨어, 전력, 대역폭, 토큰 변동성, 감사 비용, 개발자 확보, 지연 시간, 마진에 대한 벤치마크 수치가 필요합니다.</p></div></div>
+          <div class="audit-row" role="row"><div class="audit-cell"><strong>공정한 연산 가중 대표성</strong><p>스프린트 증명 수가 트랜스포머 처리량을 근사합니다.</p></div><div class="audit-cell"><strong>무작위 모델 + 적중 횟수 PoW</strong><p>예측 불가능한 매개변수가 사전 계산을 막습니다.</p></div><div class="audit-cell open"><strong>실제 작업과의 상관관계</strong><p>벤치마크가 모델, 컨텍스트 길이, 양자화, 배칭, 하드웨어 등급에 걸쳐 실제 처리량을 예측해야 합니다.</p></div></div>
+          <div class="audit-row" role="row"><div class="audit-cell"><strong>반복이 적은 신뢰할 수 있는 추론</strong><p>무작위 감사, 다수 재검사, 에스크로, 평판이 부정을 막습니다.</p></div><div class="audit-cell"><strong>확률적 검증</strong><p>반복되는 부정은 주기 보상 전체를 잃을 확률을 높입니다.</p></div><div class="audit-cell open"><strong>공격에 맞춘 매개변수</strong><p>감사 선택, 출력 동등성, 슬래싱 금액, 오탐률, 담합 저항을 적대적으로 테스트해야 합니다.</p></div></div>
+          <div class="audit-row" role="row"><div class="audit-cell"><strong>대규모 분산 훈련</strong><p>DiLoCo, 온체인 조정, 학습 증명, 샤딩을 결합합니다.</p></div><div class="audit-cell"><strong>낮은 빈도의 동기화 + 상태 약속</strong><p>Host는 로컬에서 훈련하고 선택한 산출물을 요청 시 공개합니다.</p></div><div class="audit-cell open"><strong>통합된 프로토타입</strong><p>논문은 신뢰할 수 없는 다중 Host 훈련 전체 실행, 검증 오버헤드, 수렴, 오염 저항성을 보고하지 않습니다.</p></div></div>
+          <div class="audit-row" role="row"><div class="audit-cell"><strong>검열 저항성</strong><p>연산이 독립적인 Host들에게 분산됩니다.</p></div><div class="audit-cell"><strong>단일 클라우드 운영자 없음</strong><p>오픈 소스 모델을 전 세계 네트워크에서 실행할 수 있습니다.</p></div><div class="audit-cell open"><strong>제어 계층 분석</strong><p>모델 승인, 소프트웨어 릴리스, 거버넌스 장악, 제재, 게이트웨이 집중, 데이터 가용성은 여전히 통제를 중앙화할 수 있습니다.</p></div></div>
         </div>
 
         <div class="spec-audit reveal">
           <article class="card">
-            <span class="tag open">Internal specification check</span>
-            <h3>The stated architecture does not obviously total 2.3 billion parameters.</h3>
-            <p>Appendix B states 64 layers, model width 512, feed-forward width 8192, vocabulary 8192 and about 2.3B parameters. Under a conventional dense Transformer calculation:</p>
+            <span class="tag open">내부 명세 점검</span>
+            <h3>명시된 아키텍처는 23억 매개변수가 되는 것으로 보이지 않습니다.</h3>
+            <p>부록 B는 64개 층, 모델 너비 512, 피드포워드 너비 8192, 어휘 8192, 약 2.3B 매개변수를 명시합니다. 일반적인 밀집 트랜스포머 계산으로는:</p>
             <div class="math-stack">
-              <div class="math-line"><span>Attention per layer</span><code>4 × 512² = 1.05M</code></div>
-              <div class="math-line"><span>Two-matrix FFN per layer</span><code>2 × 512 × 8192 = 8.39M</code></div>
-              <div class="math-line"><span>64 layers + token embeddings</span><code>≈ 608M</code></div>
-              <div class="math-line"><span>With a three-matrix gated FFN</span><code>≈ 877M</code></div>
-              <div class="math-line total"><span>Paper’s stated total</span><code>≈ 2.3B</code></div>
+              <div class="math-line"><span>층당 어텐션</span><code>4 × 512² = 1.05M</code></div>
+              <div class="math-line"><span>층당 2행렬 FFN</span><code>2 × 512 × 8192 = 8.39M</code></div>
+              <div class="math-line"><span>64개 층 + 토큰 임베딩</span><code>≈ 608M</code></div>
+              <div class="math-line"><span>3행렬 게이트 FFN을 쓰면</span><code>≈ 877M</code></div>
+              <div class="math-line total"><span>논문이 명시한 총합</span><code>≈ 2.3B</code></div>
             </div>
           </article>
           <aside class="flag">
-            <span class="flag-title">Why this matters</span>
-            <h3>The benchmark needs an exact, reproducible reference implementation.</h3>
-            <p>Parameter count determines memory traffic, forward-pass cost and validator load. Also, 128 heads with width 512 implies a head dimension of 4 under the standard split, which is unusual. Either omitted components, nonstandard head dimensions or one of the published numbers must be clarified. <span class="page-ref">pp. 17–18</span></p>
+            <span class="flag-title">이것이 중요한 이유</span>
+            <h3>벤치마크에는 정확하고 재현 가능한 기준 구현이 필요합니다.</h3>
+            <p>매개변수 수는 메모리 트래픽, 순전파 비용, 검증자 부하를 정합니다. 또한 너비 512에 헤드 128개는 표준 분할에서 헤드 차원이 4가 되는데 이는 특이합니다. 빠진 구성 요소, 비표준 헤드 차원, 또는 공개된 수치 중 하나가 해명되어야 합니다. <span class="page-ref">17~18쪽</span></p>
           </aside>
         </div>
 
         <div class="grid-3" style="margin-top:18px">
-          <article class="card reveal"><span class="tag open">Benchmark fidelity</span><h3>Sequence length 4 mostly measures dense matrix multiplication.</h3><p>It barely exercises long-context attention, KV-cache traffic, memory capacity, interconnect or serving scheduler behavior. A Host can be excellent at Sprint and mediocre at the workload developers actually buy.</p></article>
-          <article class="card reveal"><span class="tag open">Randomness protocol</span><h3>The paper names useful primitives, not a finished shared-randomness protocol.</h3><p>Threshold cryptography and timed commit-reveal address manipulation, but <strong>liveness</strong> (can the protocol keep making progress when some Hosts disappear?), strategic withholding, bias, membership changes and recovery still need a concrete protocol and adversarial analysis.</p></article>
-          <article class="card reveal"><span class="tag open">Concentration</span><h3>One-compute-unit-one-vote can still centralize.</h3><p>If a few operators own most relevant GPUs, they receive most governance weight, jobs, validation duty and emissions. Sybil resistance does not guarantee a broad provider distribution.</p></article>
+          <article class="card reveal"><span class="tag open">벤치마크 충실도</span><h3>시퀀스 길이 4는 주로 밀집 행렬 곱셈을 측정합니다.</h3><p>긴 컨텍스트 어텐션, KV 캐시 트래픽, 메모리 용량, 인터커넥트, 서빙 스케줄러 동작은 거의 시험하지 않습니다. Host가 스프린트에서는 탁월해도 개발자가 실제로 사는 워크로드에서는 평범할 수 있습니다.</p></article>
+          <article class="card reveal"><span class="tag open">무작위성 프로토콜</span><h3>논문은 쓸 만한 기본 요소를 거론할 뿐, 완성된 공유 무작위성 프로토콜을 제시하지 않습니다.</h3><p>임계 암호와 시간 제한 커밋-리빌은 조작을 다루지만, <strong>생존성</strong> (일부 Host가 사라져도 프로토콜이 계속 진행될 수 있는가?), 전략적 보류, 편향, 구성원 변경, 복구에는 여전히 구체적인 프로토콜과 적대적 분석이 필요합니다.</p></article>
+          <article class="card reveal"><span class="tag open">집중</span><h3>연산 한 단위 한 표도 중앙화될 수 있습니다.</h3><p>소수의 운영자가 관련 GPU 대부분을 소유하면 거버넌스 가중치, 작업, 검증 의무, 발행분 대부분을 가져갑니다. 시빌 저항이 제공자의 폭넓은 분포를 보장하지는 않습니다.</p></article>
         </div>
       </div>
     </section>
@@ -2403,29 +2403,29 @@
       <div class="shell">
         <div class="section-header reveal">
           <div>
-            <span class="section-index">14 / Verdict</span>
-            <h2>A strong architecture thesis, not yet a proven protocol.</h2>
+            <span class="section-index">14 / 결론</span>
+            <h2>강력한 아키텍처 논지이지만, 아직 검증된 프로토콜은 아닙니다.</h2>
           </div>
-          <p class="section-intro">The paper’s useful insight is sharper than the slogan “make PoW useful.” Sprint itself is synthetic security work. The real innovation is to make that work short, AI-shaped and reusable as the network’s capacity ledger, then spend most GPU time on customer work.</p>
+          <p class="section-intro">논문의 쓸모 있는 통찰은 "PoW를 쓸모 있게 만들자"는 구호보다 날카롭습니다. 스프린트 자체는 합성된 보안 작업입니다. 진짜 혁신은 그 작업을 짧고, AI 모양으로, 네트워크의 역량 장부로 재사용할 수 있게 만든 뒤 GPU 시간 대부분을 고객 작업에 쓰는 것입니다.</p>
         </div>
 
         <div class="verdict-grid reveal">
-          <article class="verdict-card best"><div class="verdict-mark" style="color:var(--green)">+</div><h3>Strongest idea</h3><p>Separate periodic capacity measurement from continuous service. An AI-aligned benchmark can be a cleaner basis for assigning jobs and influence than either passive stake or a generic hash race.</p></article>
-          <article class="verdict-card hard"><div class="verdict-mark" style="color:var(--red)">!</div><h3>Hardest problem</h3><p>Verify non-deterministic inference and untrusted training cheaply enough that attacks are unprofitable, while honest numerical differences do not trigger loss of rewards or collateral.</p></article>
-          <article class="verdict-card status"><div class="verdict-mark" style="color:var(--amber)">≈</div><h3>Current status</h3><p>The document is a system design and research program. It is not yet a cost proof, a security proof, a production benchmark or evidence that the integrated network trains frontier-scale models.</p></article>
+          <article class="verdict-card best"><div class="verdict-mark" style="color:var(--green)">+</div><h3>가장 강한 아이디어</h3><p>주기적인 역량 측정을 지속적인 서비스와 분리합니다. AI에 맞춘 벤치마크는 수동적 지분이나 일반 해시 경쟁보다 작업과 영향력을 배정하는 더 깔끔한 기반이 될 수 있습니다.</p></article>
+          <article class="verdict-card hard"><div class="verdict-mark" style="color:var(--red)">!</div><h3>가장 어려운 문제</h3><p>비결정적 추론과 신뢰할 수 없는 훈련을 공격이 수지맞지 않을 만큼 싸게 검증하면서, 정직한 수치 차이가 보상이나 담보 손실로 이어지지 않게 하는 것.</p></article>
+          <article class="verdict-card status"><div class="verdict-mark" style="color:var(--amber)">≈</div><h3>현재 상태</h3><p>이 문서는 시스템 설계이자 연구 프로그램입니다. 아직 비용 증명도, 보안 증명도, 실제 운영 벤치마크도, 통합 네트워크가 프런티어급 모델을 훈련한다는 증거도 아닙니다.</p></article>
         </div>
 
         <div class="bottom-line reveal">
-          <p><strong>The paper should be read as a proposed operating system for a GPU marketplace:</strong> the Sprint measures capacity; the resulting Proof of Compute weight allocates voting power, jobs and audit duties; locked pending rewards and spot checks police execution; reputation reduces audit cost; token emission funds the cold start; and DiLoCo-based training is the long-term research layer. The design is coherent at the architectural level. Its viability rests on four unproven bridges: Sprint-to-real-work correlation, robust output verification, anti-concentration economics and an integrated training demonstration.</p>
+          <p><strong>이 논문은 GPU 마켓을 위한 제안된 운영체제로 읽어야 합니다:</strong> the Sprint measures capacity; the resulting Proof of Compute weight allocates voting power, jobs and audit duties; locked pending rewards and spot checks police execution; reputation reduces audit cost; token emission funds the cold start; and DiLoCo-based training is the long-term research layer. The design is coherent at the architectural level. Its viability rests on four unproven bridges: Sprint-to-real-work correlation, robust output verification, anti-concentration economics and an integrated training demonstration.</p>
         </div>
 
         <div class="evidence-list reveal">
-          <div class="evidence-item"><div class="check">1</div><div><strong>Benchmark correlation study</strong><span>Compare Sprint weight against real tokens-per-second, training throughput, long-context latency and energy across H100, A100, consumer GPUs and mixed software stacks.</span></div></div>
-          <div class="evidence-item"><div class="check">2</div><div><strong>Deterministic inference profile</strong><span>Publish exact model, quantization, kernels, sampling rules, tolerances and cross-hardware false-positive rates.</span></div></div>
-          <div class="evidence-item"><div class="check">3</div><div><strong>Adversarial economic simulation</strong><span>Calibrate audit rates, escrow, collateral, bounties and reputation against model substitution, selective cheating, collusion and rented-Sprint attacks.</span></div></div>
-          <div class="evidence-item"><div class="check">4</div><div><strong>Cost and utilization ledger</strong><span>Report useful GPU-hours, Sprint overhead, audit overhead, idle time, network transfer, failure rates and effective customer price without assuming token appreciation.</span></div></div>
-          <div class="evidence-item"><div class="check">5</div><div><strong>Training prototype</strong><span>Run a multi-Host DiLoCo experiment with malicious participants, state commitments, validator honeypots and measured convergence and bandwidth.</span></div></div>
-          <div class="evidence-item"><div class="check">6</div><div><strong>Control-plane threat model</strong><span>Specify model admission, upgrades, gateways, key management, privacy, sanctions, governance capture and recovery from a stalled randomness round.</span></div></div>
+          <div class="evidence-item"><div class="check">1</div><div><strong>벤치마크 상관 연구</strong><span>스프린트 가중치를 H100, A100, 소비자용 GPU, 혼합 소프트웨어 스택에서의 실제 초당 토큰 수, 훈련 처리량, 긴 컨텍스트 지연 시간, 에너지와 비교합니다.</span></div></div>
+          <div class="evidence-item"><div class="check">2</div><div><strong>결정론적 추론 프로파일</strong><span>정확한 모델, 양자화, 커널, 샘플링 규칙, 허용 오차, 하드웨어 간 오탐률을 공개합니다.</span></div></div>
+          <div class="evidence-item"><div class="check">3</div><div><strong>적대적 경제 시뮬레이션</strong><span>감사 비율, 에스크로, 담보, 포상금, 평판을 모델 바꿔치기, 선별적 부정, 담합, 임대 스프린트 공격에 맞춰 조정합니다.</span></div></div>
+          <div class="evidence-item"><div class="check">4</div><div><strong>비용 및 가동률 장부</strong><span>유용한 GPU 시간, 스프린트 오버헤드, 감사 오버헤드, 유휴 시간, 네트워크 전송, 실패율, 토큰 가격 상승을 가정하지 않은 실효 고객 가격을 보고합니다.</span></div></div>
+          <div class="evidence-item"><div class="check">5</div><div><strong>훈련 프로토타입</strong><span>악의적 참여자, 상태 약속, 검증자 허니팟이 있는 다중 Host DiLoCo 실험을 돌리고 수렴과 대역폭을 측정합니다.</span></div></div>
+          <div class="evidence-item"><div class="check">6</div><div><strong>제어 계층 위협 모델</strong><span>모델 승인, 업그레이드, 게이트웨이, 키 관리, 프라이버시, 제재, 거버넌스 장악, 멈춘 무작위성 라운드에서의 복구를 명시합니다.</span></div></div>
         </div>
       </div>
     </section>
@@ -2435,42 +2435,42 @@
     <section class="section" id="glossary">
       <div class="shell">
         <div class="section-header reveal">
-          <div><span class="section-index">용어 안내</span><h2>Every blockchain and paper-specific term used in this tutorial.</h2></div>
+          <div><span class="section-index">용어 안내</span><h2>이 튜토리얼에서 쓰인 모든 블록체인 및 논문 고유 용어.</h2></div>
           <p class="section-intro">Definitions marked “Background” explain standard blockchain or AI vocabulary. Definitions marked “Paper-specific” describe how this white paper uses a term. The paper sometimes uses adjacent labels loosely; those cases are called out rather than silently normalized.</p>
         </div>
 
         <div class="glossary-toolbar reveal">
-          <input class="glossary-search" id="glossarySearch" type="search" placeholder="Search terms: nonce, quorum, on-chain, DiLoCo…" aria-label="Search terminology guide" />
-          <div class="glossary-count" id="glossaryCount">49 terms</div>
+          <input class="glossary-search" id="glossarySearch" type="search" placeholder="검색어: nonce, 정족수, 온체인, DiLoCo…" aria-label="용어 안내 검색" />
+          <div class="glossary-count" id="glossaryCount">49개 용어</div>
         </div>
 
         <div class="glossary-groups reveal" id="glossaryGroups">
           <details class="glossary-group" open>
-            <summary>Blockchain foundations</summary>
+            <summary>블록체인 기초</summary>
             <div class="glossary-grid">
-              <article class="glossary-card" id="term-blockchain" data-term-key="blockchain" data-aliases="chain distributed ledger"><span class="origin">Background</span><h3>Blockchain</h3><p class="definition">A replicated ledger whose accepted history is extended in blocks under shared consensus rules. Cryptographic links and signatures make unauthorized changes detectable.</p><p class="in-paper"><strong>In this paper:</strong> the coordination and settlement layer for compute weights, assignments, commitments, payments and votes. The GPUs perform most AI work off-chain.</p></article>
-              <article class="glossary-card" id="term-ledger" data-term-key="ledger" data-aliases="record history"><span class="origin">Background</span><h3>장부</h3><p class="definition">The ordered record of balances, events and state changes that network nodes agree to maintain.</p><p class="in-paper"><strong>In this paper:</strong> records compute evidence, duties, rewards and governance outcomes.</p></article>
-              <article class="glossary-card" id="term-block" data-term-key="block" data-aliases="blocks block hash"><span class="origin">Background</span><h3>블록</h3><p class="definition">A batch of new ledger entries plus metadata linking it to prior accepted history.</p><p class="in-paper"><strong>In this paper:</strong> Sprints and randomness are scheduled relative to block intervals, and weighted signatures decide whether a candidate block is accepted.</p></article>
-              <article class="glossary-card" id="term-consensus" data-term-key="consensus" data-aliases="consensus mechanism canonical"><span class="origin">Background</span><h3>합의</h3><p class="definition">The protocol process by which independent nodes agree on the accepted ledger history and reject conflicting alternatives.</p><p class="in-paper"><strong>Do not confuse with governance:</strong> consensus accepts current blocks; governance changes rules.</p></article>
-              <article class="glossary-card" id="term-governance" data-term-key="governance" data-aliases="protocol voting proposal"><span class="origin">Background + paper-specific</span><h3>거버넌스</h3><p class="definition">Voting on protocol parameters, upgrades or rules rather than deciding one current transaction or block.</p><p class="in-paper"><strong>In this paper:</strong> votes are weighted by recent Proof of Compute, with most weight activated only after GNK collateral is locked.</p></article>
-              <article class="glossary-card" id="term-voting-weight" data-term-key="voting-weight" data-aliases="vote weight weighted majority"><span class="origin">Background</span><h3>투표 가중치</h3><p class="definition">How much influence a participant’s signature carries. A weighted majority is measured by total weight, not by counting identities.</p><p class="in-paper"><strong>In this paper:</strong> validated Sprint hits determine the baseline weight.</p></article>
-              <article class="glossary-card" id="term-honest-majority" data-term-key="honest-majority" data-aliases="honest majority majority assumption"><span class="origin">Background</span><h3>Honest-majority assumption</h3><p class="definition">Security depends on protocol-following participants controlling more relevant voting weight than coordinated attackers.</p><p class="in-paper"><strong>Implication:</strong> more than 50% of compute-derived weight can confirm blocks and resolve disputed task results.</p></article>
-              <article class="glossary-card" id="term-sybil" data-term-key="sybil" data-aliases="sybil attack sybil resistance"><span class="origin">Background</span><h3>Sybil attack /ˈsɪbəl/</h3><p class="definition">One actor creates many apparent identities to gain influence in a system that naively counts participants.</p><p class="in-paper"><strong>Defense:</strong> weight is attached to demonstrated compute rather than one node or IP address per vote.</p></article>
+              <article class="glossary-card" id="term-blockchain" data-term-key="blockchain" data-aliases="chain distributed ledger"><span class="origin">배경</span><h3>블록체인</h3><p class="definition">공유된 합의 규칙에 따라 승인된 이력이 블록 단위로 늘어나는 복제 장부. 암호학적 연결과 서명 덕분에 무단 변경을 알아낼 수 있습니다.</p><p class="in-paper"><strong>이 논문에서:</strong> 연산 가중치, 배정, 약속값, 지급, 투표를 위한 조정 및 정산 계층. GPU는 대부분의 AI 작업을 오프체인에서 수행합니다.</p></article>
+              <article class="glossary-card" id="term-ledger" data-term-key="ledger" data-aliases="record history"><span class="origin">배경</span><h3>장부</h3><p class="definition">네트워크 노드들이 유지하기로 합의한 잔액, 사건, 상태 변화의 순서 있는 기록.</p><p class="in-paper"><strong>이 논문에서:</strong> 은 연산 증거, 의무, 보상, 거버넌스 결과를 기록합니다.</p></article>
+              <article class="glossary-card" id="term-block" data-term-key="block" data-aliases="blocks block hash"><span class="origin">배경</span><h3>블록</h3><p class="definition">새 장부 항목의 묶음과 이전 승인 이력에 연결하는 메타데이터.</p><p class="in-paper"><strong>이 논문에서:</strong> 스프린트와 무작위성은 블록 간격에 맞춰 예약되고, 가중 서명이 후보 블록의 승인 여부를 정합니다.</p></article>
+              <article class="glossary-card" id="term-consensus" data-term-key="consensus" data-aliases="consensus mechanism canonical"><span class="origin">배경</span><h3>합의</h3><p class="definition">The protocol process by which independent nodes agree on the accepted ledger history and reject conflicting alternatives.</p><p class="in-paper"><strong>Do not confuse with governance:</strong> consensus accepts current blocks; governance changes rules.</p></article>
+              <article class="glossary-card" id="term-governance" data-term-key="governance" data-aliases="protocol voting proposal"><span class="origin">Background + paper-specific</span><h3>거버넌스</h3><p class="definition">Voting on protocol parameters, upgrades or rules rather than deciding one current transaction or block.</p><p class="in-paper"><strong>이 논문에서:</strong> votes are weighted by recent Proof of Compute, with most weight activated only after GNK collateral is locked.</p></article>
+              <article class="glossary-card" id="term-voting-weight" data-term-key="voting-weight" data-aliases="vote weight weighted majority"><span class="origin">배경</span><h3>투표 가중치</h3><p class="definition">How much influence a participant’s signature carries. A weighted majority is measured by total weight, not by counting identities.</p><p class="in-paper"><strong>이 논문에서:</strong> validated Sprint hits determine the baseline weight.</p></article>
+              <article class="glossary-card" id="term-honest-majority" data-term-key="honest-majority" data-aliases="honest majority majority assumption"><span class="origin">배경</span><h3>Honest-majority assumption</h3><p class="definition">Security depends on protocol-following participants controlling more relevant voting weight than coordinated attackers.</p><p class="in-paper"><strong>시사점:</strong> more than 50% of compute-derived weight can confirm blocks and resolve disputed task results.</p></article>
+              <article class="glossary-card" id="term-sybil" data-term-key="sybil" data-aliases="sybil attack sybil resistance"><span class="origin">배경</span><h3>Sybil attack /ˈsɪbəl/</h3><p class="definition">One actor creates many apparent identities to gain influence in a system that naively counts participants.</p><p class="in-paper"><strong>Defense:</strong> weight is attached to demonstrated compute rather than one node or IP address per vote.</p></article>
             </div>
           </details>
 
           <details class="glossary-group">
             <summary>Proof mechanisms and the Sprint</summary>
             <div class="glossary-grid">
-              <article class="glossary-card" id="term-proof" data-term-key="proof" data-aliases="cryptographic proof evidence"><span class="origin">Background</span><h3>Proof</h3><p class="definition">Compact evidence that a protocol-defined claim is true and can be checked more cheaply than recreating all attempted work.</p><p class="in-paper"><strong>Scope:</strong> a valid Sprint nonce proves a specific successful computation, not future availability or honesty.</p></article>
-              <article class="glossary-card" id="term-proof-of-work" data-term-key="proof-of-work" data-aliases="pow proof of work proof-of-work"><span class="origin">Background</span><h3>작업증명 (PoW)</h3><p class="definition">A consensus family in which influence is based on demonstrated computational work. Creating a winner is expensive; verifying it is cheap.</p><p class="in-paper"><strong>Comparison:</strong> Bitcoin uses hash guessing continuously; Gonka proposes a periodic Transformer-shaped test.</p></article>
-              <article class="glossary-card" id="term-proof-of-stake" data-term-key="proof-of-stake" data-aliases="pos proof of stake proof-of-stake"><span class="origin">Background</span><h3>지분증명 (PoS)</h3><p class="definition">A consensus family in which participants lock cryptocurrency and receive validation influence according to protocol rules tied to that stake.</p><p class="in-paper"><strong>Paper’s criticism:</strong> rewards capital holders rather than directly funding AI compute.</p></article>
+              <article class="glossary-card" id="term-proof" data-term-key="proof" data-aliases="cryptographic proof evidence"><span class="origin">배경</span><h3>Proof</h3><p class="definition">Compact evidence that a protocol-defined claim is true and can be checked more cheaply than recreating all attempted work.</p><p class="in-paper"><strong>Scope:</strong> a valid Sprint nonce proves a specific successful computation, not future availability or honesty.</p></article>
+              <article class="glossary-card" id="term-proof-of-work" data-term-key="proof-of-work" data-aliases="pow proof of work proof-of-work"><span class="origin">배경</span><h3>작업증명 (PoW)</h3><p class="definition">A consensus family in which influence is based on demonstrated computational work. Creating a winner is expensive; verifying it is cheap.</p><p class="in-paper"><strong>Comparison:</strong> Bitcoin uses hash guessing continuously; Gonka proposes a periodic Transformer-shaped test.</p></article>
+              <article class="glossary-card" id="term-proof-of-stake" data-term-key="proof-of-stake" data-aliases="pos proof of stake proof-of-stake"><span class="origin">배경</span><h3>지분증명 (PoS)</h3><p class="definition">A consensus family in which participants lock cryptocurrency and receive validation influence according to protocol rules tied to that stake.</p><p class="in-paper"><strong>Paper’s criticism:</strong> rewards capital holders rather than directly funding AI compute.</p></article>
               <article class="glossary-card" id="term-proof-of-action" data-term-key="proof-of-action" data-aliases="proof of action poa action proof"><span class="origin">Correction</span><h3>Proof of Action</h3><p class="definition">Not a mechanism defined or used in this white paper, and not needed for this tutorial. Other projects may use the phrase with unrelated meanings.</p><p class="in-paper"><strong>Use instead:</strong> Proof of Work, Proof of Stake, Transformer-based Proof of Work, Sprint and Proof of Compute weight.</p></article>
               <article class="glossary-card" id="term-transformer-pow" data-term-key="transformer-pow" data-aliases="transformer-based proof of work transformer pow"><span class="origin">Paper-specific</span><h3>Transformer 기반 작업증명</h3><p class="definition">The paper’s AI-shaped computation test. Hosts repeatedly run a compact Transformer and submit trial numbers whose outputs meet a target condition.</p><p class="in-paper"><strong>Purpose:</strong> measure compute capacity in a form intended to correlate with LLM workloads.</p></article>
               <article class="glossary-card" id="term-sprint" data-term-key="sprint" data-aliases="sprints compute sprint"><span class="origin">Paper-specific</span><h3>스프린트</h3><p class="definition">The synchronized, time-bounded event in which all Hosts run the Transformer-based Proof-of-Work test. The paper gives about ten minutes as an illustrative duration.</p><p class="in-paper"><strong>Output:</strong> each Host’s valid-hit count determines its weight until the next Sprint.</p></article>
               <article class="glossary-card" id="term-proof-of-compute" data-term-key="proof-of-compute" data-aliases="poc proof of compute compute weight"><span class="origin">Paper-specific</span><h3>Proof of Compute (PoC) weight</h3><p class="definition">The numerical weight derived from validated computational evidence produced during the Sprint.</p><p class="in-paper"><strong>Used for:</strong> consensus, job allocation, validation duty, rewards and governance. It is the score produced by the proposed PoW mechanism, not a separate unrelated mechanism.</p></article>
               <article class="glossary-card" id="term-nonce" data-term-key="nonce" data-aliases="nonces trial number input seed"><span class="origin">Background + paper-specific</span><h3>Nonce</h3><p class="definition">An arbitrary number varied from attempt to attempt. It gives each computation trial a different input.</p><p class="in-paper"><strong>In the Sprint:</strong> nonce + Host identity seed + Sprint seed deterministically produce a Transformer input. Winning nonces are submitted as proofs.</p></article>
-              <article class="glossary-card" id="term-seed" data-term-key="seed" data-aliases="sprint seed node seed random seed"><span class="origin">Background</span><h3>시드</h3><p class="definition">A starting value used by a deterministic pseudorandom process. The same seed and algorithm reproduce the same result.</p><p class="in-paper"><strong>Sprint Seed:</strong> shared and unpredictable; <strong>Node Seed:</strong> tied to a Host’s public key.</p></article>
+              <article class="glossary-card" id="term-seed" data-term-key="seed" data-aliases="sprint seed node seed random seed"><span class="origin">배경</span><h3>시드</h3><p class="definition">A starting value used by a deterministic pseudorandom process. The same seed and algorithm reproduce the same result.</p><p class="in-paper"><strong>Sprint Seed:</strong> shared and unpredictable; <strong>Node Seed:</strong> tied to a Host’s public key.</p></article>
               <article class="glossary-card" id="term-difficulty" data-term-key="difficulty" data-aliases="distance threshold target vector appropriate vector"><span class="origin">Paper-specific</span><h3>Target, threshold and difficulty</h3><p class="definition">A trial wins when its final output vector is close enough to a common Target Vector. The distance threshold controls how rarely that happens.</p><p class="in-paper"><strong>Illustrative setting:</strong> approximately one winning vector per 900 attempts.</p></article>
               <article class="glossary-card" id="term-epoch" data-term-key="epoch" data-aliases="cycle epochs cycles"><span class="origin">Paper-specific usage</span><h3>에포크 / 주기</h3><p class="definition">A bounded operating period. This tutorial uses it for the interval from one Sprint to the next, during which the latest compute weight remains active.</p><p class="in-paper"><strong>Caution:</strong> the document uses “cycle” and “epoch” in overlapping contexts rather than giving one strict global definition.</p></article>
             </div>
@@ -2484,8 +2484,8 @@
               <article class="glossary-card" id="term-executor" data-term-key="executor" data-aliases="executors execution host"><span class="origin">Role</span><h3>Executor</h3><p class="definition">A Host while it performs an assigned inference or training task.</p><p class="in-paper"><strong>Economics:</strong> executor rewards can be shared with validators and forfeited after fraud.</p></article>
               <article class="glossary-card" id="term-validator" data-term-key="validator" data-aliases="validators verifier verification host"><span class="origin">Role</span><h3>Validator</h3><p class="definition">A Host assigned to check another participant’s proof or AI result.</p><p class="in-paper"><strong>Two contexts:</strong> checking Sprint proofs and spot-checking useful AI work. These are distinct tasks even when the same Hosts perform them.</p></article>
               <article class="glossary-card" id="term-randomized-verification" data-term-key="randomized-verification" data-aliases="spot check spot checks randomized task verification audit"><span class="origin">Paper-specific</span><h3>Randomized verification / spot check</h3><p class="definition">Only a subset of tasks is selected for checking, and executors should not know in advance which tasks will be selected.</p><p class="in-paper"><strong>Goal:</strong> make repeated cheating likely to be caught without replaying every expensive AI task.</p></article>
-              <article class="glossary-card" id="term-pseudorandom" data-term-key="pseudorandom" data-aliases="pseudo-random pseudorandom deterministic random"><span class="origin">Background</span><h3>Pseudorandom</h3><p class="definition">Generated deterministically from a seed but designed to appear unpredictable before the seed or required secret is known.</p><p class="in-paper"><strong>Auditability:</strong> a Host’s signature and task ID can determine whether it was assigned to validate a task, and others can later recompute that selection.</p></article>
-              <article class="glossary-card" id="term-escrow" data-term-key="escrow" data-aliases="pending rewards held rewards reserve"><span class="origin">Background</span><h3>Escrow</h3><p class="definition">Value that is earned or deposited but temporarily held until specified conditions are satisfied.</p><p class="in-paper"><strong>In this tutorial:</strong> cycle rewards remain pending until execution and validation duties clear. The paper describes reward accumulation rather than a formal third-party escrow contract.</p></article>
+              <article class="glossary-card" id="term-pseudorandom" data-term-key="pseudorandom" data-aliases="pseudo-random pseudorandom deterministic random"><span class="origin">배경</span><h3>Pseudorandom</h3><p class="definition">Generated deterministically from a seed but designed to appear unpredictable before the seed or required secret is known.</p><p class="in-paper"><strong>Auditability:</strong> a Host’s signature and task ID can determine whether it was assigned to validate a task, and others can later recompute that selection.</p></article>
+              <article class="glossary-card" id="term-escrow" data-term-key="escrow" data-aliases="pending rewards held rewards reserve"><span class="origin">배경</span><h3>Escrow</h3><p class="definition">Value that is earned or deposited but temporarily held until specified conditions are satisfied.</p><p class="in-paper"><strong>In this tutorial:</strong> cycle rewards remain pending until execution and validation duties clear. The paper describes reward accumulation rather than a formal third-party escrow contract.</p></article>
               <article class="glossary-card" id="term-slashing" data-term-key="slashing" data-aliases="slash slashed forfeiture penalty"><span class="origin">Background + caution</span><h3>Slashing / forfeiture</h3><p class="definition">A protocol-imposed economic loss for rule violations. In many PoS systems it can include locked stake.</p><p class="in-paper"><strong>What is actually specified here:</strong> loss of pending cycle rewards and reputation reset. Exact collateral/slashing mechanics are deferred to a separate Tokenomics document.</p></article>
               <article class="glossary-card" id="term-reputation" data-term-key="reputation" data-aliases="reputation score audit tax"><span class="origin">Paper-specific</span><h3>Reputation</h3><p class="definition">A history-based score that lowers validation frequency for Hosts that remain unflagged over time.</p><p class="in-paper"><strong>Economic effect:</strong> trusted incumbents keep more of their rewards because fewer tasks are checked and split with validators.</p></article>
               <article class="glossary-card" id="term-honeypot" data-term-key="honeypot" data-aliases="honeypots trap validator test"><span class="origin">Background + paper-specific</span><h3>Honeypot</h3><p class="definition">An intentionally flawed or controlled item inserted to test whether a checker is diligent.</p><p class="in-paper"><strong>Training validation:</strong> honeypot submissions are proposed to catch lazy or colluding validators.</p></article>
@@ -2495,11 +2495,11 @@
           <details class="glossary-group">
             <summary>Cryptography and data placement</summary>
             <div class="glossary-grid">
-              <article class="glossary-card" id="term-public-private-key" data-term-key="public-private-key" data-aliases="public key private key key pair signature"><span class="origin">Background</span><h3>Public key, private key and signature</h3><p class="definition">A private key is secret and creates digital signatures. A public key is shared and lets anyone verify those signatures, serving as a cryptographic identity.</p><p class="in-paper"><strong>In the Sprint:</strong> the Host’s public key helps generate its Node Seed; signatures also make validation assignments auditable.</p></article>
-              <article class="glossary-card" id="term-hash" data-term-key="hash" data-aliases="hashes fingerprint block hash"><span class="origin">Background</span><h3>Hash</h3><p class="definition">A fixed-size digital fingerprint of data. Small input changes produce a different fingerprint, and the original data is not practically reconstructed from the hash alone.</p><p class="in-paper"><strong>Uses:</strong> commitments to training state and the comparison to Bitcoin’s leading-zero work puzzle.</p></article>
-              <article class="glossary-card" id="term-hash-commitment" data-term-key="hash-commitment" data-aliases="hash commitment commitment commit"><span class="origin">Background</span><h3>Hash commitment</h3><p class="definition">Publish the hash of data now to bind yourself to that exact data, then reveal the full data later so others can check it against the hash.</p><p class="in-paper"><strong>Training:</strong> large weights and optimizer states stay off-chain; their hashes are recorded on-chain.</p></article>
-              <article class="glossary-card" id="term-on-chain" data-term-key="on-chain" data-aliases="on-chain on chain"><span class="origin">Background</span><h3>온체인</h3><p class="definition">Stored or executed as part of the blockchain’s replicated state and consensus process.</p><p class="in-paper"><strong>Examples:</strong> management records, commitments, validation outcomes and governance votes.</p></article>
-              <article class="glossary-card" id="term-off-chain" data-term-key="off-chain" data-aliases="off-chain off chain"><span class="origin">Background</span><h3>오프체인</h3><p class="definition">Handled outside the replicated blockchain state, usually because the payload or computation is too large or expensive to copy to every node.</p><p class="in-paper"><strong>Examples:</strong> model computation and underlying training artifacts disclosed on demand.</p></article>
+              <article class="glossary-card" id="term-public-private-key" data-term-key="public-private-key" data-aliases="public key private key key pair signature"><span class="origin">배경</span><h3>Public key, private key and signature</h3><p class="definition">A private key is secret and creates digital signatures. A public key is shared and lets anyone verify those signatures, serving as a cryptographic identity.</p><p class="in-paper"><strong>In the Sprint:</strong> the Host’s public key helps generate its Node Seed; signatures also make validation assignments auditable.</p></article>
+              <article class="glossary-card" id="term-hash" data-term-key="hash" data-aliases="hashes fingerprint block hash"><span class="origin">배경</span><h3>Hash</h3><p class="definition">A fixed-size digital fingerprint of data. Small input changes produce a different fingerprint, and the original data is not practically reconstructed from the hash alone.</p><p class="in-paper"><strong>Uses:</strong> commitments to training state and the comparison to Bitcoin’s leading-zero work puzzle.</p></article>
+              <article class="glossary-card" id="term-hash-commitment" data-term-key="hash-commitment" data-aliases="hash commitment commitment commit"><span class="origin">배경</span><h3>Hash commitment</h3><p class="definition">Publish the hash of data now to bind yourself to that exact data, then reveal the full data later so others can check it against the hash.</p><p class="in-paper"><strong>Training:</strong> large weights and optimizer states stay off-chain; their hashes are recorded on-chain.</p></article>
+              <article class="glossary-card" id="term-on-chain" data-term-key="on-chain" data-aliases="on-chain on chain"><span class="origin">배경</span><h3>온체인</h3><p class="definition">Stored or executed as part of the blockchain’s replicated state and consensus process.</p><p class="in-paper"><strong>Examples:</strong> management records, commitments, validation outcomes and governance votes.</p></article>
+              <article class="glossary-card" id="term-off-chain" data-term-key="off-chain" data-aliases="off-chain off chain"><span class="origin">배경</span><h3>오프체인</h3><p class="definition">Handled outside the replicated blockchain state, usually because the payload or computation is too large or expensive to copy to every node.</p><p class="in-paper"><strong>Examples:</strong> model computation and underlying training artifacts disclosed on demand.</p></article>
               <article class="glossary-card" id="term-commit-reveal" data-term-key="commit-reveal" data-aliases="commit-reveal commit reveal timed reveal"><span class="origin">Background + paper-specific</span><h3>Commit–reveal</h3><p class="definition">Participants first publish commitments to secret values, then reveal the values later. The commitment prevents changing an input after seeing others’ reveals.</p><p class="in-paper"><strong>Purpose:</strong> contribute to an unpredictable Sprint seed without letting the last participant freely choose after seeing everyone else.</p></article>
               <article class="glossary-card" id="term-threshold-cryptography" data-term-key="threshold-cryptography" data-aliases="threshold cryptography secret shares threshold scheme"><span class="origin">Background + paper-specific</span><h3>Threshold cryptography</h3><p class="definition">A cryptographic action or secret is split so that at least a required number of participants must cooperate; no one participant can complete it alone.</p><p class="in-paper"><strong>Purpose:</strong> jointly generate or reconstruct randomness for the next Sprint.</p></article>
             </div>
@@ -2509,7 +2509,7 @@
             <summary>Economics and governance</summary>
             <div class="glossary-grid">
               <article class="glossary-card" id="term-stake-collateral" data-term-key="stake-collateral" data-aliases="stake staking collateral locked coins"><span class="origin">Background + paper-specific</span><h3>Stake / collateral</h3><p class="definition">Cryptocurrency locked to gain rights, signal commitment or provide assets that can potentially be penalized.</p><p class="in-paper"><strong>Governance:</strong> 20% of compute-derived weight is active by default; GNK collateral unlocks the remaining 80%.</p></article>
-              <article class="glossary-card" id="term-quorum" data-term-key="quorum" data-aliases="participation threshold"><span class="origin">Background</span><h3>Quorum</h3><p class="definition">The minimum amount of eligible voting weight that must participate before a proposal’s result is valid.</p><p class="in-paper"><strong>Default:</strong> 33.4% of active PoC-weighted power.</p></article>
+              <article class="glossary-card" id="term-quorum" data-term-key="quorum" data-aliases="participation threshold"><span class="origin">배경</span><h3>정족수</h3><p class="definition">The minimum amount of eligible voting weight that must participate before a proposal’s result is valid.</p><p class="in-paper"><strong>Default:</strong> 33.4% of active PoC-weighted power.</p></article>
               <article class="glossary-card" id="term-majority-threshold" data-term-key="majority-threshold" data-aliases="majority threshold veto threshold no with veto"><span class="origin">Background + paper-specific</span><h3>Majority and veto thresholds</h3><p class="definition">A majority threshold is the support required to pass. A veto threshold is enough specially designated opposition to force rejection.</p><p class="in-paper"><strong>Defaults:</strong> more than 50% yes, and 33.4% NoWithVeto for forced rejection.</p></article>
               <article class="glossary-card" id="term-token-emission" data-term-key="token-emission" data-aliases="token emission emissions block subsidy minted coins"><span class="origin">Background + paper-specific</span><h3>Token emission / block subsidy</h3><p class="definition">New coins created by the protocol and distributed as rewards, separate from fees paid by customers.</p><p class="in-paper"><strong>Economic implication:</strong> early service can be subsidized through dilution; the hardware cost is shifted, not eliminated.</p></article>
               <article class="glossary-card" id="term-gas-eip1559" data-term-key="gas-eip1559" data-aliases="gas eip-1559 eip 1559 fee market"><span class="origin">Background + paper-specific</span><h3>Gas and EIP-1559</h3><p class="definition">Gas is a unit for metered blockchain execution. EIP-1559 is Ethereum’s fee design with a protocol-adjusted base fee and user-specified maximums.</p><p class="in-paper"><strong>Borrowed idea:</strong> developers state a maximum compute price; an exhausted task can consume spent coins without completing.</p></article>
@@ -2519,7 +2519,7 @@
           <details class="glossary-group">
             <summary>AI computation and distributed training</summary>
             <div class="glossary-grid">
-              <article class="glossary-card" id="term-inference" data-term-key="inference" data-aliases="inferencing model serving"><span class="origin">AI background</span><h3>Inference</h3><p class="definition">Running a trained model on new input to produce an output, such as the next tokens in a response.</p><p class="in-paper"><strong>Primary paid workload:</strong> developer requests are routed to Hosts running supported open models.</p></article>
+              <article class="glossary-card" id="term-inference" data-term-key="inference" data-aliases="inferencing model serving"><span class="origin">AI background</span><h3>추론</h3><p class="definition">Running a trained model on new input to produce an output, such as the next tokens in a response.</p><p class="in-paper"><strong>Primary paid workload:</strong> developer requests are routed to Hosts running supported open models.</p></article>
               <article class="glossary-card" id="term-training-finetuning" data-term-key="training-finetuning" data-aliases="training fine-tuning fine tuning optimizer"><span class="origin">AI background</span><h3>Training and fine-tuning</h3><p class="definition">Training adjusts model parameters from data. Fine-tuning continues training an existing model for a narrower task or domain.</p><p class="in-paper"><strong>Funding:</strong> 20% of inference revenue is proposed for future training.</p></article>
               <article class="glossary-card" id="term-forward-pass" data-term-key="forward-pass" data-aliases="forward pass transformer inference pass"><span class="origin">AI background</span><h3>Transformer forward pass</h3><p class="definition">One evaluation of a Transformer from input through its layers to output, without updating weights.</p><p class="in-paper"><strong>In the Sprint:</strong> each nonce requires a forward pass; faster hardware completes more attempts in the fixed time.</p></article>
               <article class="glossary-card" id="term-quantization-logits" data-term-key="quantization-logits" data-aliases="quantization logits"><span class="origin">AI background</span><h3>Quantization and logits</h3><p class="definition"><strong>Quantization</strong> uses lower-precision numeric formats to reduce memory and compute. <strong>Logits</strong> are the model’s raw scores before conversion into token probabilities.</p><p class="in-paper"><strong>Verification problem:</strong> hardware and numeric choices can create small differences even for honest execution.</p></article>
@@ -2737,7 +2737,7 @@
     ['governance', ['governance']],
     ['blockchain', ['blockchain']],
     ['voting-weight', ['voting weight', 'weighted majority']],
-    ['host', ['Hosts', 'Host']],
+    ['host', ['Host', 'Host']],
     ['node', ['nodes', 'node']],
     ['executor', ['executors', 'executor']],
     ['validator', ['validators', 'validator']],
@@ -2748,7 +2748,7 @@
     ['escrow', ['escrow']],
     ['slashing', ['slashing']],
     ['stake-collateral', ['collateral', 'staking', 'stake']],
-    ['quorum', ['Quorum', 'quorum']],
+    ['quorum', ['정족수', 'quorum']],
     ['public-private-key', ['public key', 'private key']],
     ['hash-commitment', ['hash commitments', 'hash commitment']],
     ['hash', ['hashes', 'hash']],
