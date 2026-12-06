@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mother OS: Operation Countdown</title>
+  <title>Mother OS: 작전 카운트다운</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -12,53 +12,53 @@
       <div class="topcell">
         <a class="back-link" href="../index.html">&lt;&lt; arcade index</a>
         <div class="brand mother-title">MOTHER OS v1.7.3</div>
-        <div class="micro">Build database / TD-core</div>
+        <div class="micro">빌드 데이터베이스 / TD 코어</div>
       </div>
       <div class="topcell center command-cell">
         <div class="command-row">
-          <button id="startWave" class="primary" type="button">Start Sector 7</button>
-          <button id="upgradeBtn" type="button">Upgrade</button>
-          <button id="targetBtn" type="button">Target</button>
-          <button id="sellBtn" type="button">Sell</button>
+          <button id="startWave" class="primary" type="button">섹터 7 시작</button>
+          <button id="upgradeBtn" type="button">업그레이드</button>
+          <button id="targetBtn" type="button">대상</button>
+          <button id="sellBtn" type="button">판매</button>
         </div>
         <div class="command-row utility-row">
-          <button id="mapBtn" type="button">Campaign Map</button>
+          <button id="mapBtn" type="button">캠페인 지도</button>
           <button id="pauseBtn" type="button">일시정지</button>
           <button id="speedBtn" type="button">속도 x1</button>
-          <button id="autoBtn" class="toggle" type="button" role="switch" aria-checked="false">Auto Off</button>
-          <button id="soundBtn" class="toggle on" type="button" role="switch" aria-checked="true">Sound On</button>
+          <button id="autoBtn" class="toggle" type="button" role="switch" aria-checked="false">자동 꺼짐</button>
+          <button id="soundBtn" class="toggle on" type="button" role="switch" aria-checked="true">소리 켜짐</button>
         </div>
       </div>
-      <div class="topcell resource-cell" aria-label="Resource feed">
+      <div class="topcell resource-cell" aria-label="자원 피드">
         <div class="resource-head">
-          <span id="resourceTitle" class="resource-title">Resource Feed</span>
+          <span id="resourceTitle" class="resource-title">자원 피드</span>
           <span id="clock" class="resource-clock">00:00:00</span>
         </div>
         <div class="resource-grid">
           <div class="resource-chip credits">
-            <span id="creditsLabel">Credits</span>
+            <span id="creditsLabel">크레딧</span>
             <strong id="creditsReadout">$000</strong>
           </div>
           <div class="resource-chip health">
-            <span id="livesLabel">Health</span>
+            <span id="livesLabel">체력</span>
             <strong id="livesReadout">00/25</strong>
           </div>
           <div class="resource-chip points">
-            <span id="scoreLabel">Points</span>
+            <span id="scoreLabel">포인트</span>
             <strong id="scoreReadout">000000</strong>
           </div>
         </div>
-        <div id="linkStatus" class="micro">SYS LINK: STABLE</div>
+        <div id="linkStatus" class="micro">시스템 링크: 안정</div>
       </div>
     </header>
 
     <main class="layout">
       <aside class="panel left-panel">
         <div class="panel-content">
-          <h2>Tower Designs</h2>
+          <h2>타워 설계</h2>
           <div id="towerList" class="tower-list"></div>
           <div class="module">
-            <div class="row"><span>Tower Capacity</span><strong id="capacityReadout">00 / 00</strong></div>
+            <div class="row"><span>타워 수용량</span><strong id="capacityReadout">00 / 00</strong></div>
             <div class="bar"><span id="capacityBar"></span></div>
           </div>
         </div>
@@ -66,17 +66,17 @@
 
       <section class="field-panel">
         <div class="canvas-shell">
-          <canvas id="field" width="1000" height="680" aria-label="Mother OS tower defense tactical map"></canvas>
+          <canvas id="field" width="1000" height="680" aria-label="Mother OS 타워 디펜스 전술 지도"></canvas>
           <div id="toast" class="toast"></div>
         </div>
       </section>
 
       <aside class="panel right-panel">
         <div class="panel-content">
-          <h2>Tactical Control</h2>
+          <h2>전술 제어</h2>
           <div id="sideTactics" class="tactics-list"></div>
           <div class="module">
-            <h3 id="inspectorTitle">Selected Node</h3>
+            <h3 id="inspectorTitle">선택된 노드</h3>
             <div id="inspectorBody" class="stat-grid"></div>
           </div>
         </div>
@@ -84,14 +84,14 @@
 
       <section class="status-strip">
         <div class="module">
-          <h3>System Status</h3>
-          <div class="row"><span>Protocol</span><strong id="phaseReadout">PLANNING</strong></div>
-          <div class="row"><span>Active Hostiles</span><strong id="activeReadout">00</strong></div>
-          <div class="row"><span>Threat Scan</span><strong id="threatReadout">LOW</strong></div>
+          <h3>시스템 상태</h3>
+          <div class="row"><span>프로토콜</span><strong id="phaseReadout">계획 중</strong></div>
+          <div class="row"><span>활성 적대 개체</span><strong id="activeReadout">00</strong></div>
+          <div class="row"><span>위협 스캔</span><strong id="threatReadout">낮음</strong></div>
         </div>
         <div class="module">
-          <h3>Wave Summary</h3>
-          <div class="row"><span>Current Zone</span><strong id="waveReadout">Sector 00</strong></div>
+          <h3>웨이브 요약</h3>
+          <div class="row"><span>현재 구역</span><strong id="waveReadout">섹터 00</strong></div>
           <div class="bar"><span id="waveBar"></span></div>
           <div id="logList" class="log-list"></div>
         </div>
@@ -102,11 +102,11 @@
   <div id="summaryModal" class="summary-modal" hidden>
     <div class="summary-dialog" role="dialog" aria-modal="true" aria-labelledby="summaryTitle">
       <div class="summary-frame">
-        <span class="micro">Facility Report</span>
-        <h2 id="summaryTitle">Facility Secured</h2>
+        <span class="micro">시설 보고서</span>
+        <h2 id="summaryTitle">시설 확보됨</h2>
         <p id="summarySubtitle" class="summary-subtitle"></p>
         <div id="summaryBody" class="summary-grid"></div>
-        <button id="summaryContinue" class="primary" type="button">Return to Campaign Map</button>
+        <button id="summaryContinue" class="primary" type="button">캠페인 지도로 돌아가기</button>
       </div>
     </div>
   </div>
