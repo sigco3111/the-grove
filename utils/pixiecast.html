@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -326,20 +326,20 @@ body.embed { background: transparent; min-height: 0; }
   <header class="masthead">
     <a class="back" href="./">&larr; utils</a>
     <div class="brand">
-      <h1>Pixiecast</h1>
+      <h1>픽시캐스트</h1>
     </div>
     <form class="finder" id="finder" role="search" autocomplete="off">
       <label class="sr-only" for="q">Find a place</label>
       <div class="field">
-        <input id="q" type="search" placeholder="Search a town, city, or village…" spellcheck="false" aria-autocomplete="list" aria-controls="suggest" aria-expanded="false">
-        <button type="button" id="locate" title="Use my location" aria-label="Use my location">
+        <input id="q" type="search" placeholder="동네, 도시, 마을 검색…" spellcheck="false" aria-autocomplete="list" aria-controls="suggest" aria-expanded="false">
+        <button type="button" id="locate" title="내 위치 사용" aria-label="내 위치 사용">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7.5"/></svg>
         </button>
       </div>
       <div class="status" id="status" aria-live="polite"></div>
       <ul id="suggest" class="suggest" role="listbox" hidden></ul>
     </form>
-    <div class="units" role="group" aria-label="Temperature units">
+    <div class="units" role="group" aria-label="온도 단위">
       <button type="button" data-unit="f" class="on" aria-pressed="true">&deg;F</button>
       <button type="button" data-unit="c" aria-pressed="false">&deg;C</button>
     </div>
@@ -351,26 +351,26 @@ body.embed { background: transparent; min-height: 0; }
       <div class="caption" id="caption"><span>PIXIECAST</span><span>GETTING DRESSED</span></div>
       <div class="pixies" id="pixies" role="radiogroup" aria-label="Choose a pixie"></div>
       <p class="pixie-blurb" id="pixieBlurb"></p>
-      <a class="embed-link" id="embedLink" href="./pixiecast.html" target="_top" rel="noopener">dressed by <b>Pixiecast</b></a>
+      <a class="embed-link" id="embedLink" href="./pixiecast.html" target="_top" rel="noopener">dressed by <b>픽시캐스트</b></a>
       <details class="share" id="share">
         <summary>Share &amp; embed</summary>
         <div class="share-body">
           <div class="share-row">
             <span class="share-label">Link</span>
-            <div class="share-field"><input id="shareUrl" readonly aria-label="Share link"><button type="button" id="copyUrl">Copy</button><button type="button" id="nativeShare" hidden>Share&hellip;</button></div>
+            <div class="share-field"><input id="shareUrl" readonly aria-label="링크 공유"><button type="button" id="copyUrl">Copy</button><button type="button" id="nativeShare" hidden>Share&hellip;</button></div>
           </div>
           <div class="share-row">
             <span class="share-label">Picture</span>
-            <div class="share-btns"><button type="button" id="dlPng">Download PNG</button><button type="button" id="copyPng">Copy image</button><span class="share-msg" id="pngMsg" aria-live="polite"></span></div>
+            <div class="share-btns"><button type="button" id="dlPng">PNG 내려받기</button><button type="button" id="copyPng">이미지 복사</button><span class="share-msg" id="pngMsg" aria-live="polite"></span></div>
           </div>
           <div class="share-row">
             <span class="share-label">Widget</span>
             <div class="share-opts">
-              <select id="embedSize" aria-label="Widget size"><option value="220">Badge &middot; 220px</option><option value="280" selected>Card &middot; 280px</option><option value="360">Large &middot; 360px</option></select>
+              <select id="embedSize" aria-label="위젯 크기"><option value="220">Badge &middot; 220px</option><option value="280" selected>Card &middot; 280px</option><option value="360">Large &middot; 360px</option></select>
               <label class="check"><input type="checkbox" id="embedVisitor"> dress for the visitor&rsquo;s weather instead</label>
             </div>
             <textarea id="embedCode" readonly rows="4" aria-label="Embed code" spellcheck="false"></textarea>
-            <div class="share-btns"><button type="button" id="copyEmbed">Copy embed code</button><span class="share-msg" id="embedMsg" aria-live="polite"></span></div>
+            <div class="share-btns"><button type="button" id="copyEmbed">임베드 코드 복사</button><span class="share-msg" id="embedMsg" aria-live="polite"></span></div>
             <div class="embed-preview" id="embedPreview"></div>
           </div>
         </div>
@@ -1779,11 +1779,11 @@ function setUnit(u) {
 // ============================================================
 const DEMOS = {
   heat: { label: 'Heatwave', town: 'Scorchmere', temp: 36, feels: 39, code: 0, cloud: 4, wind: 8, hum: 42, uv: 10, hour: 14, drift: -1.2 },
-  golden: { label: 'Golden hour', town: 'Amberly', temp: 24, feels: 24, code: 2, cloud: 30, wind: 9, hum: 52, uv: 2, hour: 19, ss: '19:40', drift: -1.5 },
+  golden: { label: '황금 시간', town: 'Amberly', temp: 24, feels: 24, code: 2, cloud: 30, wind: 9, hum: 52, uv: 2, hour: 19, ss: '19:40', drift: -1.5 },
   drizzle: { label: 'Drizzle', town: 'Mizzleford', temp: 15, feels: 14, code: 51, cloud: 96, wind: 10, hum: 92, uv: 1, hour: 9, prob: 70, precip: .3 },
   rain: { label: 'Rain', town: 'Puddleton', temp: 12, feels: 10, code: 63, cloud: 98, wind: 14, hum: 90, uv: 1, hour: 11, prob: 90, precip: 2.6, drift: -.5 },
   storm: { label: 'Thunderstorm', town: 'Thunderby', temp: 24, feels: 26, code: 95, cloud: 100, wind: 22, hum: 88, uv: 1, hour: 17, prob: 95, precip: 6 },
-  gale: { label: 'Gale', town: 'Gustwick', temp: 11, feels: 6, code: 61, cloud: 90, wind: 52, gust: 80, hum: 80, uv: 0, hour: 16, prob: 70, precip: 1 },
+  gale: { label: '돌풍', town: 'Gustwick', temp: 11, feels: 6, code: 61, cloud: 90, wind: 52, gust: 80, hum: 80, uv: 0, hour: 16, prob: 70, precip: 1 },
   fog: { label: 'Fog', town: 'Murkhaven', temp: 8, feels: 7, code: 45, cloud: 100, wind: 4, hum: 98, uv: 0, hour: 7, sr: '06:50' },
   snow: { label: 'Snow day', town: 'Flakebury', temp: -3, feels: -6, code: 73, cloud: 100, wind: 10, hum: 85, uv: 0, hour: 15, prob: 80, precip: 1.2 },
   night: { label: 'Cold clear night', town: 'Starling Hollow', temp: -1, feels: -4, code: 0, cloud: 5, wind: 6, hum: 60, uv: 0, hour: 23 },
@@ -1888,7 +1888,7 @@ function updateShare() {
   }
 }
 async function copyText(text, btn) {
-  try { await navigator.clipboard.writeText(text); flash(btn, 'Copied'); }
+  try { await navigator.clipboard.writeText(text); flash(btn, '복사됨'); }
   catch (err) { flash(btn, 'Select and copy'); }
 }
 function flash(btn, label) { const old = btn.textContent; btn.textContent = label; btn.classList.add('done'); setTimeout(() => { btn.textContent = old; btn.classList.remove('done'); }, 1600); }
@@ -1936,7 +1936,7 @@ q.addEventListener('input', () => {
   clearTimeout(debounce);
   const v = q.value.trim();
   if (v.length < 2) { hideSuggest(); return; }
-  debounce = setTimeout(async () => { try { showSuggest(await geocode(v)); } catch (e) { status.textContent = 'Search is unavailable right now.'; } }, 220);
+  debounce = setTimeout(async () => { try { showSuggest(await geocode(v)); } catch (e) { status.textContent = '지금은 검색할 수 없습니다.'; } }, 220);
 });
 q.addEventListener('keydown', e => {
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -1951,26 +1951,26 @@ $('#finder').addEventListener('submit', async e => {
   if (!sug.hidden && results.length) return choose(results[sel < 0 ? 0 : sel]);
   const v = q.value.trim(); if (v.length < 2) return;
   status.textContent = 'Searching…';
-  try { const r = await geocode(v); if (r.length) choose(r[0]); else status.textContent = 'No place by that name. Try a bigger town nearby.'; }
-  catch (err) { status.textContent = 'Search is unavailable right now.'; }
+  try { const r = await geocode(v); if (r.length) choose(r[0]); else status.textContent = '그 이름의 장소가 없습니다. 근처의 더 큰 동네로 시도해 보세요.'; }
+  catch (err) { status.textContent = '지금은 검색할 수 없습니다.'; }
 });
 sug.addEventListener('mousedown', e => { const li = e.target.closest('li'); if (li) { e.preventDefault(); choose(results[+li.dataset.i]); } });
 document.addEventListener('click', e => { if (!e.target.closest('.finder')) hideSuggest(); });
 
 function locate(auto) {
   if (!navigator.geolocation) { status.textContent = 'This browser has no location service; search instead.'; return; }
-  const btn = $('#locate'); btn.classList.add('busy'); status.textContent = 'Asking where you are…';
+  const btn = $('#locate'); btn.classList.add('busy'); status.textContent = '어디 계신지 묻는 중…';
   navigator.geolocation.getCurrentPosition(async pos => {
     btn.classList.remove('busy'); status.textContent = '';
     document.querySelectorAll('#dressup button').forEach(b => b.classList.remove('on'));
     const { latitude: lat, longitude: lon } = pos.coords;
     inflight++;
-    renderLoading({ title: 'Found you. Naming the place…', body: 'One moment. ' + PX.name + ' is getting dressed.' });
+    renderLoading({ title: '찾았어요. 장소 이름을 확인하는 중…', body: 'One moment. ' + PX.name + ' is getting dressed.' });
     load(await reverse(lat, lon));
   }, err => {
     btn.classList.remove('busy');
     status.textContent = err.code === 1 ? 'Location was declined; search for a place instead.' : 'Could not get a location; search for a place instead.';
-    if (auto && !state.data) renderLoading({ title: 'Where are you?', body: 'Search for a town above, or allow location access, and ' + PX.name + ' will get dressed for it.', actions: '<button class="btn" id="tryloc">Use my location</button><button class="btn ghost" id="tryrain">Or just try the rain</button>' });
+    if (auto && !state.data) renderLoading({ title: '어디 계세요?', body: 'Search for a town above, or allow location access, and ' + PX.name + ' will get dressed for it.', actions: '<button class="btn" id="tryloc">Use my location</button><button class="btn ghost" id="tryrain">Or just try the rain</button>' });
     const t = $('#tryloc'); if (t) t.onclick = () => locate(false);
     const r = $('#tryrain'); if (r) r.onclick = () => runDemo('rain');
   }, { timeout: 12000, maximumAge: 600000 });
@@ -2004,7 +2004,7 @@ $('#copyPng').addEventListener('click', async e => {
   try {
     if (!navigator.clipboard || !window.ClipboardItem) throw new Error('This browser cannot copy images; download instead.');
     await navigator.clipboard.write([new ClipboardItem({ 'image/png': snapshotPNG() })]);
-    msg.textContent = ''; flash(e.currentTarget, 'Copied');
+    msg.textContent = ''; flash(e.currentTarget, '복사됨');
   } catch (err) { msg.textContent = err.name === 'NotAllowedError' ? 'Clipboard blocked here; download instead.' : err.message; }
 });
 window.__pixiecast = { conditions, dress, note, upcoming, synth, DEMOS, PIXIES, portrait, setPixie, runDemo, load, snapshotPNG, embedSnippet, shareURL, state };
@@ -2030,7 +2030,7 @@ window.__pixiecast = { conditions, dress, note, upcoming, synth, DEMOS, PIXIES, 
     return load(known || { name: name.split(',')[0] || lat.toFixed(2) + ', ' + lon.toFixed(2), admin: name.split(',').slice(1).join(',').trim(), country: '', cc: '', short: name || null, lat, lon });
   }
   if (state.place) return load(state.place);
-  renderLoading({ title: 'Finding you…', body: (PIXIES[state.pixie] || PIXIES.wisp).name + ' needs to know where you are before choosing socks.' });
+  renderLoading({ title: '찾는 중…', body: (PIXIES[state.pixie] || PIXIES.wisp).name + ' needs to know where you are before choosing socks.' });
   locate(true);
 })();
 })();
