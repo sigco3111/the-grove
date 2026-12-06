@@ -609,7 +609,7 @@
     gridLines: false,
 
     // Brush
-    tool: '그리기',
+    tool: 'paint',
     brush: 2,
     stamp: 'glider',
 
@@ -1050,7 +1050,7 @@
         if (!inBounds(x, y)) continue;
 
         const i = idx(x, y);
-        if (kind === '그리기') grid[i] = 1;
+        if (kind === 'paint') grid[i] = 1;
         else if (kind === 'erase') grid[i] = 0;
         else if (kind === 'toggle') grid[i] = grid[i] ? 0 : 1;
       }
