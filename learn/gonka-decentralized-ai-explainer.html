@@ -1878,7 +1878,7 @@
           </article>
         </div>
 
-        <div class="statement reveal"><strong>결정적인 가정:</strong> a short benchmark can produce a trustworthy snapshot of each Host’s continuing, AI-relevant capacity. If the snapshot can be rented, gamed or decoupled from later service, the system’s security and workload allocation both weaken.</div>
+        <div class="statement reveal"><strong>결정적인 가정:</strong> 짧은 벤치마크로도 각 Host의 지속적인 AI 관련 역량에 대한 믿을 만한 스냅샷을 만들 수 있습니다. 스냅샷을 빌리거나 조작하거나 이후의 서비스와 분리할 수 있다면 시스템의 보안과 작업 배분이 모두 약해집니다.</div>
       </div>
     </section>
 
@@ -1886,10 +1886,10 @@
       <div class="shell">
         <div class="section-header reveal">
           <div>
-            <span class="section-index">02 / System map</span>
-            <h2>One measurement drives four powers.</h2>
+            <span class="section-index">02 / 시스템 지도</span>
+            <h2>하나의 측정이 네 가지 권한을 움직입니다.</h2>
           </div>
-          <p class="section-intro">A <strong>block</strong> is a batch of new ledger records, and <strong>governance</strong> is voting on changes to protocol rules. The Sprint score is not used only to approve blocks: the proposal reuses the same Proof of Compute weight for governance influence, task share, validation duty and compensation. Any benchmark bias therefore propagates through the whole network. <span class="page-ref">pp. 5–7</span></p>
+          <p class="section-intro">A <strong>블록</strong> 은 새 장부 기록의 묶음이고, <strong>거버넌스</strong> 는 프로토콜 규칙 변경에 대한 투표입니다. 스프린트 점수는 블록 승인에만 쓰이지 않습니다. 제안은 같은 Proof of Compute 가중치를 거버넌스 영향력, 작업 몫, 검증 의무, 보상에도 재사용합니다. 따라서 벤치마크에 편향이 있으면 네트워크 전체로 퍼집니다. <span class="page-ref">5~7쪽</span></p>
         </div>
 
         <div class="architecture reveal">
@@ -1963,23 +1963,23 @@
           <div class="architecture-notes">
             <div class="decision-card">
               <span class="tag mechanism">합의</span>
-              <strong>Weight says whose signature counts.</strong>
-              <p>Hosts representing more than half of active compute weight can confirm blocks and disputed results, under the paper’s honest-majority assumption.</p>
+              <strong>가중치는 누구의 서명이 인정되는지 정합니다.</strong>
+              <p>활성 연산 가중치의 절반 넘게 대표하는 Host는 논문의 정직한 다수 가정 아래 블록과 분쟁 결과를 확정할 수 있습니다.</p>
             </div>
             <div class="decision-card">
-              <span class="tag mechanism">Allocation</span>
-              <strong>Weight says how much work a Host should receive.</strong>
-              <p>The scheduler attempts to keep utilization and reward share proportional to demonstrated capacity.</p>
+              <span class="tag mechanism">배분</span>
+              <strong>가중치는 Host가 받을 작업량을 정합니다.</strong>
+              <p>스케줄러는 가동률과 보상 몫을 입증된 역량에 비례하게 유지하려 합니다.</p>
             </div>
             <div class="decision-card">
-              <span class="tag mechanism">Obligation</span>
-              <strong>Weight also creates a duty.</strong>
-              <p>A Host must execute its proportional workload and perform its proportional validation share. Missing either can reduce or erase rewards.</p>
+              <span class="tag mechanism">의무</span>
+              <strong>가중치는 의무도 만듭니다.</strong>
+              <p>Host는 자기 몫의 작업을 실행하고 자기 몫의 검증도 수행해야 합니다. 둘 중 하나라도 빠지면 보상이 줄거나 사라질 수 있습니다.</p>
             </div>
             <div class="decision-card">
-              <span class="tag implication">Consequence</span>
-              <strong>Benchmark quality becomes constitutional.</strong>
-              <p>If Sprint performance does not track production performance, the wrong Hosts gain control, jobs and revenue at the same time.</p>
+              <span class="tag implication">결과</span>
+              <strong>벤치마크의 품질이 곧 헌법이 됩니다.</strong>
+              <p>스프린트 성능이 실제 운영 성능을 따르지 않으면 엉뚱한 Host가 통제권, 작업, 수익을 동시에 얻습니다.</p>
             </div>
           </div>
         </div>
@@ -1990,60 +1990,60 @@
       <div class="shell">
         <div class="section-header reveal">
           <div>
-            <span class="section-index">03 / Sprint</span>
-            <h2>A transformer forward pass becomes a lottery ticket.</h2>
+            <span class="section-index">03 / 스프린트</span>
+            <h2>트랜스포머 순전파가 복권이 됩니다.</h2>
           </div>
-          <p class="section-intro">During the Sprint, every <strong>Host</strong> (hardware provider) rebuilds the same compact Transformer from a shared random <strong>seed</strong>, a starting value that deterministically creates the same model and target. The Host then varies a <strong>nonce</strong>, an arbitrary trial number, to generate input after input. A trial counts as a proof only when its final vector lands close enough to the target. Faster hardware can try more nonces before time expires, so valid-hit count estimates throughput. <span class="page-ref">pp. 17–20</span></p>
+          <p class="section-intro">스프린트 동안 모든 <strong>Host</strong> (하드웨어 제공자)는 공유된 무작위 <strong>시드</strong>, a starting value that deterministically creates the same model and target. The Host then varies a <strong>nonce</strong>, an arbitrary trial number, to generate input after input. A trial counts as a proof only when its final vector lands close enough to the target. Faster hardware can try more nonces before time expires, so valid-hit count estimates throughput. <span class="page-ref">17~20쪽</span></p>
         </div>
 
         <div class="lab reveal">
           <article class="card lab-panel">
-            <span class="tag mechanism">Mechanism</span>
+            <span class="tag mechanism">메커니즘</span>
             <div class="steps">
-              <div class="step"><div><strong>Generate a shared Sprint seed.</strong><span>The seed must be unknown before the starting gun and identical for every Host. It initializes the model and target.</span></div></div>
-              <div class="step"><div><strong>Bind each Host to its public key.</strong><span>A public key is the Host’s verifiable network identity. A Host-specific Node Seed ties winning nonces to that identity so another Host cannot copy and claim them.</span></div></div>
-              <div class="step"><div><strong>Turn each nonce into an input sequence.</strong><span>Nonce + Node Seed + Sprint Seed deterministically create the Transformer input.</span></div></div>
-              <div class="step"><div><strong>Run the Transformer.</strong><span>The paper specifies 64 layers, 128 heads, embedding width 512, feed-forward width 8192, vocabulary 8192 and sequence length 4.</span></div></div>
-              <div class="step"><div><strong>Scramble and measure the last vector.</strong><span>A nonce-dependent coordinate permutation is applied, then Euclidean /juːˈklɪdiən/ distance to the target is computed.</span></div></div>
-              <div class="step"><div><strong>Reveal only winning nonces.</strong><span>The threshold is tuned so one attempt wins about once in 900 tries. A validator, meaning another Host assigned to check the claim, reruns those winners and counts valid proofs.</span></div></div>
+              <div class="step"><div><strong>공유 스프린트 시드를 만듭니다.</strong><span>시드는 출발 신호 전에는 알려지지 않아야 하고 모든 Host에게 같아야 합니다. 모델과 목표를 초기화합니다.</span></div></div>
+              <div class="step"><div><strong>각 Host를 공개키에 묶습니다.</strong><span>공개키는 Host의 검증 가능한 네트워크 신원입니다. Host별 노드 시드가 당첨 nonce를 그 신원에 묶어 다른 Host가 베껴 주장할 수 없게 합니다.</span></div></div>
+              <div class="step"><div><strong>nonce를 입력 시퀀스로 바꿉니다.</strong><span>nonce + 노드 시드 + 스프린트 시드가 결정론적으로 트랜스포머 입력을 만듭니다.</span></div></div>
+              <div class="step"><div><strong>트랜스포머를 실행합니다.</strong><span>논문은 64개 층, 128개 헤드, 임베딩 너비 512, 피드포워드 너비 8192, 어휘 8192, 시퀀스 길이 4를 지정합니다.</span></div></div>
+              <div class="step"><div><strong>마지막 벡터를 섞고 측정합니다.</strong><span>nonce에 따른 좌표 순열을 적용한 뒤 목표까지의 유클리드 /juːˈklɪdiən/ 거리를 계산합니다.</span></div></div>
+              <div class="step"><div><strong>당첨 nonce만 공개합니다.</strong><span>임계값은 한 번 시도가 약 900번에 한 번 당첨되도록 조정됩니다. 검증자, 즉 주장을 확인하도록 배정된 다른 Host가 그 당첨분을 다시 실행해 유효한 증명을 셉니다.</span></div></div>
             </div>
 
-            <div class="formula" aria-label="Euclidean distance and hit condition">
+            <div class="formula" aria-label="유클리드 거리와 적중 조건">
               <span class="cyan">d(x,t)</span> = √ Σ<sub>i=1</sub><sup>512</sup> (x<sub>i</sub> − t<sub>i</sub>)²<br>
-              <span class="muted">valid proof when</span> <span class="amber">d(x,t) &lt; τ</span>, <span class="muted">with</span> P(hit) ≈ 1/900
+              <span class="muted">유효한 증명 조건</span> <span class="amber">d(x,t) &lt; τ</span>, <span class="muted">단,</span> P(적중) ≈ 1/900
             </div>
 
             <div class="insight-grid">
-              <div class="insight"><strong>Why it measures speed</strong><p>Each ticket costs a real forward pass. Faster transformer hardware prints more tickets before time expires.</p></div>
-              <div class="insight amber"><strong>Why validation is cheaper</strong><p>The Host does every attempt. A validator only reruns the small set of claimed winners, roughly one pass per 900 attempts.</p></div>
-              <div class="insight red"><strong>What it does not prove</strong><p>It does not prove the Host will keep the hardware online, serve long contexts well or behave honestly after Sprint.</p></div>
+              <div class="insight"><strong>속도를 측정하는 이유</strong><p>티켓 한 장마다 실제 순전파가 한 번 듭니다. 트랜스포머 하드웨어가 빠를수록 시간이 끝나기 전에 더 많은 티켓을 찍습니다.</p></div>
+              <div class="insight amber"><strong>검증이 더 싼 이유</strong><p>Host는 모든 시도를 합니다. 검증자는 주장된 소수의 당첨분만 다시 실행하며, 대략 900번 시도에 한 번의 순전파입니다.</p></div>
+              <div class="insight red"><strong>증명하지 못하는 것</strong><p>Host가 하드웨어를 계속 켜 둘지, 긴 컨텍스트를 잘 서비스할지, 스프린트 이후에도 정직하게 행동할지는 증명하지 못합니다.</p></div>
             </div>
           </article>
 
-          <aside class="sim-card" aria-label="Interactive Sprint statistics">
+          <aside class="sim-card" aria-label="인터랙티브 스프린트 통계">
             <div class="sim-head">
               <div>
-                <span class="section-index" style="margin-bottom:6px">Interactive model</span>
-                <h3>Sprint estimator</h3>
+                <span class="section-index" style="margin-bottom:6px">인터랙티브 모델</span>
+                <h3>스프린트 추정기</h3>
               </div>
               <span class="sim-badge">p = 1/900</span>
             </div>
-            <p style="color:var(--muted);font-size:.9rem">Set the number of forward passes completed during one Sprint. The proof count is random, even when throughput is fixed.</p>
+            <p style="color:var(--muted);font-size:.9rem">한 스프린트 동안 완료한 순전파 횟수를 설정하세요. 처리량이 고정이어도 증명 수는 무작위입니다.</p>
             <div class="control">
-              <label class="control-label" for="attemptSlider"><span>Forward passes in Sprint</span><output id="attemptOutput">900,000</output></label>
+              <label class="control-label" for="attemptSlider"><span>스프린트의 순전파 횟수</span><output id="attemptOutput">900,000</output></label>
               <input id="attemptSlider" type="range" min="50000" max="20000000" step="50000" value="900000" />
             </div>
             <div class="sim-metrics">
-              <div class="metric"><b id="expectedHits">1,000</b><span>Expected valid proofs</span></div>
-              <div class="metric"><b id="hitSd">31.6</b><span>One-standard-deviation noise</span></div>
-              <div class="metric"><b id="relativeNoise">±6.2%</b><span>Approximate 95% relative band</span></div>
-              <div class="metric"><b>0.111%</b><span>Forward passes replayed per full proof validation</span></div>
+              <div class="metric"><b id="expectedHits">1,000</b><span>예상 유효 증명 수</span></div>
+              <div class="metric"><b id="hitSd">31.6</b><span>표준편차 1 노이즈</span></div>
+              <div class="metric"><b id="relativeNoise">±6.2%</b><span>대략적인 95% 상대 구간</span></div>
+              <div class="metric"><b>0.111%</b><span>증명 1건 전체 검증당 재실행하는 순전파 횟수</span></div>
             </div>
             <div class="chart-wrap">
-              <span class="chart-label">Relative measurement noise vs attempts</span>
+              <span class="chart-label">시도 횟수에 따른 상대 측정 노이즈</span>
               <canvas id="sprintChart" width="760" height="440"></canvas>
             </div>
-            <p style="margin:14px 0 0;color:var(--faint);font-size:.78rem">Model: <em>K ~ Binomial(n, 1/900)</em> is shorthand for “K is the number of wins among n yes/no trials, each with a 1-in-900 chance.” The chart assumes attempts are independent and winners replay exactly. Those assumptions need protocol-level enforcement.</p>
+            <p style="margin:14px 0 0;color:var(--faint);font-size:.78rem">모델: <em>K ~ Binomial(n, 1/900)</em> 는 "K는 n번의 예/아니오 시행에서 당첨된 횟수이며, 각 시행의 당첨 확률은 900분의 1"이라는 줄임 표기입니다. 차트는 시도가 서로 독립이고 당첨분이 정확히 재현된다고 가정합니다. 이 가정은 프로토콜 수준에서 강제되어야 합니다.</p>
           </aside>
         </div>
       </div>
@@ -2053,34 +2053,34 @@
       <div class="shell">
         <div class="section-header reveal">
           <div>
-            <span class="section-index">04 / What the math implies</span>
-            <h2>Shorter Sprints save energy, but make voting weights noisier.</h2>
+            <span class="section-index">04 / 수학이 뜻하는 것</span>
+            <h2>짧은 스프린트는 에너지를 아끼지만 투표 가중치를 더 불안정하게 만듭니다.</h2>
           </div>
-          <p class="section-intro">A <strong>binomial count</strong> is simply the number of wins in repeated yes/no trials with the same win chance. If a Host completes <em>n</em> attempts and each wins with probability <em>p</em>, the long-run average is <em>np</em>을 향해 내려갑니다. <strong>standard deviation</strong>, roughly √<em>np(1−p)</em>, is the typical random distance from that average. Dividing that deviation by the average gives relative measurement noise, which falls only as 1/√hits. The design must collect enough hits to rank Hosts reliably without making validation expensive. The paper states the threshold but does not calibrate this tradeoff.</p>
+          <p class="section-intro">A <strong>이항 분포 횟수</strong> 는 같은 당첨 확률로 반복한 예/아니오 시행에서의 당첨 횟수일 뿐입니다. Host가 완료한 시도가 <em>n</em> 번이고 각 시도의 당첨 확률이 <em>p</em>, the long-run average is <em>np</em>을 향해 내려갑니다. <strong>표준편차</strong>, roughly √<em>np(1−p)</em>, is the typical random distance from that average. Dividing that deviation by the average gives relative measurement noise, which falls only as 1/√hits. The design must collect enough hits to rank Hosts reliably without making validation expensive. The paper states the threshold but does not calibrate this tradeoff.</p>
         </div>
 
         <div class="grid-3 reveal">
           <article class="card">
-            <span class="tag implication">At 90,000 attempts</span>
+            <span class="tag implication">시도 90,000회일 때</span>
             <div class="card-number">100</div>
-            <h3>Expected hits</h3>
-            <p>One-standard-deviation relative noise is about 10%. A 95% band is roughly ±19.6%. Two similarly sized Hosts can swap rank by chance.</p>
+            <h3>예상 적중 수</h3>
+            <p>표준편차 1 기준 상대 노이즈는 약 10%입니다. 95% 구간은 대략 ±19.6%입니다. 규모가 비슷한 두 Host가 우연히 순위를 바꿀 수 있습니다.</p>
           </article>
           <article class="card">
-            <span class="tag implication">At 900,000 attempts</span>
+            <span class="tag implication">시도 900,000회일 때</span>
             <div class="card-number">1k</div>
-            <h3>Expected hits</h3>
-            <p>One-standard-deviation relative noise falls to 3.2%. The approximate 95% band is ±6.2%. Better, but still material for close competitors.</p>
+            <h3>예상 적중 수</h3>
+            <p>표준편차 1 기준 상대 노이즈는 3.2%로 떨어집니다. 근사 95% 구간은 ±6.2%입니다. 나아졌지만 박빙의 경쟁자에게는 여전히 의미가 큽니다.</p>
           </article>
           <article class="card">
-            <span class="tag implication">At 9,000,000 attempts</span>
+            <span class="tag implication">시도 9,000,000회일 때</span>
             <div class="card-number">10k</div>
-            <h3>Expected hits</h3>
-            <p>One-standard-deviation relative noise is about 1%. Stable measurement now requires validators to replay around 10,000 winning passes per Host.</p>
+            <h3>예상 적중 수</h3>
+            <p>표준편차 1 기준 상대 노이즈는 약 1%입니다. 안정적인 측정을 하려면 이제 검증자가 Host당 약 10,000건의 당첨 패스를 재실행해야 합니다.</p>
           </article>
         </div>
 
-        <div class="statement reveal"><strong>Design tradeoff:</strong> decreasing the hit probability makes proofs cheaper to validate but increases sampling noise. Increasing Sprint duration improves measurement precision but spends more GPU time on a synthetic security benchmark rather than user work.</div>
+        <div class="statement reveal"><strong>설계상의 절충:</strong> 적중 확률을 낮추면 증명 검증은 싸지지만 표본 노이즈가 커집니다. 스프린트 시간을 늘리면 측정 정밀도는 좋아지지만 사용자 작업 대신 합성 보안 벤치마크에 GPU 시간을 더 씁니다.</div>
       </div>
     </section>
 
@@ -2088,30 +2088,30 @@
       <div class="shell">
         <div class="section-header reveal">
           <div>
-            <span class="section-index">05 / The duty cycle</span>
-            <h2>Measure briefly. Work for the rest of the epoch.</h2>
+            <span class="section-index">05 / 가동 주기</span>
+            <h2>짧게 측정하고, 에포크의 나머지는 일합니다.</h2>
           </div>
-          <p class="section-intro">An <strong>epoch</strong> here means the operating interval from one Sprint to the next. A <strong>duty cycle</strong> is the fraction of that interval consumed by the benchmark. The paper suggests a roughly ten-minute Sprint and says a tuned cycle might correspond to about 24 hours; if those illustrative values were used, the Sprint itself would occupy about 0.7% of the epoch before validation and blockchain overhead. The latest Proof of Compute weight remains active during the rest. <span class="page-ref">pp. 5–8</span></p>
+          <p class="section-intro">An <strong>epoch</strong> 여기서는 한 스프린트에서 다음 스프린트까지의 운영 구간을 뜻합니다. <strong>가동 주기</strong> is the fraction of that interval consumed by the benchmark. The paper suggests a roughly ten-minute Sprint and says a tuned cycle might correspond to about 24 hours; if those illustrative values were used, the Sprint itself would occupy about 0.7% of the epoch before validation and blockchain overhead. The latest Proof of Compute weight remains active during the rest. <span class="page-ref">5~8쪽</span></p>
         </div>
 
         <div class="timeline reveal">
-          <article class="phase"><span class="phase-time">Starting gun</span><h3>1. Random seed</h3><p>Hosts jointly establish an unpredictable Sprint seed. No one should be able to prepare model outputs in advance.</p></article>
-          <article class="phase"><span class="phase-time">≈10 minutes</span><h3>2. Sprint</h3><p>Every Host runs the same AI-shaped nonce search. Winning nonces establish the next compute-weight distribution.</p></article>
-          <article class="phase"><span class="phase-time">Most of epoch</span><h3>3. Useful work</h3><p>Hosts serve inference, validate peers and potentially participate in training. Work share follows the Proof of Compute score from the last Sprint.</p></article>
-          <article class="phase"><span class="phase-time">Continuous</span><h3>4. Escrow + audit</h3><p>Rewards remain pending. Random checks and user challenges can trigger majority re-verification.</p></article>
-          <article class="phase"><span class="phase-time">Cycle end</span><h3>5. Settle + reset</h3><p>Honest Hosts receive rewards. Fraud can erase the cycle’s earnings and reset reputation. A new Sprint replaces the old weight.</p></article>
+          <article class="phase"><span class="phase-time">출발 신호</span><h3>1. 무작위 시드</h3><p>Host들이 예측 불가능한 스프린트 시드를 함께 정합니다. 아무도 모델 출력을 미리 준비할 수 없어야 합니다.</p></article>
+          <article class="phase"><span class="phase-time">약 10분</span><h3>2. 스프린트</h3><p>모든 Host가 같은 AI형 nonce 탐색을 실행합니다. 당첨 nonce가 다음 연산 가중치 분포를 정합니다.</p></article>
+          <article class="phase"><span class="phase-time">에포크 대부분</span><h3>3. 실제 작업</h3><p>Host는 추론을 제공하고, 동료를 검증하고, 경우에 따라 훈련에도 참여합니다. 작업 몫은 지난 스프린트의 Proof of Compute 점수를 따릅니다.</p></article>
+          <article class="phase"><span class="phase-time">계속</span><h3>4. 에스크로 + 감사</h3><p>보상은 보류 상태로 남습니다. 무작위 점검과 사용자 이의 제기가 다수 재검증을 일으킬 수 있습니다.</p></article>
+          <article class="phase"><span class="phase-time">주기 끝</span><h3>5. 정산 + 초기화</h3><p>정직한 Host는 보상을 받습니다. 부정은 그 주기의 수익을 지우고 평판을 초기화할 수 있습니다. 새 스프린트가 옛 가중치를 대체합니다.</p></article>
         </div>
 
         <div class="grid-2" style="margin-top:18px">
           <article class="card reveal">
-            <span class="tag implication">Why the snapshot exists</span>
-            <h3>Continuous PoW would defeat the purpose.</h3>
-            <p>The whole proposal depends on reusing a short compute measurement across a much longer useful-work window. The security cost is approximately Sprint duration divided by cycle duration, plus validation and chain overhead.</p>
+            <span class="tag implication">스냅샷이 존재하는 이유</span>
+            <h3>지속적인 PoW는 목적을 해칩니다.</h3>
+            <p>제안 전체가 짧은 연산 측정을 훨씬 긴 실제 작업 구간에 재사용하는 데 달려 있습니다. 보안 비용은 대략 스프린트 시간을 주기 시간으로 나눈 값에 검증과 체인 오버헤드를 더한 것입니다.</p>
           </article>
           <article class="card reveal">
-            <span class="tag open">Snapshot risk</span>
-            <h3>Capacity can disappear after the photograph.</h3>
-            <p>A Host could rent GPUs for Sprint, earn weight, then release them. The paper’s workload-proof penalties and GNK collateral are intended to make this unattractive, but the exact anti-rental economics and availability tests are not specified.</p>
+            <span class="tag open">스냅샷 위험</span>
+            <h3>사진을 찍은 뒤 역량이 사라질 수 있습니다.</h3>
+            <p>Host가 스프린트 동안만 GPU를 빌려 가중치를 얻고 곧바로 반납할 수 있습니다. 논문의 작업 증명 페널티와 GNK 담보는 이를 매력 없게 만들려는 것이지만, 정확한 임대 방지 경제 구조와 가용성 테스트는 명시되어 있지 않습니다.</p>
           </article>
         </div>
       </div>
@@ -2121,55 +2121,55 @@
       <div class="shell">
         <div class="section-header reveal">
           <div>
-            <span class="section-index">06 / Verification</span>
-            <h2>Spot checks turn honesty into an economic bet.</h2>
+            <span class="section-index">06 / 검증</span>
+            <h2>무작위 점검은 정직을 경제적 내기로 바꿉니다.</h2>
           </div>
-          <p class="section-intro">The network does not replay every inference. It uses a <strong>pseudo-random</strong> rule: the selection looks unpredictable to the Host but can later be reconstructed and audited from signatures and task IDs. The Host’s cycle rewards remain in <strong>escrow</strong>, meaning earned but temporarily locked, and can be forfeited if fraud is established. A validator here is another Host assigned to check a result. <span class="page-ref">pp. 7–10</span></p>
+          <p class="section-intro">네트워크는 모든 추론을 재실행하지 않습니다. <strong>의사 난수</strong> 규칙을 씁니다. 선택은 Host에게는 예측 불가능해 보이지만 나중에 서명과 작업 ID로 재구성해 감사할 수 있습니다. Host의 주기 보상은 <strong>에스크로</strong>, meaning earned but temporarily locked, and can be forfeited if fraud is established. A validator here is another Host assigned to check a result. <span class="page-ref">7~10쪽</span></p>
         </div>
 
         <div class="risk-lab reveal">
           <article class="card">
-            <span class="tag mechanism">Probability of detection</span>
-            <h3>One audit is weak. Repeated chances compound.</h3>
-            <p>If each cheated task has independent audit probability <em>q</em>, and a Host cheats on <em>m</em> tasks, the probability of at least one detection is:</p>
+            <span class="tag mechanism">적발 확률</span>
+            <h3>한 번의 감사는 약합니다. 반복된 기회는 누적됩니다.</h3>
+            <p>부정한 작업마다 독립적인 감사 확률이 <em>q</em>, and a Host cheats on <em>m</em> 개 작업이면, 적어도 한 번 적발될 확률은 다음과 같습니다:</p>
             <div class="equation-box"><code>P(caught) = 1 − (1 − q)<sup>m</sup></code></div>
             <div class="control">
-              <label class="control-label" for="auditSlider"><span>Audit probability per cheated task</span><output id="auditOutput">1%</output></label>
+              <label class="control-label" for="auditSlider"><span>부정 작업당 감사 확률</span><output id="auditOutput">1%</output></label>
               <input id="auditSlider" type="range" min="1" max="20" step="1" value="1" />
             </div>
             <div class="control">
-              <label class="control-label" for="cheatSlider"><span>Cheated tasks in the cycle</span><output id="cheatOutput">100</output></label>
+              <label class="control-label" for="cheatSlider"><span>주기 내 부정 작업 수</span><output id="cheatOutput">100</output></label>
               <input id="cheatSlider" type="range" min="1" max="500" step="1" value="100" />
             </div>
-            <div class="big-number"><b id="caughtOutput">63.4%</b><span>chance of at least one detection</span></div>
-            <p style="color:var(--faint);font-size:.82rem">This is the basic deterrence math, not a complete security model. Audits can be correlated, validators can collude and some attacks may be hard to classify.</p>
+            <div class="big-number"><b id="caughtOutput">63.4%</b><span>적어도 한 번 적발될 확률</span></div>
+            <p style="color:var(--faint);font-size:.82rem">이것은 기본적인 억지 계산이지 완전한 보안 모델이 아닙니다. 감사는 서로 상관될 수 있고, 검증자가 담합할 수 있으며, 일부 공격은 분류하기 어려울 수 있습니다.</p>
           </article>
 
           <article class="card">
-            <span class="tag implication">Economic condition</span>
-            <h3>The expected penalty must dominate the savings from cheating.</h3>
-            <p>A rational Host compares the extra cost it avoids by using a smaller model, skipping work or returning manipulated output against the risk of losing escrowed rewards and reputation.</p>
+            <span class="tag implication">경제적 조건</span>
+            <h3>예상 페널티가 부정으로 얻는 절약을 압도해야 합니다.</h3>
+            <p>합리적인 Host는 더 작은 모델을 쓰거나, 일을 건너뛰거나, 조작된 출력을 내서 아끼는 추가 비용을 에스크로 보상과 평판을 잃을 위험과 비교합니다.</p>
             <div class="formula">
-              <span class="cyan">Expected cheating value</span><br>
-              = (1 − P<sub>caught</sub>) × extra savings<br>
-              − P<sub>caught</sub> × forfeited escrow<br>
-              − future reputation loss
+              <span class="cyan">부정의 기대 가치</span><br>
+              = (1 − P<sub>적발됨</sub>) × extra savings<br>
+              − P<sub>적발됨</sub> × 몰수된 에스크로<br>
+              − 미래 평판 손실
             </div>
             <div class="chart-wrap" style="height:280px">
-              <span class="chart-label">Detection probability as cheating repeats</span>
+              <span class="chart-label">부정이 반복될 때의 적발 확률</span>
               <canvas id="detectionChart" width="760" height="560"></canvas>
             </div>
-            <p style="margin:14px 0 0;color:var(--muted);font-size:.9rem">Blockchain systems often call a forced economic loss <em>slashing</em>. This paper clearly describes forfeiture of the cycle’s pending rewards and a reputation reset; it defers exact collateral and slashing rules to a separate Tokenomics document. It does not provide a quantitative parameter set proving that every profitable attack becomes unprofitable.</p>
+            <p style="margin:14px 0 0;color:var(--muted);font-size:.9rem">블록체인 시스템에서는 강제된 경제적 손실을 흔히 <em>슬래싱</em>. This paper clearly describes forfeiture of the cycle’s pending rewards and a reputation reset; it defers exact collateral and slashing rules to a separate Tokenomics document. It does not provide a quantitative parameter set proving that every profitable attack becomes unprofitable.</p>
           </article>
         </div>
 
         <div class="attack-grid reveal">
-          <article class="attack"><strong>Model substitution</strong><p>Use a cheaper or smaller model, return a plausible answer and collect the full fee. Exact detection requires a concrete output-equivalence test.</p></article>
-          <article class="attack"><strong>Selective cheating</strong><p>Cheat only on requests that seem hard to audit or low-value. Independent uniform spot checks may not match the real risk distribution.</p></article>
-          <article class="attack"><strong>Verifier collusion</strong><p>An executor and assigned validators can cooperate. The paper relies on weighted majority re-verification and assumes most compute weight is honest.</p></article>
-          <article class="attack"><strong>Manipulated content</strong><p>A Host can insert advertising, misinformation or policy-biased text. Determining “correct” generative output is often subjective rather than mathematical.</p></article>
-          <article class="attack"><strong>Challenge spam</strong><p>User-paid reports create accountability, but fee and bounty calibration must prevent harassment, denial of service and bounty farming.</p></article>
-          <article class="attack"><strong>Numerical variance</strong><p>Different hardware and kernels can produce small output differences. The paper explicitly treats verification as statistical, with thresholds and majority rechecks still to be defined.</p></article>
+          <article class="attack"><strong>모델 바꿔치기</strong><p>더 싸거나 작은 모델을 쓰고, 그럴듯한 답을 돌려주고, 수수료 전액을 챙깁니다. 정확한 적발에는 구체적인 출력 동등성 테스트가 필요합니다.</p></article>
+          <article class="attack"><strong>선별적 부정</strong><p>감사하기 어렵거나 가치가 낮아 보이는 요청에서만 부정을 저지릅니다. 독립적이고 균일한 무작위 점검은 실제 위험 분포와 맞지 않을 수 있습니다.</p></article>
+          <article class="attack"><strong>검증자 담합</strong><p>실행자와 배정된 검증자가 협력할 수 있습니다. 논문은 가중 다수 재검증에 의존하며 연산 가중치 대부분이 정직하다고 가정합니다.</p></article>
+          <article class="attack"><strong>콘텐츠 조작</strong><p>Host가 광고, 허위 정보, 정책에 치우친 텍스트를 끼워 넣을 수 있습니다. 생성 출력의 "정답"을 정하는 것은 수학적이라기보다 주관적인 경우가 많습니다.</p></article>
+          <article class="attack"><strong>이의 제기 스팸</strong><p>사용자가 비용을 내는 신고는 책임성을 만들지만, 수수료와 포상금 설정은 괴롭힘, 서비스 거부, 포상금 사냥을 막도록 조정되어야 합니다.</p></article>
+          <article class="attack"><strong>수치 편차</strong><p>하드웨어와 커널이 다르면 출력에 작은 차이가 생길 수 있습니다. 논문은 검증을 통계적인 것으로 명시하며 임계값과 다수 재검사는 아직 정해지지 않았습니다.</p></article>
         </div>
       </div>
     </section>
@@ -2178,10 +2178,10 @@
       <div class="shell">
         <div class="section-header reveal">
           <div>
-            <span class="section-index">07 / Reputation</span>
-            <h2>Trust is earned by lowering your audit tax.</h2>
+            <span class="section-index">07 / 평판</span>
+            <h2>신뢰는 감사 부담을 줄이며 얻습니다.</h2>
           </div>
-          <p class="section-intro">An <strong>executor</strong> is a Host while it performs an AI task. New executors begin with zero reputation and may have every task checked. In the high-volume regime, the paper proposes a linear reduction from 100% validation to 1% over <em>N</em> days or epochs (network cycles), with a default example of 30. Fraud resets reputation to zero. <span class="page-ref">pp. 9, 22–23</span></p>
+          <p class="section-intro">An <strong>executor</strong> is a Host while it performs an AI task. New executors begin with zero reputation and may have every task checked. In the high-volume regime, the paper proposes a linear reduction from 100% validation to 1% over <em>N</em> 일 또는 에포크(네트워크 주기)에 걸쳐 100% 검증에서 1%로 선형 감소하는 방식을 제안하며, 기본 예시는 30입니다. 부정이 적발되면 평판은 0으로 초기화됩니다. <span class="page-ref">pp. 9, 22–23</span></p>
         </div>
 
         <div class="reputation-layout reveal">
