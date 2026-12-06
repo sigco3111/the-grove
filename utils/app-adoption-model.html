@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>App Adoption &amp; Usage Model — Cohort Calculator</title>
+  <title>앱 도입·사용 모델 — 코호트 계산기</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@500;700&family=Inter:wght@400;500;600;700&display=swap');
 
@@ -358,122 +358,120 @@
   <div class="gradient-bg"></div>
 
   <div class="content">
-    <a href="index.html" class="back-link">&larr; back to utils</a>
+    <a href="index.html" class="back-link">← utils로 돌아가기</a>
 
-    <h1>App Adoption &amp; <span>Usage Model</span></h1>
+    <h1>앱 도입 &amp; <span>사용 모델</span></h1>
     <p class="tagline">
-      A cohort calculator for subscription-app growth. Model who signs up, who bails on the
-      trial, who sticks around month after month, and how a heavy-using few drive most of the
-      usage. Tuned with real fitness-app benchmarks — configure any scenario.
+      구독 앱 성장을 위한 코호트 계산기. 누가 가입하고, 누가 체험판에서 이탈하고, 누가 매달 남는지, 소수의 헤비 유저가 사용량 대부분을 어떻게 만드는지 모델링합니다. 실제 피트니스 앱 벤치마크로 맞췄고 어떤 시나리오든 설정할 수 있습니다.
     </p>
 
     <div class="presets" id="presets"></div>
 
     <!-- CONTROLS -->
     <div class="panel">
-      <h2>Model Inputs <span class="h2-note">drag to explore — everything recalculates live</span></h2>
+      <h2>모델 입력 <span class="h2-note">드래그해서 탐색 — 모든 값이 실시간으로 다시 계산됩니다</span></h2>
       <div class="ctl-grid">
         <div class="ctl-group">
-          <h3>Acquisition</h3>
+          <h3>유입</h3>
           <div class="ctl">
-            <label><span class="lab">New sign-ups / month</span><span class="val" id="v_signups"></span></label>
+            <label><span class="lab">월 신규 가입자</span><span class="val" id="v_signups"></span></label>
             <input type="range" id="signups" min="100" max="20000" step="100">
           </div>
           <div class="ctl">
-            <label><span class="lab">Time horizon</span><span class="val" id="v_horizon"></span></label>
+            <label><span class="lab">기간</span><span class="val" id="v_horizon"></span></label>
             <input type="range" id="horizon" min="3" max="24" step="1">
           </div>
           <div class="ctl">
-            <label><span class="lab">Seasonality</span></label>
+            <label><span class="lab">계절성</span></label>
             <select id="seasonality">
-              <option value="flat">Flat — steady sign-ups</option>
-              <option value="launch">Launch spike — big month 1</option>
-              <option value="newyear">New Year surge — January boom</option>
+              <option value="flat">일정 — 꾸준한 가입</option>
+              <option value="launch">출시 급등 — 1개월 차 폭증</option>
+              <option value="newyear">신년 급증 — 1월 호황</option>
             </select>
-            <span class="src">New Year: Jan ×3.5. "Quitters' Day" is the 2nd Fri of Jan — Strava</span>
+            <span class="src">신년: 1월 ×3.5. "포기의 날"은 1월 둘째 금요일 — Strava</span>
           </div>
         </div>
 
         <div class="ctl-group">
-          <h3>Trial Funnel</h3>
+          <h3>체험판 퍼널</h3>
           <div class="ctl">
-            <label><span class="lab">Cancel immediately</span><span class="val" id="v_imm"></span></label>
+            <label><span class="lab">즉시 취소</span><span class="val" id="v_imm"></span></label>
             <input type="range" id="imm" min="0" max="0.5" step="0.01">
-            <span class="src">39% of trials cancel in first 24h — Qonversion</span>
+            <span class="src">체험판의 39%가 24시간 안에 취소 — Qonversion</span>
           </div>
           <div class="ctl">
-            <label><span class="lab">Start &amp; never return</span><span class="val" id="v_never"></span></label>
+            <label><span class="lab">시작만 하고 돌아오지 않음</span><span class="val" id="v_never"></span></label>
             <input type="range" id="never" min="0" max="0.6" step="0.01">
-            <span class="src">~23% open an app once, never again — Localytics</span>
+            <span class="src">약 23%는 앱을 한 번 열고 다시 열지 않음 — Localytics</span>
           </div>
           <div class="ctl">
-            <label><span class="lab">Convert (of engaged)</span><span class="val" id="v_conv"></span></label>
+            <label><span class="lab">전환 (참여한 사용자 중)</span><span class="val" id="v_conv"></span></label>
             <input type="range" id="conv" min="0.05" max="0.9" step="0.01">
-            <span class="src">Fitness trial→paid ≈ 44% — RevenueCat 2024</span>
+            <span class="src">피트니스 체험→유료 ≈ 44% — RevenueCat 2024</span>
           </div>
         </div>
 
         <div class="ctl-group">
-          <h3>Retention</h3>
+          <h3>리텐션</h3>
           <div class="ctl">
-            <label><span class="lab">Monthly retention</span><span class="val" id="v_ret"></span></label>
+            <label><span class="lab">월 리텐션</span><span class="val" id="v_ret"></span></label>
             <input type="range" id="ret" min="0.5" max="0.99" step="0.01">
-            <span class="src">Fitness churn ≈ 8–9%/mo → ~91% retained — Peloton, RetentionCheck</span>
+            <span class="src">피트니스 이탈 ≈ 월 8–9% → 약 91% 유지 — Peloton, RetentionCheck</span>
           </div>
           <div class="ctl">
-            <label><span class="lab">Loyal core (never churns)</span><span class="val" id="v_core"></span></label>
+            <label><span class="lab">충성 핵심층 (이탈 없음)</span><span class="val" id="v_core"></span></label>
             <input type="range" id="core" min="0" max="0.6" step="0.01">
             <span class="src">&lt;20% keep regular gym habits past 8 weeks — gym industry</span>
           </div>
         </div>
 
         <div class="ctl-group">
-          <h3>Engagement Mix</h3>
+          <h3>참여도 구성</h3>
           <div class="ctl">
-            <label><span class="lab">Heavy users</span><span class="val" id="v_sh"></span></label>
+            <label><span class="lab">헤비 유저</span><span class="val" id="v_sh"></span></label>
             <input type="range" id="sh" min="0.02" max="0.6" step="0.01">
           </div>
           <div class="ctl">
-            <label><span class="lab">Medium users</span><span class="val" id="v_sm"></span></label>
+            <label><span class="lab">미디엄 유저</span><span class="val" id="v_sm"></span></label>
             <input type="range" id="sm" min="0.05" max="0.7" step="0.01">
           </div>
           <div class="ctl">
-            <label><span class="lab">Light users</span><span class="val" id="v_sl"></span></label>
-            <span class="src" style="margin-top:0.15rem">auto = remainder. Heavy/Med/Light default 20/30/50 — comScore</span>
+            <label><span class="lab">라이트 유저</span><span class="val" id="v_sl"></span></label>
+            <span class="src" style="margin-top:0.15rem">자동 = 나머지. 헤비/미디엄/라이트 기본값 20/30/50 — comScore</span>
           </div>
           <div class="ctl">
-            <label><span class="lab">Sessions/wk — heavy</span><span class="val" id="v_uh"></span></label>
+            <label><span class="lab">주당 세션 — 헤비</span><span class="val" id="v_uh"></span></label>
             <input type="range" id="uh" min="1" max="20" step="0.5">
           </div>
           <div class="ctl">
-            <label><span class="lab">Sessions/wk — medium</span><span class="val" id="v_um"></span></label>
+            <label><span class="lab">주당 세션 — 미디엄</span><span class="val" id="v_um"></span></label>
             <input type="range" id="um" min="0.5" max="10" step="0.25">
           </div>
           <div class="ctl">
-            <label><span class="lab">Sessions/wk — light</span><span class="val" id="v_ul"></span></label>
+            <label><span class="lab">주당 세션 — 라이트</span><span class="val" id="v_ul"></span></label>
             <input type="range" id="ul" min="0" max="5" step="0.1">
             <span class="src">25% of fitness users log 10+/wk; avg ~2/wk — Flurry, JMIR</span>
           </div>
         </div>
 
         <div class="ctl-group">
-          <h3>Unit Economics</h3>
+          <h3>단위 경제성</h3>
           <div class="ctl">
-            <label><span class="lab">Revenue / subscriber / mo</span><span class="val" id="v_price"></span></label>
+            <label><span class="lab">구독자당 월 매출</span><span class="val" id="v_price"></span></label>
             <input type="range" id="price" min="0" max="30" step="0.5">
-            <span class="src">Blended ARPU. Fitness subs ≈ $10–15/mo</span>
+            <span class="src">평균 ARPU. 피트니스 구독 ≈ 월 $10–15</span>
           </div>
           <div class="ctl">
-            <label><span class="lab">Cost/day — heavy user</span><span class="val" id="v_ch"></span></label>
+            <label><span class="lab">일 비용 — 헤비 유저</span><span class="val" id="v_ch"></span></label>
             <input type="range" id="ch" min="0" max="2" step="0.01">
-            <span class="src">your infra / serving cost per active heavy user</span>
+            <span class="src">활성 헤비 유저 1인당 인프라·서비스 비용</span>
           </div>
           <div class="ctl">
-            <label><span class="lab">Cost/day — medium user</span><span class="val" id="v_cm"></span></label>
+            <label><span class="lab">일 비용 — 미디엄 유저</span><span class="val" id="v_cm"></span></label>
             <input type="range" id="cm" min="0" max="1" step="0.01">
           </div>
           <div class="ctl">
-            <label><span class="lab">Cost/day — light user</span><span class="val" id="v_cl"></span></label>
+            <label><span class="lab">일 비용 — 라이트 유저</span><span class="val" id="v_cl"></span></label>
             <input type="range" id="cl" min="0" max="0.5" step="0.01">
           </div>
         </div>
@@ -485,7 +483,7 @@
 
     <!-- HERO CHART -->
     <div class="panel">
-      <div class="chart-title">Active users over time</div>
+      <div class="chart-title">시간에 따른 활성 사용자</div>
       <div class="chart-sub">Monthly active base, stacked by engagement segment. Each cohort decays along the retention curve; new sign-ups refill the top.</div>
       <canvas id="cvArea"></canvas>
       <div class="legend" id="areaLegend"></div>
@@ -494,14 +492,14 @@
     <div class="two-up" style="margin-bottom:1.3rem;">
       <!-- RETENTION CURVE -->
       <div class="panel">
-        <div class="chart-title">Retention curve (one cohort)</div>
-        <div class="chart-sub">Of 100 users who activate this month, how many are still active N months later.</div>
+        <div class="chart-title">리텐션 곡선 (코호트 1개)</div>
+        <div class="chart-sub">이번 달 활성화한 100명 중 N개월 뒤에도 활성인 사용자 수.</div>
         <canvas id="cvRet"></canvas>
       </div>
       <!-- FUNNEL -->
       <div class="panel">
-        <div class="chart-title">Fate of every sign-up</div>
-        <div class="chart-sub">Where the whole acquired base ends up.</div>
+        <div class="chart-title">모든 가입자의 운명</div>
+        <div class="chart-sub">확보한 전체 사용자가 어디로 가는지.</div>
         <div class="funnel-bar" id="funnelBar"></div>
         <div class="funnel-legend" id="funnelLegend"></div>
       </div>
@@ -509,14 +507,14 @@
 
     <!-- USAGE CONCENTRATION -->
     <div class="panel">
-      <h2>Usage Concentration <span class="h2-note">the Pareto reality — a few heavy users drive most of the activity</span></h2>
+      <h2>사용량 집중도 <span class="h2-note">파레토의 현실 — 소수의 헤비 유저가 활동 대부분을 만듭니다</span></h2>
       <div class="usage-headline" id="usageHeadline"></div>
       <div class="conc-bar-wrap">
-        <div class="cb-label">Share of active users</div>
+        <div class="cb-label">활성 사용자 비중</div>
         <div class="conc-bar" id="usersBar"></div>
       </div>
       <div class="conc-bar-wrap" style="margin-bottom:0;">
-        <div class="cb-label">Share of total usage (sessions)</div>
+        <div class="cb-label">전체 사용량(세션) 비중</div>
         <div class="conc-bar" id="usageBar"></div>
       </div>
       <div class="legend" id="concLegend"></div>
@@ -524,15 +522,15 @@
 
     <!-- UNIT ECONOMICS -->
     <div class="panel">
-      <h2>Unit Economics <span class="h2-note">flat subscription revenue vs usage-driven cost to serve</span></h2>
+      <h2>단위 경제성 <span class="h2-note">정액 구독 매출 대 사용량 기반 서비스 비용</span></h2>
       <div class="econ-headline" id="econHeadline"></div>
       <div class="econ-stats" id="econStats"></div>
-      <div class="chart-title">Revenue vs cost to serve, per month</div>
-      <div class="chart-sub">Monthly run-rate as the active base builds. The green gap above the red cost band is gross profit.</div>
+      <div class="chart-title">월별 매출 대 서비스 비용</div>
+      <div class="chart-sub">활성 사용자가 쌓이는 동안의 월 런레이트. 빨간 비용 띠 위의 초록 간격이 총이익입니다.</div>
       <canvas id="cvEcon"></canvas>
       <div class="legend" id="econLegend"></div>
       <div style="margin-top:1.5rem;">
-        <div class="chart-title">Margin per active user / day, by segment</div>
+        <div class="chart-title">세그먼트별 활성 사용자·일 마진</div>
         <div class="chart-sub">Every subscriber pays the same; cost rises with usage. When a cost bar runs past the revenue bar, that segment loses money.</div>
         <div id="segMargin"></div>
       </div>
@@ -540,20 +538,20 @@
 
     <!-- INDUSTRY STATS -->
     <div class="panel">
-      <h2>Industry Benchmarks <span class="h2-note">the evidence base behind the defaults</span></h2>
+      <h2>업계 벤치마크 <span class="h2-note">기본값의 근거 자료</span></h2>
       <div class="stat-groups" id="statGroups"></div>
       <p class="stat-note" id="statNote"></p>
     </div>
 
     <!-- EXPLAINER -->
     <div class="panel explain">
-      <h2>How The Model Works</h2>
+      <h2>모델 작동 방식</h2>
       <p>Each month a fresh cohort of sign-ups enters and is routed through a <b>trial funnel</b>. Whatever
         fraction survives to <b>activate</b> then decays along a <b>retention curve</b>, and every active user
         is classed as a heavy, medium, or light user with its own session rate. Totals are the sum over all cohorts.</p>
       <p><b>1 · Trial funnel</b> — for a cohort of <code>S</code> sign-ups:</p>
       <span class="formula">immediateCancel = S · p<sub>cancel</sub> <span class="c">// bail within hours</span></span>
-      <span class="formula">neverReturn = (S − immediateCancel) · p<sub>never</sub> <span class="c">// ghost after 1 session</span></span>
+      <span class="formula">neverReturn = (S − immediateCancel) · p<sub>절대</sub> <span class="c">// ghost after 1 session</span></span>
       <span class="formula">activated = engaged · p<sub>convert</sub> &nbsp;&nbsp; trialChurn = engaged − activated</span>
       <p><b>2 · Retention</b> — activated users persist with a decaying rate plus a loyal floor:</p>
       <span class="formula">R(t) = coreFloor + (1 − coreFloor) · monthlyRetention<sup>t</sup></span>
@@ -575,7 +573,7 @@
     </div>
 
     <footer>
-      Part of <a href="index.html">Utils</a> · <a href="../">Fun with AI</a> · modeled with Claude Opus 4.8
+      소속: <a href="index.html">유틸리티</a> · <a href="../">AI와 함께 놀기</a> · modeled with Claude Opus 4.8
     </footer>
   </div>
 
@@ -892,7 +890,7 @@
     $('usersBar').innerHTML = mkBar(share);
     $('usageBar').innerHTML = mkBar(use);
     $('concLegend').innerHTML = [
-      ['heavy', 'Heavy users'], ['medium', 'Medium users'], ['light', 'Light users']
+      ['heavy', '헤비 유저'], ['medium', '미디엄 유저'], ['light', '라이트 유저']
     ].map(([k, lab]) =>
       `<span class="item"><span class="swatch" style="background:${segColors[k]}"></span>${lab} · ${M.usageShare[k] !== undefined ? P.usage[k] + '/wk' : ''}</span>`
     ).join('');
