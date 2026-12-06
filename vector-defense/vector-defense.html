@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vector Defense</title>
+    <title>벡터 디펜스</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
@@ -88,7 +88,7 @@ const TURRET_TYPES = {
   },
   SAM: {
     name: 'SAM',
-    desc: 'High Impact',
+    desc: '고위력 타격',
     color: '#00ffff',
     range: 400,
     fireRate: 45,
@@ -101,7 +101,7 @@ const TURRET_TYPES = {
   },
   ARTILLERY: {
     name: 'ARTILLERY',
-    desc: 'Heavy Cannon',
+    desc: '중포',
     color: '#ff00ff',
     range: 500,
     fireRate: 100,
@@ -114,7 +114,7 @@ const TURRET_TYPES = {
   },
   LASER: {
     name: 'LASER',
-    desc: 'Focused Beam',
+    desc: '집속 광선',
     color: '#ffff00',
     range: 500,
     fireRate: 8,
@@ -126,7 +126,7 @@ const TURRET_TYPES = {
   },
   SWARM: {
     name: 'SWARM',
-    desc: 'Missile Barrage',
+    desc: '미사일 일제 사격',
     color: '#ff8800',
     range: 650,
     fireRate: 150,
@@ -2554,7 +2554,7 @@ const App = () => {
       resetEntities();
       setupLevel(save.level);
       setGameState('PLACEMENT');
-      setMessage(`SYSTEMS RESTORED. WAVE ${save.level} STANDING BY.`);
+      setMessage(`시스템 복구 완료. 웨이브 ${save.level} 대기 중.`);
   }, []);
 
   // --- Initialization ---
@@ -2565,7 +2565,7 @@ const App = () => {
     setScore(0);
     setLevel(1);
     setGameState('PLACEMENT');
-    setMessage('Commander, hostile forces inbound.');
+    setMessage('사령관님, 적 병력이 접근 중입니다.');
     turrets.current = [];
     shieldCount.current = 0;
     resetEntities();
@@ -2602,16 +2602,16 @@ const App = () => {
   const startWave = () => {
       const cfg = levelConfig.current;
       if (turrets.current.length === 0) {
-          setMessage("WARNING: NO DEFENSES PLACED");
-          setTimeout(() => setMessage(`WAVE ${level} INBOUND`), 2000);
+          setMessage("경고: 배치된 방어 시설이 없습니다");
+          setTimeout(() => setMessage(`웨이브 ${level} 접근 중`), 2000);
       } else if (cfg.isMegaBossWave) {
-          setMessage(`ALERT: MEGA BOSS INBOUND`);
+          setMessage(`경보: 메가 보스 접근 중`);
           Sound.bossWarning();
       } else if (cfg.isBossWave) {
-          setMessage(`WARNING: BOSS INBOUND`);
+          setMessage(`경고: 보스 접근 중`);
           Sound.bossWarning();
       } else {
-          setMessage(`WAVE ${level} ENGAGING`);
+          setMessage(`웨이브 ${level} 교전 중`);
           Sound.waveStart();
       }
       // Spawn boss ship on boss waves
@@ -3243,7 +3243,7 @@ const App = () => {
       setupLevel(nextLvl);
       saveGame(nextLvl, money, score, cities);
       setGameState('PLACEMENT');
-      setMessage('PREPARE DEFENSES. HOSTILES INBOUND.');
+      setMessage('방어를 준비하세요. 적이 접근 중입니다.');
   };
 
   // --- Logic Helpers ---
@@ -4203,13 +4203,13 @@ const App = () => {
               Sound.cityDestroyed();
               setMoney(m => Math.max(0, m - CITY_REPAIR_PENALTY));
               setMessage(heavy
-                  ? `DEVASTATING IMPACT: CITY DESTROYED — ${hitCity.casualties.toLocaleString()} DEAD`
-                  : `CRITICAL: CITY DESTROYED — ${hitCity.casualties.toLocaleString()} DEAD`);
+                  ? `궤멸적 타격: 도시 파괴 — 사망 ${hitCity.casualties.toLocaleString()}명`
+                  : `치명적: 도시 파괴 — 사망 ${hitCity.casualties.toLocaleString()}명`);
           } else if (hitCity) {
               Sound.enemyHit();
               setMessage(heavy
-                  ? `HEAVY BOMBARDMENT — ${hitCity.casualties.toLocaleString()} CASUALTIES`
-                  : `CITY HIT — ${hitCity.casualties.toLocaleString()} CASUALTIES`);
+                  ? `중폭격 — 사상자 ${hitCity.casualties.toLocaleString()}명`
+                  : `도시 피격 — 사상자 ${hitCity.casualties.toLocaleString()}명`);
           }
       }
   };
@@ -4308,10 +4308,10 @@ const App = () => {
                 const gx = GAME_WIDTH / 2 + (c.x + s.x - GAME_WIDTH / 2) * fgScale;
                 const gy = GAME_HEIGHT + (c.y + 7 - GAME_HEIGHT) * fgScale;
                 if (distance(x, clickY, gx, gy) < 18 * fgScale) {
-                    if (s.damaged) { setMessage("SHIELD OFFLINE — REPAIRS AFTER NEXT WAVE"); return; }
-                    if (s.level >= 3) { setMessage("SHIELD AT MAX LEVEL"); return; }
+                    if (s.damaged) { setMessage("실드 가동 중단: 다음 웨이브 이후 수리됩니다"); return; }
+                    if (s.level >= 3) { setMessage("실드가 최고 레벨입니다"); return; }
                     const cost = SHIELD_BASE_COST * Math.pow(10, s.level);
-                    if (money < cost) { setMessage(`INSUFFICIENT FUNDS (NEED $${cost})`); return; }
+                    if (money < cost) { setMessage(`자금 부족 (필요: $${cost})`); return; }
                     setMoney(m => m - cost);
                     const newLevel = s.level + 1;
                     const newMaxHp = 5 + 5 * newLevel;
@@ -4326,13 +4326,13 @@ const App = () => {
                     const particleY = GAME_HEIGHT + (c.y - GAME_HEIGHT) * fgScale;
                     createParticles(gx, particleY, '#00ffff', 8);
                     Sound.upgrade();
-                    setMessage(`SHIELD UPGRADED — LV${newLevel} (HP: ${newMaxHp})`);
+                    setMessage(`실드 강화: LV${newLevel} (HP: ${newMaxHp})`);
                     return;
                 }
             }
         }
         if (selectedAction) {
-            setMessage('CANNOT PLACE IN CIVILIAN ZONE');
+            setMessage('민간 구역에는 설치할 수 없습니다');
         }
         return;
     }
@@ -4356,9 +4356,9 @@ const App = () => {
             }
             createParticles(clickedTurret.x, clickedTurret.y, '#0f0');
             Sound.upgrade();
-            setMessage(`SYSTEM UPGRADED TO MK ${clickedTurret.level} (NEXT: $${UPGRADE_BASE_COST * Math.pow(2, clickedTurret.level - 1)})`);
+            setMessage(`시스템이 MK ${clickedTurret.level}로 강화됨 (다음: $${UPGRADE_BASE_COST * Math.pow(2, clickedTurret.level - 1)})`);
         } else {
-            setMessage(`INSUFFICIENT FUNDS (NEED $${upgradeCost})`);
+            setMessage(`자금 부족 (필요: $${upgradeCost})`);
         }
         return;
     }
@@ -4382,9 +4382,9 @@ const App = () => {
             createParticles(x, y, typeData.color);
             Sound.placeTurret();
             setSelectedAction(null);
-            setMessage(`${typeData.name} ONLINE`);
+            setMessage(`${typeData.name} 가동`);
         } else {
-            setMessage('INSUFFICIENT FUNDS');
+            setMessage('자금 부족');
             setSelectedAction(null);
         }
     }
@@ -4444,7 +4444,7 @@ const App = () => {
   const shieldAction = () => {
       const activeCities = cities.filter(c => c.active && !c.isVillage);
       if (activeCities.length === 0) {
-          setMessage("NO CITIES TO SHIELD");
+          setMessage("실드를 씌울 도시가 없습니다");
           return;
       }
       // Find city with widest uncovered gap
@@ -4464,12 +4464,12 @@ const App = () => {
       }
 
       if (!bestCity || bestGap <= 30) {
-          setMessage("NO ROOM FOR ADDITIONAL SHIELDS");
+          setMessage("실드를 더 놓을 자리가 없습니다");
           return;
       }
 
       const cost = SHIELD_BASE_COST * Math.pow(2, shieldCount.current);
-      if (money < cost) { setMessage("INSUFFICIENT FUNDS"); return; }
+      if (money < cost) { setMessage("자금 부족"); return; }
       setMoney(m => m - cost);
       shieldCount.current++;
       const ext = getCityExtent(bestCity);
@@ -4496,7 +4496,7 @@ const App = () => {
       setCities(newCities);
       createParticles(bestCity.x + clampedX, bestCity.y - 20, '#00ffff', 8);
       Sound.upgrade();
-      setMessage(`SHIELD GENERATOR ONLINE (HP: ${newShield.maxHp})`);
+      setMessage(`실드 발생기 가동 (HP: ${newShield.maxHp})`);
   };
 
   const handleMouseMove = (e) => {
@@ -4659,25 +4659,25 @@ const App = () => {
       <div className="w-full max-w-[800px] bg-black border border-green-900 p-2 mb-2 flex justify-between items-center shadow-lg rounded">
         <div className="flex gap-4 md:gap-8">
             <div className="flex flex-col">
-                <span className="text-[10px] text-green-700">FUNDS</span>
+                <span className="text-[10px] text-green-700">자금</span>
                 <div className="flex items-center gap-1 text-lg font-bold text-green-400">
                     <DollarSign size={16} />{money}
                 </div>
             </div>
             <div className="flex flex-col">
-                <span className="text-[10px] text-green-700">SCORE</span>
+                <span className="text-[10px] text-green-700">점수</span>
                 <div className="flex items-center gap-1 text-lg font-bold">
                     <Trophy size={16} />{score}
                 </div>
             </div>
             <div className="flex flex-col">
-                <span className="text-[10px] text-green-700">POP</span>
+                <span className="text-[10px] text-green-700">인구</span>
                 <div className="flex items-center gap-1 text-lg font-bold">
                     <Users size={16} />{formatNumber(cities.reduce((s, c) => s + getCityPopulation(c), 0))}
                 </div>
             </div>
             <div className="flex flex-col">
-                <span className="text-[10px] text-green-700">WAVE</span>
+                <span className="text-[10px] text-green-700">웨이브</span>
                 <div className="flex items-center gap-1 text-lg font-bold">
                     <Shield size={16} />{level}
                 </div>
@@ -4703,16 +4703,16 @@ const App = () => {
 
         {gameState === 'START' && (
             <div className="absolute inset-0 bg-black/90 flex flex-col items-center justify-center">
-                <h1 className="text-4xl md:text-6xl font-black text-green-500 tracking-tighter mb-4" style={{textShadow: '0 0 15px #0f0'}}>VECTOR DEFENSE</h1>
-                <p className="text-green-700 mb-8 tracking-widest text-center">DEFEND THE CITIES</p>
+                <h1 className="text-4xl md:text-6xl font-black text-green-500 tracking-tighter mb-4" style={{textShadow: '0 0 15px #0f0'}}>벡터 디펜스</h1>
+                <p className="text-green-700 mb-8 tracking-widest text-center">도시를 지켜라</p>
                 <div className="flex flex-col gap-3">
                     {hasSave() && (
                         <button onClick={resumeGame} className="px-8 py-3 border border-green-500 text-green-500 hover:bg-green-500 hover:text-black font-bold uppercase tracking-widest transition-all">
-                            Continue (Wave {(() => { try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); return s?.level || '?'; } catch(e) { return '?'; } })()})
+                            이어하기 (웨이브 {(() => { try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); return s?.level || '?'; } catch(e) { return '?'; } })()})
                         </button>
                     )}
                     <button onClick={initGame} className="px-8 py-3 border border-green-500 text-green-500 hover:bg-green-500 hover:text-black font-bold uppercase tracking-widest transition-all">
-                        {hasSave() ? 'New Game' : 'Initialize'}
+                        {hasSave() ? '새 게임' : '시작'}
                     </button>
                 </div>
             </div>
@@ -4721,37 +4721,37 @@ const App = () => {
         {/* LEVEL COMPLETE */}
         {gameState === 'LEVEL_COMPLETE' && bonusReport && (
              <div className="absolute inset-0 bg-black flex flex-col items-center justify-center font-mono">
-                <h2 className="text-4xl text-green-500 font-bold mb-8 blink">WAVE {bonusReport.wave} CLEARED</h2>
+                <h2 className="text-4xl text-green-500 font-bold mb-8 blink">웨이브 {bonusReport.wave} 방어 성공</h2>
 
                 <div className="w-64 space-y-4 mb-8 text-green-400">
                     <div className="flex justify-between border-b border-green-900 pb-1">
-                        <span>BASE BONUS</span>
+                        <span>기본 보너스</span>
                         <span>{bonusReport.base}</span>
                     </div>
                     <div className="flex justify-between border-b border-green-900 pb-1">
-                        <span>CITIES SECURE ({bonusReport.cityCount})</span>
+                        <span>무사한 도시 ({bonusReport.cityCount})</span>
                         <span>{bonusReport.cityBonus}</span>
                     </div>
                     {bonusReport.repairedCount > 0 && (
                     <div className="flex justify-between border-b border-cyan-900 pb-1 text-cyan-400">
-                        <span>CITIES REPAIRED</span>
+                        <span>복구된 도시</span>
                         <span>{bonusReport.repairedCount}</span>
                     </div>
                     )}
                     {bonusReport.growingCount > 0 && (
                     <div className="flex justify-between border-b border-emerald-900 pb-1 text-emerald-400">
-                        <span>CITIES GROWING</span>
+                        <span>성장하는 도시</span>
                         <span>{bonusReport.growingCount}</span>
                     </div>
                     )}
                     {bonusReport.villageCount > 0 && (
                     <div className="flex justify-between border-b border-amber-900 pb-1 text-amber-400">
-                        <span>VILLAGES SETTLED</span>
+                        <span>정착한 마을</span>
                         <span>{bonusReport.villageCount}</span>
                     </div>
                     )}
                     <div className="flex justify-between text-yellow-400 font-bold pt-2">
-                        <span>TOTAL FUNDS</span>
+                        <span>총 자금</span>
                         <span>+{bonusReport.total}</span>
                     </div>
                 </div>
@@ -4760,7 +4760,7 @@ const App = () => {
                     onClick={advanceLevel}
                     className="px-8 py-3 bg-green-900 text-white font-bold hover:bg-green-700 animate-pulse border border-green-500"
                 >
-                    PROCEED TO NEXT SECTOR
+                    다음 구역으로
                 </button>
              </div>
         )}
@@ -4768,10 +4768,10 @@ const App = () => {
         {/* GAME OVER */}
         {gameState === 'GAME_OVER' && (
             <div className="absolute inset-0 bg-black/95 flex flex-col items-center justify-center">
-                <h2 className="text-5xl text-red-500 font-bold mb-2 glitch-effect">SECTOR LOST</h2>
-                <div className="text-2xl mb-8 border border-green-900 px-6 py-2 text-white">FINAL SCORE: {score}</div>
+                <h2 className="text-5xl text-red-500 font-bold mb-2 glitch-effect">구역 상실</h2>
+                <div className="text-2xl mb-8 border border-green-900 px-6 py-2 text-white">최종 점수: {score}</div>
                 <button onClick={initGame} className="flex items-center gap-2 px-6 py-3 border border-red-500 text-red-500 hover:bg-red-900/30 font-bold transition-all">
-                    <RotateCcw size={18} /> REBOOT SYSTEM
+                    <RotateCcw size={18} /> 시스템 재부팅
                 </button>
             </div>
         )}
@@ -4811,7 +4811,7 @@ const App = () => {
                                 className={`flex flex-col items-center justify-center w-20 h-20 border rounded transition-all ${disabled ? 'border-zinc-800 opacity-40 cursor-not-allowed' : 'border-zinc-800 hover:border-cyan-500 group'}`}
                             >
                                 <ShieldPlus size={20} className="text-cyan-400 mb-1 group-hover:animate-pulse" />
-                                <span className="text-[10px] font-bold text-zinc-300">SHIELD</span>
+                                <span className="text-[10px] font-bold text-zinc-300">실드</span>
                                 {!disabled && <span className="text-[10px] text-cyan-400">${sa.cost}</span>}
                             </button>
                         );
@@ -4822,11 +4822,11 @@ const App = () => {
                 onClick={startWave}
                 className="col-span-2 md:col-span-1 bg-green-900/20 border border-green-600 text-green-400 hover:bg-green-500 hover:text-black transition-all px-6 rounded font-bold text-lg flex items-center justify-center uppercase tracking-wider"
               >
-                  <Play size={24} className="mr-2" /> ENGAGE
+                  <Play size={24} className="mr-2" /> 교전 개시
               </button>
           </div>
           <div className="text-center text-xs text-zinc-600 mt-2">
-            Click turrets or shield generators to upgrade
+            포탑이나 실드 발생기를 클릭하면 강화됩니다
           </div>
       </div>
 
