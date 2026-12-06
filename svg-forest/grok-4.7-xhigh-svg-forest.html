@@ -196,12 +196,12 @@
 
 <div id="veil" role="dialog" aria-modal="true" aria-labelledby="title">
   <div class="card">
-    <p class="kicker">Shed sea of Orryx</p>
+    <p class="kicker">오릭스가 흘린 바다</p>
     <h1 id="title">소금 유리 합창단</h1>
-    <p class="lede">The moon Orryx cracked on a windless night and shed its inner sea as salt. The salt remembered every song it had ever been, and where it settled the ground became glass that can hold a chord.</p>
-    <p class="lede">Choir-Keepers planted resonator spires to turn weather into harmony. When a Keeper was finished, their lantern stayed behind and kept walking. Those are the motes. Haloferns grow in the rings a song leaves on the salt. The arches are places someone stopped to listen, and the salt rose around them.</p>
-    <p class="lede">You were never written into a spire. The plain does not know your name, so it cannot keep your feet. There is no rim. There are only measures. Walk, and let distance change the chord.</p>
-    <button id="begin" type="button">Begin walking</button>
+    <p class="lede">달 오릭스는 바람 없는 밤에 갈라져 속의 바다를 소금으로 흘렸습니다. 소금은 자신이 한때 불렀던 모든 노래를 기억했고, 그것이 내려앉은 땅은 화음을 담을 수 있는 유리가 되었습니다.</p>
+    <p class="lede">합창 지킴이들은 날씨를 화음으로 바꾸려고 공명 첨탑을 심었습니다. 지킴이가 일을 마치면 그의 등불은 남아 계속 걸었습니다. 그것이 티끌입니다. 할로펀은 노래가 소금 위에 남기는 고리에서 자랍니다. 아치는 누군가 귀 기울이려 멈춰 선 자리로, 그 주위로 소금이 솟았습니다.</p>
+    <p class="lede">당신은 첨탑에 쓰인 적이 없습니다. 평원은 당신의 이름을 모르기에 당신의 발을 붙잡지 못합니다. 가장자리는 없고 마디만 있습니다. 걸으세요. 거리가 화음을 바꾸게 두세요.</p>
+    <button id="begin" type="button">걷기 시작</button>
     <p class="controls" id="how"></p>
   </div>
 </div>
@@ -239,11 +239,11 @@
   const howEl = document.getElementById("how");
 
   howEl.textContent = coarse
-    ? "Left stick walks forward and back. Right stick turns, and slides up or down to tilt your gaze. Both sticks work at once."
-    : "WASD or the arrow keys walk and turn. Click and drag to look around.";
+    ? "왼쪽 스틱은 앞뒤로 걷기. 오른쪽 스틱은 회전하며, 위아래로 밀면 시선이 기웁니다. 두 스틱을 동시에 쓸 수 있습니다."
+    : "WASD 또는 방향키로 걷고 회전합니다. 클릭하고 드래그해 둘러보세요.";
   hintEl.textContent = coarse
-    ? "Left stick walks · right stick turns"
-    : "WASD or arrows to walk and turn · drag to look";
+    ? "왼쪽 스틱 걷기 · 오른쪽 스틱 회전"
+    : "WASD 또는 방향키로 걷기·회전 · 드래그로 둘러보기";
 
   const player = { x: 0, z: 0, yaw: 0.04, pitch: -0.08 };
   const held = new Set();

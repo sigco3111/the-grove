@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#12152f">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23151733'/%3E%3Cpath d='M43 12a21 21 0 1 0 7 33A23 23 0 0 1 43 12Z' fill='%23dff4cf'/%3E%3C/svg%3E">
-  <title>Lumenroot — The Garden Beneath the Broken Moon</title>
+  <title>루멘루트 — 부서진 달 아래의 정원</title>
   <style>
     :root {
       color-scheme: dark;
@@ -679,7 +679,7 @@
   </style>
 </head>
 <body>
-  <main id="game" aria-label="Lumenroot, a first-person exploration game">
+  <main id="game" aria-label="루멘루트, 1인칭 탐험 게임">
     <svg id="world" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" tabindex="0" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="sky-gradient" x1="0" y1="0" x2="0" y2="1">
@@ -888,8 +888,8 @@
 
     <div id="hud" aria-hidden="false">
       <div id="place-cluster" class="hud-cluster">
-        <span class="hud-kicker">Umbral field survey</span>
-        <span id="place-name">Nacre Apron</span>
+        <span class="hud-kicker">그늘 들판 조사</span>
+        <span id="place-name">진주빛 앞치마</span>
       </div>
 
       <div id="compass-cluster" class="hud-cluster" aria-label="Compass">
@@ -904,37 +904,37 @@
 
       <div id="reticle" aria-hidden="true"></div>
       <div id="coordinates"><strong id="coordinate-value">E 000 · N 000</strong><span>lumenroot survey</span></div>
-      <div id="seed-chip"><span class="seed-mark" aria-hidden="true"></span><span id="seed-count">0 / 6 seeds</span></div>
+      <div id="seed-chip"><span class="seed-mark" aria-hidden="true"></span><span id="seed-count">씨앗 0 / 6</span></div>
       <div id="toast" role="status"><strong id="toast-title"></strong><span id="toast-body"></span></div>
       <div id="live-region" aria-live="polite"></div>
     </div>
 
     <div id="touch-controls" aria-label="터치 이동 조작">
-      <div id="move-stick" class="joystick" role="group" aria-label="Move joystick: up and down">
+      <div id="move-stick" class="joystick" role="group" aria-label="이동 조이스틱: 위아래">
         <span class="joystick-label">이동</span><span class="joystick-knob"></span>
       </div>
-      <div id="turn-stick" class="joystick" role="group" aria-label="Turn joystick: left and right">
+      <div id="turn-stick" class="joystick" role="group" aria-label="회전 조이스틱: 좌우">
         <span class="joystick-label">턴</span><span class="joystick-knob"></span>
       </div>
     </div>
 
     <section id="intro-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="game-title">
       <div class="folio">
-        <span class="eyebrow">A first-person field walk</span>
+        <span class="eyebrow">1인칭 현장 산책</span>
         <h1 id="game-title">Lumenroot</h1>
-        <p class="subtitle">The Garden Beneath the Broken Moon</p>
-        <p class="lede">When the moon broke, its silver fell into the wetland and took root. Now vesper trees sing in frequencies only the lonely can hear, while lanternwings carry half-remembered light between buried wells.</p>
-        <p class="lede">You are the last moon-shearer. Recover six eclipse seeds from the endless Umbral Forest. Nothing here wishes harm; the forest is only trying to remember the shape of the sky.</p>
+        <p class="subtitle">부서진 달 아래의 정원</p>
+        <p class="lede">달이 부서졌을 때 그 은빛은 습지에 떨어져 뿌리를 내렸습니다. 이제 저녁 나무들은 외로운 이만 들을 수 있는 주파수로 노래하고, 등불날개는 묻힌 우물들 사이로 반쯤 기억난 빛을 나릅니다.</p>
+        <p class="lede">당신은 마지막 달 깎는 사람입니다. 끝없는 그늘 숲에서 월식 씨앗 여섯 개를 되찾으세요. 여기엔 해를 끼치려는 것이 없습니다. 숲은 하늘의 모양을 기억하려 애쓸 뿐입니다.</p>
         <div class="folio-rule"></div>
-        <div class="control-grid" aria-label="Desktop controls">
-          <div><kbd>W</kbd><kbd>S</kbd><span>walk / retreat</span></div>
+        <div class="control-grid" aria-label="데스크톱 조작">
+          <div><kbd>W</kbd><kbd>S</kbd><span>걷기 / 물러나기</span></div>
           <div><kbd>A</kbd><kbd>D</kbd><span>step sideways</span></div>
           <div><kbd>←</kbd><kbd>→</kbd><span>돌기</span></div>
           <div><kbd>드래그</kbd><span>look with mouse</span></div>
         </div>
         <div class="button-row">
-          <button id="start-button" class="modal-button primary" type="button">Enter the forest</button>
-          <span class="fine-print">On touch screens, use both lower-corner joysticks at once.</span>
+          <button id="start-button" class="modal-button primary" type="button">숲으로 들어가기</button>
+          <span class="fine-print">터치 화면에서는 양쪽 아래 모서리의 조이스틱을 함께 사용하세요.</span>
         </div>
       </div>
     </section>
@@ -943,28 +943,28 @@
       <div class="folio">
         <div class="panel-title">
           <div>
-            <span class="eyebrow">Walk suspended</span>
-            <h2 id="guide-title">Moon-shearer's field guide</h2>
+            <span class="eyebrow">부유하며 걷기</span>
+            <h2 id="guide-title">달 깎는 사람의 현장 안내서</h2>
           </div>
-          <span id="fragment-count" class="fragment-count">0 of 6</span>
+          <span id="fragment-count" class="fragment-count">6개 중 0개</span>
         </div>
         <div class="folio-rule"></div>
-        <p class="lede">Moonwell fragments surface when you walk close to their cairns. The path continues in every direction; the same forest returns when you retrace your steps.</p>
-        <div id="journal" aria-label="Recovered moonwell fragments"></div>
+        <p class="lede">돌무더기 가까이 걸어가면 달우물 단편이 떠오릅니다. 길은 사방으로 이어지고, 왔던 길을 되짚으면 같은 숲이 돌아옵니다.</p>
+        <div id="journal" aria-label="되찾은 달우물 단편"></div>
         <div class="control-grid" aria-label="조작">
-          <div><kbd>W</kbd><kbd>S</kbd><span>walk / retreat</span></div>
+          <div><kbd>W</kbd><kbd>S</kbd><span>걷기 / 물러나기</span></div>
           <div><kbd>A</kbd><kbd>D</kbd><span>step sideways</span></div>
           <div><kbd>←</kbd><kbd>→</kbd><span>돌기</span></div>
           <div><kbd>드래그</kbd><span>mouse look</span></div>
-          <div><kbd>Esc</kbd><span>pause / resume</span></div>
+          <div><kbd>Esc</kbd><span>일시정지 / 재개</span></div>
           <div><kbd>H</kbd><span>open this guide</span></div>
         </div>
         <div class="button-row">
-          <button id="resume-button" class="modal-button primary" type="button">Return to the path</button>
-          <button id="motion-button" class="modal-button" type="button" aria-pressed="false">Motion: full</button>
-          <button id="forget-button" class="text-button" type="button">Forget recovered fragments</button>
+          <button id="resume-button" class="modal-button primary" type="button">길로 돌아가기</button>
+          <button id="motion-button" class="modal-button" type="button" aria-pressed="false">모션: 전체</button>
+          <button id="forget-button" class="text-button" type="button">되찾은 단편 잊기</button>
         </div>
-        <p class="fine-print">Reduced motion disables head bob, moth drift, and sky parallax while preserving exploration.</p>
+        <p class="fine-print">모션 줄이기는 탐험은 유지하면서 머리 흔들림, 나방 표류, 하늘 시차 효과를 끕니다.</p>
       </div>
     </section>
   </main>
@@ -1021,17 +1021,17 @@
     const turnStick = document.getElementById("turn-stick");
 
     const FRAGMENTS = [
-      { title: "The Waking Seed", text: "A moon-seed remembers warmth as a round yellow memory." },
-      { title: "Rain Kept in a Bell", text: "The first rain fell upward and has not yet found the sea." },
-      { title: "The Borrowed Shore", text: "At low tide, the wetland shows a coastline no map admits." },
-      { title: "A Root Facing Up", text: "Some roots climb toward a sky they remember leaving." },
-      { title: "The Patient Eclipse", text: "The broken moon will reunite when all six fragments sing." },
-      { title: "Lanternwing Errand", text: "The moths carry echoes between roots so no memory falls alone." }
+      { title: "깨어나는 씨앗", text: "달 씨앗은 온기를 둥글고 노란 기억으로 기억합니다." },
+      { title: "종 속에 간직된 비", text: "첫 비는 위로 내렸고 아직 바다를 찾지 못했습니다." },
+      { title: "빌린 해안", text: "썰물이면 습지는 어떤 지도에도 없는 해안선을 보여 줍니다." },
+      { title: "위를 향한 뿌리", text: "어떤 뿌리는 떠나온 것을 기억하는 하늘을 향해 오릅니다." },
+      { title: "참을성 있는 월식", text: "부서진 달은 여섯 조각이 모두 노래할 때 다시 하나가 됩니다." },
+      { title: "등불날개의 심부름", text: "나방들은 어떤 기억도 홀로 떨어지지 않도록 뿌리 사이로 메아리를 나릅니다." }
     ];
 
     const REGIONS = [
-      "Nacre Apron", "Mothwake Fen", "The Copper Roots", "Aster Shallows",
-      "Quiet Orrery", "Rainbell Reach", "Old Moon Furrow", "Opal Drift"
+      "진주빛 앞치마", "나방 자취 늪", "구리 뿌리", "별꽃 얕은 물",
+      "고요한 천체의", "비종 물가", "옛 달 이랑", "오팔 표류"
     ];
 
     const player = { x: 0, z: 0, vx: 0, vz: 0, yaw: 0.18, pitch: -0.015 };
@@ -1445,7 +1445,7 @@
           liveRegion.textContent = `${fragment.title} recovered. ${foundLore.size} of 6 eclipse seeds.`;
           if (foundLore.size === FRAGMENTS.length) {
             setTimeout(() => {
-              if (game.started && !game.paused) showToast("The eclipse seed is whole", "The forest has remembered the shape of the sky. Keep walking; Lumenroot has no final edge.", 7);
+              if (game.started && !game.paused) showToast("월식 씨앗이 온전합니다", "The forest has remembered the shape of the sky. Keep walking; Lumenroot has no final edge.", 7);
             }, 1300);
           }
         }
@@ -1479,10 +1479,10 @@
         number.className = "index";
         number.textContent = `Fragment ${String(index + 1).padStart(2, "0")}`;
         const title = document.createElement("strong");
-        title.textContent = found ? fragment.title : "Unread moonwell";
+        title.textContent = found ? fragment.title : "읽지 않은 달우물";
         const text = document.createElement(found ? "p" : "span");
         text.className = found ? "" : "sealed";
-        text.textContent = found ? fragment.text : "Its words rest beneath an unopened cap.";
+        text.textContent = found ? fragment.text : "그 말은 열리지 않은 뚜껑 아래 쉬고 있습니다.";
         article.append(number, title, text);
         journal.appendChild(article);
       });
@@ -1495,7 +1495,7 @@
       const north = Math.round(player.z);
       coordinateValue.textContent = `E ${String(east).padStart(4, "0")} · N ${String(north).padStart(4, "0")}`;
       const regionIndex = positiveModulo(Math.floor((player.x - player.z) / 180) + 2, REGIONS.length);
-      placeName.textContent = foundLore.size === 6 ? "The Remembered Sky" : REGIONS[regionIndex];
+      placeName.textContent = foundLore.size === 6 ? "기억된 하늘" : REGIONS[regionIndex];
       const degrees = positiveModulo(player.yaw * 180 / Math.PI, 360);
       compassNeedle.style.transform = `rotate(${degrees.toFixed(2)}deg)`;
       const cardinals = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
@@ -1547,7 +1547,7 @@
       document.body.classList.add("is-playing");
       world.focus({ preventScroll: true });
       ensureChunks(true);
-      showToast("The path begins at Nacre Apron", "Walk toward a ring of pale stones. The forest repeats when you return, but it never ends.", 5.5);
+      showToast("길은 진주빛 앞치마에서 시작합니다", "창백한 돌 고리를 향해 걸어가세요. 돌아오면 숲은 되풀이되지만 끝나지는 않습니다.", 5.5);
     }
 
     function openGuide() {
@@ -1575,7 +1575,7 @@
       foundLore.clear();
       saveArchive();
       renderArchiveUI();
-      liveRegion.textContent = "Recovered fragments forgotten.";
+      liveRegion.textContent = "되찾은 단편을 잊었습니다.";
     });
 
     window.addEventListener("keydown", (event) => {

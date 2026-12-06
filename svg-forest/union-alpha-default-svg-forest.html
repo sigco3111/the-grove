@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#153c40">
-<title>The Weather Left Behind — Union Alpha</title>
+<title>남겨진 날씨 — 유니온 알파</title>
 <style>
 :root{color-scheme:dark;--paper:#f7e4bc;--ink:#153c40;--muted:#b9ccbf;--orange:#eaa169}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -134,26 +134,26 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--orange);outline-off
 <rect width="100%" height="220" fill="url(#header-wash)" pointer-events="none"/>
 </svg>
 <div class="hud">
- <header class="top"><div class="brand"><div class="eyebrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor"/><path d="M12 0V7M12 17V24M0 12H7M17 12H24M8 16L16 8" stroke="currentColor"/></svg>Department of Unsent Weather</div><h1>The Weather<br><em>Left Behind</em></h1><div class="edition">A field expedition into the almost-rain.</div></div><div class="actions"><button class="button" id="guide-open">Field guide ↗</button><button class="button" id="motion" aria-pressed="true">Motion: on</button></div></header>
+ <header class="top"><div class="brand"><div class="eyebrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor"/><path d="M12 0V7M12 17V24M0 12H7M17 12H24M8 16L16 8" stroke="currentColor"/></svg>부치지 않은 날씨 부서</div><h1>날씨는<br><em>남겨졌다</em></h1><div class="edition">거의 비가 되려던 것을 향한 현장 탐험.</div></div><div class="actions"><button class="button" id="guide-open">안내서 ↗</button><button class="button" id="motion" aria-pressed="true">모션: 켜짐</button></div></header>
  <div class="compass"><svg viewBox="0 0 180 39" fill="none" aria-hidden="true"><path d="M10 25H170M10 22V28M40 23V27M70 23V27M110 23V27M140 23V27M170 22V28" stroke="currentColor" opacity=".4"/><g id="needle"><path d="M90 4L85 17 90 14 95 17Z" fill="currentColor"/><path d="M90 14V33" stroke="currentColor" opacity=".6"/></g></svg><div class="small" id="bearing">N · 000°</div></div>
- <div class="bottom"><div class="destination"><div class="small" id="mission-label">Follow the needle · recover a forecast</div><div id="destination">The first almost-rain</div><div class="progress" id="progress"></div><div id="distance">FIELD NOTES / 000 M WALKED</div></div><div class="instructions"><div><span class="key">W</span><span class="key">S</span> 걷기 <span class="key">A</span><span class="key">D</span> 돌기</div><div>Arrow keys also work · drag the view to look</div><div>Approach a lit barometer house to collect its forecast</div></div></div>
+ <div class="bottom"><div class="destination"><div class="small" id="mission-label">바늘을 따라가 · 예보를 되찾으세요</div><div id="destination">첫 번째 거의 비</div><div class="progress" id="progress"></div><div id="distance">현장 노트 / 000 M 걸음</div></div><div class="instructions"><div><span class="key">W</span><span class="key">S</span> 걷기 <span class="key">A</span><span class="key">D</span> 돌기</div><div>방향키도 사용 가능 · 화면을 드래그해 둘러보기</div><div>불 켜진 기압계 집에 다가가 예보를 모으세요</div></div></div>
 </div>
 <svg class="reticle" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 3V6M9 12V15M3 9H6M12 9H15" stroke="#f9e5be" stroke-width="1"/></svg>
-<div id="cue">The city is gone. Its weather is still waiting.</div>
-<div id="notice" role="status" aria-live="polite"><div class="small">Forecast recovered</div><div id="notice-title"></div><div id="notice-text"></div></div>
+<div id="cue">도시는 사라졌습니다. 그 날씨는 아직 기다리고 있습니다.</div>
+<div id="notice" role="status" aria-live="polite"><div class="small">예보 회수됨</div><div id="notice-title"></div><div id="notice-text"></div></div>
 <div id="walk-stick" class="stick" role="group" aria-label="걷기 조이스틱: 위로 드래그하면 앞으로, 아래로 드래그하면 뒤로 걷습니다"><span class="stick-label">걷기</span><span class="knob"></span></div>
-<div id="look-stick" class="stick" role="group" aria-label="Turn joystick: drag left or right"><span class="stick-label">턴</span><span class="knob"></span></div>
+<div id="look-stick" class="stick" role="group" aria-label="회전 조이스틱: 좌우로 드래그"><span class="stick-label">턴</span><span class="knob"></span></div>
 <dialog id="guide" aria-labelledby="guide-title">
- <div class="guide-head"><span class="eyebrow">Field manual / no. 071</span><svg viewBox="0 0 34 38" fill="none" aria-hidden="true"><path d="M5 36V12Q17-7 29 12V36ZM1 36H33" stroke="currentColor"/><circle cx="17" cy="15" r="6" stroke="currentColor"/><path d="M17 15L20 11M13 26H21M13 30H21" stroke="currentColor"/></svg></div>
- <h2>It rained upward.<br>Then the city followed.</h2>
- <p>On a Tuesday nobody remembers, every raindrop changed its mind. The gutters rose first. Then the roofs. By evening, the city was a small dark shape beyond the sun.</p>
- <p>Only the Department of Unsent Weather stayed behind. Its copper umbrellas still grow. Its paper skates still migrate. And inside its barometer houses, five forecasts wait for a day that never came.</p>
- <div class="specimens"><div><svg viewBox="-130 -365 260 380" aria-hidden="true"><use href="#umbrella"/></svg><span>Copper umbrella</span></div><div><svg viewBox="-100 -330 200 345" aria-hidden="true"><use href="#house"/></svg><span>Barometer house</span></div><div><svg viewBox="-85 -50 170 185" aria-hidden="true"><use href="#skate"/></svg><span>Paper skate</span></div></div>
- <p><strong>You are the last field courier.</strong> Follow the compass needle to a lit house. Walk close to recover its forecast. Find all five, or simply keep walking. The fields have no edge.</p>
- <p><strong>데스크톱:</strong> W/S or ↑/↓ to walk; A/D or ←/→ to turn. Click and drag to look. <strong>Touch:</strong> use the left stick to walk and the right to turn, together. Turn motion off to remove head bob and ambient drift.</p>
- <div class="eyebrow">Your recovered forecasts</div><ul id="journal"></ul>
- <button class="button" id="guide-close">Return to the field →</button>
- <footer>All scenery is SVG. No images. No libraries.<br>Union Alpha · maker currently anonymous · progress is saved on this device when storage is available.</footer>
+ <div class="guide-head"><span class="eyebrow">현장 매뉴얼 / 제071호</span><svg viewBox="0 0 34 38" fill="none" aria-hidden="true"><path d="M5 36V12Q17-7 29 12V36ZM1 36H33" stroke="currentColor"/><circle cx="17" cy="15" r="6" stroke="currentColor"/><path d="M17 15L20 11M13 26H21M13 30H21" stroke="currentColor"/></svg></div>
+ <h2>비가 위로 내렸다.<br>그러자 도시가 뒤따랐다.</h2>
+ <p>아무도 기억하지 못하는 어느 화요일, 모든 빗방울이 마음을 바꾸었다. 처마 홈통이 먼저 올랐다. 그다음 지붕들. 저녁이 되자 도시는 해 너머의 작고 어두운 형체가 되었다.</p>
+ <p>부치지 않은 날씨 부서만 남았다. 구리 우산은 여전히 자라고, 종이 스케이트는 여전히 이동하며, 기압계 집 안에서는 오지 않은 날을 위한 예보 다섯 개가 기다린다.</p>
+ <div class="specimens"><div><svg viewBox="-130 -365 260 380" aria-hidden="true"><use href="#umbrella"/></svg><span>구리 우산</span></div><div><svg viewBox="-100 -330 200 345" aria-hidden="true"><use href="#house"/></svg><span>기압계 집</span></div><div><svg viewBox="-85 -50 170 185" aria-hidden="true"><use href="#skate"/></svg><span>종이 스케이트</span></div></div>
+ <p><strong>당신은 마지막 현장 배달부입니다.</strong> 나침반 바늘을 따라 불 켜진 집으로 가세요. 가까이 걸어가 예보를 되찾으세요. 다섯 개를 모두 찾거나 그냥 계속 걸으세요. 들판에는 끝이 없습니다.</p>
+ <p><strong>데스크톱:</strong> W/S 또는 ↑/↓로 걷기, A/D 또는 ←/→로 회전. 클릭하고 드래그해 둘러보기. <strong>터치:</strong> 왼쪽 스틱으로 걷고 오른쪽으로 회전하세요. 함께 쓸 수 있습니다. 모션을 끄면 머리 흔들림과 주변 흐름이 사라집니다.</p>
+ <div class="eyebrow">되찾은 예보</div><ul id="journal"></ul>
+ <button class="button" id="guide-close">들판으로 돌아가기 →</button>
+ <footer>모든 풍경은 SVG입니다. 이미지 없음. 라이브러리 없음.<br>유니온 알파 · 제작자 현재 익명 · 저장소를 쓸 수 있으면 진행 상황이 이 기기에 저장됩니다.</footer>
 </dialog>
 <script>
 (() => {
@@ -167,11 +167,11 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--orange);outline-off
  const svg=$('world'), layer=$('objects'), guide=$('guide');
  const state={x:0,z:0,yaw:0,distance:0,travel:0,time:0,bob:0,walk:0,turn:0,paused:false,motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,frames:0};
  const forecasts=[
-  {x:8,z:30,name:'The first almost-rain',short:'Rain, almost',text:'A light rain was expected at 4:12. Someone had already brought in the washing.'},
-  {x:-40,z:67,name:'A wind for the homeward',short:'A homeward wind',text:'A west wind, gentle enough to carry the smell of bread all the way to the station.'},
-  {x:53,z:105,name:'The afternoon in amber',short:'An amber afternoon',text:'Sun until evening. The girl in apartment nine would have learned to ride her bicycle.'},
-  {x:2,z:162,name:'Snow without a season',short:'Unseasonable snow',text:'Three inches of snow. Every footprint would have led to a door with a light behind it.'},
-  {x:-67,z:196,name:'Tomorrow, at last',short:'A possible tomorrow',text:'Clear skies. Nothing remarkable. A perfectly ordinary day. The rarest forecast of all.'}
+  {x:8,z:30,name:'첫 번째 거의 비',short:'비, 거의',text:'4시 12분에 가벼운 비가 예상되었다. 누군가는 이미 빨래를 걷었다.'},
+  {x:-40,z:67,name:'귀가하는 이를 위한 바람',short:'귀가의 바람',text:'빵 냄새를 역까지 실어 올 만큼 부드러운 서풍.'},
+  {x:53,z:105,name:'호박색 오후',short:'호박빛 오후',text:'저녁까지 해. 아홉 호 아파트의 소녀는 자전거 타는 법을 배웠을 것이다.'},
+  {x:2,z:162,name:'계절 없는 눈',short:'철 지난 눈',text:'눈 세 인치. 모든 발자국이 불빛 켜진 문으로 이어졌을 것이다.'},
+  {x:-67,z:196,name:'마침내, 내일',short:'가능한 내일',text:'맑은 하늘. 특별한 건 없다. 아주 평범한 날. 가장 드문 예보.'}
  ];
  const SAVE='unsent-weather-v1';let found=new Set();
  try{const a=JSON.parse(localStorage.getItem(SAVE)||'[]');if(Array.isArray(a))found=new Set(a.filter(n=>Number.isInteger(n)&&n>=0&&n<5));}catch{}
@@ -267,17 +267,17 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--orange);outline-off
  function collect(i){
   if(found.has(i))return;found.add(i);try{localStorage.setItem(SAVE,JSON.stringify([...found]));}catch{}
   updateJournal();$('notice-title').textContent=forecasts[i].short;$('notice-text').textContent=forecasts[i].text;$('notice').classList.add('show');noticeUntil=state.time+9;
-  if(found.size===5){$('notice-title').textContent='Tomorrow is possible.';$('notice-text').textContent='Five forecasts delivered to an empty sky. Somewhere, a window opens. The fields remain yours to wander.';noticeUntil=state.time+14;}
+  if(found.size===5){$('notice-title').textContent='내일은 가능합니다.';$('notice-text').textContent='빈 하늘에 전달된 다섯 개의 예보. 어딘가에서 창이 열립니다. 들판은 계속 당신이 거닐 몫입니다.';noticeUntil=state.time+14;}
  }
  function updateUI(){
   const n=nearest(),deg=((state.yaw*180/Math.PI)%360+360)%360,dir=['N','NE','E','SE','S','SW','W','NW'][Math.round(deg/45)%8];
   $('bearing').textContent=`${dir} · ${Math.round(deg)%360+'°'}`;
   const angle=n?wrap(Math.atan2(n.x-state.x,n.z-state.z)-state.yaw)*180/Math.PI:0;
   $('needle').setAttribute('transform',`rotate(${angle.toFixed(1)} 90 19)`);
-  $('destination').textContent=n?n.name:'All weather accounted for';
-  $('mission-label').textContent=n?`Follow the needle · ${Math.ceil(n.d)} m to forecast`:'Five ordinary miracles · keep wandering';
+  $('destination').textContent=n?n.name:'모든 날씨가 정산되었습니다';
+  $('mission-label').textContent=n?`Follow the needle · ${Math.ceil(n.d)} m to forecast`:'다섯 개의 평범한 기적 · 계속 거닐기';
   $('distance').textContent=`FIELD NOTES / ${String(Math.floor(state.distance)).padStart(3,'0')} M WALKED`;
-  $('cue').textContent=state.time<9?'The city is gone. Its weather is still waiting.':n&&n.d<15?'A forecast is waiting inside. Walk a little closer.':'';
+  $('cue').textContent=state.time<9?'도시는 사라졌습니다. 그 날씨는 아직 기다리고 있습니다.':n&&n.d<15?'안에 예보가 기다립니다. 조금 더 가까이 걸어가세요.':'';
   if(state.time>noticeUntil)$('notice').classList.remove('show');
  }
  function update(dt){

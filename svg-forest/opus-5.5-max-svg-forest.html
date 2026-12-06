@@ -914,7 +914,7 @@ function regionCell(i, j) {
   r = { i, j, key: k, x: (i + 0.2 + 0.6 * hash2(i, j, SEED ^ 11)) * R, z: (j + 0.2 + 0.6 * hash2(i, j, SEED ^ 12)) * R,
         type: h < 0.37 ? 'reef' : h < 0.7 ? 'kelp' : 'flats' };
   if (i === 0 && j === 0) { r.x = 0; r.z = 20; r.type = 'flats'; }
-  if (i === 0 && j === 0) r.name = 'The Whalefall Flats';
+  if (i === 0 && j === 0) r.name = '고래 낙하 평원';
   else {
     const N = NAMES[r.type];
     r.name = (hash2(i, j, SEED ^ 33) < 0.7 ? 'The ' : '') + N.a[hash2(i, j, SEED ^ 31) * N.a.length | 0] + ' ' + N.n[hash2(i, j, SEED ^ 32) * N.n.length | 0];
@@ -1828,30 +1828,30 @@ function render(dt) {
    LETTERS FROM THE OVERWATER
    ===================================================================== */
 const LETTERS = [
-  ['To whoever finds this first: hello from the Overwater. We have watched your little lights for years. Walk toward the thin shafts of light. That is where the rest of our letters fall.', 'the crew of the Quiet Gannet'],
-  ['Cook swears anything dropped over the rail falls up forever. Cook is a liar. I dropped his spoon and it fell to you. Keep it.', 'Tam, ship’s boy'],
-  ['My grandmother was born on the Floor, before the Turning. She said the sand sang when the tide went out. Does it still sing?', 'M. Orrin, bosun'],
-  ['We are becalmed above a kelpwood so tall its tips brush our keel. All night it knocks on the hull like someone asking to come in.', 'second watch, the Heron'],
-  ['The captain forbids us to look down. He says it gives men the vertigo of heaven. I look down every night. You are very beautiful from here.', 'unsigned'],
-  ['Is it true you have to walk everywhere? No wind, no current, nothing to carry you? That seems very brave, or very patient.', 'Lise, sailmaker'],
-  ['A whale went down past our bow this morning, deeper than any of us have seen one go. If it reaches your sky, tell it we are sorry about the harpoons.', 'the Merrow'],
-  ['We are anchored over the wreck of our sister ship, the Wren. Her masts reach up at us across the gap like a hand. Tell her we came back.', 'Captain J. Halloran'],
-  ['I dropped my ring. It was never going to fit. Keep it, sell it, or throw it back up at us, whichever makes the better story.', 'a bride, probably not'],
-  ['HELLO. HELLO. HELLO. Do you have dogs down there.', 'Pip, age seven'],
-  ['The rope-maker says we could braid a line long enough to reach you. The purser says it would cost more than the ship. The rope-maker has started anyway.', 'the Long Patience'],
-  ['When our dead are given to the sea, they fall to you now. Be gentle with them. Most of them were gentle with us.', 'Father Aubel, ship’s chaplain'],
-  ['Nineteen days out of Harrowmouth. The compass still points north, which is more than any of us can say.', 'the navigator'],
-  ['At night your coral glows faintly, like a town seen from a hill. Is anyone home?', 'a passenger'],
-  ['We lowered a lantern on sixty fathoms of line. It swung over a white field of bones and something waved. Was that you?', 'deckhand Ferro'],
-  ['The old charts show your Floor as blue. It is not blue at all. It is gold, and it moves when the light moves.', 'an apprentice mapmaker'],
-  ['I have a theory that somewhere the sea still touches the ground. The navigator says it is nonsense. The navigator has also never found anything.', 'R.'],
-  ['Enclosed: one pressed flower from the last island we passed. I do not know what it is called. Neither will you. Let us name it together.', 'Wen'],
-  ['Storm tonight. From below it must look like the whole sky is boiling. Do not worry. We have tied everything down, including the cat.', 'the Goodwife Marle'],
-  ['The fish up here remember the Floor. Sometimes whole schools turn and stare down at it, all at once, as if listening.', 'a fisher'],
-  ['If you are lonely, look up at the fourth bell of evening. We will be the ship with the green lamp at the stern.', 'the Lantern Wife'],
-  ['Every letter we send down is an apology for something. This one is for the anchors. We know they frighten you.', 'the anchor watch'],
-  ['I wrote you a song, but the bosun made me throw it overboard for being terrible. It is probably on its way down. Sorry in advance.', 'Dov, fiddler'],
-  ['Tell me something true about the ground. Anything. I have forgotten what it is like to stand on something that does not move.', 'Captain E. Saltonstall'],
+  ['이걸 가장 먼저 찾은 분께: 오버워터에서 안부 전합니다. 우리는 수년째 당신들의 작은 불빛을 지켜보았어요. 가느다란 빛줄기 쪽으로 걸어가세요. 나머지 편지들이 떨어지는 곳입니다.', '조용한 가넷호 선원 일동'],
+  ['요리사는 난간 너머로 떨어뜨린 건 영원히 위로 떨어진다고 우깁니다. 요리사는 거짓말쟁이예요. 그의 숟가락을 떨어뜨렸더니 당신들에게 갔습니다. 가지세요.', '탐, 배의 소년'],
+  ['우리 할머니는 대전환 이전, 바닥에서 태어났어요. 썰물이면 모래가 노래했대요. 지금도 노래하나요?', 'M. 오린, 갑판장'],
+  ['우리는 끝이 용골을 스치는 아주 높은 켈프 숲 위에서 바람 없이 멈춰 있습니다. 밤새 누가 들어오게 해 달라는 듯 선체를 두드립니다.', '해오라기호 둘째 당직'],
+  ['선장은 아래를 보지 말라고 합니다. 하늘의 현기증이 생긴다고요. 저는 매일 밤 아래를 봅니다. 여기서 보면 당신들은 정말 아름다워요.', 'unsigned'],
+  ['어디든 걸어 다녀야 한다는 게 사실인가요? 바람도 조류도 실어 줄 것도 없이요? 아주 용감하거나 아주 참을성 있는 일 같아요.', '리제, 돛 제작자'],
+  ['오늘 아침 고래 한 마리가 뱃머리 옆으로 우리가 본 어떤 고래보다 깊이 내려갔습니다. 그것이 당신들의 하늘에 닿거든, 작살 일은 미안하다고 전해 주세요.', '메로우호'],
+  ['우리는 자매선 렌호의 잔해 위에 닻을 내렸습니다. 돛대가 틈을 건너 손처럼 우리에게 뻗어 옵니다. 우리가 돌아왔다고 전해 주세요.', 'J. 핼러런 선장'],
+  ['반지를 떨어뜨렸어요. 어차피 맞지 않았죠. 가지든 팔든 우리 쪽으로 다시 던지든, 이야기가 더 좋아지는 쪽으로 하세요.', '신부(아마도 아님)'],
+  ['안녕. 안녕. 안녕. 거기 강아지 있어요?', '핍, 일곱 살'],
+  ['밧줄장이는 당신에게 닿을 만큼 긴 줄을 꼴 수 있다고 합니다. 경리는 배보다 비싸다고 합니다. 밧줄장이는 벌써 꼬기 시작했습니다.', '롱 페이션스호'],
+  ['우리 죽은 이들을 바다에 보내면 이제 당신들에게 떨어집니다. 부드럽게 대해 주세요. 그들 대부분은 우리에게 부드러웠어요.', '오벨 신부, 선상 사제'],
+  ['해러우마우스를 떠난 지 열아흐레. 나침반은 아직 북을 가리킵니다. 우리 중 누구보다 낫습니다.', 'the navigator'],
+  ['밤이면 당신들의 산호가 언덕에서 본 마을처럼 희미하게 빛나요. 집에 누구 있나요?', 'a passenger'],
+  ['육십 길 줄에 등불을 내렸더니 뼈로 덮인 하얀 들판 위로 흔들렸고, 무언가가 손을 흔들었어요. 당신이었나요?', '갑판원 페로'],
+  ['옛 해도에는 당신들의 바닥이 파랗게 그려져 있어요. 전혀 파랗지 않죠. 금빛이고 빛이 움직이면 같이 움직여요.', 'an apprentice mapmaker'],
+  ['어딘가에서는 아직 바다가 땅에 닿는다는 게 제 가설이에요. 항해사는 말도 안 된다고 하죠. 항해사는 아무것도 찾아낸 적도 없어요.', 'R.'],
+  ['동봉: 마지막으로 지난 섬에서 딴 눌린 꽃 한 송이. 이름은 모릅니다. 당신도 모를 거예요. 우리 같이 이름을 지어 봐요.', 'Wen'],
+  ['오늘 밤 폭풍이에요. 아래에서 보면 하늘 전체가 끓는 것 같겠죠. 걱정 마세요. 고양이까지 전부 묶어 놨어요.', '마를 부인'],
+  ['여기 물고기들은 바닥을 기억해요. 가끔 떼 전체가 돌아서서 한꺼번에 아래를 응시해요, 귀 기울이듯이.', 'a fisher'],
+  ['외로우면 저녁 네 번째 종 때 위를 보세요. 고물에 초록 등을 단 배가 우리예요.', '등불 아내'],
+  ['우리가 아래로 보내는 편지는 모두 무언가에 대한 사과예요. 이건 닻에 대한 거예요. 닻이 당신들을 무섭게 하는 거 알아요.', 'the anchor watch'],
+  ['당신에게 노래를 써 줬는데 형편없다고 갑판장이 바다에 던지게 했어요. 아마 내려가는 중일 거예요. 미리 미안해요.', '도브, 바이올린 연주자'],
+  ['땅에 대해 사실인 걸 하나만 알려 줘요. 아무거나. 움직이지 않는 곳에 서는 게 어땠는지 잊어버렸어요.', 'E. 솔턴스톨 선장'],
 ];
 
 /* =====================================================================
@@ -1927,7 +1927,7 @@ function layoutHUD() {
   const touch = document.body.classList.contains('touch');
   HUD.hint.setAttribute('x', W / 2);
   HUD.hint.setAttribute('y', r1((touch ? H - 196 : H - 26) - ins.b));
-  HUD.hint.textContent = touch ? 'left stick walks · right stick turns · drag the view to look' : 'W S / ↑ ↓ walk · A D / ← → turn · drag to look · Shift to hurry';
+  HUD.hint.textContent = touch ? '왼쪽 스틱 걷기 · 오른쪽 스틱 회전 · 화면을 드래그해 둘러보기' : 'W S / ↑ ↓ 걷기 · A D / ← → 회전 · 드래그로 둘러보기 · Shift로 서두르기';
   if (HUD.stats) { HUD.stats.setAttribute('x', W - 10 - ins.r); HUD.stats.setAttribute('y', H - 10 - ins.b); }
 }
 let statAcc = 0, statN = 0, statT = 0;
@@ -1989,10 +1989,10 @@ function setupOverlay() {
   OV.letter = mk('g', { display: 'none' }, ov);
 }
 const LORE = [
-  'Three hundred years ago, on the Night of the Turning, the sea went up. It lifted off the world like a cloth drawn from a table and hung itself twenty fathoms overhead, surface facing down. It has stayed there ever since.',
-  'Its ships still sail it, upside down to us, masts pointing at our heads. Its whales pass over like weather. The light comes down through it green and shifting, and the kelp still climbs toward water it can almost touch.',
-  'What was left below is the Floor: the old seabed, dry and bright, where the coral kept building out of habit. Sailors always threw letters into the sea. Now the sea drops them down to us.',
-  'You are a Floorwalker. Where a thin shaft of light reaches the sand, a letter has fallen.',
+  '삼백 년 전 대전환의 밤에 바다가 올라갔습니다. 식탁에서 걷히는 천처럼 세상에서 들려 올라가, 수면을 아래로 향한 채 스무 길 머리 위에 걸렸습니다. 그 뒤로 줄곧 그대로입니다.',
+  '바다의 배들은 아직도 항해합니다. 우리 쪽에서는 거꾸로, 돛대가 우리 머리를 향한 채로. 고래는 날씨처럼 머리 위를 지나갑니다. 빛은 초록빛으로 일렁이며 내려오고, 켈프는 닿을 듯한 물을 향해 아직도 자랍니다.',
+  '아래에 남은 것은 바닥입니다. 마르고 밝은 옛 해저에서 산호는 습관처럼 계속 자랍니다. 선원들은 늘 바다에 편지를 던졌습니다. 이제 바다가 그것을 우리에게 떨어뜨립니다.',
+  '당신은 바닥 걷는 사람입니다. 가느다란 빛줄기가 모래에 닿는 곳에 편지가 떨어져 있습니다.',
 ];
 function layoutOverlay() {
   if (!OV.intro) return;
@@ -2041,8 +2041,8 @@ function layoutIntro() {
   const controls = (x0, y0, w) => {
     const touch = document.body.classList.contains('touch');
     const lines = touch
-      ? ['Left stick: walk forward and back', 'Right stick: turn · drag the view to look up']
-      : ['W / S or ↑ ↓ walk · A / D or ← → turn', 'Drag to look around (look up!) · Shift to hurry'];
+      ? ['왼쪽 스틱: 앞뒤로 걷기', '오른쪽 스틱: 회전 · 드래그해서 위를 올려다보기']
+      : ['W / S 또는 ↑ ↓ 걷기 · A / D 또는 ← → 회전', '드래그로 둘러보기 (위를 보세요!) · Shift로 서두르기'];
     lines.forEach((l, i) => {
       const t = mk('text', { x: x0 + w / 2, y: y0 + fs * 0.9 + i * lh * 0.95, 'text-anchor': 'middle', 'font-size': r1(fs * 0.84), fill: '#9fd3c8', class: 'ui' }, content);
       t.textContent = l;
@@ -2051,10 +2051,10 @@ function layoutIntro() {
   };
   const button = (x0, y0, w) => {
     const bw = Math.min(250, w), bh = 48, bx = x0 + (w - bw) / 2;
-    const b = mk('g', { class: 'btn', role: 'button', 'aria-label': 'Walk the Floor' }, content);
+    const b = mk('g', { class: 'btn', role: 'button', 'aria-label': '바닥을 걷기' }, content);
     mk('rect', { x: bx, y: y0, width: bw, height: bh, rx: 24, fill: '#f2c46b', stroke: '#fff1c9', 'stroke-width': 1.5 }, b);
     const t = mk('text', { x: bx + bw / 2, y: y0 + bh / 2 + 6, 'text-anchor': 'middle', 'font-size': 18, fill: '#153a44', 'letter-spacing': '0.05em' }, b);
-    t.textContent = 'Walk the Floor';
+    t.textContent = '바닥을 걷기';
     b.addEventListener('pointerup', e => { e.stopPropagation(); startGame(); });
     OV.button = b;
     return bh;
@@ -2110,7 +2110,7 @@ function layoutLetter() {
   card.addEventListener('pointerup', e => { e.stopPropagation(); closeLetter(); });
   const paper = mk('path', { fill: '#f6eedb', stroke: '#b8a57a', 'stroke-width': 1.2 }, card);
   const hd = mk('text', { x: pw / 2, y: pad + 12, 'text-anchor': 'middle', 'font-size': 12, 'letter-spacing': '0.22em', fill: '#8a7650' }, card);
-  hd.textContent = 'A LETTER FROM THE OVERWATER';
+  hd.textContent = '오버워터에서 온 편지';
   const t = mk('text', { x: pad, y: pad + 32 + fs, 'font-size': r1(fs), fill: '#2d2418', class: 'hand' }, card);
   const n = wrapText(t, body, pad, pw - pad * 2, lh, fs);
   let y = pad + 32 + fs + (n - 1) * lh + lh * 1.3;
