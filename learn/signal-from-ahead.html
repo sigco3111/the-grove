@@ -642,10 +642,10 @@ footer{margin-top:3rem;padding-top:1rem;border-top:3px double var(--rule);font-s
   <header class="sheet-head"><h2>그래서 어떻게 되는가</h2><div class="sheet-no">시트 <b>10</b> / 10</div></header>
   <div class="col annot">
     <p>750분의 1은 절대적으로는 작고, SF처럼 들리는 주장치고는 큽니다. 대부분은 기계가 필요 없는 두 채널, 곧 편집될 수 있는 시뮬레이션과 끝이 중간에 발언권을 갖는 우주에서 나옵니다.</p>
-    <aside class="note">Somewhere between nine and ten heads in a row.</aside>
-    <p>The physics behind every channel here is published and taken seriously by the people who work on it. What keeps the number from being higher is that none of these mechanisms has yet been observed to carry information backward. What keeps it from being lower is that nothing we know rules them out.</p>
+    <aside class="note">앞면이 연속 아홉 번에서 열 번 사이.</aside>
+    <p>여기 모든 채널 뒤의 물리학은 발표된 것이며 그 분야 연구자들이 진지하게 다룹니다. 숫자가 더 높지 않은 것은 이 메커니즘 중 어느 것도 정보를 거꾸로 나른다고 아직 관측된 적이 없기 때문입니다. 더 낮지 않은 것은 우리가 아는 어떤 것도 그것을 배제하지 않기 때문입니다.</p>
   </div>
-  <h3 class="col" style="font-weight:700;margin:2.2rem 0 .8rem">References</h3>
+  <h3 class="col" style="font-weight:700;margin:2.2rem 0 .8rem">참고문헌</h3>
   <ol class="refs">
     <li id="r1">Grace, K., Salvatier, J., Dafoe, A., Zhang, B., &amp; Evans, O. (2018). When will AI exceed human performance? Evidence from AI experts. <i>Journal of Artificial Intelligence Research</i> 62, 729–754.</li>
     <li id="r2">Grace, K., Stewart, H., Sandkühler, J. F., Thomas, S., Weinstein-Raun, B., &amp; Brauner, J. (2024). Thousands of AI authors on the future of AI. arXiv:2401.02843.</li>
@@ -676,7 +676,7 @@ footer{margin-top:3rem;padding-top:1rem;border-top:3px double var(--rule);font-s
     <li id="r27">Deutsch, D. (1991). Quantum mechanics near closed timelike lines. <i>Physical Review D</i> 44, 3197.</li>
     <li id="r28">Lloyd, S., Maccone, L., Garcia-Patron, R., Giovannetti, V., Shikano, Y., et al. (2011). Closed timelike curves via postselection: theory and experimental test of consistency. <i>Physical Review Letters</i> 106, 040403.</li>
   </ol>
-  <footer>Probability estimates in this notebook are the author’s own judgment, built from the cited physics. They are calibrated guesses, not measurements.</footer>
+  <footer>이 노트북의 확률 추정은 인용한 물리학을 바탕으로 한 저자 개인의 판단입니다. 보정된 추측이지 측정값이 아닙니다.</footer>
 </section>
 
 </main>
@@ -874,7 +874,7 @@ function initReceiver() {
       goBtn.hidden = false; goBtn.textContent = `Open sheet ${s.sheet}`; goBtn.dataset.target = s.id;
     } else {
       if (reduce) nix.set('');
-      tuned.textContent = 'Searching between channels.';
+      tuned.textContent = '채널 사이를 탐색하는 중.';
       goBtn.hidden = true;
     }
   }
@@ -889,7 +889,7 @@ function initReceiver() {
     segs.forEach((s, i) => s.classList.toggle('on', i < lit));
     const nl = bd < 2.2 ? bi : -1;
     if (nl !== lock) { lock = nl; onLock(); }
-    dial.setAttribute('aria-valuetext', lock >= 0 ? `Locked on ${STATIONS[lock].name}: about 1 in ${fmt(STATIONS[lock].odds)}` : 'Between channels');
+    dial.setAttribute('aria-valuetext', lock >= 0 ? `Locked on ${STATIONS[lock].name}: about 1 in ${fmt(STATIONS[lock].odds)}` : '채널 사이');
     if (!running) drawFrame(performance.now(), true);
   }
 
@@ -1000,7 +1000,7 @@ function initSim() {
     if (!cells.length) return;
     const c = cells[Math.floor(Math.random() * cells.length)];
     pick.setAttribute('d', handLoop((c % COLS) * CELL + 10, Math.floor(c / COLS) * CELL + 10, 15, 13));
-    out.textContent = want === 'sim' ? 'You landed in a simulated world.' : 'You landed in base reality.';
+    out.textContent = want === 'sim' ? '시뮬레이션된 세계에 떨어졌습니다.' : '기저 현실에 떨어졌습니다.';
   });
   update();
 }
@@ -1081,7 +1081,7 @@ function initBridge() {
     ctx.fillStyle = ink2; ctx.textAlign = 'left'; ctx.fillText(small ? 'at now' : 'passing now', hx0, padT - 14);
     ctx.fillText('ahead', x0 + 6, padT + 14); ctx.fillText('behind', x0 + 6, h - padB - 6);
     meanEl.textContent = signed(pinned ? mSel : mAll);
-    meanAll.textContent = pinned ? `All 700 histories average ${signed(mAll)} at now.` : 'Pin the ending to compare.';
+    meanAll.textContent = pinned ? `All 700 histories average ${signed(mAll)} at now.` : '결말을 고정해 비교해 보세요.';
     tOut.textContent = `${word(+tIn.value)} (${signed(target)})`;
     cv.setAttribute('aria-label', pinned ? `700 random histories from a fixed past. With the ending pinned ${word(+tIn.value)}, the ${K} histories that reach it average ${signed(mSel)} at now, against ${signed(mAll)} for all histories.` : `700 random histories from a fixed past with an open ending. They average ${signed(mAll)} at now.`);
   }
@@ -1106,7 +1106,7 @@ function initPhone() {
   const aliceNow = S('path', { class: 's-ink2 dots' }, svg);
   const bobNow = S('path', { class: 's-pen dots' }, svg);
   S('path', { class: 's-ink', d: `M${X(0)} ${Y(TMIN)}V${Y(TMAX) + 4}`, 'marker-end': 'url(#mk-ink)' }, svg);
-  S('text', { class: 't-hand ink halo', x: X(0) + 10, y: Y(TMAX) + 16 }, svg).textContent = 'Alice, staying put';
+  S('text', { class: 't-hand ink halo', x: X(0) + 10, y: Y(TMAX) + 16 }, svg).textContent = '제자리에 있는 앨리스';
   const bob = S('path', { class: 's-ink', 'marker-end': 'url(#mk-ink)' }, svg);
   const bobL = S('text', { class: 't-hand ink halo' }, svg), bobL2 = S('text', { class: 't-hand sm halo' }, svg);
   const call = S('path', { class: 's-sig', 'marker-end': 'url(#mk-sig)' }, svg);
@@ -1118,7 +1118,7 @@ function initPhone() {
   const lArr = S('text', { class: 't-hand sig halo', 'text-anchor': 'end' }, svg), lArr2 = S('text', { class: 't-print', 'text-anchor': 'end' }, svg);
   const pulse = S('circle', { class: 'f-sig', r: 6 }, svg);
   pulse.style.display = 'none';
-  lCall.textContent = 'call sent'; lCall2.textContent = 't = 0'; lArr.textContent = 'reply lands';
+  lCall.textContent = '전화 발신'; lCall2.textContent = 't = 0'; lArr.textContent = '답장 도착';
   function update() {
     const v = +vIn.value, D = +dIn.value, ta = -v * D, early = v * D;
     vOut.textContent = `${v.toFixed(2)} c`; dOut.textContent = `${D.toFixed(1)} light-years`;
@@ -1136,7 +1136,7 @@ function initPhone() {
     const len = Math.hypot(X(D) - X(0), Y(ta) - Y(0)), ux = (X(0) - X(D)) / len, uy = (Y(ta) - Y(0)) / len;
     reply.setAttribute('d', `M${X(D)} ${Y(0)}L${X(0) - ux * 8} ${Y(ta) - uy * 8}`);
     replyL.setAttribute('x', X(D * 0.55) + 10); replyL.setAttribute('y', Y(ta * 0.45) + 26);
-    replyL.textContent = v > 0 ? 'reply, instant in Bob’s frame' : 'reply';
+    replyL.textContent = v > 0 ? '밥의 기준틀에서는 즉시 도착한 답장' : 'reply';
     dSend.setAttribute('cx', X(0)); dSend.setAttribute('cy', Y(0));
     dRecv.setAttribute('cx', X(D)); dRecv.setAttribute('cy', Y(0));
     dArr.setAttribute('cx', X(0)); dArr.setAttribute('cy', Y(ta));
@@ -1181,7 +1181,7 @@ function initWorm() {
   const flyArt = $('#wFlyArt'), sinkArt = $('#wSinkArt');
   [flyArt, sinkArt].forEach(el => el.removeAttribute('hidden'));
   const depthNote = document.createElement('div'); depthNote.className = 'silk'; dp.after(depthNote);
-  const MARKS = [{ a: -9.16, n: 'about Earth’s surface' }, { a: -5.67, n: 'about the Sun’s surface' }, { a: -4, n: 'about a white dwarf’s surface' }];
+  const MARKS = [{ a: -9.16, n: '지구 표면 정도' }, { a: -5.67, n: '태양 표면 정도' }, { a: -4, n: '백색왜성 표면 정도' }];
   nixA.set('2026');
   let mode = 'sink';
   function update() {
@@ -1191,7 +1191,7 @@ function initWorm() {
       off = T * (1 - 1 / gam);
       $('#wGammaOut').textContent = `${v >= 0.999 ? v.toFixed(4) : v.toFixed(3)} c`;
       $('#wTripOut').textContent = `${fmt(T)} ${T === 1 ? 'year' : 'years'}`;
-      note = 'Fast, but someone has to fly it before the year you want to reach.';
+      note = '빠르지만, 도달하려는 해보다 앞서 누군가 날려야 합니다.';
     } else {
       const a = +dp.value, b = +tm.value;
       off = Math.pow(10, a + b);
@@ -1199,7 +1199,7 @@ function initWorm() {
       const m = MARKS.find(k => Math.abs(k.a - a) <= 0.3);
       depthNote.textContent = m ? m.n : '\u00A0';
       $('#wTimeOut').textContent = yearsLabel(Math.pow(10, b));
-      note = 'Slow, but nature has had ten billion years to do it.';
+      note = '느리지만, 자연에게는 100억 년이 있었습니다.';
     }
     $('#wOffset').textContent = yearsLabel(off);
     $('#wNote').textContent = note;
@@ -1230,8 +1230,8 @@ function initCob() {
   S('rect', { class: 's-ink2', x: X(0), y: Y(1), width: SZ, height: SZ }, frame);
   S('path', { class: 's-ink dash', d: `M${X(0)} ${Y(0)}L${X(1)} ${Y(1)}` }, frame);
   const tx = (x, y, t, cls, extra) => { const e = S('text', Object.assign({ class: cls, x, y }, extra || {}), svg); e.textContent = t; return e; };
-  tx((X(0) + X(1)) / 2, Y(0) + 40, 'nudge received in the 2020s', 't-hand ink sm', { 'text-anchor': 'middle' });
-  tx(22, (Y(0) + Y(1)) / 2, 'nudge the future sends back', 't-hand ink sm', { 'text-anchor': 'middle', transform: `rotate(-90 22 ${(Y(0) + Y(1)) / 2})` });
+  tx((X(0) + X(1)) / 2, Y(0) + 40, '2020년대에 받은 자극', 't-hand ink sm', { 'text-anchor': 'middle' });
+  tx(22, (Y(0) + Y(1)) / 2, '미래가 돌려보내는 자극', 't-hand ink sm', { 'text-anchor': 'middle', transform: `rotate(-90 22 ${(Y(0) + Y(1)) / 2})` });
   tx(X(0), Y(0) + 18, 'none', 't-print', { 'text-anchor': 'start' }); tx(X(1), Y(0) + 18, 'strong', 't-print', { 'text-anchor': 'end' });
   tx(X(1) + 2, Y(1) - 8, 'sent = received', 't-hand sm', { 'text-anchor': 'end' });
   const curve = S('path', { class: 's-sig' }, svg);
@@ -1260,8 +1260,8 @@ function initCob() {
     while (fpG.firstChild) fpG.removeChild(fpG.firstChild);
     const names = [];
     fps.forEach(p => {
-      let name = 'tipping point';
-      if (p.stable) name = stable.length === 1 ? 'the only consistent loop' : p === stable[0] ? 'quiet loop' : p === stable[stable.length - 1] ? 'loud loop' : 'stable loop';
+      let name = '티핑 포인트';
+      if (p.stable) name = stable.length === 1 ? '유일하게 일관된 고리' : p === stable[0] ? 'quiet loop' : p === stable[stable.length - 1] ? 'loud loop' : 'stable loop';
       S('circle', { cx: X(p.x), cy: Y(p.x), r: 6.5, class: p.stable ? 'f-sig' : 's-sig f-paper', style: p.stable ? '' : 'stroke-width:2' }, fpG);
       const lo = p.x < 0.35, hi = p.x > 0.65;
       const t = S('text', { class: 't-hand sig sm halo', x: X(p.x) + (hi ? -14 : lo ? 8 : 12), y: Y(p.x) + (hi ? 36 : lo ? -16 : 24), 'text-anchor': hi ? 'end' : 'start' }, fpG);
@@ -1305,10 +1305,10 @@ function initCob() {
 
 /* ---------- sheet 9: estimator ---------- */
 const CH = [
-  { name: '시뮬레이션', a: 'This world is a simulation', b: 'Its operators tuned AI’s timeline', ea: -1, eb: -2 },
-  { name: '최종 상태', a: 'A physical final condition exists', b: 'It favors superintelligence enough to tilt now', ea: -2, eb: -1.5 },
-  { name: '비선형 양자역학', a: 'An exploitable nonlinearity exists', b: 'A future intelligence aims it at this decade', ea: -4, eb: -1 },
-  { name: '웜홀', a: 'A usable primordial wormhole is within reach', b: 'Protection fails and a signal gets through', ea: -5, eb: -3 }
+  { name: '시뮬레이션', a: '이 세계는 시뮬레이션이다', b: '운영자가 AI의 시간선을 조정했다', ea: -1, eb: -2 },
+  { name: '최종 상태', a: '물리적 최종 조건이 존재한다', b: '지금을 기울일 만큼 초지능에 유리하다', ea: -2, eb: -1.5 },
+  { name: '비선형 양자역학', a: '이용 가능한 비선형성이 존재한다', b: '미래의 지성이 그것을 이 10년에 겨냥한다', ea: -4, eb: -1 },
+  { name: '웜홀', a: '쓸 수 있는 원시 웜홀이 손 닿는 곳에 있다', b: '보호가 실패하고 신호가 통과한다', ea: -5, eb: -3 }
 ];
 const REFS = [{ l: '7 heads', p: 1 / 128 }, { l: '10 heads', p: 1 / 1024 }, { l: 'hole-in-one', p: 1 / 12500 }, { l: 'royal flush', p: 1 / 649740 }];
 function initEst() {
@@ -1363,7 +1363,7 @@ function initEst() {
     });
     const total = Math.min(1, vals.reduce((s, v) => s + v.p, 0));
     nix.set(String(sig2(1 / total)));
-    $('#estSub').textContent = total >= 1 ? 'Certain, at these settings.' : `p ≈ ${sci(total)}, or ${(100 * total) < 0.01 ? 'under 0.01' : 'about ' + (100 * total).toPrecision(2)} percent`;
+    $('#estSub').textContent = total >= 1 ? '이 설정에서는 확실합니다.' : `p ≈ ${sci(total)}, or ${(100 * total) < 0.01 ? 'under 0.01' : 'about ' + (100 * total).toPrecision(2)} percent`;
     last = { vals, total };
     cv.setAttribute('aria-label', `Total odds about 1 in ${fmt(sig2(1 / total))}. ` + vals.map(v => `${v.name}: 1 in ${fmt(sig2(1 / v.p))}`).join('; ') + '.');
     chart();

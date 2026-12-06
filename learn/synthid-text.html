@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SynthID Text | How Token Choices Change</title>
+  <title>SynthID Text | 토큰 선택은 어떻게 바뀌는가</title>
   <meta name="description" content="An interactive, source-grounded tutorial on Google DeepMind's SynthID-Text paper: token probabilities, tournament sampling, keyed detection, non-distortion, evaluation, and limits.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -625,10 +625,10 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to lesson</a>
+  <a class="skip-link" href="#main">수업으로 건너뛰기</a>
   <div class="progress-track" aria-hidden="true"><span class="progress-fill" id="lesson-progress"></span></div>
   <div class="topbar">
-    <a class="back-link" href="./">← Learn index</a>
+    <a class="back-link" href="./">← 배우기 목록</a>
     <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false">모션 멈춤</button>
   </div>
 
@@ -636,33 +636,33 @@
     <canvas class="hero-canvas" id="signal-field" aria-hidden="true"></canvas>
     <div class="hero-grid">
       <div>
-        <p class="kicker">Google DeepMind · Nature 2024 · Interactive paper guide</p>
-        <h1>How SynthID changes <em>token choices.</em></h1>
-        <p class="hero-lede">SynthID-Text works while a model writes. At each step, it uses a secret key to reshape the next-token probabilities. Those changes leave a statistical pattern across the finished response.</p>
-        <div class="hero-chips" aria-label="Lesson characteristics">
-          <span class="chip">No machine-learning background required</span>
-          <span class="chip">Faithful toy simulations</span>
-          <span class="chip">Primary sources throughout</span>
+        <p class="kicker">Google DeepMind · Nature 2024 · 인터랙티브 논문 가이드</p>
+        <h1>SynthID는 토큰 선택을 <em>어떻게 바꾸는가.</em></h1>
+        <p class="hero-lede">SynthID-Text는 모델이 글을 쓰는 동안 작동합니다. 매 단계에서 비밀 키로 다음 토큰의 확률을 재구성합니다. 이 변화는 완성된 응답 전체에 통계적 패턴을 남깁니다.</p>
+        <div class="hero-chips" aria-label="수업의 특징">
+          <span class="chip">머신러닝 배경지식 불필요</span>
+          <span class="chip">충실한 장난감 시뮬레이션</span>
+          <span class="chip">곳곳에 1차 출처</span>
         </div>
       </div>
       <aside class="hero-note">
-        <strong>Important boundary</strong>
-        <p>This page contains a small educational simulation of the published method. Google’s production detector uses private configuration, so this page cannot test arbitrary text for a Gemini watermark.</p>
+        <strong>중요한 한계</strong>
+        <p>이 페이지에는 발표된 방법을 본뜬 작은 교육용 시뮬레이션이 들어 있습니다. Google의 실제 탐지기는 비공개 설정을 쓰므로 이 페이지로 임의의 텍스트에서 Gemini 워터마크를 검사할 수는 없습니다.</p>
       </aside>
     </div>
   </header>
 
-  <nav class="chapter-rail" id="chapter-rail" aria-label="Lesson chapters">
-    <a href="#tokens"><span>01</span>Tokens</a>
-    <a href="#key"><span>02</span>Key</a>
+  <nav class="chapter-rail" id="chapter-rail" aria-label="수업 장">
+    <a href="#tokens"><span>01</span>토큰</a>
+    <a href="#key"><span>02</span>키</a>
     <a href="#tournament"><span>03</span>샘플링</a>
     <a href="#nondistortion"><span>04</span>분배</a>
-    <a href="#detector"><span>05</span>Detection</a>
-    <a href="#evidence"><span>06</span>Evidence</a>
-    <a href="#thresholds"><span>07</span>Decisions</a>
-    <a href="#robustness"><span>08</span>Edits</a>
-    <a href="#family"><span>09</span>Family</a>
-    <a href="#limits"><span>10</span>Limits</a>
+    <a href="#detector"><span>05</span>탐지</a>
+    <a href="#evidence"><span>06</span>증거</a>
+    <a href="#thresholds"><span>07</span>결정</a>
+    <a href="#robustness"><span>08</span>편집</a>
+    <a href="#family"><span>09</span>계열</a>
+    <a href="#limits"><span>10</span>한계</a>
     <a href="#sources"><span>11</span>출처</a>
   </nav>
 
@@ -670,19 +670,19 @@
     <section class="lesson-section" id="tokens">
       <div class="section-grid">
         <div class="section-copy">
-          <p class="section-index">01 · Before the watermark</p>
-          <h2>The model turns scores into next-token probabilities.</h2>
-          <p>Given the text so far, the model assigns a raw score called a <strong>logit</strong> to every possible next token. A token may be a word, part of a word, punctuation, or whitespace.</p>
-          <p><strong>Softmax</strong> turns those logits into probabilities that add to 1. Temperature <em>T</em> controls how concentrated they are. Lower values give more probability to the leading options. Higher values spread probability across more options.</p>
-          <div class="formula" id="softmax-explanation" aria-label="Softmax with temperature">p<sub>T</sub>(x) = exp(z(x) / T) / Σ<sub>y</sub> exp(z(y) / T)</div>
-          <p>Here, <em>z(x)</em> is the model’s logit for token <em>x</em>. The denominator adds the exponentiated score for every candidate token, which makes the final probabilities total 100%. SynthID starts with this distribution.</p>
-          <p>If one token already has nearly all the probability, the watermark has little choice to work with. Several plausible options give it room to change which token is drawn.</p>
+          <p class="section-index">01 · 워터마크 이전</p>
+          <h2>모델은 점수를 다음 토큰 확률로 바꿉니다.</h2>
+          <p>지금까지의 텍스트가 주어지면 모델은 가능한 모든 다음 토큰에 <strong>로짓(logit)</strong> 이라는 원시 점수를 매깁니다. 토큰은 단어, 단어의 일부, 문장부호, 공백일 수 있습니다.</p>
+          <p><strong>소프트맥스</strong> 는 그 로짓을 합이 1인 확률로 바꿉니다. 온도는 <em>T</em> 얼마나 집중되는지를 조절합니다. 값이 낮으면 선두 선택지에 확률이 더 몰리고, 높으면 더 많은 선택지에 확률이 퍼집니다.</p>
+          <div class="formula" id="softmax-explanation" aria-label="온도가 있는 소프트맥스">p<sub>T</sub>(x) = exp(z(x) / T) / Σ<sub>y</sub> exp(z(y) / T)</div>
+          <p>여기서 <em>z(x)</em> 는 토큰 <em>x</em>에 대한 모델의 로짓입니다. 분모는 모든 후보 토큰의 지수 점수를 더해 최종 확률의 합이 100%가 되게 합니다. SynthID는 이 분포에서 출발합니다.</p>
+          <p>한 토큰이 이미 거의 모든 확률을 가졌다면 워터마크가 다룰 여지가 거의 없습니다. 그럴듯한 선택지가 여럿이면 어떤 토큰이 뽑힐지 바꿀 여유가 생깁니다.</p>
         </div>
 
         <div class="lab-card" aria-labelledby="probability-lab-title">
           <div class="lab-head">
-            <span id="probability-lab-title">Live lab · next-token distribution</span>
-            <span>Probabilities sum to 100%</span>
+            <span id="probability-lab-title">라이브 실습 · 다음 토큰 분포</span>
+            <span>확률의 합은 100%</span>
           </div>
           <div class="lab-body">
             <p class="lab-summary" style="margin-top: 0; margin-bottom: 1rem;">Move the temperature. The bars show the probability used to draw one next token; they always add to 100%.</p>
@@ -702,25 +702,25 @@
     <section class="lesson-section" id="key">
       <div class="section-grid">
         <div class="section-copy">
-          <p class="section-index">02 · The secret pattern</p>
-          <h2>The key computes a bit pattern for every option.</h2>
-          <p>SynthID combines the private key, recent token context, candidate token, and layer number in a deterministic hash. The result is a pseudorandom <strong>g-value</strong>. In the paper’s main setting, each g-value is 0 or 1.</p>
-          <div class="formula" aria-label="Educational context seed and keyed g-value">r<sub>t</sub> = Hash(key, recent context) &nbsp; · &nbsp; g<sub>ℓ</sub>(x, r<sub>t</sub>) = Hash(r<sub>t</sub>, token x, layer ℓ) mod 2</div>
+          <p class="section-index">02 · 비밀 패턴</p>
+          <h2>키는 모든 선택지에 대해 비트 패턴을 계산한다.</h2>
+          <p>SynthID는 비공개 키, 최근 토큰 문맥, 후보 토큰, 층 번호를 결정론적 해시로 결합합니다. 그 결과가 의사 난수인 <strong>g-value</strong>입니다. 논문의 주요 설정에서 각 g값은 0 또는 1입니다.</p>
+          <div class="formula" aria-label="교육용 문맥 시드와 키가 붙은 g값">r<sub>t</sub> = Hash(key, recent context) &nbsp; · &nbsp; g<sub>ℓ</sub>(x, r<sub>t</sub>) = Hash(r<sub>t</sub>, token x, layer ℓ) mod 2</div>
           <p>The same inputs always reproduce the same bits. A different key, context, token, or layer recomputes them; a new bit may still happen to equal the old one. A 1 gives that candidate an advantage during one comparison. A 0 leaves the candidate in the draw but gives no advantage over a competing 1.</p>
-          <p>The vocabulary has no permanent favored set. The assignments are recomputed as the generated sentence changes, which spreads the signal across many context-dependent choices.</p>
-          <p class="source-note">The published experiments use a four-token context window and mostly fair random g-bits, with 0 and 1 equally likely before watermark selection. See the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11499265/" target="_blank" rel="noreferrer">Nature paper</a> 에서 <a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-024-08025-4/MediaObjects/41586_2024_8025_MOESM1_ESM.pdf" target="_blank" rel="noreferrer">supplement</a>.</p>
+          <p>어휘에는 영구적으로 선호되는 집합이 없습니다. 생성되는 문장이 바뀔 때마다 배정이 다시 계산되므로 신호가 문맥에 따라 달라지는 많은 선택에 퍼집니다.</p>
+          <p class="source-note">발표된 실험은 네 토큰 문맥 창과 대체로 공정한 무작위 g비트(워터마크 선택 전에는 0과 1이 같은 확률)를 씁니다. 다음을 참고하세요: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11499265/" target="_blank" rel="noreferrer">Nature paper</a> 에서 <a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-024-08025-4/MediaObjects/41586_2024_8025_MOESM1_ESM.pdf" target="_blank" rel="noreferrer">supplement</a>.</p>
         </div>
 
         <div class="lab-card" aria-labelledby="g-lab-title">
           <div class="lab-head">
-            <span id="g-lab-title">Live lab · keyed g-values</span>
-            <span>Educational hash · 3 layers</span>
+            <span id="g-lab-title">라이브 실습 · 키가 붙은 g값</span>
+            <span>교육용 해시 · 3개 층</span>
           </div>
           <div class="lab-body">
-            <p class="lab-summary" style="margin-top: 0; margin-bottom: 1rem;">Choose a context and key. Each token row shows the three g-values that the sampler will use in its three tournament layers.</p>
+            <p class="lab-summary" style="margin-top: 0; margin-bottom: 1rem;">문맥과 키를 고르세요. 각 토큰 행은 샘플러가 세 토너먼트 층에서 쓸 세 개의 g값을 보여 줍니다.</p>
             <div class="control-stack">
               <div>
-                <span class="control-label">Recent context</span>
+                <span class="control-label">최근 문맥</span>
                 <div class="button-group" id="context-controls">
                   <button class="lab-button" type="button" data-context="orchard" aria-pressed="true">… in the orchard</button>
                   <button class="lab-button" type="button" data-context="market" aria-pressed="false">… at the market</button>
@@ -728,7 +728,7 @@
                 </div>
               </div>
               <div>
-                <span class="control-label">Secret key</span>
+                <span class="control-label">비밀 키</span>
                 <div class="button-group" id="key-controls">
                   <button class="lab-button" type="button" data-key="20951" aria-pressed="true">Key A</button>
                   <button class="lab-button" type="button" data-key="41394" aria-pressed="false">Key B</button>
@@ -737,8 +737,8 @@
             </div>
             <p class="g-context" id="g-context-copy">“The light pooled in the orchard …”</p>
             <div class="g-grid" id="g-grid" aria-live="polite"></div>
-            <p class="g-legend"><span><span class="g-bit" data-value="1">1</span> higher wins a comparison</span><span><span class="g-bit" data-value="0">0</span> lower loses to a 1</span><span>Ties break randomly</span></p>
-            <p class="lab-summary" id="g-summary">Switch the context or key to recompute every token’s three comparison bits.</p>
+            <p class="g-legend"><span><span class="g-bit" data-value="1">1</span> 높은 쪽이 비교에서 이김</span><span><span class="g-bit" data-value="0">0</span> 낮은 쪽은 1에게 짐</span><span>동점은 무작위로 결정</span></p>
+            <p class="lab-summary" id="g-summary">문맥이나 키를 바꾸면 모든 토큰의 세 비교 비트가 다시 계산됩니다.</p>
           </div>
         </div>
       </div>
@@ -746,38 +746,38 @@
 
     <section class="lesson-section wide" id="tournament">
       <div class="section-copy" style="max-width: 900px;">
-        <p class="section-index">03 · Watermarked sampling</p>
-        <h2>The sampler shifts the odds, then draws one token.</h2>
-        <p>In the two-candidate setting used here, an <em>m</em>-layer tournament draws <strong>2<sup>m</sup> candidates</strong> from the model’s sampling distribution and compares them in pairs using keyed g-values. The final surviving candidate is emitted. Duplicate candidates are allowed because every candidate is an independent draw.</p>
+        <p class="section-index">03 · 워터마크 샘플링</p>
+        <h2>샘플러는 확률을 옮긴 뒤 토큰 하나를 뽑는다.</h2>
+        <p>In the two-candidate setting used here, an <em>m</em>-layer tournament draws <strong>2<sup>m</sup> candidates</strong> 모델의 샘플링 분포에서 후보를 뽑아 키가 붙은 g값으로 쌍끼리 비교합니다. 마지막까지 살아남은 후보가 출력됩니다. 모든 후보가 독립적인 추첨이므로 중복 후보도 허용됩니다.</p>
         <p>The vector equation below is an exact alternative to the bracket. It calculates the probability distribution of the final survivor, p<sup>(m)</sup>, without storing 2<sup>m</sup> candidates. One token is then sampled from p<sup>(m)</sup>.</p>
       </div>
 
-      <ol class="generation-chain" id="generation-chain" aria-label="One complete SynthID token generation step">
-        <li class="generation-stage"><span class="stage-number">01 · Input</span><h3>Model scores</h3><p>The language model produces one logit for every possible next token.</p></li>
-        <li class="generation-stage"><span class="stage-number">02 · Normalize</span><h3>Token probabilities</h3><p>Temperature, ordinary filters, and softmax produce the sampling distribution p<sup>(0)</sup>.</p></li>
-        <li class="generation-stage"><span class="stage-number">03 · Key</span><h3>Keyed g-values</h3><p>The key and recent context assign a 0 or 1 to each token at each layer.</p></li>
-        <li class="generation-stage"><span class="stage-number">04 · Shift</span><h3>Reweighted probabilities</h3><p>Each layer reweights the tokens. When both bit groups have mass, probability moves toward g = 1.</p></li>
-        <li class="generation-stage"><span class="stage-number">05 · Draw</span><h3>Sample one token</h3><p>The sampler still makes a random draw. Higher probability means more likely, never guaranteed.</p></li>
-        <li class="generation-stage"><span class="stage-number">06 · Repeat</span><h3>Updated context</h3><p>The emitted token becomes part of the next context. The model recomputes logits, and SynthID recomputes the seed and g-values.</p></li>
+      <ol class="generation-chain" id="generation-chain" aria-label="SynthID 토큰 생성 한 단계 전체">
+        <li class="generation-stage"><span class="stage-number">01 · 입력</span><h3>모델 점수</h3><p>언어 모델은 가능한 모든 다음 토큰에 로짓을 하나씩 만듭니다.</p></li>
+        <li class="generation-stage"><span class="stage-number">02 · 정규화</span><h3>토큰 확률</h3><p>온도, 일반 필터, 소프트맥스가 샘플링 분포를 만듭니다:<sup>(0)</sup>.</p></li>
+        <li class="generation-stage"><span class="stage-number">03 · 키</span><h3>키가 붙은 g값</h3><p>키와 최근 문맥이 각 층에서 모든 토큰에 0 또는 1을 배정합니다.</p></li>
+        <li class="generation-stage"><span class="stage-number">04 · 이동</span><h3>재가중된 확률</h3><p>각 층이 토큰의 가중치를 다시 매깁니다. 두 비트 그룹 모두에 질량이 있으면 확률이 g = 1 쪽으로 이동합니다.</p></li>
+        <li class="generation-stage"><span class="stage-number">05 · 추첨</span><h3>토큰 하나 샘플링</h3><p>샘플러는 여전히 무작위로 뽑습니다. 확률이 높을수록 뽑힐 가능성이 크지만 보장되지는 않습니다.</p></li>
+        <li class="generation-stage"><span class="stage-number">06 · 반복</span><h3>갱신된 문맥</h3><p>출력된 토큰은 다음 문맥의 일부가 됩니다. 모델은 로짓을 다시 계산하고 SynthID는 시드와 g값을 다시 계산합니다.</p></li>
       </ol>
-      <div class="plain-note"><strong>Detection reuses this path:</strong> it reads the emitted tokens, rebuilds each context seed and g-value with the same key, drops repeated contexts, and averages the bits. It does not need to recover the model’s original logits.</div>
+      <div class="plain-note"><strong>탐지는 이 경로를 재사용합니다:</strong> 출력된 토큰을 읽고, 같은 키로 각 문맥 시드와 g값을 다시 만들고, 반복된 문맥을 제외한 뒤 비트를 평균합니다. 모델의 원래 로짓을 복원할 필요가 없습니다.</div>
 
       <div class="section-grid">
         <div class="section-copy">
-          <h3 style="font: 400 1.8rem/1.1 var(--display);">The tournament view</h3>
-          <p>With three layers, the sampler draws eight candidates. In each pair, a candidate with g = 1 beats a candidate with g = 0. Equal bits use a random tie-break. Four winners become two, then one.</p>
-          <p>Only candidates drawn from the model’s own distribution enter the bracket. A low-probability token can appear and win, but it enters less often than a high-probability token.</p>
-          <div class="plain-note"><strong>Scale:</strong> this lab shows three layers. The paper often evaluates 30. The vectorized form avoids drawing and storing 2<sup>30</sup> candidates.</div>
+          <h3 style="font: 400 1.8rem/1.1 var(--display);">토너먼트 보기</h3>
+          <p>층이 세 개이면 샘플러는 후보 여덟 개를 뽑습니다. 각 쌍에서 g = 1인 후보가 g = 0인 후보를 이깁니다. 비트가 같으면 무작위로 결정합니다. 승자 넷이 둘이 되고, 하나가 됩니다.</p>
+          <p>모델 자신의 분포에서 뽑힌 후보만 대진표에 들어갑니다. 확률이 낮은 토큰도 나타나 이길 수 있지만, 확률이 높은 토큰보다 들어오는 횟수가 적습니다.</p>
+          <div class="plain-note"><strong>규모:</strong> 이 실습은 세 개 층을 보여 줍니다. 논문은 흔히 30개 층으로 평가합니다. 벡터화된 형태는 다음 개수의 후보를 뽑아 저장하는 일을 피합니다:<sup>30</sup> 개의 후보.</div>
         </div>
         <div class="lab-card" aria-labelledby="tournament-title">
           <div class="lab-head">
-            <span id="tournament-title">Playable tournament · 8 candidates</span>
-            <span id="tournament-seed">Run 01</span>
+            <span id="tournament-title">플레이 가능한 토너먼트 · 후보 8개</span>
+            <span id="tournament-seed">실행 01</span>
           </div>
           <div class="lab-body">
-            <p class="lab-summary" style="margin-top: 0; margin-bottom: 1rem;">Read left to right. Each winner shows the two compared tokens and their g-values for that layer.</p>
+            <p class="lab-summary" style="margin-top: 0; margin-bottom: 1rem;">왼쪽에서 오른쪽으로 읽으세요. 각 승자는 비교된 두 토큰과 그 층에서의 g값을 보여 줍니다.</p>
             <div class="button-group">
-              <button class="lab-button primary" id="run-tournament" type="button">Run another tournament</button>
+              <button class="lab-button primary" id="run-tournament" type="button">다른 토너먼트 실행</button>
             </div>
             <div class="tournament-board" id="tournament-board" aria-live="polite"></div>
             <p class="lab-summary" id="tournament-result"></p>
@@ -787,26 +787,26 @@
 
       <div class="lab-card" style="margin-top: clamp(2rem, 5vw, 4rem);" aria-labelledby="vector-title">
         <div class="lab-head">
-          <span id="vector-title">The exact vectorized equivalent · published fruit example</span>
-          <span id="vector-stage-label">Base distribution</span>
+          <span id="vector-title">정확한 벡터화 등가식 · 발표된 과일 예시</span>
+          <span id="vector-stage-label">기본 분포</span>
         </div>
         <div class="lab-body">
-          <p class="lab-summary" style="margin-top: 0;">For binary g-values and two-candidate comparisons, one layer can update the full distribution at once.</p>
-          <div class="formula" id="reweight-explanation" aria-label="Vectorized tournament equation">p<sub>t</sub><sup>(0)</sup>(x) = p<sub>sample</sub>(x | x<sub>&lt;t</sub>) &nbsp; · &nbsp; G<sub>t,ℓ</sub> = Σ<sub>x</sub> p<sub>t</sub><sup>(ℓ−1)</sup>(x)g<sub>ℓ</sub>(x, r<sub>t</sub>) &nbsp; · &nbsp; p<sub>t</sub><sup>(ℓ)</sup>(x) = p<sub>t</sub><sup>(ℓ−1)</sup>(x)[1 + g<sub>ℓ</sub>(x, r<sub>t</sub>) − G<sub>t,ℓ</sub>]</div>
+          <p class="lab-summary" style="margin-top: 0;">이진 g값과 후보 둘 비교의 경우, 한 층이 전체 분포를 한 번에 갱신할 수 있습니다.</p>
+          <div class="formula" id="reweight-explanation" aria-label="벡터화 토너먼트 방정식">p<sub>t</sub><sup>(0)</sup>(x) = p<sub>sample</sub>(x | x<sub>&lt;t</sub>) &nbsp; · &nbsp; G<sub>t,ℓ</sub> = Σ<sub>x</sub> p<sub>t</sub><sup>(ℓ−1)</sup>(x)g<sub>ℓ</sub>(x, r<sub>t</sub>) &nbsp; · &nbsp; p<sub>t</sub><sup>(ℓ)</sup>(x) = p<sub>t</sub><sup>(ℓ−1)</sup>(x)[1 + g<sub>ℓ</sub>(x, r<sub>t</sub>) − G<sub>t,ℓ</sub>]</div>
           <div class="math-key">
-            <div><strong>G<sub>ℓ</sub></strong><span>The probability mass entering layer ℓ that belongs to tokens whose g-value is 1.</span></div>
+            <div><strong>G<sub>ℓ</sub></strong><span>층 ℓ에 들어오는 확률 질량 중 g값이 1인 토큰에 속하는 부분.</span></div>
             <div><strong>g = 1</strong><span>A g-value of 1 multiplies a token’s current probability by 2 − G<sub>ℓ</sub>.</span></div>
             <div><strong>g = 0</strong><span>A g-value of 0 multiplies it by 1 − G<sub>ℓ</sub>. The equation transfers G<sub>ℓ</sub>(1 − G<sub>ℓ</sub>) of the total mass toward the g = 1 group.</span></div>
           </div>
-          <p class="lab-summary">In the first published fruit layer, g = (1, 0, 0, 1). The marked mass is G = 0.50 + 0.05 = 0.55. Mango moves from 0.50 to 0.50 × 1.45 = 0.725. Lychee moves from 0.30 to 0.30 × 0.45 = 0.135.</p>
+          <p class="lab-summary">처음 발표된 과일 층에서 g = (1, 0, 0, 1)입니다. 표시된 질량은 G = 0.50 + 0.05 = 0.55입니다. Mango는 0.50에서 0.50 × 1.45 = 0.725로 이동합니다. Lychee는 0.30에서 0.30 × 0.45 = 0.135로 이동합니다.</p>
           <div class="vector-stage" id="vector-stage"></div>
           <div class="button-group" style="margin-top: 1.2rem;">
-            <button class="lab-button" id="vector-back" type="button">Previous layer</button>
-            <button class="lab-button primary" id="vector-next" type="button">Apply next g-layer</button>
+            <button class="lab-button" id="vector-back" type="button">이전 층</button>
+            <button class="lab-button primary" id="vector-next" type="button">다음 g층 적용</button>
           </div>
           <p class="lab-summary" id="vector-summary" aria-live="polite"></p>
-          <p class="plain-note"><strong>After the last layer:</strong> the probabilities already total 1, so the sampler draws directly from p<sup>(m)</sup>. It does not choose the largest value automatically. In this example, mango rises from 50.0% to 82.4% for this context and bit pattern, but another token can still be drawn.</p>
-          <p class="source-note">Numbers and equation reproduce Appendix E of the paper’s <a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-024-08025-4/MediaObjects/41586_2024_8025_MOESM1_ESM.pdf" target="_blank" rel="noreferrer">official supplement</a>.</p>
+          <p class="plain-note"><strong>마지막 층 이후:</strong> the probabilities already total 1, so the sampler draws directly from p<sup>(m)</sup>. 가장 큰 값을 자동으로 고르지는 않습니다. 이 예시에서 이 문맥과 비트 패턴에서는 Mango가 50.0%에서 82.4%로 오르지만, 다른 토큰이 뽑힐 수도 있습니다.</p>
+          <p class="source-note">숫자와 방정식은 논문의 다음 문서 부록 E를 재현한 것입니다: <a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-024-08025-4/MediaObjects/41586_2024_8025_MOESM1_ESM.pdf" target="_blank" rel="noreferrer">공식 보충 자료</a>.</p>
         </div>
       </div>
     </section>
@@ -814,34 +814,34 @@
     <section class="lesson-section" id="nondistortion">
       <div class="section-grid">
         <div class="section-copy">
-          <p class="section-index">04 · What non-distortion means</p>
-          <h2>The original distribution returns after averaging.</h2>
-          <p>Each visible g-layer can strongly shift one token choice. For the two-candidate sampler, those shifts cancel when the same choice is averaged over every uniformly random seed <em>r</em>. The average chance of emitting token <em>x</em> returns to the model’s original probability p(x).</p>
-          <p>A fixed seed can still favor some tokens at one step. For a whole response, the paper’s theorem averages over randomized keys and requires repeated contexts to bypass watermarking. Individual watermarked responses can differ from unwatermarked responses.</p>
-          <div class="formula" aria-label="Non-distortion guarantee">E<sub>r</sub>[ Pr(S(p, r) = x) ] = p(x)</div>
+          <p class="section-index">04 · 비왜곡이란 무엇인가</p>
+          <h2>평균을 내면 원래 분포가 돌아온다.</h2>
+          <p>눈에 보이는 각 g층은 토큰 선택 하나를 강하게 옮길 수 있습니다. 후보 둘 샘플러에서는 같은 선택을 균등 무작위 시드 전체에 대해 평균하면 그 이동이 상쇄됩니다: <em>r</em>. 토큰 <em>x</em> 을 출력할 평균 확률은 모델의 원래 확률 p(x)로 돌아갑니다.</p>
+          <p>고정된 시드는 한 단계에서 일부 토큰을 여전히 유리하게 할 수 있습니다. 응답 전체에 대해 논문의 정리는 무작위 키에 대해 평균하며, 반복된 문맥은 워터마킹을 건너뛰어야 합니다. 워터마크가 들어간 개별 응답은 워터마크가 없는 응답과 다를 수 있습니다.</p>
+          <div class="formula" aria-label="비왜곡 보장">E<sub>r</sub>[ Pr(S(p, r) = x) ] = p(x)</div>
           <div class="math-key">
-            <div><strong>S(p, r)</strong><span>The sampler using base distribution p and random seed r.</span></div>
-            <div><strong>Pr(… = x)</strong><span>The chance that this sampler emits token x.</span></div>
-            <div><strong>E<sub>r</sub>[…]</strong><span>The average over all uniformly random seeds r.</span></div>
+            <div><strong>S(p, r)</strong><span>기본 분포 p와 무작위 시드 r을 쓰는 샘플러.</span></div>
+            <div><strong>Pr(… = x)</strong><span>이 샘플러가 토큰 x를 출력할 확률.</span></div>
+            <div><strong>E<sub>r</sub>[…]</strong><span>균등 무작위 시드 r 전체에 대한 평균.</span></div>
           </div>
-          <p class="source-note">This statement depends on the paper’s assumptions, including repeated-context handling for sequence-level guarantees. Public implementations bound their stored context history. See <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11499265/" target="_blank" rel="noreferrer">Methods: non-distortionary watermarking</a>.</p>
+          <p class="source-note">이 진술은 문장 수준 보장을 위한 반복 문맥 처리를 포함해 논문의 가정에 달려 있습니다. 공개 구현은 저장하는 문맥 기록에 한도를 둡니다. 다음을 참고하세요: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11499265/" target="_blank" rel="noreferrer">방법: 비왜곡 워터마킹</a>.</p>
         </div>
 
         <div class="lab-card" aria-labelledby="marginal-title">
           <div class="lab-head">
-            <span id="marginal-title">Monte Carlo lab · average over randomized seeds</span>
-            <span id="marginal-count">100 trials</span>
+            <span id="marginal-title">몬테카를로 실습 · 무작위 시드에 대한 평균</span>
+            <span id="marginal-count">100회 시행</span>
           </div>
           <div class="lab-body">
-            <p class="lab-summary" style="margin-top: 0; margin-bottom: 1rem;">Run the same base distribution with many independent seeds. The cyan winner frequencies approach the violet base probabilities as the trial count grows.</p>
-            <span class="control-label">Number of independent randomized trials</span>
+            <p class="lab-summary" style="margin-top: 0; margin-bottom: 1rem;">같은 기본 분포를 독립된 시드 여러 개로 실행합니다. 시행 횟수가 늘수록 청록색 승자 빈도가 보라색 기본 확률에 가까워집니다.</p>
+            <span class="control-label">독립 무작위 시행 횟수</span>
             <div class="button-group" id="trial-controls">
               <button class="lab-button" type="button" data-trials="100" aria-pressed="true">100</button>
               <button class="lab-button" type="button" data-trials="1000" aria-pressed="false">1,000</button>
               <button class="lab-button" type="button" data-trials="10000" aria-pressed="false">10,000</button>
             </div>
             <div id="marginal-bars" class="vector-stage" style="margin-top: 1.4rem;"></div>
-            <p class="legend-row"><span><span class="legend-swatch" style="background: var(--violet);"></span>Original probability</span><span><span class="legend-swatch" style="background: var(--cyan);"></span>Observed winners</span></p>
+            <p class="legend-row"><span><span class="legend-swatch" style="background: var(--violet);"></span>원래 확률</span><span><span class="legend-swatch" style="background: var(--cyan);"></span>관측된 승자</span></p>
             <p class="lab-summary" id="marginal-summary" aria-live="polite"></p>
           </div>
         </div>
@@ -851,44 +851,44 @@
     <section class="lesson-section" id="detector">
       <div class="section-grid">
         <div class="section-copy">
-          <p class="section-index">05 · Reconstructing the signal</p>
-          <h2>The detector rebuilds the bits for the tokens it sees.</h2>
-          <p>The detector tokenizes the finished passage. At each eligible position, it rebuilds the seed from the preceding tokens and secret key, then calculates the g-values for the token that actually appeared. This mean scorer does not rerun the language model or need its logits.</p>
+          <p class="section-index">05 · 신호 복원</p>
+          <h2>탐지기는 자신이 본 토큰의 비트를 다시 만든다.</h2>
+          <p>탐지기는 완성된 글을 토큰화합니다. 해당되는 각 위치에서 앞선 토큰과 비밀 키로 시드를 다시 만들고, 실제로 나타난 토큰의 g값을 계산합니다. 이 평균 점수기는 언어 모델을 다시 돌리지도, 로짓을 필요로 하지도 않습니다.</p>
           <p>The published generator leaves a repeated context unwatermarked, so the detector drops that position too. Counting it would reuse the same pseudorandom bits as though they were fresh evidence. The published scorer also drops the first incomplete context window; implementation-specific rules may exclude special tokens.</p>
-          <div class="formula" aria-label="Mean evidence score">S<sub>mean</sub> = [1 / (m|T̂|)] Σ<sub>t∈T̂</sub> Σ<sub>ℓ=1…m</sub> g<sub>t,ℓ</sub></div>
+          <div class="formula" aria-label="평균 증거 점수">S<sub>평균</sub> = [1 / (m|T̂|)] Σ<sub>t∈T̂</sub> Σ<sub>ℓ=1…m</sub> g<sub>t,ℓ</sub></div>
           <div class="math-key">
-            <div><strong>m</strong><span>The number of g-layers scored at each token position.</span></div>
-            <div><strong>T̂</strong><span>The token positions left after context and repeat masking.</span></div>
-            <div><strong>S<sub>mean</sub></strong><span>The fraction of reconstructed evidence bits equal to 1.</span></div>
+            <div><strong>m</strong><span>각 토큰 위치에서 점수가 매겨지는 g층의 수.</span></div>
+            <div><strong>T̂</strong><span>문맥과 반복 마스킹 후 남은 토큰 위치.</span></div>
+            <div><strong>S<sub>평균</sub></strong><span>복원된 증거 비트 중 1인 비율.</span></div>
           </div>
-          <p>Without the matching watermark, these fair keyed bits average near 0.5. Watermarked sampling favors candidates with g = 1. A matching key therefore reconstructs more 1s on average than the null expectation. A decision still needs enough text and a calibrated threshold.</p>
-          <p class="source-note">The paper describes mean, weighted, frequentist, and learned Bayesian scorers. This page uses the transparent mean score only. See the <a href="https://github.com/google-deepmind/synthid-text/tree/addb4a158143c7c6851a1308f78b89fceed59683" target="_blank" rel="noreferrer">official reference implementation</a>.</p>
+          <p>일치하는 워터마크가 없으면 이 공정한 키 비트의 평균은 0.5 근처입니다. 워터마크 샘플링은 g = 1인 후보를 유리하게 합니다. 따라서 일치하는 키는 귀무 기대값보다 평균적으로 1을 더 많이 복원합니다. 그래도 판정에는 충분한 텍스트와 보정된 임계값이 필요합니다.</p>
+          <p class="source-note">논문은 평균, 가중, 빈도주의, 학습된 베이지안 점수기를 설명합니다. 이 페이지는 투명한 평균 점수만 씁니다. 다음을 참고하세요: <a href="https://github.com/google-deepmind/synthid-text/tree/addb4a158143c7c6851a1308f78b89fceed59683" target="_blank" rel="noreferrer">공식 참조 구현</a>.</p>
         </div>
 
         <div class="lab-card" aria-labelledby="detector-title">
           <div class="lab-head">
-            <span id="detector-title">Detector microscope · one generated sequence</span>
-            <span>3 g-values per token</span>
+            <span id="detector-title">탐지기 현미경 · 생성된 시퀀스 하나</span>
+            <span>토큰당 g값 3개</span>
           </div>
           <div class="lab-body">
             <p class="lab-summary" style="margin-top: 0; margin-bottom: 1rem;">Each tile shows an observed token and its three reconstructed bits. The score is their mean; the marker halfway across the bar is the toy null expectation of 0.5.</p>
             <div class="control-stack">
               <div>
-                <span class="control-label">Detector configuration</span>
+                <span class="control-label">탐지기 설정</span>
                 <div class="button-group" id="detector-key-controls">
                   <button class="lab-button" type="button" data-detector-key="match" aria-pressed="true">Matching key</button>
                   <button class="lab-button" type="button" data-detector-key="wrong" aria-pressed="false">Wrong key</button>
                 </div>
               </div>
               <label class="plain-note" for="mask-repeats" style="margin: 0; cursor: pointer;">
-                <input id="mask-repeats" type="checkbox" checked> Mask repeated contexts (required for this scorer)
+                <input id="mask-repeats" type="checkbox" checked> 반복된 문맥 마스킹 (이 점수기에 필수)
               </label>
             </div>
             <div class="detector-strip" id="detector-strip" aria-live="polite"></div>
             <div class="score-readout">
               <strong class="score-number" id="detector-score">0.000</strong>
               <div class="score-track" aria-hidden="true"><div class="score-fill" id="detector-score-fill"></div></div>
-              <span class="score-caption" id="detector-count">0 evidence bits</span>
+              <span class="score-caption" id="detector-count">증거 비트 0개</span>
             </div>
             <p class="lab-summary" id="detector-summary"></p>
           </div>
@@ -899,14 +899,14 @@
     <section class="lesson-section wide" id="evidence">
       <div class="section-grid">
         <div class="section-copy">
-          <p class="section-index">06 · Why length and entropy matter</p>
-          <h2>More usable token choices separate the scores.</h2>
-          <p>For unwatermarked text, or watermarked text checked with the wrong key, the expected g-bit is 0.5. Matching-key text has a higher expected score because the sampler repeatedly favors candidates with g = 1. More usable positions make the average less variable.</p>
-          <p>Entropy describes how spread out the token probabilities are. A spread-out distribution gives the sampler real alternatives. If one token is nearly certain, both tournament candidates are often the same token, so the watermark cannot change the choice.</p>
-          <p>For one two-candidate layer with fair binary g-values, the expected selected bit follows this equation:</p>
-          <div class="formula" aria-label="Single-layer collision probability and expected binary evidence">C<sub>p</sub> = Σ<sub>x</sub>p(x)<sup>2</sup> &nbsp; · &nbsp; E<sub>wm</sub>[g] = 0.5 + 0.25(1 − C<sub>p</sub>)</div>
-          <p>C<sub>p</sub> is the chance that two independent candidate draws select the same token. If one token has probability 1, then C<sub>p</sub> = 1 and the expected score stays at 0.5. If probability is spread out, C<sub>p</sub> falls and the expected matching-key score rises.</p>
-          <div class="plain-note"><strong>How to read the chart:</strong> the horizontal axis is the mean g-score. The vertical height counts simulated passages in that score range. Narrower curves vary less; less overlap makes a fixed threshold more useful. A score is evidence for one watermark configuration, not the probability that text is AI-written.</div>
+          <p class="section-index">06 · 길이와 엔트로피가 중요한 이유</p>
+          <h2>쓸 수 있는 토큰 선택이 많을수록 점수가 갈라진다.</h2>
+          <p>워터마크가 없는 텍스트, 또는 워터마크가 있어도 잘못된 키로 검사한 텍스트의 기대 g비트는 0.5입니다. 키가 일치하는 텍스트는 샘플러가 g = 1인 후보를 반복해서 유리하게 하므로 기대 점수가 더 높습니다. 쓸 수 있는 위치가 많을수록 평균의 변동이 줄어듭니다.</p>
+          <p>엔트로피는 토큰 확률이 얼마나 퍼져 있는지를 나타냅니다. 퍼진 분포는 샘플러에게 실제 대안을 줍니다. 한 토큰이 거의 확실하면 토너먼트 후보 둘이 같은 토큰인 경우가 많아 워터마크가 선택을 바꿀 수 없습니다.</p>
+          <p>공정한 이진 g값을 쓰는 후보 둘 한 층에서 기대 선택 비트는 다음 식을 따릅니다:</p>
+          <div class="formula" aria-label="단일 층 충돌 확률과 기대 이진 증거">C<sub>p</sub> = Σ<sub>x</sub>p(x)<sup>2</sup> &nbsp; · &nbsp; E<sub>wm</sub>[g] = 0.5 + 0.25(1 − C<sub>p</sub>)</div>
+          <p>C<sub>p</sub> is the chance that two independent candidate draws select the same token. If one token has probability 1, then C<sub>p</sub> = 1 and the expected score stays at 0.5. If probability is spread out, C<sub>p</sub> 이 낮아지면 키가 일치할 때의 기대 점수가 올라갑니다.</p>
+          <div class="plain-note"><strong>차트 읽는 법:</strong> the horizontal axis is the mean g-score. The vertical height counts simulated passages in that score range. Narrower curves vary less; less overlap makes a fixed threshold more useful. A score is evidence for one watermark configuration, not the probability that text is AI-written.</div>
         </div>
 
         <div class="lab-card" aria-labelledby="evidence-title">
