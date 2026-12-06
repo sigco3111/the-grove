@@ -2677,10 +2677,9 @@ void main() {
         const modelDD = document.getElementById('modelDropdown');
         const state = { provider: 'all', model: 'all' };
 
-        const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
-            'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
-        const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
-        const inWords = n => n < 20 ? ONES[n] : n < 100 ? TENS[Math.floor(n / 10)] + (n % 10 ? '-' + ONES[n % 10] : '') : String(n);
+        const KO_ONES = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉'];
+        const KO_TENS = ['', '열', '스물', '서른', '마흔', '쉰', '예순', '일흔', '여든', '아흔'];
+        const inWords = n => n < 100 ? KO_TENS[Math.floor(n / 10)] + KO_ONES[n % 10] : String(n);
         const words = inWords(cards.length);
         document.getElementById('worldWords').textContent = words.charAt(0).toUpperCase() + words.slice(1);
 
