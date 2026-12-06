@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#071315">
   <meta name="description" content="Mosslight is a tiny 3D evolution lab filled with procedurally generated creatures.">
   <link rel="icon" href="data:,">
-  <title>Mosslight — A Tiny Evolution Lab</title>
+  <title>Mosslight — 작은 진화 연구실</title>
   <style>
     :root {
       color-scheme: dark;
@@ -987,49 +987,49 @@
   </style>
 </head>
 <body>
-  <canvas id="world" tabindex="0" aria-keyshortcuts="N Space 1 2 3 Escape" aria-label="A 3D floating habitat populated by procedurally generated creatures. Drag to orbit, scroll or pinch to zoom, and select a creature to inspect it.">
-    Your browser needs WebGL to display the Mosslight 3D habitat.
+  <canvas id="world" tabindex="0" aria-keyshortcuts="N Space 1 2 3 Escape" aria-label="절차적으로 생성된 생물이 사는 3D 부유 서식지. 드래그로 회전, 스크롤이나 핀치로 확대하고 생물을 선택해 살펴보세요.">
+    Mosslight 3D 서식지를 표시하려면 브라우저에 WebGL이 필요합니다.
   </canvas>
   <div class="grain" aria-hidden="true"></div>
   <div class="vignette" aria-hidden="true"></div>
 
-  <main class="hud" aria-label="Mosslight evolution lab controls">
+  <main class="hud" aria-label="Mosslight 진화 연구실 조작">
     <header class="brand">
       <span class="brand-mark" aria-hidden="true"></span>
       <div>
-        <p class="eyebrow">Live field study</p>
-        <h1>Mosslight</h1>
-        <button class="seed-button" id="copy-seed" type="button" aria-label="Copy current world seed">
-          Seed <span id="seed-label">MOSS-0000</span>
+        <p class="eyebrow">실시간 현장 연구</p>
+        <h1>모슬라이트</h1>
+        <button class="seed-button" id="copy-seed" type="button" aria-label="현재 월드 시드 복사">
+          시드 <span id="seed-label">MOSS-0000</span>
         </button>
       </div>
     </header>
 
-    <section class="stats" aria-label="Ecosystem statistics">
+    <section class="stats" aria-label="생태계 통계">
       <div class="stat">
-        <span class="stat-label">Population</span>
+        <span class="stat-label">인구는</span>
         <span class="stat-value" id="population-stat">0</span>
       </div>
       <div class="stat">
-        <span class="stat-label">Generation <small>goal 3</small></span>
+        <span class="stat-label">세대 <small>목표 3</small></span>
         <span class="stat-value" id="generation-stat">1</span>
       </div>
       <div class="stat">
-        <span class="stat-label">Diversity <small>goal 65</small></span>
+        <span class="stat-label">다양성 <small>목표 65</small></span>
         <span class="stat-value"><span id="diversity-stat">0</span><small>%</small></span>
       </div>
     </section>
 
-    <nav class="top-actions" aria-label="Simulation controls">
-      <button class="icon-button" id="pause-button" type="button" aria-label="Pause simulation" aria-keyshortcuts="Space" title="Pause (Space)">‖</button>
-      <button class="icon-button speed-button" id="speed-button" type="button" aria-label="Change simulation speed" title="Simulation speed">1×</button>
-      <button class="icon-button optional" id="sound-button" type="button" aria-label="Turn sound on" aria-pressed="false" title="Sound off">♪</button>
-      <button class="icon-button" id="help-button" type="button" aria-label="Open field guide" title="Field guide">?</button>
-      <button class="icon-button" id="new-world-button" type="button" aria-label="Create a new world" aria-keyshortcuts="R" title="New world (R)">↻</button>
+    <nav class="top-actions" aria-label="시뮬레이션 조작">
+      <button class="icon-button" id="pause-button" type="button" aria-label="시뮬레이션 일시정지" aria-keyshortcuts="Space" title="일시정지 (스페이스)">‖</button>
+      <button class="icon-button speed-button" id="speed-button" type="button" aria-label="시뮬레이션 속도 변경" title="시뮬레이션 속도">1×</button>
+      <button class="icon-button optional" id="sound-button" type="button" aria-label="소리 켜기" aria-pressed="false" title="소리 꺼짐">♪</button>
+      <button class="icon-button" id="help-button" type="button" aria-label="도감 열기" title="도감">?</button>
+      <button class="icon-button" id="new-world-button" type="button" aria-label="새 월드 만들기" aria-keyshortcuts="R" title="새 월드 (R)">↻</button>
     </nav>
 
-    <aside class="inspector is-empty" id="inspector" aria-label="Selected specimen">
-      <div class="inspector-empty">Select a creature to open its field record.</div>
+    <aside class="inspector is-empty" id="inspector" aria-label="선택한 표본">
+      <div class="inspector-empty">생물을 선택하면 관찰 기록이 열립니다.</div>
       <div class="specimen">
         <div class="specimen-header">
           <div>
@@ -1037,101 +1037,101 @@
             <span class="specimen-type" id="specimen-type">—</span>
           </div>
           <span class="specimen-actions">
-            <span class="swatch" id="specimen-swatch" aria-label="Specimen coloration"></span>
-            <button class="inspector-close" id="inspector-close" type="button" aria-label="Deselect specimen">×</button>
+            <span class="swatch" id="specimen-swatch" aria-label="표본 색상"></span>
+            <button class="inspector-close" id="inspector-close" type="button" aria-label="표본 선택 해제">×</button>
           </span>
         </div>
         <div class="vitals">
-          <div class="vital"><strong id="specimen-energy">0%</strong><span>Energy</span></div>
-          <div class="vital"><strong id="specimen-age">0s</strong><span>Age</span></div>
-          <div class="vital"><strong id="specimen-generation">G1</strong><span>Lineage</span></div>
+          <div class="vital"><strong id="specimen-energy">0%</strong><span>에너지</span></div>
+          <div class="vital"><strong id="specimen-age">0s</strong><span>나이</span></div>
+          <div class="vital"><strong id="specimen-generation">G1</strong><span>계통</span></div>
         </div>
         <div class="mutation-note" id="mutation-note" hidden></div>
         <div class="traits" id="traits"></div>
-        <button class="inspector-toggle" id="traits-toggle" type="button" aria-expanded="false">Show genome traits</button>
+        <button class="inspector-toggle" id="traits-toggle" type="button" aria-expanded="false">유전체 형질 보기</button>
       </div>
     </aside>
 
-    <section class="field-log" id="field-log" aria-label="Recent ecosystem events"></section>
+    <section class="field-log" id="field-log" aria-label="최근 생태계 사건"></section>
 
-    <div class="paused-chip" id="paused-chip">Study paused</div>
+    <div class="paused-chip" id="paused-chip">연구 일시정지</div>
     <div class="mobile-toast" id="mobile-toast" role="status" aria-live="polite"></div>
-    <div class="target-hint" id="target-hint">Choose a place in the habitat · Esc to cancel</div>
+    <div class="target-hint" id="target-hint">서식지에서 위치를 고르세요 · 취소는 Esc</div>
 
-    <section class="dock-wrap" aria-label="Habitat interventions">
-      <div class="charge" aria-label="Available biocharge">
-        <span>Biocharge</span>
+    <section class="dock-wrap" aria-label="서식지 개입">
+      <div class="charge" aria-label="사용 가능한 바이오차지">
+        <span>바이오차지</span>
         <span class="charge-track"><span class="charge-fill" id="charge-fill"></span></span>
         <span class="charge-value" id="charge-value">65</span>
       </div>
       <div class="dock">
         <button class="action-button" id="spore-button" type="button" aria-keyshortcuts="1" aria-pressed="false" data-cost="18">
           <span class="action-glyph" aria-hidden="true">✳</span>
-          <span><span class="action-label">Scatter spores</span><span class="action-meta">18 charge · place food</span></span>
+          <span><span class="action-label">포자 뿌리기</span><span class="action-meta">18 차지 · 먹이 두기</span></span>
           <span class="action-key">1</span>
         </button>
         <button class="action-button" id="rain-button" type="button" aria-keyshortcuts="2" aria-pressed="false" data-cost="28">
           <span class="action-glyph" aria-hidden="true">≋</span>
-          <span><span class="action-label">Call rain</span><span class="action-meta">28 charge · nourish</span></span>
+          <span><span class="action-label">비 부르기</span><span class="action-meta">28 차지 · 양분 주기</span></span>
           <span class="action-key">2</span>
         </button>
         <button class="action-button" id="bud-button" type="button" aria-keyshortcuts="3" data-cost="42">
           <span class="action-glyph" aria-hidden="true">⬡</span>
-          <span><span class="action-label">Bud variant</span><span class="action-meta" id="bud-meta">42 charge · mutate</span></span>
+          <span><span class="action-label">변종 싹틔우기</span><span class="action-meta" id="bud-meta">42 차지 · 돌연변이</span></span>
           <span class="action-key">3</span>
         </button>
       </div>
     </section>
 
     <section class="onboarding" id="onboarding" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
-      <p class="eyebrow">Field station 07</p>
-      <h2 id="welcome-title">Tend a tiny living world.</h2>
-      <p>Every body, gait, and instinct in this habitat grows from a procedural genome. Guide the ecology and see what survives.</p>
+      <p class="eyebrow">현장 기지 07</p>
+      <h2 id="welcome-title">작은 살아 있는 세계를 가꾸세요.</h2>
+      <p>이 서식지의 모든 몸, 걸음걸이, 본능은 절차적 유전체에서 자랍니다. 생태계를 이끌며 무엇이 살아남는지 지켜보세요.</p>
       <div class="onboarding-steps">
-        <div class="onboarding-step"><strong>Observe</strong> Select a creature to read its traits.</div>
-        <div class="onboarding-step"><strong>Nurture</strong> Add food and rain where the habitat needs it.</div>
-        <div class="onboarding-step"><strong>Evolve</strong> Bud a variant and raise genetic diversity.</div>
+        <div class="onboarding-step"><strong>관찰</strong> 생물을 선택하면 형질을 읽을 수 있습니다.</div>
+        <div class="onboarding-step"><strong>돌봄</strong> 서식지에 필요한 곳에 먹이와 비를 주세요.</div>
+        <div class="onboarding-step"><strong>진화</strong> 변종을 싹틔워 유전적 다양성을 높이세요.</div>
       </div>
-      <button class="primary-button" id="begin-button" type="button">Enter the habitat</button>
+      <button class="primary-button" id="begin-button" type="button">서식지 들어가기</button>
     </section>
 
     <dialog id="help-dialog">
       <div class="dialog-body">
-        <p class="eyebrow">Field guide</p>
-        <h2>Grow a diverse grove.</h2>
-        <p>Creatures roam, forage, rest, pair up, and pass a mixed genome to their young. Food regrows slowly, while Biocharge lets you give evolution a nudge.</p>
+        <p class="eyebrow">도감</p>
+        <h2>다양한 숲을 키우세요.</h2>
+        <p>생물은 돌아다니고, 먹이를 찾고, 쉬고, 짝을 짓고, 섞인 유전체를 새끼에게 물려줍니다. 먹이는 천천히 다시 자라고, 바이오차지로 진화를 살짝 밀어 줄 수 있습니다.</p>
         <ul>
-          <li><strong>Scatter spores</strong> adds a nourishing food cluster.</li>
-          <li><strong>Call rain</strong> restores creatures and accelerates nearby growth.</li>
-          <li><strong>Bud variant</strong> creates a strongly mutated child of the selected specimen.</li>
+          <li><strong>포자 뿌리기</strong> 영양 가득한 먹이 무리를 더합니다.</li>
+          <li><strong>비 부르기</strong> 생물을 회복시키고 주변의 성장을 앞당깁니다.</li>
+          <li><strong>변종 싹틔우기</strong> 선택한 표본의 강하게 돌연변이한 자식을 만듭니다.</li>
         </ul>
-        <div class="shortcuts" aria-label="Keyboard shortcuts">
-          <span class="shortcut">Scatter spores <kbd>1</kbd></span>
-          <span class="shortcut">Call rain <kbd>2</kbd></span>
-          <span class="shortcut">Bud variant <kbd>3</kbd></span>
-          <span class="shortcut">Pause / resume <kbd>Space</kbd></span>
-          <span class="shortcut">Next specimen <kbd>N</kbd></span>
-          <span class="shortcut">Cancel / deselect <kbd>Esc</kbd></span>
-          <span class="shortcut">New world <kbd>R</kbd></span>
+        <div class="shortcuts" aria-label="키보드 단축키">
+          <span class="shortcut">포자 뿌리기 <kbd>1</kbd></span>
+          <span class="shortcut">비 부르기 <kbd>2</kbd></span>
+          <span class="shortcut">변종 싹틔우기 <kbd>3</kbd></span>
+          <span class="shortcut">일시정지 / 재개 <kbd>Space</kbd></span>
+          <span class="shortcut">다음 표본 <kbd>N</kbd></span>
+          <span class="shortcut">취소 / 선택 해제 <kbd>Esc</kbd></span>
+          <span class="shortcut">새 월드 <kbd>R</kbd></span>
         </div>
-        <p>Keyboard interventions land beside the selected specimen, or at the habitat center when nothing is selected.</p>
+        <p>키보드 개입은 선택한 표본 옆에, 선택한 것이 없으면 서식지 중앙에 적용됩니다.</p>
         <div class="dialog-actions">
-          <button type="button" id="dialog-sound-button">Sound: off</button>
-          <button type="button" data-close-dialog="help-dialog">Back to the grove</button>
+          <button type="button" id="dialog-sound-button">소리: 꺼짐</button>
+          <button type="button" data-close-dialog="help-dialog">그로브로 돌아가기</button>
         </div>
       </div>
     </dialog>
 
     <dialog id="world-dialog">
       <form class="dialog-body" id="world-form">
-        <p class="eyebrow">New field study</p>
-        <h2>Grow another world.</h2>
-        <p>Enter any word or code. The same seed always grows the same founding creatures.</p>
-        <label for="seed-input" class="sr-only">World seed</label>
+        <p class="eyebrow">새 현장 연구</p>
+        <h2>또 다른 세계를 키우세요.</h2>
+        <p>아무 단어나 코드를 입력하세요. 같은 시드는 언제나 같은 첫 생물을 키웁니다.</p>
+        <label for="seed-input" class="sr-only">월드 시드</label>
         <input class="seed-input" id="seed-input" name="seed" maxlength="28" autocomplete="off" spellcheck="false">
         <div class="dialog-actions">
-          <button type="button" data-close-dialog="world-dialog">Cancel</button>
-          <button class="confirm" type="submit">Grow world</button>
+          <button type="button" data-close-dialog="world-dialog">취소</button>
+          <button class="confirm" type="submit">월드 키우기</button>
         </div>
       </form>
     </dialog>
@@ -1142,8 +1142,8 @@
   <div class="loading" id="loading" role="status" aria-live="polite">
     <div class="loading-card">
       <div class="loading-orbit" aria-hidden="true"></div>
-      <h2 id="loading-title">Growing the habitat…</h2>
-      <p id="loading-message">Assembling genomes and waking the field station.</p>
+      <h2 id="loading-title">서식지를 키우는 중…</h2>
+      <p id="loading-message">유전체를 조립하고 현장 기지를 깨우는 중입니다.</p>
       <p class="error-detail" id="error-detail"></p>
     </div>
   </div>
@@ -1172,10 +1172,10 @@
       const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
       startMosslight(THREE, OrbitControls);
     } catch (error) {
-      console.error('Mosslight could not start:', error);
+      console.error('Mosslight를 시작할 수 없습니다:', error);
       window.__MOSSLIGHT__ = { ready: false, error: String(error) };
-      loadingTitle.textContent = 'The habitat could not wake.';
-      loadingMessage.textContent = 'Mosslight needs WebGL and a connection to load its 3D engine. Reload when both are available.';
+      loadingTitle.textContent = '서식지가 깨어나지 못했습니다.';
+      loadingMessage.textContent = 'Mosslight에는 WebGL과 3D 엔진을 불러올 연결이 필요합니다. 둘 다 준비되면 새로고침하세요.';
       errorDetail.textContent = String(error?.message || error);
       loading.querySelector('.loading-orbit').style.display = 'none';
     }
@@ -1396,7 +1396,7 @@
         if (Math.abs(paceDelta) >= .04) changes.push(`pace ${paceDelta > 0 ? '+' : ''}${paceDelta.toFixed(1)}`);
         const curiosityDelta = Math.round((child.curiosity - parent.curiosity) * 100);
         if (Math.abs(curiosityDelta) >= 5) changes.push(`curiosity ${curiosityDelta > 0 ? '+' : ''}${curiosityDelta}`);
-        return (changes.length ? changes : ['subtle structural shift']).slice(0, 3).join(' · ');
+        return (changes.length ? changes : ['미묘한 구조 변화']).slice(0, 3).join(' · ');
       }
 
       function genomeDiversity(creatures = state.creatures) {
@@ -1907,7 +1907,7 @@
           if (Math.hypot(px, pz) < WORLD_RADIUS - .35) makeFood(px, pz);
         }
         createRipple(x, z, 0xffd166, 1.15);
-        if (announce) addEvent('A fresh spore patch took root.', true);
+        if (announce) addEvent('새 포자 무더기가 뿌리를 내렸습니다.', true);
         tone('food');
       }
 
@@ -1932,7 +1932,7 @@
         effectGroup.add(group);
         state.rainZones.push({ x, z, life: 16, maxLife: 16, group, ring, material, drops });
         createRipple(x, z, 0x8bdaf0, 1.4);
-        addEvent('A silver rain began to fall.', true);
+        addEvent('은빛 비가 내리기 시작했습니다.', true);
         tone('rain');
       }
 
@@ -1949,11 +1949,11 @@
       function budVariant(parent) {
         cancelAction();
         if (!parent || !parent.alive) {
-          announce('Select a living creature before budding a variant.');
+          announce('변종을 싹틔우기 전에 살아 있는 생물을 선택하세요.');
           return false;
         }
         if (state.creatures.length >= MAX_POPULATION) {
-          announce('The habitat is at its population limit.');
+          announce('서식지가 개체 수 한계에 도달했습니다.');
           return false;
         }
         const rng = seeded(`${state.seed}:bud:${state.nextCreatureId}:${state.tick}`);
@@ -2027,7 +2027,7 @@
       function chooseBehavior(creature) {
         const distanceFromCenter = Math.hypot(creature.x, creature.z);
         if (distanceFromCenter > WORLD_RADIUS - 1.25) {
-          creature.state = 'turning home';
+          creature.state = '집으로 돌아가는 중';
           creature.target = null;
           creature.wanderHeading = Math.atan2(-creature.x, -creature.z) + range(creature.rng, -.25, .25);
           return;
@@ -2053,7 +2053,7 @@
 
         const rain = nearestRain(creature);
         if (rain && creature.genome.curiosity > .42 && creature.energy < 94) {
-          creature.state = 'following rain';
+          creature.state = '비를 따라가는 중';
           creature.target = rain;
           return;
         }
@@ -2064,7 +2064,7 @@
           return;
         }
 
-        creature.state = creature.genome.sociality > .25 ? 'wandering together' : 'exploring';
+        creature.state = creature.genome.sociality > .25 ? '함께 떠도는 중' : 'exploring';
         creature.target = null;
         creature.wanderHeading += range(creature.rng, -.95, .95);
       }
@@ -2355,11 +2355,11 @@
         ui.mutationNote.hidden = !creature.mutationNote;
         ui.mutationNote.textContent = creature.mutationNote ? `VARIANT SHIFT · ${creature.mutationNote}` : '';
         ui.traits.innerHTML = [
-          traitMarkup('Pace', (g.speed - .62) / .8, g.speed.toFixed(1)),
-          traitMarkup('Curiosity', g.curiosity, `${Math.round(g.curiosity * 100)}`),
-          traitMarkup('Social', (g.sociality + 1) / 2, g.sociality > .3 ? 'flock' : g.sociality < -.25 ? 'solo' : 'calm'),
-          traitMarkup('Metabolism', (g.metabolism - .76) / .52, g.metabolism.toFixed(1)),
-          traitMarkup('Frame', (g.size - .72) / .56, `${g.segments} seg`)
+          traitMarkup('속도', (g.speed - .62) / .8, g.speed.toFixed(1)),
+          traitMarkup('호기심', g.curiosity, `${Math.round(g.curiosity * 100)}`),
+          traitMarkup('사회성', (g.sociality + 1) / 2, g.sociality > .3 ? 'flock' : g.sociality < -.25 ? 'solo' : 'calm'),
+          traitMarkup('대사', (g.metabolism - .76) / .52, g.metabolism.toFixed(1)),
+          traitMarkup('프레임', (g.size - .72) / .56, `${g.segments} seg`)
         ].join('');
       }
 
@@ -2376,18 +2376,18 @@
         ui.rain.disabled = state.biocharge < 28;
         ui.bud.disabled = state.biocharge < 42 || !state.selected?.alive || state.creatures.length >= MAX_POPULATION;
         const budReason = !state.selected?.alive
-          ? 'Select a specimen'
+          ? '표본 선택'
           : state.creatures.length >= MAX_POPULATION
-            ? 'Habitat full'
+            ? '서식지 가득 참'
             : state.biocharge < 42
               ? `Need ${42 - Math.floor(state.biocharge)} charge`
-              : '42 charge · mutate';
+              : '42 차지 · 돌연변이';
         ui.budMeta.textContent = budReason;
         ui.bud.title = budReason;
         updateInspector();
         if (!state.milestone && diversity >= 65 && maxGeneration >= 3) {
           state.milestone = true;
-          addEvent('Milestone: the grove is richly diverse.', true);
+          addEvent('이정표: 숲이 풍부하게 다양해졌습니다.', true);
           tone('milestone');
         }
       }
@@ -2396,7 +2396,7 @@
         state.selected = creature?.alive ? creature : null;
         inspector.classList.remove('is-expanded');
         document.getElementById('traits-toggle').setAttribute('aria-expanded', 'false');
-        document.getElementById('traits-toggle').textContent = 'Show genome traits';
+        document.getElementById('traits-toggle').textContent = '유전체 형질 보기';
         if (state.selected) {
           controls.autoRotate = false;
           announce(`${state.selected.name}, ${archetypeNames[state.selected.genome.archetype]}, selected.`);
@@ -2407,7 +2407,7 @@
 
       function setAction(action) {
         if (action === 'bud') {
-          if (state.biocharge < 42) return announce('Not enough Biocharge to bud a variant.');
+          if (state.biocharge < 42) return announce('변종을 싹틔울 바이오차지가 부족합니다.');
           if (budVariant(state.selected)) state.biocharge -= 42;
           updateUI();
           return;
@@ -2428,11 +2428,11 @@
         const x = state.selected?.alive ? state.selected.x : 0;
         const z = state.selected?.alive ? state.selected.z : 0;
         if (action === 'spore') {
-          if (state.biocharge < 18) return announce('Not enough Biocharge to scatter spores.');
+          if (state.biocharge < 18) return announce('포자를 뿌릴 바이오차지가 부족합니다.');
           state.biocharge -= 18;
           scatterFood(x, z, 7, true);
         } else if (action === 'rain') {
-          if (state.biocharge < 28) return announce('Not enough Biocharge to call rain.');
+          if (state.biocharge < 28) return announce('비를 부를 바이오차지가 부족합니다.');
           state.biocharge -= 28;
           callRain(x, z);
         }
@@ -2468,7 +2468,7 @@
           callRain(x, z);
           spent = true;
         }
-        if (!spent) announce('That intervention needs more Biocharge.');
+        if (!spent) announce('그 개입에는 바이오차지가 더 필요합니다.');
         cancelAction();
         updateUI();
         return spent;
@@ -2478,9 +2478,9 @@
         state.paused = paused;
         state.hiddenPause = hidden;
         ui.pause.textContent = paused ? '▶' : '‖';
-        ui.pause.setAttribute('aria-label', paused ? 'Resume simulation' : 'Pause simulation');
+        ui.pause.setAttribute('aria-label', paused ? '시뮬레이션 재개' : '시뮬레이션 일시정지');
         pausedChip.classList.toggle('is-visible', paused && !hidden);
-        if (!hidden) announce(paused ? 'Simulation paused.' : 'Simulation resumed.');
+        if (!hidden) announce(paused ? '시뮬레이션이 일시정지되었습니다.' : '시뮬레이션이 재개되었습니다.');
       }
 
       function cycleSpeed(direction = 1) {
@@ -2515,15 +2515,15 @@
       async function toggleSound() {
         state.sound = !state.sound;
         ui.sound.classList.toggle('is-active', state.sound);
-        ui.sound.setAttribute('aria-label', state.sound ? 'Turn sound off' : 'Turn sound on');
+        ui.sound.setAttribute('aria-label', state.sound ? '소리 끄기' : '소리 켜기');
         ui.sound.setAttribute('aria-pressed', String(state.sound));
-        ui.sound.title = state.sound ? 'Sound on' : 'Sound off';
+        ui.sound.title = state.sound ? '소리 켜짐' : '소리 꺼짐';
         document.getElementById('dialog-sound-button').textContent = `Sound: ${state.sound ? 'on' : 'off'}`;
         try {
           if (state.sound) {
             if (state.audio?.state === 'suspended') await state.audio.resume();
             tone('food');
-          } else if (state.audio?.state === 'running') {
+          } else if (state.audio?.state === '실행 중') {
             await state.audio.suspend();
           }
         } catch { /* Sound remains optional. */ }
@@ -2646,8 +2646,8 @@
         setPaused(true, true);
         loading.hidden = false;
         loading.classList.remove('is-hidden');
-        loadingTitle.textContent = 'The 3D habitat paused.';
-        loadingMessage.textContent = 'The graphics context was lost. Reload the page to regrow this world.';
+        loadingTitle.textContent = '3D 서식지가 일시정지되었습니다.';
+        loadingMessage.textContent = '그래픽 컨텍스트가 끊겼습니다. 이 세계를 다시 키우려면 페이지를 새로고침하세요.';
         loading.querySelector('.loading-orbit').style.display = 'none';
       });
 
@@ -2672,7 +2672,7 @@
       document.getElementById('traits-toggle').addEventListener('click', event => {
         const expanded = inspector.classList.toggle('is-expanded');
         event.currentTarget.setAttribute('aria-expanded', String(expanded));
-        event.currentTarget.textContent = expanded ? 'Hide genome traits' : 'Show genome traits';
+        event.currentTarget.textContent = expanded ? '유전체 형질 숨기기' : '유전체 형질 보기';
       });
 
       const beginButton = document.getElementById('begin-button');
@@ -2687,7 +2687,7 @@
         state.introOpen = false;
         setIntroLock(false);
         canvas.focus({ preventScroll: true });
-        announce('Habitat controls ready. Select a creature or choose an intervention.');
+        announce('서식지 조작이 준비되었습니다. 생물을 선택하거나 개입을 고르세요.');
       });
 
       document.getElementById('copy-seed').addEventListener('click', async () => {

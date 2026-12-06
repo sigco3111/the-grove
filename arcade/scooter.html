@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Baseboard Bandit: Tight-Turn Edition</title>
+  <title>베이스보드 밴딧: 급커브 에디션</title>
   <style>
     :root{
       --bg:#0f1115;
@@ -252,116 +252,116 @@
   <div id="wrap">
     <div id="app">
       <div id="gamePane">
-        <canvas id="game" width="960" height="640" aria-label="Wheelchair scooter driving game"></canvas>
+        <canvas id="game" width="960" height="640" aria-label="휠체어 스쿠터 운전 게임"></canvas>
       </div>
 
-      <aside id="ui" aria-label="Game UI">
+      <aside id="ui" aria-label="게임 UI">
         <div class="card" id="house">
           <div class="titleRow">
-            <b>House</b>
+            <b>집</b>
             <span class="pill">room-graph</span>
           </div>
-          <div class="row"><span>Seed</span><b id="seedLabel">—</b></div>
-          <input id="seedInput" type="text" spellcheck="false" autocomplete="off" placeholder="Enter seed (e.g. 12345 or 0xC0FFEE)" />
+          <div class="row"><span>시드</span><b id="seedLabel">—</b></div>
+          <input id="seedInput" type="text" spellcheck="false" autocomplete="off" placeholder="시드를 입력하세요 (예: 12345 또는 0xC0FFEE)" />
           <div id="houseButtons">
-            <button id="btnUseSeed" type="button">Use Seed</button>
-            <button id="btnNewHouse" type="button">New House</button>
+            <button id="btnUseSeed" type="button">시드 사용</button>
+            <button id="btnNewHouse" type="button">새 집</button>
           </div>
           <div class="mini">
-            Bigger scooter, bigger rear wheels, tighter doors. Sharp turns at speed can <b>snap</b> the front casters.
+            더 큰 스쿠터, 더 큰 뒷바퀴, 더 좁은 문. 속도를 낸 채 급회전하면 앞 캐스터가 <b>부러질</b> 수 있습니다.
             <div style="margin-top:6px;">
-              Coasting below ~30% speed has heavy <b>engine drag</b> so you can tap the throttle for micro-moves.
+              속도 약 30% 아래로 타성 주행하면 강한 <b>엔진 저항이</b> 걸려, 스로틀을 톡톡 눌러 미세 이동을 할 수 있습니다.
             </div>
             <div style="margin-top:6px;">
-              Shortcut: <kbd>N</kbd> new house • <kbd>V</kbd> overview/follow
+              단축키: <kbd>N</kbd> 새 집 • <kbd>V</kbd> 전체/추적 보기
             </div>
           </div>
         </div>
 
         <div class="card" id="stats" role="status" aria-live="polite">
           <div class="titleRow">
-            <b>Dashboard</b>
-            <span class="pill">paint is fragile</span>
+            <b>대시보드</b>
+            <span class="pill">페인트는 약합니다</span>
           </div>
-          <div class="row"><span>Time</span><b id="time">0.0s</b></div>
-          <div class="row"><span>Speed</span><b id="speed">0</b></div>
-          <div class="row"><span>Surface</span><b id="surface">Wood</b></div>
-          <div class="row"><span>Baseboard damage</span><b id="damage">0</b></div>
+          <div class="row"><span>타임</span><b id="time">0.0s</b></div>
+          <div class="row"><span>속도</span><b id="speed">0</b></div>
+          <div class="row"><span>바닥</span><b id="surface">Wood</b></div>
+          <div class="row"><span>걸레받이 손상</span><b id="damage">0</b></div>
           <div id="barWrap" aria-hidden="true"><div id="bar"></div></div>
-          <div class="row"><span>Status</span><b id="status">Cruising</b></div>
-          <div class="row"><span>Layout</span><b id="layoutInfo">—</b></div>
-          <div class="row"><span>View</span><b id="viewInfo">Follow</b></div>
+          <div class="row"><span>상태</span><b id="status">Cruising</b></div>
+          <div class="row"><span>배치</span><b id="layoutInfo">—</b></div>
+          <div class="row"><span>시점</span><b id="viewInfo">Follow</b></div>
         </div>
 
         <div class="card" id="objective">
           <div class="titleRow">
-            <b>Objective</b>
-            <span class="pill">Charging Dock</span>
+            <b>목표</b>
+            <span class="pill">충전 독</span>
           </div>
           <div class="mini">
-            Drive to the <b>yellow dock tile</b> and <b>stop</b> (slow enough to “park”).<br/>
-            Walls are <b>baseboards</b>. Rear wheels stick out a bit. You have been warned.
+            → <b>노란 독 타일</b> 에서 <b>정지하세요</b> (“주차”가 될 만큼 천천히).<br/>
+            벽은 <b>걸레받이입니다</b>. 뒷바퀴가 조금 튀어나와 있습니다. 경고했습니다.
           </div>
 
           <div class="titleRow" style="margin-top:2px;">
-            <b>Legend</b>
-            <span class="pill">surfaces</span>
+            <b>범례</b>
+            <span class="pill">바닥 종류</span>
           </div>
           <div class="legendGrid">
             <div class="legendItem">
               <div class="legendLeft">
                 <span><span class="swatch" style="background:#1a1b14;"></span>Wood</span>
               </div>
-              <div class="legendRight">normal</div>
+              <div class="legendRight">보통</div>
             </div>
             <div class="legendItem">
               <div class="legendLeft">
                 <span><span class="swatch" style="background:#12311e;"></span>Carpet</span>
               </div>
-              <div class="legendRight">draggy</div>
+              <div class="legendRight">끌림</div>
             </div>
             <div class="legendItem">
               <div class="legendLeft">
-                <span><span class="swatch" style="background:#0f2e3b;"></span>Bathroom tile</span>
+                <span><span class="swatch" style="background:#0f2e3b;"></span>욕실 타일</span>
               </div>
-              <div class="legendRight">slippery</div>
+              <div class="legendRight">미끄러움</div>
             </div>
             <div class="legendItem">
               <div class="legendLeft">
-                <span><span class="swatch" style="background:#0d1018;"></span>Wall</span>
+                <span><span class="swatch" style="background:#0d1018;"></span>벽</span>
               </div>
-              <div class="legendRight">baseboards</div>
+              <div class="legendRight">걸레받이입니다</div>
             </div>
             <div class="legendItem">
               <div class="legendLeft">
-                <span><span class="swatch" style="background:#fbbf24;"></span>Dock</span>
+                <span><span class="swatch" style="background:#fbbf24;"></span>독</span>
               </div>
-              <div class="legendRight">park</div>
+              <div class="legendRight">주차</div>
             </div>
           </div>
         </div>
 
         <div class="card" id="controls">
           <div class="titleRow">
-            <b>Controls</b>
-            <span class="pill">tight-turn edition</span>
+            <b>조작</b>
+            <span class="pill">급커브 에디션</span>
           </div>
 
           <div class="mini">
-            <div><kbd>W</kbd>/<kbd>↑</kbd> throttle • <kbd>S</kbd>/<kbd>↓</kbd> reverse/brake</div>
-            <div><kbd>A</kbd>/<kbd>←</kbd> left • <kbd>D</kbd>/<kbd>→</kbd> right</div>
-            <div><kbd>Shift</kbd> precision mode • <kbd>R</kbd> reset run • <kbd>P</kbd> pause</div>
-            <div><kbd>C</kbd> hitbox • <kbd>N</kbd> new house • <kbd>V</kbd> view toggle</div>
-            <div><kbd>Space</kbd> honk (still useless, still therapeutic)</div>
+            <div><kbd>W</kbd>/<kbd>↑</kbd> 가속 • <kbd>S</kbd>/<kbd>↓</kbd> 후진/브레이크</div>
+            <div><kbd>A</kbd>/<kbd>←</kbd> 왼쪽 • <kbd>D</kbd>/<kbd>→</kbd> 오른쪽</div>
+            <div><kbd>Shift</kbd> 정밀 모드 • <kbd>R</kbd> 다시 시작 • <kbd>P</kbd> 일시정지</div>
+            <div><kbd>C</kbd> 히트박스 • <kbd>N</kbd> 새 집 • <kbd>V</kbd> 시점 전환</div>
+            <div><kbd>Space</kbd> 경적 (여전히 쓸모없지만 여전히 힐링)</div>
             <div style="margin-top:6px;">
-              Pro tip: turning hard at speed can trigger a <b>caster snap</b>. That’s… not a compliment.
+              팁: 속도를 낸 채 급회전하면 <b>캐스터 파손이</b>날 수 있습니다. 칭찬은 아닙니다.
             </div>
           </div>
 
           <div id="buttons">
-            <button id="btnReset" type="button">Reset Run</button>
-            <button id="btnPause" type="button">Pause</button>
-            <button id="btnHitbox" type="button">Hitbox: Off</button>
+            <button id="btnReset" type="button">다시 달리기</button>
+            <button id="btnPause" type="button">일시정지</button>
+            <button id="btnHitbox" type="button">히트박스: 꺼짐</button>
           </div>
         </div>
       </aside>
@@ -437,7 +437,7 @@
         accelTau: 1.0,         // ~3s to ~95% max
         reverseTau: 0.9,
 
-        // "engine drag" at low speeds while coasting (throttle == 0)
+        // "엔진 저항이" at low speeds while coasting (throttle == 0)
         // Under (cutoff * maxSpeed) the scooter stops almost immediately, enabling throttle tapping.
         engineDragCutoff: 0.30,   // 30% speed threshold
         engineDragTau: 0.045,     // seconds (smaller = snappier stop)
@@ -1141,7 +1141,7 @@
 
       function toggleView() {
         viewMode = (viewMode === "follow") ? "overview" : "follow";
-        $viewInfo.textContent = (viewMode === "follow") ? "Follow" : "Overview";
+        $viewInfo.textContent = (viewMode === "follow") ? "Follow" : "전체 보기";
       }
 
       // =========================================================
@@ -1166,7 +1166,7 @@
       }
 
       function updateHitboxButton() {
-        btnHitbox.textContent = showHitbox ? "Hitbox: On" : "Hitbox: Off";
+        btnHitbox.textContent = showHitbox ? "히트박스: 켜짐" : "히트박스: 꺼짐";
       }
 
       function resetRun() {
@@ -1185,15 +1185,15 @@
 
         wallDamage.fill(0);
 
-        btnPause.textContent = "Pause";
+        btnPause.textContent = "일시정지";
         setStatus("Cruising", "");
       }
 
       function togglePause() {
         if (won || lost) return;
         paused = !paused;
-        btnPause.textContent = paused ? "Resume" : "Pause";
-        setStatus(paused ? "Paused" : "Cruising", paused ? "statusWarn" : "");
+        btnPause.textContent = paused ? "재개" : "일시정지";
+        setStatus(paused ? "일시정지됨" : "Cruising", paused ? "statusWarn" : "");
       }
 
       function toggleHitbox() {
@@ -1451,7 +1451,7 @@
         let yawRate =
           steer * (CFG.turnBase + CFG.turnSpeed * (speedAbs / CFG.maxSpeed)) * turnMul;
 
-        // Hard turn behavior: crank steering at speed -> "caster snap"
+        // Hard turn behavior: crank steering at speed -> "캐스터 파손이"
         const forwardSpeed = vF;
         if (!slow && steer !== 0 && Math.abs(forwardSpeed) > CFG.hardTurnSpeed) {
           const sev = clamp((Math.abs(forwardSpeed) - CFG.hardTurnSpeed) / (CFG.maxSpeed - CFG.hardTurnSpeed), 0, 1);
@@ -1495,18 +1495,18 @@
 
         if (tx === goal.tx && ty === goal.ty && speedNow < CFG.parkSpeed) {
           won = true;
-          setStatus("Parked ✔", "statusWin");
+          setStatus("주차 완료 ✔", "statusWin");
         } else if (tx === goal.tx && ty === goal.ty && speedNow >= CFG.parkSpeed) {
-          setStatus("Slow down to park", "statusWarn");
+          setStatus("주차하려면 속도를 줄이세요", "statusWarn");
         } else if (hardTurnFlash > 0.0001) {
-          setStatus("Caster snap! (slow down)", "statusWarn");
+          setStatus("캐스터 파손! (속도를 줄이세요)", "statusWarn");
         } else {
           setStatus("Cruising", "");
         }
 
         if (totalDamage >= CFG.damageLimit) {
           lost = true;
-          setStatus("Insurance Nightmare ✖", "statusLose");
+          setStatus("보험의 악몽 ✖", "statusLose");
         }
       }
 
@@ -1852,8 +1852,8 @@
         const under2 = tileAtWorld(scooter.x, scooter.y);
         const surface =
           under2 === "c" ? "Carpet" :
-          under2 === "b" ? "Bathroom tile" :
-          under2 === "G" ? "Dock" :
+          under2 === "b" ? "욕실 타일" :
+          under2 === "G" ? "독" :
           under2 === "#" ? "Wall??" :
           "Wood";
         $surface.textContent = surface;
@@ -1885,12 +1885,12 @@
           ctx.textBaseline = "middle";
 
           const title =
-            paused ? "Paused." :
-            won ? "Parked like a pro." :
-            "The baseboards have filed a complaint.";
+            paused ? "일시정지됨." :
+            won ? "프로처럼 주차했습니다." :
+            "걸레받이가 민원을 제기했습니다.";
 
           const subtitle =
-            paused ? "Press P to resume." :
+            paused ? "P를 눌러 재개하세요." :
             won ? `Time: ${elapsed.toFixed(1)}s • Damage: ${Math.round(totalDamage)}` :
             `Damage: ${Math.round(totalDamage)} (limit ${CFG.damageLimit}) • Press R to try again`;
 

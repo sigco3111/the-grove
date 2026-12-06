@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Shaders — Fun with AI</title>
+  <title>셰이더 — AI와 함께 놀기</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500&family=Space+Mono:wght@400;700&display=swap');
 
@@ -285,32 +285,27 @@
 
   <div class="content">
     <div class="top-row">
-      <a href="../" class="back-link">&larr; back to hub</a>
-      <span class="gl-flag" id="glFlag">webgl <b id="glState">live</b></span>
+      <a href="../" class="back-link">← 허브로 돌아가기</a>
+      <span class="gl-flag" id="glFlag">webgl <b id="glState">실시간</b></span>
     </div>
 
-    <p class="eyebrow">The Grove &middot; Fragment Works</p>
-    <h1>Shaders</h1>
+    <p class="eyebrow">더 그로브 · 프래그먼트 웍스</p>
+    <h1>셰이더</h1>
     <p class="lede">
-      Experiments written straight against the GPU — frames that burn, type,
-      grow, drift, bleed, and catch the light around whatever they are given.
-      <em>Everything glowing on this page is computed live:</em> the dark behind this
-      text and every window below share a single canvas, one shader program per
-      experiment.
+      GPU에 곧바로 쓴 실험들. 주어진 것의 주위에서 타오르고, 글자를 쓰고, 자라고, 흐르고, 번지고, 빛을 붙잡는 프레임입니다.
+      <em>이 페이지에서 빛나는 모든 것은 실시간으로 계산됩니다.</em> 이 글자 뒤의 어둠과 아래의 모든 창이 하나의 캔버스를 공유하며, 실험마다 셰이더 프로그램 하나씩입니다.
     </p>
 
     <div class="exp-grid">
       <a class="exp" href="archive-ember-shader-demo.html" data-shader="ember" style="--accent: var(--ember)">
         <span class="exp-window"><span class="exp-still"></span></span>
         <span class="exp-body">
-          <span class="exp-no">EXPERIMENT 01</span>
-          <h2>Archive Ember</h2>
-          <p>Paper grain, foxing, ink, char, embers, and smoke — one fragment shader
-             burns an antique page inward from the corner, and the front never stops
-             advancing.</p>
+          <span class="exp-no">실험 01</span>
+          <h2>아카이브 엠버</h2>
+          <p>종이 결, 얼룩, 잉크, 숯, 불씨, 연기. 프래그먼트 셰이더 하나가 낡은 책장을 모서리부터 안쪽으로 태우고, 불길은 멈추지 않고 전진합니다.</p>
           <span class="exp-foot">
-            <span class="exp-open">Open experiment &rarr;</span>
-            <span class="exp-meta">1 pass &middot; no textures</span>
+            <span class="exp-open">실험 열기 →</span>
+            <span class="exp-meta">1패스 · 텍스처 없음</span>
           </span>
         </span>
       </a>
@@ -318,14 +313,12 @@
       <a class="exp" href="holographic-formula-drift-shader-demo.html" data-shader="holo" style="--accent: var(--phosphor)">
         <span class="exp-window"><span class="exp-still"></span></span>
         <span class="exp-body">
-          <span class="exp-no">EXPERIMENT 02</span>
-          <h2>Holographic Formula Drift</h2>
-          <p>Procedural numerals and formula marks stream around a table&rsquo;s rim,
-             switching mid-flight and leaving blue phosphor afterimages. No texture
-             atlas — every glyph is drawn from math.</p>
+          <span class="exp-no">실험 02</span>
+          <h2>홀로그램 수식 표류</h2>
+          <p>절차적 숫자와 수식 기호가 테이블 가장자리를 흐르다 도중에 바뀌며 푸른 인광 잔상을 남깁니다. 텍스처 아틀라스 없이 모든 글자를 수학으로 그립니다.</p>
           <span class="exp-foot">
-            <span class="exp-open">Open experiment &rarr;</span>
-            <span class="exp-meta">2 passes &middot; no textures</span>
+            <span class="exp-open">실험 열기 →</span>
+            <span class="exp-meta">2패스 · 텍스처 없음</span>
           </span>
         </span>
       </a>
@@ -333,14 +326,12 @@
       <a class="exp" href="greenhouse-vines-shader-demo.html" data-shader="vines" style="--accent: var(--leaf)">
         <span class="exp-window"><span class="exp-still"></span></span>
         <span class="exp-body">
-          <span class="exp-no">EXPERIMENT 03</span>
-          <h2>Greenhouse Vines</h2>
-          <p>Five leafed strands grow around a dialog — some reading as in front of
-             the glass, some behind it — so the frame weaves itself together from a
-             single shader.</p>
+          <span class="exp-no">실험 03</span>
+          <h2>온실 덩굴</h2>
+          <p>잎이 달린 덩굴 다섯 가닥이 대화 상자 둘레를 자랍니다. 일부는 유리 앞에, 일부는 뒤에 있는 것처럼 보이며, 하나의 셰이더로 프레임이 스스로 엮입니다.</p>
           <span class="exp-foot">
-            <span class="exp-open">Open experiment &rarr;</span>
-            <span class="exp-meta">1 pass &middot; no textures</span>
+            <span class="exp-open">실험 열기 →</span>
+            <span class="exp-meta">1패스 · 텍스처 없음</span>
           </span>
         </span>
       </a>
@@ -348,14 +339,12 @@
       <a class="exp" href="typewriter-letter-drift.html" data-shader="type" style="--accent: var(--sepia)">
         <span class="exp-window"><span class="exp-still"></span></span>
         <span class="exp-body">
-          <span class="exp-no">EXPERIMENT 04</span>
-          <h2>Typewriter Letter Drift</h2>
-          <p>The border that types itself around the Learn index — letters bob through
-             sepia haze, near ones inked sharp, far ones fading, each re-struck with a
-             double-strike ghost.</p>
+          <span class="exp-no">실험 04</span>
+          <h2>타자기 글자 표류</h2>
+          <p>배우기 목차 둘레에 스스로 글자를 치는 테두리. 글자가 세피아 안개 속에서 흔들리고, 가까운 것은 선명하게 찍히고 먼 것은 희미해지며, 각 글자는 이중 타격 잔상과 함께 다시 찍힙니다.</p>
           <span class="exp-foot">
-            <span class="exp-open">Open experiment &rarr;</span>
-            <span class="exp-meta">2 passes &middot; 1 atlas</span>
+            <span class="exp-open">실험 열기 →</span>
+            <span class="exp-meta">2패스 · 아틀라스 1개</span>
           </span>
         </span>
       </a>
@@ -363,14 +352,12 @@
       <a class="exp" href="blood-splat-submit-shader-demo.html" data-shader="blood" style="--accent: var(--blood)">
         <span class="exp-window"><span class="exp-still"></span></span>
         <span class="exp-body">
-          <span class="exp-no">EXPERIMENT 05</span>
-          <h2>Blood Splat Submit</h2>
-          <p>A plain HTML submit button takes a hit like a bug on a windshield —
-             spatter squeezes out around it, coats the face, dries to a crust, and
-             flakes away to dust before the button comes back to life.</p>
+          <span class="exp-no">실험 05</span>
+          <h2>블러드 스플랫 제출</h2>
+          <p>평범한 HTML 제출 버튼이 앞유리의 벌레처럼 맞습니다. 튄 자국이 번지고, 표면을 뒤덮고, 딱지로 마르다가, 버튼이 되살아나기 전에 가루로 떨어집니다.</p>
           <span class="exp-foot">
-            <span class="exp-open">Open experiment &rarr;</span>
-            <span class="exp-meta">1 pass &middot; no textures</span>
+            <span class="exp-open">실험 열기 →</span>
+            <span class="exp-meta">1패스 · 텍스처 없음</span>
           </span>
         </span>
       </a>
@@ -378,14 +365,12 @@
       <a class="exp" href="stillroom-shaft-shader-demo.html" data-shader="sun" style="--accent: var(--sun)">
         <span class="exp-window"><span class="exp-still"></span></span>
         <span class="exp-body">
-          <span class="exp-no">EXPERIMENT 06</span>
-          <h2>Stillroom Shaft</h2>
-          <p>A dark, still room cut by one late-sun ray from the upper left —
-             volumetric air that absorbs as well as it glows, and dust motes that
-             wander freely and only catch when they pass through the beam.</p>
+          <span class="exp-no">실험 06</span>
+          <h2>방 안의 빛줄기</h2>
+          <p>왼쪽 위에서 들어온 늦은 햇살 한 줄기가 가르는 어둡고 고요한 방. 빛나는 만큼 흡수하기도 하는 체적 공기와, 자유롭게 떠돌다 빛줄기를 지날 때만 빛을 받는 먼지 입자가 있습니다.</p>
           <span class="exp-foot">
-            <span class="exp-open">Open experiment &rarr;</span>
-            <span class="exp-meta">1 pass &middot; no textures</span>
+            <span class="exp-open">실험 열기 →</span>
+            <span class="exp-meta">1패스 · 텍스처 없음</span>
           </span>
         </span>
       </a>
@@ -393,22 +378,20 @@
       <a class="exp" href="signal-swell-shader-demo.html" data-shader="signal" style="--accent: var(--signal)">
         <span class="exp-window"><span class="exp-still"></span></span>
         <span class="exp-body">
-          <span class="exp-no">EXPERIMENT 07</span>
-          <h2>Signal Swell</h2>
-          <p>A plexus mesh rides a slow swell, bits flickering over its far crest,
-             through a lens so shallow that only one band holds focus. Every edge,
-             node, and bit is a quad the vertex shader places and defocuses.</p>
+          <span class="exp-no">실험 07</span>
+          <h2>신호의 너울</h2>
+          <p>플렉서스 메시가 느린 너울을 타고, 비트들이 먼 마루 위에서 깜빡이며, 한 줄기 띠만 초점이 맞는 얕은 렌즈를 통과합니다. 모든 선, 노드, 비트는 버텍스 셰이더가 배치하고 흐리게 만드는 쿼드입니다.</p>
           <span class="exp-foot">
-            <span class="exp-open">Open experiment &rarr;</span>
-            <span class="exp-meta">1 draw &middot; no textures</span>
+            <span class="exp-open">실험 열기 →</span>
+            <span class="exp-meta">드로우 1회 · 텍스처 없음</span>
           </span>
         </span>
       </a>
     </div>
 
     <footer>
-      <span class="hud" id="hud">1 canvas &middot; 6 programs</span>
-      <span class="credit">Part of <a href="../">Fun with AI</a></span>
+      <span class="hud" id="hud">캔버스 1개 · 프로그램 6개</span>
+      <span class="credit">소속: <a href="../">AI와 함께 놀기</a></span>
     </footer>
   </div>
 

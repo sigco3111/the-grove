@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>WEFTRUNNER — The Last Bolt</title>
+<title>WEFTRUNNER — 마지막 볼트</title>
 <style>
   html,body{margin:0;padding:0;height:100%;background:#06050a;overflow:hidden;
     -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -82,8 +82,8 @@ function scalec(a, k, out) {
 /* Each stage is a different bolt of cloth. The whole world lerps between them. */
 const PALETTES = [
   { /* I — THE PLAIN WEAVE : dawn linen, gold beam */
-    name: "THE PLAIN WEAVE", roman: "I",
-    epigraph: "Clean cloth. It has not been told yet what it is for.",
+    name: "평직", roman: "I",
+    epigraph: "깨끗한 천. 아직 무엇에 쓰이는지 듣지 못했습니다.",
     skyTop: hx("#161f36"), skyMid: hx("#5a7690"), skyHaze: hx("#d9b98a"),
     beam: hx("#fff2cf"), beamCore: hx("#ffffff"),
     clothA: hx("#cdb894"), clothB: hx("#a8926c"), clothLow: hx("#5d4f39"),
@@ -92,8 +92,8 @@ const PALETTES = [
     fogD: 105, wave: 1.05, sheen: 0.55
   },
   { /* II — THE MOTHWOOD : indigo dusk, eaten through */
-    name: "THE MOTHWOOD", roman: "II",
-    epigraph: "Something has been feeding here for a very long time.",
+    name: "나방숲", roman: "II",
+    epigraph: "아주 오랫동안 무언가 여기서 먹이를 먹어 왔습니다.",
     skyTop: hx("#07070f"), skyMid: hx("#241f45"), skyHaze: hx("#6b5a8c"),
     beam: hx("#c8b6e8"), beamCore: hx("#f0e6ff"),
     clothA: hx("#635f7a"), clothB: hx("#464259"), clothLow: hx("#1a1826"),
@@ -102,8 +102,8 @@ const PALETTES = [
     fogD: 74, wave: 1.45, sheen: 0.35
   },
   { /* III — THE DYEWORKS : madder, rust, steam */
-    name: "THE DYEWORKS", roman: "III",
-    epigraph: "They dyed it red so the stains would not show.",
+    name: "염색소", roman: "III",
+    epigraph: "얼룩이 보이지 않게 붉게 물들였습니다.",
     skyTop: hx("#210409"), skyMid: hx("#75151c"), skyHaze: hx("#dd6a38"),
     beam: hx("#ffbe78"), beamCore: hx("#fff0d0"),
     clothA: hx("#a8493a"), clothB: hx("#7d3029"), clothLow: hx("#331010"),
@@ -112,8 +112,8 @@ const PALETTES = [
     fogD: 68, wave: 1.75, sheen: 0.7
   },
   { /* IV — THE BEAM : the loom itself, white gold */
-    name: "THE BEAM", roman: "IV",
-    epigraph: "Ahead of you the world has not been woven yet.",
+    name: "빔", roman: "IV",
+    epigraph: "앞의 세상은 아직 짜이지 않았습니다.",
     skyTop: hx("#5f8fb8"), skyMid: hx("#bed4e4"), skyHaze: hx("#fff6e0"),
     beam: hx("#ffffff"), beamCore: hx("#ffffff"),
     clothA: hx("#e6dcc0"), clothB: hx("#c9bd9c"), clothLow: hx("#8a7d61"),
@@ -2856,7 +2856,7 @@ function tellRing(s, t, col) {
 const BOSSDEF = [
   /* ------------------------------------------------- I : THE SEAM-RIPPER -- */
   {
-    name: "THE SEAM-RIPPER", title: "it undoes what was joined",
+    name: "솔기 뜯개", title: "이어진 것을 풀어 버립니다",
     hp: 70, r: 7.5, y: 3.4, z: 19, gap: 1.5, strikeDur: 1.5,
     atks: [["rip", "pins"], ["rip", "pins", "charge"], ["rip", "charge", "pins", "rip"]],
     coreW: 5.4, coreH: 5.0,
@@ -3014,7 +3014,7 @@ const BOSSDEF = [
 
   /* -------------------------------------------- II : IMAGO, THE MOTH-QUEEN */
   {
-    name: "IMAGO", title: "she has eaten a great deal of the world",
+    name: "IMAGO", title: "그녀는 세상의 많은 부분을 먹었습니다",
     hp: 85, r: 10, y: 3.6, z: 21, gap: 1.35, strikeDur: 1.7,
     atks: [["scales", "larvae"], ["scales", "eyes", "larvae"], ["scales", "eyes", "scales", "larvae"]],
     coreW: 3.2, coreH: 5.2,
@@ -3200,7 +3200,7 @@ const BOSSDEF = [
 
   /* ------------------------------------------------------- III : THE SNARL */
   {
-    name: "THE SNARL", title: "a knot that stopped being an accident",
+    name: "엉킴", title: "사고이기를 멈춘 매듭",
     hp: 105, r: 9, y: 3.3, z: 20, gap: 1.25, strikeDur: 1.9,
     atks: [["spit", "lash"], ["lash", "spit", "cinch"], ["lash", "cinch", "spit", "lash"]],
     coreW: 3.6, coreH: 3.2,
@@ -3345,7 +3345,7 @@ const BOSSDEF = [
 
   /* ------------------------------------------------------ IV : THE WARDEN */
   {
-    name: "THE WARDEN OF THE BEAM", title: "it is the thing that makes the world",
+    name: "빔의 수호자", title: "세상을 만드는 존재입니다",
     hp: 130, r: 8, y: 3.8, z: 19, gap: 1.15, strikeDur: 2.0,
     atks: [["lattice", "rain"], ["lattice", "beam", "pass", "rain"], ["beam", "pass", "lattice", "lattice", "rain"]],
     coreW: 5.6, coreH: 2.6,
@@ -3831,7 +3831,7 @@ function nextStage() {
     G.loop++;
     G.aggro = 1 + (G.loop - 1) * 0.42;
     G.hpScale = 1 + (G.loop - 1) * 0.55;
-    G.banner("BOLT " + roman(G.loop), "the cloth begins again, and it is worse", 4.2);
+    G.banner("BOLT " + roman(G.loop), "천이 다시 시작되고, 더 나빠집니다", 4.2);
     beginStage(0);
   } else {
     beginStage(G.stage + 1);
@@ -4027,7 +4027,7 @@ function tracked(txt, x, y, size, font, tr, align, fill) {
     wds.push(w); total += w + tr;
   }
   total -= tr;
-  let cx = align === "center" ? x - total / 2 : align === "right" ? x - total : x;
+  let cx = align === "center" ? x - total / 2 : align === "오른쪽" ? x - total : x;
   ctx.fillStyle = fill;
   for (let i = 0; i < txt.length; i++) {
     ctx.fillText(txt[i], cx, y);
@@ -4082,7 +4082,7 @@ function drawFrayMeter() {
   ctx.fillRect(x, cy, cw, 4);
   ctx.fillStyle = rdy ? CA(PAL.accent2, 0.9) : CA(PAL.accent, 0.5);
   ctx.fillRect(x, cy, cw * (rdy ? 1 : 1 - P.dashCD / 1.9), 4);
-  tracked(rdy ? "CINCH READY" : "CINCH", x + cw + 10, cy + 5, 9, MONO, 2.4, "left",
+  tracked(rdy ? "조이기 준비" : "CINCH", x + cw + 10, cy + 5, 9, MONO, 2.4, "left",
     CA(PAL.beam, rdy ? 0.6 : 0.28));
   ctx.restore();
 }
@@ -4144,8 +4144,8 @@ function drawHUD() {
   }
   ctx.stroke();
   /* high score */
-  tracked("BEST", W - 26, 34, 10, MONO, 3.4, "right", CA(PAL.beam, 0.4));
-  tracked(String(max(G.hi, G.score)).padStart(8, "0"), W - 26, 58, 16, MONO, 2.2, "right",
+  tracked("BEST", W - 26, 34, 10, MONO, 3.4, "오른쪽", CA(PAL.beam, 0.4));
+  tracked(String(max(G.hi, G.score)).padStart(8, "0"), W - 26, 58, 16, MONO, 2.2, "오른쪽",
     CA(PAL.beam, 0.62));
   /* stage */
   const st = PALETTES[G.stage];
@@ -4167,8 +4167,8 @@ function drawHUD() {
   if (G.combo > 1) {
     const a = clamp(G.comboT / 2.6, 0, 1);
     const sz = 22 + (G.combo > 8 ? 6 : 0);
-    tracked("×" + G.combo, W - 26, H - 44, sz, MONO, 2, "right", CA(PAL.accent, 0.55 + a * 0.45));
-    tracked("STITCH RUN", W - 26, H - 26, 9, MONO, 3, "right", CA(PAL.beam, 0.3 + a * 0.3));
+    tracked("×" + G.combo, W - 26, H - 44, sz, MONO, 2, "오른쪽", CA(PAL.accent, 0.55 + a * 0.45));
+    tracked("꿰매며 달리기", W - 26, H - 26, 9, MONO, 3, "오른쪽", CA(PAL.beam, 0.3 + a * 0.3));
   }
   drawFrayMeter();
   drawBossBar();
@@ -4242,14 +4242,14 @@ function drawTitle() {
   ctx.restore();
 
   stitchedRule(CX - tw / 2, ty + size * 0.20, tw, clamp(t * 0.5, 0, 1), CA(PAL.accent, 0.9), 2.4);
-  tracked("THE LAST BOLT", CX, ty + size * 0.42, min(19, W * 0.019), MONO, min(13, W * 0.013),
+  tracked("마지막 볼트", CX, ty + size * 0.42, min(19, W * 0.019), MONO, min(13, W * 0.013),
     "center", CA(PAL.beam, 0.72));
 
   const lines = [
-    "The world is a cloth on the Great Loom.",
-    "Ahead of you it is still being woven. Behind you it is coming undone,",
-    "and the unravelling is faster than you are.",
-    "You are a Mender. Run the weft. Do not stop."
+    "세상은 대직기 위의 천입니다.",
+    "앞에서는 아직 짜이는 중이고, 뒤에서는 풀려 가고 있습니다.",
+    "풀림은 당신보다 빠릅니다.",
+    "당신은 수선공입니다. 씨실을 달리세요. 멈추지 마세요."
   ];
   ctx.textAlign = "center";
   for (let i = 0; i < lines.length; i++) {
@@ -4306,7 +4306,7 @@ function drawClear() {
   ctx.globalAlpha = a;
   ctx.fillStyle = "rgba(3,2,6,0.6)";
   ctx.fillRect(0, 0, W, H);
-  tracked("SEAM HELD", CX, H * 0.34, min(64, W * 0.062), DISPLAY, min(20, W * 0.02), "center", C(PAL.beam));
+  tracked("솔기 유지", CX, H * 0.34, min(64, W * 0.062), DISPLAY, min(20, W * 0.02), "center", C(PAL.beam));
   stitchedRule(CX - W * 0.2, H * 0.36, W * 0.4, clamp(t * 0.55, 0, 1), CA(PAL.accent, 0.85), 2.2);
   const rows = [
     ["STAGE", PALETTES[G.stage].name],
@@ -4319,7 +4319,7 @@ function drawClear() {
     const yy = H * 0.47 + i * min(34, H * 0.042);
     const al = clamp(t * 1.8 - 0.4 - i * 0.28, 0, 1);
     ctx.globalAlpha = a * al;
-    tracked(rows[i][0], CX - 20, yy, 13, MONO, 3.4, "right", CA(PAL.beam, 0.5));
+    tracked(rows[i][0], CX - 20, yy, 13, MONO, 3.4, "오른쪽", CA(PAL.beam, 0.5));
     tracked(rows[i][1], CX + 20, yy, 15, MONO, 2.4, "left", CA(PAL.accent, 0.95));
   }
   ctx.globalAlpha = a;
@@ -4360,7 +4360,7 @@ function drawOver() {
   ctx.textAlign = "center";
   ctx.font = "italic " + min(18, W * 0.016) + "px " + DISPLAY;
   ctx.fillStyle = CA(PAL.beam, 0.6);
-  ctx.fillText("the Fray took the thread you were standing on", CX, H * 0.44);
+  ctx.fillText("올이 풀려 당신이 서 있던 실을 가져갔습니다", CX, H * 0.44);
 
   const rows = [
     ["SCORE", String(G.score).padStart(8, "0")],
@@ -4372,13 +4372,13 @@ function drawOver() {
   for (let i = 0; i < rows.length; i++) {
     const yy = H * 0.53 + i * min(30, H * 0.038);
     ctx.globalAlpha = a * clamp(t * 1.6 - 0.5 - i * 0.2, 0, 1);
-    tracked(rows[i][0], CX - 18, yy, 12, MONO, 3.2, "right", CA(PAL.beam, 0.45));
+    tracked(rows[i][0], CX - 18, yy, 12, MONO, 3.2, "오른쪽", CA(PAL.beam, 0.45));
     tracked(rows[i][1], CX + 18, yy, 14, MONO, 2.2, "left",
       i === 0 ? CA(PAL.accent, 0.95) : CA(PAL.beam, 0.8));
   }
   if (G.score >= G.hi && G.score > 0) {
     ctx.globalAlpha = a * (0.6 + 0.4 * sin(t * 5));
-    tracked("A NEW LENGTH OF CLOTH", CX, H * 0.50, 13, MONO, 4.4, "center", C(PAL.accent));
+    tracked("새로운 천 한 필", CX, H * 0.50, 13, MONO, 4.4, "center", C(PAL.accent));
   }
   ctx.globalAlpha = a * (0.55 + 0.45 * sin(t * 3.2));
   tracked("PRESS  SPACE  TO  RUN  AGAIN", CX, H * 0.88, min(19, W * 0.018), MONO, min(7, W * 0.006),
@@ -4394,7 +4394,7 @@ function drawPause() {
   ctx.textAlign = "center";
   ctx.font = "italic " + min(17, W * 0.015) + "px " + DISPLAY;
   ctx.fillStyle = CA(PAL.beam, 0.6);
-  ctx.fillText("the loom waits. it is very patient.", CX, H * 0.50);
+  ctx.fillText("베틀이 기다립니다. 인내심이 아주 깊습니다.", CX, H * 0.50);
   tracked("P  RESUME     M  " + (Audio_.muted ? "UNMUTE" : "MUTE") + "     R  RESTART",
     CX, H * 0.60, 13, MONO, 3.4, "center", CA(PAL.accent, 0.8));
   ctx.restore();
@@ -4684,7 +4684,7 @@ function render() {
   if (G.paused) drawPause();
 
   if (Audio_.muted) {
-    tracked("MUTED", W - 26, H - 14, 10, MONO, 3, "right", CA(PAL.beam, 0.35));
+    tracked("MUTED", W - 26, H - 14, 10, MONO, 3, "오른쪽", CA(PAL.beam, 0.35));
   }
 }
 

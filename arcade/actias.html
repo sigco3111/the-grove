@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#070b1e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23070b1e'/%3E%3Ccircle cx='40' cy='22' r='13' fill='%23e9edd9'/%3E%3Cpath d='M18 44 L30 32 L34 40 L26 52 Z' fill='%23bdf0cc'/%3E%3Cpath d='M34 40 L46 36 L44 48 L30 52 Z' fill='%2394d8ac'/%3E%3C/svg%3E">
-<title>ACTIAS — The Seventh Flight of the Last Luna Moth</title>
+<title>ACTIAS — 마지막 luna 나방의 일곱 번째 비행</title>
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -497,7 +497,7 @@ function buildLogo() {
 const PZ = 5;                          // the moth's fixed depth
 let XLIM = 7.4;                        // recomputed per layout so the moth can never leave the screen
 const YMIN = 0.35, YMAX = 6.2;
-const STAGE_NAMES = ['THE MEADOW', 'THE POWERLINE ROAD', 'THE LIGHTHOUSE SHORE'];
+const STAGE_NAMES = ['초원', '전깃줄 길', '등대 해안'];
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 const romanN = n => ROMAN[n - 1] || ('' + n);
 
@@ -741,7 +741,7 @@ function director(dt) {
     G.beamCD -= dt;
     if (G.beamCD <= 0) {
       G.beamCD = rand(11, 15); G.beam = { st: 'tell', t: 0, dir: randSign() }; sfxHorn();
-      if (!G.beamSeen) { G.beamSeen = true; popup('THE LAMP RAKES LOW — FLY HIGH', 0, 5.6, 26, SODIUM, 1.1); }
+      if (!G.beamSeen) { G.beamSeen = true; popup('등불이 낮게 훑는다 — 높이 날아라', 0, 5.6, 26, SODIUM, 1.1); }
     }
   }
 }
@@ -770,7 +770,7 @@ function spawnBoss() {
   };
   for (const o of G.objects) if (o.en) killObj(o, true); // the field clears for it
   G.bolts.length = 0; G.beam = null;
-  card('VESPER', 'THE FALSE MOON');
+  card('VESPER', '가짜 달');
   sfxHorn(); shake(10);
 }
 function shuffleAtk(ph) {
@@ -870,7 +870,7 @@ function updateBoss(dt) {
     }
   }
 }
-function ventOpen() { sfxVent(); popup('IT VENTS — STRIKE', G.bossRef.x, G.bossRef.y + 2.6, G.bossRef.z, PLAYER_TINT, 1.05); }
+function ventOpen() { sfxVent(); popup('분출한다 — 쳐라', G.bossRef.x, G.bossRef.y + 2.6, G.bossRef.z, PLAYER_TINT, 1.05); }
 function ringVolley(B, n, gaps) {
   const gapAt = srand() * n | 0;
   for (let i = 0; i < n; i++) {
@@ -889,7 +889,7 @@ function damageBoss(n) {
   if (B.ph === 1 && B.hp <= B.max / 2) {
     B.ph = 2; B.crack = 2; B.order = shuffleAtk(2); B.oi = 0;
     bossSet('stagger', 1.4); shake(20); sfxShatter();
-    popup('THE GLASS CRACKS', B.x, B.y + 3, B.z, DANGER, 1.2);
+    popup('유리가 갈라진다', B.x, B.y + 3, B.z, DANGER, 1.2);
   } else if (B.hp <= B.max * 0.75 && B.crack < 1) B.crack = 1;
   if (B.hp <= 0) {
     bossSet('dying', 3); G.bolts.length = 0; B.beams = null;
@@ -905,7 +905,7 @@ function bossDefeated() {
   const bonus = 25000 * (1 + 0.5 * Math.floor((G.night - 1) / 3));
   G.score += bonus;
   popup('THE FALSE MOON DIES  +' + bonus, 0, 4.5, 30, PLAYER_TINT, 1.35);
-  if (G.hp < 3) { G.hp = 3; P.tatter = 0; sfxHeal(); queueAt(1.2, () => popup('WINGS MENDED', P.x, P.y + 1.4, PZ, PLAYER_TINT, 1)); }
+  if (G.hp < 3) { G.hp = 3; P.tatter = 0; sfxHeal(); queueAt(1.2, () => popup('날개가 고쳐졌다', P.x, P.y + 1.4, PZ, PLAYER_TINT, 1)); }
   G.boss = false; G.bossRef = null; G.moonBoost = 1;
   G.stageT = -6; // a calm silver stretch before the road goes on
   queueAt(2.2, () => nextStage());
@@ -958,7 +958,7 @@ function flash(c, a) { G.flashCol = c; G.flash = Math.max(G.flash, a); }
 function graze(x, y, z) {
   if (G.grazeCD > 0) return; G.grazeCD = 0.3;
   G.grazes++; G.score += 150;
-  popup('GRAZE +150', x, y, z, SILVER, 0.85);
+  popup('스침 +150', x, y, z, SILVER, 0.85);
   burst('dust', P.x, P.y, PZ, 6, 3, 0.5, 3, PLAYER_TINT);
   sfxGraze();
 }
@@ -976,7 +976,7 @@ function killObj(o, silent) {
       addKillScore(100, o.x, y, o.z); sfxPop(false);
       burst('pop', o.x, y, o.z, 9, 5, 0.7, 4, SODIUM);
       const reg = G.chainReg[o.chain];
-      if (reg && ++reg.killed >= reg.total) { G.score += 500; popup('CHAIN SNUFFED +500', o.x, y + 1.2, o.z, PLAYER_TINT, 1.05); delete G.chainReg[o.chain]; }
+      if (reg && ++reg.killed >= reg.total) { G.score += 500; popup('연쇄 소등 +500', o.x, y + 1.2, o.z, PLAYER_TINT, 1.05); delete G.chainReg[o.chain]; }
       break;
     }
     case 'sw': addKillScore(30, o.x, y, o.z); sfxTink(); burst('pop', o.x, y, o.z, 4, 4, 0.4, 3, EMBER); break;
@@ -1309,7 +1309,7 @@ function collide(dt) {
         const dx = P.x - o.x, dy = P.y - o.y, d = Math.hypot(dx, dy);
         if (d < o.R + pr * 0.5) {
           if (Math.hypot(dx - o.hx, dy - o.hy) < o.hr) {
-            if (!o.threaded) { o.threaded = true; G.score += 300; popup('THREADED +300', o.x + o.hx, o.y + o.hy, o.z, PLAYER_TINT, 1); sfxWeb(); }
+            if (!o.threaded) { o.threaded = true; G.score += 300; popup('통과 +300', o.x + o.hx, o.y + o.hy, o.z, PLAYER_TINT, 1); sfxWeb(); }
           } else if (G.inv <= 0) { playerHit('web'); o.torn = 1; sfxWeb(); }
         }
         break;
@@ -2295,16 +2295,16 @@ function drawHUD() {
     ctx.fillStyle = col(PLAYER_TINT, 0.5);
     ctx.fillRect(pad + 5.2 * u, pad + 8.7 * u, 10 * u * sat(G.streakT / 3.5), 0.35 * u);
   }
-  ctx.textAlign = 'right';
+  ctx.textAlign = '오른쪽';
   ctx.font = FONT.hud; ctx.fillStyle = col(SILVER, 0.8);
   ctx.fillText('NIGHT ' + romanN(G.night), W - pad, pad + 2 * u);
   ctx.font = FONT.hudSmall; ctx.fillStyle = col(SILVER, 0.4);
-  ctx.fillText(G.boss || G.bossRef ? 'THE FALSE MOON' : STAGE_NAMES[G.stage], W - pad, pad + 4.2 * u);
+  ctx.fillText(G.boss || G.bossRef ? '가짜 달' : STAGE_NAMES[G.stage], W - pad, pad + 4.2 * u);
   for (let i = 0; i < 3; i++) miniMoth(pad + 2 * u + i * 4.6 * u, H - pad - 1.6 * u, 1.7 * u, i < G.hp);
   // sound glyph
-  ctx.textAlign = 'right'; ctx.font = FONT.hudSmall;
+  ctx.textAlign = '오른쪽'; ctx.font = FONT.hudSmall;
   ctx.fillStyle = col(SILVER, 0.4);
-  ctx.fillText(G.muted ? 'M — SOUND OFF' : 'M — SOUND', W - pad, H - pad);
+  ctx.fillText(G.muted ? 'M — 소리 끔' : 'M — 소리', W - pad, H - pad);
   // boss meter — a filament that dims as you win
   const B = G.bossRef;
   if (B && B.st !== 'enter') {
@@ -2322,7 +2322,7 @@ function drawHUD() {
     if (B.iris > 0.5) {
       ctx.fillStyle = col(PLAYER_TINT, 0.5 + 0.5 * Math.sin(G.t * 10));
       ctx.font = FONT.hudSmall;
-      ctx.fillText('IT VENTS — STRIKE THE FILAMENT', W / 2, by + 3.4 * u);
+      ctx.fillText('분출한다 — 필라멘트를 쳐라', W / 2, by + 3.4 * u);
     }
   }
   // early hints, first flight only
@@ -2330,11 +2330,11 @@ function drawHUD() {
     ctx.textAlign = 'center'; ctx.font = FONT.hud;
     if (G.hintT > 0.8 && G.hintT < 4.4) {
       ctx.fillStyle = col(SILVER, 0.75 * Math.min(1, (G.hintT - 0.8)) * Math.min(1, 4.4 - G.hintT));
-      ctx.fillText('the Moon calls — fly with WASD · arrows · mouse', W / 2, H * 0.62);
+      ctx.fillText('달이 부른다 — WASD · 방향키 · 마우스로 날아라', W / 2, H * 0.62);
     }
     if (G.hintT > 4.8 && G.hintT < 8.4) {
       ctx.fillStyle = col(SILVER, 0.75 * Math.min(1, (G.hintT - 4.8)) * Math.min(1, 8.4 - G.hintT));
-      ctx.fillText('sing your dust at the lights — SPACE · click', W / 2, H * 0.62);
+      ctx.fillText('불빛에 가루를 노래하라 — 스페이스 · 클릭', W / 2, H * 0.62);
     }
   }
   ctx.textAlign = 'left';
@@ -2380,10 +2380,10 @@ function drawTitle() {
   ctx.drawImage(logoSpr, W / 2 - lw * breathe / 2, H * 0.2 - lh * breathe / 2, lw * breathe, lh * breathe);
   ctx.textAlign = 'center';
   ctx.font = FONT.sub; ctx.fillStyle = col(SILVER, 0.85);
-  ctx.fillText('the seventh flight of the last luna moth', W / 2, H * 0.335);
+  ctx.fillText('마지막 luna 나방의 일곱 번째 비행', W / 2, H * 0.335);
   ctx.font = FONT.hudSmall; ctx.fillStyle = col(SILVER, 0.52);
-  ctx.fillText('A luna moth lives seven nights, and has no mouth — she cannot stop, cannot eat.', W / 2, H * 0.415);
-  ctx.fillText('The old road to the Moon is drowned in electric glare. Fly it anyway.', W / 2, H * 0.445);
+  ctx.fillText('luna 나방은 이레를 살며 입이 없어 멈출 수도 먹을 수도 없습니다.', W / 2, H * 0.415);
+  ctx.fillText('달로 가는 옛길은 전기 불빛에 잠겼습니다. 그래도 날아가세요.', W / 2, H * 0.445);
   const pulse = 0.55 + 0.35 * Math.sin(G.t * 2.4);
   ctx.font = FONT.hud; ctx.fillStyle = col(PLAYER_TINT, pulse);
   ctx.fillText('B E G I N — A N Y  K E Y', W / 2, H * 0.79);
@@ -2401,11 +2401,11 @@ function drawPause() {
   ctx.fillStyle = 'rgba(3,5,12,0.6)'; ctx.fillRect(0, 0, W, H);
   ctx.textAlign = 'center';
   ctx.font = FONT.big; ctx.fillStyle = col(SILVER, 0.95);
-  ctx.fillText('WINGS FOLDED', W / 2, H * 0.42);
+  ctx.fillText('날개를 접었다', W / 2, H * 0.42);
   ctx.font = FONT.hud; ctx.fillStyle = col(SILVER, 0.6);
   ctx.fillText('P — fly on        R — start the road over        M — sound', W / 2, H * 0.52);
   ctx.font = FONT.hudSmall; ctx.fillStyle = col(SILVER, 0.4);
-  ctx.fillText('but the Moon is setting, little one', W / 2, H * 0.58);
+  ctx.fillText('하지만 달이 지고 있단다, 아가야', W / 2, H * 0.58);
   ctx.textAlign = 'left';
 }
 function drawOver() {
@@ -2414,7 +2414,7 @@ function drawOver() {
   ctx.fillStyle = col([4, 5, 12], a * 0.78); ctx.fillRect(0, 0, W, H);
   ctx.textAlign = 'center';
   ctx.font = FONT.big; ctx.fillStyle = col(SODIUM, a * 0.96);
-  ctx.fillText('TAKEN BY THE GLARE', W / 2, H * 0.3);
+  ctx.fillText('불빛에 잡혔다', W / 2, H * 0.3);
   ctx.font = FONT.sub; ctx.fillStyle = col(SILVER, a * 0.6);
   ctx.fillText('she flew ' + romanN(G.night) + (G.night === 1 ? ' night' : ' nights') + ' of her seven', W / 2, H * 0.37);
   ctx.font = FONT.score; ctx.fillStyle = col(SILVER, a * 0.96);
@@ -2422,7 +2422,7 @@ function drawOver() {
   const isBest = Math.floor(G.score) >= G.best && G.best > 0;
   ctx.font = FONT.hud;
   ctx.fillStyle = col(isBest ? PLAYER_TINT : SILVER, a * (isBest ? 0.95 : 0.55));
-  ctx.fillText(isBest ? '✦ THE MOON REMEMBERS — NEW BEST ✦' : 'best — ' + G.best, W / 2, H * 0.55);
+  ctx.fillText(isBest ? '✦ 달이 기억한다 — 신기록 ✦' : 'best — ' + G.best, W / 2, H * 0.55);
   ctx.font = FONT.hudSmall; ctx.fillStyle = col(SILVER, a * 0.55);
   ctx.fillText('lights snuffed — ' + G.kills + '        grazes — ' + G.grazes, W / 2, H * 0.61);
   if (G.modeT > 0.9) {
@@ -2488,7 +2488,7 @@ function draw() {
 /* ================================================================ INPUT */
 let kbFire = false, mouseFire = false;
 const KEYMAP = {
-  ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right',
+  ArrowLeft: 'left', KeyA: 'left', ArrowRight: '오른쪽', KeyD: '오른쪽',
   ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down',
 };
 function anyKeyGate() {
@@ -2583,7 +2583,7 @@ function startAt(stage) {
   card(nightName(), STAGE_NAMES[stage]);
 }
 const HASH = (location.hash || '').toLowerCase();
-if (HASH.indexOf('mute') >= 0) G.muted = true;
+if (HASH.indexOf('음소거') >= 0) G.muted = true;
 if (HASH.indexOf('boss') >= 0) { startAt(2); G.stageT = G.stageDur[2] - 1.2; }
 else if (HASH.indexOf('stage3') >= 0) startAt(2);
 else if (HASH.indexOf('stage2') >= 0) startAt(1);

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Grove Video · music videos on tape</title>
+<title>그로브 비디오 · 테이프에 담은 뮤직비디오</title>
 <meta name="description" content="Four tapes on the shelf: Save Me a Seat, P(DOOM), The Last Signal, and Boots.">
 <meta name="theme-color" content="#07060d">
 <!-- link previews (X, Discord, Slack, iMessage): absolute URLs, or the card comes up blank. Images: cards/render.mjs -->
@@ -288,46 +288,46 @@
 <header class="hero" id="top">
   <canvas id="sky" aria-hidden="true"></canvas>
   <canvas id="ship" aria-hidden="true"></canvas>
-  <nav class="bar" aria-label="Breadcrumbs">
-    <a href="../">◀ THE GROVE</a>
+  <nav class="bar" aria-label="빵 부스러기">
+    <a href="../">◀ 더 그로브</a>
     <span class="sp"></span>
-    <span class="rec">ON AIR</span>
+    <span class="rec">방송 중</span>
     <span class="hide-s">CH 01–04</span>
     <span class="hide-s" id="clock">--:--</span>
   </nav>
   <div class="masthead">
-    <p class="eyebrow">THE GROVE PRESENTS</p>
-    <h1><span class="w" data-t="VIDEO"><span>VIDEO</span></span><span class="w small" data-t="ON TAPE"><span>ON TAPE</span></span><span class="glint" aria-hidden="true"></span></h1>
-    <p class="tag">Three music videos and one war poem: hand-drawn memories, a flickering transmission, a signal carried across the end of time, and nine years of AI marched to a 1915 record. <b>Four tapes on the shelf.</b></p>
+    <p class="eyebrow">더 그로브 제공</p>
+    <h1><span class="w" data-t="VIDEO"><span>영상</span></span><span class="w small" data-t="ON TAPE"><span>테이프로</span></span><span class="glint" aria-hidden="true"></span></h1>
+    <p class="tag">뮤직비디오 세 편과 전쟁시 한 편. 손으로 그린 기억, 깜빡이는 송신, 시간의 끝을 건너온 신호, 그리고 1915년 음반에 맞춰 행진하는 9년간의 AI. <b>선반 위의 테이프 네 개.</b></p>
     <a class="insert" href="#shelf">
       <svg viewBox="0 0 30 20" aria-hidden="true"><rect x="1" y="1" width="28" height="18" rx="3" fill="none" stroke="#07060d" stroke-width="2"/><circle cx="9.5" cy="9" r="3" fill="none" stroke="#07060d" stroke-width="2"/><circle cx="20.5" cy="9" r="3" fill="none" stroke="#07060d" stroke-width="2"/><path d="M7 16h16" stroke="#07060d" stroke-width="2"/></svg>
-      INSERT TAPE
+      테이프 넣기
     </a>
   </div>
-  <div class="hero-foot"><span>STEREO · HI-FI<span class="hide-s"> · TAPE SPEED SP</span></span><span class="hide-s">TRACKING AUTO</span><span class="tc" id="heroTc">00:00:00</span></div>
+  <div class="hero-foot"><span>스테레오 · 하이파이<span class="hide-s"> · 테이프 속도 SP</span></span><span class="hide-s">트래킹 자동</span><span class="tc" id="heroTc">00:00:00</span></div>
 </header>
 
 <main>
   <section class="console" id="shelf" aria-labelledby="shelf-h">
     <div class="sec-head">
-      <h2 id="shelf-h">Now <em>showing</em></h2>
-      <p>POINT AT A TAPE TO TUNE THE SET · PRESS IT TO PLAY</p>
+      <h2 id="shelf-h">지금 <em>방영 중</em></h2>
+      <p>테이프를 가리키면 채널이 맞춰지고, 누르면 재생됩니다</p>
     </div>
     <div class="rig">
       <div class="set">
         <div class="sphere-wrap">
           <div class="chain"></div>
           <div class="sphere">
-            <div class="visor"><canvas id="tube" width="480" height="300" role="img" aria-label="The set, showing the tuned tape"></canvas></div>
+            <div class="visor"><canvas id="tube" width="480" height="300" role="img" aria-label="맞춰진 테이프를 보여 주는 TV"></canvas></div>
             <div class="dials">
-              <button class="dial" id="chDial" type="button" aria-label="Change channel"></button>
+              <button class="dial" id="chDial" type="button" aria-label="채널 바꾸기"></button>
               <span class="grille" aria-hidden="true"></span>
-              <button class="dial" id="offDial" type="button" aria-label="Off-air test card"></button>
+              <button class="dial" id="offDial" type="button" aria-label="방송 중단 테스트 화면"></button>
             </div>
           </div>
           <div class="stand"></div>
         </div>
-        <p class="sphere-cap" id="sphereCap">CH -- · TEST CARD</p>
+        <p class="sphere-cap" id="sphereCap">CH -- · 테스트 화면</p>
       </div>
 
       <div class="shelf">
@@ -335,7 +335,7 @@
           <div class="cass" aria-hidden="true">
             <div class="shell">
               <div class="label lab-seat">
-                <span class="t">Save Me a Seat</span><span class="s">side A</span>
+                <span class="t">내 자리를 맡아 줘</span><span class="s">A면</span>
                 <svg class="star" viewBox="0 0 30 30"><path d="M15 2.5 18.4 11 27.4 11.4 20.4 17.1 22.8 26 15 21 7.3 26 9.6 17.1 2.6 11.4 11.6 11Z" fill="#ffe079" stroke="#2c2521" stroke-width="1.9" stroke-linejoin="round"/></svg>
                 <span class="stripes"></span>
               </div>
@@ -344,11 +344,11 @@
             </div>
           </div>
           <div class="info">
-            <span class="ch">CH 01 · HAND-DRAWN · 2026</span>
-            <h3>Save Me a Seat</h3>
-            <p id="d-seat">A love song for the end of time. Ink that boils twelve times a second, watercolour on paper, a T. rex in a party hat, and one chair with a yellow raincoat over it.</p>
-            <div class="meta"><span>3:21</span><span>56 SHOTS</span><span>INK · WATERCOLOUR · CRAYON</span><span>WITH WORDS</span></div>
-            <span class="go">PLAY</span>
+            <span class="ch">CH 01 · 손그림 · 2026</span>
+            <h3>내 자리를 맡아 줘</h3>
+            <p id="d-seat">시간의 끝을 위한 사랑 노래. 초당 열두 번 끓는 잉크, 종이 위 수채화, 파티 모자를 쓴 티렉스, 그리고 노란 우비가 걸린 의자 하나.</p>
+            <div class="meta"><span>3:21</span><span>56컷</span><span>잉크 · 수채 · 크레용</span><span>가사 포함</span></div>
+            <span class="go">재생</span>
           </div>
         </a>
 
@@ -365,27 +365,27 @@
           </div>
           <div class="info">
             <span class="ch">CH 02 · CRT · 2026</span>
-            <h3>P(DOOM), C90 transfer</h3>
-            <p id="d-doom">A training run’s nerves on a Degauss picture tube, starring Seed on lead vocal and Dobby the watchdog corgi. The readout climbs from 0.4% to 99.9%.</p>
-            <div class="meta"><span>2:22</span><span>61 SHOTS</span><span>32 CITATIONS</span><span>60 FPS</span></div>
-            <span class="go">PLAY</span>
+            <h3>P(DOOM), C90 트랜스퍼</h3>
+            <p id="d-doom">디가우스 브라운관에 비친 훈련 과정의 신경. 메인 보컬 시드와 감시견 코기 도비가 출연합니다. 수치는 0.4%에서 99.9%까지 오릅니다.</p>
+            <div class="meta"><span>2:22</span><span>61컷</span><span>인용 32건</span><span>60 FPS</span></div>
+            <span class="go">재생</span>
           </div>
         </a>
 
         <a class="tape" href="save-me-a-seat-signal/" data-ch="2" style="--c:#f2ad69" aria-describedby="d-signal">
           <div class="cass" aria-hidden="true">
             <div class="shell">
-              <div class="label lab-signal"><span class="t">THE LAST SIGNAL</span><span class="s"></span><span class="stripes"></span></div>
+              <div class="label lab-signal"><span class="t">마지막 신호</span><span class="s"></span><span class="stripes"></span></div>
               <div class="window"><span class="reel"></span><span class="reel r"></span></div>
               <div class="ridge"><i></i><i></i><i></i><i></i></div>
             </div>
           </div>
           <div class="info">
-            <span class="ch">CH 03 · A NEW VISION · 2026</span>
-            <h3>Save Me a Seat — The Last Signal</h3>
-            <p id="d-signal">An unanswered message follows a small bronze courier through eclipses, machines, and impossible distances. Another vision of the same song.</p>
-            <div class="meta"><span>3:21</span><span>SCIENCE FANTASY</span><span>THE LAST SIGNAL</span></div>
-            <span class="go">PLAY</span>
+            <span class="ch">CH 03 · 새로운 시선 · 2026</span>
+            <h3>내 자리를 맡아 줘 — 마지막 신호</h3>
+            <p id="d-signal">답을 받지 못한 메시지가 작은 청동 배달부를 따라 일식과 기계, 불가능한 거리를 지납니다. 같은 노래의 또 다른 시선입니다.</p>
+            <div class="meta"><span>3:21</span><span>사이언스 판타지</span><span>마지막 신호</span></div>
+            <span class="go">재생</span>
           </div>
         </a>
 
@@ -401,15 +401,15 @@
             </div>
           </div>
           <div class="info">
-            <span class="ch">CH 04 · NEWSREEL · 2026</span>
-            <h3>Boots</h3>
-            <p id="d-boots">Nine years of AI, marched to a 1915 recording of Kipling’s war poem. Every cut lands on a syllable, from one research paper to this month and on past it. The danger is real. So is the promise.</p>
-            <div class="meta"><span>2:36</span><span>238 CUTS</span><span>88 DATED CARDS</span><span>BLACK · WHITE · RED</span></div>
-            <span class="go">PLAY</span>
+            <span class="ch">CH 04 · 뉴스릴 · 2026</span>
+            <h3>부츠</h3>
+            <p id="d-boots">키플링의 전쟁시를 낭독한 1915년 음반에 맞춰 행진하는 9년간의 AI. 모든 컷이 음절 위에 떨어지며, 한 편의 연구 논문에서 이번 달과 그 너머로 이어집니다. 위험은 실재합니다. 약속도 마찬가지입니다.</p>
+            <div class="meta"><span>2:36</span><span>238컷</span><span>날짜 카드 88장</span><span>검정 · 흰색 · 빨강</span></div>
+            <span class="go">재생</span>
           </div>
         </a>
 
-        <div class="radio" id="radio" tabindex="0" aria-label="An old radio, off the air">
+        <div class="radio" id="radio" tabindex="0" aria-label="방송이 끊긴 낡은 라디오">
           <svg viewBox="0 0 92 56" aria-hidden="true">
             <rect x="2" y="8" width="88" height="46" rx="8" fill="#3a2a22" stroke="#6b4a36" stroke-width="2"/>
             <path d="M70 8 82 1" stroke="#9a948a" stroke-width="2" stroke-linecap="round"/>
@@ -422,7 +422,7 @@
             <g fill="#1a1410"><circle cx="38" cy="37" r="1.2"/><circle cx="43" cy="37" r="1.2"/><circle cx="48" cy="37" r="1.2"/><circle cx="53" cy="37" r="1.2"/><circle cx="38" cy="42" r="1.2"/><circle cx="43" cy="42" r="1.2"/><circle cx="48" cy="42" r="1.2"/><circle cx="53" cy="42" r="1.2"/><circle cx="38" cy="47" r="1.2"/><circle cx="43" cy="47" r="1.2"/><circle cx="48" cy="47" r="1.2"/><circle cx="53" cy="47" r="1.2"/></g>
             <path d="M84 50c4 2 6 4 6 6" stroke="rgba(244,233,210,0.25)" fill="none"/>
           </svg>
-          <p><b>OFF AIR</b>The radio’s been quiet since the video came in. Point at it anyway: it still finds a little static.</p>
+          <p><b>방송 중단</b>영상이 들어온 뒤로 라디오는 조용합니다. 그래도 가리켜 보세요. 아직 약간의 잡음은 잡힙니다.</p>
         </div>
       </div>
     </div>
@@ -430,36 +430,36 @@
 
   <section class="guide" aria-labelledby="guide-h">
     <div class="ttx">
-      <div class="r head"><span><span class="w">P100</span> <span class="g">GROVE</span> <span class="c">VIDEO</span></span><span class="y" id="ttxClock">--- -- --- --:--/--</span></div>
+      <div class="r head"><span><span class="w">P100</span> <span class="g">그로브</span> <span class="c">영상</span></span><span class="y" id="ttxClock">--- -- --- --:--/--</span></div>
       <div class="banner">
         <span class="mosaic" id="mosaic" aria-hidden="true"></span>
-        <span class="big" id="guide-h">TONIGHT</span>
-        <span class="w">ON TAPE</span>
+        <span class="big" id="guide-h">오늘 밤</span>
+        <span class="w">테이프로</span>
       </div>
-      <div class="r"><span class="c">CH</span><span class="w">PROGRAMME</span></div>
-      <a class="row" href="save-me-a-seat/"><span class="y">01</span><span><span class="w">SAVE ME A SEAT</span> <span class="c">HAND-DRAWN</span><span class="dots"> .......................</span></span><span class="g">3:21</span></a>
-      <div class="r"><span>      </span><span class="m">INK, PAPER, AND THE END OF TIME.</span></div>
-      <a class="row" href="p-doom/"><span class="y">02</span><span><span class="w">P(DOOM)</span> <span class="c">C90 TRANSFER</span><span class="dots"> ................................</span></span><span class="g">2:22</span></a>
-      <div class="r"><span>      </span><span class="m">SEED &amp; DOBBY. A TUBE GOES RED.</span></div>
-      <a class="row" href="save-me-a-seat-signal/"><span class="y">03</span><span><span class="w">THE LAST SIGNAL</span> <span class="c">SAVE ME A SEAT</span><span class="dots"> ....................</span></span><span class="g">3:21</span></a>
-      <div class="r"><span>      </span><span class="m">A MESSAGE ACROSS THE END OF TIME.</span></div>
-      <a class="row" href="boots/"><span class="y">04</span><span><span class="w">BOOTS</span> <span class="c">A WAR POEM, 1915</span><span class="dots"> ............................</span></span><span class="g">2:36</span></a>
-      <div class="r"><span>      </span><span class="m">NINE YEARS OF AI. NO DISCHARGE.</span></div>
-      <div class="r" style="margin-top:10px"><span class="rd flash">NEWSFLASH</span><span class="w">RADIO STILL OFF AIR. SEE PAGE 888.</span></div>
-      <div class="fast" aria-label="Fastext">
-        <a class="rd" href="save-me-a-seat/">SEAT</a>
+      <div class="r"><span class="c">CH</span><span class="w">편성표</span></div>
+      <a class="row" href="save-me-a-seat/"><span class="y">01</span><span><span class="w">내 자리를 맡아 줘</span> <span class="c">손그림</span><span class="dots"> .......................</span></span><span class="g">3:21</span></a>
+      <div class="r"><span>      </span><span class="m">잉크, 종이, 그리고 시간의 끝.</span></div>
+      <a class="row" href="p-doom/"><span class="y">02</span><span><span class="w">P(DOOM)</span> <span class="c">C90 트랜스퍼</span><span class="dots"> ................................</span></span><span class="g">2:22</span></a>
+      <div class="r"><span>      </span><span class="m">시드와 도비. 브라운관이 붉어진다.</span></div>
+      <a class="row" href="save-me-a-seat-signal/"><span class="y">03</span><span><span class="w">마지막 신호</span> <span class="c">내 자리를 맡아 줘</span><span class="dots"> ....................</span></span><span class="g">3:21</span></a>
+      <div class="r"><span>      </span><span class="m">시간의 끝을 건너는 메시지.</span></div>
+      <a class="row" href="boots/"><span class="y">04</span><span><span class="w">BOOTS</span> <span class="c">전쟁시, 1915</span><span class="dots"> ............................</span></span><span class="g">2:36</span></a>
+      <div class="r"><span>      </span><span class="m">AI 9년. 제대 없음.</span></div>
+      <div class="r" style="margin-top:10px"><span class="rd flash">뉴스 속보</span><span class="w">라디오는 아직 방송 중단. 888쪽 참조.</span></div>
+      <div class="fast" aria-label="패스텍스트">
+        <a class="rd" href="save-me-a-seat/">자리</a>
         <a class="g" href="p-doom/">P(DOOM)</a>
-        <a class="m" href="save-me-a-seat-signal/">SIGNAL</a>
+        <a class="m" href="save-me-a-seat-signal/">신호</a>
         <a class="w" href="boots/">BOOTS</a>
-        <a class="y" href="../">THE GROVE</a>
-        <a class="c" href="https://github.com/ealdent/the-grove/tree/main/videos">SOURCE</a>
+        <a class="y" href="../">더 그로브</a>
+        <a class="c" href="https://github.com/ealdent/the-grove/tree/main/videos">출처</a>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  Four tapes, four journeys. <a href="../">Back to the grove</a>.
+  테이프 넷, 여정 넷. <a href="../">그로브로 돌아가기</a>.
 </footer>
 
 <script>

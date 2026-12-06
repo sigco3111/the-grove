@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Rail Shooter Arcade</title>
+    <title>레일 슈터 아케이드</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
@@ -863,54 +863,54 @@
     <span class="hud-corner tr" aria-hidden="true"></span>
     <span class="hud-corner bl" aria-hidden="true"></span>
     <span class="hud-corner br" aria-hidden="true"></span>
-    <span class="hud-tag top-left" aria-hidden="true">Flight Deck 07</span>
-    <span class="hud-tag top-right" aria-hidden="true">Sys Nominal</span>
+    <span class="hud-tag top-left" aria-hidden="true">비행 갑판 07</span>
+    <span class="hud-tag top-right" aria-hidden="true">시스템 정상</span>
     <span class="hud-coords" id="hudCoords" aria-hidden="true">X:0000 Y:0000</span>
 
     <div class="crosshair" id="crosshair" aria-hidden="true">
         <span class="ch-ring"></span>
         <span class="ch-dot"></span>
-        <span class="ch-label">Target Lock</span>
+        <span class="ch-label">타깃 락</span>
     </div>
 
     <main>
-        <a href="../" class="back-link">&larr; back to hub</a>
+        <a href="../" class="back-link">← 허브로 돌아가기</a>
 
         <header class="title-block">
-            <h1 data-text="Rail Shooter">Rail Shooter</h1>
-            <p class="subtitle">Select Sortie</p>
+            <h1 data-text="Rail Shooter">레일 슈터</h1>
+            <p class="subtitle">출격 선택</p>
             <div class="status-strip" id="statusStrip" aria-hidden="true">
                 <span id="statSorties">&mdash;</span>
                 <span class="sep">//</span>
                 <span id="statProviders">&mdash;</span>
                 <span class="sep">//</span>
-                <span class="live">Systems Online</span>
+                <span class="live">시스템 온라인</span>
             </div>
         </header>
 
         <details class="about">
-            <summary>About this experiment</summary>
+            <summary>이 실험에 대하여</summary>
             <div class="about-body">
-                Every sortie here is an <strong>AI-generated rail shooter</strong>, built to compare frontier models head-to-head on the same genre. Most are <strong>single one-shot generations</strong> with at most a nudge or two afterward &mdash; <strong>Redline Ascent</strong> is the exception, a tag-team build by multiple models. Each entry gets a light post pass for responsive / mobile layout and site framing. The badge in the corner of each card shows <strong>which model and effort level</strong> flew it.
+                여기 있는 모든 출격작은 <strong>AI가 만든 레일 슈터</strong>입니다. 같은 장르에서 최첨단 모델끼리 정면으로 비교하려고 만들었습니다. 대부분은 <strong>한 번에 생성된 결과물</strong> 이며, 이후 손본 것은 많아야 한두 번입니다. <strong>레드라인 어센트</strong> 는 예외로, 여러 모델이 릴레이로 만들었습니다. 각 항목은 반응형·모바일 레이아웃과 사이트 틀에 맞추는 가벼운 후처리를 거쳤습니다. 카드 모서리의 배지는 <strong>어떤 모델과 노력 수준</strong> 이 만들었는지 보여 줍니다.
             </div>
         </details>
 
-        <section class="filter-bar" aria-label="Filter sorties by model">
+        <section class="filter-bar" aria-label="모델별 출격작 필터">
             <div class="filter-group">
-                <span class="filter-label">Provider</span>
+                <span class="filter-label">제공사</span>
                 <div class="dropdown" id="providerDropdown" data-filter="provider">
                     <button class="dropdown-toggle" type="button" aria-haspopup="listbox" aria-expanded="false">
-                        <span class="dd-current"><span>All Providers</span></span>
+                        <span class="dd-current"><span>모든 제공사</span></span>
                         <span class="dd-chevron" aria-hidden="true">&#9662;</span>
                     </button>
                     <ul class="dropdown-menu" role="listbox"></ul>
                 </div>
             </div>
             <div class="filter-group">
-                <span class="filter-label">Model</span>
+                <span class="filter-label">모델</span>
                 <div class="dropdown" id="modelDropdown" data-filter="model">
                     <button class="dropdown-toggle" type="button" aria-haspopup="listbox" aria-expanded="false">
-                        <span class="dd-current"><span>All Models</span></span>
+                        <span class="dd-current"><span>모든 모델</span></span>
                         <span class="dd-chevron" aria-hidden="true">&#9662;</span>
                     </button>
                     <ul class="dropdown-menu" role="listbox"></ul>
@@ -925,10 +925,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">&#9788;</div>
-                <h2>The Keepering</h2>
-                <p>The wick of the world is burning down. You are the last Keeper, flying a lantern up a processional road through a marsh that eats light &mdash; outrun the things that were once lanterns, and reach the Hearth before your flame does.</p>
+                <h2>키퍼링</h2>
+                <p>세상의 심지가 타 들어가고 있습니다. 당신은 마지막 키퍼로, 빛을 삼키는 늪을 가로지르는 행렬의 길 위로 등불을 날립니다. 한때 등불이었던 것들을 따돌리고, 불꽃이 꺼지기 전에 화로에 닿으세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-subq"></use></svg><span class="model-name">SubQ Savant 1.4</span><span class="model-effort">max</span></span>
                 </div>
             </a>
@@ -939,10 +939,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">&#9675;</div>
-                <h2>The Last Stroke</h2>
-                <p>You are a koi of living ink racing up a dying hand-painted scroll. Cut down brush-stroke demons with water beads, weave the bamboo &mdash; and dot the blind dragon's eye before the ink dries.</p>
+                <h2>마지막 한 획</h2>
+                <p>당신은 먹으로 된 잉어가 되어 죽어 가는 손그림 두루마리를 거슬러 오릅니다. 물방울로 붓 자국 악마를 베고, 대나무를 엮고, 먹이 마르기 전에 눈먼 용의 눈동자를 찍으세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-zai"></use></svg><span class="model-name">GLM-5.3</span><span class="model-effort">max</span></span>
                 </div>
             </a>
@@ -953,10 +953,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">◎</div>
-                <h2>Parison</h2>
-                <p>You are the last breath inside a gather of molten glass, racing the cooling pipe toward the lip &mdash; burst the bubbles, weave the iron, and do not anneal.</p>
+                <h2>파리송</h2>
+                <p>당신은 녹은 유리 덩어리 속 마지막 숨결이 되어 식어 가는 파이프를 따라 입구까지 달립니다. 거품을 터뜨리고, 쇠를 피하고, 풀림 처리가 되지 않게 하세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-xai"></use></svg><span class="model-name">Grok 4.6</span><span class="model-effort">xhigh</span></span>
                 </div>
             </a>
@@ -967,10 +967,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">☾</div>
-                <h2>Actias</h2>
-                <p>You are the last luna moth, seven nights old, flying the drowned road to the Moon. Snuff the lying lights, slip the webs and wires &mdash; and do not trust the lighthouse.</p>
+                <h2>악티아스</h2>
+                <p>당신은 태어난 지 이레 된 마지막 luna 나방이 되어 물에 잠긴 길을 따라 달로 날아갑니다. 거짓 불빛을 끄고, 거미줄과 전선을 피하고, 등대를 믿지 마세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Fable 5</span><span class="model-effort">Ultra</span></span>
                 </div>
             </a>
@@ -981,10 +981,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">&#9760;</div>
-                <h2>Vanitas</h2>
-                <p>You are a candle flame loose on an endless Dutch still-life table at night. Burn the flies, slip the roemers and the rolling walnuts, and outrun the mouse, the lobster, the skull &mdash; and the hand with the snuffer.</p>
+                <h2>바니타스</h2>
+                <p>당신은 밤의 끝없는 네덜란드 정물화 식탁 위를 떠도는 촛불입니다. 파리를 태우고, 로머 잔과 굴러오는 호두를 피하고, 쥐와 바닷가재와 해골, 그리고 촛불 끄개를 든 손을 따돌리세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Fable 5.1</span><span class="model-effort">xhigh</span></span>
                 </div>
             </a>
@@ -994,10 +994,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">&#127904;</div>
-                <h2>Galloper</h2>
-                <p>You are the lead horse of the carousel and you have torn off your pole. Gallop the midnight pier, throw brass rings at a fairground that wants you back, free your siblings &mdash; and reach the sea before sunrise turns you to wood.</p>
+                <h2>갤로퍼</h2>
+                <p>당신은 회전목마의 선두 말로, 기둥을 뜯고 나왔습니다. 한밤의 부두를 질주하며 당신을 되찾으려는 놀이공원에 황동 고리를 던지고, 형제들을 풀어 주고, 해가 뜨며 당신을 나무로 되돌리기 전에 바다에 닿으세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Fable 5.2</span><span class="model-effort">High</span></span>
                 </div>
             </a>
@@ -1007,10 +1007,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">✒️</div>
-                <h2>Codex Incendia</h2>
-                <p>You are a porcelain-and-gold quill-strider racing the Great Scroll. Shatter the errata moths, skate the gold, weave the brass &mdash; and outrun the Grand Censor's fire.</p>
+                <h2>코덱스 인센디아</h2>
+                <p>당신은 도자기와 금으로 된 깃펜 질주자로, 대두루마리를 달립니다. 오탈자 나방을 부수고, 금 위를 미끄러지고, 황동을 엮고, 대검열관의 불길을 따돌리세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-google"></use></svg><span class="model-name">Gemini 4 Argon</span><span class="model-effort">High</span></span>
                 </div>
             </a>
@@ -1020,10 +1020,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">&#119070;</div>
-                <h2>Wolf Tone</h2>
-                <p>You are a feral harmonic loose inside a dying maestro&rsquo;s infinite grand piano. Skim the humming copper strings, shatter lead mute-weights with sympathetic overtones, dodge falling scarlet hammers &mdash; and reach the Open Rose before the Great Damper drops.</p>
+                <h2>울프 톤</h2>
+                <p>당신은 죽어 가는 거장의 끝없는 그랜드 피아노 속에 풀려난 야생 하모닉입니다. 웅웅대는 구리 현을 스치고, 공명 배음으로 납 소음추를 부수고, 떨어지는 진홍 해머를 피해 대댐퍼가 내려오기 전에 열린 장미에 닿으세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-google"></use></svg><span class="model-name">Gemini 4 Carbon</span><span class="model-effort">High</span></span>
                 </div>
             </a>
@@ -1033,10 +1033,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">&#129665;</div>
-                <h2>Manja</h2>
-                <p>Your string just snapped in the Rooftop Kite War. Ride a howling monsoon gale over sunlit terracotta roofs and flooded aqueducts, whip razor-glass darts through rival war-kites, and climb into the Typhoon Eye to sever the Imperial Centipede Kite.</p>
+                <h2>만자</h2>
+                <p>옥상 연싸움에서 줄이 끊어졌습니다. 울부짖는 몬순 강풍을 타고 햇살 가득한 테라코타 지붕과 물에 잠긴 수로 위를 날며, 날카로운 유리 화살로 적 전투연들을 휘감고, 태풍의 눈으로 올라 제국 지네연을 끊어 내세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-google"></use></svg><span class="model-name">Gemini 4 Neon</span><span class="model-effort">xHigh</span></span>
                 </div>
             </a>
@@ -1046,10 +1046,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">&#37329;</div>
-                <h2>Gildwake</h2>
-                <p>Ride a restoration brush across a falling porcelain world &mdash; bind living cobalt with gold, dodge unbreakable relief, and outrun the fracture.</p>
+                <h2>길드웨이크</h2>
+                <p>복원용 붓을 타고 무너지는 도자기 세계를 가로지르세요. 살아 있는 코발트를 금으로 잇고, 깨지지 않는 부조를 피하고, 균열을 따돌리세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-openai"></use></svg><span class="model-name">GPT-5.6 Sol</span><span class="model-effort">Ultra</span></span>
                 </div>
             </a>
@@ -1060,10 +1060,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">&#128367;</div>
-                <h2>Gutter Saint</h2>
-                <p>Carry the last candle through an endless banquet on a silver spoon. Skim the wine, thread the cutlery, shatter the hungry porcelain &mdash; and stop the Host from eating tomorrow.</p>
+                <h2>거터 세인트</h2>
+                <p>끝없는 연회를 은수저 위에 마지막 촛불을 싣고 지나가세요. 포도주 위를 스치고, 식기 사이를 빠져나가고, 굶주린 도자기를 부수고, 주인이 내일을 먹어 치우는 것을 막으세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-openai"></use></svg><span class="model-name">GPT-6 Astra</span><span class="model-effort">Max</span></span>
                 </div>
             </a>
@@ -1074,10 +1074,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">&#129419;</div>
-                <h2>Seamwake</h2>
-                <p>Fly a moth on a sewing needle across an unraveling funeral cloth. Thread the silver roots, unpick the hunters, and face the living shears to stitch morning back into the world.</p>
+                <h2>심웨이크</h2>
+                <p>바늘을 탄 나방이 되어 풀려 가는 장례 천 위를 날아가세요. 은빛 뿌리를 꿰고, 사냥꾼을 풀어내고, 살아 있는 가위와 맞서 아침을 다시 세상에 꿰매 넣으세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-openai"></use></svg><span class="model-name">GPT-6.1 Sol</span><span class="model-effort">Max</span></span>
                 </div>
             </a>
@@ -1088,10 +1088,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">&#128276;</div>
-                <h2>Undertow Bell</h2>
-                <p>Carry the last living bell across a drowned salt cemetery. Graze the grave bells, scatter the procession with a toll, and face the eight-armed Mourning Conductor.</p>
+                <h2>언더토 벨</h2>
+                <p>마지막 살아 있는 종을 들고 물에 잠긴 소금 묘지를 건너세요. 무덤 종을 스치고, 종소리로 행렬을 흩뜨리고, 팔이 여덟 개인 애도 지휘자와 맞서세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-openai"></use></svg><span class="model-name">GPT-6.2 Astra</span><span class="model-effort">High</span></span>
                 </div>
             </a>
@@ -1102,10 +1102,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">&#10087;</div>
-                <h2>Vesper Press</h2>
-                <p>Fold into flight and carry the last unprinted name through a drowned letterpress. Dodge the brass type, split the living ink seals, and reach daylight before the name sets.</p>
+                <h2>베스퍼 프레스</h2>
+                <p>몸을 접어 날아올라 물에 잠긴 활판 인쇄소를 지나 아직 인쇄되지 않은 마지막 이름을 옮기세요. 황동 활자를 피하고, 살아 있는 잉크 인장을 쪼개고, 이름이 굳기 전에 햇빛에 닿으세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-openai"></use></svg><span class="model-name">GPT-6.2 Sol</span><span class="model-effort">Ultra</span></span>
                 </div>
             </a>
@@ -1116,10 +1116,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">&#9661;</div>
-                <h2>The Gauntlet</h2>
-                <p>You are the last lamp-lighter, burning a salvage-glider down the Rift toward the Motherlight. Dodge the spires, carve the Murk, and sever the Drowned Maw-King.</p>
+                <h2>건틀릿</h2>
+                <p>당신은 마지막 점등원으로, 구조 글라이더를 몰고 균열을 따라 마더라이트로 불태우며 내려갑니다. 첨탑을 피하고, 어둠을 가르고, 익사한 아귀 왕을 베어 내세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-thinkingmachines"></use></svg><span class="model-name">Inkling 2 Mini Varloop 5</span><span class="model-effort">Max</span></span>
                 </div>
             </a>
@@ -1130,10 +1130,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">&#129525;</div>
-                <h2>Weftrunner</h2>
-                <p>The world is a cloth on the Great Loom. Fly the weft toward the Beam, stitch down the moths eating it, and outrun the unravelling closing from behind.</p>
+                <h2>웨프트러너</h2>
+                <p>세상은 대직기 위의 천입니다. 씨실을 타고 빔으로 날아가고, 천을 갉아먹는 나방을 꿰매 잡고, 뒤에서 닫혀 오는 풀림을 따돌리세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Opus 5</span><span class="model-effort">Ultra</span></span>
                 </div>
             </a>
@@ -1144,19 +1144,19 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">&#9650;</div>
-                <h2>Redline Ascent</h2>
-                <p>Blast through a scorched pseudo-3D wasteland. Thread ruined arches, crush attack waves, and manage your weapon heat.</p>
+                <h2>레드라인 어센트</h2>
+                <p>불타 버린 의사 3D 황무지를 질주하세요. 무너진 아치를 통과하고, 공격 웨이브를 부수고, 무기 열을 관리하세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
-                    <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-other"></use></svg><span class="model-name">Multiple</span></span>
+                    <span class="launch-badge">출격</span>
+                    <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-other"></use></svg><span class="model-name">여러 모델</span></span>
                 </div>
             </a>
 
-            <div class="no-results" style="display:none">No sorties match that filter.</div>
+            <div class="no-results" style="display:none">필터에 맞는 출격작이 없습니다.</div>
         </nav>
 
         <footer class="footer">
-            Part of <a href="../">The Grove</a> // Flight Deck 07
+            소속: <a href="../">더 그로브</a> // 비행 갑판 07
         </footer>
     </main>
 

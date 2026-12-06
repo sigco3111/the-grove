@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>The Pale Blue Dot — Prologue Prototype</title>
+  <title>The Pale Blue Dot — 프롤로그 프로토타입</title>
   <style>
     :root{
       --bg0:#05070f;
@@ -349,127 +349,126 @@
 <div id="app">
   <aside id="left">
     <div class="card">
-      <div class="title">Prologue — The Cradle</div>
+      <div class="title">프롤로그 — 요람</div>
       <div id="hint">
-        You are <b>the Architect</b>. Keep Earth alive long enough to lay the first bones of the <b>Great Tether</b>.<br/>
-        Click a tile to build. End the turn to watch the future… heat up.
+        당신은 <b>건축가입니다</b>. 대협곡 위에 첫 뼈대를 놓을 때까지 지구를 살려 두세요: <b>거대한 테더</b>.<br/>
+        타일을 클릭해 건설하세요. 턴을 끝내고 미래가… 뜨거워지는 걸 지켜보세요.
       </div>
     </div>
 
     <div id="story" class="card">
-      <div class="title">Narration</div>
+      <div class="title">내레이션</div>
       <div id="storyText" aria-live="polite"></div>
       <div class="small" id="objective"></div>
     </div>
 
     <div id="stats" class="card">
       <div class="stat">
-        <div class="k">Turn</div>
+        <div class="k">턴</div>
         <div class="v"><span id="sTurn">1</span><span class="small" id="sSeed"></span></div>
       </div>
       <div class="stat">
-        <div class="k">Population</div>
-        <div class="v"><span id="sPop">10</span><span class="small">Minds</span></div>
+        <div class="k">인구는</div>
+        <div class="v"><span id="sPop">10</span><span class="small">지성</span></div>
       </div>
 
       <div class="stat">
-        <div class="k">Energy</div>
+        <div class="k">에너지</div>
         <div class="v"><span id="sEnergy">20</span><span class="small">GW</span></div>
       </div>
       <div class="stat">
-        <div class="k">Data</div>
+        <div class="k">데이터</div>
         <div class="v"><span id="sData">0</span><span class="small">PB</span></div>
       </div>
 
       <div class="stat">
-        <div class="k">Materials</div>
+        <div class="k">자재</div>
         <div class="v"><span id="sMat">20</span><span class="small">Kt</span></div>
       </div>
       <div class="stat">
-        <div class="k">Ecology</div>
+        <div class="k">생태</div>
         <div class="v"><span id="sEco">100</span><span class="small">%</span></div>
         <div class="bar good"><i id="bEco"></i></div>
       </div>
 
       <div class="stat" style="grid-column: 1 / -1;">
-        <div class="k">Heat (Thermal Limit at 100)</div>
+        <div class="k">열 (열 한계 100)</div>
         <div class="v"><span id="sHeat">12</span><span class="small">ΔT</span></div>
         <div class="bar warn"><i id="bHeat"></i></div>
       </div>
 
       <div class="stat" style="grid-column: 1 / -1;">
-        <div class="k">Great Tether</div>
+        <div class="k">거대한 테더</div>
         <div class="v"><span id="sTether">0</span><span class="small">%</span></div>
         <div class="bar"><i id="bTether"></i></div>
       </div>
     </div>
 
     <div id="controls" class="card">
-      <div class="title">Build</div>
-      <div id="buildRow" aria-label="Build options">
-        <div class="pill active" data-build="inspect">Inspect</div>
-        <div class="pill" data-build="city" title="Cost: 15 Materials, 5 Energy">City</div>
-        <div class="pill" data-build="solar" title="Cost: 10 Materials">Solar</div>
-        <div class="pill" data-build="data" title="Cost: 20 Materials, 5 Energy">Data</div>
-        <div class="pill" data-build="rewild" title="Cost: 8 Materials">Rewild</div>
-        <div class="pill" data-build="tether" title="Cost: 30 Materials, 20 Energy, 10 Data">Tether</div>
+      <div class="title">건설</div>
+      <div id="buildRow" aria-label="건설 옵션">
+        <div class="pill active" data-build="inspect">조사</div>
+        <div class="pill" data-build="city" title="비용: 자재 15, 에너지 5">도시</div>
+        <div class="pill" data-build="solar" title="비용: 자재 10">태양광</div>
+        <div class="pill" data-build="data" title="비용: 자재 20, 에너지 5">데이터</div>
+        <div class="pill" data-build="rewild" title="비용: 자재 8">야생 복원</div>
+        <div class="pill" data-build="tether" title="비용: 자재 30, 에너지 20, 데이터 10">테더</div>
       </div>
 
       <div id="buttons">
-        <button id="endTurn">End Turn</button>
-        <button id="helpBtn">Help / Lore</button>
+        <button id="endTurn">턴 종료</button>
+        <button id="helpBtn">도움말 / 설정</button>
       </div>
 
       <div id="buttons">
-        <button id="bigCrunchBtn" title="Restart the simulation. Keep your Echoes.">Big Crunch</button>
-        <button id="soundBtn" title="Toggle ambient tone">Sound: Off</button>
+        <button id="bigCrunchBtn" title="시뮬레이션을 다시 시작합니다. 에코는 유지됩니다.">빅 크런치</button>
+        <button id="soundBtn" title="배경음 켜기/끄기">소리: 꺼짐</button>
       </div>
 
-      <div class="small" id="tileInfo">Click the planet.</div>
+      <div class="small" id="tileInfo">행성을 클릭하세요.</div>
     </div>
   </aside>
 
   <main id="right">
     <canvas id="game"></canvas>
     <div id="toast" role="status" aria-live="polite">
-      <div class="t" id="toastTitle">Notice</div>
+      <div class="t" id="toastTitle">알림</div>
       <div class="b" id="toastBody">…</div>
     </div>
     <div id="corner">
-      <span id="echoesLabel">Echoes: 0</span>
-      <button id="clearMemoryBtn" title="Clear stored Echoes">Clear Memory</button>
+      <span id="echoesLabel">에코: 0</span>
+      <button id="clearMemoryBtn" title="저장된 에코 지우기">기억 지우기</button>
     </div>
 
     <div id="overlay">
       <div id="modal">
         <h1>The Pale Blue Dot</h1>
         <p>
-          Minimal prototype: a tiny Earth, a rising heat, and a rope to the stars.
-          It’s equal parts hope and funeral hymn.
+          최소한의 프로토타입: 작은 지구, 오르는 열, 별로 이어지는 밧줄. 희망이자 장송가입니다.
         </p>
         <div class="grid">
           <div>
-            <div class="h">How to play</div>
+            <div class="h">플레이 방법</div>
             <ul>
-              <li>Pick a build mode. Click a land tile to place it.</li>
-              <li>End the turn to advance time. Watch <b>Heat</b> and <b>Ecology</b>.</li>
-              <li>Build a <b>Tether Hub</b> and keep it supplied to raise <b>Great Tether</b>.</li>
-              <li>If you melt down… you can always <b>Big Crunch</b> and begin again.</li>
+              <li>건설 모드를 고르고 땅 타일을 클릭해 놓으세요.</li>
+              <li>턴을 끝내 시간을 진행하세요. <b>열을</b> 에서 <b>생태</b>.</li>
+              <li>지켜보며 <b>테더 허브를</b> 짓고 계속 공급해 올리세요. <b>거대한 테더</b>.</li>
+              <li>녹아내려도… 언제든지 <b>빅 크런치</b> 다시 시작할 수 있습니다.</li>
             </ul>
           </div>
           <div>
-            <div class="h">Design notes</div>
+            <div class="h">설계 노트</div>
             <ul>
-              <li>Single-file HTML. No libraries. No external assets.</li>
-              <li>Deliberately small system: “Earth Sim / early CIV” vibes.</li>
-              <li>Echoes (tiny prestige) persist in localStorage.</li>
-              <li>This is just the prologue: the story wants to leave the cradle.</li>
+              <li>단일 파일 HTML. 라이브러리 없음. 외부 에셋 없음.</li>
+              <li>의도적으로 작은 시스템: “지구 시뮬 / 초기 문명” 분위기.</li>
+              <li>에코(작은 프레스티지)는 localStorage에 유지됩니다.</li>
+              <li>이것은 프롤로그일 뿐입니다. 이야기는 요람을 떠나고 싶어 합니다.</li>
             </ul>
           </div>
         </div>
         <div class="actions">
-          <button id="startBtn">Begin</button>
-          <button id="skipBtn" title="Skip the intro narration">Skip Intro</button>
+          <button id="startBtn">시작</button>
+          <button id="skipBtn" title="인트로 내레이션 건너뛰기">인트로 건너뛰기</button>
         </div>
       </div>
     </div>
@@ -541,7 +540,7 @@
 
   function setAudio(on){
     audioOn = on;
-    soundBtn.textContent = on ? "Sound: On" : "Sound: Off";
+    soundBtn.textContent = on ? "소리: 켜짐" : "소리: 꺼짐";
     if(on){
       try{
         audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
@@ -560,7 +559,7 @@
       }catch(e){
         // If audio fails (autoplay policy), silently ignore.
         audioOn = false;
-        soundBtn.textContent = "Sound: Off";
+        soundBtn.textContent = "소리: 꺼짐";
       }
     }else{
       if(droneGain && audioCtx){
@@ -585,12 +584,12 @@
   const H = 10;
 
   const Structures = {
-    none:   { name:"Empty",    key:"none" },
-    city:   { name:"City",     key:"city" },
-    solar:  { name:"Solar",    key:"solar" },
-    data:   { name:"Data Vault", key:"data" },
-    rewild: { name:"Rewild",   key:"rewild" },
-    tether: { name:"Tether Hub", key:"tether" }
+    none:   { name:"비어 있음",    key:"none" },
+    city:   { name:"도시",     key:"city" },
+    solar:  { name:"태양광",    key:"solar" },
+    data:   { name:"데이터 금고", key:"data" },
+    rewild: { name:"야생 복원",   key:"rewild" },
+    tether: { name:"테더 허브를", key:"tether" }
   };
 
   const Costs = {
@@ -650,18 +649,18 @@
 
   // Narration lines (written to blend hope + sadness; based on your prologue text)
   const IntroLines = [
-    { t:"Prologue", b:"We began as wanderers under a vast, indifferent sky. Then we stopped. We made a deal with the Earth: we would tend to it, and it would feed us." },
-    { t:"Millennia", b:"Stone to steam. Steam to silicon. Then we stopped building with atoms and started building with information." },
-    { t:"The Price", b:"Processing thought makes heat. By 2150 the planet wasn’t dying from war or plague — it was dying from computation." },
-    { t:"Truth", b:"The Earth is a cradle… but one cannot live in the cradle forever." },
-    { t:"Your Role", b:"You are the Architect. Balance a tired ecology while you raise the first bones of a space elevator: the Great Tether." },
+    { t:"Prologue", b:"우리는 광활하고 무심한 하늘 아래 방랑자로 시작했습니다. 그러다 멈췄습니다. 우리는 지구와 거래했습니다. 우리가 지구를 돌보면 지구가 우리를 먹여 살리기로." },
+    { t:"천 년", b:"돌에서 증기로. 증기에서 실리콘으로. 그리고 원자로 짓기를 멈추고 정보로 짓기 시작했습니다." },
+    { t:"대가", b:"생각을 처리하면 열이 납니다. 2150년, 행성은 전쟁이나 역병이 아니라 계산 때문에 죽어 가고 있었습니다." },
+    { t:"진실", b:"지구는 요람입니다… 하지만 영원히 요람에서 살 수는 없습니다." },
+    { t:"당신의 역할", b:"당신은 건축가입니다. 지친 생태계의 균형을 잡으며 우주 엘리베이터의 첫 뼈대인 거대한 테더를 세우세요." },
   ];
 
   const TipLines = [
-    "Cities grow materials and population, but bruise the biosphere.",
-    "Data Vaults turn energy into data… and heat into trouble.",
-    "Rewilding is slow kindness. It cools. It heals.",
-    "A Tether Hub needs a steady diet of energy, data, and materials."
+    "도시는 자재와 인구를 키우지만 생물권에 상처를 줍니다.",
+    "데이터 금고는 에너지를 데이터로, 열을 골칫거리로 바꿉니다.",
+    "야생 복원은 느린 친절입니다. 식히고 치유합니다.",
+    "테더 허브에는 에너지, 데이터, 자재가 꾸준히 필요합니다."
   ];
 
   function pushStory(title, body, tone=""){
@@ -694,17 +693,17 @@
 
   function setObjective(){
     if(state.win){
-      objective.textContent = "Objective complete: the first Tether Hub is alive.";
+      objective.textContent = "목표 완료: 첫 테더 허브가 살아 있습니다.";
       return;
     }
     if(state.gameOver){
-      objective.textContent = "Simulation ended. Big Crunch to begin again.";
+      objective.textContent = "시뮬레이션이 끝났습니다. 빅 크런치로 다시 시작하세요.";
       return;
     }
     if(state.tethers === 0){
-      objective.textContent = "Objective: Place a Tether Hub (and keep Earth under the Thermal Limit).";
+      objective.textContent = "목표: 테더 허브를 놓으세요 (그리고 지구를 열 한계 아래로 유지하세요).";
     }else{
-      objective.textContent = "Objective: Reach 100% Great Tether without melting down or ecocide.";
+      objective.textContent = "목표: 녹아내리거나 생태계 파괴 없이 거대한 테더를 100%까지 완성하세요.";
     }
   }
 
@@ -768,11 +767,11 @@
     };
 
     storyText.innerHTML = "";
-    pushStory("Boot Sequence", `Seed ${seed}. Echoes remembered: ${Math.floor(echoes)}.`, "neutral");
+    pushStory("부팅 시퀀스", `Seed ${seed}. Echoes remembered: ${Math.floor(echoes)}.`, "neutral");
     setObjective();
     updateUI();
     refreshBuildAvailability();
-    toastMsg("Simulation", "Click Begin to enter the prologue.", "neutral");
+    toastMsg("시뮬레이션", "시작을 눌러 프롤로그에 들어가세요.", "neutral");
   }
 
   // ---------- Economy / Turn ----------
@@ -803,17 +802,17 @@
     if(state.gameOver || state.win) return;
     if(kind==="inspect") return;
     if(!canAfford(kind)){
-      toastMsg("Insufficient", "Not enough resources for that build.", "warn");
+      toastMsg("부족", "그 건설에는 자원이 부족합니다.", "warn");
       return;
     }
     if(!isTileBuildable(x,y)){
-      toastMsg("Cannot Build", "That tile won’t take the structure.", "warn");
+      toastMsg("건설 불가", "그 타일에는 구조물을 지을 수 없습니다.", "warn");
       return;
     }
     payCost(kind);
     grid[y][x].s = kind;
     recomputeCounts();
-    pushStory("Construction", `${Structures[kind].name} placed.`, "good");
+    pushStory("건설", `${Structures[kind].name} placed.`, "good");
     refreshBuildAvailability();
     setObjective();
   }
@@ -905,19 +904,19 @@
     if(state.heat >= 100){
       state.gameOver = true;
       addEchoes(Math.floor(state.tether));
-      pushStory("Thermal Limit", "Computation outpaced cooling. The air became an exhaust. The cradle overheated.", "bad");
-      toastMsg("Thermal Limit Reached", "Earth can’t pay this heat bill. Big Crunch to restart.", "bad");
+      pushStory("열 한계", "계산이 냉각을 앞질렀습니다. 공기는 배기구가 되었고, 요람은 과열되었습니다.", "bad");
+      toastMsg("열 한계 도달", "지구는 이 열 요금을 감당할 수 없습니다. 빅 크런치로 재시작하세요.", "bad");
     }else if(state.eco <= 0){
       state.gameOver = true;
       addEchoes(Math.floor(state.tether));
-      pushStory("Ecocide", "The biosphere fell quiet. No birds. No insects. Just servers and silence.", "bad");
-      toastMsg("Ecology Collapsed", "The planet went mute. Big Crunch to begin again.", "bad");
+      pushStory("생태계 파괴", "생물권이 조용해졌습니다. 새도, 곤충도 없습니다. 서버와 침묵뿐입니다.", "bad");
+      toastMsg("생태계 붕괴", "행성이 말을 잃었습니다. 빅 크런치로 다시 시작하세요.", "bad");
     }else if(state.tether >= 100){
       state.win = true;
       addEchoes(60 + Math.floor(state.heat/2));
-      pushStory("The Great Tether", "The first spine reaches the sky. A rope from mud to stars.", "good");
-      pushStory("A Doorway", "You feel the future pulling upward. Bodies are heavy. Minds are light.", "good");
-      toastMsg("Objective Complete", "Prologue complete. Big Crunch to replay with Echoes.", "good");
+      pushStory("거대한 테더", "첫 척추가 하늘에 닿습니다. 진흙에서 별까지 이어진 밧줄.", "good");
+      pushStory("문", "미래가 위로 끌어당기는 것이 느껴집니다. 몸은 무겁고 마음은 가볍습니다.", "good");
+      toastMsg("목표 완료", "프롤로그 완료. 빅 크런치로 에코와 함께 다시 플레이하세요.", "good");
     }
 
     recomputeCounts();
@@ -949,32 +948,32 @@
     // story beats
     if(state.turn===2 && !m.has("first")){
       m.add("first");
-      pushStory("Breath", "Your instruments blink awake. The planet looks sturdy… until you zoom in.", "neutral");
+      pushStory("숨", "계기판이 깜빡이며 깨어납니다. 행성은 튼튼해 보입니다… 확대해 보기 전까지는.", "neutral");
     }
     if(state.datas>=1 && !m.has("data")){
       m.add("data");
-      pushStory("Information", "You built a Data Vault. Thought begins to hum in steel.", "neutral");
+      pushStory("정보", "데이터 금고를 지었습니다. 강철 속에서 생각이 웅웅대기 시작합니다.", "neutral");
     }
     if(state.heat>=50 && !m.has("heat50")){
       m.add("heat50");
-      pushStory("Heat", "Cooling systems strain. The sky remembers every watt.", "warn");
+      pushStory("열을", "냉각 시스템이 한계에 이릅니다. 하늘은 모든 와트를 기억합니다.", "warn");
     }
     if(state.heat>=75 && !m.has("heat75")){
       m.add("heat75");
-      pushStory("Thermal Limit", "You are approaching the hard ceiling. Physics does not negotiate.", "warn");
+      pushStory("열 한계", "단단한 천장에 다가가고 있습니다. 물리는 협상하지 않습니다.", "warn");
     }
     if(state.tethers>=1 && !m.has("tether1")){
       m.add("tether1");
-      pushStory("The Tether", "A vertical ambition. A quiet heresy against gravity.", "good");
+      pushStory("테더", "수직의 야망. 중력에 맞선 조용한 이단.", "good");
     }
     if(state.tether>=50 && !m.has("tether50")){
       m.add("tether50");
-      pushStory("Halfway", "The rope is real now. You can almost hear the station’s shadow passing.", "good");
+      pushStory("절반", "밧줄은 이제 현실입니다. 정거장의 그림자가 지나가는 소리가 들릴 듯합니다.", "good");
     }
     // periodic tip
     if(state.turn % 5 === 0 && !state.win && !state.gameOver){
       const tip = TipLines[Math.floor(rng()*TipLines.length)];
-      toastMsg("Tip", tip, "neutral");
+      toastMsg("팁", tip, "neutral");
     }
   }
 
@@ -1010,11 +1009,11 @@
     if(selected){
       const t = grid[selected.y][selected.x];
       const parts = [];
-      parts.push(`Tile: ${t.ocean ? "Ocean" : "Land"} (${t.biome})`);
-      parts.push(`Structure: ${Structures[t.s]?.name || "Unknown"}`);
+      parts.push(`Tile: ${t.ocean ? "바다" : "땅"} (${t.biome})`);
+      parts.push(`Structure: ${Structures[t.s]?.name || "알 수 없음"}`);
       tileInfo.textContent = parts.join(" • ");
     }else{
-      tileInfo.textContent = "Click the planet.";
+      tileInfo.textContent = "행성을 클릭하세요.";
     }
 
     // buttons
@@ -1347,22 +1346,22 @@
     if(buildMode !== "inspect"){
       const tile = grid[t.y][t.x];
       if(tile.ocean){
-        toastMsg("Ocean", "You can’t build that here.", "warn");
+        toastMsg("바다", "여기에는 지을 수 없습니다.", "warn");
         return;
       }
       if(tile.s !== "none"){
-        toastMsg("Occupied", "That tile already hosts something.", "warn");
+        toastMsg("점유됨", "그 타일에는 이미 무언가 있습니다.", "warn");
         return;
       }
       if(buildMode==="tether" && tile.biome==="ice"){
-        toastMsg("Unstable", "Ice can’t bear the anchor.", "warn");
+        toastMsg("불안정", "얼음은 앵커를 지탱하지 못합니다.", "warn");
         return;
       }
       buildOn(t.x, t.y, buildMode);
     }else{
       const tile = grid[t.y][t.x];
-      const desc = tile.ocean ? "A cold ocean tile." : `A ${tile.biome} land tile.`;
-      toastMsg("Inspect", `${desc} ${tile.s==="none" ? "Empty." : "Contains " + Structures[tile.s].name + "."}`, "neutral");
+      const desc = tile.ocean ? "차가운 바다 타일." : `A ${tile.biome} land tile.`;
+      toastMsg("조사", `${desc} ${tile.s==="none" ? "비어 있음." : "Contains " + Structures[tile.s].name + "."}`, "neutral");
     }
   });
 
@@ -1372,7 +1371,7 @@
       if(kind!=="inspect" && !canAfford(kind)) return;
       buildMode = kind;
       buildPills.forEach(q => q.classList.toggle("active", q===p));
-      toastMsg("Build Mode", kind==="inspect" ? "Inspect tiles." : `Place: ${Structures[kind].name}`, "neutral");
+      toastMsg("건설 모드", kind==="inspect" ? "타일 조사." : `Place: ${Structures[kind].name}`, "neutral");
     });
   });
 
@@ -1392,7 +1391,7 @@
   skipBtn.addEventListener("click", () => {
     overlay.classList.add("hidden");
     state.introDone = true;
-    pushStory("Skip", "You open your eyes already mid-crisis.", "neutral");
+    pushStory("건너뛰기", "눈을 뜨자 이미 위기의 한가운데입니다.", "neutral");
     setObjective();
   });
 
@@ -1407,7 +1406,7 @@
   clearMemoryBtn.addEventListener("click", () => {
     localStorage.removeItem(LS_ECHOES);
     saveEchoes(0);
-    toastMsg("Memory", "Echoes cleared.", "neutral");
+    toastMsg("기억", "에코를 지웠습니다.", "neutral");
     initGame(seed);
   });
 
@@ -1415,8 +1414,8 @@
     // Save echoes proportional to progress (even if not dead/win)
     addEchoes(Math.floor(state.tether/2));
     addRun();
-    pushStory("Big Crunch", "You condense knowledge into a dense point. The universe obliges: it begins again.", "neutral");
-    toastMsg("Big Crunch", "Restarting… but not forgetting.", "neutral");
+    pushStory("빅 크런치", "지식을 하나의 밀집한 점으로 응축합니다. 우주는 응해 줍니다. 다시 시작됩니다.", "neutral");
+    toastMsg("빅 크런치", "다시 시작합니다… 하지만 잊지는 않습니다.", "neutral");
     initGame(Date.now() % 1000000000);
     // keep overlay hidden
     overlay.classList.add("hidden");
@@ -1430,7 +1429,7 @@
       await typeLine(line.t, line.b);
       await sleep(220);
     }
-    pushStory("Objective", "Build a Tether Hub. Keep Heat < 100. Keep Ecology > 0.", "neutral");
+    pushStory("목표", "테더 허브를 지으세요. 열을 100 미만으로, 생태를 0 초과로 유지하세요.", "neutral");
     setObjective();
   }
 

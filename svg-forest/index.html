@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>SVG Forest — Endless Walks</title>
+    <title>SVG 숲 — 끝없는 산책</title>
     <meta name="description" content="Endless first-person walks through invented worlds, each one built in pure SVG by a different AI model.">
     <meta name="theme-color" content="#05070e">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -860,47 +860,47 @@
     </svg>
 
     <header class="hero" id="top">
-        <a class="back" href="../">&larr; The Grove</a>
-        <button class="walk-toggle" id="walkToggle" type="button" aria-pressed="false" aria-label="Pause the forest" title="Pause the forest">
+        <a class="back" href="../">← 더 그로브</a>
+        <button class="walk-toggle" id="walkToggle" type="button" aria-pressed="false" aria-label="숲 일시 정지" title="숲 일시 정지">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M5 2.5l8.5 5.5L5 13.5z"/></svg>
         </button>
-        <p class="hud" aria-hidden="true">Bearing <b id="hudBearing">000&deg;</b><br>Walked <b id="hudWalked">0000 m</b></p>
+        <p class="hud" aria-hidden="true">방위 <b id="hudBearing">000&deg;</b><br>걸음 <b id="hudWalked">0000 m</b></p>
         <div class="hero-inner">
-            <p class="kicker">One prompt &middot; every model &middot; pure SVG</p>
-            <h1 class="title">SVG Forest</h1>
-            <p class="subtitle"><span id="worldWords">Forty-eight</span> endless walks, each one invented by a different model.</p>
-            <p class="lede">Every model got the same brief: dream up a world and its lore, let a stranger walk it in first person, and draw all of it&mdash;sky, ground, every stone and leaf&mdash;in SVG. No canvas, no images, no WebGL.</p>
+            <p class="kicker">하나의 프롬프트 · 모든 모델 · 순수 SVG</p>
+            <h1 class="title">SVG 숲</h1>
+            <p class="subtitle"><span id="worldWords">마흔여덟</span> 개의 끝없는 산책, 각각 다른 모델이 만들어 냈습니다.</p>
+            <p class="lede">모든 모델이 같은 주문을 받았습니다. 세계와 그 설화를 상상하고, 낯선 이가 1인칭으로 걸어 보게 하고, 하늘과 땅, 돌 하나 잎 하나까지 모두 SVG로 그리라는 것입니다. 캔버스도, 이미지도, WebGL도 없습니다.</p>
             <p class="controls needs-gl">
-                <span class="mouse-only"><kbd>W</kbd><kbd>S</kbd> walk<span class="sep">&middot;</span><kbd>A</kbd><kbd>D</kbd> turn<span class="sep">&middot;</span>drag to look<span class="sep">&middot;</span>scroll to go deeper</span>
-                <span class="touch-only">Scroll to walk deeper</span>
+                <span class="mouse-only"><kbd>W</kbd><kbd>S</kbd> 걷기<span class="sep">&middot;</span><kbd>A</kbd><kbd>D</kbd> 돌기<span class="sep">&middot;</span>드래그로 둘러보기<span class="sep">&middot;</span>스크롤하여 더 깊이 들어가기</span>
+                <span class="touch-only">스크롤하여 더 깊이 걷기</span>
             </p>
         </div>
-        <a class="descend" href="#worlds">Choose a world</a>
+        <a class="descend" href="#worlds">세계 고르기</a>
     </header>
 
     <main class="worlds" id="worlds">
         <div class="worlds-head">
             <div>
-                <h2 class="worlds-title">The Worlds</h2>
-                <p class="worlds-note needs-gl"><span class="mouse-only">Hover a world to walk under its light.</span><span class="touch-only">The forest takes on each world&rsquo;s light as it passes.</span></p>
+                <h2 class="worlds-title">세계들</h2>
+                <p class="worlds-note needs-gl"><span class="mouse-only">세계 위에 마우스를 올리면 그 빛 아래를 걸어 볼 수 있습니다.</span><span class="touch-only">숲은 세계가 지나갈 때마다 그 빛을 입습니다.</span></p>
                 <p class="worlds-count" id="worldCount" aria-live="polite"></p>
             </div>
-            <section class="filter-bar" aria-label="Filter worlds by model">
+            <section class="filter-bar" aria-label="모델별 세계 필터">
                 <div class="filter-group">
-                    <span class="filter-label" id="providerLabel">Provider</span>
+                    <span class="filter-label" id="providerLabel">제공사</span>
                     <div class="dropdown" id="providerDropdown" data-filter="provider">
                         <button class="dropdown-toggle" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="providerLabel providerCurrent">
-                            <span class="dd-current" id="providerCurrent"><span>All Providers</span></span>
+                            <span class="dd-current" id="providerCurrent"><span>모든 제공사</span></span>
                             <span class="dd-chevron" aria-hidden="true">&#9662;</span>
                         </button>
                         <ul class="dropdown-menu" role="listbox" aria-labelledby="providerLabel"></ul>
                     </div>
                 </div>
                 <div class="filter-group">
-                    <span class="filter-label" id="modelLabel">Model</span>
+                    <span class="filter-label" id="modelLabel">모델</span>
                     <div class="dropdown" id="modelDropdown" data-filter="model">
                         <button class="dropdown-toggle" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="modelLabel modelCurrent">
-                            <span class="dd-current" id="modelCurrent"><span>All Models</span></span>
+                            <span class="dd-current" id="modelCurrent"><span>모든 모델</span></span>
                             <span class="dd-chevron" aria-hidden="true">&#9662;</span>
                         </button>
                         <ul class="dropdown-menu" role="listbox" aria-labelledby="modelLabel"></ul>
@@ -909,139 +909,139 @@
             </section>
         </div>
 
-        <nav class="badge-grid" aria-label="Game selection">
+        <nav class="badge-grid" aria-label="게임 선택">
             <a href="deepseek-v4-pro-0813-xhigh-svg-forest.html" class="badge badge--storm" data-provider="deepseek" data-model="DeepSeek V4 Pro 0813" data-effort="xHigh">
-                <span class="badge-ribbon">Frozen Tempest</span>
+                <span class="badge-ribbon">얼어붙은 폭풍</span>
                 <div class="badge-icon" aria-hidden="true">🌩️</div>
                 <h3 class="badge-title">STORMGLASS</h3>
-                <p class="badge-desc">Wander an endless frozen tempest of glass lightning, suspended rain, petrified thunderstones, and storm-ring gates beneath a calm storm-eye.</p>
+                <p class="badge-desc">유리 번개, 멈춘 빗방울, 석화된 천둥석, 고요한 폭풍의 눈 아래 폭풍 고리 관문이 있는 끝없는 얼어붙은 폭풍 속을 거닐어 보세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-deepseek"></use></svg><span class="model-name">DeepSeek V4 Pro 0813</span><span class="effort">xHigh</span></span>
                 </div>
             </a>
             <a href="fable5xhigh-svg-forest.html" class="badge badge--spore" data-provider="anthropic" data-model="Fable 5" data-effort="xHigh">
-                <span class="badge-ribbon">Mycelium Vale</span>
+                <span class="badge-ribbon">균사 계곡</span>
                 <div class="badge-icon" aria-hidden="true">🫧</div>
                 <h3 class="badge-title">SPOREFALL</h3>
-                <p class="badge-desc">Roam an endless bioluminescent fungal vale of glowcap mushrooms, lantern wisps, and rune monoliths beneath twin moons.</p>
+                <p class="badge-desc">쌍둥이 달 아래, 발광 갓버섯과 등불 도깨비불, 룬 모놀리스가 있는 끝없는 생물발광 곰팡이 계곡을 거닐어 보세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Fable 5</span><span class="effort">xHigh</span></span>
                 </div>
             </a>
             <a href="fable-5.1-max-svg-forest.html" class="badge badge--knot" data-provider="anthropic" data-model="Fable 5.1" data-effort="Max">
-                <span class="badge-ribbon">Wrong Side</span>
+                <span class="badge-ribbon">뒤집힌 면</span>
                 <div class="badge-icon" aria-hidden="true">🧵</div>
                 <h3 class="badge-title">KNOTSIDE</h3>
-                <p class="badge-desc">Walk the back of the world&rsquo;s tapestry: spindle groves, leaning needle stones, knot-hills, shuttlewrens and dropped stitches glowing with light from a picture no one has ever seen.</p>
+                <p class="badge-desc">세상 태피스트리의 뒷면을 걸어 보세요. 방추 숲, 기울어진 바늘 바위, 매듭 언덕, 북굴뚝새, 그리고 아무도 본 적 없는 그림에서 나온 빛으로 빛나는 떨어진 바늘땀이 있습니다.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Fable 5.1</span><span class="effort">Max</span></span>
                 </div>
             </a>
             <a href="fable-5.2-max-svg-forest.html" class="badge badge--dial" data-provider="anthropic" data-model="Fable 5.2" data-effort="Max">
-                <span class="badge-ribbon">Sundial Sea</span>
+                <span class="badge-ribbon">해시계 바다</span>
                 <div class="badge-icon" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="9" cy="10" r="4.5" fill="#ffd27a"/><path d="M4 31c10-3 22-3 32 0" stroke="#f6dcc8" stroke-width="1.2" opacity=".7"/><path d="M22 30 38 36.5H25Z" fill="#35c0b4"/><path d="M19 30 22 6l3 24Z" fill="#e9a58c" stroke="#fbe6d6"/><path d="M22 6l1.3 6.5h-2.6Z" fill="#ffd27a"/></svg></div>
                 <h3 class="badge-title">LOW NOON</h3>
-                <p class="badge-desc">Stilt-walk a salt plain where shade is water: each standing stone&rsquo;s shadow is a pool of the old sea, sweeping round like a clock hand with its koi, herons and hour-lilies, until night floods it all.</p>
+                <p class="badge-desc">그늘이 곧 물인 소금 평원을 죽마로 걸어 보세요. 서 있는 돌마다 그림자가 옛 바다의 웅덩이가 되어 시곗바늘처럼 돌고, 그 안에 잉어, 왜가리, 시간의 연꽃이 있다가 밤이 모두 삼킵니다.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Fable 5.2</span><span class="effort">Max</span></span>
                 </div>
             </a>
             <a href="fugu-ultra-high-svg-forest.html" class="badge badge--prism" data-provider="other" data-model="Fugu Ultra High" data-effort="">
-                <span class="badge-ribbon">Chroma Trek</span>
+                <span class="badge-ribbon">크로마 트렉</span>
                 <div class="badge-icon" aria-hidden="true">🪸</div>
-                <h3 class="badge-title">Chroma Tidelands</h3>
-                <p class="badge-desc">Explore an endless pure-SVG alien tideflat of prism mangroves, resonance arches, shard blooms, and drifting bell creatures.</p>
+                <h3 class="badge-title">크로마 갯벌</h3>
+                <p class="badge-desc">프리즘 맹그로브, 공명 아치, 파편 꽃, 떠다니는 종 모양 생물이 있는 끝없는 순수 SVG 외계 갯벌을 탐험해 보세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-other"></use></svg><span class="model-name">Fugu Ultra High</span></span>
                 </div>
             </a>
             <a href="gemini-3.1-pro-svg-forest.html" class="badge badge--fungi" data-provider="google" data-model="Gemini 3.1 Pro" data-effort="">
-                <span class="badge-ribbon">Mystic Grove</span>
+                <span class="badge-ribbon">신비의 숲</span>
                 <div class="badge-icon" aria-hidden="true">🍄</div>
-                <h3 class="badge-title">Bioluminescent Fungi Forest</h3>
-                <p class="badge-desc">Roam a glowing mushroom forest lit by magical spores and otherworldly neon flora.</p>
+                <h3 class="badge-title">생물발광 곰팡이 숲</h3>
+                <p class="badge-desc">마법의 포자와 이세계 네온 식물이 밝히는 빛나는 버섯 숲을 거닐어 보세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-google"></use></svg><span class="model-name">Gemini 3.1 Pro</span></span>
                 </div>
             </a>
             <a href="svg-forest.html" class="badge badge--forest" data-provider="google" data-model="Gemini 3.1 Pro" data-effort="">
-                <span class="badge-ribbon">Forest Quest</span>
+                <span class="badge-ribbon">포레스트 퀘스트</span>
                 <div class="badge-icon" aria-hidden="true">🌲</div>
-                <h3 class="badge-title">Haunted Forest 3D</h3>
-                <p class="badge-desc">Wander through spooky woods in first-person. Endless procedurally generated trees and glowing mushrooms.</p>
+                <h3 class="badge-title">귀신 들린 숲 3D</h3>
+                <p class="badge-desc">으스스한 숲을 1인칭으로 거닐어 보세요. 끝없이 절차적으로 생성되는 나무와 빛나는 버섯이 있습니다.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-google"></use></svg><span class="model-name">Gemini 3.1 Pro</span></span>
                 </div>
             </a>
             <a href="gemini-3.1-pro-svg-forest-updated.html" class="badge badge--cyber" data-provider="google" data-model="Gemini 3.1 Pro" data-effort="">
-                <span class="badge-ribbon">Neon Run</span>
+                <span class="badge-ribbon">네온 런</span>
                 <div class="badge-icon" aria-hidden="true">🌃</div>
-                <h3 class="badge-title">Neon Cyberpunk Undercity</h3>
-                <p class="badge-desc">Drop into a glowing undercity of monoliths, pyramids, and electric spires rendered entirely with SVG.</p>
+                <h3 class="badge-title">네온 사이버펑크 지하 도시</h3>
+                <p class="badge-desc">모놀리스, 피라미드, 전기 첨탑이 있는 빛나는 지하 도시로 뛰어들어 보세요. 모두 SVG만으로 그렸습니다.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-google"></use></svg><span class="model-name">Gemini 3.1 Pro</span></span>
                 </div>
             </a>
             <a href="gemini-3.5-flash-high-svg-forest.html" class="badge badge--gild" data-provider="google" data-model="Gemini 3.5 Flash" data-effort="High">
-                <span class="badge-ribbon">Clockwork Garden</span>
+                <span class="badge-ribbon">시계태엽 정원</span>
                 <div class="badge-icon" aria-hidden="true">⚙️</div>
-                <h3 class="badge-title">Aetherial Clockwork Garden</h3>
-                <p class="badge-desc">Wander an endless steampunk dreamscape of brass gear trees, glowing steam vents, and clockwork lampposts under a mechanical sky.</p>
+                <h3 class="badge-title">에테리얼 시계태엽 정원</h3>
+                <p class="badge-desc">황동 톱니 나무, 빛나는 증기 분출구, 시계태엽 가로등이 기계 하늘 아래 펼쳐진 끝없는 스팀펑크 몽상 속을 거닐어 보세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-google"></use></svg><span class="model-name">Gemini 3.5 Flash</span><span class="effort">High</span></span>
                 </div>
             </a>
             <a href="gemini-3.6-flash-high-svg-forest.html" class="badge badge--lumina" data-provider="google" data-model="Gemini 3.6 Flash" data-effort="High">
-                <span class="badge-ribbon">Lumina Grove</span>
+                <span class="badge-ribbon">루미나 숲</span>
                 <div class="badge-icon" aria-hidden="true">💎</div>
                 <h3 class="badge-title">LUMINA GROVE</h3>
-                <p class="badge-desc">Explore an endless bioluminescent crystal forest of neon spires, layered alien canopy trees, glowing spore fungi, and floating ancient monoliths in pure SVG.</p>
+                <p class="badge-desc">네온 첨탑, 겹겹의 외계 숲 지붕 나무, 빛나는 포자 곰팡이, 떠다니는 고대 모놀리스가 있는 끝없는 생물발광 수정 숲을 순수 SVG로 탐험해 보세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-google"></use></svg><span class="model-name">Gemini 3.6 Flash</span><span class="effort">High</span></span>
                 </div>
             </a>
             <a href="gemini-3.7-flash-high-svg-forest.html" class="badge badge--biolum" data-provider="google" data-model="Gemini 3.7 Flash" data-effort="High">
-                <span class="badge-ribbon">Astral Aether</span>
+                <span class="badge-ribbon">별빛 에테르</span>
                 <div class="badge-icon" aria-hidden="true">🌌</div>
                 <h3 class="badge-title">AETHERIA</h3>
-                <p class="badge-desc">Wander an endless bioluminescent astral forest of glowing prism spires, willow canopies, aether sprites, and ancient resonance relics in pure SVG.</p>
+                <p class="badge-desc">빛나는 프리즘 첨탑, 버드나무 지붕, 에테르 정령, 고대 공명 유물이 있는 끝없는 생물발광 별 숲을 순수 SVG로 거닐어 보세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-google"></use></svg><span class="model-name">Gemini 3.7 Flash</span><span class="effort">High</span></span>
                 </div>
             </a>
             <a href="gemini-3.8-flash-high-svg-forest.html" class="badge badge--brass" data-provider="google" data-model="Gemini 3.8 Flash" data-effort="High">
-                <span class="badge-ribbon">Petrified Orrery</span>
+                <span class="badge-ribbon">석화된 천체의</span>
                 <div class="badge-icon" aria-hidden="true">🪐</div>
                 <h3 class="badge-title">CHRONOSTRATA</h3>
-                <p class="badge-desc">Traverse an endless petrified seabed beneath fractured planetary rings, discovering colossal clockwork orreries, resonance spires, and seraph automata in pure SVG.</p>
+                <p class="badge-desc">갈라진 행성 고리 아래 끝없이 석화된 해저를 지나며 거대한 시계태엽 천체의, 공명 첨탑, 세라프 오토마타를 발견해 보세요. 모두 순수 SVG입니다.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-google"></use></svg><span class="model-name">Gemini 3.8 Flash</span><span class="effort">High</span></span>
                 </div>
             </a>
             <a href="gemini-4-argon-high-svg-forest.html" class="badge badge--aurora" data-provider="google" data-model="Gemini 4 Argon" data-effort="High">
-                <span class="badge-ribbon">Singing Steppe</span>
+                <span class="badge-ribbon">노래하는 초원</span>
                 <div class="badge-icon" aria-hidden="true">🌠</div>
                 <h3 class="badge-title">ASTRALIS</h3>
-                <p class="badge-desc">Wander an endless singing steppe of vitrified basalt, obsidian harmonic spires, lumen-willows, and drifting aether-leviathans in pure SVG.</p>
+                <p class="badge-desc">유리화된 현무암, 흑요석 하모닉 첨탑, 루멘 버드나무, 떠다니는 에테르 레비아탄이 있는 끝없는 노래하는 초원을 순수 SVG로 거닐어 보세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-google"></use></svg><span class="model-name">Gemini 4 Argon</span><span class="effort">High</span></span>
                 </div>
             </a>
             <a href="gemini-4-carbon-high-svg-forest.html" class="badge badge--wintercomb" data-provider="google" data-model="Gemini 4 Carbon" data-effort="High">
-                <span class="badge-ribbon">The Hived Sun</span>
+                <span class="badge-ribbon">벌집이 된 태양</span>
                 <div class="badge-icon" aria-hidden="true">
                     <svg viewBox="0 0 40 40" fill="none" stroke-linecap="round" stroke-linejoin="round">
                         <polygon points="20,4 28,8.6 28,17.8 20,22.4 12,17.8 12,8.6" stroke="#ffdf8e" stroke-width="1.3"/>
@@ -1052,14 +1052,14 @@
                     </svg>
                 </div>
                 <h3 class="badge-title">WINTERCOMB</h3>
-                <p class="badge-desc">Walk the frost-heather apiary where giant bees hived the dying October sun into monumental wax combs, waking sleeping straw skeps beneath a hollow corona.</p>
+                <p class="badge-desc">거대한 벌들이 저물어 가는 시월의 태양을 기념비 같은 밀랍 벌집에 넣어 둔 서리 히스 양봉장을 걸어 보세요. 속이 빈 코로나 아래 잠든 짚 벌통이 깨어납니다.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-google"></use></svg><span class="model-name">Gemini 4 Carbon</span><span class="effort">High</span></span>
                 </div>
             </a>
             <a href="gemini-4-neon-xhigh-svg-forest.html" class="badge badge--vitrea" data-provider="google" data-model="Gemini 4 Neon" data-effort="xHigh">
-                <span class="badge-ribbon">Blown-Glass Sea</span>
+                <span class="badge-ribbon">유리 불기 바다</span>
                 <div class="badge-icon" aria-hidden="true">
                     <svg viewBox="0 0 40 40" fill="none" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M5 17A18 14-14 0 1 35 15" stroke="#ffe0a3" stroke-width="1.2" stroke-dasharray="12 4 8 3" opacity=".8"/>
@@ -1071,154 +1071,154 @@
                     </svg>
                 </div>
                 <h3 class="badge-title">AURELIA VITREA</h3>
-                <p class="badge-desc">Cross an endless annealed glass steppe beneath a shattered sky-astrolabe, waking dormant brass cairns among kiln-spire organs, prism-willows, and drifting vesper moths.</p>
+                <p class="badge-desc">산산이 부서진 하늘 아스트롤라베 아래 끝없이 어닐링된 유리 초원을 건너며, 가마 첨탑 오르간과 프리즘 버드나무, 떠다니는 저녁 나방 사이에서 잠든 황동 돌무더기를 깨워 보세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-google"></use></svg><span class="model-name">Gemini 4 Neon</span><span class="effort">xHigh</span></span>
                 </div>
             </a>
             <a href="glm5.2-svg-forest.html" class="badge badge--lumina" data-provider="zai" data-model="GLM-5.2" data-effort="">
-                <span class="badge-ribbon">Cellular Drift</span>
+                <span class="badge-ribbon">세포 표류</span>
                 <div class="badge-icon" aria-hidden="true">🦠</div>
-                <h3 class="badge-title">Lumina Drift</h3>
-                <p class="badge-desc">Drift through a glowing intercellular world of membranes, luminous organelles, and pulsing mitochondria&mdash;a bioluminescent odyssey in pure SVG.</p>
+                <h3 class="badge-title">루미나 드리프트</h3>
+                <p class="badge-desc">막, 빛나는 세포 소기관, 맥동하는 미토콘드리아가 있는 빛나는 세포 간 세계를 표류해 보세요. 순수 SVG로 그린 생물발광의 오디세이입니다.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-zai"></use></svg><span class="model-name">GLM-5.2</span></span>
                 </div>
             </a>
             <a href="glm-5.3-max-svg-forest.html" class="badge badge--vesper" data-provider="zai" data-model="GLM-5.3" data-effort="max">
-                <span class="badge-ribbon">Mirror Shallows</span>
+                <span class="badge-ribbon">거울 여울</span>
                 <div class="badge-icon" aria-hidden="true">🌒</div>
                 <h3 class="badge-title">VESPERFEN</h3>
-                <p class="badge-desc">Walk the hour-before-dawn across a mirror-water fen of humming songstalks, rune monoliths, and drowned chapels whose dark rose-windows wait for a keeper to relight them.</p>
+                <p class="badge-desc">웅웅대는 노래 줄기, 룬 모놀리스, 어두운 장미창을 가진 물에 잠긴 예배당이 관리인이 다시 불을 밝혀 주기를 기다리는 거울 같은 물의 늪을 새벽 직전 시각에 걸어 보세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-zai"></use></svg><span class="model-name">GLM-5.3</span><span class="effort">max</span></span>
                 </div>
             </a>
             <a href="glm-5.3-flash-svg-forest.html" class="badge badge--velmora" data-provider="zai" data-model="GLM-5.3 Flash" data-effort="">
-                <span class="badge-ribbon">Singing Glass</span>
+                <span class="badge-ribbon">노래하는 유리</span>
                 <div class="badge-icon" aria-hidden="true">🎐</div>
                 <h3 class="badge-title">VELMORA</h3>
-                <p class="badge-desc">Cross the Glass Steppe, where a dead star&rsquo;s oceans rose into singing glass. Spires hum where lighthouses stood, the gates of the old Lattice wait open, and a million lost tides drift overhead as aurora.</p>
+                <p class="badge-desc">죽은 별의 바다가 노래하는 유리로 솟아오른 유리 초원을 건너세요. 등대가 서 있던 자리에서 첨탑이 울리고, 옛 격자의 문이 열린 채 기다리며, 잃어버린 백만 개의 조수가 오로라로 머리 위를 흐릅니다.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-zai"></use></svg><span class="model-name">GLM-5.3 Flash</span></span>
                 </div>
             </a>
             <a href="gpt-5.3-codex-xhigh-svg-forest.html" class="badge badge--ocean" data-provider="openai" data-model="GPT-5.3 Codex" data-effort="xHigh">
-                <span class="badge-ribbon">Pirate Voyage</span>
+                <span class="badge-ribbon">해적의 항해</span>
                 <div class="badge-icon" aria-hidden="true">⛵</div>
-                <h3 class="badge-title">Shattersea Drift</h3>
-                <p class="badge-desc">Sail across the endless seas. Navigate through waves and discover what lies beyond the horizon.</p>
+                <h3 class="badge-title">샤터시 드리프트</h3>
+                <p class="badge-desc">끝없는 바다를 항해하세요. 파도를 헤치고 수평선 너머에 무엇이 있는지 알아보세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-openai"></use></svg><span class="model-name">GPT-5.3 Codex</span><span class="effort">xHigh</span></span>
                 </div>
             </a>
             <a href="gpt-5.4-xhigh-svg-forest.html" class="badge badge--aurora" data-provider="openai" data-model="GPT-5.4" data-effort="xHigh">
-                <span class="badge-ribbon">Aurora Trek</span>
+                <span class="badge-ribbon">오로라 트렉</span>
                 <div class="badge-icon" aria-hidden="true">🌌</div>
-                <h3 class="badge-title">Glasswood Drift</h3>
-                <p class="badge-desc">Explore an endless aurora forest of prism pines, lantern blooms, ribbon arches, and drifting sky-kites.</p>
+                <h3 class="badge-title">글래스우드 드리프트</h3>
+                <p class="badge-desc">프리즘 소나무, 등불 꽃, 리본 아치, 떠다니는 하늘 연이 있는 끝없는 오로라 숲을 탐험해 보세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-openai"></use></svg><span class="model-name">GPT-5.4</span><span class="effort">xHigh</span></span>
                 </div>
             </a>
             <a href="gpt-5.5-xhigh-svg-forest.html" class="badge badge--prism" data-provider="openai" data-model="GPT-5.5" data-effort="xHigh">
-                <span class="badge-ribbon">Prism Mycelium</span>
+                <span class="badge-ribbon">프리즘 균사체</span>
                 <div class="badge-icon" aria-hidden="true">🔮</div>
-                <h3 class="badge-title">Prism Mycelium</h3>
-                <p class="badge-desc">Step into a glassy fungal world of aurora skies, crystal arches, luminous towers, and drifting seed-creatures.</p>
+                <h3 class="badge-title">프리즘 균사체</h3>
+                <p class="badge-desc">오로라 하늘, 수정 아치, 빛나는 탑, 떠다니는 씨앗 생물이 있는 유리 같은 곰팡이 세계로 들어가 보세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-openai"></use></svg><span class="model-name">GPT-5.5</span><span class="effort">xHigh</span></span>
                 </div>
             </a>
             <a href="gpt56-luna-med-svg-forest.html" class="badge badge--spore" data-provider="openai" data-model="GPT-5.6 Luna" data-effort="med">
-                <span class="badge-ribbon">Moonlit Trail</span>
+                <span class="badge-ribbon">달빛 오솔길</span>
                 <div class="badge-icon" aria-hidden="true">🌙</div>
                 <h3 class="badge-title">LUMENWOOD</h3>
-                <p class="badge-desc">Walk an endless lunar forest of singing spires, glass lanterns, glowcap mushrooms, and moonlit stones in pure SVG.</p>
+                <p class="badge-desc">노래하는 첨탑, 유리 등불, 빛나는 갓버섯, 달빛 돌이 있는 끝없는 달 숲을 순수 SVG로 걸어 보세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-openai"></use></svg><span class="model-name">GPT-5.6 Luna</span><span class="effort">med</span></span>
                 </div>
             </a>
             <a href="gpt56-sol-ultra-svg-forest.html" class="badge badge--vesper" data-provider="openai" data-model="GPT-5.6 Sol" data-effort="ultra">
-                <span class="badge-ribbon">Listening Wilds</span>
+                <span class="badge-ribbon">귀 기울이는 황야</span>
                 <div class="badge-icon" aria-hidden="true">🔔</div>
                 <h3 class="badge-title">VESPERGLASS</h3>
-                <p class="badge-desc">Walk an endless alien twilight of bell trees, tuning arches, helix reeds, and floating veil-rays beneath a ringed moon.</p>
+                <p class="badge-desc">고리 달 아래 종 나무, 조율 아치, 나선 갈대, 떠다니는 베일 가오리가 있는 끝없는 외계의 황혼 속을 걸어 보세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-openai"></use></svg><span class="model-name">GPT-5.6 Sol</span><span class="effort">ultra</span></span>
                 </div>
             </a>
             <a href="gpt-5.6-sol-pro-svg-forest.html" class="badge badge--spore" data-provider="openai" data-model="GPT-5.6 Sol Pro" data-effort="">
-                <span class="badge-ribbon">Choir Drift</span>
+                <span class="badge-ribbon">합창 표류</span>
                 <div class="badge-icon" aria-hidden="true">🎼</div>
-                <h3 class="badge-title">The Glassroot Choir</h3>
-                <p class="badge-desc">Wander an endless mycelial dreamsea of glassroot arches, choir blooms, and aurora veins in pure first-person SVG.</p>
+                <h3 class="badge-title">유리뿌리 합창단</h3>
+                <p class="badge-desc">유리뿌리 아치, 합창 꽃, 오로라 맥이 있는 끝없는 균사 꿈의 바다를 순수 1인칭 SVG로 거닐어 보세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-openai"></use></svg><span class="model-name">GPT-5.6 Sol Pro</span></span>
                 </div>
             </a>
             <a href="gpt56-terra-ultra-svg-forest.html" class="badge badge--prism" data-provider="openai" data-model="GPT-5.6 Terra" data-effort="ultra">
-                <span class="badge-ribbon">Wind Garden</span>
+                <span class="badge-ribbon">바람 정원</span>
                 <div class="badge-icon" aria-hidden="true">🪷</div>
-                <h3 class="badge-title">Auralis Drift</h3>
-                <p class="badge-desc">Explore an endless glass-sand wind garden of sail trees, whistle blooms, prism cairns, and drifting raylings in pure SVG.</p>
+                <h3 class="badge-title">아우랄리스 드리프트</h3>
+                <p class="badge-desc">돛 나무, 휘파람 꽃, 프리즘 돌무더기, 떠다니는 광선 가오리가 있는 끝없는 유리 모래 바람 정원을 순수 SVG로 탐험해 보세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-openai"></use></svg><span class="model-name">GPT-5.6 Terra</span><span class="effort">ultra</span></span>
                 </div>
             </a>
             <a href="gpt-6-astra-ultra-svg-forest.html" class="badge badge--porcelain" data-provider="openai" data-model="GPT-6 Astra" data-effort="Ultra">
-                <span class="badge-ribbon">A Quiet Expedition</span>
+                <span class="badge-ribbon">고요한 원정</span>
                 <div class="badge-icon" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M20 35V10M20 24Q8 24 8 14M20 19Q30 20 31 9M12 36h16" stroke="#f3e8cf" stroke-width="2"/><path d="M3 15Q8 1 13 15ZM15 11Q20-3 25 11ZM26 10Q31-4 36 10Z" fill="#f3e8cf" stroke="#355a4e"/><path d="M8 15v4M20 11v4M31 10v4" stroke="#e1b27d" stroke-width="2"/></svg></div>
-                <h3 class="badge-title">Porcelain Tide</h3>
-                <p class="badge-desc">Walk an endless porcelain orchard on the bed of a vanished ocean. Follow ringing Brinebells, discover shell archives, and recover six memories to return the tide.</p>
+                <h3 class="badge-title">도자기 조수</h3>
+                <p class="badge-desc">사라진 바다 바닥에 펼쳐진 끝없는 도자기 과수원을 걸어 보세요. 울리는 브라인벨을 따라가 조개 기록 보관소를 발견하고 여섯 개의 기억을 되찾아 조수를 돌려보내세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-openai"></use></svg><span class="model-name">GPT-6 Astra</span><span class="effort">Ultra</span></span>
                 </div>
             </a>
             <a href="gpt-6-sol-ultra-svg-forest.html" class="badge badge--knot" data-provider="openai" data-model="GPT-6 Sol" data-effort="Ultra">
-                <span class="badge-ribbon">A Living Atlas</span>
+                <span class="badge-ribbon">살아 있는 아틀라스</span>
                 <div class="badge-icon" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M19 34V16l-4-5 5-6 5 6-4 5v18" fill="#f5e7c7" stroke="#213f48" stroke-width="1.5"/><path d="M17 19 5 17l6-9 9 4 10-4 6 9-12 2" fill="#dd7463" stroke="#f3d4a0" stroke-width="1.5"/><path d="M5 35c9-5 20-5 30 0M7 30c8-4 18-4 26 0" stroke="#efc68e" stroke-width="1.2" opacity=".8"/></svg></div>
-                <h3 class="badge-title">The Vellum Wild</h3>
-                <p class="badge-desc">Walk an endless forest grown from forgotten maps, among folded atlas trees, compass flowers, and surveyor eyes.</p>
+                <h3 class="badge-title">벨룸 야생</h3>
+                <p class="badge-desc">잊힌 지도에서 자라난 끝없는 숲을 접힌 아틀라스 나무, 나침반 꽃, 측량사의 눈 사이로 걸어 보세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-openai"></use></svg><span class="model-name">GPT-6 Sol</span><span class="effort">Ultra</span></span>
                 </div>
             </a>
             <a href="gpt-6.1-sol-max-svg-forest.html" class="badge badge--ember" data-provider="openai" data-model="GPT-6.1 Sol" data-effort="Max">
-                <span class="badge-ribbon">An Ember Orchard</span>
+                <span class="badge-ribbon">불씨 과수원</span>
                 <div class="badge-icon" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="30" cy="9" r="6" fill="#173c35" stroke="#ffcf87"/><path d="M20 4C7 16 7 27 12 35H28C33 27 33 16 20 4ZM20 10C12 19 13 28 16 34M20 10C28 19 27 28 24 34" stroke="#f2dfb9" stroke-width="1.5"/><circle cx="20" cy="23" r="4" fill="#ffd28b"/><path d="M20 5V16M9 37H31" stroke="#f2dfb9"/></svg></div>
-                <h3 class="badge-title">After the Sun</h3>
-                <p class="badge-desc">Wander an endless orchard grown from a dead star’s last light. Find seven seed bells among copper crown trees, lantern reeds, and drifting dusk rays.</p>
+                <h3 class="badge-title">태양 이후</h3>
+                <p class="badge-desc">죽은 별의 마지막 빛에서 자란 끝없는 과수원을 거닐어 보세요. 구리 왕관 나무, 등불 갈대, 떠다니는 황혼 가오리 사이에서 씨앗 종 일곱 개를 찾으세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-openai"></use></svg><span class="model-name">GPT-6.1 Sol</span><span class="effort">Max</span></span>
                 </div>
             </a>
             <a href="gpt-6.1-terra-max-svg-forest.html" class="badge badge--nightpost" data-provider="openai" data-model="GPT-6.1 Terra" data-effort="Max">
-                <span class="badge-ribbon">The Night Post</span>
+                <span class="badge-ribbon">밤 우편</span>
                 <div class="badge-icon" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" stroke="#f1c27d" opacity=".55"/><path d="M8 16L20 8L32 16V29H8V16Z" fill="#34354c" stroke="#f1c27d" stroke-width="1.5"/><path d="M8 16L20 24L32 16M12 29L20 23L28 29" stroke="#f1c27d" stroke-width="1.5"/><path d="M20 2V6M20 34V38M2 20H6M34 20H38" stroke="#f6dfb7"/><circle cx="20" cy="19" r="2" fill="#f6dfb7"/></svg></div>
-                <h3 class="badge-title">The Dead Letter Sky</h3>
-                <p class="badge-desc">Wander the Night Post's endless twilight flats, find glowing towers, and read letters from forgotten constellations.</p>
+                <h3 class="badge-title">죽은 편지의 하늘</h3>
+                <p class="badge-desc">밤 우편의 끝없는 황혼 평원을 거닐며 빛나는 탑을 찾고 잊힌 별자리가 보낸 편지를 읽어 보세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-openai"></use></svg><span class="model-name">GPT-6.1 Terra</span><span class="effort">Max</span></span>
                 </div>
             </a>
             <a href="gpt-6.2-astra-max-svg-forest.html" class="badge badge--longwave" data-provider="openai" data-model="GPT-6.2 Astra" data-effort="Max">
-                <span class="badge-ribbon">The Ferrite Basin</span>
+                <span class="badge-ribbon">철 분지</span>
                 <div class="badge-icon" aria-hidden="true">
                     <svg viewBox="0 0 40 40" fill="none" stroke-linecap="round" stroke-linejoin="round">
                         <path d="m13 36 5-6 2-13 3-1-2 15 3 5-5-3z" fill="#3c4e41" stroke="#ead09d"/>
@@ -1227,199 +1227,199 @@
                         <path d="m14 16-5-9m5 9 15-7m-15 7 7-9" stroke="#566956"/><circle cx="9" cy="7" r="1.7" fill="#ffb27a"/>
                     </svg>
                 </div>
-                <h3 class="badge-title">Longwave</h3>
-                <p class="badge-desc">Iron spores carried a radio station’s last broadcast into the salt. Walk among dishwoods, fork spires, and coil reeds to piece the message back together.</p>
+                <h3 class="badge-title">롱웨이브</h3>
+                <p class="badge-desc">철 포자가 라디오 방송국의 마지막 방송을 소금 속으로 실어 날랐습니다. 접시나무, 갈래 첨탑, 말린 갈대 사이를 걸으며 메시지를 다시 맞춰 보세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-openai"></use></svg><span class="model-name">GPT-6.2 Astra</span><span class="effort">Max</span></span>
                 </div>
             </a>
             <a href="grok45-high-svg-forest.html" class="badge badge--biolum" data-provider="xai" data-model="Grok 4.5" data-effort="high">
-                <span class="badge-ribbon">Spore Trek</span>
+                <span class="badge-ribbon">포자 트렉</span>
                 <div class="badge-icon" aria-hidden="true">🍄</div>
-                <h3 class="badge-title">Lumina Sporewood</h3>
-                <p class="badge-desc">Wander an endless pure-SVG bioluminescent night forest of glowing capstalks, lantern trees, and floating spore jellies under twin moons.</p>
+                <h3 class="badge-title">루미나 포자숲</h3>
+                <p class="badge-desc">쌍둥이 달 아래 빛나는 갓줄기, 등불 나무, 떠다니는 포자 해파리가 있는 끝없는 순수 SVG 생물발광 밤 숲을 거닐어 보세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-xai"></use></svg><span class="model-name">Grok 4.5</span><span class="effort">high</span></span>
                 </div>
             </a>
             <a href="grok-4.6-xhigh-svg-forest.html" class="badge badge--came" data-provider="xai" data-model="Grok 4.6" data-effort="xHigh">
-                <span class="badge-ribbon">Leaded Vespers</span>
+                <span class="badge-ribbon">납 저녁기도</span>
                 <div class="badge-icon" aria-hidden="true">🕯️</div>
                 <h3 class="badge-title">CAMEWOOD</h3>
-                <p class="badge-desc">Wander an endless gothic glasswood of leaded trees, rose-window blooms, reliquary spires, and candle-moths under a cathedral vault of stained night.</p>
+                <p class="badge-desc">스테인드 밤의 대성당 천장 아래, 납땜한 나무, 장미창 꽃, 성유물 첨탑, 촛불 나방이 있는 끝없는 고딕 유리숲을 거닐어 보세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-xai"></use></svg><span class="model-name">Grok 4.6</span><span class="effort">xHigh</span></span>
                 </div>
             </a>
             <a href="grok-4.7-xhigh-svg-forest.html" class="badge badge--salt" data-provider="xai" data-model="Grok 4.7" data-effort="xHigh">
-                <span class="badge-ribbon">Shed Sea</span>
+                <span class="badge-ribbon">벗겨진 바다</span>
                 <div class="badge-icon" aria-hidden="true">🌙</div>
-                <h3 class="badge-title">The Saltglass Choir</h3>
-                <p class="badge-desc">Walk the endless salt the moon Orryx shed: resonator spires, haloferns, listening arches, and lantern-motes that kept wandering after their keepers were tuned.</p>
+                <h3 class="badge-title">소금 유리 합창단</h3>
+                <p class="badge-desc">달 오릭스가 벗어 낸 끝없는 소금 위를 걸어 보세요. 공명 첨탑, 후광 양치식물, 귀 기울이는 아치, 그리고 주인이 조율된 뒤에도 계속 떠돈 등불 티끌이 있습니다.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-xai"></use></svg><span class="model-name">Grok 4.7</span><span class="effort">xHigh</span></span>
                 </div>
             </a>
             <a href="haiku-5.5-max-svg-forest.html" class="badge badge--quire" data-provider="anthropic" data-model="Haiku 5.5" data-effort="Max">
-                <span class="badge-ribbon">Folded Margins</span>
+                <span class="badge-ribbon">접힌 여백</span>
                 <div class="badge-icon" aria-hidden="true">📖</div>
                 <h3 class="badge-title">QUIRE</h3>
-                <p class="badge-desc">Walk a country folded from one unbound book: paper pines on accordion ground, crane flocks over the creases, and lantern shrines that wake as you pass to restore the margins the Tide erased.</p>
+                <p class="badge-desc">제본되지 않은 한 권의 책으로 접힌 나라를 걸어 보세요. 아코디언 땅 위의 종이 소나무, 접힌 선 위를 나는 학 무리, 지나갈 때 깨어나 조수가 지운 여백을 되살리는 등불 사당이 있습니다.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Haiku 5.5</span><span class="effort">Max</span></span>
                 </div>
             </a>
             <a href="kimi-k3-svg-forest.html" class="badge badge--gild" data-provider="other" data-model="Kimi K3" data-effort="">
-                <span class="badge-ribbon">Gilded Trek</span>
+                <span class="badge-ribbon">금빛 트렉</span>
                 <div class="badge-icon" aria-hidden="true">🏺</div>
-                <h3 class="badge-title">Kintsugi Dunes</h3>
-                <p class="badge-desc">Wander an endless twilight desert of porcelain dunes veined with molten gold, jade lantern trees, broken ring gates, and drifting paper cranes.</p>
+                <h3 class="badge-title">킨츠기 사구</h3>
+                <p class="badge-desc">녹은 금빛 줄기가 흐르는 도자기 모래언덕, 비취 등불 나무, 부서진 고리 문, 떠다니는 종이학이 있는 끝없는 황혼의 사막을 거닐어 보세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-other"></use></svg><span class="model-name">Kimi K3</span></span>
                 </div>
             </a>
             <a href="kimi-k3.1-pro-max-svg-forest.html" class="badge badge--prism" data-provider="moonshot" data-model="Kimi K3.1 Pro" data-effort="Max">
-                <span class="badge-ribbon">The Unwritten</span>
+                <span class="badge-ribbon">쓰이지 않은 것</span>
                 <div class="badge-icon" aria-hidden="true">🗺️</div>
-                <h3 class="badge-title">The Unsung Atlas</h3>
-                <p class="badge-desc">Walk an endless plain spun from the last second of time, where unlived lives take root as song, glass, and beast. Wake choir needles and remember what the ending forgot.</p>
+                <h3 class="badge-title">노래되지 않은 아틀라스</h3>
+                <p class="badge-desc">시간의 마지막 1초로 자아낸 끝없는 평원을 걸어 보세요. 살아 보지 못한 삶이 노래와 유리와 짐승으로 뿌리내립니다. 합창 바늘을 깨우고 끝이 잊은 것을 기억하세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-moonshot"></use></svg><span class="model-name">Kimi K3.1 Pro</span><span class="effort">Max</span></span>
                 </div>
             </a>
             <a href="opus-4.6-svg-forest-v2.html" class="badge badge--biolum" data-provider="anthropic" data-model="Opus 4.6" data-effort="">
-                <span class="badge-ribbon">Deep Glow</span>
+                <span class="badge-ribbon">깊은 빛</span>
                 <div class="badge-icon" aria-hidden="true">🌿</div>
-                <h3 class="badge-title">Bioluminescent Depths</h3>
-                <p class="badge-desc">Wander an alien mushroom forest aglow with cyan fungi, purple crystals, and floating spores in the dark.</p>
+                <h3 class="badge-title">생물발광 심연</h3>
+                <p class="badge-desc">청록 곰팡이, 보라색 수정, 어둠 속을 떠다니는 포자로 빛나는 외계 버섯 숲을 거닐어 보세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Opus 4.6</span></span>
                 </div>
             </a>
             <a href="opus-4.6-svg-forest.html" class="badge badge--cavern" data-provider="anthropic" data-model="Opus 4.6" data-effort="">
-                <span class="badge-ribbon">Crystal Delve</span>
+                <span class="badge-ribbon">수정 굴착</span>
                 <div class="badge-icon" aria-hidden="true">💎</div>
-                <h3 class="badge-title">Luminous Depths</h3>
-                <p class="badge-desc">Explore bioluminescent caverns. Discover glowing caves and hidden underground wonders.</p>
+                <h3 class="badge-title">빛나는 심연</h3>
+                <p class="badge-desc">생물발광 동굴을 탐험하세요. 빛나는 동굴과 숨겨진 지하의 경이를 발견해 보세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Opus 4.6</span></span>
                 </div>
             </a>
             <a href="opus-4.8-svg-forest.html" class="badge badge--grove" data-provider="anthropic" data-model="Opus 4.8" data-effort="">
-                <span class="badge-ribbon">Lumen Drift</span>
+                <span class="badge-ribbon">루멘 드리프트</span>
                 <div class="badge-icon" aria-hidden="true">🪼</div>
                 <h3 class="badge-title">LUMENGROVE</h3>
-                <p class="badge-desc">Wander a twilight alien grove of glowing mushrooms, faceted crystal spires, and drifting spore-jellies beneath twin moons.</p>
+                <p class="badge-desc">쌍둥이 달 아래 빛나는 버섯, 깎은 면이 있는 수정 첨탑, 떠다니는 포자 해파리가 있는 황혼의 외계 숲을 거닐어 보세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Opus 4.8</span></span>
                 </div>
             </a>
             <a href="opus-5-ultra-svg-forest.html" class="badge badge--brass" data-provider="anthropic" data-model="Opus 5" data-effort="Ultra">
-                <span class="badge-ribbon">Held Note</span>
+                <span class="badge-ribbon">지속음</span>
                 <div class="badge-icon" aria-hidden="true">🎺</div>
                 <h3 class="badge-title">THE CHOIRWOOD</h3>
-                <p class="badge-desc">Wander the stretched vellum of a drum the size of a country, where gramophone bells, organ pipes and humming tuning forks took root instead of trees&mdash;and the skin rings out beneath every step.</p>
+                <p class="badge-desc">한 나라만 한 북의 늘어난 가죽을 걸어 보세요. 나무 대신 축음기 나팔, 오르간 파이프, 웅웅대는 소리굽쇠가 뿌리내렸고, 걸음마다 가죽이 울립니다.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Opus 5</span><span class="effort">Ultra</span></span>
                 </div>
             </a>
             <a href="opus-5.5-max-svg-forest.html" class="badge badge--overwater" data-provider="anthropic" data-model="Opus 5.5" data-effort="Max">
-                <span class="badge-ribbon">Floorwalker</span>
+                <span class="badge-ribbon">플로어워커</span>
                 <div class="badge-icon" aria-hidden="true">⚓</div>
                 <h3 class="badge-title">THE UPTURNED SEA</h3>
-                <p class="badge-desc">The sea went up three hundred years ago and never came down. Walk the dry seabed beneath it, under galleons sailing upside down, through whale-falls and kelp still climbing toward the water, gathering the letters sailors drop to you.</p>
+                <p class="badge-desc">바다는 삼백 년 전에 하늘로 올라가 내려오지 않았습니다. 그 아래 마른 바다 바닥을 걸으며, 거꾸로 항해하는 갈레온선과 고래 사체, 아직도 물을 향해 오르는 켈프 사이에서 선원들이 떨어뜨리는 편지를 모으세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Opus 5.5</span><span class="effort">Max</span></span>
                 </div>
             </a>
             <a href="qwen-4-max-svg-forest.html" class="badge badge--wake" data-provider="alibaba" data-model="Qwen 4 Max" data-effort="Max">
-                <span class="badge-ribbon">Drowned Sky</span>
+                <span class="badge-ribbon">물에 잠긴 하늘</span>
                 <div class="badge-icon" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="10" r="6" fill="#ffbf69"/><ellipse cx="20" cy="10" rx="12" ry="3.4" fill="none" stroke="#7fe3d2"/><path d="M9 36c3.5-9 7-16 11-16s7.5 7 11 16" fill="#0d3038" stroke="#f3dfb0"/><path d="M14 34V22M20 34V18M26 34V22" stroke="#7fe3d2" stroke-width="1.4"/><path d="M4 36h32" stroke="#f3dfb0"/></svg></div>
                 <h3 class="badge-title">SALTWAKE</h3>
-                <p class="badge-desc">The sea unfolded into the sky and left its dreams on the salt. Walk the wake, attune brass tide organs, and gather echoes until the horizon remembers how to be an ocean.</p>
+                <p class="badge-desc">바다가 하늘로 펼쳐지며 그 꿈을 소금에 남겼습니다. 항적을 따라 걷고, 황동 조수 오르간을 조율하고, 수평선이 바다였던 법을 기억할 때까지 메아리를 모으세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-qwen"></use></svg><span class="model-name">Qwen 4 Max</span><span class="effort">Max</span></span>
                 </div>
             </a>
             <a href="sonnet-4.6-svg-forest.html" class="badge badge--deepsea" data-provider="anthropic" data-model="Sonnet 4.6" data-effort="">
-                <span class="badge-ribbon">Abyss Trial</span>
+                <span class="badge-ribbon">심연 시험</span>
                 <div class="badge-icon" aria-hidden="true">🐙</div>
-                <h3 class="badge-title">Bioluminescent Deep Sea Drift</h3>
-                <p class="badge-desc">Dive into the dark depths. Explore glowing underwater worlds and mysterious sea creatures.</p>
+                <h3 class="badge-title">생물발광 심해 표류</h3>
+                <p class="badge-desc">어두운 심해로 잠수하세요. 빛나는 수중 세계와 신비로운 바다 생물을 탐험해 보세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Sonnet 4.6</span></span>
                 </div>
             </a>
             <a href="sonnet5xhigh-svg-forest.html" class="badge badge--candy" data-provider="anthropic" data-model="Sonnet 5" data-effort="xHigh">
-                <span class="badge-ribbon">Sugar Trek</span>
+                <span class="badge-ribbon">슈가 트렉</span>
                 <div class="badge-icon" aria-hidden="true">🍭</div>
                 <h3 class="badge-title">CANDYFALL</h3>
-                <p class="badge-desc">Wander an endless candy-coated dreamscape of swirling lollipop trees, gumdrop groves, and peppermint spires beneath a cotton-candy sky.</p>
+                <p class="badge-desc">솜사탕 하늘 아래, 소용돌이치는 막대사탕 나무, 젤리 숲, 박하 첨탑이 있는 끝없는 사탕 코팅 몽상을 거닐어 보세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Sonnet 5</span><span class="effort">xHigh</span></span>
                 </div>
             </a>
             <a href="sonnet-5.5-max-svg-forest.html" class="badge badge--hush" data-provider="anthropic" data-model="Sonnet 5.5" data-effort="Max">
-                <span class="badge-ribbon">Held Breath</span>
+                <span class="badge-ribbon">참은 숨</span>
                 <div class="badge-icon" aria-hidden="true">🎆</div>
                 <h3 class="badge-title">HANGFIRE</h3>
-                <p class="badge-desc">Walk the glass floor of a valley whose fireworks stopped mid-bloom. Read the names on the stakes, follow the thread of sparks to the Mortar, and find out what the last shell was waiting for.</p>
+                <p class="badge-desc">불꽃놀이가 피어나다 멈춘 골짜기의 유리 바닥을 걸어 보세요. 말뚝에 적힌 이름을 읽고, 불똥의 실을 따라 박격포에 가서, 마지막 포탄이 무엇을 기다렸는지 알아내세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Sonnet 5.5</span><span class="effort">Max</span></span>
                 </div>
             </a>
             <a href="subq-savant-1.4-max-svg-forest.html" class="badge badge--emberwold" data-provider="subquadratic" data-model="SubQ Savant 1.4" data-effort="Max">
-                <span class="badge-ribbon">Sleeping Suns</span>
+                <span class="badge-ribbon">잠든 태양들</span>
                 <div class="badge-icon" aria-hidden="true">🌅</div>
                 <h3 class="badge-title">EMBERWOLD</h3>
-                <p class="badge-desc">Wander an endless orchard of sleeping suns: ember-lit trees, faceless Hollow Wardens with lantern hearts, stone cairns, and a great closed eye resting on the horizon.</p>
+                <p class="badge-desc">불씨로 빛나는 나무, 등불 심장을 가진 얼굴 없는 공허 감시자, 돌무더기, 수평선에 쉬는 거대한 감긴 눈이 있는 잠든 태양의 끝없는 과수원을 거닐어 보세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
+                    <span class="badge-cta">걸어 들어가기</span>
                     <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-subquadratic"></use></svg><span class="model-name">SubQ Savant 1.4</span><span class="effort">Max</span></span>
                 </div>
             </a>
             <a href="stealth-space-bunny-alpha-max-svg-forest.html" class="badge badge--brass" data-provider="other" data-model="Stealth / Space Bunny Alpha" data-effort="Max">
-                <span class="badge-ribbon">Broken Moon</span>
+                <span class="badge-ribbon">부서진 달</span>
                 <div class="badge-icon" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M27 5a16 16 0 1 0 8 25A17 17 0 0 1 27 5Z" fill="#dff4cf" stroke="#d9b978" stroke-width="1.5"/><path d="M9 28c5 4 12 6 19 4" stroke="#ef8f79" stroke-width="2" stroke-linecap="round"/></svg></div>
                 <h3 class="badge-title">LUMENROOT</h3>
-                <p class="badge-desc">Walk the endless garden that grew from a broken moon. Recover eclipse seeds among copper-barked vesper trees, moonwell cairns, and lanternwings carrying old light through the twilight wetland.</p>
+                <p class="badge-desc">부서진 달에서 자란 끝없는 정원을 걸어 보세요. 구리 껍질의 저녁 나무, 달우물 돌무더기, 황혼의 습지에 옛 빛을 나르는 등불날개 사이에서 일식 씨앗을 되찾으세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
-                    <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-other"></use></svg><span class="model-name">Stealth / Space Bunny Alpha</span><span class="effort">Max</span></span>
+                    <span class="badge-cta">걸어 들어가기</span>
+                    <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-other"></use></svg><span class="model-name">스텔스 / Space Bunny Alpha</span><span class="effort">Max</span></span>
                 </div>
             </a>
             <a href="union-alpha-default-svg-forest.html" class="badge badge--gild" data-provider="other" data-model="Union Alpha" data-effort="Default">
-                <span class="badge-ribbon">Unsent Weather</span>
+                <span class="badge-ribbon">부치지 못한 날씨</span>
                 <div class="badge-icon" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M4 21Q20-7 36 21Q28 15 20 22Q12 15 4 21Z" fill="#d58b58" stroke="#f4d49c"/><path d="M20 6V34Q20 40 26 35M20 7Q10 13 4 21M20 7Q30 13 36 21" stroke="#f4d49c" stroke-width="2"/></svg></div>
-                <h3 class="badge-title">The Weather Left Behind</h3>
-                <p class="badge-desc">The rain carried a city into the sky. Wander endless fields of copper umbrella trees, barometer houses, and migrating paper skates to recover five forecasts that never arrived.</p>
+                <h3 class="badge-title">남겨진 날씨</h3>
+                <p class="badge-desc">비가 도시를 하늘로 실어 올렸습니다. 구리 우산 나무, 기압계 집, 이주하는 종이 가오리의 끝없는 들판을 거닐며 끝내 도착하지 못한 예보 다섯 개를 되찾으세요.</p>
                 <div class="badge-foot">
-                    <span class="badge-cta">Walk in</span>
-                    <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-other"></use></svg><span class="model-name">Union Alpha</span><span class="effort">Default</span></span>
+                    <span class="badge-cta">걸어 들어가기</span>
+                    <span class="badge-model"><svg class="model-logo" aria-hidden="true"><use href="#logo-other"></use></svg><span class="model-name">Union Alpha</span><span class="effort">기본</span></span>
                 </div>
             </a>
-            <div class="no-results" style="display:none">No worlds match that filter.</div>
+            <div class="no-results" style="display:none">필터에 맞는 세계가 없습니다.</div>
         </nav>
     </main>
 
     <footer class="site-foot">
-        Part of <a href="../">The Grove</a>. Every world above is pure SVG<span class="needs-gl">; the forest behind this page is the one exception, a single fragment shader</span>.
+        소속: <a href="../">더 그로브</a>. 위의 모든 세계는 순수 SVG입니다<span class="needs-gl">. 이 페이지 뒤의 숲만 예외로, 프래그먼트 셰이더 하나입니다</span>.
     </footer>
 
     <!-- Shared GLSL: hashes, the trail and the ground. pathX/terrain are mirrored in JS. -->

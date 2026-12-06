@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Tower Defense Arcade</title>
+    <title>타워 디펜스 아케이드</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
@@ -1337,35 +1337,35 @@
     <div class="scanlines"></div>
 
     <main>
-        <a href="../" style="display:inline-block;color:rgba(0,245,255,0.4);text-decoration:none;font-size:0.85rem;margin-bottom:1.5rem;transition:color 0.2s;font-family:'Share Tech Mono',monospace;" onmouseover="this.style.color='#00f5ff'" onmouseout="this.style.color='rgba(0,245,255,0.4)'">&larr; back to hub</a>
+        <a href="../" style="display:inline-block;color:rgba(0,245,255,0.4);text-decoration:none;font-size:0.85rem;margin-bottom:1.5rem;transition:color 0.2s;font-family:'Share Tech Mono',monospace;" onmouseover="this.style.color='#00f5ff'" onmouseout="this.style.color='rgba(0,245,255,0.4)'">← 허브로 돌아가기</a>
         <header class="title-block">
-            <h1>Tower Defense</h1>
-            <p class="subtitle">Select Mission</p>
+            <h1>타워 디펜스</h1>
+            <p class="subtitle">임무 선택</p>
         </header>
 
         <details class="about">
-            <summary>About this experiment</summary>
+            <summary>이 실험에 대하여</summary>
             <div class="about-body">
-                Every game here is built from the <strong>same tower-defense prompt</strong>, handed to a range of frontier models as a way to compare them head-to-head. Each is typically a <strong>single one-shot generation</strong> &mdash; occasionally with one or two follow-up prompts, only to nudge the theme somewhere more distinctive or to fix a bug that stopped it from running at all. Afterward each entry gets a light post-processing pass from me for responsive / mobile layout and to fit the site shell (the back button, framing, and so on). The badge in the corner of each card shows <strong>which model and effort level</strong> produced it.
+                여기 있는 모든 게임은 <strong>같은 타워 디펜스 프롬프트</strong>를 여러 최첨단 모델에 건네 정면으로 비교했습니다. 각각은 보통 <strong>한 번에 생성된 결과물</strong> 이며, 가끔 테마를 더 독특하게 바꾸거나 아예 실행되지 않던 버그를 고치려고 후속 프롬프트를 한두 번 넣었습니다. 이후 각 항목에는 제가 반응형·모바일 레이아웃과 사이트 틀(뒤로 가기 버튼, 프레임 등)에 맞추는 가벼운 후처리를 했습니다. 배지는 보여 줍니다. <strong>어떤 모델과 노력 수준</strong> 만든 모델
             </div>
         </details>
 
-        <section class="filter-bar" aria-label="Filter games by model">
+        <section class="filter-bar" aria-label="모델별 게임 필터">
             <div class="filter-group">
-                <span class="filter-label">Provider</span>
+                <span class="filter-label">제공사</span>
                 <div class="dropdown" id="providerDropdown" data-filter="provider">
                     <button class="dropdown-toggle" type="button" aria-haspopup="listbox" aria-expanded="false">
-                        <span class="dd-current"><span>All Providers</span></span>
+                        <span class="dd-current"><span>모든 제공사</span></span>
                         <span class="dd-chevron" aria-hidden="true">&#9662;</span>
                     </button>
                     <ul class="dropdown-menu" role="listbox"></ul>
                 </div>
             </div>
             <div class="filter-group">
-                <span class="filter-label">Model</span>
+                <span class="filter-label">모델</span>
                 <div class="dropdown" id="modelDropdown" data-filter="model">
                     <button class="dropdown-toggle" type="button" aria-haspopup="listbox" aria-expanded="false">
-                        <span class="dd-current"><span>All Models</span></span>
+                        <span class="dd-current"><span>모든 모델</span></span>
                         <span class="dd-chevron" aria-hidden="true">&#9662;</span>
                     </button>
                     <ul class="dropdown-menu" role="listbox"></ul>
@@ -1380,10 +1380,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">⚙️</div>
-                <h2>Clockwork Defense</h2>
-                <p>Steampunk gears vs gadgets. Five clockwork towers &mdash; Tesla coils, cogpults, chronoblasters &mdash; hold the line across 20 waves.</p>
+                <h2>시계태엽 방어</h2>
+                <p>스팀펑크 톱니바퀴 대 장치. 테슬라 코일, 코그풀트, 크로노블래스터 등 시계태엽 포탑 다섯 개가 20웨이브 동안 전선을 지킵니다.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-deepseek"></use></svg><span class="model-name">DeepSeek V4 Pro</span></span>
                 </div>
             </a>
@@ -1393,10 +1393,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">📜</div>
-                <h2>Ink &amp; Ash</h2>
-                <p>Defend the last living book from the Redaction. Five scriptorium towers &mdash; quill, inkwell, red pen, gilder &amp; the great press &mdash; each with four upgrades, across 24 named waves.</p>
+                <h2>잉크와 재</h2>
+                <p>마지막 살아 있는 책을 검열로부터 지키세요. 깃펜, 잉크병, 붉은 펜, 금박기, 대형 인쇄기까지 필경실 포탑 다섯 개가 각각 업그레이드 네 개로 24개의 이름 붙은 웨이브를 맞습니다.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-deepseek"></use></svg><span class="model-name">DeepSeek V4 Pro 0813</span><span class="model-effort">xHigh</span></span>
                 </div>
             </a>
@@ -1406,10 +1406,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">📼</div>
-                <h2>Open Late</h2>
-                <p>The last video store at the end of the world. Five closing-shift fixtures &mdash; rewinder, popcorn kettle, barcode scanner, return slot &amp; staff picks &mdash; each with four upgrades, a random aisle, and 20 haunted nights.</p>
+                <h2>늦게까지 영업</h2>
+                <p>세상 끝의 마지막 비디오 가게. 되감기, 팝콘 솥, 바코드 스캐너, 반납함, 직원 추천 코너 등 마감 근무 설비 다섯 개가 각각 업그레이드 네 개, 무작위 진열대, 유령 나오는 20일 밤을 맞습니다.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-other"></use></svg><span class="model-name">Ergo 1.0</span><span class="model-effort">High</span></span>
                 </div>
             </a>
@@ -1419,10 +1419,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🧺</div>
-                <h2>Picnic Panic!</h2>
-                <p>Defend your picnic basket from hungry bugs. Five tower types, random maps, upgrades, and 20 waves of critter chaos.</p>
+                <h2>피크닉 패닉!</h2>
+                <p>배고픈 벌레로부터 피크닉 바구니를 지키세요. 타워 다섯 종류, 무작위 지도, 업그레이드, 20웨이브의 작은 벌레 소동이 있습니다.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Fable 5</span></span>
                 </div>
             </a>
@@ -1432,10 +1432,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🗺️</div>
-                <h2>Marginalia</h2>
-                <p>Hold the Ink Road of a drowned town that survives only on its 1687 chart. Five living map decorations, twenty dated blights of paper, a new hand-drawn chart every game.</p>
+                <h2>마지널리아</h2>
+                <p>1687년 해도로만 남은 물에 잠긴 마을의 잉크 길을 지키세요. 살아 움직이는 지도 장식 다섯 개, 날짜가 찍힌 종이 역병 스무 개, 게임마다 새로 그리는 손그림 해도가 있습니다.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Fable 5.1</span><span class="model-effort">Max</span></span>
                 </div>
             </a>
@@ -1445,10 +1445,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">⚓</div>
-                <h2>Hold Fast</h2>
-                <p>An old sailor's tattoos wake at night to hold off the sea that has come to collect him. Five tattoos in old-school flash, twenty-four bells till morning, and a rope that lies differently every night.</p>
+                <h2>단단히 붙들기</h2>
+                <p>늙은 선원의 문신이 밤이면 깨어나, 그를 데려가려고 밀려온 바다를 막아 냅니다. 올드스쿨 플래시 문신 다섯 개, 아침까지 스물네 번의 종, 밤마다 다르게 놓이는 밧줄이 있습니다.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Fable 5.2</span><span class="model-effort">Max</span></span>
                 </div>
             </a>
@@ -1458,10 +1458,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🍄</div>
-                <h2>Mycelia</h2>
-                <p>Guardians of the glowing grove. Five mushroom towers defend the Heartspore across 22 waves of fungal blight.</p>
+                <h2>미셀리아</h2>
+                <p>빛나는 숲의 수호자들. 버섯 포탑 다섯 개가 22웨이브의 곰팡이 역병으로부터 하트포어를 지킵니다.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-sakana"></use></svg><span class="model-name">Fugu</span><span class="model-effort">xHigh</span></span>
                 </div>
             </a>
@@ -1471,10 +1471,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🪡</div>
-                <h2>Needleward</h2>
-                <p>The world is the lining of an enormous coat, and moths got into the wardrobe. Five stitched notions guard the Heart Knot across 24 courses of vermin &mdash; on woven linen that takes real, permanent holes.</p>
+                <h2>니들워드</h2>
+                <p>세상은 거대한 외투의 안감이고, 나방이 옷장에 들었습니다. 바느질 도구 다섯 개가 24코스의 해충으로부터 하트 노트를 지킵니다. 실제로 영구히 구멍이 나는 리넨 위에서 벌어집니다.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-sakana"></use></svg><span class="model-name">Fugu Ultra v2</span><span class="model-effort">xHigh</span></span>
                 </div>
             </a>
@@ -1484,10 +1484,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🎯</div>
-                <h2>3D FPS Tower Defense</h2>
-                <p>First-person 3D. Place towers, aim and shoot. Defend from the ground in immersive 3D.</p>
+                <h2>3D FPS 타워 디펜스</h2>
+                <p>1인칭 3D. 타워를 설치하고 조준해서 쏘세요. 몰입감 있는 3D로 지상에서 방어하세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-google"></use></svg><span class="model-name">Gemini 3 Pro</span></span>
                 </div>
             </a>
@@ -1497,10 +1497,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">◆</div>
-                <h2>Pastel Defense</h2>
-                <p>5 Towers. Clean lines. Minimalist strategy. Hold the line with precision placement.</p>
+                <h2>파스텔 디펜스</h2>
+                <p>타워 5개. 깔끔한 선. 미니멀한 전략. 정밀한 배치로 전선을 지키세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-google"></use></svg><span class="model-name">Gemini 3 Pro</span></span>
                 </div>
             </a>
@@ -1510,10 +1510,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🏰</div>
-                <h2>Emoji Tower Defense</h2>
-                <p>Emoji towers on grass and dirt. Place defenses, stop the waves. Defend with style.</p>
+                <h2>이모지 타워 디펜스</h2>
+                <p>풀과 흙 위의 이모지 타워. 방어를 세우고 웨이브를 막으세요. 멋지게 지키세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-google"></use></svg><span class="model-name">Gemini 3.1 Pro</span></span>
                 </div>
             </a>
@@ -1523,10 +1523,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🌱</div>
-                <h2>Slime Garden Defense</h2>
-                <p>Cute slime towers vs hungry garden bugs. Procedural tracks, 5 customizable slimes with 4 upgrades, and 20 waves.</p>
+                <h2>슬라임 정원 디펜스</h2>
+                <p>귀여운 슬라임 타워 대 배고픈 정원 벌레. 절차적 길, 4단계 업그레이드가 있는 5종 슬라임, 20웨이브.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-google"></use></svg><span class="model-name">Gemini 3.5 Flash</span></span>
                 </div>
             </a>
@@ -1536,10 +1536,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🌱</div>
-                <h2>Sprout &amp; Slime Defense</h2>
-                <p>Woodland critter defense with random winding tracks, 5 customizable towers, 4 upgrades each, Web Audio sound synth, and 20 waves of cute slimes.</p>
+                <h2>새싹과 슬라임 디펜스</h2>
+                <p>무작위로 구불구불한 길, 5종 타워, 각 4단계 업그레이드, Web Audio 사운드 신디사이저, 귀여운 슬라임 20웨이브가 있는 숲속 동물 디펜스.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-google"></use></svg><span class="model-name">Gemini 3.6 Flash</span><span class="model-effort">High</span></span>
                 </div>
             </a>
@@ -1549,10 +1549,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🍄</div>
-                <h2>Chrono-Mycelium</h2>
-                <p>Bio-acoustic fungal defense vs subterranean Dissonance Swarm. Procedural winding spline tracks, 5 towers with 4 upgrade tiers, Web Audio synth, and 20 narrative waves.</p>
+                <h2>크로노 미셀리아</h2>
+                <p>생체음향 곰팡이 방어 대 지하의 불협화음 떼. 절차적 구불구불한 스플라인 길, 4단계 업그레이드의 타워 5종, Web Audio 신디사이저, 서사형 웨이브 20개.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-google"></use></svg><span class="model-name">Gemini 3.7 Flash</span><span class="model-effort">High</span></span>
                 </div>
             </a>
@@ -1562,10 +1562,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">📜</div>
-                <h2>Codex Imperium</h2>
-                <p>Victorian steam-press defense on living vellum. 5 brass typecasting engines with 4 upgrade tiers, procedural Web Audio acoustic synth, and 20 waves of ink-born errata.</p>
+                <h2>코덱스 임페리움</h2>
+                <p>살아 있는 송아지 피지 위의 빅토리아풍 증기 인쇄기 방어. 4단계 업그레이드의 황동 활자 주조기 5종, 절차적 Web Audio 음향 신디사이저, 잉크에서 태어난 오탈자 20웨이브.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-google"></use></svg><span class="model-name">Gemini 3.8 Flash</span><span class="model-effort">High</span></span>
                 </div>
             </a>
@@ -1575,10 +1575,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">⚗️</div>
-                <h2>Essentia</h2>
-                <p>Victorian spagyric perfumery defense in Grasse 1888. 5 alembic stills with 4 upgrade tiers each, procedural spline tracks, Web Audio sound synthesis, and 20 watches of creeping malodors.</p>
+                <h2>에센시아</h2>
+                <p>1888년 그라스의 빅토리아풍 연금술 향수 공방 방어. 각각 4단계 업그레이드의 증류기 5종, 절차적 스플라인 길, Web Audio 사운드 합성, 스며드는 악취의 20개 당직.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-google"></use></svg><span class="model-name">Gemini 3.8 Flash</span><span class="model-effort">High</span></span>
                 </div>
             </a>
@@ -1588,10 +1588,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">✒️</div>
-                <h2>ERRATA: The Clockwork Scriptorium</h2>
-                <p>Prague 1889 clockwork scriptorium. Five desk instruments with four upgrades each, a random silver-nitrate capillary track, and 20 folio waves of living typographical errata.</p>
+                <h2>ERRATA: 시계태엽 필경실</h2>
+                <p>1889년 프라하의 시계태엽 필경실. 각각 업그레이드 네 개를 가진 책상 도구 다섯 개, 무작위 질산은 모세관 길, 살아 있는 오탈자의 20개 폴리오 웨이브.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-google"></use></svg><span class="model-name">Gemini 4 Argon</span><span class="model-effort">High</span></span>
                 </div>
             </a>
@@ -1601,11 +1601,11 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">📜</div>
-                <h2>MNEMOSYNE: The Marginalia War</h2>
-                <p>Sunken clockwork abbey. Five living marginalia with four upgrades each, a random calligraphic track, and 20 folio waves of the Unwriting.</p>
+                <h2>MNEMOSYNE: 여백 전쟁</h2>
+                <p>가라앉은 시계태엽 수도원. 각각 업그레이드 네 개를 가진 살아 있는 여백 장식 다섯 개, 무작위 서체 길, 지워짐의 20개 폴리오 웨이브.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
-                    <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-google"></use></svg><span class="model-name">Gemini 4 Carbon</span><span class="model-effort">Auto</span></span>
+                    <span class="launch-badge">출격</span>
+                    <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-google"></use></svg><span class="model-name">Gemini 4 Carbon</span><span class="model-effort">자동</span></span>
                 </div>
             </a>
             <a href="gemini-4-hydrogen-high-tower-def.html" class="game-card" data-provider="google" data-model="Gemini 4 Hydrogen" data-effort="High">
@@ -1614,10 +1614,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">💿</div>
-                <h2>Vinyl Defense</h2>
-                <p>Defend the master groove from digital decay. Five audiophile towers &mdash; needle, subwoofer, equalizer, synthesizer &amp; disco ball &mdash; each with four upgrades, across 20 waves of The Dust.</p>
+                <h2>바이닐 디펜스</h2>
+                <p>디지털 부식으로부터 마스터 홈을 지키세요. 바늘, 서브우퍼, 이퀄라이저, 신디사이저, 미러볼까지 오디오파일 타워 다섯 개가 각각 업그레이드 네 개로 먼지의 20웨이브를 맞습니다.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-google"></use></svg><span class="model-name">Gemini 4 Hydrogen</span><span class="model-effort">High</span></span>
                 </div>
             </a>
@@ -1627,10 +1627,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🏺</div>
-                <h2>KINTSUGI: The Seventh Kiln</h2>
-                <p>Porcelain &amp; molten-gold kiln defense. Five ceramicist instruments with four upgrades each, random ash-flue tracks, golden kintsugi scars that empower your workshop, and 24 firing watches.</p>
+                <h2>KINTSUGI: 일곱 번째 가마</h2>
+                <p>도자기와 녹은 금 가마 방어. 각각 업그레이드 네 개를 가진 도예가 도구 다섯 개, 무작위 재 연통 길, 공방에 힘을 주는 금빛 킨츠기 흉터, 24번의 불 때기 당직.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-google"></use></svg><span class="model-name">Gemini 4 Neon</span><span class="model-effort">xHigh</span></span>
                 </div>
             </a>
@@ -1640,10 +1640,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">◇</div>
-                <h2>Whimsical Defense</h2>
-                <p>Fantasy towers. Archer, Cannon, Ice, Lightning, Poison. Defend the realm.</p>
+                <h2>엉뚱한 디펜스</h2>
+                <p>판타지 타워. 궁수, 대포, 얼음, 번개, 독. 왕국을 지키세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-zai"></use></svg><span class="model-name">GLM-5</span></span>
                 </div>
             </a>
@@ -1653,10 +1653,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">📻</div>
-                <h2>The Last Broadcast</h2>
-                <p>Night-operator radio defense on a random signal-cable track. Five transmitter towers, four tunings each, and 24 watches of the Hollow Hours until dawn.</p>
+                <h2>마지막 방송</h2>
+                <p>무작위 신호 케이블 길 위의 야간 교환원 라디오 방어. 송신탑 다섯 개, 각 네 가지 조율, 새벽까지 공허한 시간의 24개 당직.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-zai"></use></svg><span class="model-name">GLM-5.3</span><span class="model-effort">Max</span></span>
                 </div>
             </a>
@@ -1666,10 +1666,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">◐</div>
-                <h2>Candy Circuit TD</h2>
-                <p>Sweet circuits. Candy towers, pastel paths. No dependencies. Pure vanilla defense.</p>
+                <h2>캔디 서킷 TD</h2>
+                <p>달콤한 회로. 사탕 타워, 파스텔 길. 의존성 없음. 순수 바닐라 방어.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-openai"></use></svg><span class="model-name">GPT-5.2 Pro</span></span>
                 </div>
             </a>
@@ -1679,10 +1679,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">✦</div>
-                <h2>Bubble Bastion Defense</h2>
-                <p>Hold the bastion. Bubble towers, sunny skies. Defend with strategy and style.</p>
+                <h2>버블 배스천 디펜스</h2>
+                <p>요새를 지키세요. 비누방울 타워, 맑은 하늘. 전략과 멋으로 지키세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-openai"></use></svg><span class="model-name">GPT-5.3 Codex</span></span>
                 </div>
             </a>
@@ -1692,10 +1692,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🌼</div>
-                <h2>Meadow Guard TD</h2>
-                <p>Cartoony meadow defense with random tracks, five tower families, and intermission upgrades between waves.</p>
+                <h2>메도우 가드 TD</h2>
+                <p>무작위 길, 타워 계열 다섯 개, 웨이브 사이 업그레이드가 있는 만화풍 초원 방어.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-openai"></use></svg><span class="model-name">GPT-5.4</span><span class="model-effort">xHigh</span></span>
                 </div>
             </a>
@@ -1705,10 +1705,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🌑</div>
-                <h2>Mourningbloom</h2>
-                <p>Gothic nursery defense for the last moonseed — random gardens, ward towers, and 24 funeral-wave processions.</p>
+                <h2>모닝블룸</h2>
+                <p>마지막 달씨앗을 위한 고딕 육아실 방어. 무작위 정원, 수호 타워, 장례 웨이브 행렬 24개.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-openai"></use></svg><span class="model-name">GPT-5.6 Sol</span><span class="model-effort">Pro</span></span>
                 </div>
             </a>
@@ -1718,10 +1718,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🌙</div>
-                <h2>Moonberry Meadow</h2>
-                <p>Storybook night-picnic defense with random trails, five woodland towers, four upgrades each, and 24 handcrafted waves.</p>
+                <h2>문베리 메도우</h2>
+                <p>무작위 오솔길, 숲속 타워 다섯 개, 각 네 개의 업그레이드, 손으로 만든 웨이브 24개가 있는 동화풍 밤 피크닉 방어.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-openai"></use></svg><span class="model-name">GPT-5.6 Sol</span><span class="model-effort">xHigh</span></span>
                 </div>
             </a>
@@ -1731,10 +1731,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🫙</div>
-                <h2>Jam Jar Jamboree</h2>
-                <p>Storybook picnic defense with a fresh random blanket path, five snack-stopping pals, four upgrades each, and 24 waves.</p>
+                <h2>잼 병 잼버리</h2>
+                <p>새로 깔리는 무작위 담요 길, 간식 먹다 멈추는 친구 다섯, 각 네 개의 업그레이드, 24웨이브가 있는 동화풍 피크닉 방어.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-openai"></use></svg><span class="model-name">GPT-5.6 Terra</span><span class="model-effort">Ultra</span></span>
                 </div>
             </a>
@@ -1744,10 +1744,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🐌</div>
-                <h2>The Rainkeeper</h2>
-                <p>The last ocean lives inside a glass snail. Keep the small weather with five curious instruments, four refits each, and 24 fronts of living drought on a random illustrated atlas.</p>
+                <h2>비지기</h2>
+                <p>마지막 바다는 유리 달팽이 속에 삽니다. 호기심 많은 도구 다섯 개, 각 네 번의 개조, 무작위 일러스트 아틀라스 위 살아 있는 가뭄의 24개 전선으로 작은 날씨를 지키세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-openai"></use></svg><span class="model-name">GPT-6 Astra</span><span class="model-effort">Ultra</span></span>
                 </div>
             </a>
@@ -1757,10 +1757,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">♫</div>
-                <h2>The Museum of Lost Sounds</h2>
-                <p>Guard Ada's last playable record along a fresh wax groove. Five strange sound instruments, four restorations each, and 20 memories to recover.</p>
+                <h2>잃어버린 소리 박물관</h2>
+                <p>새 왁스 홈을 따라 에이다의 마지막 재생 가능한 음반을 지키세요. 이상한 소리 도구 다섯 개, 각 네 번의 복원, 되찾을 기억 20개.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-openai"></use></svg><span class="model-name">GPT-6 Sol</span><span class="model-effort">Ultra</span></span>
                 </div>
             </a>
@@ -1770,10 +1770,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🦷</div>
-                <h2>Pearlwatch</h2>
-                <p>A night shift on a living moon. Five dental automata, 24 acid tides, and one root to save.</p>
+                <h2>펄워치</h2>
+                <p>살아 있는 달의 야간 근무. 치과 오토마타 다섯, 24번의 산성 조수, 지켜야 할 뿌리 하나.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-openai"></use></svg><span class="model-name">GPT-6.1 Sol</span><span class="model-effort">Max</span></span>
                 </div>
             </a>
@@ -1783,10 +1783,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">☼</div>
-                <h2>The Bureau of Borrowed Weather</h2>
-                <p>The city borrowed too many sunny days. Return 24 forecasts to the sky with five improvised weather instruments, each with four upgrades, on a newly drawn route.</p>
+                <h2>빌려 온 날씨 관리국</h2>
+                <p>도시가 맑은 날을 너무 많이 빌렸습니다. 새로 그린 경로에서 즉흥 날씨 도구 다섯 개, 각각 업그레이드 네 개로 예보 24개를 하늘에 돌려주세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-openai"></use></svg><span class="model-name">GPT-6.1 Terra</span><span class="model-effort">Max</span></span>
                 </div>
             </a>
@@ -1796,10 +1796,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🐙</div>
-                <h2>Hadal Post</h2>
-                <p>The harbor sank. The mail kept coming. Staff a freshly charted postal route with five deep-sea clerks and sort 24 tides of dead letters before the last address washes away.</p>
+                <h2>하달 우체국</h2>
+                <p>항구가 가라앉았지만 우편은 계속 왔습니다. 새로 측량한 우편 경로에 심해 우체부 다섯을 배치하고, 마지막 주소가 씻겨 사라지기 전에 반송 편지 24개의 조수를 분류하세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-openai"></use></svg><span class="model-name">GPT-6.2 Astra</span><span class="model-effort">Max</span></span>
                 </div>
             </a>
@@ -1809,10 +1809,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🌩️</div>
-                <h2>Afterweather</h2>
-                <p>The city locked away its storms. Place five kinds of repurposed weather instruments along a new drainage chart each run and hold back 20 fronts to give the city its rain again.</p>
+                <h2>애프터웨더</h2>
+                <p>도시가 폭풍을 가둬 버렸습니다. 매번 새 배수 도면을 따라 용도 변경된 날씨 도구 다섯 종류를 놓고, 20개의 전선을 막아 도시에 다시 비를 돌려주세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-openai"></use></svg><span class="model-name">GPT-6.2 Sol</span><span class="model-effort">Max</span></span>
                 </div>
             </a>
@@ -1822,10 +1822,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">▣</div>
-                <h2>Critter Towers</h2>
-                <p>Cute critters, friendly towers. Defend your garden with charm and strategy.</p>
+                <h2>크리터 타워</h2>
+                <p>귀여운 작은 동물, 다정한 타워. 매력과 전략으로 정원을 지키세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-xai"></use></svg><span class="model-name">Grok 4.2</span></span>
                 </div>
             </a>
@@ -1835,10 +1835,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🌼</div>
-                <h2>Cutey Defense</h2>
-                <p>Cute garden defense. Place daisies, cactus blasters, ice cream freezers, owls, and sparkle wizards.</p>
+                <h2>큐티 디펜스</h2>
+                <p>귀여운 정원 방어. 데이지, 선인장 블래스터, 아이스크림 냉동기, 올빼미, 반짝 마법사를 배치하세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-xai"></use></svg><span class="model-name">Grok 4.2</span><span class="model-effort">Heavy</span></span>
                 </div>
             </a>
@@ -1848,10 +1848,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">💭</div>
-                <h2>Dreamland Defense</h2>
-                <p>Protect the Realm of Dreams. Place dream towers along the glowing path and survive 20 waves.</p>
+                <h2>드림랜드 디펜스</h2>
+                <p>꿈의 영역을 지키세요. 빛나는 길을 따라 꿈 타워를 배치하고 20웨이브를 버티세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-xai"></use></svg><span class="model-name">Grok 4.3</span></span>
                 </div>
             </a>
@@ -1861,10 +1861,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">👁️</div>
-                <h2>Shadowpuff Siege</h2>
-                <p>Cute cartoony gloomy defense. Five shadowpuff towers defend the Hearthfire against 20 waves of creeping gloom.</p>
+                <h2>섀도퍼프 공성전</h2>
+                <p>귀엽고 만화 같은 음울한 방어. 섀도퍼프 타워 다섯이 20웨이브의 스며드는 음울로부터 난롯불을 지킵니다.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-xai"></use></svg><span class="model-name">Grok 4.5</span><span class="model-effort">Expert</span></span>
                 </div>
             </a>
@@ -1874,10 +1874,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🧸</div>
-                <h2>Nightmare Nursery</h2>
-                <p>Gothic nursery defense with dreamland towers &mdash; pillow blasters, lullaby bells, stuffed snipers, ink blooms, and shadow hugs &mdash; surviving 25 nightmare waves.</p>
+                <h2>악몽 육아실</h2>
+                <p>베개 블래스터, 자장가 종, 봉제 저격수, 잉크 꽃, 그림자 포옹으로 이루어진 꿈나라 타워의 고딕 육아실 방어. 악몽 25웨이브를 버티세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-xai"></use></svg><span class="model-name">Grok 4.5</span><span class="model-effort">Heavy</span></span>
                 </div>
             </a>
@@ -1887,10 +1887,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🧵</div>
-                <h2>Stitchlight Defense</h2>
-                <p>A living quilt in the pastel sky. Five sewing-kit towers, random seam-paths, and 24 waves of Unravelers between cozy upgrade intermissions.</p>
+                <h2>스티치라이트 디펜스</h2>
+                <p>파스텔 하늘의 살아 있는 퀼트. 바느질 도구 타워 다섯, 무작위 솔기 길, 아늑한 업그레이드 휴식 사이사이 풀어내는 자 24웨이브.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-xai"></use></svg><span class="model-name">Grok 4.5</span><span class="model-effort">High</span></span>
                 </div>
             </a>
@@ -1900,10 +1900,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">⚗️</div>
-                <h2>Stormglass</h2>
-                <p>Defend the last sealed storm glass. Five meteorological instruments, four retunes each, a random density-current, and 24 watches of Unweather.</p>
+                <h2>스톰글래스</h2>
+                <p>마지막 봉인된 폭풍 유리를 지키세요. 기상 도구 다섯 개, 각각 네 번의 재조율, 무작위 밀도류, 비날씨의 24개 당직.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-xai"></use></svg><span class="model-name">Grok 4.6</span><span class="model-effort">xHigh</span></span>
                 </div>
             </a>
@@ -1913,10 +1913,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🎨</div>
-                <h2>Iris Well</h2>
-                <p>Night shift for the Bureau of Reasonable Tones. Five glass instruments, four tunings each, defend the Iris Well along a pigment main that dreams a new route every night — 24 dockets of clerks, moths, whiteout, and a Commissioner who signs colors out of the world.</p>
+                <h2>아이리스 우물</h2>
+                <p>합리적 색조 관리국의 야간 근무. 유리 도구 다섯 개, 각 네 가지 조율로, 밤마다 새 경로를 꿈꾸는 안료 본관을 따라 아이리스 우물을 지키세요. 서기들, 나방, 백색 소실, 세상에서 색을 지워 서명하는 위원장이 나오는 24건의 안건이 있습니다.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-xai"></use></svg><span class="model-name">Grok 4.7</span><span class="model-effort">xHigh</span></span>
                 </div>
             </a>
@@ -1926,10 +1926,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🔔</div>
-                <h2>The Evening Peal</h2>
-                <p>Ringers hang bells in a valley the Stillness is creeping into. Five bells with four tunings each, harmony between neighbours, a random track every time, twenty nights, and a bell with no tongue at the end.</p>
+                <h2>저녁 종소리</h2>
+                <p>정적이 스며드는 골짜기에 종지기들이 종을 겁니다. 각각 네 가지 조율을 가진 종 다섯 개, 이웃 간의 화음, 매번 다른 길, 스무 번의 밤, 그리고 마지막의 혀 없는 종.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Haiku 5.5</span><span class="model-effort">Max</span></span>
                 </div>
             </a>
@@ -1939,10 +1939,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🏮</div>
-                <h2>The Last Lamp</h2>
-                <p>A warding of the Hollow. Five lanterns &mdash; quill, chime, inkflare, moth-light &amp; sundial &mdash; each deepened four times, holding one lamp through 25 tides on a garden laid out anew every vigil.</p>
+                <h2>마지막 등불</h2>
+                <p>공허의 수호. 깃펜, 차임, 잉크불꽃, 나방빛, 해시계의 등불 다섯 개를 각각 네 번 깊게 하고, 매번 새로 펼쳐지는 정원에서 25번의 조수 동안 등불 하나를 지키세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-thinkingmachines"></use></svg><span class="model-name">Inkling 2 Mini</span><span class="model-effort">Max</span></span>
                 </div>
             </a>
@@ -1952,10 +1952,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🎵</div>
-                <h2>Harmony Hollow</h2>
-                <p>Animal musicians defend the Songbird's nest from the creeping Hush. Five bandmate towers, four upgrades each, random winding tracks, 20 waves — every shot plays a real note.</p>
+                <h2>하모니 할로우</h2>
+                <p>동물 음악가들이 스며드는 정적으로부터 노래새의 둥지를 지킵니다. 밴드 동료 타워 다섯, 각 네 개의 업그레이드, 무작위로 구불구불한 길, 20웨이브. 모든 사격이 진짜 음을 연주합니다.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-moonshot"></use></svg><span class="model-name">Kimi K3</span><span class="model-effort">Max</span></span>
                 </div>
             </a>
@@ -1965,10 +1965,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">✦</div>
-                <h2>The Ministry of Maybe</h2>
-                <p>Defend the last unwritten possibility. Build curious instruments along a procedural atlas and keep the door unfinished through a night shift at the Ministry.</p>
+                <h2>어쩌면의 관청</h2>
+                <p>마지막 쓰이지 않은 가능성을 지키세요. 절차적 아틀라스를 따라 호기심 많은 도구를 짓고, 관청의 야간 근무 동안 문이 미완성으로 남게 하세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-moonshot"></use></svg><span class="model-name">Kimi K3.1 Pro</span><span class="model-effort">Max</span></span>
                 </div>
             </a>
@@ -1978,10 +1978,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🧭</div>
-                <h2>The Atlas That Drew Itself</h2>
-                <p>Cartomancer's defense on living parchment. Five drafting-tool towers &mdash; quill, sextant, wind rose, compass &amp; Paperweight Mt. &mdash; hold the map against 20 waves of ink-born Unwritten.</p>
+                <h2>스스로 그려진 아틀라스</h2>
+                <p>살아 있는 양피지 위의 지도점술가 방어. 깃펜, 육분의, 바람장미, 나침반, 문진 산의 제도 도구 타워 다섯이 잉크에서 태어난 쓰이지 않은 자 20웨이브로부터 지도를 지킵니다.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-meta"></use></svg><span class="model-name">Muse Spark 1.1</span><span class="model-effort">Thinking</span></span>
                 </div>
             </a>
@@ -1991,10 +1991,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">◉</div>
-                <h2>Bubble Reef TD</h2>
-                <p>Underwater defense. Coral towers, seafoam waves, pearl economy. Defend the reef.</p>
+                <h2>버블 리프 TD</h2>
+                <p>수중 방어. 산호 타워, 바다 거품 웨이브, 진주 경제. 암초를 지키세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Opus 4.6</span></span>
                 </div>
             </a>
@@ -2004,10 +2004,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">◎</div>
-                <h2>Excel TD</h2>
-                <p>Spreadsheet tower defense. Place towers in cells. Defend the budget. =SUM(enemies).</p>
+                <h2>엑셀 TD</h2>
+                <p>스프레드시트 타워 디펜스. 셀에 타워를 놓으세요. 예산을 지키세요. =SUM(적).</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Opus 4.6</span></span>
                 </div>
             </a>
@@ -2017,10 +2017,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🌙</div>
-                <h2>3 AM — Sleep Defense</h2>
-                <p>Dreamy midnight defense. Hold back the insomnia until dawn with soothing sleep towers.</p>
+                <h2>새벽 3시 — 수면 방어</h2>
+                <p>꿈결 같은 한밤의 방어. 편안한 수면 타워로 새벽까지 불면을 막으세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Opus 4.7</span></span>
                 </div>
             </a>
@@ -2030,10 +2030,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">💧</div>
-                <h2>Tidepool Tactics</h2>
-                <p>Defend the roe in one magnified drop of seawater. A live tide clock flips enemy speed &amp; tower bonuses across 24 waves &mdash; five microbe heroes, four upgrades each.</p>
+                <h2>물웅덩이 전술</h2>
+                <p>확대된 바닷물 한 방울 속에서 알을 지키세요. 실시간 조수 시계가 24웨이브 동안 적 속도와 타워 보너스를 뒤집습니다. 미생물 영웅 다섯, 각 네 개의 업그레이드.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Opus 4.8</span><span class="model-effort">Ultra</span></span>
                 </div>
             </a>
@@ -2043,10 +2043,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🪔</div>
-                <h2>Lampblack</h2>
-                <p>Grimy deep-pit defense where light is the weapon. Every machine throws a lumen field &mdash; anything standing outside one is shrouded, faster and half-immune. Five machines, four upgrades each, a random rail line and 25 named shifts.</p>
+                <h2>램프블랙</h2>
+                <p>빛이 무기인 더러운 깊은 구덩이 방어. 모든 기계가 루멘 장을 던지며, 그 밖에 서 있는 것은 가려지고 더 빨라지며 절반쯤 면역입니다. 기계 다섯, 각 네 개의 업그레이드, 무작위 레일 선, 이름 붙은 25번의 교대.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Opus 5</span><span class="model-effort">Ultra</span></span>
                 </div>
             </a>
@@ -2056,10 +2056,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🕯️</div>
-                <h2>Umberfold</h2>
-                <p>Hold a paper shadow-play screen until dawn in a town the sun left forty days ago. Loose shadows (hats, cats, a riderless penny-farthing, a wardrobe full of moths) crawl toward the last lamp. Five jointed puppets, four upgrades each, a new road cut every night and 24 scenes.</p>
+                <h2>엄버폴드</h2>
+                <p>태양이 사십 일 전에 떠난 마을에서 새벽까지 종이 그림자극 막을 지키세요. 느슨한 그림자들(모자, 고양이, 주인 없는 페니파싱 자전거, 나방 가득한 옷장)이 마지막 등불을 향해 기어옵니다. 관절 인형 다섯, 각 네 개의 업그레이드, 밤마다 새로 뚫리는 길, 24개의 장면.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Opus 5.5</span><span class="model-effort">Max</span></span>
                 </div>
             </a>
@@ -2069,10 +2069,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">&#129525;</div>
-                <h2>Terra Incognita</h2>
-                <p>The map does not describe the world &mdash; the world obeys the map. Five Guild instruments, four inscriptions each, and 24 expeditions of the Unmapped.</p>
+                <h2>테라 인코그니타</h2>
+                <p>지도는 세상을 묘사하지 않고, 세상이 지도에 따릅니다. 길드 도구 다섯, 각 네 개의 명문, 미지도 지역의 24번의 원정.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-other"></use></svg><span class="model-name">ox-alpha</span><span class="model-effort">Max</span></span>
                 </div>
             </a>
@@ -2082,10 +2082,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🍄</div>
-                <h2>Glowgrot</h2>
-                <p>A sporekeeper's vigil beneath the oldest forest. Five living towers guard the Heartspore through 24 waves of the Dusk Tide.</p>
+                <h2>글로우그로트</h2>
+                <p>가장 오래된 숲 아래 포자지기의 철야. 살아 있는 타워 다섯이 황혼 조수의 24웨이브 동안 하트포어를 지킵니다.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-qwen"></use></svg><span class="model-name">Qwen 3.8 Max</span></span>
                 </div>
             </a>
@@ -2095,10 +2095,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🌙</div>
-                <h2>Dream Defenders</h2>
-                <p>Slumber Siege — five dream guardians (stars, moon orbs, snuggle bears, nimbus chains, rainbow beams) hold the bed against 25 waves of nightmares.</p>
+                <h2>드림 디펜더스</h2>
+                <p>슬럼버 공성전: 꿈의 수호자 다섯(별, 달 구슬, 포근 곰, 구름 사슬, 무지개 광선)이 악몽 25웨이브로부터 침대를 지킵니다.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-qwen"></use></svg><span class="model-name">Qwen 3.8 Max Preview</span></span>
                 </div>
             </a>
@@ -2108,10 +2108,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">◈</div>
-                <h2>Kingdom's Last Stand</h2>
-                <p>Defend the realm. Upgrade towers, hold the castle. One last stand against the horde.</p>
+                <h2>왕국의 마지막 저항</h2>
+                <p>왕국을 지키세요. 타워를 업그레이드하고 성을 사수하세요. 무리에 맞선 마지막 저항.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Sonnet 4.6</span></span>
                 </div>
             </a>
@@ -2121,10 +2121,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🪼</div>
-                <h2>Abyssal Bloom</h2>
-                <p>Bioluminescent deep-sea defense. Five glowing reef towers guard the Heart through 20 waves of abyssal creatures.</p>
+                <h2>심연의 꽃</h2>
+                <p>생물발광 심해 방어. 빛나는 산호초 타워 다섯이 20웨이브의 심연 생물로부터 심장을 지킵니다.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Sonnet 5</span></span>
                 </div>
             </a>
@@ -2135,9 +2135,9 @@
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon" style="font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700">&amp;</div>
                 <h2>STET</h2>
-                <p>The last print shop of a city that wrote everything down. Set five kinds of type, retune each four times on the Bench between chapters, and hold 27 letters, A to &amp;, against the white that erases every name nobody printed.</p>
+                <p>모든 것을 기록한 도시의 마지막 인쇄소. 활자 다섯 종류를 짜고, 장 사이 작업대에서 각각 네 번 재조율하며, 인쇄되지 않은 모든 이름을 지우는 흰색에 맞서 A부터 &amp;까지 27개의 글자를 지키세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Sonnet 5.5</span><span class="model-effort">Max</span></span>
                 </div>
             </a>
@@ -2147,10 +2147,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">▣</div>
-                <h2>The Margin Holds</h2>
-                <p>A living survey sheet turns defense into cartography. Place five field instruments, fit four upgrades to each, and hold 24 entries against the Unpinned.</p>
+                <h2>여백은 지켜진다</h2>
+                <p>살아 있는 측량 시트가 방어를 지도 제작으로 바꿉니다. 현장 도구 다섯을 배치하고 각각 네 가지 업그레이드를 달아 핀 꽂히지 않은 것에 맞서 24개 항목을 지키세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-other"></use></svg><span class="model-name">Space Bunny Alpha</span><span class="model-effort">Max</span></span>
                 </div>
             </a>
@@ -2160,10 +2160,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">✦</div>
-                <h2>Wick &amp; Wing</h2>
-                <p>The Glasshouse of Vesper Hollow keeps one lamp and a shelf of five lights. Deepen each four times and hold the roof through 24 tides of moths &mdash; on a hexagonal floor laid differently every night.</p>
+                <h2>심지와 날개</h2>
+                <p>베스퍼 할로우의 온실에는 등불 하나와 다섯 개의 빛이 놓인 선반이 있습니다. 각각 네 번 깊게 하고 매일 밤 다르게 놓이는 육각형 바닥 위에서 나방의 24번 조수 동안 지붕을 지키세요.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-subquadratic"></use></svg><span class="model-name">SubQ Savant 1.4</span><span class="model-effort">Max</span></span>
                 </div>
             </a>
@@ -2173,10 +2173,10 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">🥣</div>
-                <h2>Brothbound</h2>
-                <p>A soup kitchen at the end of the universe. Five improbable kitchen instruments, four recipes each, and 24 courses of encroaching cold on a random celestial broth-current.</p>
+                <h2>브로스바운드</h2>
+                <p>우주 끝의 급식소. 엉뚱한 주방 도구 다섯, 각 네 가지 레시피, 무작위 천체 국물 흐름 위에서 스며드는 추위의 24개 코스.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
+                    <span class="launch-badge">출격</span>
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-other"></use></svg><span class="model-name">Union Alpha</span><span class="model-effort">Max</span></span>
                 </div>
             </a>
@@ -2186,18 +2186,18 @@
                 <span class="game-card-corner bl"></span>
                 <span class="game-card-corner br"></span>
                 <div class="game-card-icon">✺</div>
-                <h2>Spin Cycle Skies</h2>
-                <p>Dream laundromat defense. Random stitched tracks, five tower kits, and 24 whimsical wash-cycle waves.</p>
+                <h2>스핀 사이클 스카이즈</h2>
+                <p>꿈속 빨래방 방어. 무작위 바느질 길, 타워 키트 다섯, 엉뚱한 세탁 코스 웨이브 24개.</p>
                 <div class="card-footer">
-                    <span class="launch-badge">Launch</span>
-                    <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-other"></use></svg><span class="model-name">Unknown</span></span>
+                    <span class="launch-badge">출격</span>
+                    <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-other"></use></svg><span class="model-name">알 수 없음</span></span>
                 </div>
             </a>
-            <div class="no-results" style="display:none">No missions match that filter.</div>
+            <div class="no-results" style="display:none">필터에 맞는 임무가 없습니다.</div>
         </nav>
 
         <footer class="footer">
-            Part of <a href="../" style="color:rgba(0,245,255,0.5);text-decoration:none;">Fun with AI</a> // SECTOR 7
+            소속: <a href="../" style="color:rgba(0,245,255,0.5);text-decoration:none;">AI와 함께 놀기</a> // 섹터 7
         </footer>
     </main>
 

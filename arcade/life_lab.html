@@ -334,7 +334,7 @@
         <input id="ruleText" type="text" value="B3/S23" spellcheck="false" />
       </label>
 
-      <div class="hint">허용 형식: <code>B3/S23</code>, <code>B3,6/S2,3</code>, or <code>23/3</code> (S/B).</div>
+      <div class="hint">허용 형식: <code>B3/S23</code>, <code>B3,6/S2,3</code>, 또는 <code>23/3</code> (S/B).</div>
 
       <div class="grid2" style="margin-top:10px;">
         <label class="field">
@@ -544,7 +544,7 @@
 
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-  // "Life-like" presets (B/S).
+  // "라이프형" presets (B/S).
   // Note: these are best-known with Moore radius=1, but you're free to do weird science.
   const PRESETS = [
     { name: 'Conway (Life) — B3/S23', b: [3], s: [2,3] },
@@ -627,8 +627,8 @@
   let bgGradient = null;
 
   function setStatus() {
-    ui.statusText.textContent = state.running ? '실행 중' : 'Paused';
-    ui.btnRun.textContent = state.running ? '일시정지' : 'Run';
+    ui.statusText.textContent = state.running ? '실행 중' : '일시정지됨';
+    ui.btnRun.textContent = state.running ? '일시정지' : '실행';
     ui.statusDot.classList.toggle('paused', !state.running);
   }
 
@@ -799,7 +799,7 @@
     ui.preset.innerHTML = '';
     const custom = document.createElement('option');
     custom.value = 'custom';
-    custom.textContent = 'Custom';
+    custom.textContent = '사용자 지정';
     ui.preset.appendChild(custom);
 
     PRESETS.forEach((p, i) => {
@@ -1350,7 +1350,7 @@
       acc += dt;
 
       let steps = 0;
-      const maxSteps = 64; // avoid "spiral of death" if tab is backgrounded
+      const maxSteps = 64; // avoid "죽음의 나선" if tab is backgrounded
       while (acc >= msPerStep && steps < maxSteps) {
         step();
         acc -= msPerStep;

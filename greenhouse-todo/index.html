@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Greenhouse To-Do</title>
+    <title>온실 할 일 목록</title>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
     <link rel="preload" as="fetch" crossorigin href="assets/environment/forest_slope_512.hdr">
@@ -68,19 +68,19 @@
     <!-- Start / Instruction Screen -->
     <div id="blocker">
         <div id="instructions">
-            <h1>Greenhouse To-Do</h1>
+            <h1>온실 할 일 목록</h1>
             <p class="desktop-instructions">
-                Click to enter the greenhouse.<br/>
-                WASD to move, Mouse to look around.<br/>
-                Aim at a plant and click to manage the to-do.<br/>
-                Press F to toggle FPS, ESC for the menu.
+                클릭하여 온실에 들어가세요.<br/>
+                WASD로 이동, 마우스로 둘러보기.<br/>
+                식물을 조준하고 클릭하여 할 일을 관리하세요.<br/>
+                F로 FPS 켜기/끄기, ESC로 메뉴.
             </p>
             <p class="mobile-instructions">
-                Tap to enter the greenhouse.<br/>
-                Use the joystick to move.<br/>
-                Drag anywhere else to look around.<br/>
-                Tap a plant to manage the to-do.<br/>
-                Use the menu button (top-right) for options.
+                탭하여 온실에 들어가세요.<br/>
+                조이스틱으로 이동하세요.<br/>
+                다른 곳을 드래그하여 둘러보세요.<br/>
+                식물을 탭하여 할 일을 관리하세요.<br/>
+                옵션은 오른쪽 위 메뉴 버튼을 사용하세요.
             </p>
         </div>
     </div>
@@ -88,42 +88,42 @@
     <!-- Pause overlay (shown when ESC is pressed in walking mode) -->
     <div id="ui-container" style="display: none;">
         <div class="pause-card">
-            <h1>Paused</h1>
+            <h1>일시정지됨</h1>
             <p class="pause-weather" id="pause-weather" style="display: none;"></p>
             <ul class="key-hints desktop-pause">
-                <li><kbd>WASD</kbd><span>Move</span></li>
-                <li><kbd>Mouse</kbd><span>Look around</span></li>
-                <li><kbd>Click</kbd><span>Interact with plant</span></li>
-                <li><kbd>F</kbd><span>Toggle FPS overlay</span></li>
-                <li><kbd>M</kbd><span>Sound on / off</span></li>
-                <li><kbd>ESC</kbd><span>Pause / Resume</span></li>
+                <li><kbd>WASD</kbd><span>이동</span></li>
+                <li><kbd>마우스</kbd><span>둘러보기</span></li>
+                <li><kbd>클릭</kbd><span>식물과 상호작용</span></li>
+                <li><kbd>F</kbd><span>FPS 표시 켜기/끄기</span></li>
+                <li><kbd>M</kbd><span>소리 켜기/끄기</span></li>
+                <li><kbd>ESC</kbd><span>일시정지/재개</span></li>
             </ul>
             <ul class="key-hints mobile-pause">
-                <li><span>Joystick</span><span>Move</span></li>
-                <li><span>Drag</span><span>Look around</span></li>
-                <li><span>Tap a plant</span><span>Interact</span></li>
-                <li><span>Menu button</span><span>Pause / Resume</span></li>
+                <li><span>조이스틱</span><span>이동</span></li>
+                <li><span>드래그</span><span>둘러보기</span></li>
+                <li><span>식물 탭</span><span>상호작용</span></li>
+                <li><span>메뉴 버튼</span><span>일시정지/재개</span></li>
             </ul>
             <!-- Sound settings. Clicks in here must not resume the game — the
                  whole overlay is otherwise click-to-resume (see app.js). -->
             <div class="pause-audio" id="pause-audio">
                 <div class="audio-row audio-row--toggle">
-                    <span class="audio-label">Sound</span>
-                    <button type="button" id="audio-toggle" class="audio-toggle" aria-pressed="true">On</button>
+                    <span class="audio-label">소리</span>
+                    <button type="button" id="audio-toggle" class="audio-toggle" aria-pressed="true">켜짐</button>
                 </div>
                 <label class="audio-row">
-                    <span class="audio-label">Soundtrack</span>
+                    <span class="audio-label">사운드트랙</span>
                     <input type="range" id="audio-music-vol" min="0" max="100" step="1" value="45"
-                           aria-label="Soundtrack volume">
+                           aria-label="사운드트랙 볼륨">
                 </label>
                 <label class="audio-row">
-                    <span class="audio-label">Ambience</span>
+                    <span class="audio-label">환경음</span>
                     <input type="range" id="audio-ambience-vol" min="0" max="100" step="1" value="70"
-                           aria-label="Ambience volume">
+                           aria-label="환경음 볼륨">
                 </label>
             </div>
-            <p class="resume-hint desktop-pause">Press <kbd>ESC</kbd> or click to resume</p>
-            <p class="resume-hint mobile-pause">Tap anywhere to resume</p>
+            <p class="resume-hint desktop-pause">누르거나 <kbd>ESC</kbd> 클릭하여 재개</p>
+            <p class="resume-hint mobile-pause">아무 곳이나 탭하여 재개</p>
         </div>
     </div>
 
@@ -132,63 +132,63 @@
         <div class="gh-panel" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
             <div class="gh-panel-inner">
                 <header class="gh-head">
-                    <p class="gh-eyebrow">Empty pot</p>
-                    <h2 id="add-modal-title">Plant a seed</h2>
-                    <p class="gh-sub">It grows while you tend it, and wilts while you don&rsquo;t.</p>
+                    <p class="gh-eyebrow">빈 화분</p>
+                    <h2 id="add-modal-title">씨앗 심기</h2>
+                    <p class="gh-sub">돌보는 동안은 자라고, 돌보지 않으면 시듭니다.</p>
                 </header>
 
                 <form id="add-todo-form" novalidate>
                     <div class="gh-field">
                         <div class="gh-label-row">
-                            <label for="todo-title">What needs doing?</label>
+                            <label for="todo-title">무엇을 해야 하나요?</label>
                             <span class="gh-count" id="title-count" aria-hidden="true"></span>
                         </div>
                         <input type="text" id="todo-title" maxlength="70" autocomplete="off"
                                spellcheck="false" aria-describedby="title-error"
-                               placeholder="Repot the seedlings">
+                               placeholder="모종 옮겨심기">
                         <p class="gh-error" id="title-error" role="alert"></p>
                     </div>
 
                     <div class="gh-field">
                         <div class="gh-label-row">
-                            <label for="todo-desc">Notes <span class="gh-optional">optional</span></label>
+                            <label for="todo-desc">메모 <span class="gh-optional">선택 사항</span></label>
                             <span class="gh-count" id="desc-count" aria-hidden="true"></span>
                         </div>
                         <textarea id="todo-desc" rows="2" maxlength="280"
                                   placeholder="Anything you&rsquo;ll want to remember later"></textarea>
-                        <p class="gh-hint">&#8984;&#8629; to plant from here</p>
+                        <p class="gh-hint">⌘↵ 여기서 바로 심기</p>
                     </div>
 
                     <fieldset class="gh-field gh-choices" id="urgency-choices">
-                        <legend id="urgency-legend">How fast does it wilt?</legend>
+                        <legend id="urgency-legend">얼마나 빨리 시드나요?</legend>
                         <div class="gh-choice-row" role="radiogroup" aria-labelledby="urgency-legend">
                             <label class="gh-choice">
                                 <input type="radio" name="urgency" value="1">
                                 <span class="gh-choice-body">
-                                    <span class="gh-choice-name">Patient</span>
-                                    <span class="gh-choice-note">Halves every 4 days</span>
+                                    <span class="gh-choice-name">느긋함</span>
+                                    <span class="gh-choice-note">4일마다 절반</span>
                                 </span>
                             </label>
                             <label class="gh-choice">
                                 <input type="radio" name="urgency" value="2" checked>
                                 <span class="gh-choice-body">
-                                    <span class="gh-choice-name">Steady</span>
-                                    <span class="gh-choice-note">Halves every 2 days</span>
+                                    <span class="gh-choice-name">보통</span>
+                                    <span class="gh-choice-note">2일마다 절반</span>
                                 </span>
                             </label>
                             <label class="gh-choice gh-choice--hot">
                                 <input type="radio" name="urgency" value="3">
                                 <span class="gh-choice-body">
-                                    <span class="gh-choice-name">Thirsty</span>
-                                    <span class="gh-choice-note">Halves every day</span>
+                                    <span class="gh-choice-name">목마름</span>
+                                    <span class="gh-choice-note">매일 절반</span>
                                 </span>
                             </label>
                         </div>
                     </fieldset>
 
                     <div class="gh-actions">
-                        <button type="button" class="gh-btn gh-btn--ghost" id="close-add-modal">Cancel</button>
-                        <button type="submit" class="gh-btn gh-btn--primary" id="btn-plant">Plant seed</button>
+                        <button type="button" class="gh-btn gh-btn--ghost" id="close-add-modal">취소</button>
+                        <button type="submit" class="gh-btn gh-btn--primary" id="btn-plant">씨앗 심기</button>
                     </div>
                 </form>
             </div>
@@ -200,16 +200,16 @@
         <div class="gh-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
             <div class="gh-panel-inner">
                 <header class="gh-head">
-                    <p class="gh-eyebrow"><span id="modal-urgency">Steady</span> &middot; <span id="modal-tended">just planted</span></p>
-                    <h2 id="modal-title">To-Do Title</h2>
-                    <p class="gh-sub" id="modal-desc">Description goes here.</p>
+                    <p class="gh-eyebrow"><span id="modal-urgency">보통</span> &middot; <span id="modal-tended">방금 심음</span></p>
+                    <h2 id="modal-title">할 일 제목</h2>
+                    <p class="gh-sub" id="modal-desc">설명이 여기에 들어갑니다.</p>
                 </header>
 
                 <section class="gh-vitals" aria-labelledby="vitals-label">
                     <div class="gh-label-row">
-                        <span id="vitals-label" class="gh-vital-name">Condition</span>
+                        <span id="vitals-label" class="gh-vital-name">상태</span>
                         <span class="gh-vital-read">
-                            <strong id="modal-health-label">Thriving</strong>
+                            <strong id="modal-health-label">무럭무럭</strong>
                             <span id="modal-health">100%</span>
                         </span>
                     </div>
@@ -218,59 +218,59 @@
                         <div class="gh-meter-fill" id="modal-meter-fill"></div>
                         <div class="gh-meter-ghost" id="modal-meter-ghost"></div>
                     </div>
-                    <p class="gh-hint" id="modal-decay">Loses half its health every 2 days.</p>
+                    <p class="gh-hint" id="modal-decay">2일마다 건강이 절반씩 줄어듭니다.</p>
                 </section>
 
                 <section class="gh-field gh-choices">
-                    <p class="gh-legend" id="status-legend">Where is it?</p>
+                    <p class="gh-legend" id="status-legend">진행 상황은?</p>
                     <div class="gh-chip-row" role="radiogroup" aria-labelledby="status-legend" id="status-chips">
-                        <button type="button" class="gh-chip" data-status="Not Started">Not started</button>
-                        <button type="button" class="gh-chip" data-status="Procrastinating">Putting it off</button>
-                        <button type="button" class="gh-chip" data-status="In Progress">In progress</button>
-                        <button type="button" class="gh-chip" data-status="Almost Done">Almost done</button>
+                        <button type="button" class="gh-chip" data-status="Not Started">시작 전</button>
+                        <button type="button" class="gh-chip" data-status="Procrastinating">미루는 중</button>
+                        <button type="button" class="gh-chip" data-status="In Progress">진행 중</button>
+                        <button type="button" class="gh-chip" data-status="Almost Done">거의 끝남</button>
                     </div>
                 </section>
 
                 <section class="gh-field gh-choices gh-water">
-                    <p class="gh-legend" id="effort-legend">Water it</p>
+                    <p class="gh-legend" id="effort-legend">물 주기</p>
                     <div class="gh-choice-row gh-choice-row--four" role="radiogroup" aria-labelledby="effort-legend">
                         <label class="gh-choice">
                             <input type="radio" name="effort" value="0" checked>
                             <span class="gh-choice-body">
-                                <span class="gh-choice-name">Glanced</span>
+                                <span class="gh-choice-name">슬쩍</span>
                                 <span class="gh-choice-note">+0</span>
                             </span>
                         </label>
                         <label class="gh-choice">
                             <input type="radio" name="effort" value="30">
                             <span class="gh-choice-body">
-                                <span class="gh-choice-name">A little</span>
+                                <span class="gh-choice-name">조금</span>
                                 <span class="gh-choice-note">+30</span>
                             </span>
                         </label>
                         <label class="gh-choice">
                             <input type="radio" name="effort" value="60">
                             <span class="gh-choice-body">
-                                <span class="gh-choice-name">Good bit</span>
+                                <span class="gh-choice-name">꽤 많이</span>
                                 <span class="gh-choice-note">+60</span>
                             </span>
                         </label>
                         <label class="gh-choice">
                             <input type="radio" name="effort" value="100">
                             <span class="gh-choice-body">
-                                <span class="gh-choice-name">All of it</span>
+                                <span class="gh-choice-name">전부</span>
                                 <span class="gh-choice-note">+100</span>
                             </span>
                         </label>
                     </div>
                     <button type="button" class="gh-btn gh-btn--primary gh-btn--wide" id="btn-checkin">
-                        Tend it <span class="gh-btn-note" id="checkin-preview"></span>
+                        돌보기 <span class="gh-btn-note" id="checkin-preview"></span>
                     </button>
                 </section>
 
                 <div class="gh-actions gh-actions--split">
-                    <button type="button" class="gh-btn gh-btn--ghost" id="close-modal">Leave it</button>
-                    <button type="button" class="gh-btn gh-btn--bloom" id="btn-complete">Let it flower</button>
+                    <button type="button" class="gh-btn gh-btn--ghost" id="close-modal">두기</button>
+                    <button type="button" class="gh-btn gh-btn--bloom" id="btn-complete">꽃 피우기</button>
                 </div>
             </div>
         </div>
@@ -283,7 +283,7 @@
     <div id="mobile-controls">
         <div id="look-zone"></div>
         <div id="joystick"><div id="stick"></div></div>
-        <button id="mobile-menu-btn" aria-label="Menu">&#9776;</button>
+        <button id="mobile-menu-btn" aria-label="메뉴">&#9776;</button>
     </div>
 
     <script type="module" src="app.js"></script>

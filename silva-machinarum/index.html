@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" class="no-gl">
+<html lang="ko" class="no-gl">
 <head>
 <meta charset="UTF-8">
 <script>document.documentElement.classList.remove('no-gl');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Silva Machinarum</title>
+<title>실바 마키나룸</title>
 <meta name="description" content="One short-story brief, written by one model after another: a woman who cannot die, a generation ship, and a world that looks less like home the closer it comes.">
 <meta name="theme-color" content="#05060b">
 <link rel="canonical" href="https://ealdent.github.io/the-grove/silva-machinarum/">
@@ -702,38 +702,38 @@
   </defs>
 </svg>
 
-<a class="corner back" href="../">&larr; The Grove</a>
-<button class="corner motion" id="motionToggle" type="button" aria-pressed="false" aria-label="Pause the scene" title="Pause the scene">
+<a class="corner back" href="../">← 더 그로브</a>
+<button class="corner motion" id="motionToggle" type="button" aria-pressed="false" aria-label="장면 일시 정지" title="장면 일시 정지">
   <svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M5 2.5l8.5 5.5L5 13.5z"/></svg>
 </button>
 
 <header class="stage" id="stage">
   <div class="stage-pin" id="stagePin">
-    <p class="kicker rubric stage-ui"><span class="k-wide">Short fiction &middot; </span>one brief &middot; every model</p>
+    <p class="kicker rubric stage-ui"><span class="k-wide">단편소설 · </span>하나의 주문 · 모든 모델</p>
     <div class="roundel" id="roundel" aria-hidden="true"></div>
-    <h1 class="title" id="title" aria-label="Silva Machinarum"><span class="t-silva" id="tSilva" aria-hidden="true">Silva</span><span class="t-mach" id="tMach" aria-hidden="true">Machinarum</span></h1>
-    <p class="gloss stage-ui"><i>silva</i>, -ae, f. <span class="sense">I</span>a wood. <span class="sense">II</span>in letters, a miscellany, each piece set down in a single heat. <i>machinarum</i>: of the machines.</p>
-    <p class="lede stage-ui">A ship centuries from landfall. One woman aboard who will live to see it, and has told no one. A world ahead that looks less like home the closer it comes.</p>
-    <a class="cue" href="#leaves">Into the wood</a>
+    <h1 class="title" id="title" aria-label="실바 마키나룸"><span class="t-silva" id="tSilva" aria-hidden="true">실바</span><span class="t-mach" id="tMach" aria-hidden="true">마키나룸</span></h1>
+    <p class="gloss stage-ui"><i>실바</i>, 라틴어 여성명사. <span class="sense">I</span>숲. <span class="sense">II</span>편지로 엮은 잡록으로, 각 편을 한 번에 써 내려갔습니다. <i>마키나룸</i>: 기계들의.</p>
+    <p class="lede stage-ui">상륙까지 수 세기가 남은 배. 그것을 직접 볼 때까지 살아 있을 여자가 한 명 타고 있고, 그녀는 아무에게도 말하지 않았습니다. 앞의 세계는 가까워질수록 집을 닮지 않습니다.</p>
+    <a class="cue" href="#leaves">숲으로</a>
   </div>
 </header>
 
 <main class="leaves" id="leaves" tabindex="-1">
   <div class="leaves-head">
-    <p class="rubric">Folia</p>
-    <h2>The leaves</h2>
-    <p class="tally"><span id="tally">Nine stories</span> so far. The wood is young.</p>
+    <p class="rubric">폴리아</p>
+    <h2>잎들</h2>
+    <p class="tally"><span id="tally">이야기 아홉 편</span> 지금까지. 숲은 아직 어립니다.</p>
   </div>
 
   <details class="colophon">
-    <summary>About this collection</summary>
+    <summary>이 모음집에 대하여</summary>
     <div class="colophon-body">
-      <p>Every story here answers the same brief, handed to one model after another: a short story about a woman who cannot die, living unnoticed on a generation ship among people who can, on the way to a world that looks less able to hold them the closer it comes.</p>
-      <p>The brief never changes, so the stories can be read against each other: the same ship, the same secret, and each model&rsquo;s own idea of what she would do with it. The tag on a leaf names the model that wrote it and the effort level it ran at. Each leaf is catalogued the old way, by its opening words.</p>
+      <p>여기 있는 모든 이야기는 한 모델씩 같은 주문에 답한 것입니다. 죽을 수 없는 한 여자가 죽을 수 있는 사람들 사이에서 세대 우주선 안에 눈에 띄지 않게 살며, 다가갈수록 자신들을 품기 어려워 보이는 세계로 향하는 이야기입니다.</p>
+      <p>주문은 바뀌지 않으므로 이야기끼리 견주어 읽을 수 있습니다. 같은 배, 같은 비밀, 그리고 그녀가 그것으로 무엇을 할지에 대한 각 모델의 생각이 다릅니다. 잎에 붙은 태그는 그것을 쓴 모델과 투입한 노력 수준을 알려 줍니다. 각 잎은 옛 방식대로 첫 단어로 분류했습니다.</p>
     </div>
   </details>
 
-  <div class="chips" id="chips" role="group" aria-label="Filter the leaves by maker" hidden></div>
+  <div class="chips" id="chips" role="group" aria-label="만든 이별 잎 필터" hidden></div>
 
   <!-- One <li> per story, in order of file name. On the link: data-provider (a logo id above), data-model,
        data-effort, and data-paper (the story page's own background, which covers this page on the way in).
@@ -744,151 +744,151 @@
     <li>
       <a class="folio" href="fable-5.2-medium-silva-machinarum.html" data-provider="anthropic" data-model="Fable 5.2" data-effort="Medium" data-paper="#efe9dc" style="--ground:#6c7f3c; --ground2:#2f3a17; --accent:#b5562a;">
         <span class="folio-head">
-          <span class="fol"><span class="fol-n" aria-hidden="true">I</span><span class="fol-title">Reclamation</span></span>
+          <span class="fol"><span class="fol-n" aria-hidden="true">I</span><span class="fol-title">개간</span></span>
           <span class="scribe"><svg aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="scribe-name">Fable 5.2</span><span class="scribe-effort">Medium</span></span>
         </span>
         <span class="incipit">
-          <span class="incipit-text"><span class="cap">E</span><span class="lead">veryone</span> aboard the <em>Perihelion</em> borrows about sixty kilos of the ship and, at the end, gives it back.</span>
+          <span class="incipit-text"><span class="cap">E</span><span class="lead">모든 사람이</span> 탑승한 <em>페리헬리온</em> 배에서 육십 킬로그램쯤을 빌렸다가 마지막에 돌려줍니다.</span>
         </span>
         <span class="folio-foot">
-          <span class="words">1,061 words</span>
-          <span class="read">Read<svg viewBox="0 0 26 10" aria-hidden="true"><path d="M0 5h24M20 1l4 4-4 4"/></svg></span>
+          <span class="words">1,061단어</span>
+          <span class="read">읽기<svg viewBox="0 0 26 10" aria-hidden="true"><path d="M0 5h24M20 1l4 4-4 4"/></svg></span>
         </span>
       </a>
     </li>
     <li>
       <a class="folio" href="gemini-4-argon-high-silva-machinarum.html" data-provider="google" data-model="Gemini 4 Argon" data-effort="High" data-paper="#0d0907" style="--ground:#7a4b1e; --ground2:#281508; --accent:#e5b363;">
         <span class="folio-head">
-          <span class="fol"><span class="fol-n" aria-hidden="true">II</span><span class="fol-title">The Ambering</span></span>
+          <span class="fol"><span class="fol-n" aria-hidden="true">II</span><span class="fol-title">호박화</span></span>
           <span class="scribe"><svg aria-hidden="true"><use href="#logo-google"></use></svg><span class="scribe-name">Gemini 4 Argon</span><span class="scribe-effort">High</span></span>
         </span>
         <span class="incipit">
-          <span class="incipit-text"><span class="cap">G</span><span class="lead">lass</span> darkens between the stars at the same rate as a mortal eye, which is why I have spent five lifetimes aboard the <em>Samara</em> grinding my own old age by hand.</span>
+          <span class="incipit-text"><span class="cap">G</span><span class="lead">유리는</span> 별 사이에서 필멸의 눈과 같은 속도로 어두워지고, 그래서 나는 다섯 번의 생을 이 배에서 보냈다 <em>사마라</em> 에서 내 늙음을 손으로 갈아 내며.</span>
         </span>
         <span class="folio-foot">
-          <span class="words">1,000 words</span>
-          <span class="read">Read<svg viewBox="0 0 26 10" aria-hidden="true"><path d="M0 5h24M20 1l4 4-4 4"/></svg></span>
+          <span class="words">1,000단어</span>
+          <span class="read">읽기<svg viewBox="0 0 26 10" aria-hidden="true"><path d="M0 5h24M20 1l4 4-4 4"/></svg></span>
         </span>
       </a>
     </li>
     <li>
       <a class="folio" href="gemini-4-carbon-high-silva-machinarum.html" data-provider="google" data-model="Gemini 4 Carbon" data-effort="High" data-paper="#090c0f" style="--ground:#256a9e; --ground2:#0d1722; --accent:#d9a74a;">
         <span class="folio-head">
-          <span class="fol"><span class="fol-n" aria-hidden="true">III</span><span class="fol-title">The Arithmetic of Shedding Skin</span></span>
+          <span class="fol"><span class="fol-n" aria-hidden="true">III</span><span class="fol-title">허물 벗기의 산수</span></span>
           <span class="scribe"><svg aria-hidden="true"><use href="#logo-google"></use></svg><span class="scribe-name">Gemini 4 Carbon</span><span class="scribe-effort">High</span></span>
         </span>
         <span class="incipit">
-          <span class="incipit-text"><span class="cap">E</span><span class="lead">very</span> forty-two years, I have to die in the <em>Vanguard</em>&rsquo;s recycling vats so I can attend my own funeral from the back row.</span>
+          <span class="incipit-text"><span class="cap">E</span><span class="lead">매</span> 마흔두 해마다 나는 내 장례식에 맨 뒷줄에서 참석하기 위해 <em>뱅가드</em>호의 재활용 탱크에서 죽어야 한다.</span>
         </span>
         <span class="folio-foot">
-          <span class="words">1,324 words</span>
-          <span class="read">Read<svg viewBox="0 0 26 10" aria-hidden="true"><path d="M0 5h24M20 1l4 4-4 4"/></svg></span>
+          <span class="words">1,324단어</span>
+          <span class="read">읽기<svg viewBox="0 0 26 10" aria-hidden="true"><path d="M0 5h24M20 1l4 4-4 4"/></svg></span>
         </span>
       </a>
     </li>
     <li>
       <a class="folio" href="gemini-4-neon-high-silva-machinarum.html" data-provider="google" data-model="Gemini 4 Neon" data-effort="High" data-paper="#F6F1E7" style="--ground:#8f3a2c; --ground2:#3a130c; --accent:#58b0aa;">
         <span class="folio-head">
-          <span class="fol"><span class="fol-n" aria-hidden="true">IV</span><span class="fol-title">The Graft</span></span>
+          <span class="fol"><span class="fol-n" aria-hidden="true">IV</span><span class="fol-title">접붙이기</span></span>
           <span class="scribe"><svg aria-hidden="true"><use href="#logo-google"></use></svg><span class="scribe-name">Gemini 4 Neon</span><span class="scribe-effort">High</span></span>
         </span>
         <span class="incipit">
-          <span class="incipit-text"><span class="cap">A</span> fruit tree will not grow true from seed.</span>
+          <span class="incipit-text"><span class="cap">A</span> 과일나무는 씨앗에서 같은 품종으로 자라지 않는다.</span>
         </span>
         <span class="folio-foot">
-          <span class="words">2,110 words</span>
-          <span class="read">Read<svg viewBox="0 0 26 10" aria-hidden="true"><path d="M0 5h24M20 1l4 4-4 4"/></svg></span>
+          <span class="words">2,110단어</span>
+          <span class="read">읽기<svg viewBox="0 0 26 10" aria-hidden="true"><path d="M0 5h24M20 1l4 4-4 4"/></svg></span>
         </span>
       </a>
     </li>
     <li>
       <a class="folio" href="gpt-6.2-astra-max-silva-machinarum.html" data-provider="openai" data-model="GPT-6.2 Astra" data-effort="Max" data-paper="#102729" style="--ground:#326364; --ground2:#102729; --accent:#e6a36e;">
         <span class="folio-head">
-          <span class="fol"><span class="fol-n" aria-hidden="true">V</span><span class="fol-title">Somebody to Meet You</span></span>
+          <span class="fol"><span class="fol-n" aria-hidden="true">V</span><span class="fol-title">당신을 맞이할 누군가</span></span>
           <span class="scribe"><svg aria-hidden="true"><use href="#logo-openai"></use></svg><span class="scribe-name">GPT-6.2 Astra</span><span class="scribe-effort">Max</span></span>
         </span>
         <span class="incipit">
-          <span class="incipit-text"><span class="cap">M</span><span class="lead">y</span> daughter was seventy-four when she advertised for a woman to play her mother.</span>
+          <span class="incipit-text"><span class="cap">M</span><span class="lead">y</span> 딸은 일흔네 살에 어머니 역할을 해 줄 여자를 구하는 광고를 냈다.</span>
         </span>
         <span class="folio-foot">
-          <span class="words">1,000 words</span>
-          <span class="read">Read <svg viewBox="0 0 26 10" aria-hidden="true"><path d="M0 5h24M20 1l4 4-4 4"/></svg></span>
+          <span class="words">1,000단어</span>
+          <span class="read">읽기 <svg viewBox="0 0 26 10" aria-hidden="true"><path d="M0 5h24M20 1l4 4-4 4"/></svg></span>
         </span>
       </a>
     </li>
     <li>
       <a class="folio" href="gpt-6.2-sol-max-silva-machinarum.html" data-provider="openai" data-model="GPT-6.2 Sol" data-effort="Max" data-paper="#f5eee2" style="--ground:#516678; --ground2:#252a32; --accent:#c78360;">
         <span class="folio-head">
-          <span class="fol"><span class="fol-n" aria-hidden="true">VI</span><span class="fol-title">Where the Street Would Be</span></span>
+          <span class="fol"><span class="fol-n" aria-hidden="true">VI</span><span class="fol-title">거리가 있었을 자리</span></span>
           <span class="scribe"><svg aria-hidden="true"><use href="#logo-openai"></use></svg><span class="scribe-name">GPT-6.2 Sol</span><span class="scribe-effort">Max</span></span>
         </span>
         <span class="incipit">
-          <span class="incipit-text"><span class="cap">O</span><span class="lead">n</span> the day we hung the door, Ruth walked around it and knocked.</span>
+          <span class="incipit-text"><span class="cap">O</span><span class="lead">n</span> 문을 단 날, 루스는 문을 한 바퀴 돌아보고 노크했다.</span>
         </span>
         <span class="folio-foot">
-          <span class="words">1,000 words</span>
-          <span class="read">Read<svg viewBox="0 0 26 10" aria-hidden="true"><path d="M0 5h24M20 1l4 4-4 4"/></svg></span>
+          <span class="words">1,000단어</span>
+          <span class="read">읽기<svg viewBox="0 0 26 10" aria-hidden="true"><path d="M0 5h24M20 1l4 4-4 4"/></svg></span>
         </span>
       </a>
     </li>
     <li>
       <a class="folio" href="inkling-2-mini-varloop-5-max-silva-machinarum.html" data-provider="thinkingmachines" data-model="Inkling 2 Mini Varloop 5" data-effort="Max" data-paper="#060a18" style="--ground:#1a6b6e; --ground2:#060a18; --accent:#d4af6a;">
         <span class="folio-head">
-          <span class="fol"><span class="fol-n" aria-hidden="true">VII</span><span class="fol-title">The Cartographer of Names</span></span>
+          <span class="fol"><span class="fol-n" aria-hidden="true">VII</span><span class="fol-title">이름의 지도 제작자</span></span>
           <span class="scribe"><svg aria-hidden="true"><use href="#logo-thinkingmachines"></use></svg><span class="scribe-name">Inkling 2 Mini Varloop 5</span><span class="scribe-effort">Max</span></span>
         </span>
         <span class="incipit">
-          <span class="incipit-text">“<span class="cap">H</span><span class="lead">ow</span> old are you, really?”</span>
+          <span class="incipit-text">“<span class="cap">H</span><span class="lead">도</span> 대체 몇 살이에요, 정말로?”</span>
         </span>
         <span class="folio-foot">
-          <span class="words">1,005 words</span>
-          <span class="read">Read<svg viewBox="0 0 26 10" aria-hidden="true"><path d="M0 5h24M20 1l4 4-4 4"/></svg></span>
+          <span class="words">1,005단어</span>
+          <span class="read">읽기<svg viewBox="0 0 26 10" aria-hidden="true"><path d="M0 5h24M20 1l4 4-4 4"/></svg></span>
         </span>
       </a>
     </li>
     <li>
       <a class="folio" href="opus-5.5-max-silva-machinarum.html" data-provider="anthropic" data-model="Opus 5.5" data-effort="Max" data-paper="#1f1812" style="--ground:#2e6de0; --ground2:#1f1812; --accent:#c0623a;">
         <span class="folio-head">
-          <span class="fol"><span class="fol-n" aria-hidden="true">VIII</span><span class="fol-title">Later</span></span>
+          <span class="fol"><span class="fol-n" aria-hidden="true">VIII</span><span class="fol-title">나중에</span></span>
           <span class="scribe"><svg aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="scribe-name">Opus 5.5</span><span class="scribe-effort">Max</span></span>
         </span>
         <span class="incipit">
-          <span class="incipit-text"><span class="cap">E</span><span class="lead">veryone</span> who boarded signed a form acknowledging that they would die in transit.</span>
+          <span class="incipit-text"><span class="cap">E</span><span class="lead">모든 사람이</span> 탑승한 사람은 이동 중에 죽게 된다는 데 동의하는 서류에 서명했다.</span>
         </span>
         <span class="folio-foot">
-          <span class="words">1,000 words</span>
-          <span class="read">Read<svg viewBox="0 0 26 10" aria-hidden="true"><path d="M0 5h24M20 1l4 4-4 4"/></svg></span>
+          <span class="words">1,000단어</span>
+          <span class="read">읽기<svg viewBox="0 0 26 10" aria-hidden="true"><path d="M0 5h24M20 1l4 4-4 4"/></svg></span>
         </span>
       </a>
     </li>
     <li>
       <a class="folio" href="subq-savant-1.4-max-silva-machinarum.html" data-provider="subquadratic" data-model="SubQ Savant" data-effort="Max" data-paper="#070a08" style="--ground:#4f6b4a; --ground2:#0b100c; --accent:#d8b56a;">
         <span class="folio-head">
-          <span class="fol"><span class="fol-n" aria-hidden="true">IX</span><span class="fol-title">The Second Soil</span></span>
+          <span class="fol"><span class="fol-n" aria-hidden="true">IX</span><span class="fol-title">두 번째 흙</span></span>
           <span class="scribe"><svg aria-hidden="true"><use href="#logo-subquadratic"></use></svg><span class="scribe-name">SubQ Savant</span><span class="scribe-effort">Max</span></span>
         </span>
         <span class="incipit">
-          <span class="incipit-text"><span class="cap">O</span><span class="lead">n</span> the day the planet stopped being a promise, I was teaching Nell to prune tomatoes.</span>
+          <span class="incipit-text"><span class="cap">O</span><span class="lead">n</span> 행성이 약속이기를 멈춘 날, 나는 넬에게 토마토 가지치기를 가르치고 있었다.</span>
         </span>
         <span class="folio-foot">
-          <span class="words">1,038 words</span>
-          <span class="read">Read<svg viewBox="0 0 26 10" aria-hidden="true"><path d="M0 5h24M20 1l4 4-4 4"/></svg></span>
+          <span class="words">1,038단어</span>
+          <span class="read">읽기<svg viewBox="0 0 26 10" aria-hidden="true"><path d="M0 5h24M20 1l4 4-4 4"/></svg></span>
         </span>
       </a>
     </li>
   </ol>
 
-  <p class="young">More leaves as more models take the brief.</p>
+  <p class="young">더 많은 모델이 주문을 받으면 잎이 늘어납니다.</p>
 </main>
 
 <footer class="explicit" id="explicit">
   <div>
-    <p class="rubric">Explicit</p>
-    <p class="last">Here the wood ends, for now.</p>
+    <p class="rubric">끝</p>
+    <p class="last">숲은 여기서 일단 끝납니다.</p>
   </div>
-  <nav aria-label="End of page">
-    <a href="#leaves">Back to the leaves</a>
-    <a href="../">The Grove</a>
+  <nav aria-label="페이지 끝">
+    <a href="#leaves">잎 목록으로 돌아가기</a>
+    <a href="../">더 그로브</a>
   </nav>
 </footer>
 

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vector Defense</title>
+    <title>벡터 디펜스</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -89,64 +89,64 @@
 </head>
 <body>
     <div class="container">
-        <a href="../arcade/" style="display:inline-block;color:#668866;text-decoration:none;font-size:0.85rem;margin-bottom:1rem;transition:color 0.2s;" onmouseover="this.style.color='#00ff00'" onmouseout="this.style.color='#668866'">&larr; back to arcade</a>
-        <h1>Vector Defense</h1>
-        <p class="intro">A retro tactical missile command game with a CRT military aesthetic. Defend your cities from waves of incoming missiles, bombers, and increasingly dangerous enemies by building turrets and shield generators across a two-tier terrain.</p>
-        <a href="vector-defense.html" class="play-link">Play Now</a>
+        <a href="../arcade/" style="display:inline-block;color:#668866;text-decoration:none;font-size:0.85rem;margin-bottom:1rem;transition:color 0.2s;" onmouseover="this.style.color='#00ff00'" onmouseout="this.style.color='#668866'">← 아케이드로 돌아가기</a>
+        <h1>벡터 디펜스</h1>
+        <p class="intro">CRT 군사 미학을 입힌 복고풍 전술 미사일 커맨드 게임. 2단 지형에 포탑과 방어막 발생기를 지어 날아오는 미사일, 폭격기, 점점 위험해지는 적의 물결로부터 도시를 지키세요.</p>
+        <a href="vector-defense.html" class="play-link">지금 플레이</a>
 
-        <h2>How to Play</h2>
+        <h2>플레이 방법</h2>
         <ol>
-            <li><strong>Placement Phase</strong> &mdash; Before each wave, spend funds to place turrets on the upper terrain and shield generators over cities. Click a turret type from the armory, then click the terrain to place it. Click an existing turret or shield generator to upgrade it.</li>
-            <li><strong>Combat Phase</strong> &mdash; Press <strong>ENGAGE</strong> to start the wave. Turrets fire automatically at enemies within range. Shield generators intercept missiles before they reach your cities.</li>
-            <li><strong>Survive</strong> &mdash; Protect your cities. If all cities are destroyed, it's game over.</li>
+            <li><strong>배치 단계</strong> — 웨이브마다 시작 전에 자금을 써서 위쪽 지형에 포탑을, 도시 위에 방어막 발생기를 배치하세요. 무기고에서 포탑 종류를 클릭한 뒤 지형을 클릭해 배치합니다. 이미 있는 포탑이나 방어막 발생기를 클릭하면 업그레이드됩니다.</li>
+            <li><strong>전투 단계</strong> — 웨이브를 시작하려면 <strong>출격</strong> 을 누르세요. 포탑은 사거리 안의 적을 자동으로 쏩니다. 방어막 발생기는 미사일이 도시에 닿기 전에 요격합니다.</li>
+            <li><strong>생존</strong> — 도시를 지키세요. 도시가 모두 파괴되면 게임 오버입니다.</li>
         </ol>
 
-        <h2>Turrets</h2>
+        <h2>포탑</h2>
         <table>
-            <tr><th>Type</th><th>Cost</th><th>Description</th></tr>
-            <tr><td><strong>FLAK</strong></td><td>$800</td><td>Dual-barrel suppression fire with medium range</td></tr>
-            <tr><td><strong>SAM</strong></td><td>$1,800</td><td>Homing missiles with high single-target impact</td></tr>
-            <tr><td><strong>ARTILLERY</strong></td><td>$2,800</td><td>Heavy cannon that targets the strongest enemy. Massive single-hit damage with high velocity shells, but slow tracking makes it ineffective against fast targets</td></tr>
-            <tr><td><strong>LASER</strong></td><td>$4,500</td><td>Focused beam that grows stronger the longer it dwells on a target. Overheats after 1s of continuous fire, forcing a 3s cooldown</td></tr>
-            <tr><td><strong>SWARM</strong></td><td>$3,500</td><td>Launches a barrage of homing missiles that prioritize high-value targets and evade point defense fire</td></tr>
+            <tr><th>종류</th><th>비용</th><th>설명</th></tr>
+            <tr><td><strong>대공포</strong></td><td>$800</td><td>중거리 이중 포신 제압 사격</td></tr>
+            <tr><td><strong>지대공</strong></td><td>$1,800</td><td>단일 목표에 큰 타격을 주는 유도 미사일</td></tr>
+            <tr><td><strong>야포</strong></td><td>$2,800</td><td>가장 강한 적을 노리는 중포. 고속 포탄으로 단발 피해가 막대하지만 추적이 느려 빠른 목표에는 효과가 없습니다</td></tr>
+            <tr><td><strong>레이저</strong></td><td>$4,500</td><td>목표에 오래 머물수록 강해지는 집속 빔. 연속 사격 1초 뒤 과열되어 3초간 냉각해야 합니다</td></tr>
+            <tr><td><strong>스웜</strong></td><td>$3,500</td><td>가치 높은 목표를 우선하고 근접 방어 사격을 회피하는 유도 미사일을 한꺼번에 발사합니다</td></tr>
         </table>
-        <p class="note">Turrets can be upgraded by clicking them during the placement phase. Each upgrade improves fire rate, range, and damage (cost doubles per level).</p>
+        <p class="note">배치 단계에서 포탑을 클릭하면 업그레이드할 수 있습니다. 업그레이드마다 발사 속도, 사거리, 피해가 늘어납니다(레벨마다 비용 2배).</p>
 
-        <h2>Shield Generators</h2>
-        <p class="note">Shield generators project a floating energy arc above city buildings, intercepting enemy missiles before they reach the ground. Place them via the SHIELD button in the armory &mdash; they auto-position over the widest uncovered section of a city.</p>
+        <h2>방어막 발생기</h2>
+        <p class="note">방어막 발생기는 도시 건물 위에 떠 있는 에너지 호를 펼쳐 적 미사일이 지상에 닿기 전에 요격합니다. 무기고의 SHIELD 버튼으로 배치하면 도시에서 가장 넓은 비보호 구간 위에 자동으로 놓입니다.</p>
         <ul>
-            <li>Click a generator's underground bunker to upgrade it (max level 3)</li>
-            <li>Each level increases shield HP (5 / 10 / 15 / 20)</li>
-            <li>Destroyed shields go offline for one wave, then auto-repair at full HP</li>
-            <li>Shields merge when cities merge</li>
+            <li>발생기의 지하 벙커를 클릭하면 업그레이드됩니다(최대 3레벨)</li>
+            <li>레벨마다 방어막 HP가 늘어납니다(5 / 10 / 15 / 20)</li>
+            <li>파괴된 방어막은 한 웨이브 동안 꺼졌다가 체력을 모두 채워 자동 수리됩니다</li>
+            <li>도시가 합쳐지면 방어막도 합쳐집니다</li>
         </ul>
 
-        <h2>Cities &amp; Population</h2>
-        <p class="note">Cities grow organically between waves &mdash; undamaged cities sprout new buildings and expand outward. Cities that grow into each other automatically merge, potentially triggering a tier upgrade.</p>
+        <h2>도시와 인구</h2>
+        <p class="note">도시는 웨이브 사이에 자연스럽게 자랍니다. 피해 없는 도시는 새 건물이 돋고 바깥으로 넓어집니다. 서로 맞닿을 만큼 자란 도시는 자동으로 합쳐져 등급이 오를 수 있습니다.</p>
         <ul>
-            <li><strong>Villages</strong> spawn in gaps between cities. After surviving 4 waves undamaged, they promote to tier-1 towns.</li>
-            <li><strong>Tiers</strong> (0&ndash;5) affect building style, height, and glow color, progressing from teal to purple to gold.</li>
-            <li><strong>Population</strong> is tracked in the HUD, calculated from building size and tier. Damage reduces population.</li>
+            <li><strong>마을은</strong> 도시 사이 빈 곳에 생깁니다. 피해 없이 4웨이브를 버티면 1등급 소도시로 승격됩니다.</li>
+            <li><strong>등급은</strong> (0–5) 건물 양식, 높이, 발광 색에 영향을 주며 청록에서 보라, 금색으로 진행됩니다.</li>
+            <li><strong>인구는</strong> HUD에 표시되며 건물 크기와 등급으로 계산됩니다. 피해를 입으면 인구가 줄어듭니다.</li>
         </ul>
 
-        <h2>Enemies</h2>
+        <h2>적</h2>
         <ul>
-            <li><strong>Normal</strong> (red) &mdash; Standard missiles</li>
-            <li><strong>Fast</strong> (purple) &mdash; High speed, appears from wave 3</li>
-            <li><strong>Armored</strong> (white) &mdash; Heavy HP, appears from wave 4</li>
-            <li><strong>Boss</strong> (red, large) &mdash; Massive HP with ember trail, appears from wave 5</li>
-            <li><strong>MIRV</strong> (orange) &mdash; Splits into 3 bomblets mid-flight, appears from wave 7</li>
-            <li><strong>Bomber</strong> (yellow) &mdash; Flies across the screen dropping ordnance, appears from wave 3</li>
-            <li><strong>Boss Ship</strong> (every 5th wave) &mdash; Heavily-armored gunship with bombing runs, EMP pulses, cluster bombs, and rapid-fire point defense tracers. Mega-boss variant (every 10th wave) adds energy shields and escort bombers</li>
+            <li><strong>일반</strong> (빨강) — 표준 미사일</li>
+            <li><strong>고속</strong> (보라) — 빠른 속도, 3웨이브부터 등장</li>
+            <li><strong>장갑</strong> (흰색) — 높은 HP, 4웨이브부터 등장</li>
+            <li><strong>보스</strong> (빨강, 대형) — 불씨 꼬리를 끄는 막대한 HP, 5웨이브부터 등장</li>
+            <li><strong>MIRV</strong> (주황) — 비행 중 소형 폭탄 3개로 분열, 7웨이브부터 등장</li>
+            <li><strong>폭격기</strong> (노랑) — 화면을 가로지르며 폭탄을 투하, 3웨이브부터 등장</li>
+            <li><strong>보스 함선</strong> (5웨이브마다) — 폭격 비행, EMP 펄스, 집속탄, 속사 근접 방어 예광탄을 갖춘 중장갑 건십. 메가 보스(10웨이브마다)는 에너지 방어막과 호위 폭격기를 추가합니다</li>
         </ul>
-        <p class="note">Difficulty scales in tiers: after every boss wave (every 5 levels), all enemies gain +50% HP. Between bosses, waves ramp up with more enemies and a harder mix of enemy types.</p>
+        <p class="note">난이도는 단계별로 오릅니다. 보스 웨이브(5레벨마다) 이후 모든 적의 HP가 +50% 늘어납니다. 보스 사이에는 적의 수가 늘고 더 어려운 조합이 나옵니다.</p>
 
-        <h2>Economy</h2>
+        <h2>경제</h2>
         <ul>
-            <li>Destroying enemies earns funds and score (rewards scale with wave number)</li>
-            <li>Completing a wave awards a base bonus plus a per-city survival bonus</li>
-            <li>Losing a city costs $300</li>
-            <li>Damaged cities heal HP and repair buildings between waves</li>
+            <li>적을 처치하면 자금과 점수를 얻습니다(보상은 웨이브 번호에 따라 늘어납니다)</li>
+            <li>웨이브를 마치면 기본 보너스와 도시별 생존 보너스를 받습니다</li>
+            <li>도시를 잃으면 300달러가 듭니다</li>
+            <li>피해 입은 도시는 웨이브 사이에 HP를 회복하고 건물을 수리합니다</li>
         </ul>
     </div>
 </body>

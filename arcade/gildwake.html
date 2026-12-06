@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
   <meta name="theme-color" content="#071729">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307111f'/%3E%3Ccircle cx='32' cy='32' r='21' fill='%23f3ead3' stroke='%23f2d477' stroke-width='4'/%3E%3Cpath d='M31 10l-4 18 9 6-5 20' fill='none' stroke='%23b9892d' stroke-width='3'/%3E%3C/svg%3E">
-  <title>GILDWAKE — Mend the Falling World</title>
+  <title>GILDWAKE — 무너지는 세상을 고치다</title>
   <style>
     :root {
       color-scheme: dark;
@@ -637,87 +637,87 @@
   </style>
 </head>
 <body>
-  <canvas id="game" aria-label="GILDWAKE game canvas"></canvas>
+  <canvas id="game" aria-label="GILDWAKE 게임 캔버스"></canvas>
 
   <div id="ui">
     <div id="hud" class="hud" aria-hidden="true">
       <div class="hud-top">
-        <div class="datum">Gild gathered<strong id="score">0000000</strong></div>
+        <div class="datum">모은 금<strong id="score">0000000</strong></div>
         <div class="progress">
-          <div class="progress-label"><span id="stageLabel">Glaze I · Blue Memory</span><span>Original impact</span></div>
+          <div class="progress-label"><span id="stageLabel">유약 I · 푸른 기억</span><span>최초의 충격</span></div>
           <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
         </div>
-        <div class="datum right">Vessel<strong id="vessel">100%</strong><div class="vessel-track"><div id="vesselFill" class="vessel-fill"></div></div></div>
+        <div class="datum right">그릇<strong id="vessel">100%</strong><div class="vessel-track"><div id="vesselFill" class="vessel-fill"></div></div></div>
       </div>
 
       <div id="bossHud" class="boss-hud">
-        <div class="boss-name">THE FIRST IMPACT</div>
-        <div class="boss-sub">FRACTURE · STRIKE ONLY THE OPEN GOLD</div>
+        <div class="boss-name">첫 번째 충격</div>
+        <div class="boss-sub">균열 · 열린 금만 치세요</div>
         <div class="boss-track"><div id="bossFill" class="boss-fill"></div></div>
       </div>
 
-      <div class="combo">Unbroken <strong id="combo">×1.0</strong></div>
+      <div class="combo">온전함 <strong id="combo">×1.0</strong></div>
     </div>
 
     <div id="stageCard" class="stage-card">
-      <span id="stageSeal" class="seal">GLAZE I</span>
-      <strong id="stageName">BLUE MEMORY</strong>
-      <small id="stageRule">Paint remembers how to hunt</small>
+      <span id="stageSeal" class="seal">유약 I</span>
+      <strong id="stageName">푸른 기억</strong>
+      <small id="stageRule">물감은 사냥하는 법을 기억한다</small>
     </div>
 
-    <div id="toast" class="toast">HAIRLINE +250</div>
+    <div id="toast" class="toast">실금 +250</div>
 
     <div class="controls">
-      <button id="muteButton" class="icon-button" type="button" aria-label="Mute sound" title="Mute (M)">♪</button>
-      <button id="pauseButton" class="icon-button" type="button" aria-label="Pause game" title="Pause (P)">Ⅱ</button>
+      <button id="muteButton" class="icon-button" type="button" aria-label="소리 끄기" title="음소거 (M)">♪</button>
+      <button id="pauseButton" class="icon-button" type="button" aria-label="게임 일시정지" title="일시정지 (P)">Ⅱ</button>
     </div>
 
-    <section id="titleScreen" class="screen active" role="dialog" aria-modal="true" aria-hidden="false" aria-label="GILDWAKE title">
+    <section id="titleScreen" class="screen active" role="dialog" aria-modal="true" aria-hidden="false" aria-label="GILDWAKE 타이틀">
       <div class="panel">
         <div class="title-seal" aria-hidden="true">継</div>
-        <div class="eyebrow">The vessel is still falling</div>
+        <div class="eyebrow">그릇은 아직 떨어지고 있다</div>
         <h1><span class="gild">GILD</span>WAKE</h1>
-        <div class="subtitle">Mend the world before it breaks</div>
-        <p class="lore">Ride the restoration brush toward the first wound. Bind living cobalt with gold. Physical porcelain cannot be destroyed. The Breakfront is already behind you.</p>
-        <button id="startButton" class="primary" type="button">Take up the brush</button>
+        <div class="subtitle">세상이 깨지기 전에 고치세요</div>
+        <p class="lore">복원 붓을 타고 첫 상처를 향해 가세요. 살아 있는 코발트를 금으로 이으세요. 실체의 도자기는 파괴할 수 없습니다. 브레이크프런트는 이미 뒤에 있습니다.</p>
+        <button id="startButton" class="primary" type="button">붓 들기</button>
         <div class="keyline">
-          <span><kbd>Mouse</kbd><kbd>WASD</kbd>move</span>
-          <span><kbd>Hold click</kbd><kbd>Space</kbd>cast gold</span>
-          <span><kbd>P</kbd>hold the fall</span>
-          <span><kbd>M</kbd>mute</span>
+          <span><kbd>마우스</kbd><kbd>WASD</kbd>이동</span>
+          <span><kbd>클릭 유지</kbd><kbd>Space</kbd>금 뿌리기</span>
+          <span><kbd>P</kbd>추락 멈추기</span>
+          <span><kbd>M</kbd>음소거</span>
         </div>
       </div>
     </section>
 
-    <section id="pauseScreen" class="screen" role="dialog" aria-modal="true" aria-hidden="true" aria-live="polite" aria-label="Game paused">
+    <section id="pauseScreen" class="screen" role="dialog" aria-modal="true" aria-hidden="true" aria-live="polite" aria-label="게임 일시정지됨">
       <div class="panel">
-        <div class="eyebrow">Time waits inside the crack</div>
-        <div class="result-title">THE FALL HOLDS</div>
-        <p class="lore">The fracture cannot advance while you breathe.</p>
-        <button id="resumeButton" class="primary" type="button">Return to the glaze</button>
-        <div class="keyline"><span><kbd>P</kbd><kbd>Esc</kbd>resume</span><span><kbd>R</kbd>begin again</span></div>
+        <div class="eyebrow">시간은 균열 속에서 기다립니다</div>
+        <div class="result-title">추락이 멈췄다</div>
+        <p class="lore">당신이 숨 쉬는 동안 균열은 나아갈 수 없습니다.</p>
+        <button id="resumeButton" class="primary" type="button">유약으로 돌아가기</button>
+        <div class="keyline"><span><kbd>P</kbd><kbd>Esc</kbd>재개</span><span><kbd>R</kbd>다시 시작</span></div>
       </div>
     </section>
 
     <section id="gameoverScreen" class="screen" role="dialog" aria-modal="true" aria-hidden="true" aria-live="polite" aria-label="Game over">
       <div class="panel">
-        <div class="eyebrow">The Breakfront found your wake</div>
-        <div class="result-title">THE VESSEL PARTED</div>
+        <div class="eyebrow">브레이크프런트가 당신의 뒤를 따라잡았습니다</div>
+        <div class="result-title">그릇이 갈라졌다</div>
         <div id="finalScore" class="result-score">0000000</div>
-        <div id="bestScore" class="best">Best repair · 0000000</div>
-        <button id="retryButton" class="primary" type="button">Mend again</button>
-        <div class="keyline"><span><kbd>Enter</kbd><kbd>R</kbd>immediate return</span></div>
+        <div id="bestScore" class="best">최고 복원 · 0000000</div>
+        <button id="retryButton" class="primary" type="button">다시 고치기</button>
+        <div class="keyline"><span><kbd>Enter</kbd><kbd>R</kbd>즉시 복귀</span></div>
       </div>
     </section>
 
-    <section id="victoryScreen" class="screen" role="dialog" aria-modal="true" aria-hidden="true" aria-live="polite" aria-label="Victory">
+    <section id="victoryScreen" class="screen" role="dialog" aria-modal="true" aria-hidden="true" aria-live="polite" aria-label="승리">
       <div class="panel">
-        <div class="eyebrow">Gold reaches the original wound</div>
-        <div class="result-title">THE WORLD REMEMBERS</div>
-        <p class="result-copy">Every broken picture becomes whole behind you</p>
+        <div class="eyebrow">금이 최초의 상처에 닿습니다</div>
+        <div class="result-title">세상이 기억한다</div>
+        <p class="result-copy">깨진 그림이 모두 당신 뒤에서 온전해집니다</p>
         <div id="victoryScore" class="result-score">0000000</div>
-        <div id="victoryBest" class="best">Best repair · 0000000</div>
-        <button id="victoryButton" class="primary" type="button">Fly the fall again</button>
+        <div id="victoryBest" class="best">최고 복원 · 0000000</div>
+        <button id="victoryButton" class="primary" type="button">추락 속을 다시 날기</button>
       </div>
     </section>
   </div>
@@ -835,9 +835,9 @@
 
     const STAGES = [
       {
-        seal: "GLAZE I",
-        name: "BLUE MEMORY",
-        rule: "Paint remembers how to hunt",
+        seal: "유약 I",
+        name: "푸른 기억",
+        rule: "물감은 사냥하는 법을 기억한다",
         duration: 34,
         speed: 21,
         enemyGap: 2.35,
@@ -859,9 +859,9 @@
         }
       },
       {
-        seal: "GLAZE II",
-        name: "CELADON DELUGE",
-        rule: "The storm pushes sideways",
+        seal: "유약 II",
+        name: "청자 폭우",
+        rule: "폭풍이 옆으로 밀어붙입니다",
         duration: 38,
         speed: 25.5,
         enemyGap: 1.85,
@@ -883,9 +883,9 @@
         }
       },
       {
-        seal: "GLAZE III",
-        name: "BLACK KILN",
-        rule: "Heat wakes the deepest fracture",
+        seal: "유약 III",
+        name: "검은 가마",
+        rule: "열기가 가장 깊은 균열을 깨웁니다",
         duration: 40,
         speed: 30,
         enemyGap: 1.45,
@@ -2143,7 +2143,7 @@
           if (boss.timer <= 0) {
             boss.phase = "vulnerable";
             boss.timer = boss.hp < boss.maxHp * .35 ? 2.35 : 2.9;
-            this.showToast("THE GOLD IS OPEN", 1.15);
+            this.showToast("금이 열렸다", 1.15);
             this.emit("stage");
           }
           return;
@@ -2181,10 +2181,10 @@
         if (pattern === "breath") boss.data.safeSide = this.random() < .5 ? -1 : 1;
         this.emit("tell", { pattern });
         const labels = {
-          stress: "STRESS SCRIPT · READ THE BLANK LANE",
-          rosette: "ROSETTE VOLLEY · FIND THE MISSING PETAL",
-          ring: "SINGING RING · THREAD THE GOLD BREAK",
-          breath: "KILN BREATH · FOLLOW THE GOLD DUST"
+          stress: "스트레스 스크립트 · 빈 차선을 읽으세요",
+          rosette: "로제트 일제사격 · 빠진 꽃잎을 찾으세요",
+          ring: "노래하는 고리 · 금빛 틈을 통과하세요",
+          breath: "가마의 숨 · 금가루를 따라가세요"
         };
         this.showToast(labels[pattern], 1.35);
       }
@@ -2287,7 +2287,7 @@
         this.shake = 1.5;
         this.flash = .85;
         this.emit("victory");
-        this.showToast("THE FIRST WOUND IS MENDED", 3);
+        this.showToast("첫 번째 상처가 고쳐졌다", 3);
         for (let i = 0; i < 8; i++) {
           this.spawnExplosion(
             boss.x + (this.random() - .5) * .72,
@@ -3935,18 +3935,18 @@
           const y = this.height * .75;
           paint.fillStyle = "rgba(255,240,174,.88)";
           paint.font = `500 ${clamp(this.width * .009, 10, 14)}px "Avenir Next",sans-serif`;
-          paint.fillText("MOVE THROUGH THE GLAZE", this.width * .5, y);
+          paint.fillText("유약 속을 지나가세요", this.width * .5, y);
           paint.fillStyle = "rgba(244,238,219,.54)";
           paint.font = `400 ${clamp(this.width * .007, 9, 11)}px "Avenir Next",sans-serif`;
           paint.fillText("MOUSE  ·  WASD  ·  ARROWS", this.width * .5, y + 22);
         } else if (!input.usedFire) {
           paint.fillStyle = "rgba(255,240,174,.88)";
           paint.font = `500 ${clamp(this.width * .009, 10, 14)}px "Avenir Next",sans-serif`;
-          paint.fillText("HOLD CLICK OR SPACE · CAST GOLD", this.width * .5, this.height * .77);
+          paint.fillText("클릭 또는 스페이스 길게 · 금 뿌리기", this.width * .5, this.height * .77);
         } else if (state.runTime < 11) {
           paint.fillStyle = "rgba(244,238,219,.58)";
           paint.font = `500 ${clamp(this.width * .008, 9, 12)}px "Avenir Next",sans-serif`;
-          paint.fillText("COBALT LIVES · PORCELAIN ENDURES", this.width * .5, this.height * .8);
+          paint.fillText("코발트는 살고 도자기는 견딘다", this.width * .5, this.height * .8);
         }
         paint.restore();
       }
@@ -4030,15 +4030,15 @@
 
       syncPauseControl() {
         dom.pauseButton.textContent = this.sim.paused ? "▶" : "Ⅱ";
-        dom.pauseButton.setAttribute("aria-label", this.sim.paused ? "Resume game" : "Pause game");
-        dom.pauseButton.title = this.sim.paused ? "Resume (P)" : "Pause (P)";
+        dom.pauseButton.setAttribute("aria-label", this.sim.paused ? "게임 재개" : "게임 일시정지");
+        dom.pauseButton.title = this.sim.paused ? "재개 (P)" : "일시정지 (P)";
       }
 
       toggleMute(force) {
         const muted = audio.toggleMute(force);
         dom.mute.textContent = muted ? "×" : "♪";
-        dom.mute.setAttribute("aria-label", muted ? "Unmute sound" : "Mute sound");
-        dom.mute.title = muted ? "Unmute (M)" : "Mute (M)";
+        dom.mute.setAttribute("aria-label", muted ? "소리 켜기" : "소리 끄기");
+        dom.mute.title = muted ? "음소거 해제 (M)" : "음소거 (M)";
         return muted;
       }
 
@@ -4081,7 +4081,7 @@
       syncScreens() {
         const mode = this.sim.mode;
         if (this.sim.paused) {
-          this.showScreen("pause");
+          this.showScreen("일시정지");
         } else if (mode === "title") {
           this.showScreen("title");
         } else if (mode === "gameover") {
@@ -4136,9 +4136,9 @@
         const stage = sim.currentStage();
         dom.stageLabel.textContent = `${stage.seal} · ${stage.name}`;
         if (sim.mode === "boss" && sim.stageBanner > 0) {
-          dom.stageSeal.textContent = "ORIGINAL IMPACT";
-          dom.stageName.textContent = "THE FIRST IMPACT";
-          dom.stageRule.textContent = "Read the tell · strike the open gold";
+          dom.stageSeal.textContent = "최초의 충격";
+          dom.stageName.textContent = "첫 번째 충격";
+          dom.stageRule.textContent = "신호를 읽고 · 열린 금을 치세요";
         } else {
           dom.stageSeal.textContent = stage.seal;
           dom.stageName.textContent = stage.name;
@@ -4259,7 +4259,7 @@
         this.sim.boss.timer = 30;
         this.sim.boss.z = 27;
         this.sim.stageBanner = 0;
-        this.sim.showToast("THE GOLD IS OPEN", 1);
+        this.sim.showToast("금이 열렸다", 1);
         return this.sim.audit();
       }
 

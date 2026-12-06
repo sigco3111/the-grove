@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Time Loop</title>
+    <title>타임 루프</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
@@ -704,11 +704,11 @@
     <div class="rewind" aria-hidden="true"></div>
 
     <main>
-        <a class="back" href="../">&larr; back to hub</a>
+        <a class="back" href="../">← 허브로 돌아가기</a>
 
         <header class="title-block">
             <h1>
-                <span>Time</span>
+                <span>타임</span>
                 <svg class="dial" viewBox="0 0 48 48" aria-hidden="true">
                     <circle class="face" cx="24" cy="24" r="20"/>
                     <circle class="pip" cx="24" cy="6.5" r="1.2"/>
@@ -719,48 +719,48 @@
                     <line class="hour" id="dialHour" x1="24" y1="24" x2="24" y2="13.5"/>
                     <circle class="pip" cx="24" cy="24" r="1.9"/>
                 </svg>
-                <span>Loop</span>
+                <span>루프</span>
             </h1>
-            <p class="kicker">The same impossible shift, model by model</p>
+            <p class="kicker">불가능한 같은 근무, 모델마다 다르게</p>
         </header>
 
         <section class="tape-block" aria-hidden="true">
             <div class="tape-head">
-                <span class="iter">Iteration <b id="iterCount">01</b></span>
-                <span id="tickLabel">tick 00 / 48</span>
+                <span class="iter">반복 <b id="iterCount">01</b></span>
+                <span id="tickLabel">틱 00 / 48</span>
             </div>
             <div class="tape" id="tape">
                 <div class="playhead" id="playhead"></div>
             </div>
             <div class="tape-foot">
-                <span class="loop-note">this page is on a 12-second loop</span>
-                <span id="stateLabel">running</span>
+                <span class="loop-note">이 페이지는 12초 루프로 돌아갑니다</span>
+                <span id="stateLabel">실행 중</span>
             </div>
         </section>
 
         <details class="about">
-            <summary>About this experiment</summary>
+            <summary>이 실험에 대하여</summary>
             <div class="about-body">
-                Every game here is built from the <strong>same time-loop prompt</strong> &mdash; a puzzle where the level is crowded with your own earlier attempts, replayed to the tick, so every solution has to agree with the history that produced it. Contradict one of your past selves and the run fails. The prompt is handed to a range of frontier models as a way to compare them head-to-head on a genre that punishes sloppy state handling: each entry has to keep a recording, replay it faithfully, and detect its own paradoxes. Each is typically a <strong>single one-shot generation</strong>, occasionally with a follow-up prompt to nudge the setting somewhere more distinctive or to fix a bug that stopped it from running at all. Afterward each entry gets a light post-processing pass from me for responsive / mobile layout and to fit the site shell. The badge on each row shows <strong>which model and effort level</strong> produced it.
+                여기 있는 모든 게임은 <strong>같은 타임 루프 프롬프트</strong> 로 만들었습니다. 레벨이 틱 단위로 재생되는 자신의 이전 시도들로 가득 차 있어서, 모든 해법이 그것을 만든 기록과 일치해야 하는 퍼즐입니다. 과거의 나 중 하나라도 모순되면 실행은 실패합니다. 이 프롬프트를 여러 최첨단 모델에 건네, 허술한 상태 관리를 가차 없이 드러내는 장르에서 정면으로 비교합니다. <strong>한 번에 생성된 결과물</strong>이며, 가끔은 배경을 더 독특하게 바꾸거나 아예 실행되지 않던 버그를 고치려고 후속 프롬프트를 한 번 더 넣었습니다. 이후 각 항목에는 제가 반응형·모바일 레이아웃과 사이트 틀에 맞추는 가벼운 후처리를 했습니다. 각 행의 배지는 보여 줍니다. <strong>어떤 모델과 노력 수준</strong> 만든 모델
             </div>
         </details>
 
-        <section class="filter-bar" aria-label="Filter loops by model">
+        <section class="filter-bar" aria-label="모델별 루프 필터">
             <div class="filter-group">
-                <span class="filter-label">Provider</span>
+                <span class="filter-label">제공사</span>
                 <div class="dropdown" id="providerDropdown" data-filter="provider">
                     <button class="dropdown-toggle" type="button" aria-haspopup="listbox" aria-expanded="false">
-                        <span class="dd-current"><span>All Providers</span></span>
+                        <span class="dd-current"><span>모든 제공사</span></span>
                         <span class="dd-chevron" aria-hidden="true">&#9662;</span>
                     </button>
                     <ul class="dropdown-menu" role="listbox"></ul>
                 </div>
             </div>
             <div class="filter-group">
-                <span class="filter-label">Model</span>
+                <span class="filter-label">모델</span>
                 <div class="dropdown" id="modelDropdown" data-filter="model">
                     <button class="dropdown-toggle" type="button" aria-haspopup="listbox" aria-expanded="false">
-                        <span class="dd-current"><span>All Models</span></span>
+                        <span class="dd-current"><span>모든 모델</span></span>
                         <span class="dd-chevron" aria-hidden="true">&#9662;</span>
                     </button>
                     <ul class="dropdown-menu" role="listbox"></ul>
@@ -777,12 +777,12 @@
                     <span class="row-glyph">&#127917;</span>
                 </span>
                 <span class="row-body">
-                    <span class="row-title">Changeover</span>
-                    <span class="row-desc">The last stagehand of a closing theater runs a forty-count scene change beside the house's pale memories of every pass already made. Contradict history and the stage manager calls a hold.</span>
+                    <span class="row-title">체인지오버</span>
+                    <span class="row-desc">문을 닫는 극장의 마지막 무대 담당이, 이미 지나간 모든 회차에 대한 극장의 창백한 기억 곁에서 마흔 박자짜리 장면 전환을 진행합니다. 기록과 모순되면 무대감독이 정지를 외칩니다.</span>
                 </span>
                 <span class="row-meta">
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Fable 5</span><span class="model-effort">Ultra</span></span>
-                    <span class="enter">Enter loop &#9656;</span>
+                    <span class="enter">루프 들어가기 ▸</span>
                 </span>
             </a>
 
@@ -794,12 +794,12 @@
                     <span class="row-glyph">&#127932;</span>
                 </span>
                 <span class="row-body">
-                    <span class="row-title">What the Cylinder Keeps</span>
-                    <span class="row-desc">A Swiss cylinder music box, wound and left. Every step the dancer takes is pinned into the brass, and next turn a tarnished figure stamped from her pattern takes it again on the same note. Weight the treadles, shove the painted flats, carry the winding key to the escapement &mdash; contradict the pins and the comb snags.</span>
+                    <span class="row-title">원통이 간직하는 것</span>
+                    <span class="row-desc">감아 두고 놓아 둔 스위스 원통 오르골. 무용수가 내딛는 모든 걸음이 놋쇠에 박히고, 다음 차례에는 그녀의 패턴으로 찍어 낸 빛바랜 인형이 같은 음에 그 걸음을 다시 밟습니다. 페달에 무게를 싣고, 그림 판자를 밀고, 태엽 열쇠를 탈진기까지 옮기세요. 핀과 모순되면 빗이 걸립니다.</span>
                 </span>
                 <span class="row-meta">
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Fable 5.1</span><span class="model-effort">Max</span></span>
-                    <span class="enter">Enter loop &#9656;</span>
+                    <span class="enter">루프 들어가기 ▸</span>
                 </span>
             </a>
 
@@ -811,12 +811,12 @@
                     <span class="row-glyph">&#9737;</span>
                 </span>
                 <span class="row-body">
-                    <span class="row-title">The Untold Hour</span>
-                    <span class="row-desc">A tremor has shaken the style out of every dial in a masonry observatory, and an hour no dial can tell does not pass. Each time it comes round, the shadow you last threw gets up and walks it again, key for key. Shade the sun-eyes, roll the stone globes, read the gnomon's shadow for when a walled eye will blink, carry the style to its Seat &mdash; contradict a shade and the sun goes in. In the last court, keep the Astronomer's forty-year-old shade true.</span>
+                    <span class="row-title">말해지지 않은 시간</span>
+                    <span class="row-desc">지진이 석조 천문대의 모든 해시계에서 바늘을 흔들어 떨어뜨렸고, 어떤 시계도 알려 줄 수 없는 시간은 흐르지 않습니다. 시간이 돌아올 때마다 마지막에 드리운 그림자가 일어나 한 걸음 한 걸음 같은 길을 다시 걷습니다. 태양의 눈을 가리고, 돌 구슬을 굴리고, 그노몬의 그림자를 읽어 벽 속 눈이 언제 깜빡일지 알아내고, 바늘을 제자리로 옮기세요.</span>
                 </span>
                 <span class="row-meta">
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Fable 5.2</span><span class="model-effort">High</span></span>
-                    <span class="enter">Step onto the Threshold &#9656;</span>
+                    <span class="enter">문턱에 서기 ▸</span>
                 </span>
             </a>
 
@@ -828,12 +828,12 @@
                     <span class="row-glyph">&#127929;</span>
                 </span>
                 <span class="row-body">
-                    <span class="row-title">The Organist's Ledger</span>
-                    <span class="row-desc">Sustain cathedral air pressure across deterministic measures. Coordinate prior verses, manage pedal valves, and prevent dissonant ruptures.</span>
+                    <span class="row-title">오르가니스트의 장부</span>
+                    <span class="row-desc">결정론적인 마디 동안 대성당의 공기압을 유지하세요. 앞선 절들을 맞추고, 페달 밸브를 관리하고, 불협화음의 파열을 막으세요.</span>
                 </span>
                 <span class="row-meta">
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-google"></use></svg><span class="model-name">Gemini 3.6 Flash</span><span class="model-effort">High</span></span>
-                    <span class="enter">Enter loop &#9656;</span>
+                    <span class="enter">루프 들어가기 ▸</span>
                 </span>
             </a>
 
@@ -845,12 +845,12 @@
                     <span class="row-glyph">&#9881;</span>
                 </span>
                 <span class="row-body">
-                    <span class="row-title">The Repeater at Pont-Neuf</span>
-                    <span class="row-desc">In the 1897 pneumatic sorting vault of Paris, spool punched copper ribbons into Maelzel Automata to hold vacuum treadles, shove wicker hampers, and transmit imperial dispatches &mdash; deviate from recorded paper and the escapements shear.</span>
+                    <span class="row-title">퐁뇌프의 리피터</span>
+                    <span class="row-desc">1897년 파리의 공압 분류 금고에서 구멍 뚫린 구리 리본을 멜첼 오토마타에 감아 진공 페달을 유지하고, 버들 바구니를 밀고, 제국의 급보를 전송하세요. 기록된 종이에서 벗어나면 탈진기가 부러집니다.</span>
                 </span>
                 <span class="row-meta">
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-google"></use></svg><span class="model-name">Gemini 3.8 Flash</span><span class="model-effort">High</span></span>
-                    <span class="enter">Enter loop &#9656;</span>
+                    <span class="enter">루프 들어가기 ▸</span>
                 </span>
             </a>
 
@@ -862,12 +862,12 @@
                     <span class="row-glyph">&#128208;</span>
                 </span>
                 <span class="row-body">
-                    <span class="row-title">The Boxwood Understudies</span>
-                    <span class="row-desc">Lyon, 1804, four hours before the Guild Syndics knock. Deafened joiner Lazare Vian buckles on a brass Scribing Harness that punches every stride and load-notch into oiled Manila card-laces hung inside four life-sized Jura-boxwood understudies. Depress the loom-treadles, heave nine-stone plumb-blocks, seat each master organ in its cradle &mdash; rob a blind rig of the load its pawl expects and the Jacquard Drum seizes.</span>
+                    <span class="row-title">회양목 대역들</span>
+                    <span class="row-desc">1804년 리옹, 길드 감독관들이 문을 두드리기 네 시간 전. 귀가 먼 목수 라자르 비앙이 황동 필기 하네스를 차면, 걸음과 하중 눈금이 모두 기름 먹인 마닐라 카드 끈에 뚫려 실물 크기의 쥐라 회양목 대역 넷 안에 걸립니다. 직기 페달을 밟고, 9스톤짜리 추를 들어 올리고, 각 마스터 오르간을 받침대에 앉히세요.</span>
                 </span>
                 <span class="row-meta">
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-google"></use></svg><span class="model-name">Gemini 4 Carbon</span><span class="model-effort">High</span></span>
-                    <span class="enter">Buckle the harness &#9656;</span>
+                    <span class="enter">하네스 차기 ▸</span>
                 </span>
             </a>
 
@@ -879,12 +879,12 @@
                     <span class="row-glyph">&#127800;</span>
                 </span>
                 <span class="row-body">
-                    <span class="row-title">Jack in the Green</span>
-                    <span class="row-desc">Midsummer Eve on a village green. Each rehearsal you dance, the turf keeps and replays beside you as a Footfall of blossom-light. Roll the wain, hold the flowered marks, crown the pole with the garland &mdash; cross a worn step and the ribbons knot.</span>
+                    <span class="row-title">잭 인 더 그린</span>
+                    <span class="row-desc">하지 전야의 마을 광장. 리허설에서 춤출 때마다 잔디가 그것을 기억해 꽃빛 발자국으로 곁에서 다시 재생합니다. 수레를 굴리고, 꽃 장식된 표시를 지키고, 기둥에 화환을 씌우세요. 닳은 걸음을 가로지르면 리본이 엉킵니다.</span>
                 </span>
                 <span class="row-meta">
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-zai"></use></svg><span class="model-name">GLM-5.3</span><span class="model-effort">Max</span></span>
-                    <span class="enter">Enter loop &#9656;</span>
+                    <span class="enter">루프 들어가기 ▸</span>
                 </span>
             </a>
 
@@ -896,12 +896,12 @@
                     <span class="row-glyph">&#129526;</span>
                 </span>
                 <span class="row-body">
-                    <span class="row-title">The Loom That Ate the Dawn</span>
-                    <span class="row-desc">Finish a dead weaver's last dawn beside Woven Figures made from your prior footfalls. Hold treadles, seat boat-shuttles, and protect every older stitch from a Snarl.</span>
+                    <span class="row-title">새벽을 삼킨 베틀</span>
+                    <span class="row-desc">죽은 직공의 마지막 새벽을 이전 발자국으로 만들어진 직조 인물들 곁에서 마무리하세요. 페달을 누르고, 북을 끼우고, 모든 오래된 바늘땀을 엉킴에서 지키세요.</span>
                 </span>
                 <span class="row-meta">
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-openai"></use></svg><span class="model-name">GPT-5.6 Sol</span><span class="model-effort">Ultra</span></span>
-                    <span class="enter">Enter loop &#9656;</span>
+                    <span class="enter">루프 들어가기 ▸</span>
                 </span>
             </a>
 
@@ -913,12 +913,12 @@
                     <span class="row-glyph">&#9682;</span>
                 </span>
                 <span class="row-body">
-                    <span class="row-title">A Kiln of Small Mercies</span>
-                    <span class="row-desc">Bring me three unfinished goodbyes. I will remember your thirty-six footfalls in ash; protect those earlier hands, or my clay will crack.</span>
+                    <span class="row-title">작은 자비의 가마</span>
+                    <span class="row-desc">끝내지 못한 작별 셋을 가져오세요. 서른여섯 걸음을 재로 기억하겠습니다. 앞선 손들을 지키지 않으면 제 흙이 갈라집니다.</span>
                 </span>
                 <span class="row-meta">
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-openai"></use></svg><span class="model-name">GPT-6 Astra</span><span class="model-effort">Max</span></span>
-                    <span class="enter">Enter kiln &#9656;</span>
+                    <span class="enter">가마 들어가기 ▸</span>
                 </span>
             </a>
 
@@ -930,12 +930,12 @@
                     <span class="row-glyph">&#127838;</span>
                 </span>
                 <span class="row-body">
-                    <span class="row-title">The Kneading Office</span>
-                    <span class="row-desc">A fen-edge bakery between the kneading-bell and the oven-bell. The draught holds your earlier steps in the flour; weight the hearth-stones, shoulder the trough, and set the starter in the niche without denying a hand the room it already walked.</span>
+                    <span class="row-title">반죽 사무소</span>
+                    <span class="row-desc">반죽 종과 오븐 종 사이, 늪지 가장자리의 빵집. 바람은 밀가루 속에 앞선 발걸음을 간직합니다. 화덕 돌에 무게를 싣고, 반죽통을 어깨에 메고, 이미 지나간 손이 걷던 자리를 부정하지 않은 채 효모를 벽감에 두세요.</span>
                 </span>
                 <span class="row-meta">
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-xai"></use></svg><span class="model-name">Grok 4.7</span><span class="model-effort">Xhigh</span></span>
-                    <span class="enter">Enter the office &#9656;</span>
+                    <span class="enter">사무소 들어가기 ▸</span>
                 </span>
             </a>
 
@@ -947,12 +947,12 @@
                     <span class="row-glyph">&#10199;</span>
                 </span>
                 <span class="row-body">
-                    <span class="row-title">Paradox Vault</span>
-                    <span class="row-desc">Rob a vault by cooperating with your past selves. Every loop, your old inputs replay beside you &mdash; move one box they depended on and history tears open.</span>
+                    <span class="row-title">패러독스 금고</span>
+                    <span class="row-desc">과거의 나와 협력해 금고를 털어 보세요. 루프마다 이전 입력이 곁에서 재생되므로, 그들이 의존한 상자를 하나라도 옮기면 역사가 찢어집니다.</span>
                 </span>
                 <span class="row-meta">
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Opus 5</span><span class="model-effort">High</span></span>
-                    <span class="enter">Enter loop &#9656;</span>
+                    <span class="enter">루프 들어가기 ▸</span>
                 </span>
             </a>
 
@@ -964,12 +964,12 @@
                     <span class="row-glyph">&#129474;</span>
                 </span>
                 <span class="row-body">
-                    <span class="row-title">The Standing Salt</span>
-                    <span class="row-desc">Walk a 1670s salt-pan alone, beside four shifts of hardened salt repeating your earlier work exactly. Weight the tread-boards, shoulder the loaves, carry the mother to the crib. Contradict what you already did and the salt slakes.</span>
+                    <span class="row-title">서 있는 소금</span>
+                    <span class="row-desc">1670년대 염전을 홀로 걷습니다. 굳어 버린 네 교대의 소금이 당신의 앞선 일을 그대로 반복합니다. 디딤판에 무게를 싣고, 빵을 어깨에 메고, 어미 소금을 곳간으로 나르세요. 이미 한 일과 모순되면 소금이 녹아내립니다.</span>
                 </span>
                 <span class="row-meta">
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Opus 5</span><span class="model-effort">Ultra</span></span>
-                    <span class="enter">Enter loop &#9656;</span>
+                    <span class="enter">루프 들어가기 ▸</span>
                 </span>
             </a>
 
@@ -981,12 +981,12 @@
                     <span class="row-glyph">&#9765;</span>
                 </span>
                 <span class="row-body">
-                    <span class="row-title">True of Voice</span>
-                    <span class="row-desc">Hori, a dead tomb-painter, walks the hours of the night he once drew on kings' walls, and Thoth writes every spent turning onto a clay shabti that walks it again beside him. Weigh the balance pans, shove Sokar's bull-weights, carry your name, shadow, ba and heart to each gate &mdash; make a liar of the record and Apep swallows the hour. In the last hour, keep what your daughter remembers of you true.</span>
+                    <span class="row-title">목소리에 참되게</span>
+                    <span class="row-desc">죽은 무덤 화가 호리는 한때 왕들의 벽에 그렸던 밤의 시간들을 걷고, 토트는 지나간 모든 순환을 점토 샤브티에 새겨 그가 곁에서 다시 걷게 합니다. 저울 접시를 달고, 소카르의 황소 추를 밀고, 이름과 그림자와 바와 심장을 각 문으로 나르세요. 기록을 거짓으로 만들면 아페프가 그 시간을 삼킵니다.</span>
                 </span>
                 <span class="row-meta">
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-anthropic"></use></svg><span class="model-name">Opus 5.5</span><span class="model-effort">Max</span></span>
-                    <span class="enter">Open the record &#9656;</span>
+                    <span class="enter">기록 열기 ▸</span>
                 </span>
             </a>
 
@@ -998,19 +998,19 @@
                     <span class="row-glyph">&#128700;</span>
                 </span>
                 <span class="row-body">
-                    <span class="row-title">The Weight and the Wick</span>
-                    <span class="row-desc">Eleven days without sleep on a rock station, where the light turns because a weight is falling, and the tower keeps every watch you have already kept walking the room beside you. Hold the treadles, shove the oil truck, shoulder the can, dress the wick &mdash; and contradict your own hand, and the trace tears.</span>
+                    <span class="row-title">추와 심지</span>
+                    <span class="row-desc">바위 위 등대 기지에서 잠 없이 보낸 열하루. 추가 떨어지기 때문에 빛이 돌고, 탑은 이미 마친 모든 당직을 곁에서 걸어 다니게 합니다. 페달을 잡고, 기름 수레를 밀고, 통을 어깨에 메고, 심지를 다듬으세요. 자기 손과 모순되면 궤적이 찢어집니다.</span>
                 </span>
                 <span class="row-meta">
                     <span class="model-tag"><svg class="model-logo" aria-hidden="true"><use href="#logo-other"></use></svg><span class="model-name">Space Bunny Alpha</span><span class="model-effort">Max</span></span>
-                    <span class="enter">Go on watch &#9656;</span>
+                    <span class="enter">당직 서기 ▸</span>
                 </span>
             </a>
 
-            <div class="no-results" style="display:none">No loops match that filter.</div>
+            <div class="no-results" style="display:none">필터에 맞는 루프가 없습니다.</div>
         </nav>
 
-        <footer>Part of <a href="../">Fun with AI</a> &nbsp;//&nbsp; cycle &#8734;</footer>
+        <footer>소속: <a href="../">AI와 함께 놀기</a> // 사이클 ∞</footer>
     </main>
 
     <script>
