@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>MNEMOSYNE: The Marginalia War</title>
+<title>MNEMOSYNE: 여백 전쟁</title>
 <style>
   :root {
     --vellum-light: #f5ebd6;
@@ -751,11 +751,11 @@
         <span class="stat-val crimson" id="ui-lives">20</span>
       </div>
       <div class="stat-pill" title="Current Folio Wave">
-        <span class="stat-label">Wave</span>
+        <span class="stat-label">웨이브</span>
         <span class="stat-val verdigris" id="ui-wave">1 / 20</span>
       </div>
       <div class="stat-pill" title="Memories Preserved (Score)">
-        <span class="stat-label">Score</span>
+        <span class="stat-label">점수</span>
         <span class="stat-val" id="ui-score">0</span>
       </div>
     </div>
@@ -765,7 +765,7 @@
       <button class="brass-btn" id="btn-autowave" title="Toggle automatic wave start">Auto-Wave: Off</button>
       <button class="brass-btn" id="btn-rebind" title="Generate a brand new random calligraphic track">Re-bind Page</button>
       <button class="brass-btn" id="btn-codex" title="Read the Bestiary & Marginalia Lore">Codex & Lore</button>
-      <button class="brass-btn" id="btn-audio" title="Toggle Procedural Chimes & Quill SFX">Audio: On</button>
+      <button class="brass-btn" id="btn-audio" title="Toggle Procedural Chimes & Quill SFX">오디오: 켜짐</button>
     </div>
   </header>
 
@@ -3363,7 +3363,7 @@ document.getElementById('btn-speed').addEventListener('click', (e) => {
 
 document.getElementById('btn-autowave').addEventListener('click', (e) => {
   game.autoWave = !game.autoWave;
-  e.currentTarget.textContent = `Auto-Wave: ${game.autoWave ? 'On' : 'Off'}`;
+  e.currentTarget.textContent = `Auto-Wave: ${game.autoWave ? 'On' : '꺼짐'}`;
   e.currentTarget.classList.toggle('active-toggle', game.autoWave);
 });
 
@@ -3378,7 +3378,7 @@ document.getElementById('btn-rebind').addEventListener('click', () => {
 
 document.getElementById('btn-audio').addEventListener('click', (e) => {
   sfx.enabled = !sfx.enabled;
-  e.currentTarget.textContent = `Audio: ${sfx.enabled ? 'On' : 'Off'}`;
+  e.currentTarget.textContent = `Audio: ${sfx.enabled ? 'On' : '꺼짐'}`;
 });
 
 // Lore & Bestiary Modal controls

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Meadow Guard TD</title>
+  <title>메도우 가드 TD</title>
   <style>
     :root {
       --bg-1: #f6f0d8;
@@ -635,7 +635,7 @@
     <header class="topbar">
       <div class="brand">
         <span class="eyebrow">Standalone single-file tower defense</span>
-        <h1>Meadow Guard TD</h1>
+        <h1>메도우 가드 TD</h1>
         <p class="subtitle">Build a playful little gauntlet of towers on a fresh random track, hold twenty handcrafted-style waves and beyond, then spend each intermission tuning your lineup before the next bug parade arrives.</p>
       </div>
       <div class="stat-strip">
@@ -648,7 +648,7 @@
           <strong class="stat-value" id="goldValue">180</strong>
         </div>
         <div class="stat-card">
-          <span class="stat-label">Next Wave</span>
+          <span class="stat-label">다음 웨이브</span>
           <strong class="stat-value" id="waveValue">1 / 20+</strong>
         </div>
         <div class="stat-card">
@@ -970,8 +970,8 @@
     };
 
     const TRACK_FIRST = ["Sunlit", "Buttercup", "Picnic", "Breezy", "Thistledown", "Honey", "Fern", "Poppy", "Golden", "Pebble"];
-    const TRACK_LAST = ["Hollow", "Meadow", "Run", "Loop", "Corner", "Bend", "Vale", "Pass", "Hedge", "Rise"];
-    const WAVE_ADJ = ["Morning", "Breezy", "Bouncy", "Peppery", "Tidy", "Sunspot", "Wiggly", "Honeyed", "Zippy", "Copper", "Cloudy", "Brisk"];
+    const TRACK_LAST = ["Hollow", "Meadow", "실행", "루프", "Corner", "Bend", "Vale", "Pass", "Hedge", "Rise"];
+    const WAVE_ADJ = ["아침", "Breezy", "Bouncy", "Peppery", "Tidy", "Sunspot", "Wiggly", "Honeyed", "Zippy", "Copper", "Cloudy", "Brisk"];
     const WAVE_NOUN = ["Mischief", "March", "Parade", "Shuffle", "Rush", "Rattle", "Hop", "Patrol", "Stampede", "Jamboree", "Tangle", "Stomp"];
 
     const state = {
@@ -1450,7 +1450,7 @@
       sellButton.textContent = selectedTower ? `Sell (${Math.round(selectedTower.invested * 0.7)} Sun)` : "Sell";
 
       const panelWave = state.intermission || !state.currentWave ? getUpcomingWave() : state.currentWave;
-      waveTitle.textContent = `${state.intermission ? "Wave" : "Live Wave"} ${panelWave.number}: ${panelWave.name}`;
+      waveTitle.textContent = `${state.intermission ? "웨이브" : "Live Wave"} ${panelWave.number}: ${panelWave.name}`;
       waveSubtitle.textContent = state.intermission
         ? panelWave.subtitle
         : `${panelWave.subtitle} Finish the lane to reopen tower upgrades.`;

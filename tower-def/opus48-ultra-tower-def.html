@@ -229,9 +229,9 @@
     </div>
 
     <div id="controls" class="hud">
-      <button class="btn icon" id="pauseBtn" title="Pause">⏸</button>
-      <button class="btn icon" id="speedBtn" title="Speed">1×</button>
-      <button class="btn icon" id="muteBtn" title="Mute">🔊</button>
+      <button class="btn icon" id="pauseBtn" title="일시정지">⏸</button>
+      <button class="btn icon" id="speedBtn" title="속도">1×</button>
+      <button class="btn icon" id="muteBtn" title="음소거">🔊</button>
     </div>
 
     <div id="tide" class="hud">
@@ -252,7 +252,7 @@
 
     <!-- Start overlay -->
     <div class="overlay" id="startOverlay">
-      <h1 class="title">Tidepool Tactics</h1>
+      <h1 class="title">물웅덩이 전술</h1>
       <div class="subtitle">✦ Defenders of the Droplet ✦</div>
       <div class="tag">One drop of ocean. A thousand tiny teeth. Hold the roe until the tide turns.</div>
       <div class="howto">
@@ -1938,7 +1938,7 @@ function startGame(){
   $('startOverlay').classList.add('hidden'); $('endOverlay').classList.add('hidden');
   $('pauseBtn').textContent='⏸'; $('speedBtn').textContent='1×';
   cancelArm(); closeCard(); updateHUD();
-  spawnBanner('Tidepool Tactics','Place your first hero, then press 🐚 Send Wave.',2600);
+  spawnBanner('물웅덩이 전술','Place your first hero, then press 🐚 Send Wave.',2600);
 }
 function endGame(win){
   if(G.state==='over')return;

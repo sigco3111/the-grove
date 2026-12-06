@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -222,8 +222,8 @@
     <div id="hud-title">the garden sleeps</div>
     <div class="hud-group">
       <button class="hbtn" id="btn-speed" title="Game speed (F)">1×</button>
-      <button class="hbtn" id="btn-pause" title="Pause (P)">❚❚</button>
-      <button class="hbtn on" id="btn-sound" title="Sound">♪</button>
+      <button class="hbtn" id="btn-pause" title="일시정지 (P)">❚❚</button>
+      <button class="hbtn on" id="btn-sound" title="소리">♪</button>
       <button class="hbtn" id="btn-codex" title="Codex (C)">✧</button>
     </div>
   </header>
@@ -244,14 +244,14 @@
       </div>
 
       <div id="bmenu" aria-hidden="true">
-        <button class="bm-core" id="bm-close" aria-label="Close">✕</button>
+        <button class="bm-core" id="bm-close" aria-label="닫기">✕</button>
       </div>
 
       <div id="tpanel" class="hide">
         <div class="tp-head">
           <canvas id="tp-icon" width="88" height="88"></canvas>
           <div><b id="tp-name">Tower</b><span class="tp-tier" id="tp-tier">TIER I</span></div>
-          <button id="tp-close" aria-label="Close">✕</button>
+          <button id="tp-close" aria-label="닫기">✕</button>
         </div>
         <div id="tp-flavor"></div>
         <div id="tp-stats"></div>
@@ -278,16 +278,16 @@
         <ul class="rules">
           <li><b>Cultivate</b> — tap any cavern floor to plant one of five living towers.</li>
           <li><b>Bloom</b> — tap a tower to upgrade it, four blooms deep. Between waves you have time to tend.</li>
-          <li><b>Survive</b> — 24 waves of the Tide. Each vigil grows a new, random vein.</li>
+          <li><b>생존</b> — 24 waves of the Tide. Each vigil grows a new, random vein.</li>
           <li><b>Be bold</b> — summoning a wave early earns bonus lightmotes ✦.</li>
         </ul>
-        <div class="rowbtns"><button class="btn" id="btn-begin" style="font-size:16px;padding:12px 34px">Begin the Vigil</button></div>
+        <div class="rowbtns"><button class="btn" id="btn-begin" style="font-size:16px;padding:12px 34px">불침번 시작</button></div>
       </div>
     </div>
 
     <div class="overlay hide" id="ov-end">
       <div class="card">
-        <h1 id="end-title" style="font-size:clamp(24px,5vw,34px)">THE LIGHT HOLDS</h1>
+        <h1 id="end-title" style="font-size:clamp(24px,5vw,34px)">빛이 버팁니다</h1>
         <div class="sub" id="end-sub"></div>
         <p id="end-text"></p>
         <div class="endstats" id="end-stats"></div>
@@ -687,7 +687,7 @@ function winGame(){
   showEnd(true);
 }
 function showEnd(won){
-  el.endTitle.textContent=won?'THE LIGHT HOLDS':'THE LIGHT FADES';
+  el.endTitle.textContent=won?'빛이 버팁니다':'THE LIGHT FADES';
   el.endTitle.style.color=won?'var(--teal)':'var(--rose)';
   el.endSub.textContent=won?'the vigil, kept':'the vigil, broken at wave '+S.wave;
   el.endText.textContent=won
@@ -1425,7 +1425,7 @@ function statRows(type,tier){
   const tr=TOWERS[type].tiers[tier],rows=[];
   if(tr.dmg!=null)rows.push(['Bite',tr.dmg]);
   if(tr.rate!=null)rows.push(['Tempo',tr.rate+'/s']);
-  if(tr.range!=null)rows.push(['Reach',tr.range]);
+  if(tr.range!=null)rows.push(['도달',tr.range]);
   if(tr.slow!=null)rows.push(['Lure','−'+Math.round(tr.slow*100)+'% speed']);
   if(tr.dps!=null&&tr.dps>0)rows.push(['Sear',tr.dps+'/s']);
   if(tr.splash!=null)rows.push(['Splash',tr.splash]);

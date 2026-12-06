@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -671,7 +671,7 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
 
 <div class="app" id="app">
   <header class="topbar">
-    <div class="brand">Umberfold<small>The Long Night</small></div>
+    <div class="brand">엄버폴드<small>The Long Night</small></div>
     <div class="scene-chip" aria-live="polite">
       <span class="num" id="hudSceneNum">Before the curtain</span>
       <span class="ttl" id="hudSceneTitle">Dusk</span>
@@ -693,13 +693,13 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
       </div>
     </div>
     <div class="ctrl">
-      <button class="icon-btn" id="btnPause" type="button" aria-label="Pause (P)" title="Pause (P)"><svg class="i"><use href="#i-pause"/></svg></button>
-      <div class="speed" role="group" aria-label="Game speed">
+      <button class="icon-btn" id="btnPause" type="button" aria-label="일시정지 (P)" title="일시정지 (P)"><svg class="i"><use href="#i-pause"/></svg></button>
+      <div class="speed" role="group" aria-label="게임 속도">
         <button type="button" data-speed="1" aria-pressed="true" title="Normal speed">1×</button><button type="button" data-speed="2" aria-pressed="false" title="Double speed">2×</button><button type="button" data-speed="3" aria-pressed="false" title="Triple speed (F cycles)">3×</button>
       </div>
       <button class="icon-btn" id="btnSound" type="button" aria-label="Sound (N)" title="Sound (N)"><svg class="i"><use href="#i-sound"/></svg></button>
       <button class="icon-btn" id="btnBook" type="button" aria-label="Prompt book (B)" title="Prompt book (B)"><svg class="i"><use href="#i-book"/></svg></button>
-      <button class="icon-btn" id="btnMenu" type="button" aria-label="Menu" title="Menu"><svg class="i"><use href="#i-menu"/></svg></button>
+      <button class="icon-btn" id="btnMenu" type="button" aria-label="메뉴" title="메뉴"><svg class="i"><use href="#i-menu"/></svg></button>
     </div>
   </header>
 
@@ -710,7 +710,7 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
       <div class="boss" id="bossBar" hidden><div class="boss-name" id="bossName"></div><div class="boss-track"><div class="boss-fill" id="bossFill"></div></div></div>
       <div class="intertitle" id="intertitle" aria-live="polite"><div class="k" id="itK"></div><div class="t" id="itT"></div></div>
       <div class="hint" id="hint"></div>
-      <div class="paused-tag" id="pausedTag" hidden>Paused</div>
+      <div class="paused-tag" id="pausedTag" hidden>일시정지됨</div>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </div>
   </main>
@@ -728,7 +728,7 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
 <div class="overlay title show" id="titleScreen" role="dialog" aria-modal="true" aria-labelledby="titleWord">
   <div class="title-card">
     <div class="tc-a">
-      <h1 class="title-word" id="titleWord">Umberfold</h1>
+      <h1 class="title-word" id="titleWord">엄버폴드</h1>
       <div class="title-sub">a shadow play for the longest night</div>
       <div class="flourish" aria-hidden="true"><svg viewBox="0 0 40 28"><use href="#i-moth"/></svg></div>
       <div class="prologue" id="prologue"></div>
@@ -744,7 +744,7 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
         <span>Night No. <b class="night-no" id="nightNo">0</b></span>
         <button class="link-btn" id="btnReroll" type="button" title="Cut a new road into the screen">Cut a new road</button>
         <span class="dot-sep">·</span>
-        <button class="link-btn" id="btnHow" type="button">How to play</button>
+        <button class="link-btn" id="btnHow" type="button">플레이 방법</button>
         <span class="dot-sep">·</span>
         <button class="link-btn" id="btnTitleBook" type="button">Prompt book</button>
       </div>
@@ -755,7 +755,7 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
 
 <div class="overlay" id="menuModal" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
   <div class="dialog sheet">
-    <h2 id="menuTitle">Intermission</h2>
+    <h2 id="menuTitle">막간</h2>
     <div class="sub">The audience shuffles. Old Sun hisses behind the paper.</div>
     <div class="menu-list">
       <button class="btn" id="mResume" type="button">Resume the play</button>
@@ -774,7 +774,7 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
 
 <div class="overlay" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="bookTitle">
   <div class="dialog sheet book">
-    <div class="book-head"><h2 id="bookTitle">The Prompt Book</h2><button class="close-x" id="bookClose" type="button" aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button></div>
+    <div class="book-head"><h2 id="bookTitle">The Prompt Book</h2><button class="close-x" id="bookClose" type="button" aria-label="닫기"><svg class="i"><use href="#i-close"/></svg></button></div>
     <div class="tabs" role="tablist" id="bookTabs">
       <button role="tab" data-tab="night" aria-selected="true" type="button">The Long Night</button>
       <button role="tab" data-tab="company" aria-selected="false" type="button">The Company</button>
@@ -915,7 +915,7 @@ const TOWER_ORDER = ['heron', 'glim', 'bramble', 'lune', 'teller'];
 const SHADOWS = {
   wanderer: { name: 'Wanderer', hp: 44, speed: 1.25, reward: 4, lamp: 1, size: 0.42, anim: 1.5,
     lore: 'Somebody\'s. Coat, hat, somewhere to be.', ability: 'Walks the road at an honest pace.' },
-  moth: { name: 'Moth', hp: 15, speed: 2.1, reward: 2, lamp: 1, size: 0.3, anim: 5,
+  moth: { name: '나방', hp: 15, speed: 2.1, reward: 2, lamp: 1, size: 0.3, anim: 5,
     lore: 'They would follow the lamp even if they had bodies.', ability: 'Fast and fragile. Arrives in clouds.' },
   cat: { name: 'The Baker\'s Cat', hp: 38, speed: 1.55, reward: 4, lamp: 1, size: 0.38, anim: 2.2, pounce: true,
     lore: 'Rude, as noted.', ability: 'Pounces forward in quick bursts.' },
@@ -3740,12 +3740,12 @@ function bump(id, cls) { const n = $(id); n.classList.remove(cls); void n.offset
 
 function statTriple(type, st, t) {
   switch (type) {
-    case 'heron': return [['Snip', Math.round(st.dmg) + (st.twin ? ' ×2' : '')], ['Per sec', fmt(st.rate)], ['Reach', fmt(st.range)]];
+    case 'heron': return [['Snip', Math.round(st.dmg) + (st.twin ? ' ×2' : '')], ['Per sec', fmt(st.rate)], ['도달', fmt(st.range)]];
     case 'glim': return [['Burn/s', Math.round(st.dps)], ['Circle', fmt(st.range)], st.flare ? ['Flare', Math.round(st.flare)] : ['Scorch', st.scorch ? '+' + Math.round(st.scorch * 100) + '%' : 'none']];
-    case 'bramble': return [['Beat', Math.round(st.dmg) + (st.double ? '+' : '')], ['Per sec', fmt(st.rate)], ['Reach', fmt(st.range)]];
+    case 'bramble': return [['Beat', Math.round(st.dmg) + (st.double ? '+' : '')], ['Per sec', fmt(st.rate)], ['도달', fmt(st.range)]];
     case 'lune': {
       const lb = t ? t.lampBonus : 1;
-      return [['Beam', Math.round(st.dmg * lb) + (st.twin ? ' ×2' : '')], ['Reach', fmt(st.range)], ['Lamp', t ? '+' + Math.round((lb - 1) * 100) + '%' : 'up to +30%']];
+      return [['Beam', Math.round(st.dmg * lb) + (st.twin ? ' ×2' : '')], ['도달', fmt(st.range)], ['Lamp', t ? '+' + Math.round((lb - 1) * 100) + '%' : 'up to +30%']];
     }
     case 'teller': return [['Boost', '+' + Math.round(st.buffDmg * 100) + '%'], ['Circle', fmt(st.aura)], ['Letter', Math.round(st.dmg)]];
   }
@@ -3946,7 +3946,7 @@ const UI = {
       h.paused = paused;
       $('pausedTag').hidden = !paused;
       $('btnPause').innerHTML = '<svg class="i"><use href="#i-' + (paused ? 'play' : 'pause') + '"/></svg>';
-      $('btnPause').setAttribute('aria-label', paused ? 'Resume (P)' : 'Pause (P)');
+      $('btnPause').setAttribute('aria-label', paused ? '재개 (P)' : '일시정지 (P)');
     }
     if (this.toastT > 0 && (this.toastT -= dt) <= 0) $('toast').classList.remove('show');
     if (this.sellArmT > 0 && (this.sellArmT -= dt) <= 0) this.renderInspector();
@@ -4008,7 +4008,7 @@ const UI = {
         : 'Old Sun gutters. In the dark every shadow in Umberfold sits down to wait for morning, and not one of them remembers whose it is.<br><br>The prompt book is still open where you left it. The play can be performed again.';
     const reached = encoreRun ? sceneLabel(G.scene) : won ? 'All ' + SCENES.length : sceneLabel(G.scene);
     $('endStats').innerHTML = [
-      [won ? 'Scenes' : 'Reached', reached],
+      [won ? 'Scenes' : '도달', reached],
       ['Sent home', s.home],
       ['Coppers earned', s.earned],
       ['Flame lost', s.lost],

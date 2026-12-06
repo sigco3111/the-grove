@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -707,7 +707,7 @@
     <div class="brand-block">
       <div class="brand-icon">⚗️</div>
       <div class="brand-title">
-        <h1>Essentia</h1>
+        <h1>에센시아</h1>
         <p>The Spagyric Perfumery • Grasse 1888</p>
       </div>
     </div>
@@ -725,7 +725,7 @@
         <span>Watch:</span>
         <span class="val" id="hudWave">1 / 20</span>
       </div>
-      <div class="metric-chip score" title="Score">
+      <div class="metric-chip score" title="점수">
         <span>Score:</span>
         <span class="val" id="hudScore">0</span>
       </div>
@@ -736,7 +736,7 @@
       <button class="btn-ctrl" id="btnSpeed2" title="Fast Speed (2x)">2x</button>
       <button class="btn-ctrl" id="btnSpeed3" title="Super Speed (3x)">3x</button>
       <button class="btn-ctrl" id="btnPause" title="Pause Game (Space)">❚❚</button>
-      <button class="btn-ctrl" id="btnMute" title="Toggle Sound">🔊</button>
+      <button class="btn-ctrl" id="btnMute" title="소리 켜기/끄기">🔊</button>
       <button class="btn-ctrl" id="btnNewTrack" title="Generate New Track">⚗ New Track</button>
       <button class="btn-ctrl" id="btnJournal" title="View Perfumer's Journal">📖 Lore</button>
     </div>
@@ -788,7 +788,7 @@
       <div class="sidebar-section" style="flex:1;">
         <div class="section-title">
           <span>Alembic Crucible</span>
-          <span id="inspectSub">Inspect</span>
+          <span id="inspectSub">조사</span>
         </div>
 
         <div class="inspector-empty" id="inspectorEmpty">
@@ -830,7 +830,7 @@
               <button class="btn-prio" data-prio="first">First</button>
               <button class="btn-prio" data-prio="last">Last</button>
               <button class="btn-prio" data-prio="strong">Strong</button>
-              <button class="btn-prio" data-prio="close">Close</button>
+              <button class="btn-prio" data-prio="close">닫기</button>
             </div>
           </div>
 
@@ -2208,7 +2208,7 @@
           if (!this.selectedPlacedTower) {
             empty.classList.remove('hidden');
             content.classList.add('hidden');
-            document.getElementById('inspectSub').textContent = 'Inspect';
+            document.getElementById('inspectSub').textContent = '조사';
             return;
           }
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -162,13 +162,13 @@
 </head>
 <body>
 <header>
-  <h1><span class="basket">🧺</span> Picnic Panic!</h1>
+  <h1><span class="basket">🧺</span> 피크닉 패닉!</h1>
   <div class="stat" title="Coins — earn by squishing bugs and finishing waves">💰 <span id="uiCoins">0</span></div>
   <div class="stat" title="Snacks left — bugs that reach the basket steal them!">🍪 <span id="uiLives">0</span></div>
   <div class="stat" title="Wave progress">🌊 <span id="uiWave">1/20</span></div>
   <div class="spacer"></div>
   <button id="speedBtn" class="btn-icon" title="Toggle game speed">▶ 1×</button>
-  <button id="pauseBtn" class="btn-icon" title="Pause / resume">⏸</button>
+  <button id="pauseBtn" class="btn-icon" title="일시정지 / 재개">⏸</button>
   <button id="muteBtn" class="btn-icon" title="Sound on/off">🔊</button>
   <button id="newBtn" title="New random map, fresh start">🔁 New Map</button>
 </header>
@@ -288,7 +288,7 @@ const SFX = (()=> {
 const ETYPES = {
   ant:    {hp:24,  spd:55,  reward:4,  dmg:1,  r:11, emoji:'🐜', name:'Ant'},
   wasp:   {hp:16,  spd:100, reward:5,  dmg:1,  r:11, emoji:'🐝', name:'Wasp'},
-  beetle: {hp:78,  spd:36,  reward:9,  dmg:2,  r:14, emoji:'🪲', name:'Beetle'},
+  beetle: {hp:78,  spd:36,  reward:9,  dmg:2,  r:14, emoji:'🪲', name:'딱정벌레'},
   snail:  {hp:150, spd:24,  reward:14, dmg:2,  r:13, armor:3, emoji:'🐌', name:'Snail'},
   spider: {hp:55,  spd:62,  reward:10, dmg:2,  r:13, emoji:'🕷️', name:'Spider', split:'mite'},
   mite:   {hp:9,   spd:115, reward:2,  dmg:1,  r:7,  emoji:'🐞', name:'Mite'},

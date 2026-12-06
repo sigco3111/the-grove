@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=2.0">
-  <title>⚙️ CLOCKWORK DEFENSE · GEARS VS GADGETS</title>
+  <title>⚙️ 태엽 방어 · 톱니바퀴 대 장치</title>
   <style>
     * {
       margin: 0;
@@ -162,7 +162,7 @@
 </head>
 <body>
 <div class="game-container">
-  <canvas id="gameCanvas" width="700" height="500" aria-label="Clockwork tower defense game map"></canvas>
+  <canvas id="gameCanvas" width="700" height="500" aria-label="태엽 타워 디펜스 게임 지도"></canvas>
   <div class="ui-panel">
     <div class="stats">
       <span>⚙️ <span id="goldDisplay">200</span></span>
@@ -174,10 +174,10 @@
     </div>
     <div class="action-buttons">
       <button id="upgradeBtn"><span>🔧</span> Upgrade</button>
-      <button id="nextWaveBtn" class="wave-btn"><span>▶️</span> Next Wave</button>
+      <button id="nextWaveBtn" class="wave-btn"><span>▶️</span> 다음 웨이브</button>
     </div>
   </div>
-  <div style="color:#5e3a1c; margin-top:5px; font-size:0.9rem;">✨ Click on path borders to build · Click tower to upgrade (during break)</div>
+  <div style="color:#5e3a1c; margin-top:5px; font-size:0.9rem;">✨ 길 가장자리를 클릭해 건설 · 탑을 클릭해 강화 (쉬는 시간 동안)</div>
 </div>
 
 <script>
@@ -195,11 +195,11 @@
 
     // ---------- THEME: CLOCKWORK GADGETS ----------
     const TOWER_TYPES = [
-      { name: 'Gearspinner', emoji: '⚙️', baseCost: 60, color: '#b58b4f', description: 'rapid cogs' },
-      { name: 'Tesla Coil', emoji: '⚡', baseCost: 85, color: '#5f9ea0', description: 'chain lightning' },
-      { name: 'CogPult', emoji: '🔄', baseCost: 70, color: '#b8865b', description: 'splash gears' },
-      { name: 'Chronoblaster', emoji: '⏳', baseCost: 100, color: '#ac6b8e', description: 'time slow' },
-      { name: 'Spark Sentry', emoji: '🔆', baseCost: 50, color: '#daa520', description: 'burning lens' }
+      { name: 'Gearspinner', emoji: '⚙️', baseCost: 60, color: '#b58b4f', description: '빠른 톱니' },
+      { name: '테슬라 코일', emoji: '⚡', baseCost: 85, color: '#5f9ea0', description: '연쇄 번개' },
+      { name: 'CogPult', emoji: '🔄', baseCost: 70, color: '#b8865b', description: '광역 톱니' },
+      { name: 'Chronoblaster', emoji: '⏳', baseCost: 100, color: '#ac6b8e', description: '시간 감속' },
+      { name: '스파크 센트리', emoji: '🔆', baseCost: 50, color: '#daa520', description: '불타는 렌즈' }
     ];
 
     // Game state
@@ -413,7 +413,7 @@
       if (gameOver) return;
       if (waveActive) return;
       if (wave > MAX_WAVE) {
-        alert('🎉 You conquered all clockwork waves! Victory!');
+        alert('🎉 모든 태엽 웨이브를 정복했습니다! 승리!');
         return;
       }
       waveActive = true;
@@ -424,7 +424,7 @@
       if (lives <= 0) {
         gameOver = true;
         waveActive = false;
-        alert('💔 The gadgets broke through! Try again.');
+        alert('💔 장치들이 뚫고 들어왔습니다! 다시 도전하세요.');
       }
     }
 
@@ -469,7 +469,7 @@
           wave++;
           updateUI();
           if (wave > MAX_WAVE) {
-            alert('🏆 You defended the clockwork realm! Legendary!');
+            alert('🏆 태엽 왕국을 지켜냈습니다! 전설적입니다!');
             gameOver = true;
           }
         }
@@ -588,12 +588,12 @@
       if (!waveActive && !gameOver && wave<=MAX_WAVE) {
         ctx.fillStyle = '#fffbe4';
         ctx.font = 'bold 18px "Fredoka"';
-        ctx.fillText('⏸️ Break - build/upgrade', 480, 40);
+        ctx.fillText('⏸️ 휴식 - 건설/강화', 480, 40);
       }
       if (gameOver) {
         ctx.fillStyle = '#422c1c';
         ctx.font = 'bold 26px "Fredoka"';
-        ctx.fillText('GAME OVER', 260, 250);
+        ctx.fillText('게임 오버', 260, 250);
       }
     }
 
@@ -622,16 +622,16 @@
         const dist = Math.hypot(mouseX - t.x, mouseY - t.y);
         if (dist < 22) {
           const success = attemptUpgrade(t);
-          if (!success && t.level>=4) alert('🔩 Max level!');
-          else if (!success) alert('Not enough gold for upgrade.');
+          if (!success && t.level>=4) alert('🔩 최대 레벨!');
+          else if (!success) alert('강화할 골드가 부족합니다.');
           return;
         }
       }
       // Otherwise try to place new tower
       const success = buyTower(mouseX, mouseY, selectedTowerType);
       if (!success) {
-        if (gold < TOWER_TYPES[selectedTowerType].baseCost) alert('💰 Not enough gears!');
-        else alert('🚫 Cannot build here (too close to path or another tower)');
+        if (gold < TOWER_TYPES[selectedTowerType].baseCost) alert('💰 톱니바퀴가 부족합니다!');
+        else alert('🚫 여기에는 지을 수 없습니다 (길이나 다른 탑과 너무 가깝습니다)');
       }
     });
 
@@ -653,20 +653,20 @@
 
     upgradeBtn.addEventListener('click', () => {
       if (waveActive || gameOver) {
-        alert('Upgrade only during break!');
+        alert('강화는 휴식 시간에만 가능합니다!');
         return;
       }
       if (towers.length===0) {
-        alert('Build a tower first!');
+        alert('먼저 탑을 지으세요!');
         return;
       }
-      alert('🔧 Click on a tower directly to upgrade it (cost varies).');
+      alert('🔧 탑을 직접 클릭해 강화하세요 (비용은 다양합니다).');
     });
 
     nextWaveBtn.addEventListener('click', () => {
       if (gameOver) return;
       if (waveActive) {
-        alert('Wave already in progress!');
+        alert('웨이브가 이미 진행 중입니다!');
         return;
       }
       nextWave();

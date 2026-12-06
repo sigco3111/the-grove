@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -134,11 +134,11 @@
       <section class="stage" aria-label="Game board and wave controls">
         <div class="stage-top">
           <div class="stage-id"><span class="serial">07</span><div><strong>Wax record hall</strong><small id="route-label">Route newly etched</small></div></div>
-          <div class="hud"><span class="hud-item"><span class="dot"></span> Archive <b id="lives">20</b></span><span class="hud-item coin"><span class="dot"></span> Copper <b id="money">190</b></span><span class="hud-item">Memory <b id="memories">0/20</b></span></div>
+          <div class="hud"><span class="hud-item"><span class="dot"></span> Archive <b id="lives">20</b></span><span class="hud-item coin"><span class="dot"></span> Copper <b id="money">190</b></span><span class="hud-item">기억 <b id="memories">0/20</b></span></div>
         </div>
         <div class="canvas-wrap"><canvas id="board" tabindex="0" aria-describedby="board-hint" aria-label="Museum defense board. Select an instrument, then choose a numbered empty plinth. Use arrow keys and Enter to play with the keyboard."></canvas><div class="board-callout" id="board-hint" role="status" aria-live="polite" aria-atomic="true">Select an instrument, then tap a numbered plinth to place it. The glowing groove is the Hush's route.</div></div>
         <div class="transport">
-          <div class="transport-main"><div class="wave-title"><div class="eyebrow" id="wave-kicker">Preparation · wave 01 of 20</div><h2 id="wave-title">The kettle settles</h2><p id="wave-desc">Ada kept the sound of a kettle clicking off. It meant someone was home to hear it.</p></div><div class="transport-actions"><button id="start-btn" class="primary" type="button">Begin wave ↗</button><button id="speed-btn" class="quiet-btn" type="button" aria-label="Toggle wave speed" disabled>1×</button><button id="pause-btn" class="quiet-btn" type="button" disabled>Pause</button></div></div>
+          <div class="transport-main"><div class="wave-title"><div class="eyebrow" id="wave-kicker">Preparation · wave 01 of 20</div><h2 id="wave-title">The kettle settles</h2><p id="wave-desc">Ada kept the sound of a kettle clicking off. It meant someone was home to hear it.</p></div><div class="transport-actions"><button id="start-btn" class="primary" type="button">Begin wave ↗</button><button id="speed-btn" class="quiet-btn" type="button" aria-label="Toggle wave speed" disabled>1×</button><button id="pause-btn" class="quiet-btn" type="button" disabled>일시정지</button></div></div>
           <div class="underbar"><span id="status-line">The workshop is open. Place instruments before the Hush arrives.</span><div class="enemy-line" id="enemy-line" aria-label="Upcoming enemy types"></div></div>
         </div>
       </section>
@@ -148,7 +148,7 @@
         <section class="sidebar-panel ledger" aria-label="Museum ledger"><div class="panel-head"><h3>The ledger</h3><span class="smallcaps">Fragments recovered</span></div><div class="ledger-body"><p class="entry-number" id="entry-number">Curator's note · 00</p><blockquote id="ledger-quote">“The city did not go silent all at once. It simply stopped noticing.”</blockquote><p id="ledger-detail">Ada Vale put a glass jar beside the last record player and began collecting what everyone else had left behind.</p><div class="ledger-rule" id="ledger-rule" aria-label="Twenty memories to recover"></div></div></section>
       </aside>
     </main>
-    <footer class="microfooter"><span>Made to be opened directly in a browser. No download, network, or account needed.</span><span><button id="sound-btn" class="quiet-btn" type="button" style="min-height:28px;padding:4px 9px;margin-right:7px">Sound off</button><button id="route-btn" class="quiet-btn" type="button" style="min-height:28px;padding:4px 9px">New route</button></span></footer>
+    <footer class="microfooter"><span>Made to be opened directly in a browser. No download, network, or account needed.</span><span><button id="sound-btn" class="quiet-btn" type="button" style="min-height:28px;padding:4px 9px;margin-right:7px">소리 꺼짐</button><button id="route-btn" class="quiet-btn" type="button" style="min-height:28px;padding:4px 9px">New route</button></span></footer>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
@@ -166,7 +166,7 @@
     const TOWERS = [
       {id:'fork',name:'Tuning Fork',role:'Quick · precise',symbol:'♩',color:'#a6e8df',cost:55,desc:'A recovered tuning fork rings directly through one Hush creature. The fastest instrument in the archive.',upgrades:[['Bright Prongs',38,'Sharper first strike'],['Overtone',58,'A longer, clearer reach'],['Harmonic Split',84,'Faster double resonance'],['Perfect Pitch',122,'The note that never misses']]},
       {id:'kettle',name:'Kettle Choir',role:'Splash · clusters',symbol:'♨',color:'#ffc391',cost:90,desc:'A tiny porcelain kettle whistles a warm burst across groups of intruders.',upgrades:[['Hotter Steam',52,'Stronger boiling burst'],['Rolling Boil',76,'Wider splash radius'],['Whistle Jet',108,'Quicker whistle cycle'],['Tea-Time Tempest',152,'A room-filling chorus']]},
-      {id:'loom',name:'Echo Loom',role:'Slow · control',symbol:'≋',color:'#acc9ff',cost:80,desc:'Threads an old melody through the groove, slowing every creature caught in its refrain.',upgrades:[['Wider Thread',45,'Reaches further'],['Held Note',68,'A stronger lingering slow'],['Double Echo',98,'More frequent refrains'],['Endless Refrain',145,'The whole room remembers']]},
+      {id:'loom',name:'Echo Loom',role:'Slow · control',symbol:'≋',color:'#acc9ff',cost:80,desc:'Threads an old melody through the groove, slowing every creature caught in its refrain.',upgrades:[['Wider Thread',45,'Reaches further'],['지속음',68,'A stronger lingering slow'],['Double Echo',98,'More frequent refrains'],['Endless Refrain',145,'The whole room remembers']]},
       {id:'needle',name:'Needle Press',role:'Pierce · long range',symbol:'◈',color:'#f6a3ad',cost:105,desc:'A record needle cuts one straight line through every creature in its path.',upgrades:[['Fine Point',62,'Deeper first cut'],['Deep Cut',88,'More range and weight'],['Through the Groove',124,'Faster piercing strokes'],['Master Recording',178,'A nearly unbreakable line']]},
       {id:'jar',name:'Bell Jar',role:'Aura · support',symbol:'♧',color:'#d7d69b',cost:95,desc:'A glass jar pulses stored music and helps nearby instruments find their tempo.',upgrades:[['Clearer Glass',55,'A wider shared frequency'],['Resonant Rim',78,'Quicker pulses'],['Shared Frequency',112,'A stronger tempo for neighbors'],['Grand Carillon',162,'The archive sings together']]}
     ];
@@ -312,14 +312,14 @@
         const w=WAVES[wave];$('wave-kicker').textContent=`Preparation · wave ${String(wave+1).padStart(2,'0')} of 20`;
         $('wave-title').textContent=w.title;$('wave-desc').textContent=`Protect the jar holding ${w.memory.toLowerCase()}. The groove is freshly etched for tonight.`;
         $('status-line').textContent='Workshop open: build, restore, or sell. Begin when you are ready.';
-        start.textContent='Begin wave ↗';start.disabled=false;speedBtn.disabled=true;pauseBtn.disabled=true;pauseBtn.textContent='Pause';
+        start.textContent='Begin wave ↗';start.disabled=false;speedBtn.disabled=true;pauseBtn.disabled=true;pauseBtn.textContent='일시정지';
         const unique=[...new Set(w.groups.map(g=>g[0]))];$('enemy-line').innerHTML=unique.map(id=>`<span class="enemy-chip" style="--chip:${ENEMIES[id].color}"><i></i>${ENEMIES[id].name}</span>`).join('');
         $('board-hint').textContent=selectedType?`Placing ${TOWERS.find(t=>t.id===selectedType).name}. Tap an empty numbered plinth.`:'Select an instrument, then tap a numbered plinth. Tap a built instrument to restore it.';
       }else if(phase==='wave'){
         $('wave-kicker').textContent=`Now playing · wave ${String(wave+1).padStart(2,'0')} of 20`;
         $('wave-title').textContent=WAVES[wave].title;$('wave-desc').textContent='The Hush is on the groove. The workshop will reopen when the last creature has passed.';
         $('status-line').textContent=`${events.length-eventIndex} waiting · ${enemies.length} on the groove${paused?' · paused':''}`;
-        start.textContent='Wave underway';start.disabled=true;speedBtn.disabled=false;pauseBtn.disabled=false;pauseBtn.textContent=paused?'Resume':'Pause';
+        start.textContent='Wave underway';start.disabled=true;speedBtn.disabled=false;pauseBtn.disabled=false;pauseBtn.textContent=paused?'재개':'일시정지';
         $('board-hint').textContent=paused?'The record is paused. Resume when ready.':'Listen closely. Restoration resumes between waves.';
       }else{
         const won=phase==='victory';$('wave-kicker').textContent=won?'Archive complete · 20 of 20':'Archive lost · shift ended';
@@ -382,7 +382,7 @@
     $('start-btn').addEventListener('click',()=>{if(phase==='victory'||phase==='defeat'){resetGame();return}startWave()});
     $('speed-btn').addEventListener('click',()=>{speed=speed===1?2:1;$('speed-btn').textContent=`${speed}×`;tone(speed===2?590:390,.08)});
     $('pause-btn').addEventListener('click',()=>{if(phase!=='wave')return;paused=!paused;renderWave()});
-    $('sound-btn').addEventListener('click',()=>{soundOn=!soundOn;$('sound-btn').textContent=soundOn?'Sound on':'Sound off';tone(660,.15)});
+    $('sound-btn').addEventListener('click',()=>{soundOn=!soundOn;$('sound-btn').textContent=soundOn?'소리 켜짐':'소리 꺼짐';tone(660,.15)});
     $('route-btn').addEventListener('click',()=>{if((wave>0||towers.length||phase==='wave')&&!confirm('Begin a new shift? This clears the current archive and builds.'))return;resetGame()});
     function resetGame(){towers=[];enemies=[];effects=[];events=[];eventIndex=0;elapsed=0;phase='prep';wave=0;money=190;lives=20;selectedType=null;selectedTower=null;hoverPad=null;padCursor=null;speed=1;paused=false;buildRoute();renderWave();toast(`New groove ${routeNo} etched.`)}
 

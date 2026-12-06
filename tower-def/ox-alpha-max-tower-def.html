@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -235,14 +235,14 @@
 </head>
 <body>
 <header id="hud">
-  <span id="gameTitle">Terra Incognita</span>
+  <span id="gameTitle">테라 인코그니타</span>
   <span class="stat" title="Ink — currency of the Survey"><span class="ico">&#9998;</span><b id="inkVal">0</b></span>
   <span class="stat" id="livesStat" title="Vellum integrity — when it tears, the map is lost"><span class="ico">&#9878;</span><b id="livesVal">0</b></span>
   <span class="stat" title="Current survey wave"><span class="ico">&#9873;</span><b id="waveVal">0</b>/<span id="waveMax">24</span></span>
   <span class="spacer"></span>
   <button id="btnWave" class="primary">Begin Survey</button>
   <button id="btnSpeed" class="iconbtn" title="Expedite the survey">&#9654;1&#215;</button>
-  <button id="btnPause" class="iconbtn" title="Pause">&#10073;&#10073;</button>
+  <button id="btnPause" class="iconbtn" title="일시정지">&#10073;&#10073;</button>
   <button id="btnHelp" class="iconbtn" title="The Field Manual">?</button>
 </header>
 <main>
@@ -253,7 +253,7 @@
     <!-- ============ INTRO TOME ============ -->
     <div class="overlay" id="introOverlay">
       <div class="tome">
-        <h1>Terra Incognita</h1>
+        <h1>테라 인코그니타</h1>
         <div class="rule">&#10022; Here be dragons &#10022;</div>
         <p class="first">The Empire&rsquo;s atlas was once complete. Every coast, every river, every road &mdash; inked, certified, and archived in the Hall of Maps. Then the Fraying began: coastlines unremembered themselves, roads wandered off their bearings, and whole provinces slid quietly off the edge of the known world.</p>
         <p>The Guild&rsquo;s scholars learned a terrible truth. The map does not describe the world &mdash; <em>the world obeys the map</em>. What is drawn endures. What is left blank dissolves into the Unmapped, and the things that live there &mdash; Blots, Errata, the great pale Leviathans of the empty margins &mdash; pour through wherever the ink runs thin.</p>
@@ -364,7 +364,7 @@ const TOWERS=[
   ],
 },
 {
-  id:"compassrose", key:"2", name:"Compass Rose", cost:70,
+  id:"compassrose", key:"2", name:"나침반 장미", cost:70,
   desc:"A drawn rose whose needles slow everything crossing its bearing lines.",
   lore:"North is a promise. Intruders who cross the rose forget which way they were going.",
   base:{range:95, rate:.5, dmg:3, auraSlow:.42},
@@ -383,7 +383,7 @@ const TOWERS=[
   upg:[
     {name:"Iron-Gall Ink",   cost:65,  desc:"+40% damage per blot.",                          mod:{dmg:1.4}},
     {name:"Broad Nib",       cost:110, desc:"Splash radius +45%, +15% damage.",               mod:{splash:1.45,dmg:1.15}},
-    {name:"Marginalia",      cost:190, desc:"Blots leave corrosive marginalia: damage over time.",mod:{burn:22}},
+    {name:"마지널리아",      cost:190, desc:"Blots leave corrosive marginalia: damage over time.",mod:{burn:22}},
     {name:"The Redactor",    cost:320, desc:"Blots strike twice as hard and erase armor entirely.",mod:{dmg:1.9,strip:true}},
   ],
 },
@@ -416,11 +416,11 @@ const TOWERS=[
 /* ---------------- bestiary: citizens of the Unmapped ----------------- */
 const ENEMIES={
   smudge:{
-    name:"Smudge", hp:26, speed:52, bounty:7, r:9,
+    name:"얼룩", hp:26, speed:52, bounty:7, r:9,
     desc:"A thumbprint of nothing. Weak alone, endless in numbers.",
   },
   blot:{
-    name:"Ink Blot", hp:64, speed:44, bounty:11, armor:2, r:12,
+    name:"잉크 얼룩", hp:64, speed:44, bounty:11, armor:2, r:12,
     desc:"Where a name was forgotten. Armor soaks fixed damage from every hit.",
   },
   erratum:{
@@ -457,7 +457,7 @@ const WAVE_NAMES=[
  "A Map of Itself","The Second Leviathan","Erratum Swarm","The Ink Never Dries",
  "Palimpsest Procession","The Margins Close In","The False Survey","What the Sea Forgot",
  "The Third Leviathan","Everything Unnamed","The Cartographer&rsquo;s Shadow",
- "Terra Incognita",
+ "테라 인코그니타",
 ];
 const WAVE_LORE=[
  "&ldquo;Every atlas begins with a blank page. The Unmapped merely remembered that first.&rdquo;",

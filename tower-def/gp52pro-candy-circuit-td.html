@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -547,16 +547,16 @@
       <div class="brand">
         <div class="logo" aria-hidden="true">🍭</div>
         <div>
-          <div class="title">Candy Circuit TD</div>
+          <div class="title">캔디 서킷 TD</div>
           <div class="subtitle" id="seedLabel">Random track • Seed —</div>
         </div>
       </div>
 
       <div class="hud" role="status" aria-live="polite">
-        <div class="stat"><span class="label">Wave</span><div class="value" id="waveLabel">—</div></div>
+        <div class="stat"><span class="label">웨이브</span><div class="value" id="waveLabel">—</div></div>
         <div class="stat"><span class="label">Lives</span><div class="value" id="livesLabel">—</div></div>
         <div class="stat"><span class="label">Gold</span><div class="value" id="goldLabel">—</div></div>
-        <div class="stat"><span class="label">Score</span><div class="value" id="scoreLabel">—</div></div>
+        <div class="stat"><span class="label">점수</span><div class="value" id="scoreLabel">—</div></div>
       </div>
 
       <div class="controls">
@@ -579,7 +579,7 @@
       <aside id="sidebar">
         <section class="panel">
           <div class="panelHeader">
-            <h3>Build</h3>
+            <h3>건설</h3>
             <div class="smallMuted">Planning phase only</div>
           </div>
           <div id="shop" class="shop" aria-label="Tower shop"></div>
@@ -2623,7 +2623,7 @@
 
       ui.phaseLabel.textContent = state.phase === "planning" ? "Planning" :
         state.phase === "wave" ? "Wave in progress" :
-        state.phase === "victory" ? "Victory" :
+        state.phase === "victory" ? "승리" :
         "Game over";
 
       ui.btnStart.disabled = !(state.phase === "planning" && state.nextWaveIndex < state.waves.length);

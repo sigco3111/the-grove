@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -631,10 +631,10 @@
       </div>
     </div>
 
-    <div class="hud" aria-label="Game status">
+    <div class="hud" aria-label="게임 상태">
       <div class="hud-stat embers"><span class="label">Grave Embers</span><span class="value" id="embersValue">320</span></div>
       <div class="hud-stat lumen"><span class="label">Moonseed</span><span class="value" id="livesValue">20 <small>lumen</small></span></div>
-      <div class="hud-stat wave"><span class="label">Wave</span><span class="value" id="waveValue">1 <small>/ 24</small></span></div>
+      <div class="hud-stat wave"><span class="label">웨이브</span><span class="value" id="waveValue">1 <small>/ 24</small></span></div>
       <div class="hud-stat kills"><span class="label">Banished</span><span class="value" id="killsValue">0</span></div>
     </div>
   </header>
@@ -648,9 +648,9 @@
         </div>
         <div class="stage-actions">
           <button class="icon-btn new-map" id="newGameBtn" title="Grow a new random garden" aria-label="Grow a new random garden">↻</button>
-          <button class="icon-btn" id="soundBtn" title="Toggle sound" aria-label="Toggle sound">♪</button>
-          <button class="icon-btn" id="pauseBtn" title="Pause" aria-label="Pause" disabled>Ⅱ</button>
-          <button class="icon-btn wide" id="speedBtn" title="Game speed" aria-label="Change game speed">1×</button>
+          <button class="icon-btn" id="soundBtn" title="소리 전환" aria-label="소리 전환">♪</button>
+          <button class="icon-btn" id="pauseBtn" title="일시정지" aria-label="일시정지" disabled>Ⅱ</button>
+          <button class="icon-btn wide" id="speedBtn" title="게임 속도" aria-label="Change game speed">1×</button>
         </div>
       </div>
 
@@ -674,7 +674,7 @@
           <b>Intermission:</b> choose a ward, then place it off the stitched road.
           <span class="long"> Click a ward to inspect it. <span class="kbd">Esc</span> cancels placement. <span class="kbd">Space</span> starts or pauses.</span>
         </div>
-        <button class="primary-btn" id="startWaveBtn">Begin Wave 1</button>
+        <button class="primary-btn" id="startWaveBtn">웨이브 1 시작</button>
       </div>
     </section>
 
@@ -682,7 +682,7 @@
       <section class="panel shop-panel">
         <div class="panel-head">
           <div><h3>Nursery Wards</h3><p>Build and upgrade between waves.</p></div>
-          <span class="phase-pill" id="phasePill">Intermission</span>
+          <span class="phase-pill" id="phasePill">막간</span>
         </div>
         <div class="shop-grid" id="towerShop"></div>
       </section>
@@ -2052,9 +2052,9 @@
     else if(game.state==='gameover') waveTitle.innerHTML='The Garden Went Quiet <span>— Grow another track and try again.</span>';
     else waveTitle.innerHTML=`Wave ${game.waveIndex+1}: ${w.name} <span>— ${w.blurb}</span>`;
     stateDot.className='state-dot';
-    if(game.state==='wave'){stateLabel.textContent=game.paused?'Procession paused':'Procession in motion';stateDot.classList.add('live');phasePill.textContent=game.paused?'Paused':'Wave live';phasePill.classList.add('live');}
-    else if(game.state==='intermission'){stateLabel.textContent='Garden open';phasePill.textContent='Intermission';phasePill.classList.remove('live');}
-    else{stateLabel.textContent=game.state==='victory'?'Moonseed safe':'Moonseed dark';stateDot.classList.add('done');phasePill.textContent=game.state==='victory'?'Victory':'Ended';phasePill.classList.remove('live');}
+    if(game.state==='wave'){stateLabel.textContent=game.paused?'Procession paused':'Procession in motion';stateDot.classList.add('live');phasePill.textContent=game.paused?'일시정지됨':'Wave live';phasePill.classList.add('live');}
+    else if(game.state==='intermission'){stateLabel.textContent='Garden open';phasePill.textContent='막간';phasePill.classList.remove('live');}
+    else{stateLabel.textContent=game.state==='victory'?'Moonseed safe':'Moonseed dark';stateDot.classList.add('done');phasePill.textContent=game.state==='victory'?'승리':'Ended';phasePill.classList.remove('live');}
   }
 
   function updateShopAffordability() {

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -609,7 +609,7 @@ canvas#cv{
         <ellipse cx="32.6" cy="8.4" rx="2.2" ry="1.4" transform="rotate(45 32.6 8.4)" fill="#2a201a"/>
       </svg>
       <div>
-        <h1>Needleward</h1>
+        <h1>니들워드</h1>
         <p>Hold the hole until help comes</p>
       </div>
     </div>
@@ -654,15 +654,15 @@ canvas#cv{
       <button class="tbtn" id="btnSpeed" title="Cycle game speed (F)"><span id="spdTxt">1&times;</span><span class="kbd">F</span></button>
       <button class="tbtn" id="btnPause" title="Pause / resume (Space or P)">
         <svg viewBox="0 0 24 24" aria-hidden="true" id="pauseIco"><g fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></g></svg>
-        <span class="lbl">Pause</span>
+        <span class="lbl">일시정지</span>
       </button>
-      <button class="tbtn on" id="btnSound" title="Toggle sound">
+      <button class="tbtn on" id="btnSound" title="소리 전환">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path id="sndWaves" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-        <span class="lbl">Sound</span>
+        <span class="lbl">소리</span>
       </button>
       <button class="tbtn" id="btnLedger" title="Open the Ledger (L)">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 9h8M8 12.5h8M8 16h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-        <span class="lbl">Ledger</span><span class="kbd">L</span>
+        <span class="lbl">장부</span><span class="kbd">L</span>
       </button>
       <a class="tbtn" href="./index.html" title="Back to the tower defense index">&larr;<span class="lbl">&nbsp;Back</span></a>
     </div>
@@ -683,7 +683,7 @@ canvas#cv{
             <div class="tr"><div class="fl" id="bossFl"></div></div>
           </div>
           <div class="toastWrap" id="toastWrap"></div>
-          <div class="ledgerLine" id="ledgerLine"><b>Ledger</b><span id="ledgerTxt"></span></div>
+          <div class="ledgerLine" id="ledgerLine"><b>장부</b><span id="ledgerTxt"></span></div>
         </div>
 
         <div class="ovl on" id="ovl">
@@ -726,7 +726,7 @@ canvas#cv{
     <div class="modalHead">
       <h3>The Ledger</h3>
       <span class="sub" id="ledgerCount">0 / 8 recovered</span>
-      <button class="xBtn" id="ledgerClose" aria-label="Close">&times;</button>
+      <button class="xBtn" id="ledgerClose" aria-label="닫기">&times;</button>
     </div>
     <div class="modalBody" id="ledgerBody"></div>
   </div>
@@ -927,7 +927,7 @@ const COURSES = [
   { n:'Tangleweft',           g:[g('snarl',6,1.7), g('weevil',5,1.6,3)] },
   { n:'Static in the Nap',    g:[g('mote',13,0.6), g('flit',8,0.75,5)] },
   { n:'The Fraying',          g:[g('frayling',17,0.45), g('silver',9,0.6,7)] },
-  { n:'Moth Season',          g:[g('flit',22,0.42), g('mote',9,0.7,6)] },
+  { n:'좀나방 철',          g:[g('flit',22,0.42), g('mote',9,0.7,6)] },
   { n:'The Seam Ripper',      boss:true, g:[g('ripper',1,1,2), g('weevil',7,1.2,0), g('snarl',5,1.5,8)] },
   { n:'Wraiths of the Weft',  g:[g('wraith',9,1.0), g('bloom',4,2.2,4)] },
   { n:'Bobbin Rot',           g:[g('bobbin',6,1.8), g('weevil',9,0.9,3)] },
@@ -3081,13 +3081,13 @@ function renderInspector() {
 
   if (t.key === 'wax') {
     cmp('Slow', tier.slow, nx && nx.slow, v => Math.round(v * 100) + '%');
-    cmp('Reach', tier.range, nx && nx.range);
+    cmp('도달', tier.range, nx && nx.range);
     cmp('Notion dmg', tier.buffD, nx && nx.buffD, v => '+' + Math.round(v * 100) + '%');
     cmp('Notion rate', tier.buffR, nx && nx.buffR, v => '+' + Math.round(v * 100) + '%');
     cmp('Per course', tier.income, nx && nx.income, v => v ? '+' + v + ' floss' : '&mdash;');
     cmp('Sets solid', tier.freeze, nx && nx.freeze, v => v ? Math.round(v * 100) + '%' : '&mdash;');
   } else if (t.key === 'blanket') {
-    cmp('Pulse', tier.dmg, nx && nx.dmg);
+    cmp('펄스', tier.dmg, nx && nx.dmg);
     cmp('Interval', tier.rate, nx && nx.rate, v => v.toFixed(2) + 's', 'lower');
     cmp('Radius', tier.range, nx && nx.range);
     cmp('Fray', tier.fray, nx && nx.fray, v => v ? v + '/s' : '&mdash;');
@@ -3096,21 +3096,21 @@ function renderInspector() {
   } else if (t.key === 'chain') {
     cmp('Damage', tier.dmg, nx && nx.dmg);
     cmp('Interval', tier.rate, nx && nx.rate, v => v.toFixed(2) + 's', 'lower');
-    cmp('Reach', tier.range, nx && nx.range);
+    cmp('도달', tier.range, nx && nx.range);
     cmp('Leaps', tier.bounce, nx && nx.bounce);
     cmp('Snarl', tier.slow, nx && nx.slow, v => v ? Math.round(v * 100) + '%' : '&mdash;');
     cmp('DPS', Math.round(st.dmg / st.rate), null);
   } else if (t.key === 'pin') {
     cmp('Damage', tier.dmg, nx && nx.dmg);
     cmp('Interval', tier.rate, nx && nx.rate, v => v.toFixed(2) + 's', 'lower');
-    cmp('Reach', tier.range, nx && nx.range);
+    cmp('도달', tier.range, nx && nx.range);
     cmp('Pierces', tier.pierce, nx && nx.pierce);
     cmp('Pins for', tier.root, nx && nx.root, v => v ? v.toFixed(2) + 's' : '&mdash;');
     cmp('Vs bosses', tier.boss, nx && nx.boss, v => '\u00d7' + v.toFixed(2));
   } else {
     cmp('Damage', tier.dmg, nx && nx.dmg);
     cmp('Interval', tier.rate, nx && nx.rate, v => v.toFixed(2) + 's', 'lower');
-    cmp('Reach', tier.range, nx && nx.range);
+    cmp('도달', tier.range, nx && nx.range);
     cmp('Shots', tier.burst, nx && nx.burst);
     cmp('Crit', tier.crit, nx && nx.crit, v => v ? Math.round(v * 100) + '%' : '&mdash;');
     cmp('DPS', Math.round(st.dmg * (st.burst || 1) / st.rate), null);
@@ -3212,7 +3212,7 @@ function renderNext() {
     if (D.accel) traits.push('accelerates');
     if (D.spawn) traits.push('spawns ' + ENEMIES[D.spawn.of].name);
     const body = '<div class="tt">' + D.name + '</div>' +
-      '<div class="tr2">' + (D.boss ? 'Boss' : 'Vermin') + ' &middot; ' + D.leak + ' warp if it lands</div>' +
+      '<div class="tr2">' + (D.boss ? '보스' : 'Vermin') + ' &middot; ' + D.leak + ' warp if it lands</div>' +
       '<div class="tb">' + D.desc + (traits.length ? '<br><i>' + traits.join(' \u00b7 ') + '</i>' : '') + '</div>' +
       '<div class="tstats"><span>Base life</span><span>' + D.hp + '</span><span>Pace</span><span>' + D.spd + '</span>' +
       '<span>Bounty</span><span>' + D.bounty + '</span></div>';
@@ -3287,7 +3287,7 @@ function syncUI() {
   const running = S.phase === 'course';
   elMend.disabled = running || S.phase === 'won' || S.phase === 'lost' || S.phase === 'title';
   if (running) {
-    elMendTxt.textContent = 'In progress';
+    elMendTxt.textContent = '진행 중';
     elMendSub.textContent = S.alive + ' on the cloth \u00b7 ' + S.spawnQ.length + ' to come';
     elFuse.style.width = '0%';
   } else if (S.phase === 'prep') {

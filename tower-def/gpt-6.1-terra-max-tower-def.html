@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#173b3b">
-<title>The Bureau of Borrowed Weather</title>
+<title>빌려 온 날씨 관리국</title>
 <style>
 :root{color-scheme:dark;--night:#142e30;--night2:#1d4241;--cream:#f8f0d7;--paper:#e9e0c2;--ink:#243f3c;--muted:#a8c0ac;--sun:#f6c873;--coral:#ef977a;--mint:#a7d6c1;--line:rgba(233,240,216,.18);--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--serif:Georgia,'Times New Roman',serif}
 *{box-sizing:border-box}
@@ -54,7 +54,7 @@ button:disabled{cursor:not-allowed;opacity:.43}
   </header>
   <div class="ribbon">
     <div class="ribbon-intro"><span class="dot"></span><span>Night shift at the last little weather station</span></div>
-    <div class="stats" aria-label="Game status">
+    <div class="stats" aria-label="게임 상태">
       <div class="stat"><span class="stat-icon" aria-hidden="true">☼</span><div><span class="stat-label">Dawn in jar</span><strong id="lives">20 <small>/ 20</small></strong></div></div>
       <div class="stat"><span class="stat-icon" aria-hidden="true">✧</span><div><span class="stat-label">Dew to spend</span><strong id="money">260</strong></div></div>
       <div class="stat"><span class="stat-icon" aria-hidden="true">◷</span><div><span class="stat-label">Forecast</span><strong id="wave">01 <small>/ 24</small></strong></div></div>
@@ -62,7 +62,7 @@ button:disabled{cursor:not-allowed;opacity:.43}
   </div>
   <main class="layout">
     <section class="field-card" aria-label="Weather field">
-      <div class="field-heading"><div><div class="section-kicker">Field station no. 09 · route changes each shift</div><h2>The weatherward</h2></div><div class="field-tools"><button class="small-button" id="newButton" title="Start a new game with a different route">New sky</button><button class="small-button" id="speedButton" title="Change simulation speed">1× speed</button><button class="small-button" id="pauseButton" disabled>Pause</button></div></div>
+      <div class="field-heading"><div><div class="section-kicker">Field station no. 09 · route changes each shift</div><h2>The weatherward</h2></div><div class="field-tools"><button class="small-button" id="newButton" title="Start a new game with a different route">New sky</button><button class="small-button" id="speedButton" title="시뮬레이션 속도 변경">1× speed</button><button class="small-button" id="pauseButton" disabled>일시정지</button></div></div>
       <div class="board-wrap"><canvas class="board" id="board" width="960" height="560" tabindex="0" aria-label="Weatherward grid. Select an instrument and click an open square to build. Arrow keys move the cursor and Enter selects a square.">Your browser needs canvas to show the game.</canvas><div class="board-caption" aria-hidden="true">Incoming front <span>→ to the dawn jar</span></div></div>
       <div class="field-footer"><span id="hint"><strong>01</strong> Choose an instrument &nbsp; <strong>02</strong> Place it on a pale square</span><span class="legend"><i></i> incoming weather</span></div>
       <div class="dispatch"><div><div class="dispatch-label" id="dispatchLabel">Next forecast · 01 of 24</div><h3 id="forecastName">A little late rain</h3><p id="forecastText">The first overdue drops have finally found the address.</p><div class="forecast-roster" id="roster" aria-label="Weather in this forecast"></div></div><button class="action-button" id="waveButton">Begin forecast →</button></div>
@@ -175,7 +175,7 @@ function sync(){
   el.roster.innerHTML=forecast[1].map(([type,count])=>{const w=WEATHER[type],hp=Math.round(w.hp*(1+game.waveIndex*.38));return `<span title="${w.name}: ${hp} health · ${w.speed} speed · ${w.leak} dawn${w.armor?` · ${w.armor} armor`:''}">${count} × ${w.name}</span>`;}).join('');
   el.label.textContent=`${game.phase==='running'||game.phase==='paused'?'Current forecast':'Next forecast'} · ${String(Math.min(game.waveIndex+1,FORECASTS.length)).padStart(2,'0')} of ${FORECASTS.length}`;
   el.waveButton.textContent=game.phase==='running'?'Forecast in progress':game.phase==='paused'?'Forecast paused':game.phase==='planning'?'Begin forecast →':'Shift complete';
-  el.waveButton.disabled=game.phase!=='planning';el.pause.disabled=game.phase!=='running'&&game.phase!=='paused';el.pause.textContent=game.phase==='paused'?'Resume':'Pause';el.pause.classList.toggle('active',game.phase==='paused');el.speed.textContent=`${game.speed}× speed`;
+  el.waveButton.disabled=game.phase!=='planning';el.pause.disabled=game.phase!=='running'&&game.phase!=='paused';el.pause.textContent=game.phase==='paused'?'재개':'일시정지';el.pause.classList.toggle('active',game.phase==='paused');el.speed.textContent=`${game.speed}× speed`;
   renderShop();renderInspector();
 }
 function renderShop(){

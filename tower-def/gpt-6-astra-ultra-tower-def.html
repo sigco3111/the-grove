@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -21,9 +21,9 @@
 <div class="shell">
 <header class="masthead">
  <div class="brand"><svg class="brand-symbol" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 4C17 12 8 19 8 26a12 12 0 0 0 24 0C32 19 23 12 20 4Z" stroke="#cfdbb9" stroke-width="1.2"/><path d="M13 25c5-7 16-3 13 4s-12 6-12 0c0-5 8-6 8-1 0 3-4 3-4 1" stroke="#cfdbb9" stroke-width="1.2"/><path d="M3 19h5M32 19h5M20 0v2" stroke="#89ab94"/></svg><div class="brand-name">The Bureau of<br>Small Weather</div></div>
- <div class="top-actions"><button class="quiet guide-button" id="guideBtn">Field guide ↗</button><button class="quiet" id="soundBtn" aria-pressed="false" aria-label="Enable sound"><span class="sound-icon">♪</span><span id="soundText">Off</span></button><button class="quiet" id="newBtn" title="Generate a new random atlas">↻ <span class="new-text">New atlas</span></button></div>
+ <div class="top-actions"><button class="quiet guide-button" id="guideBtn">안내서 ↗</button><button class="quiet" id="soundBtn" aria-pressed="false" aria-label="소리 켜기"><span class="sound-icon">♪</span><span id="soundText">꺼짐</span></button><button class="quiet" id="newBtn" title="Generate a new random atlas">↻ <span class="new-text">New atlas</span></button></div>
 </header>
-<section class="hero" aria-label="Game status">
+<section class="hero" aria-label="게임 상태">
  <div><div class="eyebrow">A small defense against the end of the world</div><h1>The <em>Rainkeeper</em></h1><p>The last ocean lives inside a glass snail.<br>Keep the drought out. Help every drop find its way home.</p></div>
  <div class="stats"><div class="stat"><span class="stat-label">Weather front</span><div class="stat-value"><span id="waveValue">01</span> <small>/ 24</small></div></div><div class="stat"><span class="stat-label">Condensate</span><div class="stat-value"><span class="drop">◈</span> <span id="moneyValue">320</span></div></div><div class="stat"><span class="stat-label">Heartsea reserve</span><div class="stat-value"><span class="heart">♡</span> <span id="livesValue">20</span> <small>/ 20</small></div></div></div>
 </section>
@@ -704,7 +704,7 @@ function tone(kind='build'){
  if(!sound)return;
  try{audioContext ||= new (window.AudioContext||window.webkitAudioContext)();audioContext.resume().catch(()=>{});const notes=kind==='clear'?[523,659,784]:kind==='loss'?[220,165]:kind==='rain'?[880,587,440]:[660,990];notes.forEach((f,i)=>{const o=audioContext.createOscillator(),v=audioContext.createGain(),t=audioContext.currentTime+i*.08;o.type='sine';o.frequency.setValueAtTime(f,t);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.055,t+.012);v.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(v);v.connect(audioContext.destination);o.start(t);o.stop(t+.36)})}catch{sound=false;updateSound()}
 }
-function updateSound(){$('soundBtn').setAttribute('aria-pressed',String(sound));$('soundBtn').setAttribute('aria-label',sound?'Mute sound':'Enable sound');$('soundText').textContent=sound?'On':'Off'}
+function updateSound(){$('soundBtn').setAttribute('aria-pressed',String(sound));$('soundBtn').setAttribute('aria-label',sound?'소리 끄기':'소리 켜기');$('soundText').textContent=sound?'On':'꺼짐'}
 function clearSelection(){selected=null;buildType=null;hoverSpot=null;invalidate();renderUI()}
 function invalidate(){shopKey='';inspectorKey='';docksKey=''}
 function mutate(result,success){if(!result?.ok){announce(result?.reason||'That action is not available right now.');return false}if(success)announce(success);tone();invalidate();renderUI();return true}

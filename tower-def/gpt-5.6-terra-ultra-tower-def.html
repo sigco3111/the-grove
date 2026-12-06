@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -963,11 +963,11 @@
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">🍓</div>
         <div>
-          <h1>Jam Jar Jamboree</h1>
+          <h1>잼 병 잼버리</h1>
           <p>Defend the picnic jam before the snacklings arrive.</p>
         </div>
       </div>
-      <div class="stats" aria-label="Game status">
+      <div class="stats" aria-label="게임 상태">
         <div class="stat">
           <span class="stat-icon" aria-hidden="true">🍪</span>
           <div><small>Crumbs</small><strong id="crumbCount">260</strong></div>
@@ -978,7 +978,7 @@
         </div>
         <div class="stat">
           <span class="stat-icon" aria-hidden="true">🌼</span>
-          <div><small>Wave</small><strong id="waveCount">1 / 24</strong></div>
+          <div><small>웨이브</small><strong id="waveCount">1 / 24</strong></div>
         </div>
       </div>
     </header>
@@ -1003,7 +1003,7 @@
           <div class="wave-card" id="wavePanel"></div>
           <div class="actions">
             <button class="button primary" id="startWave" type="button">Serve wave 1</button>
-            <button class="button ghost" id="pauseButton" type="button" disabled>Pause</button>
+            <button class="button ghost" id="pauseButton" type="button" disabled>일시정지</button>
             <button class="button ghost" id="speedButton" type="button">1× speed</button>
             <button class="button ghost" id="newPicnic" type="button">New picnic</button>
           </div>
@@ -1518,7 +1518,7 @@
           startWaveButton.disabled = true;
         }
         pauseButton.disabled = game.phase !== "combat";
-        pauseButton.textContent = game.paused ? "Resume" : "Pause";
+        pauseButton.textContent = game.paused ? "재개" : "일시정지";
         speedButton.textContent = game.speed + "× speed";
         frameEl.classList.toggle("building", !!selectedBuild && canPlan());
       }

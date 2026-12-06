@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
@@ -536,15 +536,15 @@
     <div class="brand">
       <div class="brand-mark" aria-hidden="true">🧵</div>
       <div>
-        <h1>Stitchlight Defense</h1>
+        <h1>스티치라이트 디펜스</h1>
         <p>The Quilted Sky</p>
       </div>
     </div>
     <div class="stats">
       <div class="stat hearts" title="Lives"><span class="ico">❤️</span><span id="lives">20</span></div>
       <div class="stat coins" title="Thread coins"><span class="ico">🪙</span><span id="coins">120</span></div>
-      <div class="stat wave" title="Wave"><span class="ico">🌊</span><span id="waveLabel">0 / 24</span></div>
-      <div class="stat score" title="Score"><span class="ico">⭐</span><span id="score">0</span></div>
+      <div class="stat wave" title="웨이브"><span class="ico">🌊</span><span id="waveLabel">0 / 24</span></div>
+      <div class="stat score" title="점수"><span class="ico">⭐</span><span id="score">0</span></div>
     </div>
   </header>
 
@@ -565,10 +565,10 @@
       </section>
 
       <section class="panel">
-        <h2>Controls</h2>
+        <h2>조작</h2>
         <div class="controls">
           <button class="btn btn-ghost" id="btnSell" disabled>Sell</button>
-          <button class="btn btn-danger" id="btnCancel">Cancel</button>
+          <button class="btn btn-danger" id="btnCancel">취소</button>
           <button class="btn btn-secondary btn-wide" id="btnUpgrade" disabled>Upgrade</button>
         </div>
       </section>
@@ -576,9 +576,9 @@
   </div>
 
   <footer class="bottombar">
-    <div class="wave-msg" id="waveMsg"><strong>Intermission</strong> — place towers, then start the first wave.</div>
+    <div class="wave-msg" id="waveMsg"><strong>막간</strong> — place towers, then start the first wave.</div>
     <div class="bottom-actions">
-      <button class="btn btn-ghost" id="btnSpeed" title="Game speed">1×</button>
+      <button class="btn btn-ghost" id="btnSpeed" title="게임 속도">1×</button>
       <button class="btn btn-primary" id="btnWave">Start Wave 1</button>
     </div>
   </footer>
@@ -588,7 +588,7 @@
 <div id="startOverlay" class="overlay">
   <div class="modal">
     <div class="hero">🧵✨</div>
-    <h2>Stitchlight Defense</h2>
+    <h2>스티치라이트 디펜스</h2>
     <p>A living quilt drifts through the pastel sky. Unravelers march the golden seam — keep the Heart Patch whole!</p>
     <ul class="features">
       <li><span>🪡</span> Five cozy towers, four upgrades each</li>
@@ -867,7 +867,7 @@
       bonus: 60,
     });
     waves.push({ // 9
-      name: "Rush Hour",
+      name: "러시아워",
       groups: [g("snipper", 14, 0.32), g("mothkin", 5, 0.5)],
       bonus: 65,
     });
@@ -2520,7 +2520,7 @@
       el.waveMsg.innerHTML = `<strong>Wave ${state.wave}: ${w.name}</strong> — ${left} Unravelers remaining`;
     } else if (state.phase === "won") {
       el.btnWave.disabled = true;
-      el.btnWave.textContent = "Victory";
+      el.btnWave.textContent = "승리";
       el.waveMsg.innerHTML = `<strong>The quilt holds!</strong> Final score ${state.score.toLocaleString()}.`;
     } else if (state.phase === "lost") {
       el.btnWave.disabled = true;

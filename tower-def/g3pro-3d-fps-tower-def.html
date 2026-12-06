@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>3D FPS Tower Defense</title>
+    <title>3D FPS 타워 디펜스</title>
     <style>
         body, html {
             margin: 0; padding: 0; width: 100%; height: 100%;
@@ -86,7 +86,7 @@
         Lives: <span id="ui-lives" class="stat-danger">20</span> |
         Money: <span id="ui-money" class="stat-val">$150</span>
         <div style="font-size: 13px; color: #aaa; margin-top: 8px; font-weight: normal;">
-            <b>[WASD]</b> Walk | <b>[Mouse]</b> Look | <b>[Space]</b> Next Wave<br>
+            <b>[WASD]</b> Walk | <b>[Mouse]</b> Look | <b>[Space]</b> 다음 웨이브<br>
             <b>[Left Click]</b> Build | <b>[Q]</b> Upgrade | <b>[F]</b> Sell
         </div>
     </div>
@@ -374,7 +374,7 @@ function loop() {
     if (gs.lives <= 0) {
         ctx.fillStyle = 'rgba(200,0,0,0.5)'; ctx.fillRect(0,0,cw,ch);
         ctx.fillStyle = 'white'; ctx.font = '50px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText("GAME OVER", cw/2, ch/2); return;
+        ctx.fillText("게임 오버", cw/2, ch/2); return;
     }
 
     // Wave Spawner

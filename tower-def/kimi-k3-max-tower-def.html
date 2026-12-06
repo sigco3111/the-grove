@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -126,7 +126,7 @@ aside{width:340px;flex:0 0 340px;display:flex;flex-direction:column;gap:12px}
     <div class="brand">
       <div class="logo">🎵</div>
       <div>
-        <h1>Harmony Hollow</h1>
+        <h1>하모니 할로우</h1>
         <p class="tagline">a tiny tower-defense serenade</p>
       </div>
     </div>
@@ -137,9 +137,9 @@ aside{width:340px;flex:0 0 340px;display:flex;flex-direction:column;gap:12px}
       <div class="chip" id="chipScore">⭐ <b id="hudScore">0</b></div>
     </div>
     <div class="controls">
-      <button class="btn icon" id="btnPause" title="Pause (P)">⏸</button>
+      <button class="btn icon" id="btnPause" title="일시정지 (P)">⏸</button>
       <button class="btn icon" id="btnSpeed" title="Fast-forward (F)">1×</button>
-      <button class="btn icon" id="btnMute" title="Sound (M)">🔊</button>
+      <button class="btn icon" id="btnMute" title="소리 (M)">🔊</button>
       <button class="btn icon" id="btnRestart" title="New song (restart)">↻</button>
     </div>
   </header>
@@ -191,7 +191,7 @@ aside{width:340px;flex:0 0 340px;display:flex;flex-direction:column;gap:12px}
       </section>
 
       <section class="panel-card help">
-        <h2>How to play</h2>
+        <h2>플레이 방법</h2>
         <p>The <b>Hush</b> is creeping in to silence the Songbird's nest! Build a band of animal musicians along the path — every shot plays a real note. 🎶</p>
         <ul>
           <li>Pick a card, then tap the grass to build.</li>
@@ -756,7 +756,7 @@ function resetGame(){
   ui.btnSpeed.textContent='1×';
   hideOverlay();
   syncCards();syncSel(true);syncWavePanel(true);
-  showBanner('Harmony Hollow','The Hush is coming… build your band!');
+  showBanner('하모니 할로우','The Hush is coming… build your band!');
 }
 
 /* ================= build / upgrade / sell ================= */
@@ -1453,7 +1453,7 @@ function togglePause(){
   if(phase==='over')return;
   paused=!paused;
   ui.btnPause.textContent=paused?'▶':'⏸';
-  if(paused)showBanner('Paused','take a breath 🌿');else hideBanner();
+  if(paused)showBanner('일시정지됨','take a breath 🌿');else hideBanner();
 }
 function toggleSpeed(){
   speed=speed===1?2:1;

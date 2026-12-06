@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>OPEN LATE — The Last Video Store at the End of the World</title>
+<title>심야 영업 — 세상 끝 마지막 비디오 가게</title>
 <style>
 :root{
   --ink:#0c0a10; --panel:#17131d; --panel2:#1e1826; --line:#3a2c44;
@@ -205,61 +205,61 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:8/5;touch-action:none;c
   <header class="topbar">
     <div class="brand">
       <div class="brand-mark" aria-hidden="true">▣</div>
-      <div><h1>OPEN <span>LATE</span></h1><small>Starlite Video · Est. 1987 · Be Kind Rewind</small></div>
+      <div><h1>OPEN <span>LATE</span></h1><small>스타라이트 비디오 · 1987년 개업 · 되감기는 친절하게</small></div>
     </div>
-    <div class="stats" aria-label="Game status">
+    <div class="stats" aria-label="게임 상태">
       <div class="stat tokens"><b id="uiTokens">0</b><span>Tokens</span></div>
       <div class="stat tapes"><b id="uiTapes">0</b><span>Tapes</span></div>
-      <div class="stat"><b id="uiWave">0/20</b><span>Night</span></div>
+      <div class="stat"><b id="uiWave">0/20</b><span>밤</span></div>
     </div>
     <div class="controls">
-      <button class="ctrl" id="btnPause" title="Pause (P)" aria-label="Pause">❚❚</button>
-      <button class="ctrl" id="btnSpeed" title="Game speed" aria-label="Game speed">1×</button>
-      <button class="ctrl" id="btnSound" title="Toggle sound" aria-label="Toggle sound">♪</button>
-      <button class="ctrl" id="btnNotes" title="Staff notebook">Notes</button>
-      <button class="ctrl" id="btnHelp" title="How to play">?</button>
+      <button class="ctrl" id="btnPause" title="일시정지 (P)" aria-label="일시정지">❚❚</button>
+      <button class="ctrl" id="btnSpeed" title="게임 속도" aria-label="게임 속도">1×</button>
+      <button class="ctrl" id="btnSound" title="소리 전환" aria-label="소리 전환">♪</button>
+      <button class="ctrl" id="btnNotes" title="직원 노트">메모</button>
+      <button class="ctrl" id="btnHelp" title="플레이 방법">?</button>
     </div>
   </header>
 
   <main>
     <section class="stage-wrap">
       <div class="canvas-shell" id="canvasShell">
-        <canvas id="game" width="960" height="600" aria-label="Open Late tower defense board"></canvas>
-        <span class="scan-tag" id="scanTag">Aisle cam · tracking</span>
+        <canvas id="game" width="960" height="600" aria-label="심야 영업 타워 디펜스 보드"></canvas>
+        <span class="scan-tag" id="scanTag">통로 카메라 · 추적 중</span>
         <div class="tooltip" id="tooltip" role="status"></div>
       </div>
-      <div class="buildbar" id="buildbar" aria-label="Build towers"></div>
-      <div class="hint" id="hint">Pick a fixture, then a square of carpet. Hotkeys 1–5 · Esc cancels · Space opens the next night.</div>
+      <div class="buildbar" id="buildbar" aria-label="탑 짓기"></div>
+      <div class="hint" id="hint">설비를 고른 뒤 카펫 한 칸을 고르세요. 단축키 1–5 · Esc로 취소 · Space로 다음 밤 시작.</div>
     </section>
 
     <aside class="sidebar">
       <section class="panel">
-        <h2>Tonight's return bin</h2>
+        <h2>오늘 밤의 반납함</h2>
         <div class="wave-name" id="waveName">—</div>
-        <div class="wave-sub" id="waveSub">The parking lot is quiet. For now.</div>
+        <div class="wave-sub" id="waveSub">주차장은 조용하다. 아직은.</div>
         <div class="wave-foes" id="waveFoes"></div>
-        <button class="primary" id="btnStart">Open the store · Night 1</button>
+        <button class="primary" id="btnStart">가게 열기 · 1일째 밤</button>
       </section>
 
       <section class="panel">
-        <h2>Selected fixture</h2>
-        <div id="selection"><div class="sel-empty">No fixture selected.<br>Build one from the rack below the screen, or tap a fixture already on the floor.</div></div>
+        <h2>선택한 설비</h2>
+        <div id="selection"><div class="sel-empty">선택한 설비 없음.<br>화면 아래 선반에서 하나를 짓거나, 이미 바닥에 놓인 설비를 누르세요.</div></div>
       </section>
 
       <section class="panel">
-        <h2>Note under the counter</h2>
-        <div class="note-paper"><b>STAFF LOG · CLOSING SHIFT</b><p id="noteText">The handbook is one page long.</p></div>
+        <h2>카운터 밑의 쪽지</h2>
+        <div class="note-paper"><b>직원 일지 · 마감 근무</b><p id="noteText">핸드북은 한 페이지뿐이다.</p></div>
         <div class="note-actions">
-          <span class="linkbtn" id="noteCount" style="color:#6f6078;text-decoration:none">1 / 20 recovered</span>
-          <button class="linkbtn" id="btnNotes2">Read the notebook →</button>
+          <span class="linkbtn" id="noteCount" style="color:#6f6078;text-decoration:none">1 / 20 회수</span>
+          <button class="linkbtn" id="btnNotes2">노트 읽기 →</button>
         </div>
       </section>
     </aside>
   </main>
 
   <footer class="footer">
-    <span id="seedLabel">Aisle #——————</span>
-    <span><a href="index.html">← all missions</a> · Starlite Video owes you nothing but the truth</span>
+    <span id="seedLabel">통로 #——————</span>
+    <span><a href="index.html">← 모든 미션</a> · 스타라이트 비디오는 진실 외에는 빚진 게 없습니다</span>
   </footer>
 </div>
 
@@ -267,45 +267,45 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:8/5;touch-action:none;c
 
 <div class="overlay" id="introOverlay">
   <div class="card-modal">
-    <div class="kicker">Starlite Video · closing shift · 11:47 p.m.</div>
+    <div class="kicker">스타라이트 비디오 · 마감 근무 · 오후 11:47</div>
     <h2>OPEN <span>LATE</span></h2>
-    <div class="tag">The last video store at the end of the world.</div>
+    <div class="tag">세상 끝 마지막 비디오 가게.</div>
     <div class="story">
-      <p>The world ended on a Tuesday, but the return slot still opens onto somewhere. Every tape on these shelves holds one small human evening — a birthday in 1987, a dog learning to sit, a wedding where it rained.</p>
-      <p>The things crossing the parking lot are <b>the Late</b>: moments nobody came back for. They do not hate you. They want to be watched one more time. You are the closing-shift clerk, and the only rule that ever mattered is printed on every sleeve: <b>be kind, rewind.</b></p>
-      <p>Hold the counter through twenty nights. Shelve the fixtures. Keep the lights on.</p>
+      <p>세상은 어느 화요일에 끝났지만 반납구는 여전히 어딘가로 열린다. 이 선반의 모든 테이프에는 작은 인간의 저녁이 하나씩 담겨 있다. 1987년의 생일, 앉기를 배우는 개, 비가 내린 결혼식.</p>
+      <p>주차장을 건너오는 것들은 <b>늦은 것들</b>이다. 아무도 되찾으러 오지 않은 순간들. 그들은 당신을 미워하지 않는다. 한 번 더 보아 주기를 바랄 뿐이다. 당신은 마감 근무 점원이고, 모든 케이스에 인쇄된 단 하나의 규칙이 있다. <b>친절하게, 되감아라.</b></p>
+      <p>스무 밤 동안 카운터를 지켜라. 설비를 진열하라. 불을 켜 두라.</p>
     </div>
     <div class="how">
-      <div><b>1 · Shelve</b>Choose one of five fixtures, then a free carpet square beside the aisle. The aisle rearranges itself every new game.</div>
-      <div><b>2 · Rewind</b>Each fixture has four upgrades. Tap a placed fixture to upgrade, retarget, or sell it. The Late have armor, shields, haste, and worse.</div>
-      <div><b>3 · Close up</b>Open the next night when you are ready. Between nights, read the note under the counter. Survive all twenty.</div>
+      <div><b>1 · 진열</b>다섯 설비 중 하나를 고른 뒤 통로 옆의 빈 카펫 칸을 고르세요. 통로는 새 게임마다 바뀝니다.</div>
+      <div><b>2 · 되감기</b>설비마다 업그레이드가 네 개 있습니다. 놓인 설비를 눌러 강화, 목표 변경, 판매를 하세요. 늦은 것들은 방어구, 보호막, 가속 같은 것을 가지고 있습니다.</div>
+      <div><b>3 · 문 닫기</b>준비되면 다음 밤을 여세요. 밤과 밤 사이에는 카운터 밑의 쪽지를 읽으세요. 스무 밤을 모두 버티세요.</div>
     </div>
-    <div class="modal-actions"><button class="primary" id="btnClockIn">Clock in · start night 1</button></div>
+    <div class="modal-actions"><button class="primary" id="btnClockIn">출근 · 1일째 밤 시작</button></div>
   </div>
 </div>
 
 <div class="overlay hidden" id="endOverlay">
   <div class="card-modal">
-    <div class="kicker" id="endKicker">Closing time</div>
+    <div class="kicker" id="endKicker">폐점 시간</div>
     <h2 id="endTitle">STORE <span>CLOSED</span></h2>
-    <div class="tag" id="endTag">The parking lot finally found the door.</div>
+    <div class="tag" id="endTag">주차장이 마침내 문을 찾았다.</div>
     <div class="story" id="endStory"></div>
     <div class="big-stat" id="endStats"></div>
     <div class="modal-actions">
-      <button class="primary" id="btnRetry">Same aisle · try again</button>
-      <button class="secondary" id="btnNew" style="width:auto;flex:1;margin-top:0">New random aisle</button>
-      <button class="secondary" id="btnEndless" style="width:auto;flex:1;margin-top:0;display:none">Stay open · endless</button>
+      <button class="primary" id="btnRetry">같은 통로 · 다시 도전</button>
+      <button class="secondary" id="btnNew" style="width:auto;flex:1;margin-top:0">새 무작위 통로</button>
+      <button class="secondary" id="btnEndless" style="width:auto;flex:1;margin-top:0;display:none">계속 영업 · 무한</button>
     </div>
   </div>
 </div>
 
 <div class="overlay hidden" id="notesOverlay">
   <div class="card-modal">
-    <div class="kicker">Recovered from under the counter</div>
+    <div class="kicker">카운터 밑에서 회수됨</div>
     <h2 style="font-size:clamp(1.4rem,4vw,2rem)">STAFF <span>NOTEBOOK</span></h2>
-    <div class="tag">The handbook is one page. The margin notes are longer.</div>
+    <div class="tag">핸드북은 한 페이지다. 여백 메모가 더 길다.</div>
     <div class="notes-list" id="notesList"></div>
-    <div class="modal-actions" style="margin-top:18px"><button class="primary" id="btnCloseNotes">Back to the counter</button></div>
+    <div class="modal-actions" style="margin-top:18px"><button class="primary" id="btnCloseNotes">카운터로 돌아가기</button></div>
   </div>
 </div>
 
@@ -331,122 +331,122 @@ function hexByte(n){return n.toString(16).toUpperCase().padStart(2,'0');}
 
 /* ---------------- Lore ---------------- */
 const LORE=[
-"The handbook is one page long. BE KIND. REWIND. Everything else is shelving.",
-"A tape came back warm tonight. Somebody out there is still watching.",
-"The return slot hums in B-flat. Press your ear to it and you can hear a birthday party from 1987. Nobody has blown out the candles yet.",
-"Rule two, the one nobody writes down: never ask a customer what they lost.",
-"Found a staff photo behind the counter. Everyone in it is smiling. Everyone in it is me, at different ages.",
-"The Late don't rattle the doors anymore. They queue. Single file. Some habits outlive the world.",
-"The intercom crackled at 2:13 a.m. A woman asked if we still had the one with the dog in it. I said yes. I didn't tell her the dog has been gone forty years.",
-"Tracking lines on the carpet, going in and out again. Whatever it was, it wiped its feet.",
-"There is no new guy. There has never been a new guy. I write the schedule with two names anyway. Two names look better than one.",
-"The Director's cut has an extra scene where everybody gets to say the thing they meant. It is twelve hours long. It is the only copy.",
-"Intermission. Half the lights go out to save power, and the store looks smaller. Like a real store, on a real street, with rain.",
-"A boy used to rewind tapes here after school. He said the hum sounded like the sea. He would be sixty-something now. The sea is still the sea.",
-"The return slot does not lead outside. It leads before. We only get a few seconds of it at a time. Spend them on the ones who need it.",
-"The shoplifters take the empty boxes and leave the tapes. Even the thieves here are trying to return something.",
-"The static had a shape tonight. Almost a face. Almost sorry.",
-"The last matinee. The seats are full if you do not look directly at them.",
-"The Bulk Eraser is not cruel. It is a magnet the size of a moon, and it thinks every tape is a little refrigerator. It just wants to hold something.",
-"Inventory: 214 tapes, one kettle, no coffee, and your name on the schedule in my handwriting.",
+"핸드북은 한 페이지뿐이다. 친절하게. 되감아라. 나머지는 전부 진열이다.",
+"오늘 밤 테이프 하나가 따뜻하게 돌아왔다. 어딘가에서 누군가 아직 보고 있다.",
+"반납구가 시♭ 음으로 웅웅댄다. 귀를 대면 1987년의 생일 파티가 들린다. 아직 아무도 촛불을 끄지 않았다.",
+"두 번째 규칙, 아무도 적지 않는 규칙: 손님에게 무엇을 잃었느냐고 절대 묻지 마라.",
+"카운터 뒤에서 직원 사진을 찾았다. 사진 속 모두가 웃고 있다. 사진 속 모두가, 나이만 다른 나다.",
+"늦은 것들은 더 이상 문을 덜컹이지 않는다. 줄을 선다. 한 줄로. 어떤 습관은 세상보다 오래간다.",
+"새벽 2시 13분에 인터콤이 지직거렸다. 한 여자가 개가 나오는 그 영화가 아직 있느냐고 물었다. 있다고 했다. 그 개가 사십 년 전에 떠났다는 말은 하지 않았다.",
+"카펫 위의 트래킹 선이 들어갔다 다시 나간다. 그게 뭐였든 발은 닦고 갔다.",
+"신입은 없다. 신입은 한 번도 없었다. 그래도 근무표에는 이름 두 개를 적는다. 이름 두 개가 하나보다 보기 좋다.",
+"감독판에는 모두가 하고 싶었던 말을 하는 장면이 추가돼 있다. 열두 시간짜리다. 유일한 사본이다.",
+"중간 휴식. 전력을 아끼려고 조명 절반이 꺼지고, 가게가 작아 보인다. 진짜 거리에 있는 진짜 가게처럼, 비 오는 날에.",
+"한 소년이 방과 후에 여기서 테이프를 되감곤 했다. 그 웅웅대는 소리가 바다 같다고 했다. 지금은 예순 몇 살일 것이다. 바다는 여전히 바다다.",
+"반납구는 바깥으로 이어지지 않는다. 그 이전으로 이어진다. 한 번에 몇 초밖에 열리지 않는다. 필요한 이들에게 쓰라.",
+"좀도둑들은 빈 케이스만 가져가고 테이프는 남긴다. 여기서는 도둑들조차 무언가를 돌려주려 한다.",
+"오늘 밤 노이즈에 모양이 있었다. 거의 얼굴 같았다. 거의 미안해하는.",
+"마지막 조조. 직접 쳐다보지 않으면 좌석이 가득 차 있다.",
+"대량 소거기는 잔인하지 않다. 달만 한 자석이고, 모든 테이프를 작은 냉장고라고 생각한다. 그저 무언가를 품고 싶을 뿐이다.",
+"재고: 테이프 214개, 주전자 하나, 커피 없음, 그리고 내 글씨로 근무표에 적힌 당신의 이름.",
 "11:47. I remember now. The world did not end. It just stopped coming in. There is a difference, and the difference is the store.",
-"Morning. If the door opens, let it. If it does not, rewind."
+"아침. 문이 열리면 열어 두어라. 열리지 않으면 되감아라."
 ];
 const EPILOGUE="The door opens at 6:00, on a street wet with ordinary rain. Somebody returns a tape. Somebody says good morning like it is a thing people do. You put the kettle on. The sign in the window still says OPEN, and for the first time in twenty nights, it is not a promise. It is just true.";
 
 /* ---------------- Towers ---------------- */
 const TOWERS={
-  rewinder:{name:"Rewinder",icon:"▣",color:"#59e1e8",cost:90,role:"Rapid single target",
-    desc:"A faithful VCR with a grudge. Spits tracking bolts at the first thing in line.",
+  rewinder:{name:"Rewinder",icon:"▣",color:"#59e1e8",cost:90,role:"빠른 단일 대상",
+    desc:"원한을 품은 충실한 VCR. 줄 선 첫 대상에게 트래킹 볼트를 뱉는다.",
     up:[70,110,160,240],
     levels:[
-      {damage:12,range:130,cd:.42,special:"Tracking bolts. First in line gets the picture back."},
-      {damage:16,range:165,cd:.42,special:"Long Cable · +range, +damage."},
-      {damage:20,range:165,cd:.30,special:"Fast Forward · much quicker between bolts."},
-      {damage:28,range:180,cd:.30,special:"High Fidelity · heavy, clean picture."},
-      {damage:36,range:190,cd:.24,rewind:38,special:"Auto-Tracking · every 5th bolt rewinds its target a short distance."}
+      {damage:12,range:130,cd:.42,special:"트래킹 볼트. 맨 앞 대상이 화면을 되찾는다."},
+      {damage:16,range:165,cd:.42,special:"긴 케이블 · 사거리·피해 증가."},
+      {damage:20,range:165,cd:.30,special:"빨리 감기 · 볼트 간격이 훨씬 짧아진다."},
+      {damage:28,range:180,cd:.30,special:"고화질 · 묵직하고 선명한 화면."},
+      {damage:36,range:190,cd:.24,rewind:38,special:"자동 트래킹 · 5번째 볼트마다 대상을 조금 되감는다."}
     ]},
-  popcorn:{name:"Popcorn Kettle",icon:"◍",color:"#ffb454",cost:130,role:"Lobbed splash damage",
-    desc:"Lobs hot kernels over the shelves. Butter is a weapon if you believe.",
+  popcorn:{name:"팝콘 주전자",icon:"◍",color:"#ffb454",cost:130,role:"포물선 광역 피해",
+    desc:"선반 너머로 뜨거운 알갱이를 던진다. 버터를 믿으면 무기다.",
     up:[90,140,200,300],
     levels:[
-      {damage:26,range:150,cd:1.5,splash:55,special:"Arcing kernels. Damages everything near the landing spot."},
-      {damage:36,range:155,cd:1.45,splash:62,special:"Wide Mouth · bigger kernels, bigger mess."},
-      {damage:48,range:160,cd:1.4,splash:70,special:"Movie Butter · splash and damage up."},
-      {damage:62,range:165,cd:1.35,splash:76,salt:true,special:"Extra Salt · salted targets take +15% damage for 3s."},
-      {damage:80,range:175,cd:1.3,splash:85,salt:true,caramel:true,special:"Caramel Core · leaves a sticky patch that slows and burns."}
+      {damage:26,range:150,cd:1.5,splash:55,special:"호를 그리는 알갱이. 떨어진 자리 주변 모두에게 피해를 준다."},
+      {damage:36,range:155,cd:1.45,splash:62,special:"넓은 입구 · 더 큰 알갱이, 더 큰 난장판."},
+      {damage:48,range:160,cd:1.4,splash:70,special:"영화관 버터 · 광역과 피해 증가."},
+      {damage:62,range:165,cd:1.35,splash:76,salt:true,special:"소금 추가 · 소금 묻은 대상은 3초간 피해 +15%."},
+      {damage:80,range:175,cd:1.3,splash:85,salt:true,caramel:true,special:"캐러멜 심 · 느리게 하고 태우는 끈끈한 자국을 남긴다."}
     ]},
-  scanner:{name:"Barcode Scanner",icon:"⌗",color:"#ff5da2",cost:150,role:"Chain lightning",
-    desc:"A price check from beyond the grave. The beam jumps from sleeve to sleeve.",
+  scanner:{name:"바코드 스캐너",icon:"⌗",color:"#ff5da2",cost:150,role:"연쇄 번개",
+    desc:"저승에서 온 가격 확인. 빔이 케이스에서 케이스로 튄다.",
     up:[110,160,220,320],
     levels:[
-      {damage:18,range:140,cd:1.05,chains:3,chainRange:95,special:"Scan beam chains to 3 targets."},
-      {damage:22,range:155,cd:1.02,chains:4,chainRange:100,special:"Long Receipt · one more target, longer reach."},
-      {damage:30,range:160,cd:.98,chains:5,chainRange:105,special:"Price Check · five targets, heavier beam."},
-      {damage:36,range:170,cd:.8,chains:5,chainRange:110,special:"Express Lane · much faster scans."},
+      {damage:18,range:140,cd:1.05,chains:3,chainRange:95,special:"스캔 빔이 3명에게 연쇄된다."},
+      {damage:22,range:155,cd:1.02,chains:4,chainRange:100,special:"긴 영수증 · 대상 하나 추가, 사거리 증가."},
+      {damage:30,range:160,cd:.98,chains:5,chainRange:105,special:"가격 확인 · 대상 다섯, 더 무거운 빔."},
+      {damage:36,range:170,cd:.8,chains:5,chainRange:110,special:"익스프레스 계산대 · 스캔이 훨씬 빨라진다."},
       {damage:46,range:180,cd:.78,chains:7,chainRange:120,stun:true,special:"NO SALE · seven targets; every 4th scan stuns the whole line."}
     ]},
-  slot:{name:"Return Slot",icon:"↺",color:"#b8e986",cost:120,role:"Control · pulls enemies back",
-    desc:"The chute to before. Yanks the boldest Late backward and makes the aisle feel uphill.",
+  slot:{name:"반납구",icon:"↺",color:"#b8e986",cost:120,role:"제어 · 적을 뒤로 끌어당긴다",
+    desc:"이전으로 이어지는 슈트. 가장 대담한 늦은 것을 뒤로 끌어당겨 통로를 오르막처럼 느끼게 한다.",
     up:[90,140,210,300],
     levels:[
       {damage:8,range:125,cd:3.2,pull:80,slow:.45,slowT:1.6,targets:1,special:"Pulls one enemy back 80px and slows it."},
-      {damage:14,range:145,cd:3.0,pull:100,slow:.45,slowT:1.8,targets:1,special:"Wider Chute · longer reach and stronger suction."},
-      {damage:22,range:150,cd:2.9,pull:120,slow:.55,slowT:2,targets:1,special:"No Late Fees · heavier pull, deeper slow."},
-      {damage:30,range:160,cd:2.5,pull:140,slow:.55,slowT:2.2,targets:1,special:"Due Date · cycles much faster."},
-      {damage:40,range:175,cd:2.2,pull:170,slow:.6,slowT:2.4,targets:4,special:"The Slot Remembers · pulls up to four Late at once."}
+      {damage:14,range:145,cd:3.0,pull:100,slow:.45,slowT:1.8,targets:1,special:"넓은 슈트 · 사거리 증가와 더 강한 흡입."},
+      {damage:22,range:150,cd:2.9,pull:120,slow:.55,slowT:2,targets:1,special:"연체료 없음 · 더 강한 당김, 더 깊은 감속."},
+      {damage:30,range:160,cd:2.5,pull:140,slow:.55,slowT:2.2,targets:1,special:"반납 기한 · 주기가 훨씬 빨라진다."},
+      {damage:40,range:175,cd:2.2,pull:170,slow:.6,slowT:2.4,targets:4,special:"반납구는 기억한다 · 한 번에 최대 넷을 끌어당긴다."}
     ]},
-  staff:{name:"Staff Picks",icon:"★",color:"#ffd166",cost:140,role:"Support · buff & bounty mark",
+  staff:{name:"직원 추천작",icon:"★",color:"#ffd166",cost:140,role:"지원 · 강화와 현상금 표식",
     desc:"A shelf of handwritten recommendations. Nearby fixtures shoot harder; marked tapes pay extra.",
     up:[100,150,220,320],
     levels:[
-      {damage:10,range:120,cd:.9,aura:130,dmgBuff:.12,rateBuff:0,mark:.18,markT:4,markBonus:2,shots:1,special:"Aura: +12% damage nearby. Stickers mark a target: +18% damage taken, +2 tokens."},
-      {damage:14,range:125,cd:.88,aura:135,dmgBuff:.18,rateBuff:0,mark:.25,markT:4,markBonus:2,shots:1,special:"Handwritten Cards · stronger aura and mark."},
-      {damage:20,range:130,cd:.85,aura:150,dmgBuff:.18,rateBuff:0,mark:.25,markT:5,markBonus:3,shots:1,special:"Cult Classic · wider aura, longer mark, +3 tokens."},
-      {damage:26,range:140,cd:.8,aura:155,dmgBuff:.2,rateBuff:.15,mark:.3,markT:5,markBonus:3,shots:1,special:"Employee of the Month · aura also grants +15% fire rate."},
-      {damage:32,range:150,cd:.75,aura:170,dmgBuff:.25,rateBuff:.2,mark:.35,markT:6,markBonus:5,shots:3,special:"The Whole Staff · +25% damage, +20% rate, three stickers, +5 token mark."}
+      {damage:10,range:120,cd:.9,aura:130,dmgBuff:.12,rateBuff:0,mark:.18,markT:4,markBonus:2,shots:1,special:"오라: 주변 피해 +12%. 스티커가 대상을 표시: 받는 피해 +18%, 토큰 +2."},
+      {damage:14,range:125,cd:.88,aura:135,dmgBuff:.18,rateBuff:0,mark:.25,markT:4,markBonus:2,shots:1,special:"손글씨 카드 · 더 강한 오라와 표식."},
+      {damage:20,range:130,cd:.85,aura:150,dmgBuff:.18,rateBuff:0,mark:.25,markT:5,markBonus:3,shots:1,special:"컬트 클래식 · 더 넓은 오라, 더 긴 표식, 토큰 +3."},
+      {damage:26,range:140,cd:.8,aura:155,dmgBuff:.2,rateBuff:.15,mark:.3,markT:5,markBonus:3,shots:1,special:"이달의 직원 · 오라가 공격 속도 +15%도 부여."},
+      {damage:32,range:150,cd:.75,aura:170,dmgBuff:.25,rateBuff:.2,mark:.35,markT:6,markBonus:5,shots:3,special:"전 직원 · 피해 +25%, 속도 +20%, 스티커 셋, 토큰 +5 표식."}
     ]}
 };
 const TOWER_ORDER=["rewinder","popcorn","scanner","slot","staff"];
 
 /* ---------------- Enemies ---------------- */
 const ENEMIES={
-  late:{name:"Late Fee",hp:46,speed:58,bounty:5,r:13,color:"#e8dcc0",desc:"A small unpaid balance with legs. Perfectly ordinary, which is the sad part."},
-  tracking:{name:"Tracking Error",hp:30,speed:118,bounty:4,r:10,color:"#59e1e8",desc:"Fast, fuzzy, and never where the picture says it is."},
-  mite:{name:"Rewind Mite",hp:18,speed:150,bounty:2,r:7,color:"#ff9ec4",desc:"A cassette-born swarm with somewhere to be."},
-  moldy:{name:"Moldy Sleeve",hp:120,speed:44,bounty:9,r:16,color:"#9db36a",desc:"Slow and damp. Bursts into two rewind mites when the case finally gives."},
-  bulk:{name:"Bulk Tape",hp:340,speed:30,bounty:14,r:20,color:"#c89b6d",armor:4,desc:"Four hundred hours of miniseries. Armored in cardboard and patience."},
-  static:{name:"Static",hp:150,speed:52,bounty:10,r:14,color:"#b9a8ff",shield:60,desc:"A shielded smear of lost channels. Its shield returns after a few quiet seconds."},
-  shoplifter:{name:"Shoplifter",hp:200,speed:78,bounty:12,r:14,color:"#ff8a7a",steal:30,desc:"Long coat, empty case. If it reaches the slot it takes 30 tokens with it."},
-  rewinder:{name:"The Rewinder",hp:260,speed:42,bounty:16,r:16,color:"#7ee0b8",haste:true,desc:"A walking VCR that hums the whole aisle forward. Nearby Late move 25% faster."},
-  cut:{name:"Theatrical Cut",hp:700,speed:42,bounty:28,r:22,color:"#e0b0ff",armor:3,desc:"The shorter version. Angrier, and missing the scene where everyone apologizes."},
-  director:{name:"Director's Cut",hp:3200,speed:26,bounty:120,r:30,color:"#ff5da2",armor:6,boss:true,split:"cut",desc:"Boss. Twelve hours of unfinished business. Splits into two theatrical cuts."},
-  eraser:{name:"The Bulk Eraser",hp:16000,speed:22,bounty:500,r:40,color:"#ff6b6b",armor:10,boss:true,degauss:true,heal:true,desc:"Final boss. Degausses nearby fixtures, and rewinds its own damage once at half health."}
+  late:{name:"연체료",hp:46,speed:58,bounty:5,r:13,color:"#e8dcc0",desc:"다리가 달린 작은 미납 잔액. 지극히 평범하다는 점이 슬프다."},
+  tracking:{name:"트래킹 오류",hp:30,speed:118,bounty:4,r:10,color:"#59e1e8",desc:"빠르고, 흐릿하고, 화면이 말하는 곳에 결코 없다."},
+  mite:{name:"되감기 진드기",hp:18,speed:150,bounty:2,r:7,color:"#ff9ec4",desc:"갈 곳이 있는 카세트에서 태어난 무리."},
+  moldy:{name:"곰팡이 슬리브",hp:120,speed:44,bounty:9,r:16,color:"#9db36a",desc:"느리고 축축하다. 케이스가 마침내 벌어지면 되감기 진드기 둘로 터진다."},
+  bulk:{name:"대용량 테이프",hp:340,speed:30,bounty:14,r:20,color:"#c89b6d",armor:4,desc:"사백 시간짜리 미니시리즈. 골판지와 인내로 무장했다."},
+  static:{name:"Static",hp:150,speed:52,bounty:10,r:14,color:"#b9a8ff",shield:60,desc:"사라진 채널들의 보호막 얼룩. 조용한 몇 초가 지나면 보호막이 돌아온다."},
+  shoplifter:{name:"Shoplifter",hp:200,speed:78,bounty:12,r:14,color:"#ff8a7a",steal:30,desc:"긴 코트, 빈 케이스. 반납구에 닿으면 토큰 30개를 가져간다."},
+  rewinder:{name:"되감는 자",hp:260,speed:42,bounty:16,r:16,color:"#7ee0b8",haste:true,desc:"통로 전체를 앞으로 웅웅대며 나아가게 하는 걸어 다니는 VCR. 근처의 늦은 것들이 25% 빨라진다."},
+  cut:{name:"극장판",hp:700,speed:42,bounty:28,r:22,color:"#e0b0ff",armor:3,desc:"더 짧은 버전. 더 화나 있고, 모두가 사과하는 장면이 빠졌다."},
+  director:{name:"감독판",hp:3200,speed:26,bounty:120,r:30,color:"#ff5da2",armor:6,boss:true,split:"cut",desc:"보스. 열두 시간치 미완의 사연. 극장판 둘로 갈라진다."},
+  eraser:{name:"대량 소거기",hp:16000,speed:22,bounty:500,r:40,color:"#ff6b6b",armor:10,boss:true,degauss:true,heal:true,desc:"최종 보스. 근처 설비를 소자시키고, 체력이 절반일 때 자신의 피해를 한 번 되감는다."}
 };
 
 /* ---------------- Waves ---------------- */
 const grp=(t,n,gap,at,rest)=>({t,n,gap,at,rest});
 const WAVES=[
- {name:"The Drop Slot Opens",sub:"One small unpaid balance at a time.",groups:[grp("late",8,.95)]},
- {name:"Tracking",sub:"The picture slips. The fast ones arrive first.",groups:[grp("late",8,.8),grp("tracking",6,.55,4)]},
- {name:"A Moldy Return",sub:"Something damp has been in the overnight bin.",groups:[grp("moldy",5,1.4),grp("late",6,.8)]},
- {name:"Rush Hour",sub:"Everybody remembered their tapes on the same evening.",groups:[grp("tracking",16,.42),grp("mite",8,.3,2)]},
- {name:"The Shelves Creak",sub:"Box sets. Armored in cardboard and patience.",groups:[grp("bulk",3,2.4),grp("late",10,.7)]},
- {name:"Static Between Stations",sub:"Shields first. Questions about the shield later.",groups:[grp("static",5,1.5),grp("tracking",8,.6)]},
- {name:"The Shoplifter",sub:"Long coats at the return slot. Count the till.",groups:[grp("shoplifter",3,2.2),grp("moldy",4,1.2)]},
- {name:"The Rewinder Comes",sub:"A familiar hum. The whole aisle hurries.",groups:[grp("rewinder",2,4),grp("late",12,.6),grp("tracking",6,.5,5)]},
- {name:"Friday Night",sub:"The swarm, the boxes, and no staff on the floor.",groups:[grp("mite",20,.25),grp("late",10,.5),grp("bulk",2,2.5)]},
- {name:"Director's Cut",sub:"Boss night. Twelve hours of unfinished business.",groups:[grp("director",1,1),grp("late",8,.8,2),grp("tracking",6,.6,8)]},
- {name:"Intermission Is Over",sub:"The second half is always heavier.",groups:[grp("bulk",6,1.6),grp("static",5,1.2),grp("mite",10,.35)]},
- {name:"The Long Weekend",sub:"Three days of returns with nowhere to put them.",groups:[grp("mite",30,.22),grp("tracking",12,.4),grp("moldy",4,1,4)]},
- {name:"No Rewind",sub:"Everything is due. Everything is early.",mod:1.12,groups:[grp("rewinder",3,3),grp("shoplifter",3,2),grp("static",4,1.2)]},
- {name:"The Collection Agency",sub:"They have come for the empty cases and the full till.",groups:[grp("shoplifter",6,1.4),grp("bulk",4,1.8),grp("tracking",10,.45)]},
- {name:"Cult Classics",sub:"The same four faces, humming in the dark.",groups:[grp("rewinder",4,2.8),grp("moldy",8,.8),grp("static",6,1)]},
- {name:"The Last Matinee",sub:"A full house, if you do not look directly at it.",groups:[grp("bulk",10,1.1),grp("late",14,.45),grp("mite",12,.3,2)]},
- {name:"Static Storm",sub:"Every channel at once, and all of them almost sorry.",groups:[grp("static",12,.8),grp("tracking",16,.35),grp("rewinder",2,4)]},
- {name:"Everything Must Go",sub:"The sign in the window is not a metaphor anymore.",groups:[grp("moldy",10,.7),grp("shoplifter",5,1.5),grp("bulk",6,1.3),grp("rewinder",3,3)]},
- {name:"The Night Before Morning",sub:"Inventory: everything you have left.",groups:[grp("tracking",20,.28),grp("static",8,.8),grp("bulk",8,1),grp("rewinder",4,2.5),grp("shoplifter",4,1.6)]},
- {name:"Last Tape · The Bulk Eraser",sub:"Final night. It is not cruel. It just wants to hold something.",groups:[grp("eraser",1,1),grp("rewinder",2,5),grp("static",6,1.5,6),grp("tracking",12,.5,12)]}
+ {name:"반납함이 열린다",sub:"작은 미납 잔액이 하나씩.",groups:[grp("late",8,.95)]},
+ {name:"Tracking",sub:"화면이 미끄러진다. 빠른 것들이 먼저 도착한다.",groups:[grp("late",8,.8),grp("tracking",6,.55,4)]},
+ {name:"곰팡이 핀 반납",sub:"야간 반납함에 축축한 무언가가 들어 있었다.",groups:[grp("moldy",5,1.4),grp("late",6,.8)]},
+ {name:"러시아워",sub:"모두가 같은 저녁에 테이프를 기억해 냈다.",groups:[grp("tracking",16,.42),grp("mite",8,.3,2)]},
+ {name:"선반이 삐걱인다",sub:"박스 세트. 골판지와 인내로 무장했다.",groups:[grp("bulk",3,2.4),grp("late",10,.7)]},
+ {name:"방송 사이의 노이즈",sub:"보호막이 먼저다. 보호막에 대한 질문은 나중에.",groups:[grp("static",5,1.5),grp("tracking",8,.6)]},
+ {name:"좀도둑",sub:"반납구의 긴 코트들. 금전함을 세어 보라.",groups:[grp("shoplifter",3,2.2),grp("moldy",4,1.2)]},
+ {name:"되감는 자가 온다",sub:"익숙한 웅웅거림. 통로 전체가 서두른다.",groups:[grp("rewinder",2,4),grp("late",12,.6),grp("tracking",6,.5,5)]},
+ {name:"금요일 밤",sub:"무리, 상자들, 그리고 매장에 직원은 없다.",groups:[grp("mite",20,.25),grp("late",10,.5),grp("bulk",2,2.5)]},
+ {name:"감독판",sub:"보스의 밤. 열두 시간치 미완의 사연.",groups:[grp("director",1,1),grp("late",8,.8,2),grp("tracking",6,.6,8)]},
+ {name:"중간 휴식이 끝났다",sub:"후반부는 늘 더 무겁다.",groups:[grp("bulk",6,1.6),grp("static",5,1.2),grp("mite",10,.35)]},
+ {name:"긴 주말",sub:"사흘치 반납분, 둘 곳은 없다.",groups:[grp("mite",30,.22),grp("tracking",12,.4),grp("moldy",4,1,4)]},
+ {name:"되감기 없음",sub:"모든 것이 기한이다. 모든 것이 이르다.",mod:1.12,groups:[grp("rewinder",3,3),grp("shoplifter",3,2),grp("static",4,1.2)]},
+ {name:"채권 추심 업체",sub:"빈 케이스와 가득 찬 금전함을 가지러 왔다.",groups:[grp("shoplifter",6,1.4),grp("bulk",4,1.8),grp("tracking",10,.45)]},
+ {name:"컬트 클래식",sub:"똑같은 네 얼굴이 어둠 속에서 웅웅댄다.",groups:[grp("rewinder",4,2.8),grp("moldy",8,.8),grp("static",6,1)]},
+ {name:"마지막 조조",sub:"직접 보지 않으면 만석이다.",groups:[grp("bulk",10,1.1),grp("late",14,.45),grp("mite",12,.3,2)]},
+ {name:"노이즈 폭풍",sub:"모든 채널이 한꺼번에, 그리고 전부 거의 미안해한다.",groups:[grp("static",12,.8),grp("tracking",16,.35),grp("rewinder",2,4)]},
+ {name:"전 품목 정리",sub:"창문의 간판은 더 이상 은유가 아니다.",groups:[grp("moldy",10,.7),grp("shoplifter",5,1.5),grp("bulk",6,1.3),grp("rewinder",3,3)]},
+ {name:"아침 전의 밤",sub:"재고: 당신에게 남은 전부.",groups:[grp("tracking",20,.28),grp("static",8,.8),grp("bulk",8,1),grp("rewinder",4,2.5),grp("shoplifter",4,1.6)]},
+ {name:"마지막 테이프 · 대량 소거기",sub:"마지막 밤. 그것은 잔인하지 않다. 그저 무언가를 품고 싶을 뿐이다.",groups:[grp("eraser",1,1),grp("rewinder",2,5),grp("static",6,1.5,6),grp("tracking",12,.5,12)]}
 ];
 function waveDef(n){
   if(n<=WAVES.length)return WAVES[n-1];
@@ -455,7 +455,7 @@ function waveDef(n){
   const groups=[];const count=4+Math.floor(n/4);
   for(let i=0;i<count;i++){const t=pool[Math.floor(r()*pool.length)];groups.push(grp(t,4+Math.floor(r()*(6+n/2)),.3+r()*.7,i*2.4));}
   if(n%5===0)groups.push(grp("eraser",Math.floor(n/15),8,2));
-  return{name:"After Hours · "+(n-20),sub:"The store should be closed. The store is not closed.",groups,mod:1+Math.min(.5,(n-20)*.02)};
+  return{name:"After Hours · "+(n-20),sub:"가게는 닫혀 있어야 한다. 가게는 닫혀 있지 않다.",groups,mod:1+Math.min(.5,(n-20)*.02)};
 }
 
 /* ---------------- Game state ---------------- */
@@ -522,7 +522,7 @@ function staffBuffs(t){
 }
 function placeTower(type,gx,gy,quiet){
   const def=TOWERS[type];
-  if(!canBuild(gx,gy)){if(!quiet)toast("That square is aisle, shelf, or already taken.","bad");return false;}
+  if(!canBuild(gx,gy)){if(!quiet)toast("그 칸은 통로나 선반이거나 이미 차 있습니다.","bad");return false;}
   if(G.tokens<def.cost){if(!quiet)toast("Not enough tokens for the "+def.name+".","bad");return false;}
   G.tokens-=def.cost;
   const t={id:G.nextId++,type,gx,gy,x:gx*CELL+CELL/2,y:gy*CELL+CELL/2,level:0,cool:Math.random()*.2,
@@ -540,7 +540,7 @@ function upgradeSelected(){
   const t=G.selectedTower;if(!t)return;
   const def=TOWERS[t.type];if(t.level>=4)return;
   const cost=def.up[t.level];
-  if(G.tokens<cost){toast("Not enough tokens for that upgrade.","bad");return;}
+  if(G.tokens<cost){toast("그 강화에 필요한 토큰이 부족합니다.","bad");return;}
   G.tokens-=cost;t.spent+=cost;t.level++;t.cool=0;
   burst(t.x,t.y,def.color,16);addText(t.x,t.y-18,def.levels[t.level].special.split(" · ")[0].toUpperCase(),"#ffd166");
   sfx("upgrade");updateUI();buildSelection();
@@ -604,7 +604,7 @@ function leakEnemy(e){
   burst(e.x,e.y,"#ff6b6b",18);
   if(e.def.steal){const stolen=Math.min(G.tokens,e.def.steal);G.tokens-=stolen;
     addText(e.x,e.y-20,"−"+stolen+" tokens","#ff6b6b",1.2);}
-  addText(e.x,e.y-8,"TAPE LOST","#ff6b6b",1.1);
+  addText(e.x,e.y-8,"테이프 분실","#ff6b6b",1.1);
   if(G.tapes<=0){G.tapes=0;showDefeat();}
   updateUI();
 }
@@ -642,7 +642,7 @@ function fireTower(t,st,target){
     G.beams.push({pts,ttl:.14,max:.14,color:def.color});
     if(st.stun&&t.shots%4===0){
       for(const e of G.enemies){if(e.dead)continue;if(pts.some(p=>Math.hypot(p.x-e.x,p.y-e.y)<8)){
-        e.stun=Math.max(e.stun,e.boss?.25:.7);addText(e.x,e.y-e.r-10,"NO SALE","#ff5da2",.8);}}
+        e.stun=Math.max(e.stun,e.boss?.25:.7);addText(e.x,e.y-e.r-10,"판매 없음","#ff5da2",.8);}}
       sfx("nosale");
     }else sfx("scan");
   }else if(t.type==="slot"){
@@ -701,12 +701,12 @@ function update(dt){
     if(e.def.degauss){
       e.degauss-=dt;
       if(e.degauss<=0){e.degauss=7;
-        for(const t of G.towers){if(Math.hypot(t.x-e.x,t.y-e.y)<175){t.disabled=1.7;addText(t.x,t.y-24,"TRACKING LOST","#ff6b6b",1);}}
+        for(const t of G.towers){if(Math.hypot(t.x-e.x,t.y-e.y)<175){t.disabled=1.7;addText(t.x,t.y-24,"트래킹 상실","#ff6b6b",1);}}
         G.beams.push({pts:[{x:e.x,y:e.y}],ttl:.7,max:.7,color:"#ff6b6b",blast:175});sfx("degauss");
       }
     }
     if(e.def.heal&&!e.healAt&&e.hp<=e.maxHp*.5){e.healAt=true;e.hp=Math.min(e.maxHp,e.hp+e.maxHp*.25);
-      addText(e.x,e.y-e.r-14,"REWIND · +25%","#b8e986",1.4);G.beams.push({pts:[{x:e.x,y:e.y}],ttl:.8,max:.8,color:"#b8e986",blast:90});sfx("slot");}
+      addText(e.x,e.y-e.r-14,"되감기 · +25%","#b8e986",1.4);G.beams.push({pts:[{x:e.x,y:e.y}],ttl:.8,max:.8,color:"#b8e986",blast:90});sfx("slot");}
     if(e.dist>=G.track.length)leakEnemy(e);
   }
   G.enemies=G.enemies.filter(e=>!e.dead);
@@ -734,7 +734,7 @@ function update(dt){
         if(p.rewind&&!e.dead){e.dist=Math.max(0,e.dist-p.rewind*(e.boss?.15:1));
           e.slowF=Math.min(e.slowF,.8);e.slowT=Math.max(e.slowT,.8);addText(e.x,e.y-e.r-8,"↺","#59e1e8",.7);}
         if(p.mark&&!e.dead){e.markT=p.markT;e.markMul=1+p.mark;e.markBonus=p.markBonus;
-          addText(e.x,e.y-e.r-8,"STAFF PICK","#ffd166",.8);}
+          addText(e.x,e.y-e.r-8,"직원 추천","#ffd166",.8);}
         burst(p.x,p.y,p.color,4);
       }else{p.x+=dx/d*p.speed*dt;p.y+=dy/d*p.speed*dt;}
     }
@@ -840,11 +840,11 @@ function drawTower(t,ghost){
     const sw=G.time*2.4;
     ctx.strokeStyle=def.color;ctx.lineWidth=1.6;ctx.globalAlpha*=.75;
     ctx.beginPath();ctx.arc(0,7,6+Math.sin(sw)*1.5,sw,sw+Math.PI*1.5);ctx.stroke();ctx.globalAlpha=ghost?.55:1;
-    ctx.fillStyle="#d9f2d0";ctx.font="700 6px ui-monospace,monospace";ctx.textAlign="center";ctx.fillText("BOOK RETURN",0,-10);
+    ctx.fillStyle="#d9f2d0";ctx.font="700 6px ui-monospace,monospace";ctx.textAlign="center";ctx.fillText("반납함",0,-10);
   }else if(t.type==="staff"){
     ctx.fillStyle="#5a3a29";rr(ctx,-19,-17,38,34,3);ctx.fill();ctx.strokeStyle="#ffd166";ctx.lineWidth=1.2;ctx.stroke();
     ctx.fillStyle="#f4e9d2";ctx.fillRect(-15,-13,30,8);
-    ctx.fillStyle="#a0522d";ctx.font="800 6px ui-monospace,monospace";ctx.textAlign="center";ctx.fillText("STAFF PICKS",0,-7.5);
+    ctx.fillStyle="#a0522d";ctx.font="800 6px ui-monospace,monospace";ctx.textAlign="center";ctx.fillText("직원 추천작",0,-7.5);
     for(let i=0;i<3;i++){ctx.fillStyle=["#ff5da2","#59e1e8","#b8e986"][i];ctx.fillRect(-13+i*9,-1,7,12);}
     ctx.fillStyle="#ffd166";ctx.beginPath();ctx.arc(0,-18,3.4,0,TAU);ctx.fill();
   }
@@ -886,7 +886,7 @@ function drawEnemy(e){
   }else if(e.type==="bulk"){
     ctx.fillStyle="#1a1216";rr(ctx,-r,-r*.78,r*2,r*1.56,4);ctx.fill();ctx.strokeStyle=b.color;ctx.lineWidth=2.4;ctx.stroke();
     ctx.fillStyle=b.color;ctx.fillRect(-r+4,-r*.5,r*2-8,5);
-    ctx.fillStyle="#e8dcc0";ctx.font="800 7px ui-monospace,monospace";ctx.textAlign="center";ctx.fillText("BE KIND",0,r*.45);
+    ctx.fillStyle="#e8dcc0";ctx.font="800 7px ui-monospace,monospace";ctx.textAlign="center";ctx.fillText("친절하게",0,r*.45);
     eyes(0,-2,4);
   }else if(e.type==="static"){
     ctx.fillStyle="rgba(185,168,255,.25)";ctx.beginPath();ctx.arc(0,0,r+3,0,TAU);ctx.fill();
@@ -920,7 +920,7 @@ function drawEnemy(e){
   }
   if(e.shield>0){ctx.strokeStyle="rgba(185,168,255,.75)";ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(0,0,r+5,0,TAU);ctx.stroke();}
   if(e.markT>0){ctx.fillStyle="#ffd166";ctx.font="900 11px ui-monospace,monospace";ctx.textAlign="center";ctx.fillText("★",0,-r-12);}
-  if(e.stun>0){ctx.fillStyle="#ff5da2";ctx.font="900 9px ui-monospace,monospace";ctx.textAlign="center";ctx.fillText("NO SALE",0,-r-10);}
+  if(e.stun>0){ctx.fillStyle="#ff5da2";ctx.font="900 9px ui-monospace,monospace";ctx.textAlign="center";ctx.fillText("판매 없음",0,-r-10);}
   else if(e.slowT>0){ctx.fillStyle="#b8e986";ctx.font="900 10px ui-monospace,monospace";ctx.textAlign="center";ctx.fillText("↺",0,-r-10);}
   ctx.restore();
   if(e.hp<e.maxHp||e.boss){const w=e.boss?74:Math.max(22,e.r*2);const y=e.y-e.r-(e.boss?20:13);
@@ -986,8 +986,8 @@ function draw(){
   }
   if(G.paused&&G.phase!=="over"){
     ctx.fillStyle="rgba(10,7,14,.55)";ctx.fillRect(0,0,W,H);ctx.fillStyle="#f4e9d2";ctx.textAlign="center";
-    ctx.font="italic 800 42px 'Trebuchet MS',sans-serif";ctx.fillText("BE RIGHT BACK",W/2,H/2);
-    ctx.font="12px ui-monospace,monospace";ctx.fillStyle="#ffb454";ctx.fillText("the aisle is paused",W/2,H/2+26);
+    ctx.font="italic 800 42px 'Trebuchet MS',sans-serif";ctx.fillText("곧 돌아옵니다",W/2,H/2);
+    ctx.font="12px ui-monospace,monospace";ctx.fillStyle="#ffb454";ctx.fillText("통로가 일시정지됨",W/2,H/2+26);
   }
   ctx.restore();
 }
@@ -1016,7 +1016,7 @@ function buildSelection(){
     '<div class="statgrid"><div><b>'+fmt(st.damage)+'</b><span>Damage</span></div><div><b>'+fmt(st.range)+'</b><span>Range</span></div><div><b>'+(1/st.cd).toFixed(1)+'/s</b><span>Rate</span></div></div>'+
     '<div class="special">'+st.special+'</div>'+
     '<div class="target-row"><button data-mode="first" class="'+(t.mode==='first'?'on':'')+'">First</button><button data-mode="strong" class="'+(t.mode==='strong'?'on':'')+'">Strong</button><button data-mode="last" class="'+(t.mode==='last'?'on':'')+'">Last</button></div>'+
-    '<button class="upgrade" id="btnUpgrade" '+(max?'disabled':'')+'>'+(max?'Fully restored · MAX':('Upgrade · '+upCost+' tokens'))+'</button>'+
+    '<button class="upgrade" id="btnUpgrade" '+(max?'disabled':'')+'>'+(max?'완전 복원 · 최대':('Upgrade · '+upCost+' tokens'))+'</button>'+
     '<button class="sell" id="btnSell">Sell fixture · +'+fmt(t.spent*.7)+' tokens</button>';
   ui.selection.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{t.mode=b.dataset.mode;buildSelection();}));
   const up=$('btnUpgrade');if(up&&!max)up.addEventListener('click',upgradeSelected);
@@ -1039,7 +1039,7 @@ function updateUI(){
   ui.start.disabled=G.phase!=="build";
   ui.start.textContent=G.phase==='wave'?('Night '+G.wave+' in progress…'):('Open the store · Night '+(G.wave+1));
   ui.hint.textContent=selectedBuild?('Placing '+TOWERS[selectedBuild].name+' · tap a free carpet square. Esc cancels.'):
-    (G.selectedTower?'Upgrade, retarget, or sell. Tap empty carpet to deselect.':'Pick a fixture, then a square of carpet. Hotkeys 1–5 · Esc cancels · Space opens the next night.');
+    (G.selectedTower?'강화, 목표 변경, 판매. 빈 카펫을 눌러 선택 해제.':'설비를 고른 뒤 카펫 한 칸을 고르세요. 단축키 1–5 · Esc로 취소 · Space로 다음 밤 시작.');
   document.querySelectorAll('.build-card').forEach(b=>{const k=b.dataset.type;
     b.classList.toggle('selected',selectedBuild===k);b.classList.toggle('poor',G.tokens<TOWERS[k].cost);});
 }
@@ -1047,7 +1047,7 @@ function showNotes(){
   const list=$('notesList');list.innerHTML='';
   for(let i=0;i<LORE.length;i++){const open=i<G.unlocked;const d=document.createElement('div');
     d.className='note-paper'+(open?'':' locked');
-    d.innerHTML='<b>NIGHT '+(i+1)+' · '+(open?'RECOVERED':'STILL OUT THERE')+'</b><p>'+(open?LORE[i]:'A page the parking lot has not given back yet.')+'</p>';
+    d.innerHTML='<b>NIGHT '+(i+1)+' · '+(open?'RECOVERED':'아직 밖에 있다')+'</b><p>'+(open?LORE[i]:'주차장이 아직 돌려주지 않은 페이지.')+'</p>';
     list.appendChild(d);}
   $('notesOverlay').classList.remove('hidden');
 }
@@ -1055,7 +1055,7 @@ function showDefeat(){
   G.phase='over';sfx("boss");
   $('endKicker').textContent='Night '+(G.wave)+' · the last tape';
   $('endTitle').innerHTML='STORE <span>CLOSED</span>';
-  $('endTag').textContent='The parking lot finally found the door.';
+  $('endTag').textContent='주차장이 마침내 문을 찾았다.';
   $('endStory').innerHTML='<p>The Late are not cruel. They take the tapes one by one, and the store gets quieter, and somewhere a birthday party from 1987 finally runs out of candles.</p><p>But the return slot still hums. There is always one more rewind in the machine.</p>';
   $('endStats').innerHTML=statsHtml();
   $('btnEndless').style.display='none';$('endOverlay').classList.remove('hidden');updateUI();
@@ -1063,8 +1063,8 @@ function showDefeat(){
 function showVictory(){
   G.phase='victory';sfx("clear");
   $('endKicker').textContent='6:00 a.m. · the twentieth night';
-  $('endTitle').innerHTML='OPEN <span>AT LAST</span>';
-  $('endTag').textContent='Morning, on a street wet with ordinary rain.';
+  $('endTitle').innerHTML='마침내 영업 중';
+  $('endTag').textContent='아침, 평범한 비에 젖은 거리에서.';
   $('endStory').innerHTML='<p>'+EPILOGUE+'</p>';
   $('endStats').innerHTML=statsHtml();
   $('btnEndless').style.display='';$('endOverlay').classList.remove('hidden');updateUI();
@@ -1108,11 +1108,11 @@ $('btnSpeed').addEventListener('click',()=>{G.speed=G.speed===1?2:G.speed===2?3:
 $('btnSound').addEventListener('click',()=>{muted=!muted;$('btnSound').textContent=muted?'×':'♪';$('btnSound').classList.toggle('active',muted);if(!muted){audio();tone(660,.1,'square',.03,0);}});
 $('btnNotes').addEventListener('click',showNotes);$('btnNotes2').addEventListener('click',showNotes);
 $('btnCloseNotes').addEventListener('click',()=>$('notesOverlay').classList.add('hidden'));
-$('btnHelp').addEventListener('click',()=>{$('introOverlay').classList.remove('hidden');$('btnClockIn').textContent='Back to the counter';});
+$('btnHelp').addEventListener('click',()=>{$('introOverlay').classList.remove('hidden');$('btnClockIn').textContent='카운터로 돌아가기';});
 $('btnClockIn').addEventListener('click',()=>{audio();$('introOverlay').classList.add('hidden');tone(440,.15,'triangle',.04,220);});
 $('btnRetry').addEventListener('click',()=>{audio();newGame(G.seed);});
 $('btnNew').addEventListener('click',()=>{audio();newGame(undefined);});
-$('btnEndless').addEventListener('click',()=>{G.endless=true;G.phase='build';$('endOverlay').classList.add('hidden');updateNote();updateUI();toast('The sign still says OPEN. The nights do not stop.','good');});
+$('btnEndless').addEventListener('click',()=>{G.endless=true;G.phase='build';$('endOverlay').classList.add('hidden');updateNote();updateUI();toast('간판에는 여전히 OPEN이라고 쓰여 있다. 밤은 멈추지 않는다.','good');});
 
 /* ---------------- Boot & loop ---------------- */
 function resize(){const dpr=Math.min(2,window.devicePixelRatio||1);canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}

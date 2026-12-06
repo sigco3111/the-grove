@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -288,10 +288,10 @@ body{background:#1a1a2e;font-family:'Nunito',sans-serif;overflow:auto;user-selec
 <div class="overlay show" id="startOverlay">
   <div class="ov-card">
     <div class="ov-emoji">🏰</div>
-    <div class="ov-title">Kingdom's Last Stand</div>
+    <div class="ov-title">왕국의 마지막 저항</div>
     <div class="ov-msg">
       Defend your kingdom with <strong>5 unique towers</strong>, each with 4 upgrades.<br>
-      Survive <strong>25 waves</strong> of increasingly fierce enemies.<br><br>
+      생존 <strong>25 waves</strong> of increasingly fierce enemies.<br><br>
       <em style="color:#58a6ff">🖱 Click the grid to place towers · Click towers to upgrade or sell</em>
     </div>
     <button class="ov-btn" onclick="closeStartScreen()">⚔️ Begin Campaign</button>
@@ -361,9 +361,9 @@ const TDEFS = {
   tesla:{
     id:'tesla', name:'Tesla', emoji:'⚡',
     bodyColor:'#5b21b6', roofColor:'#4c1d95', accentColor:'#a78bfa',
-    cost:150, desc:'Chain lightning',
+    cost:150, desc:'연쇄 번개',
     levels:[
-      {name:'Tesla Coil',     dmg:25,  range:3.0, rate:1600,cost:0,   desc:'Hits 2 enemies',      special:{chain:2}},
+      {name:'테슬라 코일',     dmg:25,  range:3.0, rate:1600,cost:0,   desc:'Hits 2 enemies',      special:{chain:2}},
       {name:'Storm Coil',     dmg:40,  range:3.4, rate:1450,cost:150, desc:'Hits 3 enemies',      special:{chain:3}},
       {name:'Thunder Tower',  dmg:62,  range:3.8, rate:1250,cost:280, desc:'Hits 4 enemies',      special:{chain:4}},
       {name:'Lightning Spire',dmg:98,  range:4.3, rate:1050,cost:460, desc:'Hits 5 enemies',      special:{chain:5}},

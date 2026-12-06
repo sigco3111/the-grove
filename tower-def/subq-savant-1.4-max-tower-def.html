@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -232,9 +232,9 @@ img{-webkit-user-drag:none}
       <div class="chip wave"><span class="lbl">Tide</span><span class="val" id="waveVal">0 / 24</span></div>
     </div>
     <div class="tools">
-      <button class="tool" id="speedBtn" title="Speed">1&times;</button>
-      <button class="tool" id="pauseBtn" title="Pause">&#10074;&#10074;</button>
-      <button class="tool" id="soundBtn" title="Sound">&#9834;</button>
+      <button class="tool" id="speedBtn" title="속도">1&times;</button>
+      <button class="tool" id="pauseBtn" title="일시정지">&#10074;&#10074;</button>
+      <button class="tool" id="soundBtn" title="소리">&#9834;</button>
       <button class="tool" id="restartBtn" title="New night">&#8635;</button>
     </div>
   </header>
@@ -389,7 +389,7 @@ const TOWER_TYPES = {
       { name: 'Stronger Draft', cost: 95, desc: 'Pushes them further back along the path.', mod: { knock: 0.6 } },
       { name: 'Hot Air', cost: 125, desc: '+60% pulse damage, and it scorches.', mod: { dmg: 1.6, burn: 4 } },
       { name: 'Even Breath', cost: 165, desc: '+55% cadence.', mod: { rate: 1.55 } },
-      { name: 'Gale', cost: 240, desc: 'The gust stuns them where they stand.', mod: { stun: 0.45, knock: 0.5, dmg: 1.2 } },
+      { name: '돌풍', cost: 240, desc: 'The gust stuns them where they stand.', mod: { stun: 0.45, knock: 0.5, dmg: 1.2 } },
     ],
   },
   mirror: {

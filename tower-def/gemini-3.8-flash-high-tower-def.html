@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -733,7 +733,7 @@
             <button class="start-wave-btn" id="btn-call-wave">Call Wave 1</button>
             <div class="deck-sub-controls">
                 <button class="brass-btn" id="btn-speed" title="Adjust Simulation Velocity (Tab)">Velocity: 1x</button>
-                <button class="brass-btn" id="btn-pause" title="Halt / Resume (Space)">Pause</button>
+                <button class="brass-btn" id="btn-pause" title="Halt / Resume (Space)">일시정지</button>
                 <button class="brass-btn" id="btn-auto-wave" title="Automatically call next wave upon clearing">Auto: OFF</button>
             </div>
         </div>
@@ -1033,7 +1033,7 @@
         {
             id: 'vitriol',
             name: 'Vitriol Illuminator',
-            shortName: 'Illuminator',
+            shortName: '채색사',
             cost: 125,
             icon: '🧪',
             desc: 'Pressurized siphon spraying corrosive iron-gall acid & adhesive resin.',
@@ -1806,7 +1806,7 @@
         togglePause() {
             this.paused = !this.paused;
             const btn = document.getElementById('btn-pause');
-            btn.textContent = this.paused ? "Resume" : "Pause";
+            btn.textContent = this.paused ? "재개" : "일시정지";
             btn.classList.toggle('active', this.paused);
         }
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1387,7 +1387,7 @@
         <span class="stat-val" id="hud-gold">165 ✦</span>
       </div>
       <div class="stat-pill integrity" id="pill-integrity" title="Heart Chawan vessel integrity">
-        <span class="stat-label">Vessel</span>
+        <span class="stat-label">그릇</span>
         <span class="stat-val" id="hud-lives">20 / 20</span>
       </div>
       <div class="stat-pill watch" title="Current Firing Watch">
@@ -1405,7 +1405,7 @@
     </div>
 
     <div class="top-actions">
-      <button type="button" class="btn-chip" id="btn-speed" aria-label="Cycle firing speed" title="Toggle speed (F)">
+      <button type="button" class="btn-chip" id="btn-speed" aria-label="Cycle firing speed" title="속도 전환 (F)">
         <span id="speed-label">1×</span>
       </button>
       <button type="button" class="btn-chip" id="btn-pause" aria-pressed="false" title="Pause simulation (P)">
@@ -1413,21 +1413,21 @@
           <rect x="6" y="4" width="4" height="16" rx="1"></rect>
           <rect x="14" y="4" width="4" height="16" rx="1"></rect>
         </svg>
-        <span id="pause-label">Pause</span>
+        <span id="pause-label">일시정지</span>
       </button>
       <button type="button" class="btn-chip" id="btn-audio" aria-pressed="true" title="Toggle workshop audio (M)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
           <path id="audio-waves" d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"></path>
         </svg>
-        <span id="audio-label">Sound</span>
+        <span id="audio-label">소리</span>
       </button>
       <button type="button" class="btn-chip" id="btn-codex" title="Open Master Jiro's Kiln Journal (J)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
           <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
         </svg>
-        <span>Journal</span>
+        <span>일지</span>
       </button>
       <button type="button" class="btn-chip accent" id="btn-new-kiln" title="Generate a fresh random kiln track">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -1483,7 +1483,7 @@
             <span id="btn-send-label">Fire Watch 1</span>
           </button>
           <button type="button" class="btn-auto" id="btn-auto-wave" aria-pressed="false" title="Automatically launch next watch after intermission">
-            <span>Auto</span>
+            <span>자동</span>
             <strong id="auto-state">OFF</strong>
           </button>
         </div>
@@ -1865,7 +1865,7 @@
       jug: {
         id: 'jug',
         name: 'Stoneware Jug',
-        tag: 'Armored',
+        tag: '장갑',
         color: '#435870',
         accent: '#a9c1db',
         hp: 255,
@@ -5193,7 +5193,7 @@
       const targetModes = [
         { id: 'first', label: 'First' },
         { id: 'strong', label: 'Strong' },
-        { id: 'close', label: 'Close' },
+        { id: 'close', label: '닫기' },
         { id: 'last', label: 'Last' }
       ];
 
@@ -5504,7 +5504,7 @@
       };
 
       btnPause.setAttribute('aria-pressed', 'false');
-      elPauseLabel.textContent = 'Pause';
+      elPauseLabel.textContent = '일시정지';
       updateUI();
       showToast(`Fresh Chamber Thrown · ${state.track.kilnId}`, false, 2400);
     }
@@ -5650,7 +5650,7 @@
       btnPause.addEventListener('click', () => {
         state.paused = !state.paused;
         btnPause.setAttribute('aria-pressed', state.paused ? 'true' : 'false');
-        elPauseLabel.textContent = state.paused ? 'Resume' : 'Pause';
+        elPauseLabel.textContent = state.paused ? '재개' : '일시정지';
       });
 
       btnAudio.addEventListener('click', () => {
@@ -5658,7 +5658,7 @@
         if (audio.enabled) audio.unlock();
         btnAudio.setAttribute('aria-pressed', audio.enabled ? 'true' : 'false');
         elAudioWaves.style.opacity = audio.enabled ? '1' : '0.2';
-        elAudioLabel.textContent = audio.enabled ? 'Sound' : 'Muted';
+        elAudioLabel.textContent = audio.enabled ? '소리' : '음소거됨';
       });
 
       btnCodex.addEventListener('click', () => openCodex('tab-lore'));

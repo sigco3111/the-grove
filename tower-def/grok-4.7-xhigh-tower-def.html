@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#140c10">
-<title>Iris Well</title>
+<title>아이리스 우물</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23140c10'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23e2b657' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%237d5cff'/%3E%3C/svg%3E">
 <style>
   :root {
@@ -369,7 +369,7 @@
     <div class="brand">
       <a class="back" href="index.html">← Missions</a>
       <p class="eyebrow">Pellucid Municipal Works</p>
-      <h1>Iris Well</h1>
+      <h1>아이리스 우물</h1>
     </div>
     <div class="docket">
       <div class="docket-row"><span id="watch">First watch</span><span id="docketNum">Docket 1 / 24</span></div>
@@ -382,8 +382,8 @@
       <div class="tools">
         <button type="button" id="speedBtn" aria-label="Cycle speed">1×</button>
         <button type="button" id="pauseBtn">Hold</button>
-        <button type="button" id="muteBtn" aria-pressed="false">Sound</button>
-        <button type="button" id="ledgerBtn">Ledger</button>
+        <button type="button" id="muteBtn" aria-pressed="false">소리</button>
+        <button type="button" id="ledgerBtn">장부</button>
         <button type="button" id="nightBtn">New night</button>
       </div>
     </div>
@@ -496,7 +496,7 @@ const ENEMIES = {
   moth:    { name: 'Gray Moth', hp: 26, speed: 2.15, radius: 0.24, armor: 0, regen: 0, slowResist: 0.8, bounty: 4, leak: 1, facesPath: true, blurb: 'Swift, and almost deaf to bells. They follow the smell of pigment.' },
   swatch:  { name: 'Swatch Thief', hp: 42, speed: 1.22, radius: 0.26, armor: 0, regen: 0, slowResist: 0.05, bounty: 6, leak: 1, steal: 10, blurb: 'If one reaches the Well it spends your pigment on the way out.' },
   copy:    { name: 'Carbon Copy', hp: 62, speed: 0.86, radius: 0.28, armor: 0.15, regen: 0, slowResist: 0, bounty: 7, leak: 2, split: true, blurb: 'Tear one up and the smudges leave in a hurry.' },
-  smudge:  { name: 'Smudge', hp: 20, speed: 1.4, radius: 0.2, armor: 0, regen: 0, slowResist: 0.05, bounty: 2, leak: 1, blurb: 'Not on the original docket. You made these.' },
+  smudge:  { name: '얼룩', hp: 20, speed: 1.4, radius: 0.2, armor: 0, regen: 0, slowResist: 0.05, bounty: 2, leak: 1, blurb: 'Not on the original docket. You made these.' },
   warden:  { name: 'Whiteout Warden', hp: 228, speed: 0.66, radius: 0.34, armor: 0.58, regen: 0, slowResist: 1, bounty: 14, leak: 4, shell: true, blurb: 'The white shell holds until half their health is gone. Then they can be slowed.' },
   auditor: { name: 'Auditor', hp: 100, speed: 0.8, radius: 0.3, armor: 0.2, regen: 0, slowResist: 0.25, bounty: 12, leak: 2, aura: 2.7, blurb: 'Nearby instruments grow 12% less sure, and it stacks a little.' },
   seal:    { name: 'Commissioner', hp: 1200, speed: 0.5, radius: 0.48, armor: 0.28, regen: 0.012, slowResist: 0.35, bounty: 60, leak: 8, summon: true, boss: true, blurb: 'A walking seal. Signs clerks into being behind them. Do not let the pen finish.' }
@@ -2178,7 +2178,7 @@ function syncStatus() {
     } else if (state.phase === 'combat') {
       start.disabled = true;
       start.classList.remove('ready');
-      start.textContent = state.paused ? 'Held' : (state.enemies.length + ' on the glass');
+      start.textContent = state.paused ? '멈춤' : (state.enemies.length + ' on the glass');
     } else {
       start.disabled = true;
       start.classList.remove('ready');
@@ -2187,7 +2187,7 @@ function syncStatus() {
   }
   const pauseBtn = document.getElementById('pauseBtn');
   if (pauseBtn) {
-    pauseBtn.textContent = state.paused ? 'Resume' : 'Hold';
+    pauseBtn.textContent = state.paused ? '재개' : 'Hold';
     pauseBtn.setAttribute('aria-pressed', state.paused ? 'true' : 'false');
     pauseBtn.disabled = state.phase !== 'combat';
   }
@@ -2392,7 +2392,7 @@ function sfx(kind) {
 function toggleMute() {
   state.muted = !state.muted;
   const btn = document.getElementById('muteBtn');
-  btn.textContent = state.muted ? 'Muted' : 'Sound';
+  btn.textContent = state.muted ? '음소거됨' : '소리';
   btn.setAttribute('aria-pressed', state.muted ? 'true' : 'false');
   try { localStorage.setItem('iris-well-mute', state.muted ? '1' : '0'); } catch (err) { /* private mode */ }
   if (!state.muted) { ensureAudio(); sfx('ui'); }
@@ -2465,7 +2465,7 @@ function boot() {
   state.reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   try { state.muted = localStorage.getItem('iris-well-mute') === '1'; } catch (err) { state.muted = false; }
   const muteBtn = document.getElementById('muteBtn');
-  muteBtn.textContent = state.muted ? 'Muted' : 'Sound';
+  muteBtn.textContent = state.muted ? '음소거됨' : '소리';
   muteBtn.setAttribute('aria-pressed', state.muted ? 'true' : 'false');
 
   const shop = document.getElementById('shop');

@@ -5,7 +5,7 @@
   Everything you see is drawn in code: the glyphs, the enemies, the paper, the sounds.
   Append ?seed=1234 to reprint a particular edition (the river and the Roll), ?diff=0|1|2 for the difficulty.
 -->
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -447,7 +447,7 @@ kbd{font:700 10px/1 var(--type);padding:3px 5px;border:1px solid currentColor;bo
     <div class="tools">
       <button class="ib" id="bSpeed" aria-label="Game speed (F)" title="Game speed (F)">1&times;</button>
       <button class="ib" id="bLog" aria-label="Marginalia and Errata" title="Errata &amp; marginalia"><svg aria-hidden="true"><use href="#i-book"/></svg></button>
-      <button class="ib" id="bSound" aria-label="Sound (M)" title="Sound (M)"><svg aria-hidden="true"><use href="#i-sound"/></svg></button>
+      <button class="ib" id="bSound" aria-label="소리 (M)" title="소리 (M)"><svg aria-hidden="true"><use href="#i-sound"/></svg></button>
       <button class="ib" id="bMenu" aria-label="Menu (Esc)" title="Menu (Esc)"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </header>
@@ -497,7 +497,7 @@ kbd{font:700 10px/1 var(--type);padding:3px 5px;border:1px solid currentColor;bo
         <button class="btn" id="bReroll" type="button" title="Print a different edition: a new river, a new Roll">Another edition</button>
       </div>
       <div class="trow small">
-        <button class="link" id="bHow" type="button">How to play</button><span aria-hidden="true">&middot;</span>
+        <button class="link" id="bHow" type="button">플레이 방법</button><span aria-hidden="true">&middot;</span>
         <button class="link" id="bErrata" type="button">Errata</button><span aria-hidden="true">&middot;</span>
         <label class="seed">Edition <input id="seedIn" inputmode="numeric" pattern="[0-9]*" maxlength="6" aria-label="Edition number"></label>
       </div>
@@ -509,10 +509,10 @@ kbd{font:700 10px/1 var(--type);padding:3px 5px;border:1px solid currentColor;bo
     <div class="sheet narrow" tabindex="-1">
       <div class="sh"><h2 id="menuT">The press is stopped</h2></div>
       <div class="stack">
-        <button class="btn primary" id="mResume" type="button">Resume</button>
+        <button class="btn primary" id="mResume" type="button">재개</button>
         <button class="btn" id="mLog" type="button">Errata &amp; marginalia</button>
-        <button class="btn" id="mHow" type="button">How to play</button>
-        <button class="btn" id="mSound" type="button">Sound: on</button>
+        <button class="btn" id="mHow" type="button">플레이 방법</button>
+        <button class="btn" id="mSound" type="button">소리: 켜짐</button>
         <button class="btn" id="mMusic" type="button">Music: on</button>
         <button class="btn" id="mRestart" type="button">Reprint this edition</button>
         <button class="btn" id="mNew" type="button">Another edition</button>
@@ -523,7 +523,7 @@ kbd{font:700 10px/1 var(--type);padding:3px 5px;border:1px solid currentColor;bo
 
   <div id="howto" class="ov" hidden role="dialog" aria-modal="true" aria-labelledby="howT">
     <div class="sheet narrow" tabindex="-1">
-      <div class="sh"><h2 id="howT">How to play</h2><button class="x" data-close aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <div class="sh"><h2 id="howT">플레이 방법</h2><button class="x" data-close aria-label="닫기"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
       <ol class="how" id="howList"></ol>
     </div>
   </div>
@@ -531,8 +531,8 @@ kbd{font:700 10px/1 var(--type);padding:3px 5px;border:1px solid currentColor;bo
   <div id="errata" class="ov" hidden role="dialog" aria-modal="true" aria-labelledby="errT">
     <div class="sheet wide" tabindex="-1">
       <div class="sh"><h2 id="errT">Errata</h2>
-        <div class="tabs" role="tablist"><button role="tab" data-tab="sorts" aria-selected="true">Sorts</button><button role="tab" data-tab="enemies">Bestiary</button><button role="tab" data-tab="notes">Marginalia</button></div>
-        <button class="x" data-close aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+        <div class="tabs" role="tablist"><button role="tab" data-tab="sorts" aria-selected="true">Sorts</button><button role="tab" data-tab="enemies">Bestiary</button><button role="tab" data-tab="notes">마지널리아</button></div>
+        <button class="x" data-close aria-label="닫기"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
       <div class="body" id="errBody"></div>
     </div>
   </div>
@@ -626,7 +626,7 @@ const TOWERS = {
       { name: 'Suspect', cost: 190, text: 'Struck enemies are marked: +25% damage from every source for 4s.', f(s) { s.mark = .25; } },
       { name: 'Dele', cost: 310, text: 'Every 4th throw deletes the first lesser enemy it strikes (elites lose 30% of their health, bosses 4%). +25% damage, 15% faster.', f(s) { s.dele = 1; s.dmg *= 1.25; s.reload *= .85; } },
     ],
-    stats: s => [['Damage', Math.round(s.dmg)], ['Reach', s.range.toFixed(1)], ['Reload', s.reload.toFixed(2) + 's'], ['Pierce', s.pierce], s.mark ? ['Suspect', '+' + Math.round(s.mark * 100) + '%'] : null, s.dele ? ['Dele', 'every 4th'] : null],
+    stats: s => [['Damage', Math.round(s.dmg)], ['도달', s.range.toFixed(1)], ['Reload', s.reload.toFixed(2) + 's'], ['Pierce', s.pierce], s.mark ? ['Suspect', '+' + Math.round(s.mark * 100) + '%'] : null, s.dele ? ['Dele', 'every 4th'] : null],
   },
   ampersand: {
     name: 'Ampersand', title: 'Et per se and', glyph: '&', key: '2', cost: 120,
@@ -639,7 +639,7 @@ const TOWERS = {
       { name: 'Et Cetera', cost: 205, text: '+3 jumps and a wider arc. Each jump slows its victim by 20%.', f(s) { s.chain += 3; s.arc = 2.7; s.slow = .2; } },
       { name: 'And Per Se And', cost: 330, text: 'The chain never tires: each jump hits 10% harder instead of weaker. +2 jumps, +20% damage, reloads 8% faster.', f(s) { s.grow = .1; s.falloff = 0; s.chain += 2; s.dmg *= 1.2; s.reload *= .92; } },
     ],
-    stats: s => [['Damage', Math.round(s.dmg)], ['Reach', s.range.toFixed(1)], ['Chain', s.chain + 1], ['Reload', s.reload.toFixed(2) + 's'], s.link ? ['Tie', 'echo 50%'] : null, s.grow ? ['Growth', '+10% / jump'] : null],
+    stats: s => [['Damage', Math.round(s.dmg)], ['도달', s.range.toFixed(1)], ['Chain', s.chain + 1], ['Reload', s.reload.toFixed(2) + 's'], s.link ? ['Tie', 'echo 50%'] : null, s.grow ? ['Growth', '+10% / jump'] : null],
   },
   pilcrow: {
     name: 'Pilcrow', title: 'Capitulum', glyph: '¶', key: '3', cost: 90,
@@ -652,7 +652,7 @@ const TOWERS = {
       { name: 'Carriage Return', cost: 170, text: 'Every 6s, everything in reach is thrown back 1.8 tiles (bosses barely budge).', f(s) { s.pushEvery = 6; s.pushDist = 1.8; } },
       { name: 'New Paragraph', cost: 285, text: 'Every 8s, a blank line: everything in reach freezes for 1.5s. Slows by 50%, +0.4 reach.', f(s) { s.stunEvery = 8; s.stunT = 1.5; s.slow = .5; s.range += .4; } },
     ],
-    stats: s => [['Slow', Math.round(s.slow * 100) + '%'], ['Reach', s.range.toFixed(1)], s.rubric ? ['Rubric', '+' + Math.round(s.rubric * 100) + '%'] : null, s.pushEvery ? ['Return', 'every ' + s.pushEvery + 's'] : null, s.stunEvery ? ['Break', 'every ' + s.stunEvery + 's'] : null],
+    stats: s => [['Slow', Math.round(s.slow * 100) + '%'], ['도달', s.range.toFixed(1)], s.rubric ? ['Rubric', '+' + Math.round(s.rubric * 100) + '%'] : null, s.pushEvery ? ['Return', 'every ' + s.pushEvery + 's'] : null, s.stunEvery ? ['Break', 'every ' + s.stunEvery + 's'] : null],
   },
   interrobang: {
     name: 'Interrobang', title: 'The Shy One', glyph: '‽', key: '4', cost: 160,
@@ -665,7 +665,7 @@ const TOWERS = {
       { name: 'Rhetorical', cost: 245, text: 'Two shells per volley, each to a different target.', f(s) { s.shells = 2; } },
       { name: 'Shock & Awe', cost: 390, text: 'Blast +50% wider, damage ×1.8, confusion 2.2s, reloads 15% faster.', f(s) { s.dmg *= 1.8; s.radius *= 1.5; s.conf = 2.2; s.reload *= .85; } },
     ],
-    stats: s => [['Damage', Math.round(s.dmg)], ['Blast', s.radius.toFixed(1)], ['Reach', s.range.toFixed(1)], ['Reload', s.reload.toFixed(2) + 's'], s.conf ? ['Confuse', s.conf + 's'] : null, s.shells > 1 ? ['Shells', s.shells] : null],
+    stats: s => [['Damage', Math.round(s.dmg)], ['Blast', s.radius.toFixed(1)], ['도달', s.range.toFixed(1)], ['Reload', s.reload.toFixed(2) + 's'], s.conf ? ['Confuse', s.conf + 's'] : null, s.shells > 1 ? ['Shells', s.shells] : null],
   },
   fleuron: {
     name: 'Fleuron', title: 'Aldus Leaf', glyph: '❧', key: '5', cost: 110,
@@ -678,7 +678,7 @@ const TOWERS = {
       { name: 'Patronage', cost: 190, text: '+30 ink per chapter. Enemies dying near it pay 30% more.', f(s) { s.income = 30; s.bounty = .3; } },
       { name: 'Title Page', cost: 300, text: 'Neighbours fire 40% faster, hit 20% harder, reach 20% further. +48 ink per chapter. +0.4 reach.', f(s) { s.rate = .4; s.dmgBuff = .2; s.rangeBuff = .2; s.income = 48; s.range += .4; } },
     ],
-    stats: s => [['Fire rate', '+' + Math.round(s.rate * 100) + '%'], ['Reach', s.range.toFixed(1)], ['Ink / chapter', '+' + s.income], s.dmgBuff ? ['Damage', '+' + Math.round(s.dmgBuff * 100) + '%'] : null, s.rangeBuff ? ['Range', '+' + Math.round(s.rangeBuff * 100) + '%'] : null, s.bounty ? ['Bounty', '+' + Math.round(s.bounty * 100) + '%'] : null],
+    stats: s => [['Fire rate', '+' + Math.round(s.rate * 100) + '%'], ['도달', s.range.toFixed(1)], ['Ink / chapter', '+' + s.income], s.dmgBuff ? ['Damage', '+' + Math.round(s.dmgBuff * 100) + '%'] : null, s.rangeBuff ? ['Range', '+' + Math.round(s.rangeBuff * 100) + '%'] : null, s.bounty ? ['Bounty', '+' + Math.round(s.bounty * 100) + '%'] : null],
   },
 };
 
@@ -695,7 +695,7 @@ const ENEMIES = {
   typo:       { name: 'Typo', hp: 15, spd: 1.75, armor: 0, leak: 1, bounty: 2, r: .2, tags: ['Swift', 'Swarm'],
     does: 'Fast and fragile. Arrives in swarms.',
     lore: 'A letter in the wrong place. The Blank makes them by the thousand: cheap, quick, and never quite what you meant.' },
-  smudge:     { name: 'Smudge', hp: 44, spd: 1.0, armor: 0, leak: 1, bounty: 3, r: .3, tags: [],
+  smudge:     { name: '얼룩', hp: 44, spd: 1.0, armor: 0, leak: 1, bounty: 3, r: .3, tags: [],
     does: 'Plain, steady, everywhere.',
     lore: 'Wet ink touched too soon. Where a Smudge passes, whatever was crisp becomes a rumour.' },
   orphan:     { name: 'Orphan', hp: 26, spd: 1.4, armor: 0, leak: 1, bounty: 2, r: .22, tags: ['Swift'],
@@ -715,7 +715,7 @@ const ENEMIES = {
   redaction:  { name: 'Redaction', hp: 330, spd: .58, armor: 7, leak: 5, bounty: 20, r: .38, elite: true, markImmune: true, tags: ['Armoured', 'Sturdy'],
     does: 'Heavy armour: weak hits barely scratch it. Cannot be marked.',
     lore: 'A black bar over a line. The Blank’s clerks are not angry. They are thorough.' },
-  strike:     { name: 'Strikethrough', hp: 150, spd: .95, armor: 1, leak: 3, bounty: 11, r: .28, tags: ['Strikes'],
+  strike:     { name: '취소선', hp: 150, spd: .95, armor: 1, leak: 3, bounty: 11, r: .28, tags: ['Strikes'],
     does: 'Strikes out the nearest tower for a few seconds, again and again.',
     lore: 'A line through a word. It doesn’t delete anything. It just makes everyone unsure.' },
   corrector:  { name: 'Corrector', hp: 125, spd: .85, armor: 0, leak: 3, bounty: 11, r: .3, tags: ['Heals'],
@@ -724,16 +724,16 @@ const ENEMIES = {
   moire:      { name: 'Moiré', hp: 105, spd: 1.05, armor: 0, leak: 2, bounty: 7, r: .3, tags: ['Pair'],
     does: 'Arrives as a pair. Each shields the other by 40%; lose one and the other runs.',
     lore: 'Two screens laid at the wrong angle make a pattern that was in neither. Do not look at both at once.' },
-  redactor:   { name: 'The Redactor', hp: 2000, spd: .5, armor: 6, leak: 25, bounty: 160, r: .8, boss: true, markImmune: true, slowRes: .5, tags: ['Boss', 'Armoured'],
+  redactor:   { name: 'The Redactor', hp: 2000, spd: .5, armor: 6, leak: 25, bounty: 160, r: .8, boss: true, markImmune: true, slowRes: .5, tags: ['보스', 'Armoured'],
     does: 'Sends Redactions down the Gutter as he walks. Armoured; shrugs off half of any slow.',
     lore: 'Chief clerk of the Blank. Twelve feet of good manners. Every page is a draft to him.' },
-  errata:     { name: 'Errata', hp: 4200, spd: .52, armor: 4, leak: 30, bounty: 220, r: .75, boss: true, slowRes: .3, tags: ['Boss'],
+  errata:     { name: 'Errata', hp: 4200, spd: .52, armor: 4, leak: 30, bounty: 220, r: .75, boss: true, slowRes: .3, tags: ['보스'],
     does: 'Drips Typos as it walks, without pause.',
     lore: 'The list of what was found wrong after printing. It has never been short, and it is never finished.' },
-  palimpsest: { name: 'The Palimpsest', hp: 7200, spd: .52, armor: 0, leak: 35, bounty: 300, r: .8, boss: true, slowRes: 1, tags: ['Boss', 'Layers'],
+  palimpsest: { name: 'The Palimpsest', hp: 7200, spd: .52, armor: 0, leak: 35, bounty: 300, r: .8, boss: true, slowRes: 1, tags: ['보스', 'Layers'],
     does: 'Three layers, three tempers: unshakeable, then armoured, then frantic.',
     lore: 'A page scraped and written over until nothing on it is original. Three layers of things people once meant.' },
-  blank:      { name: 'The Blank', hp: 7000, spd: .45, armor: 6, leak: 100, bounty: 0, r: 1.05, boss: true, markImmune: true, slowRes: .6, tags: ['Boss', 'Hush'],
+  blank:      { name: 'The Blank', hp: 7000, spd: .45, armor: 6, leak: 100, bounty: 0, r: 1.05, boss: true, markImmune: true, slowRes: .6, tags: ['보스', 'Hush'],
     does: 'Its Hush silences every tower near it. Outrange it.',
     lore: 'No face, because it has never been described. Describe it and it becomes smaller.' },
 };
@@ -2944,7 +2944,7 @@ UI.syncHud = function () {
 UI.contextHint = function () {
   const G = UI.G;
   if (UI.phase !== 'play' || !G || UI.modals.length) return '';
-  const tap = UI.coarse ? 'Tap' : 'Click';
+  const tap = UI.coarse ? 'Tap' : '클릭';
   if (UI.deleArmed) return tap + ' an enemy to delete it. Esc cancels.';
   if (UI.place) return R.pending ? 'Tap the same spot again to set it.' : tap + ' the page beside the river to set the ' + TOWERS[UI.place].name + '. Esc cancels.';
   if (G.wi === 0 && G.phase === 'prep') return G.towers.length === 0 ? 'Choose a sort from the Type Case, then set it on the page beside the river.' : G.towers.length < 3 ? 'Good. Set a few more, then print Chapter A.' : 'Ready? Print Chapter A.';

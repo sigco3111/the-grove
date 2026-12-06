@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0a111b">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309111b'/%3E%3Cpath d='M32 7l5 19 20 6-20 6-5 19-6-19-19-6 19-6z' fill='%23efc77a'/%3E%3C/svg%3E">
   <meta name="description" content="The Ministry of Maybe — a self-contained, procedural tower defense game about defending the last unwritten possibility.">
-  <title>The Ministry of Maybe</title>
+  <title>어쩌면의 관청</title>
   <style>
     :root {
       --ink: #09111b;
@@ -470,7 +470,7 @@
       </div>
     </div>
 
-    <div class="top-stats" aria-label="Game status">
+    <div class="top-stats" aria-label="게임 상태">
       <div class="stat"><span class="stat-label">Wonder</span><span class="stat-value gold" id="goldValue">✦ 280</span></div>
       <div class="stat"><span class="stat-label">Perhaps</span><span class="stat-value rose" id="livesValue">20 / 20</span></div>
       <div class="stat"><span class="stat-label">Draft</span><span class="stat-value" id="waveValue">01 / 24</span></div>
@@ -478,7 +478,7 @@
 
     <nav class="header-actions" aria-label="Game options">
       <button class="icon-button" id="archiveButton" title="Open the Ministry archive"><span class="button-icon">§</span><span class="button-text">Archive</span></button>
-      <button class="icon-button" id="soundButton" title="Toggle sound" aria-pressed="false"><span class="button-icon" id="soundIcon">◌</span><span class="button-text" id="soundText">Sound off</span></button>
+      <button class="icon-button" id="soundButton" title="소리 전환" aria-pressed="false"><span class="button-icon" id="soundIcon">◌</span><span class="button-text" id="soundText">소리 꺼짐</span></button>
       <button class="icon-button" id="newAtlasButton" title="Generate a new random atlas"><span class="button-icon">↻</span><span class="button-text">New atlas</span></button>
     </nav>
   </header>
@@ -494,7 +494,7 @@
           </div>
         </div>
         <div class="map-controls">
-          <button class="small-button" id="pauseButton" disabled title="Pause or resume (Space)">Pause</button>
+          <button class="small-button" id="pauseButton" disabled title="Pause or resume (Space)">일시정지</button>
           <button class="small-button" id="speedButton" disabled title="Toggle game speed (F)">1× speed</button>
         </div>
       </div>
@@ -565,7 +565,7 @@
   </main>
 
   <footer class="footer">
-    <div class="keyboard-help"><span><kbd>1–5</kbd> Select instrument</span><span><kbd>Space</kbd> Wave / pause</span><span><kbd>F</kbd> Speed</span><span><kbd>Esc</kbd> Cancel</span></div>
+    <div class="keyboard-help"><span><kbd>1–5</kbd> Select instrument</span><span><kbd>Space</kbd> Wave / pause</span><span><kbd>F</kbd> 속도</span><span><kbd>Esc</kbd> 취소</span></div>
     <div>Best shift: <span id="bestWave">Draft 00</span> · No network required</div>
   </footer>
 
@@ -1328,7 +1328,7 @@
       const shownWave = Math.min(TOTAL_WAVES, currentWave + 1);
       $('waveValue').textContent = `${pad(shownWave)} / ${TOTAL_WAVES}`;
       $('pauseButton').disabled = phase !== 'running';
-      $('pauseButton').textContent = paused ? 'Resume' : 'Pause';
+      $('pauseButton').textContent = paused ? '재개' : '일시정지';
       $('pauseButton').classList.toggle('active', paused);
       $('speedButton').disabled = phase !== 'running';
       $('speedButton').textContent = `${gameSpeed}× speed`;
@@ -1433,10 +1433,10 @@
 
     function inspectorStats(type, s) {
       const items = type === 'abacus'
-        ? [[`+${Math.round(s.haste * 100)}%`, 'Haste'], [`✦${s.income}`, 'Income'], [Math.round(s.range), 'Reach']]
+        ? [[`+${Math.round(s.haste * 100)}%`, 'Haste'], [`✦${s.income}`, 'Income'], [Math.round(s.range), '도달']]
         : type === 'clock'
-        ? [[s.damage, 'Pulse'], [`${Math.round((1 - s.slow) * 100)}%`, 'Slow'], [Math.round(s.range), 'Reach']]
-        : [[Math.round(s.damage), 'Damage'], [`${s.rate.toFixed(1)}/s`, 'Tempo'], [Math.round(s.range), 'Reach']];
+        ? [[s.damage, '펄스'], [`${Math.round((1 - s.slow) * 100)}%`, 'Slow'], [Math.round(s.range), '도달']]
+        : [[Math.round(s.damage), 'Damage'], [`${s.rate.toFixed(1)}/s`, 'Tempo'], [Math.round(s.range), '도달']];
       return items.map(([value, label]) => `<div class="mini-stat"><strong>${value}</strong><span>${label}</span></div>`).join('');
     }
 
@@ -1928,7 +1928,7 @@
     $('speedButton').addEventListener('click', toggleSpeed);
     $('soundButton').addEventListener('click', () => {
       soundOn = !soundOn; if (soundOn) ensureAudio();
-      $('soundIcon').textContent = soundOn ? '◉' : '◌'; $('soundText').textContent = soundOn ? 'Sound on' : 'Sound off';
+      $('soundIcon').textContent = soundOn ? '◉' : '◌'; $('soundText').textContent = soundOn ? '소리 켜짐' : '소리 꺼짐';
       $('soundButton').setAttribute('aria-pressed', soundOn ? 'true' : 'false');
       if (soundOn) playSound('select');
     });

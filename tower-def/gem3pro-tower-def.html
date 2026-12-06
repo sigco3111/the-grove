@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -216,11 +216,11 @@
     <canvas id="gameCanvas" width="800" height="600"></canvas>
 
     <div id="ui-layer">
-        <h1>Pastel Defense</h1>
+        <h1>파스텔 디펜스</h1>
 
         <div class="stats-panel">
             <div class="stat-box">
-                <div class="stat-label">Wave</div>
+                <div class="stat-label">웨이브</div>
                 <div class="stat-val" id="wave-display">1</div>
             </div>
             <div class="stat-box">
@@ -918,7 +918,7 @@ function drawGameOver() {
     ctx.fillStyle = 'white';
     ctx.font = '40px Segoe UI';
     ctx.textAlign = 'center';
-    ctx.fillText("GAME OVER", canvas.width/2, canvas.height/2 - 20);
+    ctx.fillText("게임 오버", canvas.width/2, canvas.height/2 - 20);
     ctx.font = '20px Segoe UI';
     ctx.fillText(`You reached Wave ${gameState.wave}`, canvas.width/2, canvas.height/2 + 20);
     ctx.fillText("Refresh to play again", canvas.width/2, canvas.height/2 + 50);

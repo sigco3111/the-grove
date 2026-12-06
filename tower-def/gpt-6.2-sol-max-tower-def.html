@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -399,11 +399,11 @@
   <header class="masthead">
     <div>
       <p class="label">Department of Deferred Weather</p>
-      <h1>Afterweather</h1>
+      <h1>애프터웨더</h1>
       <p class="tagline">Hold the vault. Give the city back its rain.</p>
     </div>
     <div class="masthead-actions">
-      <button class="control" id="guideButton" type="button">Field guide</button>
+      <button class="control" id="guideButton" type="button">도감</button>
       <button class="control" id="resetButton" type="button">Reset chart</button>
     </div>
   </header>
@@ -417,7 +417,7 @@
     <div class="readout"><span class="label">Seals</span><strong class="seal-value" id="seals"></strong></div>
     <div class="playback">
       <button class="control" id="speed" type="button" aria-label="Change front speed">Pace ×1</button>
-      <button class="control" id="sound" type="button" aria-pressed="false">Sound off</button>
+      <button class="control" id="sound" type="button" aria-pressed="false">소리 꺼짐</button>
     </div>
   </section>
 
@@ -475,7 +475,7 @@
 
 <dialog id="guide" aria-labelledby="guideHeading">
   <p class="label">Municipal Weather Vault</p>
-  <h2 id="guideHeading">Field guide</h2>
+  <h2 id="guideHeading">도감</h2>
   <p>Sixty-three years ago the Dry Act sent every inconvenient forecast to the vault. Streets stayed open. Garden plots became parking lots. Children learned thunder from library recordings.</p>
   <p>Night custodian Iona Vale found a note in the file for the last rain cloud. The writer had hoped her daughter would live long enough to stand in the rain. Tonight Iona has propped open the release gate. Hold the Skylatch through twenty fronts while its pressure equalizes.</p>
   <h3>Working the chart</h3>
@@ -1595,7 +1595,7 @@ ui.sound.addEventListener("click", async () => {
     }
   }
   ui.sound.setAttribute("aria-pressed", String(soundOn));
-  ui.sound.textContent = soundOn ? "Sound on" : "Sound off";
+  ui.sound.textContent = soundOn ? "소리 켜짐" : "소리 꺼짐";
 });
 
 function playCues() {
@@ -1665,7 +1665,7 @@ function updateBrief() {
   ui.phase.textContent = {
     ready: "Open for fitting",
     running: "In transit",
-    paused: "Paused",
+    paused: "일시정지됨",
     won: "Rain released",
     lost: "Breach"
   }[game.phase];
@@ -1678,7 +1678,7 @@ function updateBrief() {
 
 function updateRemaining() {
   const value = game.remaining();
-  const prefix = game.phase === "paused" ? "Paused" : "In transit";
+  const prefix = game.phase === "paused" ? "일시정지됨" : "In transit";
   setText(ui.briefLabel, prefix + " · " + value + " remaining");
   lastRemaining = value;
 }
@@ -1686,7 +1686,7 @@ function updateRemaining() {
 function shortSpec(spec, level) {
   const base = [
     ["Impact", spec.damage[level]],
-    ["Reach", spec.range[level].toFixed(2) + " tiles"],
+    ["도달", spec.range[level].toFixed(2) + " tiles"],
     ["Cycle", spec.cycle[level].toFixed(2) + " s"]
   ];
   if (spec.radius) base.push(["Splash", spec.radius[level].toFixed(2) + " tiles"]);

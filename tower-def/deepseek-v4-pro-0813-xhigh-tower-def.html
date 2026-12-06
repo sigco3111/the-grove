@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Ink &amp; Ash — The Last Codex</title>
+<title>잉크와 재 — 마지막 코덱스</title>
 <style>
   :root{
     --ink:#14100a;
@@ -300,21 +300,21 @@
 <body>
 <header id="hud">
   <div class="brand">
-    <h1>INK &amp; ASH</h1>
-    <small>The Last Codex</small>
+    <h1>잉크와 재</h1>
+    <small>마지막 코덱스</small>
   </div>
-  <div class="stat"><span class="lbl">Ink</span><span class="val" id="money">140</span></div>
-  <div class="stat"><span class="lbl">Pages</span><span class="val lives" id="lives">20</span></div>
+  <div class="stat"><span class="lbl">잉크</span><span class="val" id="money">140</span></div>
+  <div class="stat"><span class="lbl">페이지</span><span class="val lives" id="lives">20</span></div>
   <div class="stat wave">
-    <span class="lbl">Wave</span>
+    <span class="lbl">웨이브</span>
     <span class="val" id="waveLabel">0 / 24</span>
-    <span class="wave-name" id="waveName">Prepare the margin</span>
+    <span class="wave-name" id="waveName">여백을 준비하세요</span>
   </div>
   <div class="hud-right">
-    <button id="btnSpeed" title="Toggle speed (F)">1&times;</button>
-    <button id="btnPause" title="Pause (Space)">&#10074;&#10074;</button>
-    <button id="btnMute" title="Mute (M)">&#9835;</button>
-    <button id="btnRestart" title="Restart">&#8635;</button>
+    <button id="btnSpeed" title="속도 전환 (F)">1&times;</button>
+    <button id="btnPause" title="일시정지 (스페이스)">&#10074;&#10074;</button>
+    <button id="btnMute" title="음소거 (M)">&#9835;</button>
+    <button id="btnRestart" title="다시 시작">&#8635;</button>
   </div>
 </header>
 
@@ -322,27 +322,27 @@
   <div id="boardWrap">
     <canvas id="game"></canvas>
     <div id="banner"><div class="bn-title"></div><div class="bn-sub"></div></div>
-    <button id="startWave" class="primary hidden">Begin Wave 1</button>
+    <button id="startWave" class="primary hidden">웨이브 1 시작</button>
   </div>
 
   <aside id="panel">
     <div class="panel-card">
-      <h2>Scriptorium</h2>
+      <h2>필사실</h2>
       <div id="palette"></div>
     </div>
 
     <div class="panel-card" id="towerInfo">
-      <h2>Selected Relic</h2>
-      <div id="towerInfoBody"><p id="hint">Choose a tower from the Scriptorium, then click the page to draw it into being. You may build and upgrade at any time &mdash; the calm between waves is best spent gilding.</p></div>
+      <h2>선택한 유물</h2>
+      <div id="towerInfoBody"><p id="hint">필사실에서 탑을 고른 뒤, 페이지를 클릭해 그려 넣으세요. 언제든 짓고 강화할 수 있습니다. 웨이브 사이의 고요는 금박을 입히기에 가장 좋은 때입니다.</p></div>
     </div>
 
     <div class="panel-card">
-      <h2>Codex Axioms</h2>
+      <h2>코덱스 공리</h2>
       <div id="hint">
-        <p>&bull; Enemies march from the torn margin (west) toward the <b>Codex</b> (east). Each that arrives tears a page.</p>
-        <p>&bull; Towers within a handspan of one another bind into a <b>chapter</b>, sharpening each other's ink.</p>
-        <p>&bull; <b>Censors</b> wear black bars that blunt your words; <b>White-Out</b> undoes your damage; <b>Plot Holes</b> skip ahead through gaps in the story.</p>
-        <p>&bull; Sell returns 70% of the ink spent. Right-click a tower to sell it.</p>
+        <p>• 적은 찢어진 여백(서쪽)에서 출발해 <b>코덱스</b> (동쪽)을 향해 행군합니다. 도착한 적은 페이지를 하나씩 찢습니다.</p>
+        <p>• 한 뼘 안에 모인 탑들은 서로 묶여 <b>장</b>을 이루어 서로의 잉크를 날카롭게 합니다.</p>
+        <p>&bull; <b>검열관</b> 은 검은 막대로 당신의 말을 무디게 하고, <b>수정액</b> 은 당신이 준 피해를 지우며, <b>플롯 홀</b> 은 이야기의 틈을 타고 앞질러 갑니다.</p>
+        <p>• 판매하면 쓴 잉크의 70%를 돌려받습니다. 탑을 우클릭하면 팝니다.</p>
       </div>
     </div>
   </aside>
@@ -350,29 +350,29 @@
 
 <div id="intro" class="modal">
   <div class="modal-card">
-    <h2>Ink &amp; Ash</h2>
-    <div class="subtitle">The Last Codex</div>
+    <h2>잉크와 재</h2>
+    <div class="subtitle">마지막 코덱스</div>
     <div class="rule"></div>
     <div class="lore">
-      <p class="lead">The Great Library of Lumen kept one treasure above all others: the <b>Codex Anima</b>, a living book whose pages held every story ever told. Not ink on paper, but memory made manifest. As long as the Codex remembered, the world remembered &mdash; the name of a first love, the recipe for bread, the exact blue of a certain river, the shape of a friend's laughter.</p>
-      <p>Then came <span class="inset">the Redaction</span>. No one can say whether it is a censor-god, a glitch in the world, or simply the universe's long sigh of forgetting. It sends its servants to un-write existence: <b>Scribbles</b> that smear the ink of ordinary days, <b>Smudges</b> thick as regret, <b>Censors</b> that strike whole names with black bars, <b>White-Outs</b> that erase the small tender moments, and <b>Plot Holes</b> that swallow causes and their effects.</p>
-      <p>You are the last <span class="inset">Archivist</span>. The Scriptorium &mdash; a circle of enchanted desks and instruments &mdash; is all that stands between the Codex and total erasure. Draw your towers. Hold the margin. Do not let the last story end.</p>
+      <p class="lead">루멘의 대도서관에는 무엇보다 소중한 보물이 하나 있었다. <b>코덱스 아니마</b>, 세상의 모든 이야기가 담긴 살아 있는 책. 종이 위의 잉크가 아니라 구현된 기억이었다. 코덱스가 기억하는 한 세계도 기억했다. 첫사랑의 이름, 빵 굽는 법, 어느 강의 정확한 푸른색, 친구의 웃음소리의 모양을.</p>
+      <p>그러다 <span class="inset">삭제</span>가 왔다. 그것이 검열의 신인지, 세계의 결함인지, 아니면 망각이라는 우주의 긴 한숨인지는 아무도 말하지 못한다. 그것은 존재를 지우기 위해 하수인들을 보낸다. <b>낙서</b> 는 평범한 날들의 잉크를 번지게 하고, <b>얼룩</b> 은 후회처럼 두껍고, <b>검열관</b> 는 이름 전체에 검은 막대를 긋고, <b>수정액</b> 은 작고 다정한 순간들을 지우며, <b>플롯 홀</b> 는 원인과 결과를 삼켜 버린다.</p>
+      <p>당신은 마지막 <span class="inset">기록관</span>이다. 마법의 책상과 도구들의 원, 필사실만이 코덱스와 완전한 삭제 사이에 남은 전부다. 탑을 그려라. 여백을 지켜라. 마지막 이야기가 끝나지 않게 하라.</p>
     </div>
     <div class="modal-actions">
-      <button class="primary" id="btnBegin">Begin the Vigil</button>
+      <button class="primary" id="btnBegin">불침번 시작</button>
     </div>
-    <div class="credits">A fresh manuscript &middot; no dependencies &middot; opens in any browser</div>
+    <div class="credits">새 원고 · 의존성 없음 · 어떤 브라우저에서나 열립니다</div>
   </div>
 </div>
 
 <div id="end" class="modal hidden">
   <div class="modal-card">
-    <h2 id="endTitle">The Page Is Torn</h2>
+    <h2 id="endTitle">페이지가 찢어졌다</h2>
     <div class="subtitle" id="endSub"></div>
     <div class="rule"></div>
     <div class="lore" id="endLore"></div>
     <div class="modal-actions">
-      <button class="primary" id="btnAgain">Write a New Chapter</button>
+      <button class="primary" id="btnAgain">새 장을 쓰다</button>
     </div>
   </div>
 </div>
@@ -404,69 +404,69 @@ const PAL = {
 
 /* ---------- enemy definitions ---------- */
 const ENEMIES = {
-  scribble:  { name:'Scribble',  hp:24,  speed:76, reward:6,  r:8,  color:PAL.ink },
-  smudge:    { name:'Smudge',    hp:120, speed:34, reward:13, r:14, color:PAL.graphite },
-  censor:    { name:'Censor',    hp:62,  speed:47, reward:16, r:11, color:'#0c0a06', shield:0.4 },
-  whiteout:  { name:'White-Out', hp:50,  speed:54, reward:18, r:9,  color:PAL.whiteout, heals:true },
-  plothole:  { name:'Plot Hole', hp:60,  speed:64, reward:20, r:9,  color:PAL.purple, blink:true },
-  finaldraft:{ name:'Final Draft', hp:4400, speed:23, reward:700, r:26, color:'#0d0a05', shield:0.25, boss:true }
+  scribble:  { name:'낙서',  hp:24,  speed:76, reward:6,  r:8,  color:PAL.ink },
+  smudge:    { name:'얼룩',    hp:120, speed:34, reward:13, r:14, color:PAL.graphite },
+  censor:    { name:'검열관',    hp:62,  speed:47, reward:16, r:11, color:'#0c0a06', shield:0.4 },
+  whiteout:  { name:'수정액', hp:50,  speed:54, reward:18, r:9,  color:PAL.whiteout, heals:true },
+  plothole:  { name:'플롯 홀', hp:60,  speed:64, reward:20, r:9,  color:PAL.purple, blink:true },
+  finaldraft:{ name:'최종 원고', hp:4400, speed:23, reward:700, r:26, color:'#0d0a05', shield:0.25, boss:true }
 };
 
 /* ---------- tower definitions ---------- */
 const TOWERS = {
   quill: {
-    name:'Quill', cost:50, em:'&#128421;', color:PAL.gold,
-    desc:'Flicks ink darts at the nearest erasure.',
+    name:'깃펜', cost:50, em:'&#128421;', color:PAL.gold,
+    desc:'가장 가까운 지움에 잉크 화살을 튕긴다.',
     base:{ dmg:11, rate:1.7, range:118, projSpeed:340 },
     upgrades:[
-      { name:'Sharpened Nib', cost:40, desc:'+7 damage.', apply:t=>{t.stats.dmg+=7;} },
-      { name:'Swift Hand',    cost:45, desc:'+38% fire rate.', apply:t=>{t.stats.rate*=1.38;} },
-      { name:'Long Reach',    cost:40, desc:'+38 range.', apply:t=>{t.stats.range+=38;} },
-      { name:'Double-Scribe', cost:95, desc:'Fires a second quill.', apply:t=>{t.stats.multi=(t.stats.multi||1)+1;} }
+      { name:'벼린 펜촉', cost:40, desc:'피해 +7.', apply:t=>{t.stats.dmg+=7;} },
+      { name:'빠른 손',    cost:45, desc:'공격 속도 +38%.', apply:t=>{t.stats.rate*=1.38;} },
+      { name:'긴 사거리',    cost:40, desc:'사거리 +38.', apply:t=>{t.stats.range+=38;} },
+      { name:'Double-Scribe', cost:95, desc:'두 번째 깃펜을 쏜다.', apply:t=>{t.stats.multi=(t.stats.multi||1)+1;} }
     ]
   },
   inkwell: {
-    name:'Inkwell', cost:90, em:'&#128230;', color:PAL.red,
-    desc:'Hurled inkwells that burst into staining pools.',
+    name:'잉크병', cost:90, em:'&#128230;', color:PAL.red,
+    desc:'던져진 잉크병이 터져 얼룩 웅덩이를 만든다.',
     base:{ dmg:17, rate:0.9, range:104, projSpeed:280, splash:52 },
     upgrades:[
-      { name:'Deeper Ink',   cost:60, desc:'+10 damage, wider pool.', apply:t=>{t.stats.dmg+=10;t.stats.splash+=10;} },
-      { name:'Weighted Glass', cost:70, desc:'+14 damage, wider pool.', apply:t=>{t.stats.dmg+=14;t.stats.splash+=12;} },
-      { name:'Slow Stain',   cost:80, desc:'Pools now slow enemies 32%.', apply:t=>{t.stats.slow=0.32;t.stats.slowDur=1.5;} },
-      { name:'The Spill',    cost:145, desc:'+20 damage, pool +60% larger.', apply:t=>{t.stats.dmg+=20;t.stats.splash*=1.6;} }
+      { name:'더 짙은 잉크',   cost:60, desc:'피해 +10, 웅덩이 확대.', apply:t=>{t.stats.dmg+=10;t.stats.splash+=10;} },
+      { name:'무거운 유리', cost:70, desc:'피해 +14, 웅덩이 확대.', apply:t=>{t.stats.dmg+=14;t.stats.splash+=12;} },
+      { name:'느린 얼룩',   cost:80, desc:'웅덩이가 적을 32% 느리게 한다.', apply:t=>{t.stats.slow=0.32;t.stats.slowDur=1.5;} },
+      { name:'쏟아짐',    cost:145, desc:'피해 +20, 웅덩이 60% 확대.', apply:t=>{t.stats.dmg+=20;t.stats.splash*=1.6;} }
     ]
   },
   redpen: {
-    name:'Red Pen', cost:70, em:'&#9998;', color:PAL.redB,
-    desc:'The Editor\u2019s crimson pen corrects enemies into slowness.',
+    name:'빨간 펜', cost:70, em:'&#9998;', color:PAL.redB,
+    desc:'편집자의 붉은 펜이 적을 느리게 교정한다.',
     base:{ dmg:4, rate:1.0, range:100, projSpeed:300, slow:0.40, slowDur:2.0 },
     upgrades:[
-      { name:'Strikethrough', cost:50, desc:'Slow +15% stronger.', apply:t=>{t.stats.slow+=0.15;} },
-      { name:'Margin Notes',  cost:45, desc:'Slow lasts +1.5s.', apply:t=>{t.stats.slowDur+=1.5;} },
-      { name:'Red Lines',     cost:55, desc:'+8 damage.', apply:t=>{t.stats.dmg+=8;} },
-      { name:'The Rejection', cost:120, desc:'Slow +20%, 15% chance to freeze.', apply:t=>{t.stats.slow+=0.20;t.stats.stun=0.15;t.stats.stunDur=0.8;} }
+      { name:'취소선', cost:50, desc:'감속 +15% 강화.', apply:t=>{t.stats.slow+=0.15;} },
+      { name:'여백 메모',  cost:45, desc:'감속 지속시간 +1.5초.', apply:t=>{t.stats.slowDur+=1.5;} },
+      { name:'붉은 줄',     cost:55, desc:'피해 +8.', apply:t=>{t.stats.dmg+=8;} },
+      { name:'거절', cost:120, desc:'감속 +20%, 15% 확률로 빙결.', apply:t=>{t.stats.slow+=0.20;t.stats.stun=0.15;t.stats.stunDur=0.8;} }
     ]
   },
   illuminator: {
-    name:'Illuminator', cost:80, em:'&#128367;', color:PAL.goldB,
-    desc:'Gilds nearby towers with gold leaf, boosting their power.',
+    name:'채색사', cost:80, em:'&#128367;', color:PAL.goldB,
+    desc:'주변 탑에 금박을 입혀 힘을 높인다.',
     base:{ aura:95, buffDmg:0.18, buffRange:0.12 },
     upgrades:[
-      { name:'Gilded Edge', cost:60, desc:'Buff +12% damage.', apply:t=>{t.stats.buffDmg+=0.12;} },
-      { name:'Wider Halo',  cost:55, desc:'Aura +38 range.', apply:t=>{t.stats.aura+=38;} },
-      { name:'Second Coat', cost:70, desc:'Buff +15% damage, +8% range.', apply:t=>{t.stats.buffDmg+=0.15;t.stats.buffRange+=0.08;} },
-      { name:'The Gilding', cost:135, desc:'Buff +25% damage, +15% range.', apply:t=>{t.stats.buffDmg+=0.25;t.stats.buffRange+=0.15;} }
+      { name:'금빛 테두리', cost:60, desc:'강화 효과 피해 +12%.', apply:t=>{t.stats.buffDmg+=0.12;} },
+      { name:'넓은 후광',  cost:55, desc:'오라 사거리 +38.', apply:t=>{t.stats.aura+=38;} },
+      { name:'두 번째 칠', cost:70, desc:'강화 효과 피해 +15%, 사거리 +8%.', apply:t=>{t.stats.buffDmg+=0.15;t.stats.buffRange+=0.08;} },
+      { name:'도금', cost:135, desc:'강화 효과 피해 +25%, 사거리 +15%.', apply:t=>{t.stats.buffDmg+=0.25;t.stats.buffRange+=0.15;} }
     ]
   },
   press: {
-    name:'Press', cost:130, em:'&#128214;', color:PAL.ink2,
-    desc:'The great press hurls a bound tome with crushing force.',
+    name:'누르거나', cost:130, em:'&#128214;', color:PAL.ink2,
+    desc:'거대한 인쇄기가 제본된 책을 짓누르는 힘으로 던진다.',
     base:{ dmg:64, rate:0.5, range:152, projSpeed:240 },
     upgrades:[
-      { name:'Heavier Type',  cost:90, desc:'+38 damage.', apply:t=>{t.stats.dmg+=38;} },
-      { name:'Longer Bar',    cost:80, desc:'+42 range.', apply:t=>{t.stats.range+=42;} },
-      { name:'Second Edition', cost:115, desc:'Tomes burst on impact.', apply:t=>{t.stats.splash=(t.stats.splash||0)+50;} },
-      { name:'The Encyclopedia', cost:200, desc:'Damage &times;1.8, blast +30.', apply:t=>{t.stats.dmg*=1.8;t.stats.splash=(t.stats.splash||0)+30;} }
+      { name:'무거운 활자',  cost:90, desc:'피해 +38.', apply:t=>{t.stats.dmg+=38;} },
+      { name:'긴 막대',    cost:80, desc:'사거리 +42.', apply:t=>{t.stats.range+=42;} },
+      { name:'제2판', cost:115, desc:'Tomes burst on impact.', apply:t=>{t.stats.splash=(t.stats.splash||0)+50;} },
+      { name:'백과사전', cost:200, desc:'Damage &times;1.8, blast +30.', apply:t=>{t.stats.dmg*=1.8;t.stats.splash=(t.stats.splash||0)+30;} }
     ]
   }
 };
@@ -475,30 +475,30 @@ const TOWER_ORDER = ['quill','inkwell','redpen','illuminator','press'];
 /* ---------- waves ---------- */
 // each: name, lore, optional mod {speedMul|hpMul}, spawns [[type, count, gapMs]...]
 const WAVES = [
-  { name:'First Smudge', lore:'A single smudge creeps onto the margin. It is almost apologetic.', spawns:[['scribble',7,720]] },
-  { name:'Careless Scrawl', lore:'The haste of an idle hand, scrawling over the morning.', spawns:[['scribble',11,520]] },
-  { name:'Heavier Hand', lore:'The pencil leans in. The page grows darker.', spawns:[['scribble',9,560],['smudge',2,1000]] },
-  { name:'The Margin Trembles', lore:'Slow weights settle on the paper.', spawns:[['smudge',5,1100],['scribble',6,700]] },
-  { name:'Errata', lore:'A swarm of mistakes, hurrying to correct themselves into you.', mod:{speedMul:1.15}, spawns:[['scribble',16,380]] },
-  { name:'Crossed Out', lore:'Something is striking through the names of the living.', spawns:[['censor',4,1200],['scribble',6,700]] },
-  { name:'The First Censor', lore:'Black bars come to hide what must not be read.', spawns:[['censor',7,900],['smudge',3,1200]] },
-  { name:'Wite-Out', lore:'It dabs the page clean, undoing what you have written.', spawns:[['whiteout',4,1400],['scribble',8,600]] },
-  { name:'A Page Torn', lore:'Somewhere, a chapter goes missing.', spawns:[['smudge',7,900],['censor',4,1200]] },
-  { name:'Margin Note', lore:'A desperate little annotation, repeated until it deafens.', spawns:[['scribble',22,330],['whiteout',3,1500]] },
-  { name:'Strikethrough', lore:'The Redaction tests its pen on the story\u2019s spine.', mod:{hpMul:1.25}, spawns:[['censor',8,850],['smudge',5,1100]] },
-  { name:'The Plot Thickens', lore:'Gaps open in the narrative. Causality loosens its grip.', spawns:[['plothole',4,1300],['censor',5,1100]] },
-  { name:'Lacuna', lore:'Holes in the prose, and cold blank spots where feeling was.', spawns:[['plothole',6,1000],['whiteout',5,1300]] },
-  { name:'Heavy Pencil', lore:'The graphite leans its whole weight on the page.', mod:{speedMul:1.2}, spawns:[['smudge',10,800],['scribble',10,500]] },
-  { name:'Redaction Wave', lore:'Whole sentences vanish under a red line.', spawns:[['censor',9,750],['plothole',5,1000],['whiteout',4,1300]] },
-  { name:'The Long Erase', lore:'A slow, patient un-writing. It has all the time in the world.', spawns:[['smudge',8,800],['censor',6,900],['whiteout',5,1200]] },
-  { name:'Footnote Frenzy', lore:'A thousand tiny annotations, swarming up from the bottom of the page.', spawns:[['scribble',30,260],['plothole',6,1000]] },
-  { name:'Blackout', lore:'The censors come in rows, blotting the light out line by line.', spawns:[['censor',12,700],['plothole',6,900]] },
-  { name:'The Unwritten', lore:'The blank places grow fingers and stand up.', spawns:[['whiteout',8,900],['smudge',10,800]] },
-  { name:'Censorship Legion', lore:'An army sworn to silence, marching in perfect bar-shaped ranks.', mod:{hpMul:1.25}, spawns:[['censor',14,650],['whiteout',8,850],['plothole',6,900]] },
-  { name:'The Redaction Approaches', lore:'The air grows thin. Names begin to fade from your memory.', spawns:[['smudge',12,700],['censor',10,700],['plothole',8,800]] },
-  { name:'Inkless', lore:'The well runs dry and the erasers come to finish the job.', spawns:[['whiteout',12,700],['scribble',26,300],['smudge',8,900]] },
-  { name:'The Final Erasure', lore:'Everything you have ever written holds its breath.', spawns:[['censor',12,650],['plothole',10,750],['whiteout',8,850],['smudge',10,800]] },
-  { name:'The Final Draft', lore:'The Redaction itself, come to write the closing line of the world.', spawns:[['finaldraft',1,1500],['censor',4,1200],['whiteout',4,1400]] }
+  { name:'첫 번째 얼룩', lore:'얼룩 하나가 여백으로 스며든다. 거의 미안해하는 듯하다.', spawns:[['scribble',7,720]] },
+  { name:'부주의한 휘갈김', lore:'한가한 손의 조급함이 아침 위를 휘갈긴다.', spawns:[['scribble',11,520]] },
+  { name:'무거운 손', lore:'연필이 기울어진다. 페이지가 어두워진다.', spawns:[['scribble',9,560],['smudge',2,1000]] },
+  { name:'떨리는 여백', lore:'느린 무게가 종이 위에 내려앉는다.', spawns:[['smudge',5,1100],['scribble',6,700]] },
+  { name:'Errata', lore:'실수의 무리가 스스로 교정되려고 당신에게 서둘러 몰려든다.', mod:{speedMul:1.15}, spawns:[['scribble',16,380]] },
+  { name:'줄 그어 지움', lore:'무언가가 산 이들의 이름에 줄을 긋고 있다.', spawns:[['censor',4,1200],['scribble',6,700]] },
+  { name:'첫 번째 검열관', lore:'읽혀서는 안 될 것을 가리러 검은 막대가 온다.', spawns:[['censor',7,900],['smudge',3,1200]] },
+  { name:'Wite-Out', lore:'페이지를 말끔히 닦아 당신이 쓴 것을 지운다.', spawns:[['whiteout',4,1400],['scribble',8,600]] },
+  { name:'찢어진 페이지', lore:'어딘가에서 한 장이 사라진다.', spawns:[['smudge',7,900],['censor',4,1200]] },
+  { name:'여백 메모', lore:'귀가 먹먹해질 때까지 되풀이되는 필사적인 작은 주석.', spawns:[['scribble',22,330],['whiteout',3,1500]] },
+  { name:'취소선', lore:'삭제가 이야기의 척추에 펜을 시험해 본다.', mod:{hpMul:1.25}, spawns:[['censor',8,850],['smudge',5,1100]] },
+  { name:'플롯이 두꺼워진다', lore:'서사에 틈이 벌어진다. 인과가 손을 놓는다.', spawns:[['plothole',4,1300],['censor',5,1100]] },
+  { name:'롱글라스', lore:'산문의 구멍들, 그리고 감정이 있던 자리의 차가운 빈 곳.', spawns:[['plothole',6,1000],['whiteout',5,1300]] },
+  { name:'굵은 연필', lore:'흑연이 온 무게를 페이지에 싣는다.', mod:{speedMul:1.2}, spawns:[['smudge',10,800],['scribble',10,500]] },
+  { name:'삭제의 물결', lore:'문장 전체가 붉은 선 아래로 사라진다.', spawns:[['censor',9,750],['plothole',5,1000],['whiteout',4,1300]] },
+  { name:'긴 지움', lore:'느리고 끈질긴 지움. 세상 모든 시간을 가졌다.', spawns:[['smudge',8,800],['censor',6,900],['whiteout',5,1200]] },
+  { name:'각주 광란', lore:'수천 개의 작은 주석이 페이지 아래에서 떼 지어 기어오른다.', spawns:[['scribble',30,260],['plothole',6,1000]] },
+  { name:'Blackout', lore:'검열관들이 줄지어 와서 한 줄씩 빛을 지운다.', spawns:[['censor',12,700],['plothole',6,900]] },
+  { name:'쓰이지 않은 것', lore:'빈 곳이 손가락을 키우고 일어선다.', spawns:[['whiteout',8,900],['smudge',10,800]] },
+  { name:'검열 군단', lore:'침묵을 맹세한 군대가 막대 모양의 완벽한 대열로 행군한다.', mod:{hpMul:1.25}, spawns:[['censor',14,650],['whiteout',8,850],['plothole',6,900]] },
+  { name:'삭제가 다가온다', lore:'공기가 희박해진다. 이름들이 기억에서 흐려지기 시작한다.', spawns:[['smudge',12,700],['censor',10,700],['plothole',8,800]] },
+  { name:'Inkless', lore:'우물이 마르고 지우개들이 마무리하러 온다.', spawns:[['whiteout',12,700],['scribble',26,300],['smudge',8,900]] },
+  { name:'최후의 지움', lore:'당신이 써 온 모든 것이 숨을 죽인다.', spawns:[['censor',12,650],['plothole',10,750],['whiteout',8,850],['smudge',10,800]] },
+  { name:'최종 원고', lore:'삭제 그 자체가 세계의 마지막 문장을 쓰러 왔다.', spawns:[['finaldraft',1,1500],['censor',4,1200],['whiteout',4,1400]] }
 ];
 
 /* ---------- DOM ---------- */
@@ -725,7 +725,7 @@ function newGame(){
   phase = 'build';
   updateHUD();
   startBtn.classList.remove('hidden');
-  startBtn.textContent = 'Begin Wave 1';
+  startBtn.textContent = '웨이브 1 시작';
   setPaused(false);
   renderPalette();
   renderTowerInfo();
@@ -922,7 +922,7 @@ function update(dt){
       } else {
         startBtn.classList.remove('hidden');
         startBtn.textContent = 'Begin Wave ' + (waveNumber+1);
-        showBanner('Chapter cleared', '+' + bonus + ' ink \u2014 gild the Scriptorium before the next assault.');
+        showBanner('장 클리어', '+' + bonus + ' ink \u2014 gild the Scriptorium before the next assault.');
         sfx('coin');
       }
       updateHUD();
@@ -1214,7 +1214,7 @@ function updateHUD(){
   elMoney.textContent = money;
   elLives.textContent = lives;
   elWave.textContent = waveNumber + ' / ' + WAVES.length;
-  elWaveName.textContent = phase==='wave' && waveNumber>=1 ? WAVES[waveNumber-1].name : (waveNumber===0 ? 'Prepare the margin' : 'Between chapters');
+  elWaveName.textContent = phase==='wave' && waveNumber>=1 ? WAVES[waveNumber-1].name : (waveNumber===0 ? '여백을 준비하세요' : '장과 장 사이');
 }
 
 function renderPalette(){
@@ -1329,13 +1329,13 @@ function endGame(win){
   const sub = document.getElementById('endSub');
   const lore = document.getElementById('endLore');
   if(win){
-    title.textContent = 'The Codex Endures';
-    sub.textContent = 'You held the margin. The last story lives.';
+    title.textContent = '코덱스는 버텼다';
+    sub.textContent = '당신은 여백을 지켰다. 마지막 이야기는 살아 있다.';
     lore.innerHTML = '<p>The Redaction recoils, unable to finish its sentence. Across the world, half-forgotten things return: a street name, a song, the smell of rain on a certain Tuesday. The <span class="inset">Codex Anima</span> glows a little brighter, and somewhere a child remembers how to laugh.</p><p>You survived all ' + WAVES.length + ' waves of the Redaction\u2019s assault. The Library of Lumen will remember the Archivist who would not let it end.</p>';
     sfx('win');
   } else {
-    title.textContent = 'The Page Is Torn';
-    sub.textContent = 'The Redaction has finished its sentence.';
+    title.textContent = '페이지가 찢어졌다';
+    sub.textContent = '삭제가 자신의 문장을 끝맺고 말았다.';
     lore.innerHTML = '<p>The last page tears. The Codex Anima dims, and with it the world forgets: first the taste of honey, then the word for <span class="inset">home</span>, then everything.</p><p>But stories are stubborn. They rewrite themselves when no one is looking. Take up the pen again &mdash; the margin is still yours to hold.</p><p><span class="inset">You reached wave ' + waveNumber + ' of ' + WAVES.length + '.</span></p>';
   }
   end.classList.remove('hidden');

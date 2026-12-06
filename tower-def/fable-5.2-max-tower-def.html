@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>HOLD FAST · a tower defense in old ink</title>
+<title>버텨라 · 오래된 잉크의 타워 디펜스</title>
 <meta name="description" content="An old sailor's tattoos wake at night to hold off the sea. A single-file tower defense: five tattoos, twenty-four bells, a different rope every night.">
 <meta name="theme-color" content="#0f1819">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.6C3.2 14.4 3 8.6 5.6 6.1c2.1-2 5.1-1.3 6.4 1 1.3-2.3 4.3-3 6.4-1 2.6 2.5 2.4 8.3-6.4 14.5z' fill='%23c13a2c' stroke='%231c2130' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -450,11 +450,11 @@ kbd { font: 700 11px/1 var(--slab); background: rgba(28, 33, 48, 0.1); border: 1
 <body>
 <div id="app">
   <header id="hud">
-    <div class="chip" id="cHeart" title="Heart: what the sea is coming for">
+    <div class="chip" id="cHeart" title="심장: 바다가 노리는 것">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6C3.2 14.4 3 8.6 5.6 6.1c2.1-2 5.1-1.3 6.4 1 1.3-2.3 4.3-3 6.4-1 2.6 2.5 2.4 8.3-6.4 14.5z" fill="#c13a2c" stroke="#1c2130" stroke-width="2" stroke-linejoin="round"/></svg>
       <span class="sr">Heart</span><b id="vHeart">20</b>
     </div>
-    <div class="chip" id="cLuck" title="Luck: what tattoos are bought with">
+    <div class="chip" id="cLuck" title="행운: 문신을 사는 데 쓰는 것">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3.6C2.9 7.2 2.6 13 5.9 17.2c3 3.8 9.200 3.8 12.2 0 3.3-4.2 3-10-.3-13.600l-3.200 1.800c2.200 2.700 2.400 6.600.300 9.400-1.400 1.800-4.400 1.800-5.800 0-2.100-2.800-1.900-6.700.3-9.400z" fill="#e0a62b" stroke="#1c2130" stroke-width="2" stroke-linejoin="round"/></svg>
       <span class="sr">Luck</span><b id="vLuck">220</b>
     </div>
@@ -464,10 +464,10 @@ kbd { font: 700 11px/1 var(--slab); background: rgba(28, 33, 48, 0.1); border: 1
       <span id="bellWord"></span>
     </div>
     <div class="tools">
-      <button class="tool" id="tSpeed" type="button" aria-label="Speed" title="Speed (F)">1×</button>
-      <button class="tool" id="tPause" type="button" aria-label="Pause" title="Pause (P)"></button>
-      <button class="tool opt" id="tSound" type="button" aria-label="Sound" title="Sound (M)"></button>
-      <button class="tool" id="tBook" type="button" aria-label="The book: flash, ledger, and how it works" title="The book (B)">
+      <button class="tool" id="tSpeed" type="button" aria-label="속도" title="속도 (F)">1×</button>
+      <button class="tool" id="tPause" type="button" aria-label="일시정지" title="일시정지 (P)"></button>
+      <button class="tool opt" id="tSound" type="button" aria-label="소리" title="소리 (M)"></button>
+      <button class="tool" id="tBook" type="button" aria-label="책: 도안, 장부, 그리고 방법" title="책 (B)">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C9.800 4.800 6.500 4.500 3.500 5.200v13c3-.7 6.300-.4 8.500 1.300 2.200-1.700 5.500-2 8.500-1.300v-13c-3-.7-6.300-.4-8.500 1.300zM12 6.500v13"/></svg>
       </button>
     </div>
@@ -475,16 +475,16 @@ kbd { font: 700 11px/1 var(--slab); background: rgba(28, 33, 48, 0.1); border: 1
 
   <div id="stage">
     <div id="board">
-      <canvas id="cv" role="img" aria-label="The skin: the rope, the heart, and the tattoos that guard it"></canvas>
+      <canvas id="cv" role="img" aria-label="피부: 밧줄, 심장, 그리고 그것을 지키는 문신"></canvas>
       <div id="bossbar"><span class="nm"></span><div class="bar"><i></i></div></div>
       <div id="banner"><div class="rib"></div><div class="sub"></div></div>
       <div id="toast" role="status"></div>
     </div>
     <aside id="side">
-      <div id="shop" class="sheet" role="group" aria-label="Flash: tattoos to ink"></div>
+      <div id="shop" class="sheet" role="group" aria-label="도안: 새길 문신"></div>
       <div id="info" class="sheet"></div>
       <div id="deck">
-      <button id="grip" type="button" disabled aria-label="Hold fast: grip everything on the rope"></button>
+      <button id="grip" type="button" disabled aria-label="꼭 붙들어라: 밧줄 위의 모든 것을 붙잡아라"></button>
       <button id="bell" type="button">
         <svg class="ico" viewBox="0 0 40 40" aria-hidden="true">
           <path d="M20 4.500v3" stroke="#1c2130" stroke-width="2.600" stroke-linecap="round"/>
@@ -498,7 +498,7 @@ kbd { font: 700 11px/1 var(--slab); background: rgba(28, 33, 48, 0.1); border: 1
     </aside>
   </div>
 
-  <div id="veil" role="dialog" aria-modal="true" aria-label="Hold Fast"></div>
+  <div id="veil" role="dialog" aria-modal="true" aria-label="단단히 붙들기"></div>
 </div>
 <script>
 (function () {
@@ -540,10 +540,10 @@ function mulberry32(seed) {
 /* ---- Tattoos. Every level lists its whole stat block, so nothing accumulates by accident. ---- */
 const TOWERS = {
   swallow: {
-    key: 1, name: 'The Swallows', short: 'Swallows', cost: 60, pri: 'first', canPri: true,
-    role: 'Fast strikers · reach the air',
-    blurb: 'Swallows leave the skin, strike, and fly home to do it again. Many small beaks: poor against shell.',
-    lore: 'Liverpool, 1883. One swallow for every five thousand miles under the keel. A swallow always comes home, the needle-man said, so now you must.',
+    key: 1, name: '제비들', short: 'Swallows', cost: 60, pri: 'first', canPri: true,
+    role: '빠른 공격수 · 공중에 닿음',
+    blurb: '제비는 피부를 떠나 공격하고 다시 돌아와 반복한다. 작은 부리 여러 개: 껍질에는 약하다.',
+    lore: '리버풀, 1883년. 용골 밑을 지난 오천 마일마다 제비 한 마리. 제비는 늘 집으로 돌아온다고 문신사가 말했다. 그러니 이제 너도 돌아와야 한다.',
     lv: [
       { birds: 1, dmg: 9,  fly: 380, rest: 0.30, range: 135, strikes: 1 },
       { birds: 2, dmg: 9,  fly: 380, rest: 0.30, range: 135, strikes: 1 },
@@ -552,22 +552,22 @@ const TOWERS = {
       { birds: 3, dmg: 18, fly: 520, rest: 0.22, range: 165, strikes: 2, soul: 1 },
     ],
     ups: [
-      { name: 'Ten Thousand Miles', cost: 50, fx: 'A second swallow.',
-        lore: 'Galveston, 1885. Three needles lashed to a stick, and a bottle to bite on.' },
-      { name: 'Crossed the Line', cost: 80, fx: 'Faster wings, sharper beaks.',
+      { name: '만 마일', cost: 50, fx: '두 번째 제비.',
+        lore: '갤버스턴, 1885년. 막대에 묶은 바늘 세 개와 깨물 병 하나.' },
+      { name: '적도를 넘다', cost: 80, fx: '더 빠른 날개, 더 날카로운 부리.',
         lore: '1886. Shaved, tarred and ducked by a bosun dressed as Neptune. A shellback ever after.' },
-      { name: 'Fifteen Thousand', cost: 120, fx: 'A third swallow, and a longer reach.',
-        lore: 'Sydney, 1888. You had stopped counting miles by then. The needle-man had not.' },
-      { name: 'Homeward Bound', cost: 190, fx: 'Each sortie strikes twice. A swallow’s kill brings home 1 extra luck.',
-        lore: 'Falmouth, 1921. The last sitting. Swallows carry a drowned man’s soul home. Yours were never asked.' },
+      { name: '만 오천', cost: 120, fx: '세 번째 제비와 더 긴 사거리.',
+        lore: '시드니, 1888년. 그때쯤 너는 마일 세기를 그만두었다. 문신사는 그러지 않았다.' },
+      { name: '귀항', cost: 190, fx: '출격마다 두 번 공격한다. 제비가 처치하면 행운 1을 더 가져온다.',
+        lore: '팰머스, 1921년. 마지막 시술. 제비는 익사한 자의 영혼을 고향으로 데려간다. 네 제비들은 아무도 청한 적 없다.' },
     ],
   },
 
   anchor: {
-    key: 2, name: 'The Anchor', short: 'Anchor', cost: 90, pri: 'strong', canPri: true,
-    role: 'Heavy hook · hauls its catch back',
-    blurb: 'Thrown on its chain. Ignores shell, and drags what it catches back down the rope. Cannot reach the air.',
-    lore: 'Boston, 1884, after the first Atlantic crossing. “Something to hold you,” the man said, “when nothing else will.”',
+    key: 2, name: '닻', short: 'Anchor', cost: 90, pri: 'strong', canPri: true,
+    role: '무거운 갈고리 · 잡은 것을 끌어당김',
+    blurb: '사슬에 매달아 던진다. 껍질을 무시하고 잡은 것을 밧줄 아래로 끌고 내려온다. 공중에는 닿지 않는다.',
+    lore: '보스턴, 1884년, 첫 대서양 횡단 뒤. “붙들 것 하나쯤은 있어야지.” 그가 말했다. “다른 것이 다 소용없을 때.”',
     lv: [
       { dmg: 45,  cd: 1.9, range: 150, drag: 80 },
       { dmg: 70,  cd: 1.6, range: 150, drag: 80 },
@@ -576,22 +576,22 @@ const TOWERS = {
       { dmg: 190, cd: 1.3, range: 165, drag: 130, stun: 1.1, stunR: 64, moor: 1.5, vuln: 1 },
     ],
     ups: [
-      { name: 'Heavier Iron', cost: 70, fx: 'Hits harder, comes home sooner.',
+      { name: '더 무거운 쇠', cost: 70, fx: '더 세게 치고 더 빨리 돌아온다.',
         lore: 'Cardiff, 1887. Gone over again in the dark blue; the salt had faded it.' },
-      { name: 'Fouled Anchor', cost: 110, fx: 'The blow stuns everything standing near the catch.',
-        lore: 'Plymouth, 1890. A fouled anchor, cable wrapped round the shank. Bad seamanship. Fine tattoo.' },
-      { name: 'Best Bower', cost: 160, fx: 'Hauls much farther, hits much harder.',
-        lore: 'New York, 1893. Chatham Square, O’Reilly’s electric machine. A wasp in a bottle, and done inside the hour.' },
-      { name: 'Moored', cost: 240, fx: 'The catch is held fast a moment longer, and for a few breaths everything hurts it more.',
-        lore: 'Rio, 1902. It is the one thing aboard that is praised for staying where it is put.' },
+      { name: '엉킨 닻', cost: 110, fx: '타격이 포획 대상 주변 모든 것을 기절시킨다.',
+        lore: '플리머스, 1890년. 닻줄이 자루에 감긴 엉킨 닻. 서툰 선원 솜씨. 훌륭한 문신.' },
+      { name: '우현 주닻', cost: 160, fx: '훨씬 멀리 끌고 훨씬 세게 친다.',
+        lore: '뉴욕, 1893년. 채텀 스퀘어, 오라일리의 전기 기계. 병 속의 말벌, 한 시간 안에 끝났다.' },
+      { name: 'Moored', cost: 240, fx: '포획 대상이 잠시 더 단단히 붙들리고, 몇 호흡 동안 모든 것이 더 아프게 한다.',
+        lore: '리우, 1902년. 놓인 자리에 있다는 이유로 칭찬받는 배 위의 유일한 것.' },
     ],
   },
 
   light: {
-    key: 3, name: 'The Light', short: 'Light', cost: 110, pri: 'first', canPri: false,
-    role: 'Turning beam · dazzles · burns fog',
-    blurb: 'A beam that sweeps round and round. Whatever it crosses is burned, dazzled into a slower walk, and shown plainly. Reaches the air.',
-    lore: 'St Anthony Head: the last light leaving Falmouth and the first coming home. Done from memory in Valparaíso, 1886.',
+    key: 3, name: '등대', short: 'Light', cost: 110, pri: 'first', canPri: false,
+    role: '회전 빔 · 눈부심 · 안개를 태움',
+    blurb: '돌고 돌며 휩쓰는 빔. 지나가는 것은 모두 타고, 눈이 부셔 더 느리게 걷고, 훤히 드러난다. 공중에 닿는다.',
+    lore: '세인트 앤서니 곶: 팰머스를 떠나는 마지막 불빛이자 돌아올 때의 첫 불빛. 1886년 발파라이소에서 기억에 의지해 새겼다.',
     lv: [
       { beams: 1, period: 3.4, dmg: 7,  range: 165, slow: 0.30, slowT: 1.4, reveal: 2.5, half: 0.15 },
       { beams: 1, period: 2.9, dmg: 11, range: 165, slow: 0.30, slowT: 1.4, reveal: 2.5, half: 0.15 },
@@ -600,21 +600,21 @@ const TOWERS = {
       { beams: 2, period: 2.6, dmg: 20, range: 210, slow: 0.42, slowT: 1.8, reveal: 4,   half: 0.16, burn: 8 },
     ],
     ups: [
-      { name: 'Trimmed Wick', cost: 80, fx: 'A brighter flash, a quicker turn.',
-        lore: 'Iquique, 1888. Touched up between cargoes of nitrate.' },
-      { name: 'Second Lamp', cost: 130, fx: 'A second beam, opposite the first.',
-        lore: 'The Lizard showed two lights in those days. You had the second put in, 1891.' },
-      { name: 'Fresnel Lens', cost: 180, fx: 'Reaches farther and dazzles harder.',
-        lore: 'San Francisco, 1896. A lens of a thousand prisms, and every prism a dot.' },
-      { name: 'The Lamp in the Window', cost: 260, fx: 'What the beam touches goes on burning.',
-        lore: 'Nell kept a lamp in her window eleven years. Then she stopped, and was right to.' },
+      { name: '다듬은 심지', cost: 80, fx: '더 밝은 섬광, 더 빠른 회전.',
+        lore: '이키케, 1888년. 질산염 화물 사이에 덧입혔다.' },
+      { name: '두 번째 등불', cost: 130, fx: '첫 빔 반대편의 두 번째 빔.',
+        lore: '그 시절 리자드 등대는 불빛이 둘이었다. 1891년, 너는 두 번째를 새겨 넣었다.' },
+      { name: '프레넬 렌즈', cost: 180, fx: '더 멀리 닿고 더 세게 눈부시게 한다.',
+        lore: '샌프란시스코, 1896년. 프리즘 천 개의 렌즈, 프리즘마다 점 하나.' },
+      { name: '창가의 등불', cost: 260, fx: '빔이 닿은 것은 계속 탄다.',
+        lore: '델은 창가에 등불을 열한 해 동안 켜 두었다. 그러고는 그만두었고, 그것이 옳았다.' },
     ],
   },
 
   clipper: {
-    key: 4, name: 'The Clipper', short: 'Clipper', cost: 140, pri: 'first', canPri: true,
-    role: 'Long broadsides · blind close in',
-    blurb: 'Broadsides that land far off and rake along the rope. Cannot bear on anything close alongside, nor on the air.',
+    key: 4, name: '쾌속선', short: 'Clipper', cost: 140, pri: 'first', canPri: true,
+    role: '긴 현측 포격 · 근접은 사각',
+    blurb: '멀리 떨어지는 현측 포격이 밧줄을 따라 쓸어 간다. 바로 옆의 것이나 공중은 맞히지 못한다.',
     lore: 'Yokohama, 1889. A full-rigged ship means you have rounded the Horn. The <i>Marigold</i> never carried a gun in her life; the needle-man gave her eight. “For the Horn,” he said.',
     lv: [
       { guns: 2, dmg: 26, cd: 3.6, range: 310, min: 100, splash: 48 },
@@ -624,22 +624,22 @@ const TOWERS = {
       { guns: 4, dmg: 58, cd: 2.9, range: 380, min: 100, splash: 62, shred: 1 },
     ],
     ups: [
-      { name: 'Double-Shotted', cost: 100, fx: 'Two balls to a gun: heavier broadsides.',
-        lore: 'Hong Kong, 1890. The needles were ivory and the ink was soot.' },
-      { name: 'Royals and Skysails', cost: 150, fx: 'Longer reach, faster reloading.',
-        lore: 'Melbourne, 1891. More canvas than she ever truly set.' },
-      { name: 'Chain Shot', cost: 220, fx: 'A third gun. Hits crack shell open for a while.',
-        lore: 'Honolulu, 1894. The same week as the pig and the rooster.' },
-      { name: 'Cape Horner', cost: 320, fx: 'A fourth gun, and a wider burst.',
-        lore: 'Three times round. The third time she did not come round with you. 1894: the <i>Marigold</i>, all hands but one.' },
+      { name: 'Double-Shotted', cost: 100, fx: '포 한 문에 포탄 둘: 더 무거운 현측 포격.',
+        lore: '홍콩, 1890년. 바늘은 상아였고 잉크는 그을음이었다.' },
+      { name: '로열과 스카이세일', cost: 150, fx: '더 긴 사거리, 더 빠른 재장전.',
+        lore: '멜버른, 1891년. 그녀가 실제로 펼친 것보다 많은 돛.' },
+      { name: '사슬탄', cost: 220, fx: '세 번째 포. 명중하면 한동안 껍질이 갈라진다.',
+        lore: '호놀룰루, 1894년. 돼지와 수탉과 같은 주.' },
+      { name: '혼곶 항해자', cost: 320, fx: '네 번째 포와 더 넓은 폭발.',
+        lore: '세 번 돌았다. 세 번째에는 그녀가 너와 함께 돌아오지 않았다. 1894년: <i>메리골드</i>호, 한 사람만 빼고 전원.' },
     ],
   },
 
   pig: {
-    key: 5, name: 'Pig & Rooster', short: 'Pig & Rooster', cost: 100, pri: 'first', canPri: false,
-    role: 'Brawlers · block the rope',
-    blurb: 'They hop down onto the rope and hold collectors where they stand. Ink them where other tattoos can reach. Must sit close to the rope.',
-    lore: 'Honolulu, 1894. A pig on the left foot, a rooster on the right. Neither can swim, so the Lord takes pity and carries them straight ashore.',
+    key: 5, name: '돼지와 수탉', short: '돼지와 수탉', cost: 100, pri: 'first', canPri: false,
+    role: '난투꾼 · 밧줄을 막음',
+    blurb: '밧줄 위로 뛰어내려 수집꾼을 제자리에 붙든다. 다른 문신이 닿는 곳에 새겨라. 밧줄 가까이에 놓아야 한다.',
+    lore: '호놀룰루, 1894년. 왼발에 돼지, 오른발에 수탉. 둘 다 헤엄칠 줄 몰라서 주님께서 불쌍히 여겨 곧장 해안으로 데려다주신다.',
     lv: [
       { reach: 105, respawn: 8, pig: { hp: 150, dmg: 12, every: 1.0,  cap: 2 }, cock: { hp: 80,  dmg: 6,  every: 0.36, cap: 1 } },
       { reach: 105, respawn: 8, pig: { hp: 260, dmg: 14, every: 1.0,  cap: 3 }, cock: { hp: 80,  dmg: 6,  every: 0.36, cap: 1 } },
@@ -648,14 +648,14 @@ const TOWERS = {
       { reach: 110, respawn: 5, regen: 0.06, rage: 1, save: 1, pig: { hp: 560, dmg: 26, every: 0.9, cap: 3 }, cock: { hp: 190, dmg: 16, every: 0.30, cap: 2, pierce: 1, air: 1 } },
     ],
     ups: [
-      { name: 'Fat of the Land', cost: 70, fx: 'A stouter pig that holds three at once.',
-        lore: 'You came ashore on a hencoop, four months later. You have not laughed at them since.' },
-      { name: 'Spurs', cost: 110, fx: 'The rooster strikes through shell, and at anything flying past.',
-        lore: 'Valparaíso, 1895. A fighting cock’s spurs, for a man with something to settle.' },
-      { name: 'Crated Together', cost: 160, fx: 'Tougher, quicker back on their feet, and they mend between fights. The rooster holds two.',
+      { name: '땅의 기름', cost: 70, fx: '세 마리를 한꺼번에 붙드는 더 튼튼한 돼지.',
+        lore: '넉 달 뒤 너는 닭장 위에 얹혀 해안에 닿았다. 그 뒤로 그들을 비웃은 적이 없다.' },
+      { name: 'Spurs', cost: 110, fx: '수탉은 껍질을 뚫고, 날아 지나가는 것도 공격한다.',
+        lore: '발파라이소, 1895년. 해결할 일이 있는 사내를 위한 싸움닭의 며느리발톱.' },
+      { name: '함께 상자에 담김', cost: 160, fx: '더 단단하고, 더 빨리 일어서며, 싸움 사이에 회복한다. 수탉은 둘을 붙든다.',
         lore: 'Talcahuano, 1897. They float because they are crated, and they are crated together.' },
-      { name: 'Neither Shall Drown', cost: 250, fx: 'Once each bell, the first collector to reach the heart is carried back to them instead. Whichever is left standing fights the harder.',
-        lore: 'Falmouth, 1921. Touched up one last time. They have got you ashore every night since.' },
+      { name: '둘 다 빠지지 않으리', cost: 250, fx: '종마다 한 번, 심장에 가장 먼저 닿은 수집꾼이 대신 그들에게 되돌려진다. 남은 쪽이 더 세게 싸운다.',
+        lore: '팰머스, 1921년. 마지막으로 덧입혔다. 그들은 그 뒤로 매일 밤 너를 해안으로 데려다주었다.' },
     ],
   },
 };
@@ -664,96 +664,96 @@ const TOWER_ORDER = ['swallow', 'anchor', 'light', 'clipper', 'pig'];
 /* ---- Collectors. hp is multiplied by the bell's curve; speeds are skin-units per second. ---- */
 const ENEMIES = {
   whitecap: { name: 'Whitecap', hp: 36, speed: 50, bounty: 5, lives: 1, melee: 6, r: 11,
-    trait: 'Small change.',
-    debt: 'The sea charges interest on every fair crossing. These are the interest.' },
-  rat: { name: 'Bilge Rat', hp: 16, speed: 92, bounty: 3, lives: 1, melee: 3, r: 9,
-    trait: 'Fast, and never alone.',
-    debt: 'They went down the <i>Marigold</i>’s hawsers at Honolulu in a single night, every one. You laughed. They knew.' },
+    trait: '잔돈.',
+    debt: '바다는 모든 공정한 항해에 이자를 매긴다. 이것들이 그 이자다.' },
+  rat: { name: '선저 쥐', hp: 16, speed: 92, bounty: 3, lives: 1, melee: 3, r: 9,
+    trait: '빠르고 결코 혼자가 아니다.',
+    debt: '호놀룰루에서 <i>메리골드</i>호의 닻줄을 타고 하룻밤에 한 마리도 남김없이 내려갔다. 너는 웃었다. 그들은 알고 있었다.' },
   barnacle: { name: 'Barnacle', hp: 125, speed: 32, armor: 5, bounty: 10, lives: 2, melee: 9, r: 13,
-    trait: 'Thick shell: small blows glance off. The Anchor does not glance.',
-    debt: 'For every hull you scraped clean so she would sail a knot ahead of the weather.' },
-  petrel: { name: 'Storm Petrel', hp: 26, speed: 74, bounty: 6, lives: 1, fly: true, r: 10,
-    trait: 'Flies: the Anchor, the Clipper and the pig cannot touch it.',
-    debt: 'Mother Carey’s chickens. They ran on the water behind every ship you ever stood on, counting.' },
+    trait: '두꺼운 껍질: 작은 타격은 튕겨 나간다. 닻은 튕겨 나가지 않는다.',
+    debt: '배가 폭풍보다 1노트 앞서 달리도록 네가 긁어낸 모든 선체를 위해.' },
+  petrel: { name: '바다제비', hp: 26, speed: 74, bounty: 6, lives: 1, fly: true, r: 10,
+    trait: '난다: 닻, 쾌속선, 돼지는 닿지 못한다.',
+    debt: '캐리 어멈의 병아리들. 네가 서 있던 모든 배의 뒤를 물 위로 달리며 세고 있었다.' },
   fogbank: { name: 'Fogbank', hp: 95, speed: 38, bounty: 12, lives: 1, melee: 4, r: 15, aura: 'fog', auraR: 95,
-    trait: 'Tattoos reach only half as far into fog. The Light burns it off.',
-    debt: 'Channel fog, 1891. A steamer’s bow went past the taffrail close enough to touch. You touched it.' },
+    trait: '문신이 안개 속에서는 절반 거리까지만 닿는다. 등대가 그것을 태워 없앤다.',
+    debt: '해협의 안개, 1891년. 증기선의 뱃머리가 선미 난간 옆을 손이 닿을 만큼 가까이 지나갔다. 너는 만졌다.' },
   corposant: { name: 'Corposant', hp: 30, speed: 74, bounty: 6, lives: 1, r: 9, ghost: true, firm: true, every: 2.6, special: 'blink',
-    trait: 'Jumps ahead. Cannot be slowed, hooked or blocked.',
-    debt: 'St Elmo’s fire. The night all three mastheads burned blue off the Plate, and nobody died of it.' },
+    trait: '앞으로 뛴다. 느려지지도, 걸리지도, 막히지도 않는다.',
+    debt: '성 엘모의 불. 라플라타 앞바다에서 세 돛대 꼭대기가 모두 푸르게 타오른 밤, 아무도 죽지 않았다.' },
   riptide: { name: 'Riptide', hp: 85, speed: 52, bounty: 12, lives: 1, melee: 8, r: 12, aura: 'haste', auraR: 100, auraAmt: 1.35,
-    trait: 'Everything near it runs faster.',
-    debt: 'Valparaíso, 1886. You went in after the cook’s boy and the current let you both go. It has regretted the boy ever since.' },
-  manowar: { name: 'Man-o’-War', hp: 170, speed: 36, bounty: 12, lives: 2, melee: 12, r: 15, split: 'bluebottle', splitN: 3,
-    trait: 'Bursts into bluebottles.',
-    debt: 'For swimming in blue water at nineteen like a man who could not die.' },
+    trait: '근처의 모든 것이 더 빨리 달린다.',
+    debt: '발파라이소, 1886년. 너는 요리사의 아이를 구하러 뛰어들었고 조류는 둘 다 놓아주었다. 조류는 그 아이를 두고두고 후회했다.' },
+  manowar: { name: '전함 해파리', hp: 170, speed: 36, bounty: 12, lives: 2, melee: 12, r: 15, split: 'bluebottle', splitN: 3,
+    trait: '파란 해파리 떼로 터진다.',
+    debt: '열아홉에 죽지 않을 사람처럼 푸른 바다에서 헤엄친 일 때문에.' },
   bluebottle: { name: 'Bluebottle', hp: 16, speed: 64, bounty: 2, lives: 1, melee: 4, r: 7, minor: true,
-    trait: 'What is left of a Man-o’-War.', debt: '' },
+    trait: '전함 해파리의 남은 것.', debt: '' },
   doldrum: { name: 'Doldrum', hp: 560, speed: 25, armor: 2, bounty: 36, lives: 3, melee: 14, r: 24, heavy: true, aura: 'calm', auraR: 130, auraAmt: 0.67,
-    trait: 'Vast and slow. Tattoos near it work at two-thirds pace.',
-    debt: 'Forty-one days becalmed under the Line, and a water cask that should not have lasted.' },
+    trait: '거대하고 느리다. 근처의 문신은 3분의 2 속도로 움직인다.',
+    debt: '적도 아래 무풍대에서 마흔하루, 그리고 그렇게 오래 버텨선 안 되었을 물통.' },
   siren: { name: 'Siren', hp: 130, speed: 42, bounty: 16, lives: 2, melee: 6, r: 13, every: 7, special: 'sing',
-    trait: 'Her song puts the nearest tattoo to sleep.',
-    debt: 'For every port you sailed from with someone standing on the quay.' },
+    trait: '그녀의 노래가 가장 가까운 문신을 잠재운다.',
+    debt: '부두에 누군가 서 있던 모든 항구를 위해.' },
   shipmate: { name: 'Shipmate', hp: 175, speed: 44, armor: 1, bounty: 12, lives: 2, melee: 13, r: 13,
-    trait: 'Strong, steady, and many.',
-    debt: 'Cully. Big Tam. The bosun. The boy. They mean no harm. They only want you to come along.' },
-  dutchman: { name: 'The Dutchman', boss: true, hp: 400, speed: 21, armor: 3, bounty: 120, lives: 8, r: 34, every: 7.5, special: 'shed',
-    trait: 'Eight bells, first watch. Sheds corposants. Too big to haul far.',
-    debt: 'Sighted off the Cape in 1899, under full sail in a dead calm. Any man who sees her is owed. You saw her twice.' },
-  carey: { name: 'Mother Carey', boss: true, hp: 520, speed: 23, armor: 2, bounty: 200, lives: 10, r: 36, every: 7, special: 'loose', aura: 'haste', auraR: 160, auraAmt: 1.25,
-    trait: 'Eight bells, middle watch. Looses petrels, and drives everything near her.',
-    debt: 'Her chickens watched you for forty-one years. Now she has come to see for herself.' },
-  locker: { name: 'The Locker', boss: true, hp: 540, speed: 19, armor: 14, bounty: 0, lives: 99, r: 38, every: 9, special: 'payout',
-    trait: 'Eight bells, morning watch. Iron-bound while shut. When it opens to pay out the drowned, hit it.',
-    debt: 'Davy Jones’s own sea-chest. The account, in full.' },
+    trait: '강하고, 꾸준하고, 많다.',
+    debt: '컬리. 빅 탐. 갑판장. 그 아이. 해칠 뜻은 없다. 그저 네가 함께 가기를 바랄 뿐이다.' },
+  dutchman: { name: '더치맨', boss: true, hp: 400, speed: 21, armor: 3, bounty: 120, lives: 8, r: 34, every: 7.5, special: 'shed',
+    trait: '8점종, 초번. 코르포상트를 흘린다. 너무 커서 멀리 끌 수 없다.',
+    debt: '1899년 곶 앞바다에서, 죽은 듯 고요한 바다에 돛을 모두 편 채 목격되었다. 그녀를 본 사람은 빚이 있다. 너는 두 번 보았다.' },
+  carey: { name: '캐리 어멈', boss: true, hp: 520, speed: 23, armor: 2, bounty: 200, lives: 10, r: 36, every: 7, special: 'loose', aura: 'haste', auraR: 160, auraAmt: 1.25,
+    trait: '8점종, 중번. 바다제비를 풀어놓고 근처 모든 것을 몰아붙인다.',
+    debt: '그녀의 병아리들은 사십일 년 동안 너를 지켜보았다. 이제 그녀가 직접 보러 왔다.' },
+  locker: { name: '사물함', boss: true, hp: 540, speed: 19, armor: 14, bounty: 0, lives: 99, r: 38, every: 9, special: 'payout',
+    trait: '8점종, 아침 당직. 닫혀 있는 동안 쇠로 묶여 있다. 익사자를 내주려 열릴 때 쳐라.',
+    debt: '데이비 존스의 선원 궤짝. 계산 전체.' },
 };
 const LEDGER_ORDER = ['whitecap', 'rat', 'barnacle', 'petrel', 'fogbank', 'corposant', 'dutchman',
   'riptide', 'manowar', 'doldrum', 'siren', 'shipmate', 'carey', 'locker'];
 
 /* ---- The night: three watches of eight bells. A group is [who, how many, gap, delay]. ---- */
 const WATCHES = [
-  { name: 'First Watch',   sub: 'eight till midnight, by lamplight' },
-  { name: 'Middle Watch',  sub: 'the graveyard watch' },
-  { name: 'Morning Watch', sub: 'four till eight, and the window going grey' },
+  { name: '초번 당직',   sub: '등불 아래 8시부터 자정까지' },
+  { name: '중번 당직',  sub: '묘지 당직' },
+  { name: '아침 당직', sub: '4시부터 8시까지, 창이 회색으로 변해 간다' },
 ];
-const BELL_WORDS = ['One bell', 'Two bells', 'Three bells', 'Four bells', 'Five bells', 'Six bells', 'Seven bells', 'Eight bells'];
+const BELL_WORDS = ['1점종', '2점종', '3점종', '4점종', '5점종', '6점종', '7점종', '8점종'];
 
 const WAVES = [
   /* ---------------- First Watch ---------------- */
-  { name: 'Small change', groups: [['whitecap', 8, 1.3, 0]] },
-  { name: 'Rats first', groups: [['whitecap', 6, 1.4, 0], ['rat', 8, 0.5, 6]] },
-  { name: 'Hull scrapings', groups: [['whitecap', 8, 1.1, 0], ['barnacle', 3, 3.2, 4]] },
-  { name: 'What ran behind the ship', groups: [['petrel', 6, 0.9, 0], ['whitecap', 8, 1.0, 3], ['petrel', 5, 0.8, 12]] },
-  { name: 'A fret off the water', groups: [['fogbank', 1, 0, 0], ['whitecap', 10, 0.8, 1.5], ['rat', 8, 0.45, 8], ['fogbank', 1, 0, 9]] },
-  { name: 'Blue at the masthead', groups: [['corposant', 5, 1.5, 0], ['barnacle', 4, 2.6, 2], ['corposant', 5, 1.2, 12]] },
-  { name: 'The glass is falling', groups: [['whitecap', 12, 0.7, 0], ['petrel', 6, 0.8, 5], ['barnacle', 5, 2.2, 8], ['fogbank', 2, 6, 6], ['rat', 10, 0.4, 16]] },
-  { name: 'A sail, in no wind', groups: [['whitecap', 10, 1.5, 0], ['dutchman', 1, 0, 2], ['rat', 12, 0.5, 20]] },
+  { name: '잔돈', groups: [['whitecap', 8, 1.3, 0]] },
+  { name: '쥐가 먼저', groups: [['whitecap', 6, 1.4, 0], ['rat', 8, 0.5, 6]] },
+  { name: '선체 긁어낸 찌꺼기', groups: [['whitecap', 8, 1.1, 0], ['barnacle', 3, 3.2, 4]] },
+  { name: '배 뒤를 달리던 것', groups: [['petrel', 6, 0.9, 0], ['whitecap', 8, 1.0, 3], ['petrel', 5, 0.8, 12]] },
+  { name: '물 위에서 올라온 안개', groups: [['fogbank', 1, 0, 0], ['whitecap', 10, 0.8, 1.5], ['rat', 8, 0.45, 8], ['fogbank', 1, 0, 9]] },
+  { name: '돛대 끝의 푸른빛', groups: [['corposant', 5, 1.5, 0], ['barnacle', 4, 2.6, 2], ['corposant', 5, 1.2, 12]] },
+  { name: '기압계가 떨어진다', groups: [['whitecap', 12, 0.7, 0], ['petrel', 6, 0.8, 5], ['barnacle', 5, 2.2, 8], ['fogbank', 2, 6, 6], ['rat', 10, 0.4, 16]] },
+  { name: '바람 없는 곳의 돛', groups: [['whitecap', 10, 1.5, 0], ['dutchman', 1, 0, 2], ['rat', 12, 0.5, 20]] },
   /* ---------------- Middle Watch ---------------- */
-  { name: 'Graveyard watch', groups: [['rat', 20, 0.33, 0], ['riptide', 3, 4, 2], ['whitecap', 14, 0.55, 8], ['riptide', 2, 4, 14], ['corposant', 4, 1.2, 16]] },
-  { name: 'Blue water', groups: [['manowar', 5, 3.5, 0], ['whitecap', 14, 0.75, 2], ['petrel', 10, 0.65, 10]] },
-  { name: 'Under the Line', groups: [['doldrum', 1, 0, 0], ['barnacle', 6, 2, 3], ['rat', 14, 0.4, 10], ['doldrum', 1, 0, 16]] },
-  { name: 'Someone on the quay', groups: [['whitecap', 16, 0.65, 0], ['siren', 2, 8, 1], ['barnacle', 4, 2.4, 4], ['corposant', 10, 0.9, 9], ['siren', 1, 0, 18]] },
-  { name: 'Thick weather', groups: [['fogbank', 3, 5, 0], ['barnacle', 8, 1.8, 2], ['corposant', 8, 0.9, 8], ['manowar', 3, 4, 14]] },
-  { name: 'All hands', groups: [['shipmate', 7, 2.4, 0], ['rat', 16, 0.35, 6], ['riptide', 3, 4, 8]] },
-  { name: 'The weather glass, broken', groups: [['petrel', 14, 0.5, 0], ['doldrum', 2, 10, 2], ['shipmate', 6, 2, 8], ['siren', 2, 6, 10], ['fogbank', 2, 6, 12], ['rat', 16, 0.3, 20]] },
-  { name: 'She has come herself', groups: [['petrel', 10, 0.8, 0], ['carey', 1, 0, 3], ['whitecap', 14, 0.9, 6], ['riptide', 3, 6, 15]] },
+  { name: '묘지 당직', groups: [['rat', 20, 0.33, 0], ['riptide', 3, 4, 2], ['whitecap', 14, 0.55, 8], ['riptide', 2, 4, 14], ['corposant', 4, 1.2, 16]] },
+  { name: '푸른 바다', groups: [['manowar', 5, 3.5, 0], ['whitecap', 14, 0.75, 2], ['petrel', 10, 0.65, 10]] },
+  { name: '적도 아래', groups: [['doldrum', 1, 0, 0], ['barnacle', 6, 2, 3], ['rat', 14, 0.4, 10], ['doldrum', 1, 0, 16]] },
+  { name: '부두의 누군가', groups: [['whitecap', 16, 0.65, 0], ['siren', 2, 8, 1], ['barnacle', 4, 2.4, 4], ['corposant', 10, 0.9, 9], ['siren', 1, 0, 18]] },
+  { name: '짙은 날씨', groups: [['fogbank', 3, 5, 0], ['barnacle', 8, 1.8, 2], ['corposant', 8, 0.9, 8], ['manowar', 3, 4, 14]] },
+  { name: '전원 집합', groups: [['shipmate', 7, 2.4, 0], ['rat', 16, 0.35, 6], ['riptide', 3, 4, 8]] },
+  { name: '깨진 기압계', groups: [['petrel', 14, 0.5, 0], ['doldrum', 2, 10, 2], ['shipmate', 6, 2, 8], ['siren', 2, 6, 10], ['fogbank', 2, 6, 12], ['rat', 16, 0.3, 20]] },
+  { name: '그녀가 직접 왔다', groups: [['petrel', 10, 0.8, 0], ['carey', 1, 0, 3], ['whitecap', 14, 0.9, 6], ['riptide', 3, 6, 15]] },
   /* ---------------- Morning Watch ---------------- */
-  { name: 'The dead hour', groups: [['shipmate', 10, 1.8, 0], ['siren', 3, 6, 3], ['corposant', 10, 0.8, 12]] },
-  { name: 'Spring tide', groups: [['whitecap', 26, 0.4, 0], ['riptide', 5, 3.5, 2], ['rat', 30, 0.26, 10], ['manowar', 5, 3, 14], ['petrel', 10, 0.6, 20]] },
-  { name: 'Forty-one days', groups: [['doldrum', 3, 9, 0], ['fogbank', 4, 5, 4], ['barnacle', 10, 1.6, 6], ['shipmate', 6, 2, 18]] },
-  { name: 'Everything owing', groups: [['manowar', 8, 2.5, 0], ['petrel', 20, 0.45, 4], ['siren', 2, 8, 8], ['corposant', 12, 0.7, 14]] },
-  { name: 'False dawn', groups: [['corposant', 16, 0.6, 0], ['siren', 4, 5, 4], ['barnacle', 12, 1.4, 6], ['riptide', 4, 4, 10], ['doldrum', 2, 8, 16]] },
-  { name: 'The Marigold’s company', groups: [['shipmate', 18, 1.2, 0], ['fogbank', 3, 7, 3], ['riptide', 4, 5, 6], ['petrel', 14, 0.5, 16]] },
-  { name: 'Slack water', groups: [['whitecap', 20, 0.5, 0], ['rat', 30, 0.25, 6], ['manowar', 6, 2.5, 10], ['doldrum', 3, 7, 14], ['siren', 3, 5, 18], ['shipmate', 10, 1.5, 26], ['corposant', 14, 0.6, 30]] },
-  { name: 'The account, in full', groups: [['shipmate', 8, 3, 0], ['locker', 1, 0, 4], ['petrel', 12, 0.9, 12], ['corposant', 10, 1.2, 24], ['doldrum', 1, 0, 30], ['rat', 20, 0.4, 40]] },
+  { name: '죽은 시각', groups: [['shipmate', 10, 1.8, 0], ['siren', 3, 6, 3], ['corposant', 10, 0.8, 12]] },
+  { name: '대조', groups: [['whitecap', 26, 0.4, 0], ['riptide', 5, 3.5, 2], ['rat', 30, 0.26, 10], ['manowar', 5, 3, 14], ['petrel', 10, 0.6, 20]] },
+  { name: '마흔하루', groups: [['doldrum', 3, 9, 0], ['fogbank', 4, 5, 4], ['barnacle', 10, 1.6, 6], ['shipmate', 6, 2, 18]] },
+  { name: '모든 빚', groups: [['manowar', 8, 2.5, 0], ['petrel', 20, 0.45, 4], ['siren', 2, 8, 8], ['corposant', 12, 0.7, 14]] },
+  { name: '거짓 새벽', groups: [['corposant', 16, 0.6, 0], ['siren', 4, 5, 4], ['barnacle', 12, 1.4, 6], ['riptide', 4, 4, 10], ['doldrum', 2, 8, 16]] },
+  { name: '메리골드호의 선원들', groups: [['shipmate', 18, 1.2, 0], ['fogbank', 3, 7, 3], ['riptide', 4, 5, 6], ['petrel', 14, 0.5, 16]] },
+  { name: '조류가 멎을 때', groups: [['whitecap', 20, 0.5, 0], ['rat', 30, 0.25, 6], ['manowar', 6, 2.5, 10], ['doldrum', 3, 7, 14], ['siren', 3, 5, 18], ['shipmate', 10, 1.5, 26], ['corposant', 14, 0.6, 30]] },
+  { name: '계산 전체', groups: [['shipmate', 8, 3, 0], ['locker', 1, 0, 4], ['petrel', 12, 0.9, 12], ['corposant', 10, 1.2, 24], ['doldrum', 1, 0, 30], ['rat', 20, 0.4, 40]] },
 ];
 
 /* ---- How hard the sea leans. ---- */
 const TIERS = {
-  landsman: { name: 'Landsman',    note: 'A first voyage. The sea goes gently.',    hp: 0.78, speed: 1.0,  luck: 260, heart: 25 },
-  able:     { name: 'Able Seaman', note: 'A fair fight.',                           hp: 1.0,  speed: 1.0,  luck: 220, heart: 20 },
-  salt:     { name: 'Old Salt',    note: 'The sea remembers everything.',           hp: 1.18, speed: 1.04, luck: 210, heart: 15 },
+  landsman: { name: 'Landsman',    note: '첫 항해. 바다가 잔잔하다.',    hp: 0.78, speed: 1.0,  luck: 260, heart: 25 },
+  able:     { name: '숙련 선원', note: '공정한 싸움.',                           hp: 1.0,  speed: 1.0,  luck: 220, heart: 20 },
+  salt:     { name: '늙은 뱃사람',    note: '바다는 모든 것을 기억한다.',           hp: 1.18, speed: 1.04, luck: 210, heart: 15 },
 };
 
 const hpCurve = w => 1.5 + 0.2 * w + 0.021 * w * w;   // w = bells already struck
@@ -766,24 +766,24 @@ const COMPACT_HP = 1.0;       // small (phone) boards: shorter rope, so the tide
 
 const STORY = {
   intro: [
-    'Every charm a sailor wears is bought on credit.',
+    '뱃사람이 지닌 모든 부적은 외상으로 산 것이다.',
     'The swallow that swore he would come home. The pig and the rooster that would not let him drown. For forty-one years Ned Curnow paid a needle to argue with the sea, port after port, and for forty-one years the sea let him win, and wrote it down.',
-    'Now he is ashore for good, asleep above a chandler’s in Falmouth, and the tide has come up the stairs to settle the account. It walks in along the rope inked round his body, making for the heart.',
-    'You are the ink. Hold fast till morning.',
+    '이제 그는 영영 육지에 올라 팰머스의 선구점 위층에서 잠들어 있고, 계산을 치르러 조수가 계단을 올라왔다. 그의 몸에 새겨진 밧줄을 따라 걸어 들어와 심장을 향한다.',
+    '당신은 잉크다. 아침까지 꼭 붙들어라.',
   ],
-  heart: 'MOTHER. Falmouth, 1880, the night before you first sailed. You were fourteen and she was furious. Ada Curnow, 1841–1909. You were off the River Plate, and did not hear for five months.',
-  grip: 'Hamburg, 1898, four years after the Horn. HOLD on one fist, FAST on the other, so the hands would not let go again.',
+  heart: '어머니. 팰머스, 1880년, 처음 출항하기 전날 밤. 너는 열네 살이었고 그녀는 화가 나 있었다. 에이다 커나우, 1841–1909. 너는 라플라타강 앞바다에 있었고 다섯 달 동안 소식을 듣지 못했다.',
+  grip: '함부르크, 1898년, 혼곶 사 년 뒤. 한 주먹에는 HOLD, 다른 주먹에는 FAST, 손이 다시는 놓지 않도록.',
   watch: [
-    'Eight in the evening. The lamp is lit, the old man is asleep, and something is on the stairs.',
-    'Midnight. The lamp gutters out and the moon takes the watch.',
-    'Four in the morning: the hour most old men go. The window is going grey.',
+    '저녁 여덟 시. 등불이 켜지고 노인은 잠들었고 계단에 무언가가 있다.',
+    '자정. 등불이 사그라들고 달이 당직을 선다.',
+    '새벽 네 시, 노인들 대부분이 떠나는 시각. 창이 회색으로 변해 간다.',
   ],
   won: [
-    'The morning watch is relieved.',
-    'Ned Curnow wakes, cross, to gulls and a cold kettle, and remembers nothing. The tide goes out.',
-    'It will be back tonight. It is owed, and it is patient. But so is ink.',
+    '아침 당직이 교대된다.',
+    '네드 커나우는 갈매기 소리와 식은 주전자에 짜증 내며 깨어나, 아무것도 기억하지 못한다. 조수가 빠진다.',
+    '오늘 밤 다시 올 것이다. 빚이 있고, 인내한다. 그러나 잉크도 그렇다.',
   ],
-  lost: 'The sea is owed nothing now. Fair winds, Ned Curnow, A.B., 1866–1934.',
+  lost: '이제 바다에 갚을 것은 없다. 순풍을, 네드 커나우, 숙련 선원, 1866–1934.',
 };
 
 /* ======================================================================
@@ -969,14 +969,14 @@ class Game {
   canPlace(type, x, y, ignore) {
     const T = TOWERS[type];
     if (!T) return { ok: false, why: '' };
-    if (x < R_TOWER || y < R_TOWER || x > this.W - R_TOWER || y > this.H - R_TOWER) return { ok: false, why: 'Off the skin' };
+    if (x < R_TOWER || y < R_TOWER || x > this.W - R_TOWER || y > this.H - R_TOWER) return { ok: false, why: '피부 밖' };
     const n = this.nearest(x, y);
-    if (n.d < ROPE_HALF + R_TOWER - 3) return { ok: false, why: 'On the rope', near: n };
-    if (hypot(x - this.hx, y - this.hy) < HEART_R + R_TOWER - 4) return { ok: false, why: 'Too near the heart', near: n };
+    if (n.d < ROPE_HALF + R_TOWER - 3) return { ok: false, why: '밧줄 위', near: n };
+    if (hypot(x - this.hx, y - this.hy) < HEART_R + R_TOWER - 4) return { ok: false, why: '심장에 너무 가깝다', near: n };
     for (const tw of this.towers) {
-      if (tw !== ignore && hypot(tw.x - x, tw.y - y) < R_TOWER * 2 - 4) return { ok: false, why: 'Over another tattoo', near: n };
+      if (tw !== ignore && hypot(tw.x - x, tw.y - y) < R_TOWER * 2 - 4) return { ok: false, why: '다른 문신 위', near: n };
     }
-    if (type === 'pig' && n.d > T.lv[0].reach) return { ok: false, why: 'Too far from the rope', near: n };
+    if (type === 'pig' && n.d > T.lv[0].reach) return { ok: false, why: '밧줄에서 너무 멀다', near: n };
     return { ok: true, near: n };
   }
 
@@ -2985,8 +2985,8 @@ const ICON = {
   s0: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM16 9.5l5 5M21 9.5l-5 5"/></svg>',
   pip: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8v2M3.4 15h13.2l-1.8-2.6V9a4.8 4.8 0 0 0-9.6 0v3.4zM8.3 16.6a1.8 1.8 0 0 0 3.4 0"/></svg>',
 };
-const SOUND_WORDS = ['Sound off', 'Effects only', 'Sound and music'];
-const PRI = ['first', 'strong', 'near', 'last'], PRI_WORDS = { first: 'First in line', strong: 'Strongest', near: 'Nearest', last: 'Last in line' };
+const SOUND_WORDS = ['소리 꺼짐', '효과음만', '소리와 음악'];
+const PRI = ['first', 'strong', 'near', 'last'], PRI_WORDS = { first: '맨 앞', strong: 'Strongest', near: 'Nearest', last: '맨 뒤' };
 
 /* ---------- what is remembered between nights ---------- */
 const SAVE_KEY = 'holdfast.v1';
@@ -2994,7 +2994,7 @@ const save = { tier: 'able', snd: 2, speed: 1, best: {}, runs: 0, met: {} };
 try { Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY) || '{}')); } catch (e) { /* private window: play without memory */ }
 const isTier = k => Object.prototype.hasOwnProperty.call(TIERS, k);
 if (!isTier(save.tier)) save.tier = 'able';
-AUDIO.preset(save.snd === 0 || save.snd === 1 ? save.snd : 2);      // a saved "sound off" holds from the first click
+AUDIO.preset(save.snd === 0 || save.snd === 1 ? save.snd : 2);      // a saved "소리 꺼짐" holds from the first click
 if (!save.met || typeof save.met !== 'object') save.met = {};
 if (!save.best || typeof save.best !== 'object') save.best = {};
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* ignore */ } }
@@ -3045,11 +3045,11 @@ function buildShop() {
 }
 function statList(type, L, extra) {
   const out = [];
-  if (type === 'swallow') out.push(L.birds + (L.birds > 1 ? ' swallows' : ' swallow'), L.dmg + ' a strike', L.strikes > 1 ? 'strikes twice' : '', 'reach ' + L.range);
+  if (type === 'swallow') out.push(L.birds + (L.birds > 1 ? ' swallows' : ' swallow'), L.dmg + ' a strike', L.strikes > 1 ? '두 번 공격' : '', 'reach ' + L.range);
   else if (type === 'anchor') out.push(L.dmg + ' a blow', 'hauls ' + L.drag, L.stun ? 'stuns' : '', L.vuln ? 'moors' : '', 'reach ' + L.range);
-  else if (type === 'light') out.push(L.beams + (L.beams > 1 ? ' beams' : ' beam'), L.dmg + ' a flash', 'dazzle ' + Math.round(L.slow * 100) + '%', L.burn ? 'burns on' : '', 'reach ' + L.range);
-  else if (type === 'clipper') out.push(L.guns + ' guns', L.dmg + ' a ball', 'reach ' + L.min + ' to ' + L.range, L.shred ? 'cracks shell' : '');
-  else out.push('pig ' + L.pig.hp + ', holds ' + L.pig.cap, 'rooster ' + L.cock.hp + (L.cock.cap > 1 ? ', holds 2' : ''), L.regen ? 'they mend' : '', L.save ? 'cheats a leak' : '');
+  else if (type === 'light') out.push(L.beams + (L.beams > 1 ? ' beams' : ' beam'), L.dmg + ' a flash', 'dazzle ' + Math.round(L.slow * 100) + '%', L.burn ? '계속 탄다' : '', 'reach ' + L.range);
+  else if (type === 'clipper') out.push(L.guns + ' guns', L.dmg + ' a ball', 'reach ' + L.min + ' to ' + L.range, L.shred ? '껍질을 가른다' : '');
+  else out.push('pig ' + L.pig.hp + ', holds ' + L.pig.cap, 'rooster ' + L.cock.hp + (L.cock.cap > 1 ? ', 2 붙든다' : ''), L.regen ? '회복한다' : '', L.save ? '새는 곳을 속인다' : '');
   return '<ul class="stats">' + out.filter(Boolean).map(s => '<li>' + s + '</li>').join('') + (extra || '') + '</ul>';
 }
 function waveFoes(n) {
@@ -3073,16 +3073,16 @@ function renderInfo(force) {
   if (S.placing) {
     const T = TOWERS[S.placing], poor = G.luck < T.cost;
     open = true;
-    h = `<button class="close" type="button" data-act="cancel" aria-label="Put it down">×</button>
+    h = `<button class="close" type="button" data-act="cancel" aria-label="내려놓기">×</button>
       <h3>${ltr(T.name, 15, C.ink)}</h3><p class="role">${T.role}</p>${tray ? '' : '<p>' + T.blurb + '</p>'}${statList(S.placing, T.lv[0])}
       ${tray ? '' : '<p class="lore">' + T.lore + '</p>'}
-      <p class="hint">${poor ? 'Not enough luck yet: ' + T.cost + ' needed.' : tray ? 'Press on the skin beside the rope, slide to place it, lift to ink.' : 'Press it into the skin beside the rope. The stencil shows its reach.'}</p>`;
+      <p class="hint">${poor ? 'Not enough luck yet: ' + T.cost + ' needed.' : tray ? '밧줄 옆 피부를 누르고, 밀어서 놓고, 손을 떼어 새기세요.' : '밧줄 옆 피부에 눌러 넣으세요. 스텐실이 사거리를 보여 줍니다.'}</p>`;
   } else if (tw) {
     const T = TOWERS[tw.type], L = T.lv[tw.lvl], u = T.ups[tw.lvl], val = G.sellValue(tw), armed = UI.armed === tw;
     open = true;
-    h = `<button class="close" type="button" data-act="cancel" aria-label="Close">×</button>
+    h = `<button class="close" type="button" data-act="cancel" aria-label="닫기">×</button>
       <h3>${ltr(T.name, 15, C.ink)}<span class="stars" aria-label="${tw.lvl} of 4 sittings">${'★'.repeat(tw.lvl)}<s>${'★'.repeat(4 - tw.lvl)}</s></span></h3>
-      ${statList(tw.type, L, T.canPri ? `<li class="pri"><button type="button" data-act="pri" title="Which collector it goes for (T)" aria-label="Aims for: ${PRI_WORDS[tw.pri]}. Press to change.">aims: ${PRI_WORDS[tw.pri].toLowerCase()}</button></li>` : '')}`;
+      ${statList(tw.type, L, T.canPri ? `<li class="pri"><button type="button" data-act="pri" title="어느 수집꾼을 노릴지 (T)" aria-label="Aims for: ${PRI_WORDS[tw.pri]}. Press to change.">aims: ${PRI_WORDS[tw.pri].toLowerCase()}</button></li>` : '')}`;
     if (u) {
       h += `<div class="up"><p class="kicker">Next sitting</p><b>${u.name}</b><p style="margin:2px 0 0">${u.fx}</p><p class="lore">${u.lore}</p></div>`;
     } else h += `<p class="lore">${tw.lvl ? T.ups[tw.lvl - 1].lore : T.lore}</p><p class="hint">Finished. There is no skin left on this one.</p>`;
@@ -3093,13 +3093,13 @@ function renderInfo(force) {
 
   } else if (UI.heartSel) {
     open = true;
-    h = `<button class="close" type="button" data-act="cancel" aria-label="Close">×</button><h3>${ltr('The Heart', 15, C.ink)}</h3>
+    h = `<button class="close" type="button" data-act="cancel" aria-label="닫기">×</button><h3>${ltr('심장', 15, C.ink)}</h3>
       <p>What the sea is coming for. ${G.heart} of ${G.heartMax} beats left; every collector that reaches it takes some.</p><p class="lore">${STORY.heart}</p>`;
   } else if (G.phase === 'build' && G.wave < WAVES.length) {
     const n = G.wave, news = waveFoes(n).filter(f => !G.seen[f.type] && !save.met[f.type] && !ENEMIES[f.type].minor);
     h = `<p class="kicker">Next · ${watchOf(n).name}</p><h3>${ltr(bellName(n), 15, C.ink)}</h3><p><i>“${WAVES[n].name}”</i></p><div class="next">${foeChips(n)}</div>`;
     for (const f of news) h += `<p class="newnote"><b>${ENEMIES[f.type].name}.</b> ${ENEMIES[f.type].trait}</p>`;
-    h += `<p class="hint" style="margin-top:8px">${G.towers.length ? 'Tap a tattoo to give it another sitting. Luck spent since the last bell comes back whole if you wipe it off.' : 'Pick a design from the flash and press it into the skin beside the rope.'}</p>`;
+    h += `<p class="hint" style="margin-top:8px">${G.towers.length ? '문신을 눌러 한 번 더 시술하세요. 지난 종 이후 쓴 행운은 지우면 그대로 돌아옵니다.' : '도안에서 디자인을 골라 밧줄 옆 피부에 눌러 넣으세요.'}</p>`;
   } else if (G.phase === 'wave') {
     const n = G.wave;
     h = `<p class="kicker">Now · ${watchOf(n).name}</p><h3>${ltr(bellName(n), 15, C.ink)}</h3><p><i>“${WAVES[n].name}”</i></p><div class="next">${foeChips(n)}</div>
@@ -3122,7 +3122,7 @@ function renderBell() {
   if (G.phase === 'build') {
     bellEl.classList.remove('wait');
     bellEl.classList.toggle('call', !!(G.towers.length && UI.hint < 2 && G.wave === 0));
-    t.innerHTML = ltr('Strike the bell', small ? 12 : 14, C.cream, { weight: 1.05 });
+    t.innerHTML = ltr('종 치기', small ? 12 : 14, C.cream, { weight: 1.05 });
     const foes = waveFoes(n);
     if (trayMode()) s.innerHTML = '<span class="mini">' + foes.map(f => `<img src="${foeIcon(f.type)}" alt="${esc(ENEMIES[f.type].name)}"><b>${ENEMIES[f.type].boss || foes.length > 5 ? '' : f.n}</b>`).join('') + '</span>';
     else s.textContent = bellName(n) + ' · ' + WAVES[n].name;
@@ -3134,8 +3134,8 @@ function renderBell() {
     bellEl.setAttribute('aria-label', bellName(n) + ' under way');
   } else {
     bellEl.classList.add('wait'); bellEl.classList.remove('call');
-    t.innerHTML = ltr(G.phase === 'won' ? 'Morning' : 'Eight bells', small ? 12 : 14, '#b9c4bd', { weight: 1.05 });
-    s.textContent = G.phase === 'won' ? 'The tide is out' : 'The sea collects';
+    t.innerHTML = ltr(G.phase === 'won' ? '아침' : '8점종', small ? 12 : 14, '#b9c4bd', { weight: 1.05 });
+    s.textContent = G.phase === 'won' ? '조수가 빠졌다' : '바다가 거둔다';
   }
 }
 
@@ -3176,7 +3176,7 @@ function syncHud(boss) {
   if (lit !== shown.grip) { shown.grip = lit; gripEl.querySelectorAll('.lt').forEach((p, i) => p.classList.toggle('lit', i < lit)); }
   if (ready !== shown.ready) {
     shown.ready = ready; gripEl.classList.toggle('ready', ready); gripEl.disabled = !ready;
-    gripEl.querySelector('small').textContent = ready ? 'Hold fast!' : G.grip >= 1 ? 'Ready' : 'Hold fast';
+    gripEl.querySelector('small').textContent = ready ? '꼭 붙들어라!' : G.grip >= 1 ? 'Ready' : '꼭 붙들어라';
     if (ready && UI.hint < 4 && save.runs < 3) { UI.hint = 4; toast('<span><b>Hold fast is ready</b>Both fists close on everything on the rope. Press the fists, or H.</span>', 6000); }
   }
   if (boss !== shown.boss) { shown.boss = boss; bossEl.classList.toggle('on', !!boss); if (boss) bossEl.querySelector('.nm').textContent = boss.E.name; shown.bossHp = -1; }
@@ -3345,7 +3345,7 @@ function onEnd(won) {
   if (won) { b.won = (b.won || 0) + 1; b.bells = WAVES.length; }
   save.runs++; persist();
   setPlacing(null); S.sel = null;
-  if (won) { AUDIO.bells(8); setTimeout(() => AUDIO.crow(), 4300); announce('Eight bells', 'And all’s well.', 5000); }
+  if (won) { AUDIO.bells(8); setTimeout(() => AUDIO.crow(), 4300); announce('8점종', 'And all’s well.', 5000); }
   else { AUDIO.toll(); FX.shake = 1; }
   AUDIO.music(false);
   renderBell(); renderInfo();
@@ -3368,7 +3368,7 @@ function showTitle() {
     const T = TIERS[k], b = save.best[k];
     return `<button class="tier" type="button" role="radio" aria-checked="${k === save.tier}" data-tier="${k}"><b>${T.name}</b><span>${T.note}</span>${b && b.bells ? `<small>${b.won ? 'Seen through to morning' + (b.won > 1 ? ' ×' + b.won : '') : 'Best: ' + b.bells + ' bells'}</small>` : ''}</button>`;
   }).join('');
-  openCard(`<h1 class="logo" aria-label="Hold Fast">${fistsSVG(8)}</h1><p class="tag">Twenty-four bells till morning</p>
+  openCard(`<h1 class="logo" aria-label="단단히 붙들기">${fistsSVG(8)}</h1><p class="tag">Twenty-four bells till morning</p>
     <div class="story">${STORY.intro.map(p => '<p>' + p + '</p>').join('')}</div>
     <div class="tiers" role="radiogroup" aria-label="How hard the sea leans">${tiers}</div>
     <p class="fine">Night No. ${G.seed}. The rope lies differently every night. There is a bell, a needle and a concertina in here: the pause card quiets them. <a href="index.html">More tower defenses</a></p>
@@ -3401,7 +3401,7 @@ function bookHTML(tab) {
       return `<div class="entry${met ? '' : ' unmet'}"><img src="${foeIcon(k)}" alt=""><div><b>${met ? E.name : 'Not yet met'}</b>${met ? `<span class="tr">${E.trait}</span><div class="db">${E.debt}</div>` : '<span class="tr">It will come up the stairs in its own time.</span>'}</div></div>`;
     }).join('') + '</div>';
   }
-  return `<button class="x" type="button" data-act="close" aria-label="Close">×</button><h2>${ltr('The Book', 22, C.red, { outline: C.ink, shadow: 0.4 })}</h2><div class="tabs" role="tablist">${tabs}</div>${body}`;
+  return `<button class="x" type="button" data-act="close" aria-label="닫기">×</button><h2>${ltr('The Book', 22, C.red, { outline: C.ink, shadow: 0.4 })}</h2><div class="tabs" role="tablist">${tabs}</div>${body}`;
 }
 function showBook(tab) {
   UI.bookFrom = UI.modal === 'book' ? UI.bookFrom : UI.modal;
@@ -3424,7 +3424,7 @@ function showPause() {
 }
 function showEnd(won) {
   const G = S.game, st = G.stats, w = Math.min(G.wave, 23);
-  const head = won ? 'Eight bells' : 'Slipped his cable';
+  const head = won ? '8점종' : 'Slipped his cable';
   const sub = won ? 'And all’s well.' : `He slipped his cable at ${bellName(w).toLowerCase()} of the ${watchOf(w).name.toLowerCase()}.`;
   const body = won ? STORY.won.map(p => '<p>' + p + '</p>').join('') : '<p>' + STORY.lost + '</p>';
   openCard(`<h2>${ltr(head, 24, C.red, { outline: C.ink, shadow: 0.4 })}</h2><p class="lede">${sub}</p><div class="${won ? 'story' : 'story plain'}">${body}</div>
@@ -3577,7 +3577,7 @@ cv.addEventListener('contextmenu', e => { e.preventDefault(); if (UI.ptype === '
 
 window.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.repeat && e.key !== 'Tab') return;               // a held key is one press: it must not confirm its own "Sure?"
+  if (e.repeat && e.key !== 'Tab') return;               // a held key is one press: it must not confirm its own "확실한가요?"
   const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
   if (UI.modal) {
     if (k === 'Escape') { if (UI.modal === 'title') return; backFromCard(); e.preventDefault(); }

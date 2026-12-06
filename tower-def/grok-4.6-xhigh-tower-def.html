@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -228,7 +228,7 @@
   <div id="title" class="overlay" role="dialog" aria-labelledby="ttl">
     <div class="plate">
       <div class="eyebrow">Cape Disappointment · After the evacuation</div>
-      <h1 id="ttl">Stormglass</h1>
+      <h1 id="ttl">스톰글래스</h1>
       <div class="lore">
         <p>They poured the camphor, the nitre, the chloride. They sealed it in brass and wax. The Admiralty had already called the glasses a thermometer with delusions of grandeur. The keepers corked this one anyway.</p>
         <p>The <em>Unweather</em> is every forecast that never arrived — hail that was promised and never fell, a red sky that meant nothing. Denied the real sky, it learned to live in the last instrument that still claimed to tell the truth.</p>
@@ -244,7 +244,7 @@
     <header class="top">
       <div class="brand">
         <div class="eyebrow">Ampoule <span id="ampouleNo">—</span> · density current randomized</div>
-        <h1>Stormglass</h1>
+        <h1>스톰글래스</h1>
       </div>
       <div class="meters">
         <div class="pill">Seal <b id="seal">18</b></div>
@@ -252,9 +252,9 @@
         <div class="pill">Watch <b id="watch">0 / 24</b></div>
       </div>
       <div class="tools">
-        <button class="btn" id="pause" type="button">Pause</button>
+        <button class="btn" id="pause" type="button">일시정지</button>
         <button class="btn" id="spd" type="button">1×</button>
-        <button class="btn" id="mute" type="button">Sound on</button>
+        <button class="btn" id="mute" type="button">소리 켜짐</button>
       </div>
     </header>
     <div class="stage">
@@ -1461,7 +1461,7 @@
     document.getElementById("waveName").textContent = "The fluid is still.";
     document.getElementById("hint").textContent = "Place instruments, then call the first watch.";
     document.getElementById("spd").textContent = "1×";
-    document.getElementById("pause").textContent = "Pause";
+    document.getElementById("pause").textContent = "일시정지";
     logLine("Ampoule " + S.seed + " sealed. Density current charted.");
     inspect();
     hud();
@@ -1485,7 +1485,7 @@
   });
   document.getElementById("pause").addEventListener("click", () => {
     S.paused = !S.paused;
-    document.getElementById("pause").textContent = S.paused ? "Resume" : "Pause";
+    document.getElementById("pause").textContent = S.paused ? "재개" : "일시정지";
   });
   document.getElementById("spd").addEventListener("click", () => {
     S.speed = S.speed === 1 ? 2 : S.speed === 2 ? 3 : 1;
@@ -1493,7 +1493,7 @@
   });
   document.getElementById("mute").addEventListener("click", () => {
     S.muted = !S.muted;
-    document.getElementById("mute").textContent = S.muted ? "Sound off" : "Sound on";
+    document.getElementById("mute").textContent = S.muted ? "소리 꺼짐" : "소리 켜짐";
     if (!S.muted) ensureAudio();
   });
 
@@ -1509,7 +1509,7 @@
       if (S.mode === "build" || S.mode === "intermission") { ev.preventDefault(); startWave(); }
     } else if (k === "p" || k === "P") {
       S.paused = !S.paused;
-      document.getElementById("pause").textContent = S.paused ? "Resume" : "Pause";
+      document.getElementById("pause").textContent = S.paused ? "재개" : "일시정지";
     }
   });
 

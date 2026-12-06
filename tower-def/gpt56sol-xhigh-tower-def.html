@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -491,15 +491,15 @@
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">🌙</div>
         <div>
-          <h1>Moonberry Meadow</h1>
+          <h1>문베리 메도우</h1>
           <p>Night picnic patrol</p>
         </div>
       </div>
       <a class="hub-link" href="index.html">← All missions</a>
     </header>
 
-    <section class="statusbar" aria-label="Game status">
-      <div class="stat"><span class="stat-icon">🌊</span><div><span class="stat-label">Wave</span><span class="stat-value" id="waveValue">0 / 24</span></div></div>
+    <section class="statusbar" aria-label="게임 상태">
+      <div class="stat"><span class="stat-icon">🌊</span><div><span class="stat-label">웨이브</span><span class="stat-value" id="waveValue">0 / 24</span></div></div>
       <div class="stat"><span class="stat-icon">💛</span><div><span class="stat-label">Picnic hearts</span><span class="stat-value" id="livesValue">20</span></div></div>
       <div class="stat"><span class="stat-icon">🌕</span><div><span class="stat-label">Moon chips</span><span class="stat-value" id="coinsValue">360</span></div></div>
       <div class="stat"><span class="stat-icon">✨</span><div><span class="stat-label">Meadow score</span><span class="stat-value" id="scoreValue">0</span></div></div>
@@ -542,8 +542,8 @@
         <div class="controls">
           <button class="btn primary start-btn" id="startWaveButton" type="button">Start wave 1</button>
           <button class="btn secondary icon-btn" id="speedButton" type="button" aria-label="Change game speed">1×</button>
-          <button class="btn secondary icon-btn" id="pauseButton" type="button" aria-label="Pause game">⏸</button>
-          <button class="btn secondary icon-btn" id="soundButton" type="button" aria-label="Mute sound">🔊</button>
+          <button class="btn secondary icon-btn" id="pauseButton" type="button" aria-label="게임 일시정지">⏸</button>
+          <button class="btn secondary icon-btn" id="soundButton" type="button" aria-label="소리 끄기">🔊</button>
         </div>
         <p class="tipline" id="gameInstructions">Build, upgrade, and sell during picnic breaks. Shortcuts: 1–5 select towers · Arrow keys move the board cursor · Enter places · Space starts a wave · P pauses · Esc cancels.</p>
       </section>
@@ -1546,16 +1546,16 @@
       dom.coins.textContent = coins.toLocaleString();
       dom.score.textContent = score.toLocaleString();
       dom.seed.textContent = `Meadow ${String(seed % 10000).padStart(4, '0')}`;
-      dom.phase.textContent = phase === 'build' ? (wave ? 'Picnic break' : 'Planning time') : phase === 'wave' ? (paused ? 'Paused' : 'Munchlings incoming') : phase === 'won' ? 'Meadow saved' : 'Picnic lost';
+      dom.phase.textContent = phase === 'build' ? (wave ? 'Picnic break' : 'Planning time') : phase === 'wave' ? (paused ? '일시정지됨' : 'Munchlings incoming') : phase === 'won' ? 'Meadow saved' : 'Picnic lost';
       dom.start.disabled = phase !== 'build' || dom.welcome.classList.contains('show');
       dom.start.textContent = phase === 'wave' ? `Wave ${wave} in progress` : wave >= TOTAL_WAVES ? 'All waves cleared' : `Start wave ${wave + 1}`;
       dom.pause.disabled = phase !== 'wave';
       dom.pause.textContent = paused ? '▶' : '⏸';
-      dom.pause.setAttribute('aria-label', paused ? 'Resume game' : 'Pause game');
+      dom.pause.setAttribute('aria-label', paused ? '게임 재개' : '게임 일시정지');
       dom.speed.textContent = `${speeds[speedIndex]}×`;
       dom.speed.setAttribute('aria-label', `Game speed ${speeds[speedIndex]}×; activate to change`);
       dom.sound.textContent = soundOn ? '🔊' : '🔇';
-      dom.sound.setAttribute('aria-label', soundOn ? 'Mute sound' : 'Turn sound on');
+      dom.sound.setAttribute('aria-label', soundOn ? '소리 끄기' : '소리 켜기');
       renderTowerGrid();
       renderInspector();
       renderForecast();

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Spin Cycle Skies</title>
+  <title>스핀 사이클 스카이즈</title>
   <style>
     :root {
       color-scheme: light;
@@ -721,16 +721,16 @@
     <header class="topbar">
       <section class="brand" aria-label="Game title">
         <div class="eyebrow">A tiny dream laundromat defense</div>
-        <h1>Spin Cycle Skies</h1>
+        <h1>스핀 사이클 스카이즈</h1>
         <p class="subtitle">Keep the night sky soft and clean. Place whimsical laundry towers beside the stitched track, survive twenty-four wash cycles, and unleash the emergency Spin Cycle when the stains pile up.</p>
       </section>
 
       <section class="stats-strip" aria-label="Game stats">
         <div class="stat"><span class="label">Buttons</span><span class="value" id="coinsValue">180</span></div>
         <div class="stat"><span class="label">Moon</span><span class="value" id="livesValue">20</span></div>
-        <div class="stat"><span class="label">Wave</span><span class="value" id="waveValue">1/24</span></div>
-        <div class="stat"><span class="label">Score</span><span class="value" id="scoreValue">0</span></div>
-        <div class="stat"><span class="label">Seed</span><span class="value" id="seedValue">0000</span></div>
+        <div class="stat"><span class="label">웨이브</span><span class="value" id="waveValue">1/24</span></div>
+        <div class="stat"><span class="label">점수</span><span class="value" id="scoreValue">0</span></div>
+        <div class="stat"><span class="label">시드</span><span class="value" id="seedValue">0000</span></div>
       </section>
     </header>
 
@@ -743,12 +743,12 @@
         <div class="status-row">
           <div class="status-pill" id="phaseText">Planning: pick a tower, then tap the field.</div>
           <button class="btn primary" id="startWaveBtn" type="button">Start Wave 1</button>
-          <button class="btn" id="pauseBtn" type="button">Pause</button>
+          <button class="btn" id="pauseBtn" type="button">일시정지</button>
           <button class="btn" id="speedBtn" type="button">1x</button>
         </div>
       </section>
 
-      <aside class="control-panel" aria-label="Controls">
+      <aside class="control-panel" aria-label="조작">
         <section class="panel-section wide">
           <div class="panel-head">
             <span class="panel-title">Tower Wardrobe</span>
@@ -896,10 +896,10 @@
     const ENEMY_TYPES = {
       ink: { key: "ink", name: "Ink Drop", hp: 46, speed: 62, armor: 0, reward: 8, damage: 1, radius: 15, color: "#6250c8", trait: "Balanced" },
       static: { key: "static", name: "Static Spark", hp: 30, speed: 102, armor: 0, reward: 7, damage: 1, radius: 12, color: "#ffd15c", trait: "Very fast" },
-      wrinkle: { key: "wrinkle", name: "Wrinkle Roll", hp: 118, speed: 38, armor: 5, reward: 13, damage: 2, radius: 18, color: "#9c8179", trait: "Armored" },
+      wrinkle: { key: "wrinkle", name: "Wrinkle Roll", hp: 118, speed: 38, armor: 5, reward: 13, damage: 2, radius: 18, color: "#9c8179", trait: "장갑" },
       grease: { key: "grease", name: "Grease Star", hp: 94, speed: 54, armor: 2, reward: 12, damage: 1, radius: 17, color: "#55b879", trait: "Regenerates", regen: 3.2 },
       alarm: { key: "alarm", name: "Alarm Clock", hp: 88, speed: 74, armor: 1, reward: 14, damage: 2, radius: 16, color: "#ef6d64", trait: "Tough fast" },
-      boss: { key: "boss", name: "Midnight Hamper", hp: 520, speed: 34, armor: 7, reward: 85, damage: 5, radius: 27, color: "#3f365e", trait: "Boss" }
+      boss: { key: "boss", name: "Midnight Hamper", hp: 520, speed: 34, armor: 7, reward: 85, damage: 5, radius: 27, color: "#3f365e", trait: "보스" }
     };
 
     const WAVES = [
@@ -1734,7 +1734,7 @@
 
       startWaveBtn.disabled = state.phase !== "planning" || state.nextWave >= WAVES.length;
       startWaveBtn.textContent = state.nextWave >= WAVES.length ? "Complete" : "Start Wave " + (state.nextWave + 1);
-      pauseBtn.textContent = state.paused ? "Resume" : "Pause";
+      pauseBtn.textContent = state.paused ? "재개" : "일시정지";
       pauseBtn.disabled = state.phase !== "running";
       speedBtn.textContent = state.speed + "x";
 
@@ -2425,7 +2425,7 @@
         ctx.fillStyle = "#fffdf6";
         ctx.font = "950 56px ui-rounded, system-ui";
         ctx.textAlign = "center";
-        ctx.fillText("Paused", BOARD.w / 2, BOARD.h / 2);
+        ctx.fillText("일시정지됨", BOARD.w / 2, BOARD.h / 2);
         ctx.restore();
       }
     }

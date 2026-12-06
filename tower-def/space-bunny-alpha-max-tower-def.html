@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -731,7 +731,7 @@
         <div class="brand-seal" aria-hidden="true">OQ<br>24</div>
         <div>
           <p class="eyebrow">Pockethold emergency survey folio / 24</p>
-          <h1>The Margin Holds</h1>
+          <h1>여백은 지켜진다</h1>
           <p class="brand-subtitle">A cadastral defense for one unmeasured quarter</p>
         </div>
       </div>
@@ -751,7 +751,7 @@
       </div>
       <div class="header-actions" aria-label="Game actions">
         <button class="tool-button" id="loreButton" type="button" aria-label="Open archive and backstory" aria-haspopup="dialog"><span aria-hidden="true">§</span> <span class="button-text">Archive</span></button>
-        <button class="tool-button" id="soundButton" type="button" aria-pressed="true" aria-label="Mute sound"><span aria-hidden="true">♪</span> <span class="button-text">Sound</span></button>
+        <button class="tool-button" id="soundButton" type="button" aria-pressed="true" aria-label="소리 끄기"><span aria-hidden="true">♪</span> <span class="button-text">소리</span></button>
         <button class="tool-button" id="newButton" type="button" aria-label="Start a new survey"><span aria-hidden="true">↻</span> <span class="button-text">New survey</span></button>
       </div>
     </header>
@@ -932,7 +932,7 @@
         upgrades: [
           { name: 'Deep Impression', cost: 65, description: '+1s mark duration and faster pressure buildup.' },
           { name: 'Correction', cost: 90, description: 'Marked enemies cannot use healing, charge, split, or pulse abilities.' },
-          { name: 'Marginalia', cost: 125, description: 'A marked target transfers its remaining mark on death.' },
+          { name: '마지널리아', cost: 125, description: 'A marked target transfers its remaining mark on death.' },
           { name: 'Errata', cost: 170, description: 'With 3+ unique marks, every instrument works 8% faster.' }
         ],
         levels: [
@@ -1454,7 +1454,7 @@
       if (tower.type === 'plumb') return [['Damage', s.damage], ['Slow', `${Math.round(s.slow * 100)}%`], ['Range', s.range]];
       if (tower.type === 'punch') return [['Impact', s.damage], ['Ramp', `${s.ramp}/s`], ['Mark', `${s.duration}s`]];
       if (tower.type === 'press') return [['Impact', s.damage], ['Rot', `${s.dot}/s`], ['Duration', `${s.dotDuration}s`]];
-      return [['Sighting', s.damage], ['Bearing', `${Math.round(s.stackCap * 100)}%`], ['Range', s.range]];
+      return [['Sighting', s.damage], ['방위', `${Math.round(s.stackCap * 100)}%`], ['Range', s.range]];
     }
     function renderInspector() {
       const panel = inspectorContent;
@@ -2239,7 +2239,7 @@
       soundEnabled = !soundEnabled;
       if (soundEnabled) ensureAudio();
       event.currentTarget.setAttribute('aria-pressed', soundEnabled ? 'true' : 'false');
-      event.currentTarget.setAttribute('aria-label', soundEnabled ? 'Mute sound' : 'Enable sound');
+      event.currentTarget.setAttribute('aria-label', soundEnabled ? '소리 끄기' : '소리 켜기');
       if (soundEnabled) tone(330, .09, 'sine', .08, 30);
     });
     [briefDialog, loreDialog, restartDialog].forEach(dialog => {

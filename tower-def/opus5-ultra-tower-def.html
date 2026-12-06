@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -495,7 +495,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
         </linearGradient></defs>
       </svg>
       <div>
-        <h1>Lampblack</h1>
+        <h1>램프블랙</h1>
         <p>Deep Shift · Colliery No.7</p>
       </div>
     </div>
@@ -504,14 +504,14 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
       <div class="stat scrap"><b>Scrap</b><s id="sScrap">0</s></div>
       <div class="stat core"><b>Pilot Flame</b><s id="sCore">100<small>%</small></s><div class="bar core"><i id="bCore" style="width:100%"></i></div></div>
       <div class="stat lumen"><b>Lumen</b><s id="sLumen">100<small>%</small></s><div class="bar lumen"><i id="bLumen" style="width:100%"></i></div></div>
-      <div class="stat wave"><b>Shift</b><s id="sWave">0<small>/25</small></s></div>
+      <div class="stat wave"><b>교대</b><s id="sWave">0<small>/25</small></s></div>
       <div class="stat"><b>Unlit</b><s id="sAlive">0</s></div>
     </div>
 
     <div class="tools">
-      <button class="btn icon" id="btnPause" title="Pause (P)" aria-pressed="false">❚❚</button>
+      <button class="btn icon" id="btnPause" title="일시정지 (P)" aria-pressed="false">❚❚</button>
       <button class="btn" id="btnSpeed" title="Game speed (+ / -)">1×</button>
-      <button class="btn icon" id="btnSound" title="Sound (M)" aria-pressed="true">♪</button>
+      <button class="btn icon" id="btnSound" title="소리 (M)" aria-pressed="true">♪</button>
       <button class="btn icon" id="btnHelp" title="Briefing (H)">?</button>
       <button class="btn icon danger" id="btnRestart" title="New shaft (R)">⟲</button>
     </div>
@@ -528,7 +528,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
     <div class="veil" id="veilTitle">
       <div class="card">
         <div class="kicker">Coal Board / Deep Survey — Shaft Seven</div>
-        <h2>Lampblack</h2>
+        <h2>램프블랙</h2>
         <p>The pumps failed at the sixth level and something came up the old rail line. It has no
         shape you can hold in your head. It only has <em>appetite for light</em>.</p>
         <p>You are the last lamplighter. The <b>Pilot Flame</b> at the shaft head must still be
@@ -951,7 +951,7 @@ const SPR = {
 /* ================================================================= DATA */
 /* Damage families. Everything an enemy resists or fears is one of these. */
 const DMG = {
-  fire:  { name: 'Fire',  col: '#ff7b31' },
+  fire:  { name: '발사',  col: '#ff7b31' },
   phys:  { name: 'Impact', col: '#c8bdae' },
   arc:   { name: 'Arc',   col: '#63dfff' },
   sonic: { name: 'Sonic', col: '#b98cff' },
@@ -1138,7 +1138,7 @@ const MODS = {
   blackout: { name: 'Blackout',      col: '#8a5adf', desc: 'Pumps down, ambient light gone. Every lumen field shrinks 18%.', ambient: 0, lumen: 0.82 },
   firedamp: { name: 'Firedamp',      col: '#ff7b31', desc: 'Gas in the air: fire damage +45%, but the Unlit move 18% faster.', fire: 1.45, speed: 1.18 },
   damp:     { name: 'Damp Air',      col: '#63dfff', desc: 'Seep water everywhere: burn effects halved, the Unlit slowed 12%.', burn: 0.5, speed: 0.88 },
-  static:   { name: 'Static Storm',  col: '#63dfff', desc: 'Charged air: arc damage +40%, the Unlit move 15% faster.', arc: 1.4, speed: 1.15 },
+  static:   { name: '노이즈 폭풍',  col: '#63dfff', desc: 'Charged air: arc damage +40%, the Unlit move 15% faster.', arc: 1.4, speed: 1.15 },
   veil:     { name: 'The Veil',      col: '#8a5adf', desc: 'Something is eating the light. Every lumen field shrinks 32%.', lumen: 0.68 },
   rush:     { name: 'Collapse Rush', col: '#c9331b', desc: 'The roof is going. The Unlit move 28% faster and drop 25% more scrap.', speed: 1.28, bounty: 1.25 },
   boss:     { name: 'Deep Horror',   col: '#c9331b', desc: 'Something big is coming up the line. Everything else is an escort.' },
@@ -1149,7 +1149,7 @@ const MODS = {
 const WAVES = [
   { t: 'First Bell',        m: 'none',     g: [['crawler', 8, 0.95, 0]] },
   { t: 'Cinders',           m: 'none',     g: [['crawler', 10, 0.8, 0], ['skitter', 6, 0.36, 8]] },
-  { t: 'The Flood',         m: 'swarm',    g: [['skitter', 18, 0.3, 0], ['crawler', 6, 1.0, 3]] },
+  { t: '홍수',         m: 'swarm',    g: [['skitter', 18, 0.3, 0], ['crawler', 6, 1.0, 3]] },
   { t: 'Heavy Ground',      m: 'none',     g: [['crawler', 10, 0.8, 0], ['hauler', 2, 3.0, 5]] },
   { t: 'Gloam',             m: 'none',     g: [['wisp', 8, 0.85, 0], ['crawler', 10, 0.7, 4]] },
   { t: 'Pumps Down',        m: 'blackout', g: [['crawler', 12, 0.7, 0], ['skitter', 12, 0.32, 6]] },
@@ -1159,7 +1159,7 @@ const WAVES = [
   { t: 'The Widow',         m: 'boss',     g: [['widow', 1, 1, 0], ['skitter', 14, 0.6, 4], ['crawler', 8, 1.1, 14]] },
   { t: 'Firedamp',          m: 'firedamp', g: [['ironback', 3, 4.0, 0], ['revenant', 5, 1.8, 3], ['crawler', 12, 0.6, 9]] },
   { t: 'Tallow & Rot',      m: 'none',     g: [['candle', 4, 3.2, 0], ['brood', 6, 1.8, 3], ['hauler', 4, 2.8, 9]] },
-  { t: 'Static Storm',      m: 'static',   g: [['borer', 8, 1.4, 0], ['skitter', 20, 0.26, 4], ['leech', 4, 2.4, 12]] },
+  { t: '노이즈 폭풍',      m: 'static',   g: [['borer', 8, 1.4, 0], ['skitter', 20, 0.26, 4], ['leech', 4, 2.4, 12]] },
   { t: 'The Overman',       m: 'boss',     g: [['warden', 1, 1, 0], ['leech', 6, 1.8, 3], ['nightcap', 2, 5, 8], ['skitter', 14, 0.4, 12]] },
   { t: 'The Veil Falls',    m: 'veil',     g: [['wisp', 12, 0.8, 0], ['leech', 6, 1.6, 5], ['revenant', 5, 1.9, 11]] },
   { t: 'Plate Column',      m: 'none',     g: [['ironback', 5, 3.2, 0], ['hauler', 6, 1.9, 4], ['brood', 6, 1.7, 12]] },
@@ -3736,7 +3736,7 @@ function togglePause() {
   G.paused = !G.paused;
   el('btnPause').setAttribute('aria-pressed', G.paused ? 'true' : 'false');
   el('btnPause').textContent = G.paused ? '▶' : '❚❚';
-  log(G.paused ? 'Paused.' : 'Resumed.');
+  log(G.paused ? '일시정지됨.' : 'Resumed.');
 }
 function setSpeed(s) {
   G.speed = s;

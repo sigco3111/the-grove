@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>The Evening Peal</title>
+<title>저녁 종소리</title>
 <style>
 :root{
   --bg:#0a0c18;
@@ -326,24 +326,24 @@ dialog.codex::backdrop{background:rgba(3,4,10,.72);backdrop-filter:blur(3px)}
         <path d="M24 5v-2.2" stroke="#f2c86f" stroke-width="2" stroke-linecap="round"/>
       </svg>
       <div class="brand-text">
-        <h1>The Evening Peal</h1>
+        <h1>저녁 종소리</h1>
         <span class="sub" id="valleyLine">A tower defense in twenty nights</span>
       </div>
     </div>
     <div class="chips" aria-live="polite">
       <div class="chip" title="Brass buys bells and tuning"><span class="k">Brass</span><b id="brassVal">0</b></div>
       <div class="chip" title="Bells are your lives. Each Stilled enemy that reaches the belfry silences one. The Gatebreaker silences two, and the Unstruck Bell ends the vigil."><span class="k">Bells</span><b id="bellsVal">0</b></div>
-      <div class="chip" title="Nights rung so far"><span class="k">Night</span><b id="nightVal">0/20</b></div>
+      <div class="chip" title="Nights rung so far"><span class="k">밤</span><b id="nightVal">0/20</b></div>
     </div>
     <div class="tools">
-      <div class="seg" role="group" aria-label="Game speed">
+      <div class="seg" role="group" aria-label="게임 속도">
         <button type="button" data-speed="1" aria-pressed="true" title="Normal speed (F cycles)">1×</button>
         <button type="button" data-speed="2" aria-pressed="false" title="Double speed">2×</button>
         <button type="button" data-speed="3" aria-pressed="false" title="Triple speed">3×</button>
       </div>
-      <button type="button" class="btn icon-btn" id="pauseBtn" title="Pause (Space)" aria-label="Pause">❚❚</button>
-      <button type="button" class="btn icon-btn" id="muteBtn" title="Sound on/off (M)" aria-label="Toggle sound" aria-pressed="false">♪</button>
-      <button type="button" class="btn" id="codexBtn" title="Codex (C)">Codex</button>
+      <button type="button" class="btn icon-btn" id="pauseBtn" title="일시정지 (스페이스)" aria-label="일시정지">❚❚</button>
+      <button type="button" class="btn icon-btn" id="muteBtn" title="Sound on/off (M)" aria-label="소리 전환" aria-pressed="false">♪</button>
+      <button type="button" class="btn" id="codexBtn" title="Codex (C)">코덱스</button>
       <button type="button" class="btn" id="newBtn" title="Start a new valley">New valley</button>
     </div>
   </header>
@@ -362,7 +362,7 @@ dialog.codex::backdrop{background:rgba(3,4,10,.72);backdrop-filter:blur(3px)}
             <circle cx="24" cy="39.6" r="3.2" fill="#f2c86f"/>
           </svg>
           <div class="valley" id="titleValley">The Vale of Tollmere</div>
-          <h2 id="titleH">The Evening Peal</h2>
+          <h2 id="titleH">저녁 종소리</h2>
           <div class="preface">
             <p>For three hundred years the Vale has rung its bells at dusk. The Evening Peal holds the Stillness asleep beneath the Blackmere, where silence pools in the lakebed like ink.</p>
             <p>Then the Great Bell cracked. Guildmother Hesper went down to recast it and did not come back, and the Stillness came up through the crack. <em>Twenty nights remain</em> before the dark moon, when the Stillness will be strong enough to wrap the whole Vale in felt.</p>
@@ -371,7 +371,7 @@ dialog.codex::backdrop{background:rgba(3,4,10,.72);backdrop-filter:blur(3px)}
           <div class="row">
             <button type="button" class="btn primary" id="startBtn">Begin the vigil</button>
             <button type="button" class="btn" id="rerollBtn">Reroll the valley</button>
-            <button type="button" class="btn" id="titleCodex">Codex</button>
+            <button type="button" class="btn" id="titleCodex">코덱스</button>
           </div>
           <p class="fine">Keys: 1–5 choose a bell · Space pause · N ring the night · F speed · M sound · C codex · Esc cancel</p>
         </div>
@@ -387,7 +387,7 @@ dialog.codex::backdrop{background:rgba(3,4,10,.72);backdrop-filter:blur(3px)}
           <h2 id="overH">The valley fell silent</h2>
           <p class="epitaph" id="overText"></p>
           <div class="stats" id="overStats"></div>
-          <div class="row"><button type="button" class="btn primary" data-again>Ring again</button><button type="button" class="btn" data-newvale>New valley</button></div>
+          <div class="row"><button type="button" class="btn primary" data-again>다시 울리기</button><button type="button" class="btn" data-newvale>New valley</button></div>
         </div>
       </div>
 
@@ -398,11 +398,11 @@ dialog.codex::backdrop{background:rgba(3,4,10,.72);backdrop-filter:blur(3px)}
             <rect x="8" y="31" width="32" height="3.6" rx="1.8" fill="#b98330"/>
             <circle cx="24" cy="39.6" r="3.2" fill="#fff3c9"/>
           </svg>
-          <h2 id="winH">The Evening Peal</h2>
+          <h2 id="winH">저녁 종소리</h2>
           <div class="rank" id="rank">A</div>
           <p class="epitaph" id="winText"></p>
           <div class="stats" id="winStats"></div>
-          <div class="row"><button type="button" class="btn primary" data-again>Ring again</button><button type="button" class="btn" data-newvale>New valley</button></div>
+          <div class="row"><button type="button" class="btn primary" data-again>다시 울리기</button><button type="button" class="btn" data-newvale>New valley</button></div>
         </div>
       </div>
     </div>
@@ -410,10 +410,10 @@ dialog.codex::backdrop{background:rgba(3,4,10,.72);backdrop-filter:blur(3px)}
     <nav class="tabs" id="tabs" role="tablist" aria-label="Panels">
       <button type="button" role="tab" data-tab="foundry" aria-selected="true">Foundry</button>
       <button type="button" role="tab" data-tab="tune" aria-selected="false">Tune</button>
-      <button type="button" role="tab" data-tab="night" aria-selected="false">Night</button>
+      <button type="button" role="tab" data-tab="night" aria-selected="false">밤</button>
     </nav>
 
-    <aside class="side" aria-label="Controls">
+    <aside class="side" aria-label="조작">
       <section class="panel" data-panel="foundry">
         <div class="panel-head"><h2>Bellfoundry <small>place bells on plinths</small></h2></div>
         <div class="shop" id="shop"></div>
@@ -434,7 +434,7 @@ dialog.codex::backdrop{background:rgba(3,4,10,.72);backdrop-filter:blur(3px)}
     <div class="codex-inner">
       <div class="codex-head">
         <h2 id="codexH">Codex of the Vale</h2>
-        <button type="button" class="btn" id="codexClose">Close</button>
+        <button type="button" class="btn" id="codexClose">닫기</button>
       </div>
       <div class="lorebox" id="codexLore"></div>
       <h3>The bells</h3>
@@ -2454,9 +2454,9 @@ function renderHud() {
   el.night.textContent = `${S.nightNo}/${NIGHT_COUNT}`;
   el.pause.setAttribute('aria-pressed', S.paused ? 'true' : 'false');
   el.pause.textContent = S.paused ? '▶' : '❚❚';
-  el.pause.title = S.paused ? 'Resume (Space)' : 'Pause (Space)';
+  el.pause.title = S.paused ? 'Resume (Space)' : '일시정지 (스페이스)';
   el.mute.setAttribute('aria-pressed', S.muted ? 'true' : 'false');
-  el.mute.textContent = S.muted ? 'Muted' : 'Sound';
+  el.mute.textContent = S.muted ? '음소거됨' : '소리';
   for (const b of document.querySelectorAll('[data-speed]')) {
     b.setAttribute('aria-pressed', String(Number(b.dataset.speed) === S.speed));
   }
@@ -2757,7 +2757,7 @@ function toggleMute() {
   S.muted = !S.muted;
   if (!S.muted) audioOn();
   renderHud();
-  toast(S.muted ? 'Sound off' : 'Sound on');
+  toast(S.muted ? '소리 꺼짐' : '소리 켜짐');
 }
 
 function armBell(k) {

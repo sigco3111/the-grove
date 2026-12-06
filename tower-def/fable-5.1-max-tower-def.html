@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#24180f">
-<title>Marginalia — A Defence of the Paper Coast</title>
+<title>여백 주석 — 종이 해안의 방어</title>
 <!--
   MARGINALIA — A Defence of the Paper Coast
   A single-file tower defence. No dependencies. Open it in a browser.
@@ -258,31 +258,31 @@ h1{margin:0;font-weight:400;font-size:24px;letter-spacing:.24em;text-transform:u
 <body>
 <div id="app">
   <header id="top">
-    <a class="back" href="index.html" aria-label="Back to the arcade" title="Back to the arcade">‹</a>
+    <a class="back" href="index.html" aria-label="아케이드로 돌아가기" title="아케이드로 돌아가기">‹</a>
     <div class="title-block">
-      <h1>Marginalia</h1>
-      <div class="sub">A Defence of the Paper Coast · being Sheet XIV of a survey never finished</div>
+      <h1>마지널리아</h1>
+      <div class="sub">종이 해안의 방어 · 끝내 완성되지 못한 측량의 제14장</div>
     </div>
     <div class="hud">
-      <div class="hud-item" title="Vellamere's twelve harbour lamps. Each blight that reaches the harbour puts one out.">
-        <span class="lbl">Lamps of Vellamere</span>
+      <div class="hud-item" title="벨라메르의 열두 항구 등불. 항구에 닿는 마름병마다 등불 하나가 꺼진다.">
+        <span class="lbl">벨라메르의 등불</span>
         <div id="lamps" class="lamps"></div>
       </div>
-      <div class="hud-item" title="Iron-gall ink. Ysolde's own recipe. Recovered from destroyed blights.">
-        <span class="lbl">Ink</span>
+      <div class="hud-item" title="쇠 몰식자 잉크. 이졸데의 직접 제조법. 파괴된 마름병에서 회수.">
+        <span class="lbl">잉크</span>
         <span class="val"><span class="drop"></span><span id="ink">0</span></span>
       </div>
-      <div class="hud-item" title="The blight ahead">
+      <div class="hud-item" title="앞에 있는 마름병">
         <span class="lbl">Blight</span>
         <span class="val" id="waveNo">—</span>
       </div>
     </div>
     <div class="hud-btns">
-      <button id="btnPause" class="ib" title="Pause / resume (P)">❚❚</button>
-      <button id="btnSpeed" class="ib" title="Hasten the blight (H)">1×</button>
-      <button id="btnMute" class="ib" title="Sound (M)">♪</button>
-      <button id="btnCodex" class="ib" title="The conservator's notes (C)">✎</button>
-      <button id="btnNew" class="ib" title="Draw a new chart (N)">⟲</button>
+      <button id="btnPause" class="ib" title="일시정지 / 재개 (P)">❚❚</button>
+      <button id="btnSpeed" class="ib" title="마름병 재촉 (H)">1×</button>
+      <button id="btnMute" class="ib" title="소리 (M)">♪</button>
+      <button id="btnCodex" class="ib" title="보존가의 메모 (C)">✎</button>
+      <button id="btnNew" class="ib" title="새 도면 그리기 (N)">⟲</button>
     </div>
   </header>
 
@@ -291,12 +291,12 @@ h1{margin:0;font-weight:400;font-size:24px;letter-spacing:.24em;text-transform:u
       <canvas id="cv"></canvas>
       <div id="banner"><div class="yr"></div><div class="tt"></div></div>
       <div id="tip"></div>
-      <div id="pauseVeil" hidden><div>the quill is lifted</div></div>
+      <div id="pauseVeil" hidden><div>깃펜이 들렸다</div></div>
     </section>
 
     <aside id="legend">
       <section class="panel" id="pTowers">
-        <h3><span>Marginalia</span></h3>
+        <h3><span>마지널리아</span></h3>
         <div id="cards"></div>
         <div class="kbd"><b>1</b>–<b>5</b> choose · click the land to draw · <b>shift</b>-click to keep drawing · <b>esc</b> cancel</div>
       </section>
@@ -306,7 +306,7 @@ h1{margin:0;font-weight:400;font-size:24px;letter-spacing:.24em;text-transform:u
         <div class="sel-head">
           <canvas id="selIcon" width="112" height="112"></canvas>
           <div><div id="selName" class="sel-name"></div><div id="selLevel" class="sel-level"></div></div>
-          <button id="btnClose" class="x" title="Deselect (Esc)">×</button>
+          <button id="btnClose" class="x" title="선택 해제 (Esc)">×</button>
         </div>
         <p id="selFlavor" class="flavor"></p>
         <dl id="selStats" class="stats"></dl>
@@ -318,11 +318,11 @@ h1{margin:0;font-weight:400;font-size:24px;letter-spacing:.24em;text-transform:u
       </section>
 
       <section class="panel" id="pWave">
-        <h3><span id="waveHead">The Blight ahead</span></h3>
+        <h3><span id="waveHead">앞에 있는 마름병</span></h3>
         <div class="wave-title"><span id="waveYear" class="yr"></span><span id="waveName" class="nm"></span></div>
         <p id="waveNote" class="note"></p>
         <div id="wavePreview" class="preview"></div>
-        <button id="btnStart" class="btn primary wide">Begin the Blight <small>space</small></button>
+        <button id="btnStart" class="btn primary wide">마름병 시작 <small>space</small></button>
         <div id="waveStatus" class="status"></div>
       </section>
     </aside>
@@ -332,36 +332,36 @@ h1{margin:0;font-weight:400;font-size:24px;letter-spacing:.24em;text-transform:u
 <div id="intro" class="overlay">
   <div class="sheet">
     <div class="orn">✦ ✦ ✦</div>
-    <h2 class="big">Marginalia</h2>
-    <div class="tagline">A Defence of the Paper Coast, being Sheet XIV of a survey never finished</div>
-    <p>In 1687 a draughtswoman named <b>Ysolde Marrow</b> surveyed the harbour town of <b>Vellamere</b> and drew it onto this sheet. Three years later the sea took the town in a single night. The chart is all that remains of Vellamere &mdash; and the town is still in it. Lamps move in the drawn windows. Smoke leaves the drawn chimneys. A town drawn carefully enough remembers itself.</p>
-    <p>But paper is mortal. Everything that ruins a sheet is coming up the <b>Ink Road</b> from the torn edge: damp, foxing, silverfish, ink-blots, worms, erasers, knives &mdash; and at last a clean <em>fair copy</em> with no town on it at all. Each blight that reaches the harbour puts out one of Vellamere's <b>twelve lamps</b>.</p>
-    <div class="journal">She filled the margins with the only defenders a chart has: its decorations &mdash; and drew them carefully enough that they remember themselves too.<span class="sig">Y. Marrow del., 1687</span></div>
+    <h2 class="big">마지널리아</h2>
+    <div class="tagline">종이 해안의 방어, 끝내 완성되지 못한 측량의 제14장</div>
+    <p>1687년 제도사 <b>이졸데 마로</b> 가 항구 도시 <b>Vellamere</b> 을(를) 측량해 이 장에 그려 넣었다. 삼 년 뒤 바다가 하룻밤에 그 도시를 삼켰다. 벨라메르에 남은 것은 이 해도뿐이고, 도시는 아직 그 안에 있다. 그려진 창에서 등불이 움직이고, 그려진 굴뚝에서 연기가 오른다. 충분히 정성껏 그려진 도시는</p>
+    <p>그러나 종이는 죽는다. 한 장을 망치는 모든 것이 찢어진 가장자리에서 <b>잉크 길</b> 을 따라 올라온다. 습기, 곰팡이 얼룩, 좀벌레, 잉크 얼룩, 벌레, 지우개, 칼, 그리고 마침내 도시가 전혀 없는 깨끗한 <em>정본</em> . 항구에 닿는 마름병마다 벨라메르의 <b>열두 등불</b>.</p>
+    <div class="journal">그녀는 여백을 해도가 가진 유일한 수호자, 곧 장식들로 채웠다. 그리고 그것들이 스스로를 기억할 만큼 정성껏 그렸다.<span class="sig">Y. 마로 그림, 1687</span></div>
     <ul class="how">
-      <li><span>❧</span><span>Choose a marginal from the legend and draw it on the land beside the Ink Road. Only the Sea Serpent may be drawn in the water.</span></li>
-      <li><span>❧</span><span>Destroyed blights return their pigment as <b>ink</b>. Between blights, spend it on new marginalia or on deepening the ones you have &mdash; four times each.</span></li>
-      <li><span>❧</span><span>Twenty blights, from 1690 to 2026. Some hide, some burrow, some dodge, some shield each other, and some are too heavy to be blown back. Read the conservator's notes (✎).</span></li>
+      <li><span>❧</span><span>범례에서 여백 장식을 하나 골라 잉크 길 옆의 땅에 그리세요. 바다뱀만 물에 그릴 수 있습니다.</span></li>
+      <li><span>❧</span><span>파괴된 마름병은 안료를 돌려줍니다: <b>ink</b>. 마름병 사이에는 새 여백 장식에 쓰거나 가진 것을 강화하는 데 쓰세요. 각각 네 번까지 가능합니다.</span></li>
+      <li><span>❧</span><span>1690년부터 2026년까지 스무 마리의 마름병. 숨는 것, 파고드는 것, 피하는 것, 서로를 보호하는 것, 바람에 밀려나기엔 너무 무거운 것도 있습니다. 보존가의 메모(✎)를 읽어 보세요.</span></li>
     </ul>
     <div class="actions">
-      <button id="btnUnroll" class="btn primary">Unroll the chart</button>
-      <button id="btnReroll" class="btn">Draw another chart</button>
-      <button id="btnBackToSheet" class="btn" hidden>Return to the sheet</button>
+      <button id="btnUnroll" class="btn primary">해도 펼치기</button>
+      <button id="btnReroll" class="btn">다른 해도 그리기</button>
+      <button id="btnBackToSheet" class="btn" hidden>도면으로 돌아가기</button>
     </div>
-    <div class="seedline">Impression № <input id="seedNo" inputmode="numeric" aria-label="Chart number" title="Type a number and unroll to redraw that exact chart"> — every chart is drawn anew, and any number can be drawn again.</div>
+    <div class="seedline">인쇄 № <input id="seedNo" inputmode="numeric" aria-label="해도 번호" title="숫자를 입력하고 펼치면 그 해도가 그대로 다시 그려집니다"> — 모든 해도는 새로 그려지며, 어떤 번호든 다시 그릴 수 있습니다.</div>
   </div>
 </div>
 
 <div id="codex" class="overlay" hidden>
   <div class="sheet codex">
-    <div class="closebar"><button id="btnCodexClose" class="x" title="Close (Esc)">×</button></div>
+    <div class="closebar"><button id="btnCodexClose" class="x" title="닫기 (Esc)">×</button></div>
     <div class="orn">✦ ✦ ✦</div>
-    <h2 class="big" style="font-size:28px">Conservator's Notes</h2>
-    <div class="tagline">Sheet XIV: an account of the marginal decoration, in a second hand, and of the damage</div>
-    <h4>The Marginalia</h4>
+    <h2 class="big" style="font-size:28px">보존가의 메모</h2>
+    <div class="tagline">제14장: 두 번째 손이 남긴 여백 장식의 기록, 그리고 손상에 대하여</div>
+    <h4>여백 장식</h4>
     <div id="cxTowers" class="cx-grid"></div>
-    <h4>The Blights</h4>
+    <h4>마름병</h4>
     <div id="cxEnemies" class="cx-grid"></div>
-    <h4>The Twenty Blights</h4>
+    <h4>스무 마리의 마름병</h4>
     <div id="cxWaves" class="cx-grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))"></div>
     <p class="small" style="margin-top:18px;text-align:center;font-style:italic">Damage against a shielded blight is reduced by a third. Armour reduces needles only: bites, wind and light pass through it. Burrowed things cannot be touched at all. The wind shoves each blight back only once every few seconds, and the heavy blights lean into it.</p>
   </div>
@@ -374,15 +374,15 @@ h1{margin:0;font-weight:400;font-size:24px;letter-spacing:.24em;text-transform:u
     <div class="tagline" id="endTag"></div>
     <p id="endText"></p>
     <div class="stat-row">
-      <div><div class="n" id="stWaves">0</div><div class="l">blights withstood</div></div>
-      <div><div class="n" id="stKills">0</div><div class="l">blights destroyed</div></div>
-      <div><div class="n" id="stInk">0</div><div class="l">ink spent</div></div>
-      <div><div class="n" id="stLamps">0</div><div class="l">lamps still lit</div></div>
+      <div><div class="n" id="stWaves">0</div><div class="l">마름병 버텨냄</div></div>
+      <div><div class="n" id="stKills">0</div><div class="l">마름병 파괴</div></div>
+      <div><div class="n" id="stInk">0</div><div class="l">사용한 잉크</div></div>
+      <div><div class="n" id="stLamps">0</div><div class="l">남은 등불</div></div>
     </div>
     <div class="actions">
-      <button id="btnContinue" class="btn primary" hidden>Keep the lamps lit</button>
-      <button id="btnAgain" class="btn">Read this chart again</button>
-      <button id="btnEndNew" class="btn">Draw a new chart</button>
+      <button id="btnContinue" class="btn primary" hidden>등불을 지켜라</button>
+      <button id="btnAgain" class="btn">이 해도를 다시 읽기</button>
+      <button id="btnEndNew" class="btn">새 해도 그리기</button>
     </div>
   </div>
 </div>
@@ -427,63 +427,63 @@ function pct(x) { return Math.round(x * 100) + '%'; }
    ============================================================ */
 const TOWERS = {
   rose: {
-    name: 'Compass Rose', key: '1', cost: 60, role: 'Needles · single target · rapid',
-    quip: 'Every chart has one. This one bites.',
+    name: '나침반 장미', key: '1', cost: 60, role: '바늘 · 단일 대상 · 연사',
+    quip: '모든 해도에 하나씩 있다. 이건 문다.',
     lore: 'She drew the rose last, and drew it angry. North is the way to the harbour; the other thirty-one points are for whatever comes up the road.',
     levels: [
-      { name: 'Eight Winds', cost: 0, dmg: 6, rate: 2.4, range: 130, pierce: 0, home: false, blurb: 'Fires its points as needles at the blight furthest along the road.' },
-      { name: 'Sixteen Winds', cost: 45, dmg: 7, rate: 3.4, range: 136, pierce: 0, home: false, blurb: 'Twice the points. Faster needles.' },
-      { name: 'Thirty-two Winds', cost: 75, dmg: 10, rate: 3.8, range: 150, pierce: 1, home: false, blurb: 'Needles pass through one blight and into the next.' },
-      { name: 'Fleur-de-lis', cost: 120, dmg: 15, rate: 4.2, range: 166, pierce: 1, home: false, blurb: 'The north point flowers. Harder, farther.' },
-      { name: 'Lodestone', cost: 180, dmg: 21, rate: 5.0, range: 176, pierce: 2, home: true, blurb: 'Needles seek. Nothing dodges a lodestone.' },
+      { name: '여덟 바람', cost: 0, dmg: 6, rate: 2.4, range: 130, pierce: 0, home: false, blurb: '길에서 가장 멀리 간 마름병에게 뾰족한 끝을 바늘로 쏜다.' },
+      { name: '열여섯 바람', cost: 45, dmg: 7, rate: 3.4, range: 136, pierce: 0, home: false, blurb: '끝이 두 배. 더 빠른 바늘.' },
+      { name: '서른두 바람', cost: 75, dmg: 10, rate: 3.8, range: 150, pierce: 1, home: false, blurb: '바늘이 한 마리를 뚫고 다음 마리로 들어간다.' },
+      { name: '백합 문양', cost: 120, dmg: 15, rate: 4.2, range: 166, pierce: 1, home: false, blurb: '북쪽 끝이 꽃핀다. 더 강하게, 더 멀리.' },
+      { name: 'Lodestone', cost: 180, dmg: 21, rate: 5.0, range: 176, pierce: 2, home: true, blurb: '바늘이 찾아간다. 자석은 누구도 피하지 못한다.' },
     ]
   },
   wind: {
-    name: 'Wind-Head', key: '2', cost: 80, role: 'Cone · slows · shoves blights back',
-    quip: 'A cherub with a grudge.',
-    lore: 'In the survey notes the wind off the Paper Coast is "unreasonable." She gave it a face so that it would have someone to be unreasonable at.',
+    name: 'Wind-Head', key: '2', cost: 80, role: '원뿔 · 감속 · 마름병을 뒤로 밀어낸다',
+    quip: '원한을 품은 아기 천사.',
+    lore: '측량 노트에서 종이 해안의 바람은 “터무니없다”고 적혀 있다. 그녀는 터무니없이 굴 상대가 있도록 그 바람에 얼굴을 주었다.',
     levels: [
-      { name: 'Wind-Head', cost: 0, cone: 60, range: 115, push: 42, slow: 0.20, slowDur: 1.2, dps: 2, frost: false, blurb: 'Blows a cone that slows blights and shoves each of them back down the road.' },
-      { name: 'Zephyr', cost: 55, cone: 66, range: 130, push: 56, slow: 0.25, slowDur: 1.4, dps: 3, frost: false, blurb: 'A longer breath, a harder shove.' },
-      { name: 'Gale', cost: 90, cone: 78, range: 142, push: 70, slow: 0.30, slowDur: 1.6, dps: 5, frost: false, blurb: 'Wider. The slow deepens.' },
-      { name: 'Tempest', cost: 135, cone: 86, range: 152, push: 84, slow: 0.35, slowDur: 1.8, dps: 9, frost: false, blurb: 'The wind scours: real damage to everything in the cone.' },
-      { name: 'Boreas', cost: 200, cone: 96, range: 162, push: 100, slow: 0.40, slowDur: 2.2, dps: 14, frost: true, blurb: 'Frost on the breath: the scour bites twice as hard into anything slowed.' },
+      { name: 'Wind-Head', cost: 0, cone: 60, range: 115, push: 42, slow: 0.20, slowDur: 1.2, dps: 2, frost: false, blurb: '마름병을 느리게 하고 각각을 길 아래로 밀어내는 원뿔 바람을 분다.' },
+      { name: 'Zephyr', cost: 55, cone: 66, range: 130, push: 56, slow: 0.25, slowDur: 1.4, dps: 3, frost: false, blurb: '더 긴 숨, 더 센 밀침.' },
+      { name: '돌풍', cost: 90, cone: 78, range: 142, push: 70, slow: 0.30, slowDur: 1.6, dps: 5, frost: false, blurb: '더 넓게. 감속이 깊어진다.' },
+      { name: 'Tempest', cost: 135, cone: 86, range: 152, push: 84, slow: 0.35, slowDur: 1.8, dps: 9, frost: false, blurb: '바람이 쓸어낸다: 원뿔 안의 모든 것에 실제 피해.' },
+      { name: 'Boreas', cost: 200, cone: 96, range: 162, push: 100, slow: 0.40, slowDur: 2.2, dps: 14, frost: true, blurb: '숨결 위의 서리: 느려진 대상에 대한 쓸어냄이 두 배로 깊이 문다.' },
     ]
   },
   serpent: {
-    name: 'Sea Serpent', key: '3', cost: 110, role: 'Bite · splash · pierces armour · may sit in the sea',
-    quip: 'Here be monsters. Here, specifically.',
-    lore: 'Sailors said the serpent was a joke for the blank water. Ysolde had seen what was in the water on the 19th of November. It was not a joke.',
+    name: '바다뱀', key: '3', cost: 110, role: '물기 · 광역 · 방어구 관통 · 바다에 놓을 수 있음',
+    quip: '여기 괴물이 있다. 바로 여기에.',
+    lore: '선원들은 뱀이 빈 바다를 위한 농담이라고 했다. 이졸데는 11월 19일 물속에 무엇이 있었는지 보았다. 농담이 아니었다.',
     levels: [
-      { name: 'Sea Serpent', cost: 0, dmg: 40, rate: 0.55, range: 120, splash: 40, heads: 1, venom: null, blurb: 'Surfaces to bite the toughest blight in reach. Armour means nothing to teeth.' },
-      { name: 'Coiled', cost: 70, dmg: 58, rate: 0.60, range: 126, splash: 48, heads: 1, venom: null, blurb: 'More coil, more bite, wider splash.' },
-      { name: 'Venom', cost: 115, dmg: 68, rate: 0.65, range: 132, splash: 52, heads: 1, venom: { dps: 11, dur: 3 }, blurb: 'Ink-venom: the bitten keep bleeding pigment.' },
-      { name: 'Hydra', cost: 170, dmg: 78, rate: 0.70, range: 142, splash: 56, heads: 2, venom: { dps: 15, dur: 3 }, blurb: 'A second head. Two bites, two blights.' },
-      { name: 'Leviathan', cost: 250, dmg: 125, rate: 0.75, range: 152, splash: 70, heads: 2, venom: { dps: 24, dur: 4 }, blurb: 'The whole of the blank water is its coil.' },
+      { name: '바다뱀', cost: 0, dmg: 40, rate: 0.55, range: 120, splash: 40, heads: 1, venom: null, blurb: '사거리 안에서 가장 단단한 마름병을 물러 수면 위로 올라온다. 이빨에는 방어구가 무의미하다.' },
+      { name: 'Coiled', cost: 70, dmg: 58, rate: 0.60, range: 126, splash: 48, heads: 1, venom: null, blurb: '더 많은 똬리, 더 센 물기, 더 넓은 광역.' },
+      { name: 'Venom', cost: 115, dmg: 68, rate: 0.65, range: 132, splash: 52, heads: 1, venom: { dps: 11, dur: 3 }, blurb: '잉크 독: 물린 대상은 안료를 계속 흘린다.' },
+      { name: 'Hydra', cost: 170, dmg: 78, rate: 0.70, range: 142, splash: 56, heads: 2, venom: { dps: 15, dur: 3 }, blurb: '두 번째 머리. 두 번 물어 두 마리.' },
+      { name: 'Leviathan', cost: 250, dmg: 125, rate: 0.75, range: 152, splash: 70, heads: 2, venom: { dps: 24, dur: 4 }, blurb: '빈 바다 전체가 그의 똬리다.' },
     ]
   },
   light: {
-    name: 'Lighthouse', key: '4', cost: 100, role: 'Sweeping beam · burns · reveals the Faded',
-    quip: 'Drawn in 1687. Never built. Lit anyway.',
+    name: 'Lighthouse', key: '4', cost: 100, role: '휩쓰는 빔 · 화상 · 빛바랜 것을 드러낸다',
+    quip: '1687년에 그려졌다. 한 번도 지어지지 않았다. 그래도 불이 켜졌다.',
     lore: 'The Admiralty declined the light on grounds of cost; Vellamere\'s boats found the mole by twelve lamps instead. She drew it anyway, where it should have stood, with a note: "to be built." It is the only thing on the sheet that was never real, and the only thing on it that never went out.',
     levels: [
       { name: 'Lighthouse', cost: 0, dps: 16, arc: 38, range: 170, spin: 55, beams: 1, scorch: null, blurb: 'A turning beam that burns whatever it crosses and shows the Faded. Light passes through armour; moths cannot resist it.' },
-      { name: 'Trimmed Wick', cost: 60, dps: 24, arc: 40, range: 185, spin: 62, beams: 1, scorch: null, blurb: 'Brighter, farther.' },
-      { name: 'Argand Lamp', cost: 100, dps: 33, arc: 50, range: 195, spin: 80, beams: 1, scorch: null, blurb: 'A wider beam that turns faster.' },
-      { name: 'Twin Lanterns', cost: 155, dps: 40, arc: 50, range: 200, spin: 85, beams: 2, scorch: null, blurb: 'A second beam, opposite the first.' },
-      { name: 'Fresnel', cost: 225, dps: 58, arc: 56, range: 215, spin: 100, beams: 2, scorch: { dps: 9, dur: 2 }, blurb: 'The beam scorches: blights keep burning after it has passed.' },
+      { name: '다듬은 심지', cost: 60, dps: 24, arc: 40, range: 185, spin: 62, beams: 1, scorch: null, blurb: '더 밝게, 더 멀리.' },
+      { name: '아르강 램프', cost: 100, dps: 33, arc: 50, range: 195, spin: 80, beams: 1, scorch: null, blurb: '더 넓고 더 빨리 도는 빔.' },
+      { name: '쌍둥이 등불', cost: 155, dps: 40, arc: 50, range: 200, spin: 85, beams: 2, scorch: null, blurb: '첫 빔 반대편의 두 번째 빔.' },
+      { name: 'Fresnel', cost: 225, dps: 58, arc: 56, range: 215, spin: 100, beams: 2, scorch: { dps: 9, dur: 2 }, blurb: '빔이 그슬린다: 마름병은 빔이 지나간 뒤에도 계속 탄다.' },
     ]
   },
   cartouche: {
-    name: 'Cartouche', key: '5', cost: 90, role: 'Support · strengthens neighbours · ink each blight',
-    quip: 'The frame that holds the title holds everything else too.',
+    name: 'Cartouche', key: '5', cost: 90, role: '지원 · 이웃 강화 · 마름병마다 잉크',
+    quip: '제목을 붙들고 있는 틀은 다른 모든 것도 붙든다.',
     lore: 'A dedication to a patron who never paid. The frame is real anyway; frames outlast names.',
     levels: [
-      { name: 'Cartouche', cost: 0, radius: 140, dmg: 0.15, rng: 0, rate: 0, crit: 0, income: 12, blurb: 'Marginalia within the frame strike harder. Draws a little patronage after each blight.' },
-      { name: 'Dedication', cost: 60, radius: 150, dmg: 0.25, rng: 0, rate: 0, crit: 0, income: 22, blurb: 'A fuller dedication draws more ink.' },
-      { name: 'Gilt Frame', cost: 95, radius: 162, dmg: 0.25, rng: 0.15, rate: 0, crit: 0, income: 32, blurb: 'Gilding lengthens the reach of everything inside.' },
-      { name: 'Coat of Arms', cost: 145, radius: 172, dmg: 0.35, rng: 0.15, rate: 0.12, crit: 0, income: 44, blurb: 'Arms over the frame: neighbours strike faster.' },
-      { name: 'Imprimatur', cost: 215, radius: 186, dmg: 0.40, rng: 0.20, rate: 0.15, crit: 0.12, income: 60, blurb: 'The red seal. Neighbours land critical strokes for double damage.' },
+      { name: 'Cartouche', cost: 0, radius: 140, dmg: 0.15, rng: 0, rate: 0, crit: 0, income: 12, blurb: '틀 안의 여백 장식이 더 세게 때린다. 마름병마다 후원금을 조금 받는다.' },
+      { name: 'Dedication', cost: 60, radius: 150, dmg: 0.25, rng: 0, rate: 0, crit: 0, income: 22, blurb: '더 풍성한 헌사가 더 많은 잉크를 끌어온다.' },
+      { name: '금박 액자', cost: 95, radius: 162, dmg: 0.25, rng: 0.15, rate: 0, crit: 0, income: 32, blurb: '도금이 안쪽 모든 것의 사거리를 늘린다.' },
+      { name: '문장(紋章)', cost: 145, radius: 172, dmg: 0.35, rng: 0.15, rate: 0.12, crit: 0, income: 44, blurb: '틀 위의 문장: 이웃이 더 빨리 때린다.' },
+      { name: 'Imprimatur', cost: 215, radius: 186, dmg: 0.40, rng: 0.20, rate: 0.15, crit: 0.12, income: 60, blurb: '붉은 인장. 이웃이 두 배 피해의 치명타를 넣는다.' },
     ]
   },
 };
@@ -493,49 +493,49 @@ const TOWER_KEYS = Object.keys(TOWERS);
    THE BLIGHTS (enemies)
    ============================================================ */
 const ENEMIES = {
-  silverfish: { name: 'Silverfish', hp: 18, speed: 95, bounty: 3, lamps: 1, r: 7, color: '#6f6e66', trait: 'fast · frail · never alone', note: 'Lepisma saccharina. Eats the starch in the sizing. Where there is one there is a drawer full.' },
-  droplet:    { name: 'Droplet', hp: 9, speed: 135, bounty: 1, lamps: 1, r: 4, color: '#1a1410', trait: 'very fast · tiny', note: 'What an ink-blot becomes when you hit it. Quick, and worth almost nothing.' },
-  foxing:     { name: 'Foxing', hp: 48, speed: 44, bounty: 5, lamps: 1, r: 10, color: '#9b5a2a', trait: 'slow · tough', note: 'Rust-coloured spotting. There is iron in the paper, and the iron is remembering what it is.', heft: 0.3 },
-  blot:       { name: 'Ink Blot', hp: 42, speed: 66, bounty: 6, lamps: 1, r: 11, color: '#171210', trait: 'splits into three droplets', note: 'A bookbinder\'s apprentice, 1714. He knocked the pot over. He was not kept on.', split: { type: 'droplet', n: 3 } },
-  damp:       { name: 'Damp', hp: 170, speed: 30, bounty: 12, lamps: 1, r: 16, color: '#5d6b5a', trait: 'very slow · very tough · regenerates', note: 'The enemy of every archive. It does not hurry. It has never needed to.', regen: 0.02, heft: 0.5 },
-  worm:       { name: 'Bookworm', hp: 95, speed: 52, bounty: 9, lamps: 1, r: 10, color: '#c9b78e', trait: 'burrows under the sheet · untouchable below · surfaces further on', note: 'Anobium punctatum. The larva tunnels where nothing can reach it and comes up where it likes.', burrow: { every: 4, dur: 1.6, mult: 1.6 } },
-  moth:       { name: 'Moth', hp: 32, speed: 118, bounty: 6, lamps: 1, r: 9, color: '#b9a78a', trait: 'fast · dodges a third of needles · takes double from light', note: 'Patient in the way of things that were never told to be. Cannot resist a lit lamp.', evade: 0.35, lightMult: 2 },
-  faded:      { name: 'The Faded', hp: 58, speed: 72, bounty: 8, lamps: 1, r: 10, color: '#a89a80', trait: 'hidden · needles find it only in a lighthouse beam · wind and teeth still land', note: 'Eleven years in a south window. What the sun takes it takes evenly, until you can only see it by lamplight.', hidden: true },
-  mildew:     { name: 'Mildew', hp: 125, speed: 40, bounty: 12, lamps: 1, r: 13, color: '#7b8a6a', trait: 'slow · shields nearby blights by a third', note: 'A north-facing library, unheated. The mildew shelters everything that travels with it. Kill the fuzz first.', shieldAura: { radius: 78, reduce: 0.33 }, heft: 0.4 },
-  ring:       { name: 'Coffee Ring', hp: 640, speed: 28, bounty: 60, lamps: 3, r: 24, color: '#6b4423', trait: 'very tough · sheds droplets · costs three lamps', note: 'The Admiralty, 1812. Someone set a cup down on the Paper Coast. It drips for a century.', boss: true, sheds: { type: 'droplet', every: 3 }, heft: 0.6 },
-  pen:        { name: 'Ruling Pen', hp: 115, speed: 62, bounty: 12, lamps: 1, r: 12, color: '#7a7f86', trait: 'armoured against needles · moves in dashes', note: 'Sallow\'s instrument. It draws only straight lines. The coast is not straight.', armor: 0.4, dash: { on: 0.9, off: 1.1, mult: 2.2, rest: 0.45 } },
-  eraser:     { name: 'The Eraser', hp: 1000, speed: 24, bounty: 130, lamps: 3, r: 22, color: '#c9a1a1', trait: 'boss · halves needles · too heavy to blow back · three lamps', note: 'An archivist\'s kindness. He calls it cleaning. It cannot be blown back and barely feels needles; it feels the serpent.', boss: true, armor: 0.5, unpushable: true },
-  censor:     { name: 'Censor', hp: 270, speed: 46, bounty: 25, lamps: 2, r: 14, color: '#0c0a09', trait: 'tough · nearby marginalia strike slower · two lamps', note: '1918. Some of the coast was judged "of strategic value." Marginalia near the black bar lose their nerve.', censorAura: { radius: 95, rate: 0.6 }, heft: 0.4 },
-  lead:       { name: 'White Lead', hp: 160, speed: 56, bounty: 14, lamps: 1, r: 12, color: '#efe9dc', trait: 'immune to light', note: 'The corrector\'s white. Reflects everything, admits nothing. Lighthouses are wasted on it.', lightImmune: true, heft: 0.25 },
-  scalpel:    { name: 'Scalpel', hp: 85, speed: 150, bounty: 12, lamps: 1, r: 11, color: '#b9bfc4', trait: 'very fast · needles do 40% to it', note: 'The restorer, 1968, lifting "later additions." The marginalia are later additions.', armor: 0.6 },
-  faircopy:   { name: 'The Fair Copy', hp: 5200, speed: 17, bounty: 600, lamps: 12, r: 30, color: '#f7f3ea', trait: 'final · sheds corrections · unpushable · every lamp at once', note: 'Sallow\'s copy, digitised at 600 dots to the inch and proposed as the authoritative image of Sheet XIV. Accurate to the chain. Not a soul on it.', boss: true, final: true, armor: 0.3, unpushable: true, sheds: { type: 'correction', every: 4 } },
-  correction: { name: 'Correction', hp: 40, speed: 120, bounty: 3, lamps: 1, r: 6, color: '#f7f3ea', trait: 'fast · light armour', note: 'A small white mark where something used to be.', armor: 0.3 },
+  silverfish: { name: 'Silverfish', hp: 18, speed: 95, bounty: 3, lamps: 1, r: 7, color: '#6f6e66', trait: '빠름 · 연약함 · 결코 혼자가 아님', note: '설탕좀(Lepisma saccharina). 풀 먹인 종이의 전분을 먹는다. 한 마리가 있는 곳에는 서랍 가득 있다.' },
+  droplet:    { name: 'Droplet', hp: 9, speed: 135, bounty: 1, lamps: 1, r: 4, color: '#1a1410', trait: '매우 빠름 · 작음', note: '잉크 얼룩을 때리면 되는 것. 빠르고, 거의 가치가 없다.' },
+  foxing:     { name: 'Foxing', hp: 48, speed: 44, bounty: 5, lamps: 1, r: 10, color: '#9b5a2a', trait: '느림 · 단단함', note: '녹빛 반점. 종이에 철이 있고, 그 철이 자신이 무엇인지 기억해 내고 있다.', heft: 0.3 },
+  blot:       { name: '잉크 얼룩', hp: 42, speed: 66, bounty: 6, lamps: 1, r: 11, color: '#171210', trait: '세 방울로 갈라진다', note: '1714년 제본공의 견습생. 그가 병을 엎었다. 그는 계속 일하지 못했다.', split: { type: 'droplet', n: 3 } },
+  damp:       { name: 'Damp', hp: 170, speed: 30, bounty: 12, lamps: 1, r: 16, color: '#5d6b5a', trait: '매우 느림 · 매우 단단함 · 재생', note: '모든 기록 보관소의 적. 서두르지 않는다. 서두를 필요가 없었다.', regen: 0.02, heft: 0.5 },
+  worm:       { name: 'Bookworm', hp: 95, speed: 52, bounty: 9, lamps: 1, r: 10, color: '#c9b78e', trait: '종이 밑으로 파고듦 · 아래에서는 건드릴 수 없음 · 더 앞에서 나타남', note: '빗살수염벌레(Anobium punctatum). 유충은 아무것도 닿을 수 없는 곳으로 파고들어 원하는 곳에서 올라온다.', burrow: { every: 4, dur: 1.6, mult: 1.6 } },
+  moth:       { name: '나방', hp: 32, speed: 118, bounty: 6, lamps: 1, r: 9, color: '#b9a78a', trait: '빠름 · 바늘 3분의 1 회피 · 빛에는 두 배 피해', note: '서둘러야 한다고 들은 적 없는 존재들의 방식으로 인내한다. 켜진 등불은 거부하지 못한다.', evade: 0.35, lightMult: 2 },
+  faded:      { name: '빛바랜 것', hp: 58, speed: 72, bounty: 8, lamps: 1, r: 10, color: '#a89a80', trait: '숨음 · 바늘은 등대 빔 속에서만 찾아낸다 · 바람과 이빨은 여전히 통한다', note: '남쪽 창가에서 열한 해. 태양이 가져가는 것은 고르게 가져가서 등불 아래서만 보일 때까지 간다.', hidden: true },
+  mildew:     { name: 'Mildew', hp: 125, speed: 40, bounty: 12, lamps: 1, r: 13, color: '#7b8a6a', trait: '느림 · 근처 마름병을 3분의 1 보호', note: '난방 없는 북향 도서관. 곰팡이는 함께 이동하는 모든 것을 보호한다. 솜털부터 죽여라.', shieldAura: { radius: 78, reduce: 0.33 }, heft: 0.4 },
+  ring:       { name: '커피 얼룩', hp: 640, speed: 28, bounty: 60, lamps: 3, r: 24, color: '#6b4423', trait: '매우 단단함 · 물방울을 흘림 · 등불 셋 소모', note: '1812년의 해군성. 누군가 종이 해안 위에 잔을 내려놓았다. 한 세기 동안 떨어진다.', boss: true, sheds: { type: 'droplet', every: 3 }, heft: 0.6 },
+  pen:        { name: '제도펜', hp: 115, speed: 62, bounty: 12, lamps: 1, r: 12, color: '#7a7f86', trait: '바늘 방어 · 대시 단위로 이동', note: '샐로우의 도구. 직선만 그린다. 해안은 직선이 아니다.', armor: 0.4, dash: { on: 0.9, off: 1.1, mult: 2.2, rest: 0.45 } },
+  eraser:     { name: '지우개', hp: 1000, speed: 24, bounty: 130, lamps: 3, r: 22, color: '#c9a1a1', trait: '보스 · 바늘 절반 · 바람에 밀려나기엔 너무 무거움 · 등불 셋', note: 'An archivist\'s kindness. He calls it cleaning. It cannot be blown back and barely feels needles; it feels the serpent.', boss: true, armor: 0.5, unpushable: true },
+  censor:     { name: '검열관', hp: 270, speed: 46, bounty: 25, lamps: 2, r: 14, color: '#0c0a09', trait: '단단함 · 근처 여백 장식이 더 느리게 때림 · 등불 둘', note: '1918. Some of the coast was judged "of strategic value." Marginalia near the black bar lose their nerve.', censorAura: { radius: 95, rate: 0.6 }, heft: 0.4 },
+  lead:       { name: '연백', hp: 160, speed: 56, bounty: 14, lamps: 1, r: 12, color: '#efe9dc', trait: '빛 면역', note: '교정자의 흰색. 모든 것을 반사하고 아무것도 받아들이지 않는다. 등대는 이 앞에서 소용없다.', lightImmune: true, heft: 0.25 },
+  scalpel:    { name: 'Scalpel', hp: 85, speed: 150, bounty: 12, lamps: 1, r: 11, color: '#b9bfc4', trait: '매우 빠름 · 바늘 피해 40%', note: '1968년의 복원가가 “후대 추가물”을 걷어 낸다. 여백 장식은 후대 추가물이다.', armor: 0.6 },
+  faircopy:   { name: '정본', hp: 5200, speed: 17, bounty: 600, lamps: 12, r: 30, color: '#f7f3ea', trait: '최종 · 교정을 흘림 · 밀 수 없음 · 모든 등불 동시', note: '샐로우의 사본. 인치당 600점으로 디지털화되어 제14장의 권위 있는 이미지로 제안되었다. 쇠사슬 단위까지 정확하다. 사람은 한 명도 없다.', boss: true, final: true, armor: 0.3, unpushable: true, sheds: { type: 'correction', every: 4 } },
+  correction: { name: 'Correction', hp: 40, speed: 120, bounty: 3, lamps: 1, r: 6, color: '#f7f3ea', trait: '빠름 · 가벼운 방어구', note: '무언가 있던 자리에 남은 작은 흰 자국.', armor: 0.3 },
 };
 
 /* ============================================================
    THE TWENTY BLIGHTS (waves)  groups: [type, count, interval, delay]
    ============================================================ */
 const WAVES = [
-  { year: 1690, title: 'The Sea-Chest', note: 'The chart is rolled and stowed in a sea-chest that smells of tar. Something small is already inside it.', groups: [['silverfish', 8, 1.1, 0]] },
-  { year: 1691, title: 'First Foxing', note: 'Rust-coloured spots at the neatline. The paper is iron, and the iron is remembering that it is iron.', groups: [['silverfish', 6, 1.0, 0], ['foxing', 4, 1.6, 3]] },
-  { year: 1702, title: 'The Long Damp Winter', note: 'Eleven weeks of rain on a roof that was mended once, badly. The damp does not hurry. It has never needed to.', groups: [['damp', 3, 4, 0], ['silverfish', 8, 0.9, 4]] },
-  { year: 1714, title: 'The Bookbinder', note: 'Sold to a binder to be trimmed and bound into an atlas. The apprentice knocks over the pot. He is not kept on.', groups: [['blot', 4, 2.2, 0], ['silverfish', 10, 0.7, 5]] },
-  { year: 1729, title: 'Moth Season', note: 'The atlas goes unopened for a decade. Moths are patient in the way of things that were never told to be.', groups: [['moth', 9, 0.9, 0], ['foxing', 5, 1.5, 6]] },
-  { year: 1733, title: 'The Worm', note: 'Anobium punctatum. The larva tunnels under the sheet where nothing can reach it, and comes up where it likes.', groups: [['worm', 5, 2.4, 0], ['silverfish', 8, 0.8, 3]] },
-  { year: 1751, title: "Sallow's Copy (a rumour)", note: 'A hydrographer named Edmund Sallow makes a fair copy of Sheet XIV from the field notes, "corrected of its spurious town and marginal fancies." His pen draws only straight lines.', groups: [['pen', 2, 3, 0], ['foxing', 8, 1.2, 2], ['blot', 6, 1.8, 10]] },
-  { year: 1766, title: 'Mildew in the Library', note: "A gentleman's library, north-facing, unheated. The mildew shelters everything that travels with it. Kill the fuzz first.", groups: [['mildew', 3, 5, 0], ['silverfish', 12, 0.7, 1], ['foxing', 6, 1.4, 8]] },
-  { year: 1780, title: 'Fading Light', note: 'The sheet hangs framed in a south window for eleven years. What the sun takes, it takes evenly, until you can only see it in the beam of a lamp.', groups: [['faded', 6, 1.8, 0], ['moth', 8, 0.9, 4]] },
-  { year: 1799, title: 'The Eraser', note: "An archivist's kindness: he calls it cleaning. The eraser cannot be blown back and barely feels needles. It feels the serpent.", groups: [['eraser', 1, 1, 0], ['silverfish', 10, 0.8, 3], ['blot', 4, 2, 8]] },
-  { year: 1812, title: 'Coffee at the Admiralty', note: 'The chart is consulted, once, in a war. Someone sets a cup down on the Paper Coast. The ring drips for a century.', groups: [['ring', 1, 1, 0], ['worm', 6, 2, 4], ['moth', 6, 1, 12]] },
-  { year: 1834, title: 'Estate Sale', note: 'Lot 214: "a coastal chart, damp-stained, with curious drawings." Nobody bids. It goes into a cellar with the wine.', groups: [['foxing', 12, 1, 0], ['damp', 6, 3, 2], ['mildew', 3, 5, 6]] },
-  { year: 1851, title: 'The Great Exhibition', note: 'Displayed under glass as "a specimen of the naïve style." Gaslight for six months. The Faded bring friends.', groups: [['moth', 14, 0.6, 0], ['faded', 7, 1.6, 3], ['pen', 3, 3, 8]] },
-  { year: 1877, title: 'The Flood', note: 'The Thames comes into the basement of a house in Lambeth. Everything that lives in water comes with it.', groups: [['damp', 8, 2.2, 0], ['blot', 7, 1.6, 3], ['silverfish', 12, 0.5, 8], ['mildew', 3, 4, 10]] },
-  { year: 1903, title: 'Accession No. 14', note: 'The archive stamps it. It is the first mark on the sheet not made by her hand. The censors follow the stamp.', groups: [['censor', 2, 8, 0], ['worm', 10, 1.6, 2], ['pen', 6, 2, 6]] },
-  { year: 1918, title: 'Redaction', note: 'Some of the coast is judged "of strategic value." The black bars take the harbour first. The white lead corrects the rest.', groups: [['censor', 4, 6, 0], ['lead', 8, 1.8, 2], ['moth', 12, 0.7, 10]] },
-  { year: 1941, title: 'Deep Storage', note: 'Crated and sent to a slate mine in Wales with the paintings. Dark, damp, and unvisited for four years.', groups: [['ring', 2, 14, 0], ['damp', 12, 1.6, 2], ['faded', 8, 1.5, 8]] },
-  { year: 1968, title: 'The Restorer', note: 'A conservator lifts "later additions" with a scalpel. The marginalia are later additions. She is very fast.', groups: [['scalpel', 12, 0.8, 0], ['lead', 6, 2, 4], ['pen', 4, 2.5, 10]] },
-  { year: 1994, title: 'Deaccession', note: 'The archive cannot justify the shelf. Everything comes at once: the damp, the rust, the erasers, the knives.', groups: [['censor', 3, 7, 0], ['eraser', 2, 12, 1], ['silverfish', 16, 0.4, 2], ['scalpel', 8, 1, 10], ['mildew', 6, 3, 12]] },
-  { year: 2026, title: 'The Fair Copy', note: "Sallow's copy is digitised at 600 dots to the inch and proposed as the authoritative image of Sheet XIV. It is accurate to the chain. There is not a soul on it.", groups: [['faircopy', 1, 1, 0], ['lead', 6, 2, 5], ['scalpel', 6, 1.5, 12], ['censor', 4, 5, 20]] },
+  { year: 1690, title: '선원 궤짝', note: '해도는 말려 타르 냄새 나는 선원 궤짝에 보관된다. 이미 작은 무언가가 안에 들어 있다.', groups: [['silverfish', 8, 1.1, 0]] },
+  { year: 1691, title: '첫 곰팡이 얼룩', note: '도곽선의 녹빛 반점. 종이는 철이고, 철은 자신이 철임을 기억해 내고 있다.', groups: [['silverfish', 6, 1.0, 0], ['foxing', 4, 1.6, 3]] },
+  { year: 1702, title: '길고 축축한 겨울', note: '한 번 서투르게 수리된 지붕에 열한 주의 비. 습기는 서두르지 않는다. 서두를 필요가 없었다.', groups: [['damp', 3, 4, 0], ['silverfish', 8, 0.9, 4]] },
+  { year: 1714, title: '제본공', note: '지도책으로 재단되어 제본되도록 제본공에게 팔렸다. 견습생이 병을 엎는다. 그는 계속 일하지 못한다.', groups: [['blot', 4, 2.2, 0], ['silverfish', 10, 0.7, 5]] },
+  { year: 1729, title: '좀나방 철', note: '지도책은 십 년 동안 펼쳐지지 않는다. 나방은 서둘러야 한다고 들은 적 없는 존재들의 방식으로 인내한다.', groups: [['moth', 9, 0.9, 0], ['foxing', 5, 1.5, 6]] },
+  { year: 1733, title: '벌레', note: '빗살수염벌레(Anobium punctatum). 유충은 아무것도 닿을 수 없는 종이 밑으로 파고들어 원하는 곳에서 올라온다.', groups: [['worm', 5, 2.4, 0], ['silverfish', 8, 0.8, 3]] },
+  { year: 1751, title: "샐로우의 사본 (소문)", note: '수로학자 에드먼드 샐로우가 현장 노트로 제14장의 정본을 만든다. “가짜 도시와 여백의 공상은 바로잡았다.” 그의 펜은 직선만 그린다.', groups: [['pen', 2, 3, 0], ['foxing', 8, 1.2, 2], ['blot', 6, 1.8, 10]] },
+  { year: 1766, title: '도서관의 곰팡이', note: "신사의 북향 도서관, 난방 없음. 곰팡이는 함께 이동하는 모든 것을 보호한다. 솜털부터 죽여라.", groups: [['mildew', 3, 5, 0], ['silverfish', 12, 0.7, 1], ['foxing', 6, 1.4, 8]] },
+  { year: 1780, title: '바래는 빛', note: '해도는 남쪽 창에 열한 해 동안 액자째 걸려 있다. 태양이 가져가는 것은 고르게 가져가서 등불 빔 속에서만 보일 때까지 간다.', groups: [['faded', 6, 1.8, 0], ['moth', 8, 0.9, 4]] },
+  { year: 1799, title: '지우개', note: "기록관의 친절: 그는 그것을 청소라고 부른다. 지우개는 밀려나지 않고 바늘은 거의 느끼지 못한다. 뱀은 느낀다.", groups: [['eraser', 1, 1, 0], ['silverfish', 10, 0.8, 3], ['blot', 4, 2, 8]] },
+  { year: 1812, title: '해군성의 커피', note: '해도는 전쟁 중 단 한 번 참고된다. 누군가 종이 해안 위에 잔을 내려놓는다. 얼룩은 한 세기 동안 떨어진다.', groups: [['ring', 1, 1, 0], ['worm', 6, 2, 4], ['moth', 6, 1, 12]] },
+  { year: 1834, title: '유품 경매', note: '214번 품목: “습기 얼룩이 있는 해안 해도, 기묘한 그림 포함.” 아무도 입찰하지 않는다. 와인과 함께 지하실로 들어간다.', groups: [['foxing', 12, 1, 0], ['damp', 6, 3, 2], ['mildew', 3, 5, 6]] },
+  { year: 1851, title: '대박람회', note: '“소박한 양식의 표본”으로 유리 아래 전시된다. 여섯 달간의 가스등. 빛바랜 것들이 친구를 데려온다.', groups: [['moth', 14, 0.6, 0], ['faded', 7, 1.6, 3], ['pen', 3, 3, 8]] },
+  { year: 1877, title: '홍수', note: '템스강이 램버스의 한 집 지하실로 들어온다. 물에 사는 모든 것이 함께 온다.', groups: [['damp', 8, 2.2, 0], ['blot', 7, 1.6, 3], ['silverfish', 12, 0.5, 8], ['mildew', 3, 4, 10]] },
+  { year: 1903, title: '등록 번호 14', note: '기록 보관소가 도장을 찍는다. 그녀의 손이 아닌 것으로는 이 장에 찍힌 첫 표시다. 검열관들이 그 도장을 따라온다.', groups: [['censor', 2, 8, 0], ['worm', 10, 1.6, 2], ['pen', 6, 2, 6]] },
+  { year: 1918, title: 'Redaction', note: '해안 일부가 “전략적 가치가 있다”고 판정된다. 검은 막대가 항구를 먼저 가져간다. 연백이 나머지를 교정한다.', groups: [['censor', 4, 6, 0], ['lead', 8, 1.8, 2], ['moth', 12, 0.7, 10]] },
+  { year: 1941, title: '깊은 보관', note: '그림들과 함께 상자에 담겨 웨일스의 슬레이트 광산으로 보내진다. 어둡고 축축하며 사 년간 찾는 이 없다.', groups: [['ring', 2, 14, 0], ['damp', 12, 1.6, 2], ['faded', 8, 1.5, 8]] },
+  { year: 1968, title: '복원가', note: '보존가가 메스로 “후대 추가물”을 걷어 낸다. 여백 장식은 후대 추가물이다. 그녀는 매우 빠르다.', groups: [['scalpel', 12, 0.8, 0], ['lead', 6, 2, 4], ['pen', 4, 2.5, 10]] },
+  { year: 1994, title: 'Deaccession', note: '기록 보관소는 그 선반을 정당화하지 못한다. 모든 것이 한꺼번에 온다. 습기, 녹, 지우개, 칼.', groups: [['censor', 3, 7, 0], ['eraser', 2, 12, 1], ['silverfish', 16, 0.4, 2], ['scalpel', 8, 1, 10], ['mildew', 6, 3, 12]] },
+  { year: 2026, title: '정본', note: "샐로우의 사본은 인치당 600점으로 디지털화되어 제14장의 권위 있는 이미지로 제안된다. 쇠사슬 단위까지 정확하다. 사람은 한 명도 없다.", groups: [['faircopy', 1, 1, 0], ['lead', 6, 2, 5], ['scalpel', 6, 1.5, 12], ['censor', 4, 5, 20]] },
 ];
 
 function endlessWave(i, seed) {
@@ -551,14 +551,14 @@ function endlessWave(i, seed) {
     budget -= cnt * threat[t]; delay += 2 + rng() * 5;
   }
   if (n % 3 === 0) groups.push([n % 2 ? 'ring' : 'eraser', 1 + Math.floor(n / 6), 9, 1]);
-  return { year: 2026 + n, title: 'Addendum ' + roman(n), note: 'The chart endures. Someone is still reading it.', groups, mul: Math.pow(1.13, n) };
+  return { year: 2026 + n, title: 'Addendum ' + roman(n), note: '해도는 견딘다. 누군가 아직 읽고 있다.', groups, mul: Math.pow(1.13, n) };
 }
 
 /* ============================================================
    NAMES for the chart
    ============================================================ */
-const NAME_A = ['Marrow', 'Gall', 'Vitriol', 'Quill', 'Nine Lamps', "Tobiah's", "Widow's", 'Bell', 'Neatline', 'Vellum', 'Gum', 'Copperplate', 'Foxing', 'Sizing', 'Burnt Sheet', "Lampwarden's", "Draughtsman's", 'Sounding', 'Oak Gall', 'Rag'];
-const NAME_B = ['Ford', 'Beck', 'Moor', 'Down', 'Cross', 'Fen', 'Reach', 'Gate', 'Hithe', 'Sands', 'Wood', 'Bend', 'Chain', 'Hollow', 'Rise', 'Ness', 'Mere', 'Stair', 'Water', 'Lea'];
+const NAME_A = ['Marrow', 'Gall', 'Vitriol', '깃펜', '아홉 등불', "토바이어의", "과부의", '종', 'Neatline', 'Vellum', 'Gum', 'Copperplate', 'Foxing', 'Sizing', '불탄 도면', "등대지기의", "제도사의", 'Sounding', '몰식자', 'Rag'];
+const NAME_B = ['Ford', 'Beck', 'Moor', 'Down', 'Cross', 'Fen', '도달', 'Gate', 'Hithe', 'Sands', 'Wood', 'Bend', 'Chain', 'Hollow', 'Rise', 'Ness', 'Mere', 'Stair', 'Water', 'Lea'];
 
 /* ============================================================
    CHART GENERATION
@@ -897,7 +897,7 @@ function drawSea(g, m, rng) {
   // wreck
   g.strokeStyle = INK; g.lineWidth = 1.1; g.beginPath(); g.moveTo(m.wreck.x - 5, m.wreck.y + 3); g.lineTo(m.wreck.x + 5, m.wreck.y - 5); g.moveTo(m.wreck.x - 4, m.wreck.y - 4); g.lineTo(m.wreck.x + 4, m.wreck.y + 3); g.stroke();
   g.beginPath(); g.moveTo(m.wreck.x - 7, m.wreck.y + 4); g.quadraticCurveTo(m.wreck.x, m.wreck.y + 8, m.wreck.x + 7, m.wreck.y + 4); g.stroke();
-  g.fillStyle = INK2; g.font = `italic 8.5px ${FONT}`; g.textAlign = 'center'; g.fillText('the Long Wave, 1690', m.wreck.x, m.wreck.y + 18);
+  g.fillStyle = INK2; g.font = `italic 8.5px ${FONT}`; g.textAlign = 'center'; g.fillText('장파, 1690년', m.wreck.x, m.wreck.y + 18);
   // decorative compass
   if (m.compassDeco) drawDecoCompass(g, m.compassDeco.x, m.compassDeco.y);
   g.restore();
@@ -915,7 +915,7 @@ function drawSea(g, m, rng) {
   // sea label placed along the sea edge, mid-coast
   const mid = m.coastLine[Math.floor(m.coastLine.length / 2)];
   const lx = mid.x + m.seaDir.x * 48, ly = mid.y + m.seaDir.y * 48;
-  g.save(); g.translate(lx, ly); if (Math.abs(m.seaDir.x) > 0.5) g.rotate(-PI / 2); spacedText(g, 'THE LONG WATER', 0, 4, 3.5); g.restore();
+  g.save(); g.translate(lx, ly); if (Math.abs(m.seaDir.x) > 0.5) g.rotate(-PI / 2); spacedText(g, '긴 물', 0, 4, 3.5); g.restore();
 }
 function drawShip(g, x, y, k) {
   g.save(); g.translate(x, y); if (k > 0.5) g.scale(-1, 1);
@@ -977,7 +977,7 @@ function drawWound(g, m, rng) {
   for (let i = 0; i < 26; i++) { const a = rng() * TAU, d = 18 + rng() * 60; const x = w.x + Math.cos(a) * d, y = w.y + Math.sin(a) * d; if (!m.onLand(x, y) && !m.inSea(x, y)) continue; g.fillStyle = `rgba(155,90,42,${(0.25 + rng() * 0.45).toFixed(2)})`; g.beginPath(); g.arc(x, y, 1 + rng() * 3.2, 0, TAU); g.fill(); }
   const lp = m.path.at(52); const nx = -Math.sin(lp.ang), ny = Math.cos(lp.ang);
   let sgn = 1; if (!m.onLand(lp.x + nx * 30, lp.y + ny * 30)) sgn = -1;
-  g.fillStyle = INK2; g.font = `italic 10px ${FONT}`; g.textAlign = 'center'; g.fillText('the Wound', lp.x + nx * 30 * sgn, lp.y + ny * 30 * sgn + 3);
+  g.fillStyle = INK2; g.font = `italic 10px ${FONT}`; g.textAlign = 'center'; g.fillText('상처', lp.x + nx * 30 * sgn, lp.y + ny * 30 * sgn + 3);
 }
 function drawTownStatic(g, m, rng) {
   // mole
@@ -1000,7 +1000,7 @@ function drawTownStatic(g, m, rng) {
   // name
   const tl = m.townLabel; const lx = m.town.x + tl.dx * 60, ly = m.town.y + tl.dy * 60;
   g.fillStyle = INK; g.font = `bold 12px ${FONT}`; g.textAlign = 'center'; spacedText(g, 'VELLAMERE', lx, ly + 4, 3.2);
-  g.font = `italic 8.5px ${FONT}`; g.fillStyle = INK2; g.fillText('twelve lamps · a harbour · six hundred souls', lx, ly + 15);
+  g.font = `italic 8.5px ${FONT}`; g.fillStyle = INK2; g.fillText('열두 등불 · 항구 하나 · 육백 명', lx, ly + 15);
 }
 function drawLabels(g, m) {
   g.fillStyle = INK; g.textAlign = 'center';
@@ -1028,8 +1028,8 @@ function drawNeatline(g, m) {
   g.strokeRect(MARGIN - 6, MARGIN - 6, m.W - 2 * MARGIN + 12, m.H - 2 * MARGIN + 12);
   // corner numerals
   g.fillStyle = INK2; g.font = `8px ${FONT}`; g.textAlign = 'left';
-  g.fillText('54°N', MARGIN - 8, MARGIN - 14); g.textAlign = 'right'; g.fillText('Sheet XIV', m.W - MARGIN + 8, MARGIN - 14);
-  g.textAlign = 'left'; g.fillText('Y. Marrow del. 1687', MARGIN - 8, m.H - MARGIN + 21); g.textAlign = 'right'; g.fillText('Hydrographic Office · not for publication', m.W - MARGIN + 8, m.H - MARGIN + 21);
+  g.fillText('54°N', MARGIN - 8, MARGIN - 14); g.textAlign = 'right'; g.fillText('제14장', m.W - MARGIN + 8, MARGIN - 14);
+  g.textAlign = 'left'; g.fillText('Y. 마로 그림 1687', MARGIN - 8, m.H - MARGIN + 21); g.textAlign = 'right'; g.fillText('수로국 · 비공개', m.W - MARGIN + 8, m.H - MARGIN + 21);
 }
 function drawTitleCartouche(g, m) {
   const t = m.title; const w = 214, h = 96;
@@ -1040,16 +1040,16 @@ function drawTitleCartouche(g, m) {
   // scroll ornaments at corners
   for (const [cx, cy] of [[0, 0], [w, 0], [0, h], [w, h]]) { g.beginPath(); g.arc(cx, cy, 5, 0, TAU); g.fillStyle = 'rgba(236,224,196,1)'; g.fill(); g.lineWidth = 1.2; g.stroke(); g.beginPath(); g.arc(cx, cy, 2, 0, TAU); g.stroke(); }
   g.fillStyle = INK; g.textAlign = 'center';
-  g.font = `bold 15px ${FONT}`; spacedText(g, 'SHEET XIV', w / 2, 24, 4);
-  g.font = `9.5px ${FONT}`; spacedText(g, 'VELLAMERE and the PAPER COAST', w / 2, 40, 1.6);
-  g.font = `italic 9px ${FONT}`; g.fillStyle = INK2; g.fillText('from the Wound to the Harbour', w / 2, 53);
+  g.font = `bold 15px ${FONT}`; spacedText(g, '제14장', w / 2, 24, 4);
+  g.font = `9.5px ${FONT}`; spacedText(g, '벨라메르와 종이 해안', w / 2, 40, 1.6);
+  g.font = `italic 9px ${FONT}`; g.fillStyle = INK2; g.fillText('상처에서 항구까지', w / 2, 53);
   g.font = `9px ${FONT}`; g.fillText('Surveyed 1685–87  ·  Y. Marrow del.', w / 2, 66);
-  g.font = `italic 8px ${FONT}`; g.fillText('“Drawn carefully, so that it may remember itself.”', w / 2, 80);
+  g.font = `italic 8px ${FONT}`; g.fillText('“스스로를 기억할 수 있도록 정성껏 그렸다.”', w / 2, 80);
   // scale bar below
   g.translate(w / 2 - 50, h + 10);
   g.strokeStyle = INK; g.lineWidth = 1; g.strokeRect(0, 0, 100, 4);
   for (let i = 0; i < 5; i++) if (i % 2 === 0) { g.fillStyle = INK; g.fillRect(i * 20, 0, 20, 4); }
-  g.fillStyle = INK2; g.font = `7.5px ${FONT}`; g.textAlign = 'center'; g.fillText('Scale of Leagues', 50, 13);
+  g.fillStyle = INK2; g.font = `7.5px ${FONT}`; g.textAlign = 'center'; g.fillText('리그 축척', 50, 13);
   g.restore();
 }
 function drawMarginNote(g, m) {
@@ -1057,7 +1057,7 @@ function drawMarginNote(g, m) {
   const x = c.x + 107, y = c.y + 48;
   g.save(); g.translate(x, y); g.rotate(-0.06);
   g.fillStyle = 'rgba(74,53,33,.85)'; g.font = `italic 9.5px ${FONT}`; g.textAlign = 'center';
-  g.fillText('T. — the ninth lamp is yours.', 0, 0);
+  g.fillText('T. — 아홉 번째 등불은 당신의 것이다.', 0, 0);
   g.restore();
 }
 
@@ -1201,7 +1201,7 @@ function leak(e) {
   e.dead = true; S.stats.leaked++;
   const before = S.lamps; S.lamps = Math.max(0, S.lamps - e.def.lamps);
   for (let i = S.lamps; i < before; i++) { const l = S.map.lampPts[i]; if (l) burst(l.x, l.y, '#5a4a3a', 6); }
-  floater(S.map.town.x, S.map.town.y - 26, e.def.lamps > 1 ? `${e.def.lamps} lamps out` : 'a lamp goes out', OCHRE);
+  floater(S.map.town.x, S.map.town.y - 26, e.def.lamps > 1 ? `${e.def.lamps} lamps out` : '등불 하나가 꺼진다', OCHRE);
   sfx.lamp(); ui.dirty = true;
   if (S.lamps <= 0) gameOver();
 }
@@ -1393,12 +1393,12 @@ function checkWaveEnd() {
 }
 function gameOver() {
   S.phase = 'over'; S.inGame = false; sfx.lose();
-  showEnd('The last lamp goes out.', 'Vellamere is a name on a chart that no one reads.',
-    `Sheet XIV withstood ${roman(S.waveIdx)} of the twenty blights. ${S.waveIdx ? 'The road held for a while; the marginalia remembered themselves for as long as anyone looked at them.' : 'The first blight found the harbour still in its sea-chest.'} Somewhere a conservator writes "extensive losses" and turns the page.`, false);
+  showEnd('마지막 등불이 꺼진다.', '벨라메르는 아무도 읽지 않는 해도 위의 이름일 뿐이다.',
+    `Sheet XIV withstood ${roman(S.waveIdx)} of the twenty blights. ${S.waveIdx ? 'The road held for a while; the marginalia remembered themselves for as long as anyone looked at them.' : '첫 마름병은 항구가 아직 선원 궤짝 속에 있을 때 그곳을 찾아냈다.'} Somewhere a conservator writes "광범위한 손실" and turns the page.`, false);
 }
 function victory() {
   S.phase = 'won'; sfx.win();
-  showEnd('The Fair Copy is refused.', 'Sheet XIV, catalogued 2026: "coastal chart with extensive marginal decoration in a second hand."',
+  showEnd('정본은 거절된다.', '제14장, 2026년 목록 등록: “두 번째 손의 광범위한 여백 장식이 있는 해안 해도.”',
     `The second hand is yours. Sallow's copy is filed as a curiosity beside the original, which is kept in the dark, in the dry, and looked at once a year by someone who counts the lamps. Twelve lamps drawn; ${S.lamps} still lit. The chart endures, and the marginalia may yet be asked to defend it again: the archive is a long place.`, true);
 }
 function showEnd(title, tag, text, won) {
@@ -1669,7 +1669,7 @@ function drawCartouche(g, lvl, time, t) {
   g.beginPath(); g.rect(-w / 2, -h / 2, w, h); g.fill(); g.stroke();
   g.strokeStyle = INK; g.lineWidth = 0.7; g.strokeRect(-w / 2 + 3, -h / 2 + 3, w - 6, h - 6);
   for (const [cx, cy] of [[-w / 2, -h / 2], [w / 2, -h / 2], [-w / 2, h / 2], [w / 2, h / 2]]) { g.fillStyle = PALE; g.strokeStyle = INK; g.lineWidth = 1; g.beginPath(); g.arc(cx, cy, 3.5, 0, TAU); g.fill(); g.stroke(); g.beginPath(); g.arc(cx, cy, 1.2, 0, TAU); g.stroke(); }
-  g.fillStyle = INK; g.font = `bold 6px ${FONT}`; g.textAlign = 'center'; g.fillText('SHEET XIV', 0, -3.5);
+  g.fillStyle = INK; g.font = `bold 6px ${FONT}`; g.textAlign = 'center'; g.fillText('제14장', 0, -3.5);
   g.fillStyle = 'rgba(42,27,16,.7)'; g.fillRect(-11, 0.5, 22, 1); g.fillRect(-8, 3.5, 16, 1); if (lvl >= 1) g.fillRect(-13, 6.5, 26, 1);
   if (lvl >= 3) {
     g.save(); g.translate(0, -h / 2 - 5.5); g.fillStyle = OCHRE; g.strokeStyle = INK; g.lineWidth = 0.8;
@@ -1827,7 +1827,7 @@ function drawEnemyBody(g, e, time) {
       for (let i = 1; i < 6; i++) { g.beginPath(); g.moveTo(-31 + i * 62 / 6, -23); g.lineTo(-31 + i * 62 / 6, 23); g.stroke(); }
       for (let i = 1; i < 4; i++) { g.beginPath(); g.moveTo(-31, -23 + i * 46 / 4); g.lineTo(31, -23 + i * 46 / 4); g.stroke(); }
       g.strokeStyle = 'rgba(80,80,80,.8)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(-26, 8); g.lineTo(-8, 8); g.lineTo(6, -6); g.lineTo(26, -6); g.stroke();
-      g.fillStyle = 'rgba(90,90,90,.9)'; g.font = `7px ${FONT}`; g.textAlign = 'center'; g.fillText('SHEET XIV (corrected)', 0, -14); g.font = `italic 6px ${FONT}`; g.fillText('E. Sallow, 1751', 0, 19);
+      g.fillStyle = 'rgba(90,90,90,.9)'; g.font = `7px ${FONT}`; g.textAlign = 'center'; g.fillText('SHEET XIV (corrected)', 0, -14); g.font = `italic 6px ${FONT}`; g.fillText('E. 샐로우, 1751', 0, 19);
       break;
     }
     case 'correction': {
@@ -1894,7 +1894,7 @@ function buildCodex() {
   const wv = $('#cxWaves'); wv.innerHTML = '';
   WAVES.forEach((w, i) => { const div = document.createElement('div'); div.className = 'cx'; div.style.gridTemplateColumns = '34px 1fr'; div.innerHTML = `<div class="n" style="text-align:right">${roman(i + 1)}</div><div><div class="n">${w.year} · <span style="font-variant:small-caps;letter-spacing:.08em">${w.title}</span></div><div class="t">${w.groups.map(g => g[1] + ' ' + ENEMIES[g[0]].name).join(', ')}</div></div>`; wv.appendChild(div); });
 }
-function beginPlacing(type) { if (S.phase !== 'build' && S.phase !== 'wave') return; S.placing = type; S.selected = null; S.ghost = null; const d = TOWERS[type]; showTip(S.ink >= d.cost ? `Draw the ${d.name} on the land beside the Ink Road${type === 'serpent' ? ', or in the water' : ''} · esc to cancel` : `Not enough ink for the ${d.name} — ${d.cost} needed`, S.ink < d.cost, 0); ui.dirty = true; }
+function beginPlacing(type) { if (S.phase !== 'build' && S.phase !== 'wave') return; S.placing = type; S.selected = null; S.ghost = null; const d = TOWERS[type]; showTip(S.ink >= d.cost ? `Draw the ${d.name} on the land beside the Ink Road${type === 'serpent' ? ', 또는 물에' : ''} · esc to cancel` : `Not enough ink for the ${d.name} — ${d.cost} needed`, S.ink < d.cost, 0); ui.dirty = true; }
 function cancelPlacing() { S.placing = null; S.ghost = null; hideTip(); ui.dirty = true; }
 function showTip(text, warn, dur) { const t = $('#tip'); t.textContent = text; t.classList.toggle('warn', !!warn); t.classList.add('show'); ui.tipUntil = dur ? performance.now() + dur : Infinity; }
 function hideTip() { $('#tip').classList.remove('show'); ui.tipUntil = 0; }
@@ -1905,7 +1905,7 @@ function toggleCodex() { const c = $('#codex'); c.hidden = !c.hidden; }
 function toggleMute() { const m = sfx.toggle(); $('#btnMute').classList.toggle('on', m); $('#btnMute').textContent = m ? '♪̸' : '♪'; }
 function openIntro(midGame) {
   $('#intro').hidden = false; $('#btnBackToSheet').hidden = !midGame; $('#seedNo').value = S.seed;
-  $('#btnUnroll').textContent = midGame ? 'Abandon this chart and draw the one numbered above' : 'Unroll the chart';
+  $('#btnUnroll').textContent = midGame ? '이 해도를 포기하고 위에 적힌 번호의 해도를 그리기' : '해도 펼치기';
 }
 
 let uiLastInk = null;
@@ -1925,7 +1925,7 @@ const STAT_FMT = {
   wind: (t, L) => [['Cone', `${L.cone}°`], ['Reach', `${effRange(t).toFixed(0)}`, t.buff.rng], ['Shove', `${L.push} u`], ['Slow', pct(L.slow)], ['Scour', `${(L.dps * (1 + t.buff.dmg)).toFixed(0)}/s`, t.buff.dmg], ['Frost', L.frost ? 'yes' : 'no']],
   serpent: (t, L) => [['Bite', `${(L.dmg * (1 + t.buff.dmg)).toFixed(0)}`, t.buff.dmg], ['Rate', `${effRate(t).toFixed(2)}/s`, t.buff.rate], ['Reach', `${effRange(t).toFixed(0)}`, t.buff.rng], ['Splash', `${L.splash}`], ['Heads', `${L.heads}`], ['Venom', L.venom ? `${L.venom.dps}/s · ${L.venom.dur}s` : '—']],
   light: (t, L) => [['Burn', `${(L.dps * (1 + t.buff.dmg)).toFixed(0)}/s`, t.buff.dmg], ['Beam', `${L.arc}°`], ['Reach', `${effRange(t).toFixed(0)}`, t.buff.rng], ['Beams', `${L.beams}`], ['Turn', `${L.spin}°/s`], ['Scorch', L.scorch ? `${L.scorch.dps}/s` : '—']],
-  cartouche: (t, L) => [['Frame', `${L.radius}`], ['Strength', '+' + pct(L.dmg)], ['Reach', L.rng ? '+' + pct(L.rng) : '—'], ['Haste', L.rate ? '+' + pct(L.rate) : '—'], ['Crit', L.crit ? pct(L.crit) : '—'], ['Patronage', `${L.income}/blight`]],
+  cartouche: (t, L) => [['프레임', `${L.radius}`], ['Strength', '+' + pct(L.dmg)], ['Reach', L.rng ? '+' + pct(L.rng) : '—'], ['Haste', L.rate ? '+' + pct(L.rate) : '—'], ['Crit', L.crit ? pct(L.crit) : '—'], ['Patronage', `${L.income}/blight`]],
 };
 let selKey = '';
 function refreshSel() {
@@ -1941,7 +1941,7 @@ function refreshSel() {
   const st = $('#selStats'); st.innerHTML = STAT_FMT[t.type](t, L).map(([k, v, b]) => `<div><dt>${k}</dt><dd>${v}${b ? `<b>+${Math.round(b * 100)}%</b>` : ''}</dd></div>`).join('') + `<div><dt>Struck</dt><dd>${t.kills}</dd></div><div><dt>Dealt</dt><dd>${Math.round(t.dmg)}</dd></div>`;
   const up = $('#btnUpgrade');
   if (N) { up.disabled = S.ink < N.cost; up.innerHTML = `${roman(t.level + 2)} · ${N.name} <small>${N.cost} ink${S.ink < N.cost ? ' · not enough' : ''} · U</small>`; $('#selNext').textContent = N.blurb; }
-  else { up.disabled = true; up.innerHTML = `Fully drawn <small>nothing more can be added</small>`; $('#selNext').textContent = 'The drawing is complete. Frames outlast names.'; }
+  else { up.disabled = true; up.innerHTML = `Fully drawn <small>nothing more can be added</small>`; $('#selNext').textContent = '그림이 완성되었다. 틀은 이름보다 오래간다.'; }
   $('#btnSell').innerHTML = `Return to pigment <small>+${Math.round(t.invested * 0.7)} ink · S</small>`;
 }
 let waveKey = '';
@@ -1951,14 +1951,14 @@ function refreshWave() {
   const key = `${i}:${S.phase}:${alive}:${toCome}`;
   if (key === waveKey) return; waveKey = key;
   const inWave = S.phase === 'wave';
-  $('#waveHead').textContent = inWave ? 'The Blight upon us' : (i >= WAVES.length ? 'The Addenda' : 'The Blight ahead');
+  $('#waveHead').textContent = inWave ? '우리 위의 마름병' : (i >= WAVES.length ? '추가 항목' : '앞에 있는 마름병');
   $('#waveYear').textContent = d.year; $('#waveName').textContent = d.title; $('#waveNote').textContent = d.note;
   const pv = $('#wavePreview'); pv.innerHTML = '';
   const counts = {}; for (const g of d.groups) counts[g[0]] = (counts[g[0]] || 0) + g[1];
   for (const [type, n] of Object.entries(counts)) { const span = document.createElement('span'); span.className = 'pv'; span.title = ENEMIES[type].name + ' — ' + ENEMIES[type].trait; span.appendChild(enemyIcon(type, 26)); span.appendChild(document.createTextNode(`×${n} ${ENEMIES[type].name}`)); pv.appendChild(span); }
   const b = $('#btnStart'); b.disabled = S.phase !== 'build';
-  b.innerHTML = S.phase === 'build' ? (i === 0 ? 'Begin the first Blight <small>space</small>' : `Begin Blight ${i < WAVES.length ? roman(i + 1) : roman(i - WAVES.length + 1)} <small>space · ${d.year}</small>`) : inWave ? 'The blight is upon the sheet <small>hold the road</small>' : 'Begin the Blight';
-  $('#waveStatus').textContent = inWave ? `${alive} on the road · ${toCome} yet to come` : (i > 0 ? `${roman(i)} withstood · the lamps hold` : 'Draw your marginalia, then begin.');
+  b.innerHTML = S.phase === 'build' ? (i === 0 ? 'Begin the first Blight <small>space</small>' : `Begin Blight ${i < WAVES.length ? roman(i + 1) : roman(i - WAVES.length + 1)} <small>space · ${d.year}</small>`) : inWave ? 'The blight is upon the sheet <small>hold the road</small>' : '마름병 시작';
+  $('#waveStatus').textContent = inWave ? `${alive} on the road · ${toCome} yet to come` : (i > 0 ? `${roman(i)} withstood · the lamps hold` : '여백 장식을 그린 뒤 시작하세요.');
 }
 
 /* ============================================================
@@ -1995,10 +1995,10 @@ function clickMap(p, ptype, shift) {
   if (S.placing) {
     const type = S.placing, d = TOWERS[type];
     if (ptype === 'touch') {
-      if (!S.ghost || hyp(S.ghost.x - p.x, S.ghost.y - p.y) > 26) { S.ghost = p; S.hover = p; showTip(canPlace(type, p.x, p.y) ? `Tap again to draw the ${d.name} here` : 'Not here — the road, the sea, or another marginal is in the way', !canPlace(type, p.x, p.y), 0); return; }
+      if (!S.ghost || hyp(S.ghost.x - p.x, S.ghost.y - p.y) > 26) { S.ghost = p; S.hover = p; showTip(canPlace(type, p.x, p.y) ? `Tap again to draw the ${d.name} here` : '여기는 안 됩니다 — 길, 바다, 또는 다른 여백 장식이 방해합니다', !canPlace(type, p.x, p.y), 0); return; }
     }
     if (S.ink < d.cost) { showTip(`Not enough ink — the ${d.name} needs ${d.cost}`, true, 1800); return; }
-    if (!canPlace(type, p.x, p.y)) { showTip('Not here — the road, the sea, or another marginal is in the way', true, 1800); return; }
+    if (!canPlace(type, p.x, p.y)) { showTip('여기는 안 됩니다 — 길, 바다, 또는 다른 여백 장식이 방해합니다', true, 1800); return; }
     const t = placeTower(type, p.x, p.y);
     if (t) { S.ghost = null; if (shift && S.ink >= d.cost) { showTip(`Another ${d.name}? Draw it, or esc`, false, 0); } else { S.placing = null; S.selected = t; hideTip(); } }
     ui.dirty = true; return;
@@ -2081,7 +2081,7 @@ function boot() {
   newChart(seed);
   S.phase = 'intro';
   $('#btnUnroll').addEventListener('click', () => { const v = parseInt($('#seedNo').value, 10); const want = Number.isFinite(v) ? (v >>> 0) : S.seed; if (want !== S.seed || S.inGame || S.phase === 'over' || S.phase === 'won') newChart(want); $('#end').hidden = true; beginGame(); });
-  $('#btnReroll').addEventListener('click', () => { newChart((Math.random() * 0xFFFFFF) >>> 0); S.phase = 'intro'; $('#btnBackToSheet').hidden = true; $('#btnUnroll').textContent = 'Unroll the chart'; });
+  $('#btnReroll').addEventListener('click', () => { newChart((Math.random() * 0xFFFFFF) >>> 0); S.phase = 'intro'; $('#btnBackToSheet').hidden = true; $('#btnUnroll').textContent = '해도 펼치기'; });
   $('#btnBackToSheet').addEventListener('click', () => { $('#intro').hidden = true; });
   $('#seedNo').addEventListener('keydown', ev => { if (ev.key === 'Enter') $('#btnUnroll').click(); });
   $('#btnStart').addEventListener('click', startWave);

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -207,9 +207,9 @@ canvas{display:block;width:100%;height:auto;border-radius:14px;cursor:crosshair;
     <div class="pill life"><span class="ic">❤</span><span class="hud-num" id="livesDisplay">0</span></div>
     <div class="pill wave"><span class="ic">🌊</span><span class="hud-num" id="waveDisplay">0</span><span style="color:var(--foam-dim);font-weight:400;">/ 20</span></div>
     <div id="controls">
-      <button class="iconbtn" id="pauseBtn" title="Pause">⏸</button>
-      <button class="iconbtn" id="speedBtn" title="Speed">1×</button>
-      <button class="iconbtn" id="muteBtn" title="Mute">🔊</button>
+      <button class="iconbtn" id="pauseBtn" title="일시정지">⏸</button>
+      <button class="iconbtn" id="speedBtn" title="속도">1×</button>
+      <button class="iconbtn" id="muteBtn" title="음소거">🔊</button>
     </div>
   </header>
 
@@ -220,7 +220,7 @@ canvas{display:block;width:100%;height:auto;border-radius:14px;cursor:crosshair;
 
         <div class="overlay" id="startOverlay">
           <div class="card">
-            <h1>Abyssal Bloom</h1>
+            <h1>심연의 꽃</h1>
             <div class="tag">Bioluminescent Reef Defense</div>
             <p>Deep in a lightless trench, a living reef still glows — its <strong>Heart</strong> pulses faint and warm at the tunnel's end. Things have noticed. Things are coming.</p>
             <p>Grow your reef guardians along the current, hold the line across <strong>20 waves</strong>, and keep the Heart beating. Upgrade between waves. Spend wisely — the deep does not.</p>
@@ -247,7 +247,7 @@ canvas{display:block;width:100%;height:auto;border-radius:14px;cursor:crosshair;
 
     <aside id="sidebar">
       <section class="panel" id="buildPanel">
-        <h3>Build <span class="sm" id="buildHint">tap a creature, then a reef tile</span></h3>
+        <h3>건설 <span class="sm" id="buildHint">tap a creature, then a reef tile</span></h3>
         <div class="towerGrid" id="towerGrid"></div>
       </section>
 
@@ -1045,7 +1045,7 @@ function endGame(won){
   if(won){ SFX.victory(); log('🏆 The Heart endures. Victory!'); }
   else { SFX.gameOver(); log('💀 The reef has fallen.'); }
   document.getElementById('endTitle').textContent= won? 'The Heart Endures' : 'The Reef Has Fallen';
-  document.getElementById('endTag').textContent = won? 'Victory' : 'Defeat';
+  document.getElementById('endTag').textContent = won? '승리' : 'Defeat';
   document.getElementById('endText').textContent = won
     ? 'All twenty waves have broken against your reef. The deep retreats — for now.'
     : 'The trench grows dark. The Heart flickers out as the current sweeps in.';

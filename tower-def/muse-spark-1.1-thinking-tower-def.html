@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head><script type='text/javascript' src='https://1276535835550792.a.metaaiusercontent.com/tajFjY8ViJpy2T4Li0wNaYJIg9esY1LMm_PSIhdjTWqCQk9i-87gqM0UKKc9Oskg6Gs1qNBabjYOPChSnqYgrFODVmBnhnJpkJoABFCQkiswTHtIQNcJBTiv3RYIjGICDnbqtyr-K8OaM3YC7GzwDVWlf_trCNSe2peeQVOkowDHRfn3bcDD66b7CIYuHd5_SOwY8B4_8sdYWBwzThXqbOtAHVaCqWSI2MHQU4xmJVYcyLfgiYkG3hUFcuK50RilDdR4G1urN-cmxEqm5z3-0N6VomwH-5SvBxzwmZD2XiNqkK56RftS2l_h8nMjItBSntMayIz3_WH874-1ushX0hs5qNLy9mTgWK29Qha4XASbSxXEKUbzSym5_CXu5DuDNPB-TXHTmDuERIO1lZ2Nqt6ZdV9ynFj6hWq91S1IzClwnqDZ4CyXftL7iN0dkyg_s_64U1op7OKhGf6LFyoJwbUwX-ShacJMY3WTquCH8ikD96Zsv_6Cr1ZZEU9OdPBChoBm9Yw7ZBqCXR888zyBSfviad2VeeL5psnuYASISaaWJDIFcrl7h2M564lJGzUx2WMxRH0yudsr9YF6J5U0j3ujvu8mnfHxtuQL6mEWfiE5l9y-JwIapw6B-U962fqn7NcBTc-UTSqzAap39LhJOUkc5fTfzFdlXg'></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -271,7 +271,7 @@
   <div id="overlayCard">
     <h2>THE ATLAS THAT DREW ITSELF <span>An ink defense by Elara Quill, 1923</span></h2>
     <p>In 1923, cartographer <b>Elara Quill</b> discovered maps don't describe the world — they <em>negotiate</em> with it. Her final Atlas contains a living chart that redraws itself each night, trying to deliver itself to the Mnemonic Archive before dawn.</p>
-    <p>The white spaces between maps — <b>The Unwritten</b> — hate being defined. They send <em>Smudges, Redactors, Coffee Rings, Torn Edges and Palimpsests</em> to erase the road as you draw it.</p>
+    <p>The white spaces between maps — <b>쓰이지 않은 것</b> — hate being defined. They send <em>Smudges, Redactors, Coffee Rings, Torn Edges and Palimpsests</em> to erase the road as you draw it.</p>
     <p>You are its last <b>Cartomancer</b>. Your only weapons are drafting instruments: a compass that bites, a quill that bleeds, a brass sextant that sees too far, a wind rose that remembers gales, and a paperweight mountain heavy enough to pin down reality.</p>
     <p style="font-family:'Special Elite';font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-top:6px">How to play: Place instruments outside the ink-river. Survive 20 revisions. Between revisions you may upgrade. Integrity = 20. Ink is your currency. New Atlas = new random river.</p>
     <div class="cols">
@@ -316,12 +316,12 @@ const ENEMY_DEFS = {
   blot:       {name:"Blot", hp:28, speed:1.35, bounty:5, color:"#2b2b2b", size:8, trait:"Swift, weak. First to leak through."},
   smear:      {name:"Smear", hp:55, speed:0.95, bounty:8, color:"#3d2e2e", size:11, trait:"Leaves faint trail that slows towers? No — just ugly."},
   scribble:   {name:"Scribble Sprite", hp:38, speed:1.65, bounty:10, color:"#5a3d2a", size:9, trait:"Erratic, jitters. Hard to hit."},
-  coffee:     {name:"Coffee Ring", hp:220, speed:0.55, bounty:22, color:"#6b4a2f", size:18, trait:"Tank. Stains the river brown."},
+  coffee:     {name:"커피 얼룩", hp:220, speed:0.55, bounty:22, color:"#6b4a2f", size:18, trait:"Tank. Stains the river brown."},
   torn:       {name:"Torn Edge", hp:70, speed:1.05, bounty:14, color:"#9a8a78", size:12, trait:"On death splits into 2 Blots."},
   footnote:   {name:"Footnote Gremlin", hp:45, speed:1.8, bounty:12, color:"#444", size:8, trait:"Dodges 25% of shots."},
   redactor:   {name:"Redactor", hp:140, speed:0.85, bounty:18, color:"#111", size:13, trait:"Armored — takes -40% from Compass."},
   palimpsest: {name:"Palimpsest", hp:180, speed:0.75, bounty:20, color:"#7a6a5a", size:14, trait:"Regenerates 4 HP/sec."},
-  unwritten:  {name:"The Unwritten", hp:1200, speed:0.6, bounty:150, color:"#0a0a0a", size:28, trait:"Boss. The white that learned to walk."}
+  unwritten:  {name:"쓰이지 않은 것", hp:1200, speed:0.6, bounty:150, color:"#0a0a0a", size:28, trait:"Boss. The white that learned to walk."}
 };
 
 const TOWER_DEFS = {
@@ -395,7 +395,7 @@ const TOWER_DEFS = {
 /* 20 WAVES - hand-crafted with escalating composition */
 const WAVES = [
   {title:"First Smudges", lore:"The white learns to leak.", comp:[{t:'blot',c:12,s:22},{t:'smear',c:2,s:40}]},
-  {title:"Margin Notes", lore:"Something scribbled in the margin. It moves.", comp:[{t:'blot',c:18,s:18},{t:'scribble',c:5,s:28}]},
+  {title:"여백 메모", lore:"Something scribbled in the margin. It moves.", comp:[{t:'blot',c:18,s:18},{t:'scribble',c:5,s:28}]},
   {title:"Spilled Ink", lore:"Elara knocked her ink at 3am. It kept spreading.", comp:[{t:'blot',c:20,s:16},{t:'smear',c:6,s:22},{t:'torn',c:2,s:35}]},
   {title:"Footnotes Awake", lore:"Footnotes are supposed to stay at the bottom.", comp:[{t:'footnote',c:10,s:20},{t:'blot',c:15,s:14},{t:'smear',c:4,s:26}]},
   {title:"Coffee Rings I", lore:"First boss: a ring from 1919 that never dried.", comp:[{t:'coffee',c:1,s:0},{t:'blot',c:10,s:18},{t:'smear',c:8,s:20}], boss:'coffee'},
