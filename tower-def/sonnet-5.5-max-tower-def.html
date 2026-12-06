@@ -2993,7 +2993,7 @@ UI.renderInsp = function () {
     } else html += `<div class="upnext"><h4>Fully set</h4><p>Foil-stamped and finished. Nothing left to retune.</p></div>`;
     html += kv(T.stats(s));
     if (t.buff.rate > 0) html += `<div class="kills" style="color:var(--teal);font-style:normal;font-weight:700">Ornamented: fires ${Math.round(t.buff.rate * 100)}% faster${t.buff.dmg ? ', hits ' + Math.round(t.buff.dmg * 100) + '% harder' : ''}</div>`;
-    if (attacker) html += `<div class="seg" role="group" aria-label="Target priority">${[['first', 'First'], ['last', 'Last'], ['strong', 'Strongest'], ['fast', 'Swiftest']].map(([k, l]) => `<button type="button" data-prio="${k}" class="${t.prio === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+    if (attacker) html += `<div class="seg" role="group" aria-label="타겟 우선순위">${[['first', 'First'], ['last', 'Last'], ['strong', 'Strongest'], ['fast', 'Swiftest']].map(([k, l]) => `<button type="button" data-prio="${k}" class="${t.prio === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
     const armed = UI.sellArmed > 0;
     html += `<div class="row" style="margin-top:9px;display:flex"><button class="btn small ${armed ? 'danger' : ''}" data-act="sell" style="flex:1">${armed ? 'Really melt down?' : 'Melt down'} \u00B7 +${sellV} ink</button></div>`;
     html += upl(T, t.tier);

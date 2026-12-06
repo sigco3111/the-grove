@@ -734,48 +734,48 @@
   <!-- TOP HEADER BAR -->
   <header id="top-bar">
     <div class="brand-block">
-      <div class="brand-emblem" title="Codex Mnemosyne">M</div>
+      <div class="brand-emblem" title="코덱스 므네모시네">M</div>
       <div>
         <div class="brand-title">MNEMOSYNE</div>
-        <div class="brand-subtitle">The Marginalia War</div>
+        <div class="brand-subtitle">여백 낙서 전쟁</div>
       </div>
     </div>
 
     <div class="stats-cluster">
-      <div class="stat-pill" title="Gilded Ink used to draw & illuminate Marginalia">
-        <span class="stat-label">Gilded Ink</span>
+      <div class="stat-pill" title="여백 낙서를 그리고 채색하는 데 쓰는 금빛 잉크">
+        <span class="stat-label">금빛 잉크</span>
         <span class="stat-val gold" id="ui-ink">240</span>
       </div>
-      <div class="stat-pill" title="Integrity of the Heart-Glyph at the end of the page">
-        <span class="stat-label">Heart-Glyph</span>
+      <div class="stat-pill" title="페이지 끝 심장 글리프의 무결성">
+        <span class="stat-label">심장 글리프</span>
         <span class="stat-val crimson" id="ui-lives">20</span>
       </div>
-      <div class="stat-pill" title="Current Folio Wave">
+      <div class="stat-pill" title="현재 폴리오 웨이브">
         <span class="stat-label">웨이브</span>
         <span class="stat-val verdigris" id="ui-wave">1 / 20</span>
       </div>
-      <div class="stat-pill" title="Memories Preserved (Score)">
+      <div class="stat-pill" title="보존된 기억 (점수)">
         <span class="stat-label">점수</span>
         <span class="stat-val" id="ui-score">0</span>
       </div>
     </div>
 
     <div class="top-actions">
-      <button class="brass-btn" id="btn-speed" title="Toggle Clockwork Escapement Speed">1x Speed</button>
-      <button class="brass-btn" id="btn-autowave" title="Toggle automatic wave start">Auto-Wave: Off</button>
-      <button class="brass-btn" id="btn-rebind" title="Generate a brand new random calligraphic track">Re-bind Page</button>
-      <button class="brass-btn" id="btn-codex" title="Read the Bestiary & Marginalia Lore">Codex & Lore</button>
-      <button class="brass-btn" id="btn-audio" title="Toggle Procedural Chimes & Quill SFX">오디오: 켜짐</button>
+      <button class="brass-btn" id="btn-speed" title="태엽 탈진기 속도 전환">1배속</button>
+      <button class="brass-btn" id="btn-autowave" title="자동 웨이브 시작 켜기/끄기">자동 웨이브: 꺼짐</button>
+      <button class="brass-btn" id="btn-rebind" title="완전히 새로운 무작위 서예 트랙 생성">페이지 다시 제본</button>
+      <button class="brass-btn" id="btn-codex" title="도감과 여백 낙서 이야기 읽기">코덱스 &amp; 이야기</button>
+      <button class="brass-btn" id="btn-audio" title="절차적 차임 &amp; 깃펜 효과음 켜기/끄기">오디오: 켜짐</button>
     </div>
   </header>
 
   <!-- CHRONICLE WHISPER BAR -->
   <div id="whisper-bar">
     <div class="whisper-text" id="ui-whisper">
-      <span class="whisper-tag">Folio Footnote I:</span>
-      "In the sunken clockwork abbey, the Unwriting creeps along the spine—seeking the memory of your first summer rain."
+      <span class="whisper-tag">폴리오 각주 I:</span>
+      "가라앉은 태엽 수도원에서 '지움'이 책등을 따라 기어 다니며, 당신의 첫 여름비의 기억을 찾는다."
     </div>
-    <div class="phase-badge phase-rest" id="ui-phase-badge">Scriptorium Rest — Upgrade & Build</div>
+    <div class="phase-badge phase-rest" id="ui-phase-badge">필사실 휴식 — 업그레이드 &amp; 건설</div>
   </div>
 
   <!-- MAIN WORKSPACE -->
@@ -788,14 +788,14 @@
       <!-- WAVE FORECAST & LAUNCH -->
       <div class="panel-section">
         <div class="section-header">
-          <span>Upcoming Incursion</span>
-          <span id="ui-wave-status">Ready to Inscribe</span>
+          <span>다가오는 침입</span>
+          <span id="ui-wave-status">새길 준비 완료</span>
         </div>
         <div class="wave-box">
-          <div class="wave-title" id="ui-wave-title">Wave 1: Smudges in the Gutter</div>
+          <div class="wave-title" id="ui-wave-title">웨이브 1: 여백의 얼룩</div>
           <div class="wave-enemies" id="ui-wave-preview"></div>
           <div class="wave-controls">
-            <button class="brass-btn primary" id="btn-start-wave">Inscribe Next Wave [Space]</button>
+            <button class="brass-btn primary" id="btn-start-wave">다음 웨이브 새기기 [Space]</button>
           </div>
         </div>
       </div>
@@ -803,8 +803,8 @@
       <!-- MARGINALIA AUTOMATA PALETTE -->
       <div class="panel-section">
         <div class="section-header">
-          <span>Draw Marginalia</span>
-          <span style="font-size:0.66rem; color:#baa682;">Click Vellum to Place</span>
+          <span>여백 낙서 그리기</span>
+          <span style="font-size:0.66rem; color:#baa682;">양피지를 클릭해 배치</span>
         </div>
         <div class="tower-grid" id="tower-palette"></div>
       </div>
@@ -812,13 +812,13 @@
       <!-- TOWER INSPECTOR & 4 UPGRADES -->
       <div class="panel-section" id="inspector-panel">
         <div class="section-header">
-          <span>Rubricator's Loupe</span>
+          <span>채식사의 루페</span>
           <span id="inspector-tier-badge" style="font-size:0.68rem;"></span>
         </div>
         <div id="inspector-content">
           <div class="inspector-empty">
-            Select a Marginalia Automaton on the vellum page to inspect its clockwork, change targeting priority, or illuminate its 4 sequential upgrades.<br><br>
-            <strong>Shortcuts:</strong> [1-5] Select • [U] Upgrade • [Space] Start Wave • [Esc] Deselect
+            양피지 위의 여백 낙서 자동인형을 선택하면 태엽을 살피고, 타겟 우선순위를 바꾸고, 순차적인 4단계 업그레이드를 채색할 수 있습니다.<br><br>
+            <strong>단축키:</strong> [1-5] 선택 • [U] 업그레이드 • [Space] 웨이브 시작 • [Esc] 선택 해제
           </div>
         </div>
       </div>
@@ -829,24 +829,24 @@
 <!-- INTRO & LORE CODEX MODAL -->
 <div class="modal-backdrop" id="modal-lore">
   <div class="codex-modal">
-    <h1>Codex Mnemosyne</h1>
-    <div class="codex-sub">The Marginalia War — An Illuminated Chronicle of the Sunken Scriptorium</div>
+    <h1>코덱스 므네모시네</h1>
+    <div class="codex-sub">여백 낙서 전쟁 — 가라앉은 필사실의 채색 연대기</div>
 
     <div class="codex-tabs">
-      <button class="brass-btn active-toggle" id="tab-story">The Chronicle</button>
-      <button class="brass-btn" id="tab-towers">The 5 Marginalia</button>
-      <button class="brass-btn" id="tab-bestiary">The Unwriting Bestiary</button>
+      <button class="brass-btn active-toggle" id="tab-story">연대기</button>
+      <button class="brass-btn" id="tab-towers">다섯 여백 낙서</button>
+      <button class="brass-btn" id="tab-bestiary">지움의 도감</button>
     </div>
 
     <div id="codex-tab-story">
       <p class="lore-paragraph">
-        <span class="drop-cap">B</span>eneath a tideless leaden sea stands the Clockwork Abbey of Saint Jude of the Lost Syllable. Within its brass-ribbed scriptorium rests the <strong>Codex Mnemosyne</strong>—the last surviving illuminated manuscript containing humanity's fragile daydreams, half-remembered lullabies, the scent of petrichor, and the names of childhood imaginary friends.
+        <span class="drop-cap">B</span>eneath a tideless leaden sea stands the Clockwork Abbey of Saint Jude of the Lost Syllable. Within its brass-ribbed scriptorium rests the <strong>코덱스 므네모시네</strong>—the last surviving illuminated manuscript containing humanity's fragile daydreams, half-remembered lullabies, the scent of petrichor, and the names of childhood imaginary friends.
       </p>
       <p class="lore-paragraph">
-        Now, an entropic contagion known as <strong>The Unwriting</strong> (the Censorship of Oblivion) has infected the leather binding. From the <em>Torn Spine</em> on the margin, living inkblots, bureaucratic redaction monoliths, weeping errata wraiths, and hungry paper-mites march along the calligraphic ribbon toward the <strong>Heart-Glyph</strong> at the bottom of the page. Should they devour the Heart-Glyph, the memories inscribed upon this folio will bleach into blank, meaningless parchment forever.
+        Now, an entropic contagion known as <strong>The Unwriting</strong> (the Censorship of Oblivion) has infected the leather binding. From the <em>Torn Spine</em> on the margin, living inkblots, bureaucratic redaction monoliths, weeping errata wraiths, and hungry paper-mites march along the calligraphic ribbon toward the <strong>심장 글리프</strong> at the bottom of the page. Should they devour the Heart-Glyph, the memories inscribed upon this folio will bleach into blank, meaningless parchment forever.
       </p>
       <p class="lore-paragraph">
-        You are the <strong>Master Rubricator</strong>. Dipping your stylus in <em>Gilded Ink</em>, you must sketch living medieval-surrealist automata—brass quill-ballistas, vermilion snail-mortars, harmonic seraphim, chrono-sand hourglasses, and prismatic astrolabes—along the margins. Between every wave of the Unwriting, the Scriptorium enters a state of stillness, allowing you to illuminate four sacred tiers of upgrades upon your creations.
+        You are the <strong>Master Rubricator</strong>. Dipping your stylus in <em>금빛 잉크</em>, you must sketch living medieval-surrealist automata—brass quill-ballistas, vermilion snail-mortars, harmonic seraphim, chrono-sand hourglasses, and prismatic astrolabes—along the margins. Between every wave of the Unwriting, the Scriptorium enters a state of stillness, allowing you to illuminate four sacred tiers of upgrades upon your creations.
       </p>
     </div>
 
@@ -860,7 +860,7 @@
 
     <div class="modal-footer">
       <button class="brass-btn primary" id="btn-close-modal" style="padding: 8px 24px; font-size: 0.95rem;">
-        Unseal the Vellum & Defend the Page
+        양피지를 열어 페이지를 지켜라
       </button>
     </div>
   </div>
@@ -869,12 +869,12 @@
 <!-- END OF GAME / VICTORY MODAL -->
 <div class="modal-backdrop hidden" id="modal-endgame">
   <div class="codex-modal">
-    <h1 id="endgame-title">The Folio Endures</h1>
-    <div class="codex-sub" id="endgame-sub">The Leviathan of the Blank Page has been banished from the margins.</div>
+    <h1 id="endgame-title">폴리오는 버텨냅니다</h1>
+    <div class="codex-sub" id="endgame-sub">백지의 리바이어던이 여백에서 추방되었습니다.</div>
     <p class="lore-paragraph" id="endgame-body"></p>
     <div class="modal-footer">
-      <button class="brass-btn" id="btn-endless" style="padding: 8px 18px; display:none;">Enter Endless Apocrypha</button>
-      <button class="brass-btn primary" id="btn-restart" style="padding: 8px 20px;">Bind a New Random Folio</button>
+      <button class="brass-btn" id="btn-endless" style="padding: 8px 18px; display:none;">무한 외경 진입</button>
+      <button class="brass-btn primary" id="btn-restart" style="padding: 8px 20px;">새 무작위 폴리오 제본</button>
     </div>
   </div>
 </div>
@@ -978,8 +978,8 @@ const sfx = new ScriptoriumAudio();
 const TOWER_DEFS = [
   {
     id: 'quill',
-    name: 'Brass Quill-Ballista',
-    shortRole: 'Rapid Piercing Calligrapher',
+    name: '놋쇠 깃펜 발리스타',
+    shortRole: '고속 관통 서예가',
     cost: 75,
     range: 145,
     fireRate: 1.35, // shots per sec
@@ -989,31 +989,31 @@ const TOWER_DEFS = [
     lore: 'A tension-wound peacock-and-brass nib that fires razor-sharp serifed hyphens into errant ink.',
     upgrades: [
       {
-        name: 'I. Iron-Gall Tempering',
+        name: 'I. 오배자 담금질',
         cost: 65,
-        desc: '+14 Damage & ignores 50% of Censor Redaction armor.'
+        desc: '피해 +14, 검열 삭제 방어구의 50% 무시.'
       },
       {
-        name: 'II. Double-Nib Escapement',
+        name: 'II. 이중 펜촉 탈진기',
         cost: 110,
-        desc: 'Fires twin parallel calligraphic bolts with every release (+25% fire rate).'
+        desc: '발사할 때마다 평행한 서예 화살 2발을 쏩니다 (발사 속도 +25%).'
       },
       {
-        name: 'III. Serrated Ampersands',
+        name: 'III. 톱니 앰퍼샌드',
         cost: 165,
-        desc: 'Bolts lacerate targets with bleeding rubric ink (18 DoT/sec for 3s).'
+        desc: '화살이 대상에게 출혈성 주서 잉크 상처를 입힙니다 (3초간 초당 18 지속 피해).'
       },
       {
-        name: 'IV. The Sovereign’s Autograph',
+        name: 'IV. 군주의 서명',
         cost: 260,
-        desc: 'Bolts pierce through 3 foes in a line with a 35% chance for 2.5x Critical Rubrication.'
+        desc: '화살이 일직선상의 적 3명을 관통하며 35% 확률로 2.5배 치명적 주서를 새깁니다.'
       }
     ]
   },
   {
     id: 'snail',
-    name: 'Illuminated Snail-Mortar',
-    shortRole: 'Volatile Vermilion Splash',
+    name: '채색 달팽이 박격포',
+    shortRole: '휘발성 주홍 비말',
     cost: 110,
     range: 165,
     fireRate: 0.55,
@@ -1021,34 +1021,34 @@ const TOWER_DEFS = [
     splashRadius: 56,
     color: '#b83227',
     accent: '#e0a938',
-    lore: 'A marginalia knight atop a clockwork gastropod lobbing globes of volatile cinnabar pigment.',
+    lore: '태엽 복족류를 탄 여백 낙서 기사가 휘발성 진사 안료 구슬을 던집니다.',
     upgrades: [
       {
-        name: 'I. Cinnabar Volatility',
+        name: 'I. 진사의 휘발성',
         cost: 85,
-        desc: '+28 Splash Damage and +30% detonation blast radius.'
+        desc: '범위 피해 +28, 폭발 반경 +30%.'
       },
       {
-        name: 'II. Gilded Mucilage',
+        name: 'II. 금박 점액',
         cost: 130,
-        desc: 'Shells leave sticky gold-leaf puddles on the track that slow enemies by 35% for 3.5s.'
+        desc: '포탄이 트랙에 끈적한 금박 웅덩이를 남겨 적을 3.5초간 35% 둔화시킵니다.'
       },
       {
-        name: 'III. Cluster Illumination',
+        name: 'III. 군집 채색',
         cost: 190,
-        desc: 'Main shell bursts into 3 secondary vermilion micro-bombs around impact.'
+        desc: '주 포탄이 착탄 지점 주위에 보조 주홍 소형 폭탄 3개로 터집니다.'
       },
       {
-        name: 'IV. Solar Rubrication',
+        name: 'IV. 태양 주서',
         cost: 290,
-        desc: 'Massive sunburst detonation (+55 Damage) that shatters enemy armor and shields permanently.'
+        desc: '적의 방어구와 보호막을 영구히 부수는 거대한 햇살 폭발 (피해 +55).'
       }
     ]
   },
   {
     id: 'seraph',
-    name: 'Tuning-Fork Seraph',
-    shortRole: 'Harmonic Chain Resonance',
+    name: '소리굽쇠 세라프',
+    shortRole: '조화 연쇄 공명',
     cost: 125,
     range: 130,
     fireRate: 0.9,
@@ -1056,34 +1056,34 @@ const TOWER_DEFS = [
     chains: 2,
     color: '#469c8e',
     accent: '#f2c96d',
-    lore: 'A six-winged acoustic automaton that hums forgotten lullabies, arcing harmonic lightning across foes.',
+    lore: '잊힌 자장가를 흥얼거리며 적들 사이로 조화의 번개를 튀기는 여섯 날개 음향 자동인형.',
     upgrades: [
       {
-        name: 'I. Choir of Thirds',
+        name: 'I. 3도 합창',
         cost: 90,
-        desc: 'Harmonic arc jumps to +2 additional targets with minimal falloff (+10 Damage).'
+        desc: '조화 아크가 감쇠 거의 없이 추가 대상 +2명에게 튑니다 (피해 +10).'
       },
       {
-        name: 'II. Sub-Bass Vellum Tremor',
+        name: 'II. 저음 양피지 진동',
         cost: 140,
-        desc: 'Every 4th harmonic chord releases a shockwave that briefly micro-stuns targets for 0.45s.'
+        desc: '4번째 화음마다 충격파를 방출해 대상을 0.45초간 잠깐 기절시킵니다.'
       },
       {
-        name: 'III. Dissonant Overtones',
+        name: 'III. 불협 배음',
         cost: 195,
-        desc: 'Resonated enemies become brittle, taking +28% bonus damage from ALL towers for 4s.'
+        desc: '공명된 적은 부서지기 쉬워져 4초간 모든 타워로부터 +28% 추가 피해를 입습니다.'
       },
       {
-        name: 'IV. The Lost Chord of Orpheus',
+        name: 'IV. 오르페우스의 잃어버린 화음',
         cost: 310,
-        desc: 'Chains to 6 targets, doubles attack speed, and deals bonus true damage to bosses.'
+        desc: '6명에게 연쇄하고, 공격 속도가 2배가 되며, 보스에게 추가 고정 피해를 줍니다.'
       }
     ]
   },
   {
     id: 'hourglass',
-    name: 'Blotting-Sand Hourglass',
-    shortRole: 'Chrono-Stasis & Desiccation Aura',
+    name: '압지 모래 모래시계',
+    shortRole: '시간 정지 & 건조 오라',
     cost: 95,
     range: 115,
     fireRate: 1.0, // aura tick
@@ -1094,58 +1094,58 @@ const TOWER_DEFS = [
     lore: 'Filled with pulverized fossils of forgotten hours; showers the margin in time-slowing blotting grit.',
     upgrades: [
       {
-        name: 'I. Pumice Dusting',
+        name: 'I. 부석 가루 뿌리기',
         cost: 75,
-        desc: 'Increases slow strength to 48% and widens the blotting sand radius by 22%.'
+        desc: '둔화 강도가 48%로, 압지 모래 반경이 22% 증가합니다.'
       },
       {
-        name: 'II. Desiccating Grit',
+        name: 'II. 건조 모래',
         cost: 120,
-        desc: 'Completely halts Weeping Wraith regeneration and deals 26 erosion damage/sec in aura.'
+        desc: '우는 유령의 재생을 완전히 멈추고 오라 안에서 초당 26 침식 피해를 줍니다.'
       },
       {
-        name: 'III. Retrograde Pendulum',
+        name: 'III. 역행 진자',
         cost: 185,
-        desc: 'Every 5.5 seconds, emits a temporal chime that rewinds enemies inside range backward along the path.'
+        desc: '5.5초마다 시간의 차임을 울려 범위 내 적을 경로를 따라 뒤로 되감습니다.'
       },
       {
-        name: 'IV. Stillness of the Vault',
+        name: 'IV. 금고의 정적',
         cost: 275,
-        desc: 'Chrono-pulse freezes non-bosses solid for 1.2s and hastens nearby towers within range by +25% fire rate.'
+        desc: '시간 펄스가 보스가 아닌 적을 1.2초간 얼리고 범위 내 근처 타워의 발사 속도를 +25% 높입니다.'
       }
     ]
   },
   {
     id: 'astrolabe',
-    name: 'Prismatic Astrolabe',
-    shortRole: 'Focusing Sunbeam & Ink Condenser',
+    name: '프리즘 아스트롤라베',
+    shortRole: '집속 햇살 & 잉크 응축기',
     cost: 150,
     range: 175,
     fireRate: 4.0, // continuous ticks per sec
     damage: 14, // per tick
     color: '#6b4ca6',
     accent: '#ffd86b',
-    lore: 'A celestial lens salvaged from an astronomer’s daydream that focuses marginal sunlight and condenses Gilded Ink.',
+    lore: '천문학자의 백일몽에서 건져 낸 천상의 렌즈로, 여백의 햇빛을 모아 금빛 잉크를 응축합니다.',
     upgrades: [
       {
-        name: 'I. Quartz Collimator',
+        name: 'I. 석영 평행기',
         cost: 105,
-        desc: 'Thermal focus ramps up damage by +18% per consecutive second locked onto the same enemy (up to +140%).'
+        desc: '같은 적에 고정된 매 초마다 열 집속으로 피해가 +18% 증가합니다 (최대 +140%).'
       },
       {
-        name: 'II. Alchemical Transmutation',
+        name: 'II. 연금술 변환',
         cost: 145,
-        desc: 'Condenses +30 Gilded Ink at the end of every wave and grants +3 bonus Ink for enemies slain in range.'
+        desc: '웨이브가 끝날 때마다 금빛 잉크 +30을 응축하고 범위 내 처치한 적마다 보너스 잉크 +3을 줍니다.'
       },
       {
-        name: 'III. Birefringent Prism',
+        name: 'III. 복굴절 프리즘',
         cost: 215,
-        desc: 'Refracts a secondary golden beam onto a second target within range for 75% damage.'
+        desc: '범위 내 두 번째 대상에게 75% 피해의 보조 금빛 빔을 굴절시킵니다.'
       },
       {
-        name: 'IV. The Eye of Alexandria',
+        name: 'IV. 알렉산드리아의 눈',
         cost: 340,
-        desc: 'Massive range expansion (+45%), melts armor & regeneration instantly, and scorches bosses for +45% damage.'
+        desc: '사거리가 크게 확장(+45%)되고, 방어구와 재생을 즉시 녹이며, 보스에게 +45% 피해로 작열합니다.'
       }
     ]
   }
@@ -1153,37 +1153,37 @@ const TOWER_DEFS = [
 
 const ENEMY_DEFS = {
   mite: {
-    name: 'Feral Blot-Mite',
+    name: '사나운 얼룩 진드기',
     hp: 55,
     speed: 78,
     armor: 0,
     reward: 9,
     radius: 10,
     color: '#1b1614',
-    lore: 'Scurrying six-legged droplets of spilled iron-gall ink that feed on punctuation.'
+    lore: '구두점을 먹는, 쏟아진 오배자 잉크의 종종걸음 여섯 다리 방울.'
   },
   redaction: {
-    name: 'Censor’s Redaction Bar',
+    name: '검열관의 삭제 막대',
     hp: 190,
     speed: 38,
     armor: 12,
     reward: 18,
     radius: 15,
     color: '#111111',
-    lore: 'A heavy rectangular monolith of bureaucratic censorship. High armor resists non-piercing hits.'
+    lore: '관료적 검열의 묵직한 직사각형 모놀리스. 높은 방어력이 비관통 공격에 저항합니다.'
   },
   silverfish: {
-    name: 'Paper-Silverfish Swarm',
+    name: '종이 좀벌레 떼',
     hp: 40,
     speed: 112,
     armor: 0,
     reward: 8,
     radius: 8,
     color: '#99a3a8',
-    lore: 'Translucent cellulose-devourers that dart rapidly through calligraphic curves.'
+    lore: '서예 곡선을 따라 빠르게 내달리는 반투명 셀룰로스 포식자.'
   },
   wraith: {
-    name: 'Weeping Errata Wraith',
+    name: '우는 오자 유령',
     hp: 150,
     speed: 55,
     armor: 2,
@@ -1191,20 +1191,20 @@ const ENEMY_DEFS = {
     reward: 16,
     radius: 13,
     color: '#3f5e78',
-    lore: 'Smudged, sorrowful love letters that continuously regenerate HP unless dried by Blotting-Sand or Astrolabes.'
+    lore: '압지 모래나 아스트롤라베로 말리지 않으면 체력이 계속 재생되는, 번지고 슬픈 연애편지.'
   },
   editor: {
-    name: 'Scissors-Legged Editor',
+    name: '가위다리 편집자',
     hp: 210,
     speed: 62,
     armor: 4,
     reward: 20,
     radius: 13,
     color: '#8f2924',
-    lore: 'A tall brass-and-parchment stalker whose shear-blades snap into a frantic 1.7x sprint below 50% HP.'
+    lore: '체력 50% 미만에서 가위 날이 딱딱거리며 1.7배로 질주하는 놋쇠와 양피지의 키 큰 추적자.'
   },
   palimpsest: {
-    name: 'Palimpsest Golem',
+    name: '팰림프세스트 골렘',
     hp: 340,
     speed: 40,
     armor: 7,
@@ -1212,7 +1212,7 @@ const ENEMY_DEFS = {
     radius: 16,
     splits: true,
     color: '#8c7651',
-    lore: 'Constructed from scraped and overwritten vellum layers. Splits into two swift Scrap-Fragments when destroyed.'
+    lore: '긁어내고 덧쓴 양피지 층으로 만들어졌습니다. 파괴되면 재빠른 조각 둘로 갈라집니다.'
   },
   scrap: {
     name: 'Scrap-Fragment',
@@ -1222,10 +1222,10 @@ const ENEMY_DEFS = {
     reward: 6,
     radius: 9,
     color: '#b0976d',
-    lore: 'Torn remnant of a Palimpsest Golem racing toward the Heart-Glyph.'
+    lore: '심장 글리프를 향해 달리는 팰림프세스트 골렘의 찢어진 잔해.'
   },
   worm: {
-    name: 'Margin-Eater Worm',
+    name: '여백 먹는 벌레',
     hp: 290,
     speed: 48,
     armor: 5,
@@ -1233,10 +1233,10 @@ const ENEMY_DEFS = {
     radius: 15,
     auraShield: true,
     color: '#3c6e58',
-    lore: 'A segmented typographic centipede that exhales static ink-mist, reducing damage taken by nearby foes.'
+    lore: '정전기 잉크 안개를 내뿜어 근처 적이 받는 피해를 줄이는 마디 있는 활자 지네.'
   },
   boss1: {
-    name: 'The Grand Imprimatur',
+    name: '대인가장',
     hp: 1450,
     speed: 30,
     armor: 14,
@@ -1244,10 +1244,10 @@ const ENEMY_DEFS = {
     radius: 22,
     isBoss: true,
     color: '#8e1b15',
-    lore: 'Wave 5 Boss: A colossal crimson wax-seal juggernaut stamped by the Court of Oblivion.'
+    lore: '웨이브 5 보스: 망각 법정이 찍은 거대한 진홍 밀랍 인장 거신.'
   },
   boss2: {
-    name: 'The Hollow Lexicon',
+    name: '텅 빈 사전',
     hp: 3100,
     speed: 33,
     armor: 10,
@@ -1256,10 +1256,10 @@ const ENEMY_DEFS = {
     isBoss: true,
     summoner: true,
     color: '#2c3d59',
-    lore: 'Wave 10 Boss: An animate grimoire of erased nouns that periodically spawns Feral Blot-Mites.'
+    lore: '웨이브 10 보스: 지워진 명사들의 살아있는 마도서. 주기적으로 사나운 얼룩 진드기를 낳습니다.'
   },
   boss3: {
-    name: 'Arch-Censor Null',
+    name: '대검열관 널',
     hp: 5800,
     speed: 35,
     armor: 18,
@@ -1268,10 +1268,10 @@ const ENEMY_DEFS = {
     isBoss: true,
     dampener: true,
     color: '#1a1521',
-    lore: 'Wave 15 Boss: Projects an aura of silent censorship that slows nearby clockwork mechanisms.'
+    lore: '웨이브 15 보스: 고요한 검열의 오라를 뿜어 근처 태엽 장치를 둔화시킵니다.'
   },
   boss4: {
-    name: 'Leviathan of the Blank Page',
+    name: '백지의 리바이어던',
     hp: 11500,
     speed: 28,
     armor: 22,
@@ -1281,19 +1281,19 @@ const ENEMY_DEFS = {
     isBoss: true,
     summoner: true,
     color: '#f2ece1',
-    lore: 'Wave 20 Final Boss: A surreal serpentine void of pure un-inked emptiness seeking to bleach the Codex forever.'
+    lore: '웨이브 20 최종 보스: 코덱스를 영원히 표백하려는, 잉크 없는 공허의 초현실적 뱀.'
   }
 };
 
 // 20 Hand-Crafted Narrative Waves
 const WAVE_DATA = [
   {
-    title: 'Wave 1: Smudges in the Gutter',
-    whisper: 'Folio Footnote I: "A single drop of spilled iron-gall ink is enough to drown a childhood lullaby."',
+    title: '웨이브 1: 여백의 얼룩',
+    whisper: '폴리오 각주 I: "엎질러진 오배자 잉크 한 방울이면 어린 시절 자장가를 익사시키기에 충분하다."',
     groups: [{ type: 'mite', count: 9, interval: 1.1 }]
   },
   {
-    title: 'Wave 2: The Silverfish Rustle',
+    title: '웨이브 2: 좀벌레의 바스락거림',
     whisper: 'Folio Footnote II: "Listen closely to the binding; paper-mites are chewing through the adjectives."',
     groups: [
       { type: 'mite', count: 8, interval: 1.0 },
@@ -1301,15 +1301,15 @@ const WAVE_DATA = [
     ]
   },
   {
-    title: 'Wave 3: Bureaucracy of Oblivion',
-    whisper: 'Folio Footnote III: "First they cross out the names of the streets where we used to play."',
+    title: '웨이브 3: 망각의 관료제',
+    whisper: '폴리오 각주 III: "먼저 그들은 우리가 놀던 거리의 이름을 지운다."',
     groups: [
       { type: 'redaction', count: 4, interval: 2.0 },
       { type: 'mite', count: 10, interval: 0.85 }
     ]
   },
   {
-    title: 'Wave 4: Tears on Wet Vellum',
+    title: '웨이브 4: 젖은 양피지 위의 눈물',
     whisper: 'Folio Footnote IV: "Unfinished letters weep in the dark; only blotting sand or focused light can dry them."',
     groups: [
       { type: 'wraith', count: 6, interval: 1.5 },
@@ -1317,8 +1317,8 @@ const WAVE_DATA = [
     ]
   },
   {
-    title: 'Wave 5: THE GRAND IMPRIMATUR',
-    whisper: 'Folio Footnote V: "By decree of the Blank Court, this memory is hereby sealed and revoked!"',
+    title: '웨이브 5: 대인가장',
+    whisper: '폴리오 각주 V: "백지 법정의 명에 따라 이 기억은 봉인되고 철회되노라!"',
     groups: [
       { type: 'redaction', count: 4, interval: 1.6 },
       { type: 'boss1', count: 1, interval: 3.0 },
@@ -1326,24 +1326,24 @@ const WAVE_DATA = [
     ]
   },
   {
-    title: 'Wave 6: The Abrupt Editorial',
-    whisper: 'Folio Footnote VI: "Beware the long-legged shears—when wounded, their haste to excise grows frantic."',
+    title: '웨이브 6: 갑작스러운 편집',
+    whisper: '폴리오 각주 VI: "긴 다리 가위를 조심하라. 상처 입으면 도려내려는 조급함이 광적으로 변한다."',
     groups: [
       { type: 'editor', count: 7, interval: 1.4 },
       { type: 'wraith', count: 6, interval: 1.3 }
     ]
   },
   {
-    title: 'Wave 7: Scraped Parchment',
-    whisper: 'Folio Footnote VII: "Beneath every poem lies an older grief scraped away by the pumice stone."',
+    title: '웨이브 7: 긁어낸 양피지',
+    whisper: '폴리오 각주 VII: "모든 시 밑에는 부석에 긁혀 나간 더 오래된 슬픔이 있다."',
     groups: [
       { type: 'palimpsest', count: 5, interval: 2.1 },
       { type: 'silverfish', count: 14, interval: 0.45 }
     ]
   },
   {
-    title: 'Wave 8: Blackout Clauses',
-    whisper: 'Folio Footnote VIII: "Whole paragraphs of summer afternoons vanished behind bars of pitch."',
+    title: '웨이브 8: 암전 조항',
+    whisper: '폴리오 각주 VIII: "여름 오후의 문단 전체가 먹빛 막대 뒤로 사라졌다."',
     groups: [
       { type: 'redaction', count: 8, interval: 1.4 },
       { type: 'editor', count: 6, interval: 1.2 },
@@ -1351,8 +1351,8 @@ const WAVE_DATA = [
     ]
   },
   {
-    title: 'Wave 9: Serpents in the Kerning',
-    whisper: 'Folio Footnote IX: "The Margin-Eater coils between letters, shrouding its kin in static mist."',
+    title: '웨이브 9: 자간 속의 뱀',
+    whisper: '폴리오 각주 IX: "여백 먹는 벌레가 글자 사이에 똬리를 틀고 동족을 정전기 안개로 감싼다."',
     groups: [
       { type: 'worm', count: 4, interval: 2.4 },
       { type: 'palimpsest', count: 5, interval: 1.8 },
@@ -1360,8 +1360,8 @@ const WAVE_DATA = [
     ]
   },
   {
-    title: 'Wave 10: THE HOLLOW LEXICON',
-    whisper: 'Folio Footnote X: "A dictionary of forgotten words opens its brass clasp—and spiders pour forth."',
+    title: '웨이브 10: 텅 빈 사전',
+    whisper: '폴리오 각주 X: "잊힌 단어의 사전이 놋쇠 걸쇠를 연다. 거미들이 쏟아져 나온다."',
     groups: [
       { type: 'worm', count: 3, interval: 2.0 },
       { type: 'boss2', count: 1, interval: 3.0 },
@@ -1369,16 +1369,16 @@ const WAVE_DATA = [
     ]
   },
   {
-    title: 'Wave 11: Swarm of the Appendix',
-    whisper: 'Folio Footnote XI: "The index has come unglued! A hundred silver tails flash across the gold leaf."',
+    title: '웨이브 11: 부록의 무리',
+    whisper: '폴리오 각주 XI: "색인이 떨어져 나갔다! 백 개의 은빛 꼬리가 금박 위로 번쩍인다."',
     groups: [
       { type: 'silverfish', count: 26, interval: 0.32 },
       { type: 'wraith', count: 10, interval: 1.0 }
     ]
   },
   {
-    title: 'Wave 12: Heavy Redactions',
-    whisper: 'Folio Footnote XII: "Iron-gall and solar rubrication are required to crack such dense censorship."',
+    title: '웨이브 12: 중무장 삭제',
+    whisper: '폴리오 각주 XII: "이토록 두꺼운 검열을 깨려면 오배자 잉크와 태양 주서가 필요하다."',
     groups: [
       { type: 'redaction', count: 12, interval: 1.15 },
       { type: 'palimpsest', count: 7, interval: 1.6 },
@@ -1386,16 +1386,16 @@ const WAVE_DATA = [
     ]
   },
   {
-    title: 'Wave 13: The Cutting Room Floor',
-    whisper: 'Folio Footnote XIII: "Snip, snip, snip go the brass blades through the threads of first love."',
+    title: '웨이브 13: 잘려 나간 필름 바닥',
+    whisper: '폴리오 각주 XIII: "싹둑, 싹둑, 싹둑. 놋쇠 날이 첫사랑의 실을 끊는다."',
     groups: [
       { type: 'editor', count: 14, interval: 0.9 },
       { type: 'wraith', count: 10, interval: 1.0 }
     ]
   },
   {
-    title: 'Wave 14: Overwritten Histories',
-    whisper: 'Folio Footnote XIV: "Layers upon layers of parchment rise and fracture across the rubricated path."',
+    title: '웨이브 14: 덧쓴 역사',
+    whisper: '폴리오 각주 XIV: "겹겹의 양피지가 주서 길 위로 솟아올라 갈라진다."',
     groups: [
       { type: 'palimpsest', count: 11, interval: 1.35 },
       { type: 'worm', count: 5, interval: 1.8 },
@@ -1403,8 +1403,8 @@ const WAVE_DATA = [
     ]
   },
   {
-    title: 'Wave 15: ARCH-CENSOR NULL',
-    whisper: 'Folio Footnote XV: "His presence stills the escapement gears. Keep your Seraphim and Astrolabes burning!"',
+    title: '웨이브 15: 대검열관 널',
+    whisper: '폴리오 각주 XV: "그의 존재가 탈진기 톱니를 멈춘다. 세라프와 아스트롤라베를 계속 태우라!"',
     groups: [
       { type: 'redaction', count: 8, interval: 1.1 },
       { type: 'boss3', count: 1, interval: 2.5 },
@@ -1412,8 +1412,8 @@ const WAVE_DATA = [
     ]
   },
   {
-    title: 'Wave 16: The Drowned Inkwell',
-    whisper: 'Folio Footnote XVI: "The sea outside the monastery leaks through the skylight, swelling the errata."',
+    title: '웨이브 16: 물에 잠긴 잉크병',
+    whisper: '폴리오 각주 XVI: "수도원 밖의 바다가 천창으로 새어 들어 오자를 불린다."',
     groups: [
       { type: 'wraith', count: 16, interval: 0.75 },
       { type: 'worm', count: 6, interval: 1.5 },
@@ -1421,16 +1421,16 @@ const WAVE_DATA = [
     ]
   },
   {
-    title: 'Wave 17: March of the Monoliths',
-    whisper: 'Folio Footnote XVII: "Not a single vowel shall be spared the black bar unless our marginalia hold firm."',
+    title: '웨이브 17: 모놀리스의 행진',
+    whisper: '폴리오 각주 XVII: "우리의 여백 낙서가 버티지 못하면 모음 하나도 검은 막대를 면하지 못하리라."',
     groups: [
       { type: 'redaction', count: 16, interval: 0.9 },
       { type: 'palimpsest', count: 10, interval: 1.2 }
     ]
   },
   {
-    title: 'Wave 18: Frenzy of the Shears',
-    whisper: 'Folio Footnote XVIII: "They are trying to sever the ribbon before the final stanza can be sung!"',
+    title: '웨이브 18: 가위의 광란',
+    whisper: '폴리오 각주 XVIII: "그들은 마지막 연이 불리기 전에 리본을 끊으려 한다!"',
     groups: [
       { type: 'editor', count: 18, interval: 0.7 },
       { type: 'silverfish', count: 28, interval: 0.28 },
@@ -1438,8 +1438,8 @@ const WAVE_DATA = [
     ]
   },
   {
-    title: 'Wave 19: Penultimate Erasure',
-    whisper: 'Folio Footnote XIX: "All the heralds of Oblivion converge upon the Heart-Glyph. Illuminate every tier!"',
+    title: '웨이브 19: 마지막 전 말소',
+    whisper: '폴리오 각주 XIX: "망각의 전령들이 모두 심장 글리프로 모여든다. 모든 단계를 채색하라!"',
     groups: [
       { type: 'boss1', count: 1, interval: 2.0 },
       { type: 'palimpsest', count: 10, interval: 1.1 },
@@ -1448,8 +1448,8 @@ const WAVE_DATA = [
     ]
   },
   {
-    title: 'Wave 20: LEVIATHAN OF THE BLANK PAGE',
-    whisper: 'Folio Footnote XX: "Behold the White Whale of Un-Inked Void. Defend the Heart-Glyph with everything you have drawn!"',
+    title: '웨이브 20: 백지의 리바이어던',
+    whisper: '폴리오 각주 XX: "잉크 없는 공허의 흰 고래를 보라. 그려낸 모든 것으로 심장 글리프를 지켜라!"',
     groups: [
       { type: 'worm', count: 5, interval: 1.4 },
       { type: 'boss4', count: 1, interval: 3.0 },
@@ -1481,7 +1481,7 @@ class CalligraphicTrack {
     this.doodles = [];
     this.stains = [];
 
-    // Generate 6 columns of winding waypoints from left ("Torn Spine") to right ("Heart-Glyph")
+    // Generate 6 columns of winding waypoints from left ("Torn Spine") to right ("심장 글리프")
     const cols = 6;
     const marginX = 68;
     const marginY = 72;
@@ -1759,7 +1759,7 @@ class Tower {
               }
             }
           }
-          addFloatingText(this.x, this.y - 22, 'RETROGRADE!', '#7ee8d8');
+          addFloatingText(this.x, this.y - 22, '역행!', '#7ee8d8');
         }
       }
       this.angle += dt * 0.8;
@@ -1988,7 +1988,7 @@ class Enemy {
           const spawnD = Math.max(0, this.distTraveled + i * 16);
           game.enemies.push(new Enemy('mite', 1 + game.waveIndex * 0.12, spawnD));
         }
-        addFloatingText(this.x, this.y - 24, 'ERRATA SPAWN!', '#c99738');
+        addFloatingText(this.x, this.y - 24, '오자 출현!', '#c99738');
       }
     }
 
@@ -2175,7 +2175,7 @@ function updateProjectilesAndEffects(dt) {
             }
             dealDamage(e, dmg, proj.tower, false);
             if (isCrit) {
-              addFloatingText(e.x, e.y - 16, 'CRIT!', '#ff6e65');
+              addFloatingText(e.x, e.y - 16, '치명타!', '#ff6e65');
             }
             // Tier 3 Bleeding DoT
             if (proj.tower.tier >= 3 && !e.dead) {
@@ -2281,7 +2281,7 @@ function getWaveDescriptor(index) {
   const num = index + 1;
   return {
     title: `Apocrypha Wave ${num}: The Endless Unwriting`,
-    whisper: `Folio Footnote ${num}: "Beyond the twentieth seal, the margins stretch into infinity."`,
+    whisper: `Folio Footnote ${num}: "스무 번째 봉인 너머로 여백은 무한히 뻗어 있습니다."`,
     groups: [
       { type: 'palimpsest', count: 8 + (num % 6), interval: 1.0 },
       { type: 'editor', count: 10 + (num % 8), interval: 0.75 },
@@ -2368,12 +2368,12 @@ function triggerGameOver(victory) {
   modal.classList.remove('hidden');
 
   if (victory) {
-    title.textContent = 'The Codex Mnemosyne Endures!';
-    sub.textContent = 'All 20 Folios Defended Against the Leviathan of the Blank Page';
+    title.textContent = '코덱스 므네모시네는 버텨냅니다!';
+    sub.textContent = '백지의 리바이어던에 맞서 20개 폴리오 전부를 지켜냈습니다';
     body.innerHTML = `<span class="drop-cap">V</span>ictory is inscribed in gold leaf! Your clockwork marginalia shattered the Leviathan of the Blank Page before it could devour the Heart-Glyph. Within the sunken scriptorium, the memories of humanity—every whispered lullaby, childhood castle, and autumn afternoon—remain luminous and whole.<br><br><strong>Final Memories Preserved (Score):</strong> ${Math.round(game.score).toLocaleString()}`;
     endlessBtn.style.display = 'inline-flex';
   } else {
-    title.textContent = 'The Page Bleaches Blank';
+    title.textContent = '페이지가 백지로 표백됩니다';
     sub.textContent = 'The Heart-Glyph Was Devoured on Wave ' + (game.waveIndex + 1);
     body.innerHTML = `<span class="drop-cap">A</span>las, the Unwriting breached your marginalia defenses and drank the last drop of crimson from the Heart-Glyph. One by one, the illuminated letters faded into silent, empty parchment. Dip your quill anew and re-bind the folio to reclaim what was lost.<br><br><strong>Memories Preserved (Score):</strong> ${Math.round(game.score).toLocaleString()}`;
     endlessBtn.style.display = 'none';
@@ -2503,7 +2503,7 @@ function drawCalligraphicTrack() {
   ctx.stroke();
   ctx.setLineDash([]);
 
-  // Start Portal: "The Torn Spine" (Swirling dark ink vortex)
+  // Start Portal: "찢어진 책등" (Swirling dark ink vortex)
   const start = samples[0];
   const tNow = performance.now() * 0.002;
   ctx.save();
@@ -2522,10 +2522,10 @@ function drawCalligraphicTrack() {
   ctx.fillStyle = '#f5ebd6';
   ctx.font = 'bold 9px Georgia, serif';
   ctx.textAlign = 'center';
-  ctx.fillText('TORN SPINE', 0, 36);
+  ctx.fillText('찢어진 책등', 0, 36);
   ctx.restore();
 
-  // End Goal: "The Heart-Glyph" (Illuminated Gold & Crimson Monogram)
+  // End Goal: "심장 글리프" (Illuminated Gold & Crimson Monogram)
   const end = samples[samples.length - 1];
   ctx.save();
   ctx.translate(end.x, end.y);
@@ -2551,7 +2551,7 @@ function drawCalligraphicTrack() {
   ctx.fillStyle = '#5e1916';
   ctx.font = 'bold 9px Georgia, serif';
   ctx.textAlign = 'center';
-  ctx.fillText('HEART-GLYPH', end.x, end.y + 36);
+  ctx.fillText('심장 글리프', end.x, end.y + 36);
 }
 
 function drawTowerOnCanvas(t) {
@@ -3069,11 +3069,11 @@ function handleCanvasTap(pos) {
   if (game.selectedTowerDefIndex !== null) {
     const def = TOWER_DEFS[game.selectedTowerDefIndex];
     if (game.ink < def.cost) {
-      addFloatingText(pos.x, pos.y, 'Insufficient Gilded Ink!', '#ff6e65');
+      addFloatingText(pos.x, pos.y, '금빛 잉크가 부족합니다!', '#ff6e65');
       return;
     }
     if (!canPlaceTowerAt(pos.x, pos.y)) {
-      addFloatingText(pos.x, pos.y, 'Cannot Inscribe on Ribbon!', '#ff6e65');
+      addFloatingText(pos.x, pos.y, '리본 위에는 새길 수 없습니다!', '#ff6e65');
       return;
     }
 
@@ -3186,7 +3186,7 @@ function renderInspector() {
     const isUnlocked = idx < t.tier;
     const isNext = idx === t.tier;
     const cls = isUnlocked ? 'unlocked' : (isNext ? 'next-up' : 'locked');
-    const statusLabel = isUnlocked ? '✓ Illuminated' : `${u.cost} Ink`;
+    const statusLabel = isUnlocked ? '✓ 채색됨' : `${u.cost} Ink`;
     upgradesHTML += `
       <div class="upgrade-tier ${cls}">
         <div class="upg-head">
@@ -3232,9 +3232,9 @@ function renderInspector() {
 
     <div class="inspector-actions">
       <button class="brass-btn primary" id="btn-do-upgrade" ${!nextUpg || !canAffordNext ? 'disabled' : ''}>
-        ${nextUpg ? `Illuminate (${nextUpg.cost} Ink) [U]` : 'Fully Illuminated'}
+        ${nextUpg ? `Illuminate (${nextUpg.cost} Ink) [U]` : '완전히 채색됨'}
       </button>
-      <button class="brass-btn" id="btn-sell-tower" title="Scrape off vellum for 75% refund">
+      <button class="brass-btn" id="btn-sell-tower" title="양피지를 긁어내면 75% 환불">
         Erase (+${sellRefund})
       </button>
     </div>
@@ -3315,16 +3315,16 @@ function updateWaveUI() {
 
   if (game.waveInProgress) {
     badge.className = 'phase-badge phase-combat';
-    badge.textContent = 'The Unwriting Approaches — Defend the Folio';
+    badge.textContent = '지움이 다가옵니다 — 폴리오를 지켜라';
     startBtn.disabled = true;
-    startBtn.textContent = 'Wave In Progress...';
+    startBtn.textContent = '웨이브 진행 중...';
     statusLbl.textContent = `${game.enemies.filter(e => !e.dead).length + game.spawnQueue.length} Remaining`;
   } else {
     badge.className = 'phase-badge phase-rest';
-    badge.textContent = 'Scriptorium Rest — Upgrade & Build';
+    badge.textContent = '필사실 휴식 — 업그레이드 & 건설';
     startBtn.disabled = false;
     startBtn.textContent = `Inscribe Wave ${game.waveIndex + 1} [Space]`;
-    statusLbl.textContent = 'Between-Wave Phase';
+    statusLbl.textContent = '웨이브 사이 단계';
   }
 }
 

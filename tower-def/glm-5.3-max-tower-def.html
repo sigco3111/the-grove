@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>The Last Broadcast — KVLT Tower Defense</title>
+<title>마지막 방송 — KVLT 타워 디펜스</title>
 <style>
     :root {
         --shell: #17120c;
@@ -202,8 +202,8 @@
 
 <header>
     <div class="callsign">
-        <h1>KVLT · The Last Broadcast</h1>
-        <span class="sub">Night Light of Emberwick · 618 kHz</span>
+        <h1>KVLT · 마지막 방송</h1>
+        <span class="sub">엠버윅의 야간 등불 · 618 kHz</span>
     </div>
     <div class="onair" id="onair">방송 중</div>
 </header>
@@ -212,26 +212,26 @@
     <div class="board-wrap">
         <canvas id="board" width="960" height="660"></canvas>
         <div class="intermission" id="intermission" style="display:none">
-            <span class="hint">◄ Static clear — upgrade your apparatus, then…</span>
-            <button class="btn" id="btnWave" style="width:auto; padding:0.55rem 1.4rem">Begin Broadcast ▸</button>
+            <span class="hint">◄ 잡음이 걷혔습니다. 장비를 업그레이드한 뒤…</span>
+            <button class="btn" id="btnWave" style="width:auto; padding:0.55rem 1.4rem">방송 시작 ▸</button>
         </div>
     </div>
 
     <aside class="console">
         <div class="module">
-            <h3>Station Meters</h3>
+            <h3>방송국 계기판</h3>
             <div class="meters">
                 <div class="meter"><div class="lbl">Watts</div><div class="val" id="uiWatts">0</div></div>
                 <div class="meter"><div class="lbl">Watch</div><div class="val small" id="uiWave">—</div></div>
             </div>
             <div class="vu">
-                <div class="lbl"><span>Signal Strength</span><span id="uiLivesTxt">20 / 20</span></div>
+                <div class="lbl"><span>신호 세기</span><span id="uiLivesTxt">20 / 20</span></div>
                 <div class="vu-bar" id="vuBar"></div>
             </div>
         </div>
 
         <div class="module">
-            <h3>Apparatus Rack</h3>
+            <h3>장비 랙</h3>
             <div class="palette" id="palette"></div>
         </div>
 
@@ -241,18 +241,18 @@
         </div>
 
         <div class="module">
-            <h3>Operations Desk</h3>
+            <h3>운영 데스크</h3>
             <div class="controls">
-                <button class="ctl" id="btnPause">⏸ PAUSE</button>
+                <button class="ctl" id="btnPause">⏸ 일시정지</button>
                 <button class="ctl" id="btnSpeed">1×</button>
-                <button class="ctl" id="btnMute">♪ ON</button>
+                <button class="ctl" id="btnMute">♪ 켜짐</button>
             </div>
         </div>
 
         <div class="module">
-            <h3>Wireless Log</h3>
+            <h3>무선 기록</h3>
             <div class="wave-title" id="uiWaveName">—</div>
-            <div class="telegram" id="uiTelegram">Awaiting first watch…</div>
+            <div class="telegram" id="uiTelegram">첫 당직 대기 중…</div>
         </div>
     </aside>
 </div>
@@ -261,14 +261,14 @@
 <div class="overlay" id="introOverlay">
     <div class="ledger">
         <span class="stamp">CLASSIFIED</span>
-        <h2>Station Log — KVLT</h2>
-        <p><strong>Emberwick, the cliff. Night of the long static.</strong></p>
-        <p>They call this stretch of the dial the Dead Band, and they are right to. Every night since the mast went up in '31, this station has sung the Sleepwave across the valley — the one frequency that keeps Emberwick dreaming. The town has never known. The town must never know.</p>
-        <p>Because when the transmitter falls silent, the <strong>Hollow Hours</strong> come through. Things of pure static — Hisses, Crackles, Whistlers, Deadairs — crawling up the signal cable to smother our voice. The Operator before me learned this too slowly. I found only his headphones, still warm.</p>
-        <p>Tonight the ionosphere broke. The Hollow Hours are already on the cable, wave upon wave, and dawn is twenty-four watches away. My apparatus is old, my valves are warm, and my hand is steady.</p>
-        <p>I am the night operator. <strong>As long as KVLT broadcasts, Emberwick sleeps.</strong></p>
-        <p class="sig">— final entry, station logbook · 1937</p>
-        <button class="btn" id="btnStart">Take the Night Shift ▸</button>
+        <h2>방송국 일지 — KVLT</h2>
+        <p><strong>절벽 위의 엠버윅. 긴 잡음의 밤.</strong></p>
+        <p>사람들은 다이얼의 이 구간을 '죽은 대역'이라 부르고, 그럴 만하다. 31년에 송신탑이 선 이래 매일 밤, 이 방송국은 골짜기 너머로 잠의 파동을 노래해 왔다. 엠버윅이 계속 꿈꾸게 하는 단 하나의 주파수다. 마을은 한 번도 알지 못했다. 마을은 결코 알아서는 안 된다.</p>
+        <p>송신기가 침묵하면 <strong>텅 빈 시간</strong> 이 들이닥치기 때문이다. 순수한 잡음의 존재들, 곧 쉬익, 지직, 휘슬러, 데드에어가 신호 케이블을 타고 기어올라 우리 목소리를 질식시킨다. 나 이전의 운영자는 이를 너무 늦게 깨달았다. 내가 찾은 것은 아직 따뜻한 그의 헤드폰뿐이었다.</p>
+        <p>오늘 밤 전리층이 무너졌다. 텅 빈 시간은 이미 케이블 위에 있고, 물결에 물결이 이어지며, 새벽은 스물네 번의 당직 너머에 있다. 내 장비는 낡았고, 진공관은 따뜻하고, 내 손은 흔들리지 않는다.</p>
+        <p>나는 야간 운영자다. <strong>KVLT가 방송하는 한, 엠버윅은 잠든다.</strong></p>
+        <p class="sig">— 마지막 기록, 방송국 일지 · 1937</p>
+        <button class="btn" id="btnStart">야간 근무 시작 ▸</button>
     </div>
 </div>
 
@@ -277,7 +277,7 @@
     <div class="ledger center" id="endLedger">
         <h2 id="endTitle">—</h2>
         <p id="endBody">—</p>
-        <button class="btn" id="btnRestart">Take the Shift Again ▸</button>
+        <button class="btn" id="btnRestart">야간 근무 다시 시작 ▸</button>
     </div>
 </div>
 
@@ -411,47 +411,47 @@ function pathCells(pts) {
 // Each tower: base stats, 4 sequential upgrades. (lvl 0 = newly built)
 const TOWERS = {
     gram: {
-        name: "Gram Horn", icon: "horn", cost: 90,
-        desc: "Brass gramophone that barks a chord of concentrated lullaby at the nearest static.",
+        name: "그램 혼", icon: "horn", cost: 90,
+        desc: "가장 가까운 잡음에 농축된 자장가 화음을 내지르는 놋쇠 축음기.",
         stats: l => ({ dmg: [9, 14, 22, 34, 50][l], range: 130 + l * 18, rate: 0.85, aoe: 44 + l * 6, stun: l >= 4 ? 0.25 : 0 }),
-        upNames: ["Brass Polish", "Twin Bell", "Resonant Chamber", "The Golden Horn"],
-        upDesc: ["Sharper tones: +damage.", "Two bells sing as one.", "The horn hums itself: heavy shots.", "One chord in four hundred stops a heart."],
+        upNames: ["놋쇠 광택", "쌍둥이 종", "공명실", "황금 나팔"],
+        upDesc: ["더 날카로운 음색: +피해.", "두 종이 하나로 노래한다.", "나팔이 스스로 웅웅댄다: 묵직한 사격.", "사백 번에 한 번의 화음이 심장을 멎게 한다."],
         upCost: [60, 110, 190, 330],
         kind: "pulse"
     },
     tesla: {
-        name: "Tesla Choir", icon: "coil", cost: 130,
-        desc: "A rack of singing coils. Lightning leaps voice to voice down the static's own throats.",
+        name: "테슬라 합창단", icon: "coil", cost: 130,
+        desc: "노래하는 코일 랙. 번개가 잡음 자신의 목구멍을 따라 목소리에서 목소리로 뛰어넘는다.",
         stats: l => ({ dmg: [7, 11, 17, 26, 40][l], range: 115 + l * 14, rate: 1.0, chains: [2, 3, 3, 4, 6][l] }),
-        upNames: ["Oiled Contacts", "Second Coil", "Storm Capacitors", "Choir of Nine"],
-        upDesc: ["Sparks fly farther and truer.", "A duet: lightning forks once more.", "The air itself is loaded.", "The whole rack sings at once."],
+        upNames: ["기름칠한 접점", "두 번째 코일", "폭풍 축전기", "아홉의 합창"],
+        upDesc: ["불꽃이 더 멀리, 더 정확하게 튄다.", "이중창: 번개가 한 번 더 갈라진다.", "공기 자체가 충전되어 있다.", "랙 전체가 한꺼번에 노래한다."],
         upCost: [85, 140, 230, 400],
         kind: "chain"
     },
     valve: {
-        name: "Valve Bank", icon: "valve", cost: 110,
-        desc: "Hot triodes focus into a steady beam. The longer it holds a target, the deeper it burns — and it unmakes armour.",
+        name: "진공관 뱅크", icon: "valve", cost: 110,
+        desc: "뜨거운 삼극관이 안정적인 빔으로 모입니다. 대상을 오래 붙잡을수록 더 깊이 태우고, 방어구를 해체합니다.",
         stats: l => ({ dmg: [12, 18, 27, 40, 60][l], range: 120 + l * 15, rate: 6, ramp: [1.6, 1.8, 2.0, 2.3, 2.8][l], shred: 1 + l }),
-        upNames: ["Fresh Filaments", "Push-Pull Pair", "Mercury Vapour", "The Oven"],
-        upDesc: ["Brighter burn, faster ramp.", "Two valves, one throat.", "Blue-hot: armour slags off.", "The bench glows like a small sun."],
+        upNames: ["새 필라멘트", "푸시풀 한 쌍", "수은 증기", "오븐"],
+        upDesc: ["더 밝은 불길, 더 빠른 증폭.", "진공관 둘, 목구멍 하나.", "푸른 열기: 방어구가 슬래그로 녹아내린다.", "작업대가 작은 태양처럼 빛난다."],
         upCost: [80, 130, 210, 360],
         kind: "beam"
     },
     ghost: {
-        name: "Ghostline Aerial", icon: "mast", cost: 160,
-        desc: "A wire strung to catch whispers. Fires one aimed whisper of pure carrier wave — devastating to anything slowed or sleeping.",
+        name: "유령선 안테나", icon: "mast", cost: 160,
+        desc: "속삭임을 잡으려 쳐 놓은 전선. 순수한 반송파의 조준된 속삭임 한 발을 쏩니다. 둔화되었거나 잠든 상대에게 치명적입니다.",
         stats: l => ({ dmg: [46, 70, 105, 155, 230][l], range: 210 + l * 30, rate: 0.38, xslow: [2, 2.2, 2.5, 2.8, 3.4][l] }),
-        upNames: ["Taut Guy-Wire", "Long Wave", "Directional Reflector", "The Night Voice"],
-        upDesc: ["Quicker to speak, farther to hear.", "Reaches across the whole valley.", "A aimed mirror of copper mesh.", "One shot. One silence."],
+        upNames: ["팽팽한 지지선", "장파", "지향성 반사판", "밤의 목소리"],
+        upDesc: ["더 빨리 말하고, 더 멀리 듣는다.", "골짜기 전체에 닿는다.", "조준된 구리 그물 거울.", "한 발. 한 번의 침묵."],
         upCost: [110, 175, 280, 470],
         kind: "snipe"
     },
     lull: {
-        name: "Lullaby Loop", icon: "loop", cost: 100,
+        name: "자장가 루프", icon: "loop", cost: 100,
         desc: "A wax loop of the Sleepwave itself. Static in range forgets its hurry; sometimes it stops to listen.",
         stats: l => ({ dmg: [3, 5, 8, 12, 18][l], range: 90 + l * 20, rate: 2, slow: [0.3, 0.38, 0.46, 0.54, 0.65][l], lullChance: [0, 0, 0.02, 0.04, 0.07][l] }),
-        upNames: ["Warmer Wax", "Deeper Groove", "Half-Speed Master", "The True Sleepwave"],
-        upDesc: ["Slower loops, slower static.", "Sub-bass: they truly drag.", "Occasionally a listener halts.", "The original master. Nothing stays awake."],
+        upNames: ["더 따뜻한 왁스", "더 깊은 홈", "절반 속도 마스터", "진짜 잠의 파동"],
+        upDesc: ["더 느린 루프, 더 느린 잡음.", "초저음: 정말로 질질 끈다.", "가끔 청취자가 멈춰 선다.", "원본 마스터. 깨어 있는 것은 아무것도 없다."],
         upCost: [70, 120, 200, 350],
         kind: "aura"
     }
@@ -461,44 +461,44 @@ const TOWER_KEYS = ["gram", "tesla", "valve", "ghost", "lull"];
 // ---------- enemy definitions ----------
 // speed in px/s at 1×; hp scaled per-wave by difficulty ramp
 const ENEMIES = {
-    hiss:    { name: "Hiss",           hp: 26,  speed: 78, reward: 7,  r: 11, color: "#bfe8df", armor: 0,  desc: "Fast, thin, hateful." },
-    crackle: { name: "Crackle",        hp: 55,  speed: 52, reward: 10, r: 13, color: "#ffd27a", armor: 1,  desc: "Standard interference." },
-    whistle: { name: "Whistler",       hp: 38,  speed: 104, reward: 12, r: 10, color: "#9ad7ff", armor: 0, desc: "A rising shriek. Very fast." },
-    deadair: { name: "Deadair",        hp: 190, speed: 30, reward: 22, r: 17, color: "#8f8aa8", armor: 5,  desc: "Absence with mass. Armoured silence." },
-    wraith:  { name: "Feedback Wraith", hp: 90, speed: 44, reward: 18, r: 14, color: "#ff9ecf", armor: 0, regen: 6, desc: "Re-asserts itself unless killed quickly." },
-    echo:    { name: "Echo Twin",      hp: 70,  speed: 58, reward: 9,  r: 12, color: "#c5b3ff", armor: 0, split: "hiss", splitN: 2, desc: "Dies twice." },
-    choir:   { name: "Static Choir",   hp: 46,  speed: 66, reward: 8,  r: 10, color: "#e8e3c8", armor: 0, desc: "They arrive singing, all together." },
-    conduct: { name: "The Conductor",  hp: 900, speed: 34, reward: 90, r: 22, color: "#f0d489", armor: 6, haste: true, desc: "It beats time. Its choir quickens." },
-    channel: { name: "The Dead Channel", hp: 2400, speed: 24, reward: 200, r: 26, color: "#7ee0d2", armor: 8, spawns: "hiss", desc: "A whole dead frequency, walking." },
-    hollow:  { name: "The Hollow Hour", hp: 5200, speed: 20, reward: 500, r: 30, color: "#ff6b57", armor: 10, spawns: "crackle", haste: true, desc: "Midnight itself, leaked through." }
+    hiss:    { name: "Hiss",           hp: 26,  speed: 78, reward: 7,  r: 11, color: "#bfe8df", armor: 0,  desc: "빠르고, 가늘고, 가증스럽다." },
+    crackle: { name: "Crackle",        hp: 55,  speed: 52, reward: 10, r: 13, color: "#ffd27a", armor: 1,  desc: "표준 간섭." },
+    whistle: { name: "Whistler",       hp: 38,  speed: 104, reward: 12, r: 10, color: "#9ad7ff", armor: 0, desc: "치솟는 비명. 매우 빠름." },
+    deadair: { name: "Deadair",        hp: 190, speed: 30, reward: 22, r: 17, color: "#8f8aa8", armor: 5,  desc: "질량을 가진 부재. 장갑을 두른 침묵." },
+    wraith:  { name: "피드백 망령", hp: 90, speed: 44, reward: 18, r: 14, color: "#ff9ecf", armor: 0, regen: 6, desc: "빨리 죽이지 않으면 스스로 다시 일어납니다." },
+    echo:    { name: "에코 쌍둥이",      hp: 70,  speed: 58, reward: 9,  r: 12, color: "#c5b3ff", armor: 0, split: "hiss", splitN: 2, desc: "두 번 죽는다." },
+    choir:   { name: "잡음 합창단",   hp: 46,  speed: 66, reward: 8,  r: 10, color: "#e8e3c8", armor: 0, desc: "다 함께 노래하며 도착한다." },
+    conduct: { name: "지휘자",  hp: 900, speed: 34, reward: 90, r: 22, color: "#f0d489", armor: 6, haste: true, desc: "박자를 맞춘다. 합창이 빨라진다." },
+    channel: { name: "죽은 채널", hp: 2400, speed: 24, reward: 200, r: 26, color: "#7ee0d2", armor: 8, spawns: "hiss", desc: "죽은 주파수 전체가 걸어 다닌다." },
+    hollow:  { name: "텅 빈 시간", hp: 5200, speed: 20, reward: 500, r: 30, color: "#ff6b57", armor: 10, spawns: "crackle", haste: true, desc: "자정 그 자체가 새어 나왔다." }
 };
 
 // ---------- waves (24 watches until dawn) ----------
 const WAVES = [
-    { n: "First Watch · 12:04",  lore: "STATIC ON THE CABLE. SMALL. SINGING. — night log", g: [{ t: "hiss", c: 8, gap: 1.1 }] },
-    { n: "Second Watch · 12:47", lore: "THEY FOLLOW THE CABLE LIKE IT'S A ROPE HOME.", g: [{ t: "hiss", c: 12, gap: 0.85 }, { t: "crackle", c: 4, gap: 1.4 }] },
-    { n: "Third Watch · 1:15",   lore: "CRACKLES NOW. THEY CRUNCH UNDER THE LULLABY.", g: [{ t: "crackle", c: 10, gap: 1.0 }] },
-    { n: "Fourth Watch · 1:58",  lore: "HEARD A WHISTLE TONIGHT. NEVER A GOOD SIGN.", g: [{ t: "whistle", c: 8, gap: 0.8 }, { t: "hiss", c: 8, gap: 0.6 }] },
-    { n: "Fifth Watch · 2:30",   lore: "A CHOIRE OF STATIC, ALL VOICES AS ONE.", g: [{ t: "choir", c: 16, gap: 0.5 }, { t: "crackle", c: 6, gap: 1.0 }] },
-    { n: "Sixth Watch · 3:03",   lore: "THE HOUR OF WOLF. DEADAIR ON THE LINE — HEAVY, SILENT.", g: [{ t: "deadair", c: 4, gap: 2.2 }, { t: "hiss", c: 10, gap: 0.7 }] },
-    { n: "Seventh Watch · 3:33", lore: "THE WITCHING NUMBER. THE STATIC KNOWS IT TOO.", g: [{ t: "whistle", c: 12, gap: 0.55 }, { t: "wraith", c: 4, gap: 1.8 }] },
-    { n: "Eighth Watch · 4:00",  lore: "ECHOES ARRIVING IN PAIRS NOW. EVERYTHING ARRIVES IN PAIRS.", g: [{ t: "echo", c: 8, gap: 1.2 }, { t: "crackle", c: 8, gap: 0.9 }] },
-    { n: "Ninth Watch · 4:26",   lore: "FEEDBACK LOOP IN THE VALLEY. THE WRAITHS FEED ON IT.", g: [{ t: "wraith", c: 8, gap: 1.4 }, { t: "whistle", c: 8, gap: 0.6 }] },
-    { n: "Tenth Watch · 4:51",   lore: "THEY TESTED US TONIGHT. NEXT COMES THE PRESSURE.", g: [{ t: "deadair", c: 5, gap: 1.9 }, { t: "echo", c: 6, gap: 1.1 }, { t: "hiss", c: 12, gap: 0.5 }] },
-    { n: "Eleventh Watch · 5:09", lore: "STATIC REPORTS A CONDUCTOR ON THE CABLE. IT KEEPS TIME. IT SPEEDS THE CHOIR.", g: [{ t: "conduct", c: 1, gap: 0 }, { t: "choir", c: 14, gap: 0.55 }] },
-    { n: "Twelfth Watch · 5:22", lore: "HALF THE NIGHT IS GONE. SO IS HALF MY COFFEE.", g: [{ t: "whistle", c: 16, gap: 0.45 }, { t: "wraith", c: 6, gap: 1.3 }, { t: "crackle", c: 8, gap: 0.8 }] },
-    { n: "Thirteenth Watch · 5:34", lore: "THE HOUR THEY SAID DIDN'T EXIST. IT EXISTS.", g: [{ t: "deadair", c: 7, gap: 1.6 }, { t: "echo", c: 8, gap: 1.0 }, { t: "hiss", c: 14, gap: 0.45 }] },
-    { n: "Fourteenth Watch · 5:45", lore: "THE WHISTLERS HAVE LEARNED TO WAIT FOR EACH OTHER.", g: [{ t: "whistle", c: 20, gap: 0.4 }, { t: "choir", c: 12, gap: 0.5 }] },
-    { n: "Fifteenth Watch · 5:53", lore: "FIFTY-EIGHT MINUTES OF DARK LEFT. THEY KNOW.", g: [{ t: "conduct", c: 1, gap: 0 }, { t: "deadair", c: 6, gap: 1.5 }, { t: "wraith", c: 8, gap: 1.1 }] },
-    { n: "Sixteenth Watch · 5:58", lore: "SOMETHING BIG IS USING THE DEAD AIR AS A ROAD.", g: [{ t: "echo", c: 12, gap: 0.8 }, { t: "choir", c: 16, gap: 0.45 }, { t: "whistle", c: 10, gap: 0.4 }] },
-    { n: "Seventeenth Watch · 6:01", lore: "THE DEAD CHANNEL ITSELF. A WHOLE FREQUENCY, DEAD AND WALKING.", g: [{ t: "channel", c: 1, gap: 0 }, { t: "hiss", c: 12, gap: 0.5 }] },
-    { n: "Eighteenth Watch · 6:09", lore: "THE SKY IS NOT LIGHTENING. THE SKY IS STATIC.", g: [{ t: "deadair", c: 8, gap: 1.3 }, { t: "wraith", c: 10, gap: 1.0 }, { t: "whistle", c: 12, gap: 0.4 }] },
-    { n: "Nineteenth Watch · 6:14", lore: "TWO CONDUCTORS. THE VALLEY IS AN ORCHESTRA PIT.", g: [{ t: "conduct", c: 2, gap: 6 }, { t: "choir", c: 20, gap: 0.4 }, { t: "echo", c: 10, gap: 0.8 }] },
-    { n: "Twentieth Watch · 6:19", lore: "THEY POUR LIKE WATER NOW. HOLD THE MAST.", g: [{ t: "hiss", c: 30, gap: 0.3 }, { t: "crackle", c: 16, gap: 0.5 }, { t: "deadair", c: 6, gap: 1.4 }] },
-    { n: "Twenty-First · 6:23", lore: "BIRDS? AT THIS HOUR? NO. NOT BIRDS.", g: [{ t: "whistle", c: 24, gap: 0.32 }, { t: "wraith", c: 12, gap: 0.9 }, { t: "choir", c: 16, gap: 0.45 }] },
-    { n: "Twenty-Second · 6:27", lore: "THREE MINUTES OF NIGHT. THEY SPEND EVERYTHING.", g: [{ t: "channel", c: 1, gap: 0 }, { t: "conduct", c: 1, gap: 0 }, { t: "echo", c: 14, gap: 0.7 }] },
-    { n: "Twenty-Third · 6:29", lore: "THE MAST GLOWS. THE VALLEY HOLDS ITS BREATH. SO DO I.", g: [{ t: "deadair", c: 10, gap: 1.1 }, { t: "wraith", c: 12, gap: 0.8 }, { t: "whistle", c: 18, gap: 0.3 }, { t: "choir", c: 16, gap: 0.4 }] },
-    { n: "The Hollow Hour · 6:30", lore: "IT IS THE HOUR ITSELF. THE LAST MINUTE OF NIGHT, LEAKED THROUGH. WHEN IT DIES — DAWN.", g: [{ t: "hollow", c: 1, gap: 0 }, { t: "hiss", c: 20, gap: 0.4 }, { t: "deadair", c: 6, gap: 1.2 }] }
+    { n: "첫 번째 당직 · 12:04",  lore: "케이블에 잡음. 작다. 노래한다. — 야간 일지", g: [{ t: "hiss", c: 8, gap: 1.1 }] },
+    { n: "두 번째 당직 · 12:47", lore: "그것들이 케이블을 집으로 가는 밧줄인 양 따라온다.", g: [{ t: "hiss", c: 12, gap: 0.85 }, { t: "crackle", c: 4, gap: 1.4 }] },
+    { n: "세 번째 당직 · 1:15",   lore: "이제 지직거린다. 자장가 아래서 바스러진다.", g: [{ t: "crackle", c: 10, gap: 1.0 }] },
+    { n: "네 번째 당직 · 1:58",  lore: "오늘 밤 휘파람 소리를 들었다. 좋은 징조였던 적이 없다.", g: [{ t: "whistle", c: 8, gap: 0.8 }, { t: "hiss", c: 8, gap: 0.6 }] },
+    { n: "다섯 번째 당직 · 2:30",   lore: "잡음의 합창, 모든 목소리가 하나로.", g: [{ t: "choir", c: 16, gap: 0.5 }, { t: "crackle", c: 6, gap: 1.0 }] },
+    { n: "여섯 번째 당직 · 3:03",   lore: "늑대의 시간. 회선 위의 데드에어, 무겁고 고요하다.", g: [{ t: "deadair", c: 4, gap: 2.2 }, { t: "hiss", c: 10, gap: 0.7 }] },
+    { n: "일곱 번째 당직 · 3:33", lore: "마법의 숫자. 잡음도 그걸 안다.", g: [{ t: "whistle", c: 12, gap: 0.55 }, { t: "wraith", c: 4, gap: 1.8 }] },
+    { n: "여덟 번째 당직 · 4:00",  lore: "이제 메아리가 쌍으로 도착한다. 모든 것이 쌍으로 도착한다.", g: [{ t: "echo", c: 8, gap: 1.2 }, { t: "crackle", c: 8, gap: 0.9 }] },
+    { n: "아홉 번째 당직 · 4:26",   lore: "골짜기에 피드백 루프. 망령들이 그것을 먹고 자란다.", g: [{ t: "wraith", c: 8, gap: 1.4 }, { t: "whistle", c: 8, gap: 0.6 }] },
+    { n: "열 번째 당직 · 4:51",   lore: "오늘 밤 우릴 시험했다. 다음은 압박이다.", g: [{ t: "deadair", c: 5, gap: 1.9 }, { t: "echo", c: 6, gap: 1.1 }, { t: "hiss", c: 12, gap: 0.5 }] },
+    { n: "열한 번째 당직 · 5:09", lore: "잡음이 보고한다. 케이블 위에 지휘자가 있다. 박자를 맞추고 합창을 재촉한다.", g: [{ t: "conduct", c: 1, gap: 0 }, { t: "choir", c: 14, gap: 0.55 }] },
+    { n: "열두 번째 당직 · 5:22", lore: "밤의 절반이 지났다. 내 커피도 절반이 사라졌다.", g: [{ t: "whistle", c: 16, gap: 0.45 }, { t: "wraith", c: 6, gap: 1.3 }, { t: "crackle", c: 8, gap: 0.8 }] },
+    { n: "열세 번째 당직 · 5:34", lore: "존재하지 않는다던 시간. 존재한다.", g: [{ t: "deadair", c: 7, gap: 1.6 }, { t: "echo", c: 8, gap: 1.0 }, { t: "hiss", c: 14, gap: 0.45 }] },
+    { n: "열네 번째 당직 · 5:45", lore: "휘슬러들이 서로를 기다리는 법을 배웠다.", g: [{ t: "whistle", c: 20, gap: 0.4 }, { t: "choir", c: 12, gap: 0.5 }] },
+    { n: "열다섯 번째 당직 · 5:53", lore: "어둠이 58분 남았다. 그것들도 안다.", g: [{ t: "conduct", c: 1, gap: 0 }, { t: "deadair", c: 6, gap: 1.5 }, { t: "wraith", c: 8, gap: 1.1 }] },
+    { n: "열여섯 번째 당직 · 5:58", lore: "거대한 무언가가 데드에어를 길로 쓰고 있다.", g: [{ t: "echo", c: 12, gap: 0.8 }, { t: "choir", c: 16, gap: 0.45 }, { t: "whistle", c: 10, gap: 0.4 }] },
+    { n: "열일곱 번째 당직 · 6:01", lore: "죽은 채널 그 자체. 죽은 주파수 전체가 걸어 다닌다.", g: [{ t: "channel", c: 1, gap: 0 }, { t: "hiss", c: 12, gap: 0.5 }] },
+    { n: "열여덟 번째 당직 · 6:09", lore: "하늘이 밝아지지 않는다. 하늘이 잡음이다.", g: [{ t: "deadair", c: 8, gap: 1.3 }, { t: "wraith", c: 10, gap: 1.0 }, { t: "whistle", c: 12, gap: 0.4 }] },
+    { n: "열아홉 번째 당직 · 6:14", lore: "지휘자 둘. 골짜기는 오케스트라 피트다.", g: [{ t: "conduct", c: 2, gap: 6 }, { t: "choir", c: 20, gap: 0.4 }, { t: "echo", c: 10, gap: 0.8 }] },
+    { n: "스무 번째 당직 · 6:19", lore: "이제 물처럼 쏟아진다. 송신탑을 지켜라.", g: [{ t: "hiss", c: 30, gap: 0.3 }, { t: "crackle", c: 16, gap: 0.5 }, { t: "deadair", c: 6, gap: 1.4 }] },
+    { n: "스물한 번째 · 6:23", lore: "새? 이 시간에? 아니. 새가 아니다.", g: [{ t: "whistle", c: 24, gap: 0.32 }, { t: "wraith", c: 12, gap: 0.9 }, { t: "choir", c: 16, gap: 0.45 }] },
+    { n: "스물두 번째 · 6:27", lore: "밤이 3분 남았다. 그것들이 모든 것을 쏟아붓는다.", g: [{ t: "channel", c: 1, gap: 0 }, { t: "conduct", c: 1, gap: 0 }, { t: "echo", c: 14, gap: 0.7 }] },
+    { n: "스물세 번째 · 6:29", lore: "송신탑이 빛난다. 골짜기가 숨을 죽인다. 나도 그렇다.", g: [{ t: "deadair", c: 10, gap: 1.1 }, { t: "wraith", c: 12, gap: 0.8 }, { t: "whistle", c: 18, gap: 0.3 }, { t: "choir", c: 16, gap: 0.4 }] },
+    { n: "텅 빈 시간 · 6:30", lore: "바로 그 시간이다. 밤의 마지막 1분이 새어 나왔다. 그것이 죽으면, 새벽이다.", g: [{ t: "hollow", c: 1, gap: 0 }, { t: "hiss", c: 20, gap: 0.4 }, { t: "deadair", c: 6, gap: 1.2 }] }
 ];
 const FINAL_WAVE = WAVES.length;
 
@@ -746,7 +746,7 @@ function endGame(won) {
     G.phase = "over";
     document.getElementById("onair").classList.remove("live");
     const led = document.getElementById("endLedger");
-    document.getElementById("endTitle").textContent = won ? "Dawn." : "Dead Air.";
+    document.getElementById("endTitle").textContent = won ? "새벽." : "데드에어.";
     document.getElementById("endBody").innerHTML = won
         ? "The Hollow Hour guttered out with the last star. The mast still hums; below, Emberwick stirs, dreams folding away, nobody the wiser. The logbook closes: <em>“Broadcast uninterrupted. Going to sleep at last.”</em><br><br>Statics silenced: " + G.kills + " · Signal leaked: " + G.leaked + " · Watches survived: " + FINAL_WAVE + "/" + FINAL_WAVE
         : "The transmitter choked mid-note. For one full minute — the Station Log demands I record it — the valley heard <em>nothing</em>, and the nothing walked in. Emberwick woke into a grey that has no morning.<br><br>Statics silenced: " + G.kills + " · Watches survived: " + G.wave + "/" + FINAL_WAVE + "<br><br>Someone will find this logbook. Someone always does.";
@@ -895,7 +895,7 @@ function render() {
     // entry marker (west)
     const p0 = G.path[0];
     c.fillStyle = "rgba(232,220,192,0.5)"; c.font = "10px 'Courier New', monospace";
-    c.fillText("FROM THE DEAD BAND ▸", 8, p0.y - 22);
+    c.fillText("죽은 대역에서 ▸", 8, p0.y - 22);
 
     // the mast / transmitter (east end)
     const mast = G.path[G.path.length - 1];
@@ -1056,7 +1056,7 @@ function renderInspector() {
         "<div class='stats'>" + statLines + "</div>" + upg +
         "<div class='row'>" +
         "<button class='btn' id='btnUpg'" + (cost == null || G.watts < cost ? " disabled" : "") + ">" +
-        (cost == null ? "Fully Tuned" : "Tune ▸ " + cost + "W") + "</button>" +
+        (cost == null ? "완전 조율됨" : "Tune ▸ " + cost + "W") + "</button>" +
         "<button class='btn danger' id='btnSell'>Scrap</button></div>";
     const bu = document.getElementById("btnUpg"), bs = document.getElementById("btnSell");
     if (bu) bu.addEventListener("click", () => { if (upgradeTower(t)) { renderInspector(); syncHUD(); } });
@@ -1106,7 +1106,7 @@ canvas.addEventListener("click", ev => {
 document.getElementById("btnWave").addEventListener("click", () => { Sfx.ensure(); startWave(); syncHUD(); });
 document.getElementById("btnPause").addEventListener("click", function () {
     G.paused = !G.paused;
-    this.textContent = G.paused ? "▶ RESUME" : "⏸ PAUSE";
+    this.textContent = G.paused ? "▶ 재개" : "⏸ 일시정지";
 });
 document.getElementById("btnSpeed").addEventListener("click", function () {
     G.speed = G.speed === 1 ? 2 : G.speed === 2 ? 3 : 1;
@@ -1114,13 +1114,13 @@ document.getElementById("btnSpeed").addEventListener("click", function () {
 });
 document.getElementById("btnMute").addEventListener("click", function () {
     Sfx.setMuted(!Sfx.muted);
-    this.textContent = Sfx.muted ? "♪ OFF" : "♪ ON";
+    this.textContent = Sfx.muted ? "♪ 꺼짐" : "♪ ON";
 });
 document.getElementById("btnStart").addEventListener("click", () => {
     Sfx.ensure();
     document.getElementById("introOverlay").classList.add("hidden");
     document.getElementById("intermission").style.display = "flex";
-    document.getElementById("uiTelegram").textContent = "— FIRST WATCH BEGINS WHEN YOU ARE READY. WARM THE VALVES.";
+    document.getElementById("uiTelegram").textContent = "— 준비되면 첫 당직이 시작됩니다. 진공관을 예열하세요.";
 });
 document.getElementById("btnRestart").addEventListener("click", () => {
     document.getElementById("endOverlay").classList.add("hidden");
@@ -1129,8 +1129,8 @@ document.getElementById("btnRestart").addEventListener("click", () => {
     renderInspector(); refreshPalette(); syncHUD();
     document.getElementById("intermission").style.display = "flex";
     document.getElementById("uiWaveName").textContent = "—";
-    document.getElementById("uiTelegram").textContent = "— ANOTHER NIGHT. THE STATIC REMEMBERS YOU.";
-    document.getElementById("btnPause").textContent = "⏸ PAUSE"; G.paused = false;
+    document.getElementById("uiTelegram").textContent = "— 또 하룻밤. 잡음이 당신을 기억한다.";
+    document.getElementById("btnPause").textContent = "⏸ 일시정지"; G.paused = false;
     document.getElementById("btnSpeed").textContent = "1×"; G.speed = 1;
 });
 

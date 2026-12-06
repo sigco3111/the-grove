@@ -785,15 +785,15 @@
     <!-- Top Ledger Header -->
     <header class="ledger-header">
       <div class="brand-block">
-        <div class="brand-emblem" title="The Grand Colophon">§</div>
+        <div class="brand-emblem" title="대판권지">§</div>
         <div class="brand-titles">
           <h1>ERRATA: 시계태엽 필경실</h1>
-          <p>Anno 1889 · Grand Archival Engine &amp; Typographical Defense</p>
+          <p>서기 1889년 · 대기록 엔진 및 활자 방어</p>
         </div>
       </div>
 
       <div class="ledger-metrics">
-        <div class="metric-pill" title=" Brass Florins — Used to commission and upgrade desk instruments">
+        <div class="metric-pill" title="황동 플로린 — 책상 도구를 주문하고 업그레이드하는 데 사용">
           <span class="metric-icon">⚜</span>
           <div class="metric-data">
             <span class="metric-label">Florins</span>
@@ -801,7 +801,7 @@
           </div>
         </div>
 
-        <div class="metric-pill" title="Colophon Integrity — If reduced to 0, the Prime Manuscript unravels">
+        <div class="metric-pill" title="판권 무결성 — 0이 되면 원본 원고가 풀려 버립니다">
           <span class="metric-icon">⚙</span>
           <div class="metric-data">
             <span class="metric-label">Colophon</span>
@@ -809,26 +809,26 @@
           </div>
         </div>
 
-        <div class="metric-pill" title="Current Folio Wave">
+        <div class="metric-pill" title="현재 폴리오 웨이브">
           <span class="metric-icon">✒</span>
           <div class="metric-data">
-            <span class="metric-label">Folio Wave</span>
+            <span class="metric-label">폴리오 웨이브</span>
             <span class="metric-value wave" id="uiWave">1 / 20</span>
           </div>
         </div>
 
-        <div id="uiPhaseBadge" class="phase-badge prep">Prep Phase · Upgrade &amp; Fortify</div>
+        <div id="uiPhaseBadge" class="phase-badge prep">준비 단계 · 업그레이드 및 강화</div>
       </div>
 
       <div class="ledger-controls">
-        <button id="btnStartWave" class="brass-btn primary-action" title="Spacebar to start next wave">
-          <span>✒ Inscribe Wave 1</span>
+        <button id="btnStartWave" class="brass-btn primary-action" title="스페이스바로 다음 웨이브 시작">
+          <span>✒ 웨이브 1 새기기</span>
         </button>
-        <button id="btnSpeed" class="brass-btn" title="Cycle Engine Speed (1x / 2x / 3x)">1x Speed</button>
-        <button id="btnAutoWave" class="brass-btn" title="Toggle automatic wave start">Auto: Off</button>
-        <button id="btnNewTrack" class="brass-btn" title="Generate a brand new random capillary track">🎲 New Folio</button>
-        <button id="btnCodex" class="brass-btn" title="Read the Scriptorium Lore & Bestiary">📖 Lore &amp; Codex</button>
-        <button id="btnAudio" class="brass-btn" title="Toggle Synthesized Clockwork Acoustics">🔊 Audio</button>
+        <button id="btnSpeed" class="brass-btn" title="엔진 속도 전환 (1배 / 2배 / 3배)">1배속</button>
+        <button id="btnAutoWave" class="brass-btn" title="자동 웨이브 시작 켜기/끄기">자동: 꺼짐</button>
+        <button id="btnNewTrack" class="brass-btn" title="완전히 새로운 무작위 모세관 트랙 생성">🎲 새 폴리오</button>
+        <button id="btnCodex" class="brass-btn" title="필사실 배경 이야기와 도감 읽기">📖 배경 이야기 &amp; 코덱스</button>
+        <button id="btnAudio" class="brass-btn" title="합성 태엽 음향 켜기/끄기">🔊 오디오</button>
       </div>
     </header>
 
@@ -838,17 +838,17 @@
       <div class="drafting-column">
         <div class="epigraph-bar">
           <div class="epigraph-text" id="uiEpigraph">
-            "Folio I: An overturned bottle of iron-gall ink has awakened the marginalia. Place instruments along the capillary track."
+            "폴리오 I: 엎어진 오배자 잉크병이 여백의 낙서를 깨웠다. 모세관 트랙을 따라 도구를 배치하라."
           </div>
           <div class="epigraph-forecast" id="uiForecast">
-            Next Wave: 10× Seriph-Mite
+            다음 웨이브: 세리프 진드기 10마리
           </div>
         </div>
 
         <div class="folio-frame" id="canvasContainer">
           <canvas id="folioCanvas" width="1120" height="700"></canvas>
           <div class="wave-herald" id="waveHerald">
-            <h2 id="heraldTitle">Folio I: The Smudged Comma</h2>
+            <h2 id="heraldTitle">폴리오 I: 번진 쉼표</h2>
             <p id="heraldSub">"Beware the twitching serifs in the gutter margin..."</p>
           </div>
         </div>
@@ -856,8 +856,8 @@
         <!-- Bottom Arsenal Deck -->
         <div class="arsenal-deck">
           <div class="arsenal-header">
-            <span>Scriptorium Desk Instruments (Click card or press 1–5, then click a blank vellum tile)</span>
-            <span id="uiRefundHint">Prep Phase Active: 100% Full Florin Refund when selling or repositioning!</span>
+            <span>필사실 책상 도구 (카드를 클릭하거나 1–5를 누른 뒤 빈 양피지 칸을 클릭)</span>
+            <span id="uiRefundHint">준비 단계 활성: 판매하거나 위치를 옮길 때 플로린 100% 환불!</span>
           </div>
           <div class="tower-cards-row" id="towerCardsContainer">
             <!-- Dynamically populated by JS -->
@@ -876,11 +876,11 @@
   <div class="modal-backdrop" id="codexModal">
     <div class="modal-folio">
       <div class="modal-header">
-        <h2>📖 The Archivist's Codex: Anno 1889</h2>
-        <button class="brass-btn" id="btnCloseCodex">✕ Close Folio</button>
+        <h2>📖 기록관의 코덱스: 서기 1889년</h2>
+        <button class="brass-btn" id="btnCloseCodex">✕ 폴리오 닫기</button>
       </div>
       <div class="modal-body">
-        <h3>The Heresy of the Unbound Margin</h3>
+        <h3>묶이지 않은 여백의 이단</h3>
         <div class="lore-quote">
           "For three hundred years, the Grand Clockwork Scriptorium of Prague has transcribed the Prime Ledger—the mechanical manuscript whose brass gears and silver-nitrate ink keep causal history running on time. Tonight, Apprentice Vance knocked over a vial of alchemical Vermilion Solvent. Now, the typos have grown legs."
           <br/>— <strong>Master Artificer Erasmus Vane, Chief Censor</strong>
@@ -917,10 +917,10 @@
           </div>
         </div>
 
-        <h3 style="margin-top:18px;">Artificer's Tactical Notes</h3>
+        <h3 style="margin-top:18px;">장인의 전술 노트</h3>
         <ul>
-          <li><strong>Between-Wave Prep Phase:</strong> After each wave is cleared, time pauses so you can inspect your desk, upgrade towers across <strong>4 bespoke tiers</strong>, and sell or reposition instruments for a <strong>100% refund</strong>.</li>
-          <li><strong>Permanent Ink History:</strong> Every vanquished Errata leaves a faint typographic splatter on the vellum folio, turning each battle into a one-of-a-kind illuminated manuscript.</li>
+          <li><strong>웨이브 사이 준비 단계:</strong> After each wave is cleared, time pauses so you can inspect your desk, upgrade towers across <strong>4 bespoke tiers</strong>, and sell or reposition instruments for a <strong>100% refund</strong>.</li>
+          <li><strong>영구 잉크 기록:</strong> 쓰러진 오자마다 양피지 폴리오에 희미한 활자 얼룩이 남아, 모든 전투를 세상에 하나뿐인 채색 필사본으로 만듭니다.</li>
         </ul>
       </div>
     </div>
@@ -930,15 +930,15 @@
   <div class="modal-backdrop" id="outcomeModal">
     <div class="modal-folio" style="max-width: 520px; text-align: center;">
       <div class="modal-header">
-        <h2 id="outcomeTitle">Manuscript Preserved!</h2>
+        <h2 id="outcomeTitle">원고 보존 완료!</h2>
       </div>
       <div class="modal-body">
         <p id="outcomeMessage" style="font-size: 1rem;"></p>
         <div class="lore-quote" id="outcomeQuote"></div>
         <div style="display:flex; gap:10px; justify-content:center; margin-top:18px; flex-wrap:wrap;">
-          <button class="brass-btn primary-action" id="btnEndless" style="display:none;">∞ Continue in Apocrypha (Endless)</button>
-          <button class="brass-btn" id="btnRestartSame">↻ Replay This Folio</button>
-          <button class="brass-btn" id="btnRestartNew">🎲 Inscribe New Random Folio</button>
+          <button class="brass-btn primary-action" id="btnEndless" style="display:none;">∞ 외경에서 계속 (무한)</button>
+          <button class="brass-btn" id="btnRestartSame">↻ 이 폴리오 다시 하기</button>
+          <button class="brass-btn" id="btnRestartNew">🎲 새 무작위 폴리오 새기기</button>
         </div>
       </div>
     </div>
@@ -1109,7 +1109,7 @@
         id: 'nib',
         hotkey: '1',
         name: 'Nib-Ballista',
-        shortRole: 'Rapid Piercing Quill · Corrodes Armor',
+        shortRole: '고속 관통 깃펜 · 방어구 부식',
         cost: 60,
         color: '#d4af37',
         accent: '#2c4d75',
@@ -1122,13 +1122,13 @@
           armorShred: 0,
           critMult: 1
         },
-        lore: 'Mounted on a mahogany swivel, this tensioned calligrapher’s ballista fires hardened iridium pen-nibs capable of pinning rogue punctuation to the vellum.',
+        lore: '마호가니 회전대에 얹은 이 팽팽한 서예가의 발리스타는 단련된 이리듐 펜촉을 쏘아 날뛰는 구두점을 양피지에 못 박습니다.',
         upgrades: [
           {
-            name: 'Split-Tine Feed',
+            name: '쪼개진 촉 급송',
             cost: 45,
-            desc: '+35% Fire Rate & higher projectile velocity.',
-            lore: '"Dual capillary slits allow the spring-hopper to chamber nibs without pause."',
+            desc: '+35% 발사 속도 및 더 빠른 투사체 속도.',
+            lore: '"이중 모세관 틈새 덕에 스프링 호퍼가 쉼 없이 펜촉을 장전한다."',
             apply: (s) => { s.fireRate *= 1.35; }
           },
           {
@@ -1139,16 +1139,16 @@
             apply: (s) => { s.damage = Math.round(s.damage * 1.4); s.armorShred = 3.5; }
           },
           {
-            name: 'Escapement Repeater',
+            name: '탈진기 연발기',
             cost: 120,
-            desc: '+20% Range and fires rapid 2-Nib bursts per cycle.',
-            lore: '"A double-ratchet escapement borrowed from cathedral striking clocks."',
+            desc: '+20% 사거리, 주기마다 2발 펜촉 연사.',
+            lore: '"대성당 타종 시계에서 빌려온 이중 래칫 탈진기."',
             apply: (s) => { s.range = Math.round(s.range * 1.2); s.burst = 2; }
           },
           {
-            name: 'Sovereign Steel Nib',
+            name: '군주의 강철 펜촉',
             cost: 190,
-            desc: 'MASTERWORK: Nibs pierce through 3 enemies in a line and deal +85% Critical Damage.',
+            desc: '걸작: 펜촉이 일직선상의 적 3명을 관통하고 치명타 피해 +85%.',
             lore: '"Forged from a melted papal printing press; strikes with editorial finality."',
             apply: (s) => { s.pierce = 3; s.damage = Math.round(s.damage * 1.85); s.masterwork = true; }
           }
@@ -1158,8 +1158,8 @@
       crucible: {
         id: 'crucible',
         hotkey: '2',
-        name: 'Sealing-Wax Crucible',
-        shortRole: 'Molten Artillery · Slowing & Burning Pools',
+        name: '봉랍 도가니',
+        shortRole: '용융 포격 · 둔화 및 화염 웅덩이',
         cost: 85,
         color: '#c93b3b',
         accent: '#e5a93c',
@@ -1174,34 +1174,34 @@
           burnDps: 0,
           voidMark: false
         },
-        lore: 'Brazed copper mortar that lobs globules of boiling crimson sealing-wax onto clustered Errata.',
+        lore: '끓는 진홍 봉랍 방울을 밀집한 오자 위로 쏘아 올리는 놋쇠 구리 박격포.',
         upgrades: [
           {
-            name: 'Rosin-Flux Mixture',
+            name: '송진 융제 혼합물',
             cost: 60,
             desc: '+35% Splash Radius; leaves sticky wax pools that slow enemies by 25%.',
-            lore: '"Pine resin keeps the wax tacky long after it hits the cold vellum."',
+            lore: '"소나무 송진 덕에 차가운 양피지에 떨어진 뒤에도 밀랍이 오래 끈적하다."',
             apply: (s) => { s.splashRadius = Math.round(s.splashRadius * 1.35); s.puddleSlow = 0.25; s.puddleDuration = 3.2; }
           },
           {
-            name: "Notary's Heavy Signet",
+            name: "공증인의 묵직한 인장",
             cost: 95,
-            desc: '+50% Impact Damage and inflicts a 0.45s micro-stun on direct blast.',
-            lore: '"Stamped with a leaden chancery die that flattens rebellious script."',
+            desc: '+50% 충격 피해, 직격 시 0.45초 짧은 기절.',
+            lore: '"반역하는 글씨를 짓누르는 납 문서국 인장이 찍혀 있다."',
             apply: (s) => { s.damage = Math.round(s.damage * 1.5); s.stunTime = 0.45; }
           },
           {
-            name: 'Vermilion Pyre-Wax',
+            name: '주홍 불꽃 밀랍',
             cost: 145,
-            desc: 'Wax pools ignite with alchemical phosphorus, dealing 22 Burn DPS for 3.5s.',
-            lore: '"Cinnabar and white spirit turn every wax seal into a miniature furnace."',
+            desc: '밀랍 웅덩이가 연금술 인으로 발화해 3.5초간 초당 22 화상 피해를 줍니다.',
+            lore: '"진사와 백유가 모든 봉인을 작은 용광로로 바꾼다."',
             apply: (s) => { s.burnDps = 22; s.puddleDuration = 4.0; }
           },
           {
-            name: 'Imperial Privy Seal',
+            name: '제국 어새',
             cost: 220,
             desc: 'MASTERWORK: +60% Blast Damage; stamps enemies as VOIDED (+25% damage taken from all towers).',
-            lore: '"By royal decree: whatever lies beneath this crimson impression ceases to exist."',
+            lore: '"왕명이다: 이 진홍 인장 아래의 것은 존재하기를 멈춘다."',
             apply: (s) => { s.damage = Math.round(s.damage * 1.6); s.splashRadius += 16; s.voidMark = true; s.masterwork = true; }
           }
         ]
@@ -1211,7 +1211,7 @@
         id: 'resonator',
         hotkey: '3',
         name: 'Diapason Resonator',
-        shortRole: 'Harmonic Aura · Slows & Reveals Phantoms',
+        shortRole: '조화 오라 · 둔화 및 유령 노출',
         cost: 75,
         color: '#46b5a7',
         accent: '#d9c27e',
@@ -1223,34 +1223,34 @@
           revealsPhantoms: false,
           shatterPct: 0
         },
-        lore: 'Precision acoustic tuning fork that vibrates the drafting table, emitting concentric soundwaves that disrupt all Errata in range.',
+        lore: '정밀 음향 소리굽쇠가 제도 책상을 진동시켜 범위 내 모든 오자를 교란하는 동심원 음파를 냅니다.',
         upgrades: [
           {
-            name: 'Sympathetic Overtones',
+            name: '공감 배음',
             cost: 55,
-            desc: '+25% Harmonic Radius and increases acoustic Slow to 35%.',
-            lore: '"Hollow brass resonators beneath the vellum amplify the fundamental pitch."',
+            desc: '+25% 조화 반경, 음향 둔화 35%로 증가.',
+            lore: '"양피지 아래의 속 빈 놋쇠 공명기가 기본음을 증폭한다."',
             apply: (s) => { s.range = Math.round(s.range * 1.25); s.slowFactor = 0.35; }
           },
           {
-            name: 'Quartz Piezo-Driver',
+            name: '석영 압전 구동기',
             cost: 85,
             desc: '+30% Pulse Rate; permanently strips evasion/phasing from Footnote Phantoms.',
-            lore: '"Crystalline vibrations anchor ghostly marginalia firmly into the physical page."',
+            lore: '"수정 진동이 유령 같은 여백 낙서를 실제 지면에 단단히 고정한다."',
             apply: (s) => { s.fireRate *= 1.3; s.revealsPhantoms = true; }
           },
           {
-            name: 'Bifurcated Pitch',
+            name: '갈라진 음높이',
             cost: 135,
             desc: '+45% Pulse Damage; every 3rd wave deals bonus 6% current HP shatter damage.',
-            lore: '"A dissonant tritone interval that cracks Dried Ink and Monoliths alike."',
+            lore: '"마른 잉크와 모놀리스를 똑같이 쪼개는 불협화 삼전음."',
             apply: (s) => { s.damage = Math.round(s.damage * 1.45); s.shatterPct = 0.06; }
           },
           {
-            name: 'Chord of Un-Naming',
+            name: '이름 지우기의 화음',
             cost: 210,
-            desc: 'MASTERWORK: Huge resonant field with 50% Slow and 2x harmonic shred damage.',
-            lore: '"The mythical acoustic frequency that un-writes words back into raw ink."',
+            desc: '걸작: 둔화 50%와 조화 파쇄 피해 2배의 거대한 공명장.',
+            lore: '"글자를 도로 생잉크로 지워 버리는 전설의 음향 주파수."',
             apply: (s) => { s.range += 24; s.slowFactor = 0.50; s.damage *= 2; s.masterwork = true; }
           }
         ]
@@ -1259,8 +1259,8 @@
       loupe: {
         id: 'loupe',
         hotkey: '4',
-        name: 'Astrolabe Loupe',
-        shortRole: 'Thermal Prism Beam · Boss Melter',
+        name: '아스트롤라베 루페',
+        shortRole: '열 프리즘 빔 · 보스 용해기',
         cost: 95,
         color: '#f5b841',
         accent: '#6dcff6',
@@ -1273,34 +1273,34 @@
           secondaryBeam: false,
           solarDetonation: false
         },
-        lore: 'Gimballed brass jeweler’s loupe that focuses gaslight into a searing optical beam. Damage ramps up the longer it stays locked onto a single target.',
+        lore: '가스등을 작열하는 광학 빔으로 모으는 짐벌 놋쇠 보석상 루페. 한 대상에 고정할수록 피해가 증가합니다.',
         upgrades: [
           {
-            name: 'Achromatic Doublet',
+            name: '색지움 이중 렌즈',
             cost: 70,
-            desc: '+25% Range and +45% faster thermal focus ramp-up.',
-            lore: '"Crown and flint glass lenses eliminate chromatic dispersion."',
+            desc: '+25% 사거리, 열 집속 증폭 속도 +45%.',
+            lore: '"크라운 유리와 플린트 유리 렌즈가 색분산을 없앤다."',
             apply: (s) => { s.range = Math.round(s.range * 1.25); s.rampRate *= 1.45; }
           },
           {
-            name: 'Calcite Birefringence',
+            name: '방해석 복굴절',
             cost: 110,
-            desc: 'Splits an auxiliary refracted beam (55% power) onto a second nearby target.',
-            lore: '"Iceland spar crystal divides a single ray into ordinary and extraordinary beams."',
+            desc: '보조 굴절 빔(위력 55%)을 근처 두 번째 대상에게 쪼갭니다.',
+            lore: '"아이슬란드 스파 결정이 한 줄기 광선을 상광과 이상광으로 나눈다."',
             apply: (s) => { s.secondaryBeam = true; }
           },
           {
-            name: 'Solaris Filament',
+            name: '솔라리스 필라멘트',
             cost: 160,
-            desc: '+35% Base DPS and raises maximum thermal multiplier from 2.5× to 4.0×.',
-            lore: '"Doped thorium mantles burn with the brilliance of noon over Alexandria."',
+            desc: '+35% 기본 DPS, 최대 열 배율을 2.5배에서 4.0배로 상향.',
+            lore: '"도핑된 토륨 맨틀이 알렉산드리아의 정오처럼 눈부시게 탄다."',
             apply: (s) => { s.damage = Math.round(s.damage * 1.35); s.maxMult = 4.0; }
           },
           {
-            name: 'Oculus of the Censor',
+            name: '검열관의 눈',
             cost: 240,
             desc: 'MASTERWORK: Max thermal multiplier 5.5×; enemies erased by the beam detonate in a blinding solar flash.',
-            lore: '"Nothing escapes the all-seeing prism of the High Inquisitor."',
+            lore: '"대종교재판관의 만물을 꿰뚫는 프리즘을 벗어날 수 있는 것은 없다."',
             apply: (s) => { s.maxMult = 5.5; s.solarDetonation = true; s.masterwork = true; }
           }
         ]
@@ -1309,8 +1309,8 @@
       coil: {
         id: 'coil',
         hotkey: '5',
-        name: 'Fulcrumantic Coil',
-        shortRole: 'Chain Lightning & Florin Dividend',
+        name: '지렛대 코일',
+        shortRole: '체인 라이트닝 & 플로린 배당금',
         cost: 100,
         color: '#9d65eb',
         accent: '#72f2eb',
@@ -1324,34 +1324,34 @@
           waveDividend: 0,
           hitGoldChance: 0
         },
-        lore: 'Copper-wound Leyden jar capacitor that discharges high-voltage static arcs across multiple Errata and mints alchemical Florins.',
+        lore: '구리를 감은 라이덴병 축전기가 여러 오자에 고전압 정전기 아크를 방전하고 연금술 플로린을 주조합니다.',
         upgrades: [
           {
-            name: 'Leyden Cascade',
+            name: '라이덴 폭포',
             cost: 70,
-            desc: 'Arcs jump to +2 additional targets (5 total) with increased bounce range.',
-            lore: '"Foil-lined glass condensers store enough charge to leap across margins."',
+            desc: '아크가 추가 대상 +2명(총 5명)에게 튀고 도약 사거리가 늘어납니다.',
+            lore: '"은박을 입힌 유리 축전기가 여백을 건너뛸 만큼 전하를 저장한다."',
             apply: (s) => { s.chains = 5; }
           },
           {
-            name: 'Galvanic Stylus',
+            name: '갈바니 철필',
             cost: 115,
-            desc: '+45% Arc Damage and jolts every chained target for 0.16s.',
-            lore: '"Voltaic convulsions freeze rogue glyphs mid-stride."',
+            desc: '+45% 아크 피해, 연쇄된 모든 대상을 0.16초간 마비시킵니다.',
+            lore: '"볼타 경련이 날뛰는 글리프를 걸음 도중에 멈춰 세운다."',
             apply: (s) => { s.damage = Math.round(s.damage * 1.45); s.joltStun = 0.16; }
           },
           {
-            name: 'Tithe of the Scriptorium',
+            name: '필사실의 십일조',
             cost: 165,
-            desc: 'Mints +15 bonus Florins after every wave and +1 Florin every 10 static hits.',
-            lore: '"Electro-plating precipitates pure gold leaf out of dissolved marginalia."',
+            desc: '웨이브마다 보너스 플로린 +15, 정전기 적중 10회마다 플로린 +1 주조.',
+            lore: '"전기도금이 녹아든 여백 낙서에서 순금박을 침전시킨다."',
             apply: (s) => { s.waveDividend = 15; s.hitGoldChance = 0.10; }
           },
           {
-            name: 'Grand Fulcrum Array',
+            name: '대지렛대 어레이',
             cost: 250,
-            desc: 'MASTERWORK: Chains up to 8 targets with +55% damage, zero bounce falloff, and +25 Wave Florins.',
-            lore: '"An electrostatic thunderstorm bottled inside a desk ornament."',
+            desc: '걸작: 최대 8명 연쇄, 피해 +55%, 도약 감쇠 없음, 웨이브 플로린 +25.',
+            lore: '"책상 장식품 안에 병조림된 정전기 뇌우."',
             apply: (s) => { s.chains = 8; s.falloff = 1.0; s.damage = Math.round(s.damage * 1.55); s.waveDividend = 25; s.masterwork = true; }
           }
         ]
@@ -1377,7 +1377,7 @@
       },
       crawler: {
         id: 'crawler',
-        name: 'Cursive Crawler',
+        name: '필기체 크롤러',
         speed: 64,
         hp: 95,
         armor: 0,
@@ -1390,7 +1390,7 @@
       },
       monolith: {
         id: 'monolith',
-        name: 'Redaction Monolith',
+        name: '삭제 모놀리스',
         speed: 38,
         hp: 240,
         armor: 14, // reduces flat kinetic damage unless shredded
@@ -1403,7 +1403,7 @@
       },
       phantom: {
         id: 'phantom',
-        name: 'Footnote Phantom',
+        name: '각주 유령',
         speed: 82,
         hp: 110,
         armor: 0,
@@ -1416,7 +1416,7 @@
       },
       blot: {
         id: 'blot',
-        name: 'Palimpsest Blot',
+        name: '팰림프세스트 얼룩',
         speed: 48,
         hp: 210,
         armor: 4,
@@ -1430,7 +1430,7 @@
       },
       inkdrop: {
         id: 'inkdrop',
-        name: 'Ink-Drop Spore',
+        name: '잉크 방울 포자',
         speed: 98,
         hp: 48,
         armor: 0,
@@ -1443,7 +1443,7 @@
       },
       boss: {
         id: 'boss',
-        name: 'Illuminated Unbound',
+        name: '채색된 속박 해제자',
         speed: 30,
         hp: 1150,
         armor: 10,
@@ -1460,14 +1460,14 @@
     const WAVES_DATA = [
       {
         wave: 1,
-        title: 'Folio I: The Smudged Comma',
-        epigraph: '"An overturned vial of Vermilion Solvent has awakened the marginalia..."',
+        title: '폴리오 I: 번진 쉼표',
+        epigraph: '"엎어진 주홍 용제 병이 여백의 낙서를 깨웠다..."',
         groups: [{ type: 'mite', count: 10, interval: 0.95 }]
       },
       {
         wave: 2,
-        title: 'Folio II: Stray Ligatures',
-        epigraph: '"The copperplate script is peeling off the legal charters!"',
+        title: '폴리오 II: 길 잃은 합자',
+        epigraph: '"동판 서체가 법률 헌장에서 벗겨져 나오고 있다!"',
         groups: [
           { type: 'mite', count: 8, interval: 0.85 },
           { type: 'crawler', count: 6, interval: 1.25 }
@@ -1475,8 +1475,8 @@
       },
       {
         wave: 3,
-        title: 'Folio III: Gall-Ink Seepage',
-        epigraph: '"Dense swarms of daggers and pilcrows surge from the gutter margin."',
+        title: '폴리오 III: 오배자 잉크 스밈',
+        epigraph: '"단검표와 문단 기호의 빽빽한 무리가 여백 홈에서 쏟아져 나온다."',
         groups: [
           { type: 'crawler', count: 8, interval: 1.1 },
           { type: 'mite', count: 14, interval: 0.65 }
@@ -1484,8 +1484,8 @@
       },
       {
         wave: 4,
-        title: 'Folio IV: The Censor’s Blackout',
-        epigraph: '"Heavy Redaction Monoliths march forth. Use Acidic Gall-Ink, Wax, or Optics!"',
+        title: '폴리오 IV: 검열관의 암전',
+        epigraph: '"중무장 삭제 모놀리스가 행진해 온다. 산성 오배자 잉크, 밀랍, 광학 장치를 쓰세요!"',
         groups: [
           { type: 'monolith', count: 4, interval: 2.2 },
           { type: 'crawler', count: 8, interval: 1.0 }
@@ -1493,8 +1493,8 @@
       },
       {
         wave: 5,
-        title: 'Folio V: The Unbound Drop-Cap',
-        epigraph: '"ALERT: The gilded capital Omega has broken free of its illuminated border!"',
+        title: '폴리오 V: 속박 풀린 장식 대문자',
+        epigraph: '"경보: 금박 대문자 오메가가 채색 테두리에서 풀려났다!"',
         groups: [
           { type: 'mite', count: 12, interval: 0.65 },
           { type: 'boss', count: 1, interval: 3.0 },
@@ -1503,8 +1503,8 @@
       },
       {
         wave: 6,
-        title: 'Folio VI: Ghosts in the Apparatus',
-        epigraph: '"Footnote Phantoms flicker between the lines—Diapason Resonators reveal them!"',
+        title: '폴리오 VI: 장치 속의 유령',
+        epigraph: '"각주 유령이 행간에서 깜빡인다. 소리굽쇠 공명기로 드러내세요!"',
         groups: [
           { type: 'phantom', count: 10, interval: 0.95 },
           { type: 'mite', count: 12, interval: 0.6 }
@@ -1512,8 +1512,8 @@
       },
       {
         wave: 7,
-        title: 'Folio VII: Scraped Vellum',
-        epigraph: '"Volatile Palimpsest Blots rupture into twin Ink-Drops when punctured."',
+        title: '폴리오 VII: 긁어낸 양피지',
+        epigraph: '"불안정한 팰림프세스트 얼룩은 찔리면 쌍둥이 잉크 방울로 터진다."',
         groups: [
           { type: 'blot', count: 7, interval: 1.65 },
           { type: 'crawler', count: 10, interval: 0.9 }
@@ -1521,8 +1521,8 @@
       },
       {
         wave: 8,
-        title: 'Folio VIII: Chancery Embargo',
-        epigraph: '"Armored Redactions escorted by phasing citations—combine your instruments!"',
+        title: '폴리오 VIII: 문서국 금수 조치',
+        epigraph: '"위상 이동하는 인용구가 호위하는 장갑 삭제. 도구를 조합하세요!"',
         groups: [
           { type: 'monolith', count: 6, interval: 1.9 },
           { type: 'phantom', count: 10, interval: 0.85 }
@@ -1530,8 +1530,8 @@
       },
       {
         wave: 9,
-        title: 'Folio IX: Runaway Typesetter',
-        epigraph: '"A frantic stampede of Seriph-Mites and Cursive Crawlers floods the groove!"',
+        title: '폴리오 IX: 폭주하는 식자공',
+        epigraph: '"세리프 진드기와 필기체 크롤러의 미친 듯한 질주가 홈을 가득 채운다!"',
         groups: [
           { type: 'mite', count: 26, interval: 0.42 },
           { type: 'crawler', count: 14, interval: 0.75 },
@@ -1540,8 +1540,8 @@
       },
       {
         wave: 10,
-        title: 'Folio X: The Arch-Diphthong Æ',
-        epigraph: '"A second Illuminated Unbound strides along the silver-nitrate track!"',
+        title: '폴리오 X: 대이중모음 Æ',
+        epigraph: '"두 번째 채색된 속박 해제자가 질산은 트랙을 따라 성큼성큼 걷는다!"',
         groups: [
           { type: 'monolith', count: 5, interval: 1.8 },
           { type: 'boss', count: 1, interval: 2.5 },
@@ -1550,8 +1550,8 @@
       },
       {
         wave: 11,
-        title: 'Folio XI: Forbidden Marginalia',
-        epigraph: '"The whispered annotations of heretical alchemists refuse to stay erased."',
+        title: '폴리오 XI: 금지된 여백 낙서',
+        epigraph: '"이단 연금술사들의 속삭이는 주석은 지워지길 거부한다."',
         groups: [
           { type: 'phantom', count: 16, interval: 0.7 },
           { type: 'blot', count: 9, interval: 1.35 }
@@ -1559,8 +1559,8 @@
       },
       {
         wave: 12,
-        title: 'Folio XII: State Secrets',
-        epigraph: '"A phalanx of Redaction Monoliths attempts to black out the Colophon."',
+        title: '폴리오 XII: 국가 기밀',
+        epigraph: '"삭제 모놀리스 방진이 판권을 검게 칠하려 든다."',
         groups: [
           { type: 'monolith', count: 11, interval: 1.5 },
           { type: 'crawler', count: 14, interval: 0.7 }
@@ -1568,8 +1568,8 @@
       },
       {
         wave: 13,
-        title: 'Folio XIII: Rorschach Deluge',
-        epigraph: '"The inkwell boils over—Palimpsest Blots and Mites in overwhelming numbers!"',
+        title: '폴리오 XIII: 로르샤흐 홍수',
+        epigraph: '"잉크병이 끓어 넘친다. 압도적인 수의 팰림프세스트 얼룩과 진드기!"',
         groups: [
           { type: 'blot', count: 12, interval: 1.2 },
           { type: 'mite', count: 28, interval: 0.38 }
@@ -1577,8 +1577,8 @@
       },
       {
         wave: 14,
-        title: 'Folio XIV: Phantom Bibliography',
-        epigraph: '"Ghostly citations and heavy censor bars advance in lockstep."',
+        title: '폴리오 XIV: 유령 서지',
+        epigraph: '"유령 인용구와 두꺼운 검열 막대가 발맞춰 전진한다."',
         groups: [
           { type: 'phantom', count: 18, interval: 0.65 },
           { type: 'monolith', count: 9, interval: 1.45 },
@@ -1587,8 +1587,8 @@
       },
       {
         wave: 15,
-        title: 'Folio XV: Twin Drop-Caps (Œ & Ψ)',
-        epigraph: '"Two Illuminated Bosses march together! Focus your Astrolabe Loupes!"',
+        title: '폴리오 XV: 쌍둥이 대문자 (Œ & Ψ)',
+        epigraph: '"채색된 보스 두 마리가 함께 행진한다! 아스트롤라베 루페를 집중하세요!"',
         groups: [
           { type: 'boss', count: 1, interval: 3.0 },
           { type: 'blot', count: 8, interval: 1.1 },
@@ -1598,8 +1598,8 @@
       },
       {
         wave: 16,
-        title: 'Folio XVI: The Palimpsest Schism',
-        epigraph: '"Ancient ink layers tear open across the blueprint!"',
+        title: '폴리오 XVI: 팰림프세스트 분열',
+        epigraph: '"고대 잉크 층이 설계도 전체에서 찢어진다!"',
         groups: [
           { type: 'blot', count: 16, interval: 1.0 },
           { type: 'monolith', count: 10, interval: 1.3 }
@@ -1607,8 +1607,8 @@
       },
       {
         wave: 17,
-        title: 'Folio XVII: Electrostatic Locusts',
-        epigraph: '"Hyper-charged Seriph-Mites and Phantoms race toward the Mainspring!"',
+        title: '폴리오 XVII: 정전기 메뚜기',
+        epigraph: '"초충전된 세리프 진드기와 유령이 주 태엽을 향해 달려온다!"',
         groups: [
           { type: 'mite', count: 40, interval: 0.28 },
           { type: 'phantom', count: 22, interval: 0.55 }
@@ -1616,8 +1616,8 @@
       },
       {
         wave: 18,
-        title: 'Folio XVIII: The Grand Redaction',
-        epigraph: '"The Censor’s heaviest iron blocks descend upon the Scriptorium."',
+        title: '폴리오 XVIII: 대삭제',
+        epigraph: '"검열관의 가장 무거운 쇠 덩어리가 필사실로 내려온다."',
         groups: [
           { type: 'monolith', count: 16, interval: 1.15 },
           { type: 'blot', count: 12, interval: 1.05 },
@@ -1626,8 +1626,8 @@
       },
       {
         wave: 19,
-        title: 'Folio XIX: Penultimate Proof',
-        epigraph: '"Every class of Errata surges for one desperate assault before the final page!"',
+        title: '폴리오 XIX: 마지막 전 교정',
+        epigraph: '"마지막 쪽 전에 모든 종류의 오자가 필사적인 공격으로 쇄도한다!"',
         groups: [
           { type: 'boss', count: 1, interval: 2.5 },
           { type: 'monolith', count: 12, interval: 1.1 },
@@ -1637,8 +1637,8 @@
       },
       {
         wave: 20,
-        title: 'Folio XX: The Apocrypha Leviathan',
-        epigraph: '"FINAL FOLIO: Three Illuminated Unbounds and the entire Forbidden Index!"',
+        title: '폴리오 XX: 외경 리바이어던',
+        epigraph: '"마지막 폴리오: 채색된 속박 해제자 셋과 금서 목록 전체!"',
         groups: [
           { type: 'mite', count: 25, interval: 0.32 },
           { type: 'boss', count: 1, interval: 3.5 },
@@ -1855,7 +1855,7 @@
               <div class="upgrade-step-header">
                 <span class="upgrade-title">Tier ${idx + 2}: ${upg.name}</span>
                 <span class="upgrade-badge" style="background:${isUnlocked ? '#2d5a36' : '#120c08'};color:${isUnlocked ? '#a3f7b5' : '#ffd966'};">
-                  ${isUnlocked ? '✓ INSCRIBED' : '⚜ ' + upg.cost}
+                  ${isUnlocked ? '✓ 새겨짐' : '⚜ ' + upg.cost}
                 </span>
               </div>
               <div class="upgrade-desc">${upg.desc}</div>
@@ -2003,16 +2003,16 @@
 
       if (state.phase === 'PREP') {
         badge.className = 'phase-badge prep';
-        badge.textContent = 'Prep Phase · Upgrade & Fortify';
+        badge.textContent = '준비 단계 · 업그레이드 및 강화';
         startBtn.disabled = false;
         startBtn.innerHTML = `<span>✒ Inscribe Wave ${state.waveIndex + 1}</span>`;
-        refundHint.textContent = 'Prep Phase Active: 100% Full Florin Refund when dismantling/repositioning!';
+        refundHint.textContent = '준비 단계 활성: 철거/재배치 시 플로린 100% 환불!';
       } else if (state.phase === 'COMBAT') {
         badge.className = 'phase-badge combat';
         badge.textContent = `Wave ${state.waveIndex + 1} In Progress`;
         startBtn.disabled = true;
         startBtn.innerHTML = `<span>⚔ Defending Folio...</span>`;
-        refundHint.textContent = 'Wave Active: Towers can still be built & upgraded (75% dismantle refund).';
+        refundHint.textContent = '웨이브 진행 중: 타워를 계속 짓고 업그레이드할 수 있습니다 (철거 환불 75%).';
       }
 
       // Update wave epigraph & enemy forecast
@@ -2033,7 +2033,7 @@
       return {
         wave: index + 1,
         title: `Apocrypha Folio ${index + 1}`,
-        epigraph: '"Unindexed pages beyond the 20th Folio spill endlessly from the abyss..."',
+        epigraph: '"20번째 폴리오 너머의 목록에 없는 쪽들이 심연에서 끝없이 흘러넘친다..."',
         groups: [
           { type: 'mite', count: 20 + extra * 4, interval: 0.28 },
           { type: 'monolith', count: 10 + extra * 2, interval: 0.95 },
@@ -2061,14 +2061,14 @@
       }
 
       if (cell.type !== 'EMPTY') {
-        spawnFloatingText(c * TILE_SIZE + 35, r * TILE_SIZE + 35, 'Blocked Margin!', '#ff7b6b');
+        spawnFloatingText(c * TILE_SIZE + 35, r * TILE_SIZE + 35, '막힌 여백!', '#ff7b6b');
         return;
       }
 
       const def = TOWER_CATALOG[state.selectedTowerType];
       if (state.florins < def.cost) {
         sfx.playClick(200);
-        spawnFloatingText(c * TILE_SIZE + 35, r * TILE_SIZE + 35, 'Insufficient Florins!', '#ff7b6b');
+        spawnFloatingText(c * TILE_SIZE + 35, r * TILE_SIZE + 35, '플로린이 부족합니다!', '#ff7b6b');
         return;
       }
 
@@ -2360,7 +2360,7 @@
               p.hitIds.add(e.id);
               // Check Footnote Phantom dodge if unrevealed
               if (e.dodge > 0 && !e.revealed && Math.random() < e.dodge) {
-                spawnFloatingText(e.x, e.y - 12, 'Phased!', '#c792ea');
+                spawnFloatingText(e.x, e.y - 12, '위상 이탈!', '#c792ea');
               } else {
                 if (p.armorShred > 0) e.armorShredTimer = Math.max(e.armorShredTimer, p.armorShred);
                 inflictDamage(e, p.damage, 'KINETIC', p.sourceTower);
@@ -2576,7 +2576,7 @@
           if (Math.hypot(e.x - tower.x, e.y - tower.y) <= tower.stats.range) {
             if (tower.stats.revealsPhantoms && !e.revealed && e.dodge > 0) {
               e.revealed = true;
-              spawnFloatingText(e.x, e.y - 14, 'Revealed!', '#72f2eb');
+              spawnFloatingText(e.x, e.y - 14, '노출됨!', '#72f2eb');
             }
             if (tower.stats.slowFactor >= e.slowFactor) {
               e.slowFactor = tower.stats.slowFactor;
@@ -2629,7 +2629,7 @@
             if (tower.hitCounter >= 10) {
               tower.hitCounter = 0;
               state.florins += 1;
-              spawnFloatingText(tower.x, tower.y - 16, '+⚜1 Tithe', '#ffd966');
+              spawnFloatingText(tower.x, tower.y - 16, '+⚜1 십일조', '#ffd966');
               updateTopLedgerUI();
             }
           }
@@ -2777,14 +2777,14 @@
       const btnEndless = document.getElementById('btnEndless');
 
       if (victory) {
-        title.textContent = '⚜ The Prime Ledger is Preserved! ⚜';
+        title.textContent = '⚜ 원본 장부가 지켜졌다! ⚜';
         msg.textContent = `You successfully defended the Mainspring Colophon across all 20 Folios with ${state.lives} Integrity remaining and ${state.towers.length} clockwork instruments inscribed!`;
-        quote.textContent = '"The last rogue drop-cap has been pressed back into the vellum. The clocks of Prague chime midnight in unison." — Master Artificer Erasmus Vane';
+        quote.textContent = '"마지막 날뛰던 대문자가 양피지 속으로 눌려 들어갔다. 프라하의 시계들이 일제히 자정을 알린다." — 마스터 장인 에라스무스 베인';
         btnEndless.style.display = 'inline-flex';
       } else {
-        title.textContent = '✒ The Manuscript Has Unraveled...';
+        title.textContent = '✒ 원고가 풀려 버렸다...';
         msg.textContent = `The Errata overwhelmed the Mainspring Colophon on Folio Wave ${state.waveIndex + 1}. History itself has been misprinted.`;
-        quote.textContent = '"Alas, a single misplaced semicolon brought down an empire. Scrape the vellum clean and begin anew, Apprentice."';
+        quote.textContent = '"아아, 잘못 놓인 세미콜론 하나가 제국을 무너뜨렸다. 양피지를 깨끗이 긁어내고 다시 시작하게, 견습생."';
         btnEndless.style.display = 'none';
       }
       modal.classList.add('open');
@@ -3462,7 +3462,7 @@
 
     document.getElementById('btnAudio').addEventListener('click', (e) => {
       const muted = sfx.toggleMute();
-      e.currentTarget.textContent = muted ? '🔇 음소거' : '🔊 Audio';
+      e.currentTarget.textContent = muted ? '🔇 음소거' : '🔊 오디오';
     });
 
     // Outcome Modal Buttons

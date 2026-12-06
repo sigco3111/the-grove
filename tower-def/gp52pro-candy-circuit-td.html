@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Candy Circuit TD (No Dependencies)</title>
+  <title>캔디 서킷 TD (의존성 없음)</title>
   <style>
     :root{
       --bgA:#f7f8ff;
@@ -548,7 +548,7 @@
         <div class="logo" aria-hidden="true">🍭</div>
         <div>
           <div class="title">캔디 서킷 TD</div>
-          <div class="subtitle" id="seedLabel">Random track • Seed —</div>
+          <div class="subtitle" id="seedLabel">무작위 트랙 • 시드 —</div>
         </div>
       </div>
 
@@ -560,9 +560,9 @@
       </div>
 
       <div class="controls">
-        <button id="btnPause" class="btn" type="button">⏸ Pause</button>
+        <button id="btnPause" class="btn" type="button">⏸ 일시정지</button>
         <button id="btnSpeed" class="btn" type="button">🚀 1x</button>
-        <button id="btnStart" class="btn primary" type="button">▶ Start wave</button>
+        <button id="btnStart" class="btn primary" type="button">▶ 웨이브 시작</button>
       </div>
     </header>
 
@@ -580,9 +580,9 @@
         <section class="panel">
           <div class="panelHeader">
             <h3>건설</h3>
-            <div class="smallMuted">Planning phase only</div>
+            <div class="smallMuted">준비 단계에서만 가능</div>
           </div>
-          <div id="shop" class="shop" aria-label="Tower shop"></div>
+          <div id="shop" class="shop" aria-label="타워 상점"></div>
           <div class="tinyHint">단축키: <b>1–5</b> tower, <b>Esc</b> cancel, <b>Space</b> wave, <b>U</b> upgrade.</div>
         </section>
 
@@ -596,19 +596,19 @@
 
         <section class="panel">
           <div class="panelHeader">
-            <h3>Next wave</h3>
+            <h3>다음 웨이브</h3>
             <div class="smallMuted" id="phaseLabel">Planning</div>
           </div>
           <div id="nextWave" class="nextWave"></div>
 
           <details class="help">
-            <summary>How it works (quick)</summary>
+            <summary>하는 법 (간단히)</summary>
             <div class="helpBody">
               <ul>
-                <li>The path is random every refresh. Towers can only be built on grass tiles.</li>
+                <li>새로고침할 때마다 경로가 무작위로 바뀝니다. 타워는 잔디 칸에만 지을 수 있습니다.</li>
                 <li>You can build and upgrade <b>between</b> waves. During waves, towers fight automatically.</li>
-                <li>Some enemies are fast, some are tanky, some have armor (flat damage reduction).</li>
-                <li>Try mixing slows (🍦) + splash (🫧) + damage (🌱/🔆/🍯).</li>
+                <li>어떤 적은 빠르고, 어떤 적은 단단하고, 어떤 적은 방어구(고정 피해 감소)를 가졌습니다.</li>
+                <li>둔화(🍦) + 범위 공격(🫧) + 피해(🌱/🔆/🍯)를 섞어 보세요.</li>
               </ul>
             </div>
           </details>
@@ -617,8 +617,8 @@
     </div>
 
     <footer id="footer">
-      <div class="smallMuted">Pure HTML + Canvas. No downloads. No assets. Refresh = new track.</div>
-      <button id="btnRestart" class="btn small" type="button">↻ New random track</button>
+      <div class="smallMuted">순수 HTML + 캔버스. 다운로드 없음. 에셋 없음. 새로고침 = 새 트랙.</div>
+      <button id="btnRestart" class="btn small" type="button">↻ 새 무작위 트랙</button>
     </footer>
   </div>
 
@@ -753,7 +753,7 @@
       },
       shield: {
         id: "shield",
-        name: "Shield Cookie",
+        name: "방패 쿠키",
         icon: "🛡️",
         hp: 70,
         speed: 1.35,
@@ -767,7 +767,7 @@
       },
       tank: {
         id: "tank",
-        name: "Marsh Tank",
+        name: "늪 탱크",
         icon: "🧁",
         hp: 120,
         speed: 1.05,
@@ -781,7 +781,7 @@
       },
       boss: {
         id: "boss",
-        name: "Boss Donut",
+        name: "보스 도넛",
         icon: "🍩",
         hp: 420,
         speed: 1.15,
@@ -798,9 +798,9 @@
     const TOWERS = [
       {
         id: "sprout",
-        name: "Sprout Shooter",
+        name: "새싹 슈터",
         icon: "🌱",
-        desc: "Fast single‑target shots.",
+        desc: "빠른 단일 대상 사격.",
         cost: 60,
         mode: "projectile",
         base: {
@@ -815,36 +815,36 @@
         },
         upgrades: [
           {
-            name: "Double Peas",
+            name: "쌍완두",
             cost: 40,
-            desc: "Shoots two peas at once.",
+            desc: "완두콩 두 개를 동시에 쏩니다.",
             apply: (s) => { s.projectiles += 1; s.interval *= 1.05; }
           },
           {
-            name: "Vine Sight",
+            name: "덩굴 조준",
             cost: 65,
-            desc: "+Range and smarter target focus.",
+            desc: "+사거리와 더 똑똑한 타겟 집중.",
             apply: (s, t) => { s.range += 0.65; t.flags.smartAim = true; }
           },
           {
-            name: "Thorn Tips",
+            name: "가시 끝",
             cost: 90,
-            desc: "+Damage (thornier peas).",
+            desc: "+피해 (더 가시 돋친 완두콩).",
             apply: (s) => { s.damage *= 1.7; s.critChance = 0.08; }
           },
           {
-            name: "Sprout Storm",
+            name: "새싹 폭풍",
             cost: 140,
-            desc: "Every 5th attack becomes a burst.",
+            desc: "5번째 공격마다 연발 사격이 됩니다.",
             apply: (s, t) => { t.flags.burstEvery = 5; t.flags.burstBonus = 3; s.interval *= 0.93; }
           }
         ]
       },
       {
         id: "frost",
-        name: "Frost Scoop",
+        name: "서리 스쿱",
         icon: "🍦",
-        desc: "Slows enemies (and later splashes).",
+        desc: "적을 둔화시킵니다 (이후 범위 피해도).",
         cost: 80,
         mode: "projectile",
         base: {
@@ -859,36 +859,36 @@
         },
         upgrades: [
           {
-            name: "Colder Cream",
+            name: "더 차가운 크림",
             cost: 55,
-            desc: "Stronger slow and longer chill.",
+            desc: "더 강한 둔화와 더 긴 냉기.",
             apply: (s) => { s.slowMult = 0.55; s.slowTime = 2.2; s.damage += 1; }
           },
           {
-            name: "Bigger Scoop",
+            name: "더 큰 스쿱",
             cost: 75,
-            desc: "Chill splashes to nearby enemies.",
+            desc: "냉기가 근처 적에게 튑니다.",
             apply: (s) => { s.splash = 0.85; }
           },
           {
-            name: "Icicle Chips",
+            name: "고드름 칩",
             cost: 110,
-            desc: "Build chill stacks → brief freeze.",
+            desc: "냉기를 쌓아 → 잠깐 동결.",
             apply: (s, t) => { s.damage += 2; t.flags.chillStacks = true; }
           },
           {
-            name: "Blizzard Bowl",
+            name: "블리자드 볼",
             cost: 160,
-            desc: "Adds a small slowing aura.",
+            desc: "작은 둔화 오라를 추가합니다.",
             apply: (s, t) => { t.flags.auraSlow = { r: 1.6, mult: 0.82 }; s.interval *= 0.88; }
           }
         ]
       },
       {
         id: "bubble",
-        name: "Bubble Cannon",
+        name: "버블 캐논",
         icon: "🫧",
-        desc: "Chunky splash damage.",
+        desc: "묵직한 범위 피해.",
         cost: 110,
         mode: "projectile",
         base: {
@@ -901,36 +901,36 @@
         },
         upgrades: [
           {
-            name: "Bouncier Bubbles",
+            name: "더 통통 튀는 거품",
             cost: 85,
-            desc: "Shots bounce to a second target.",
+            desc: "발사체가 두 번째 대상으로 튕깁니다.",
             apply: (s) => { s.chain = { jumps: 1, r: 1.7, mult: 0.65 }; }
           },
           {
-            name: "Pressure Pump",
+            name: "압력 펌프",
             cost: 120,
-            desc: "Faster firing.",
+            desc: "더 빠른 발사.",
             apply: (s) => { s.interval *= 0.77; }
           },
           {
-            name: "Seafoam Mix",
+            name: "바다거품 믹스",
             cost: 150,
-            desc: "Soaks targets → they take more damage.",
+            desc: "대상을 적셔서 → 더 많은 피해를 입습니다.",
             apply: (s) => { s.vuln = { mult: 1.12, time: 2.5 }; }
           },
           {
-            name: "Tsunami Tank",
+            name: "쓰나미 탱크",
             cost: 220,
-            desc: "Bigger splash and a brief speed dip.",
+            desc: "더 큰 범위와 잠깐의 속도 저하.",
             apply: (s) => { s.damage += 8; s.splash += 0.6; s.hitSlow = { mult: 0.82, time: 0.9 }; }
           }
         ]
       },
       {
         id: "prism",
-        name: "Sunbeam Prism",
+        name: "햇살 프리즘",
         icon: "🔆",
-        desc: "Beam damage (great vs armor).",
+        desc: "빔 피해 (방어구에 강함).",
         cost: 140,
         mode: "beam",
         base: {
@@ -941,36 +941,36 @@
         },
         upgrades: [
           {
-            name: "Polished Prism",
+            name: "광택 프리즘",
             cost: 120,
-            desc: "+Range and stronger beam.",
+            desc: "+사거리와 더 강한 빔.",
             apply: (s) => { s.range += 0.6; s.beamDamage *= 1.15; }
           },
           {
-            name: "Split Ray",
+            name: "분할 광선",
             cost: 160,
-            desc: "Beams can hit two enemies.",
+            desc: "빔이 적 두 명을 맞출 수 있습니다.",
             apply: (s) => { s.beamTargets = 2; s.beamDamage *= 0.92; }
           },
           {
-            name: "Hotter Light",
+            name: "더 뜨거운 빛",
             cost: 200,
-            desc: "Adds a burn damage‑over‑time.",
+            desc: "지속 화상 피해를 추가합니다.",
             apply: (s) => { s.burn = { dps: 3.5, time: 3.2 }; }
           },
           {
-            name: "Disco Doom",
+            name: "디스코 둠",
             cost: 280,
-            desc: "Three targets + occasional prismatic pop.",
+            desc: "대상 3명 + 가끔 프리즘 폭발.",
             apply: (s) => { s.beamTargets = 3; s.beamDamage *= 1.2; s.pop = { chance: 0.25, dmg: 2.2, r: 0.85 }; }
           }
         ]
       },
       {
         id: "hive",
-        name: "Honey Hive",
+        name: "꿀 벌통",
         icon: "🍯",
-        desc: "Poison + sticky slow.",
+        desc: "독 + 끈적한 둔화.",
         cost: 95,
         mode: "projectile",
         base: {
@@ -985,27 +985,27 @@
         },
         upgrades: [
           {
-            name: "Spicier Honey",
+            name: "더 매운 꿀",
             cost: 70,
-            desc: "Bigger, longer poison.",
+            desc: "더 크고 더 오래가는 독.",
             apply: (s) => { s.poison = { dps: 3.2, time: 4.2 }; }
           },
           {
-            name: "Extra Bees",
+            name: "추가 벌",
             cost: 90,
-            desc: "Faster shooting.",
+            desc: "더 빠른 사격.",
             apply: (s) => { s.interval *= 0.75; }
           },
           {
-            name: "Royal Jelly",
+            name: "로열 젤리",
             cost: 140,
-            desc: "Poison splashes nearby on hit.",
+            desc: "적중 시 독이 근처로 튑니다.",
             apply: (s) => { s.poisonSplash = { r: 0.9, mult: 0.6 }; }
           },
           {
-            name: "Hive Mind",
+            name: "벌집 의식",
             cost: 210,
-            desc: "Poisoned enemies take extra damage.",
+            desc: "중독된 적이 추가 피해를 입습니다.",
             apply: (s) => { s.mark = { mult: 1.12, time: 2.5 }; s.damage += 2; }
           }
         ]
@@ -1339,7 +1339,7 @@
         const mult = (this.vuln.time > 0 ? this.vuln.mult : 1) * (this.mark.time > 0 ? this.mark.mult : 1);
         let dmg = rawDmg * mult;
 
-        // Armor is flat reduction, but beams ignore half armor for "good vs armor" feel
+        // Armor is flat reduction, but beams ignore half armor for "방어구에 강함" feel
         if (sourceTag === "beam") {
           dmg = Math.max(0.5, dmg - this.armor * 0.5);
         } else {
@@ -1603,11 +1603,11 @@
         const up = this.nextUpgrade();
         if (!up) return false;
         if (state.phase !== "planning") {
-          toast("Upgrades happen between waves ✨");
+          toast("업그레이드는 웨이브 사이에 가능 ✨");
           return false;
         }
         if (state.gold < up.cost) {
-          toast("Not enough gold.");
+          toast("골드가 부족합니다.");
           return false;
         }
         state.gold -= up.cost;
@@ -1822,7 +1822,7 @@
           if (primary.chill.stacks >= 3) {
             primary.chill.stacks = 0;
             primary.stun = Math.max(primary.stun, 0.45);
-            fx.push(new PopText(primary.pos.x, primary.pos.y - 0.5, "❄️ Freeze!"));
+            fx.push(new PopText(primary.pos.x, primary.pos.y - 0.5, "❄️ 동결!"));
           }
         }
 
@@ -2052,7 +2052,7 @@
               if (e.chill.stacks >= 3) {
                 e.chill.stacks = 0;
                 e.stun = Math.max(e.stun, 0.45);
-                fx.push(new PopText(e.pos.x, e.pos.y - 0.5, "❄️ Freeze!"));
+                fx.push(new PopText(e.pos.x, e.pos.y - 0.5, "❄️ 동결!"));
               }
             }
           }
@@ -2375,7 +2375,7 @@
         el.append(icon, meta, cost);
         const activate = () => {
           if (state.phase !== "planning") {
-            toast("Building happens between waves 🧠");
+            toast("건설은 웨이브 사이에 🧠");
             return;
           }
           buildPick = (buildPick === t.id) ? null : t.id;
@@ -2401,7 +2401,7 @@
       if (!selectedTower) {
         const empty = document.createElement("div");
         empty.className = "emptySelect";
-        empty.textContent = "Tap a tower to see upgrades.";
+        empty.textContent = "타워를 탭하면 업그레이드를 볼 수 있습니다.";
         ui.selectedBody.replaceChildren(empty);
         return;
       }
@@ -2419,9 +2419,9 @@
       const upgradeDisabledReason = !next
         ? "Maxed"
         : state.phase !== "planning"
-          ? "Between waves"
+          ? "웨이브 사이"
           : state.gold < next.cost
-            ? "Need gold"
+            ? "골드 필요"
             : "";
 
       ui.selectedBody.textContent = "";
@@ -2514,10 +2514,10 @@
       } else {
         const upTitle = document.createElement("div");
         upTitle.className = "upgradeTitle";
-        upTitle.textContent = "Fully upgraded ✨";
+        upTitle.textContent = "최대 업그레이드 ✨";
         const upDesc = document.createElement("div");
         upDesc.className = "upgradeDesc";
-        upDesc.textContent = "This tower is at max level. Consider building a new one for more coverage.";
+        upDesc.textContent = "이 타워는 최대 레벨입니다. 더 넓은 범위를 위해 새로 지어 보세요.";
         upgradeBox.append(upTitle, upDesc);
       }
 
@@ -2578,7 +2578,7 @@
       if (idx >= state.waves.length) {
         const msg = document.createElement("div");
         msg.className = "smallMuted";
-        msg.textContent = "No more waves. If you're seeing this, you've already won.";
+        msg.textContent = "남은 웨이브가 없습니다. 이 글이 보인다면 이미 이긴 겁니다.";
         ui.nextWave.appendChild(msg);
         return;
       }
@@ -2622,14 +2622,14 @@
       ui.scoreLabel.textContent = fmt(state.score);
 
       ui.phaseLabel.textContent = state.phase === "planning" ? "Planning" :
-        state.phase === "wave" ? "Wave in progress" :
+        state.phase === "wave" ? "웨이브 진행 중" :
         state.phase === "victory" ? "승리" :
-        "Game over";
+        "게임 오버";
 
       ui.btnStart.disabled = !(state.phase === "planning" && state.nextWaveIndex < state.waves.length);
-      ui.btnStart.textContent = state.phase === "planning" ? "▶ Start wave" : "⏳ In wave";
+      ui.btnStart.textContent = state.phase === "planning" ? "▶ 웨이브 시작" : "⏳ 웨이브 중";
 
-      ui.btnPause.textContent = state.paused ? "▶ Resume" : "⏸ Pause";
+      ui.btnPause.textContent = state.paused ? "▶ 재개" : "⏸ 일시정지";
       ui.btnSpeed.textContent = state.speed > 1 ? `🚀 ${state.speed.toFixed(1)}x` : "🚀 1x";
 
       if (selectedTower) ui.btnSell.disabled = false;
@@ -2693,7 +2693,7 @@
       renderSelected();
       renderNextWave();
       updateHUD();
-      toast("New track! Build towers, then start wave 1.");
+      toast("새 트랙! 타워를 짓고 웨이브 1을 시작하세요.");
     }
 
     function startWave(){
@@ -2742,8 +2742,8 @@
     function triggerGameOver(){
       state.phase = "gameover";
       state.paused = true;
-      setBigMessage("Game Over", "The candy convoy slipped through. Hit ↻ New random track to try again.");
-      toast("Game over.");
+      setBigMessage("게임 오버", "캔디 호송대가 빠져나갔습니다. ↻ 새 무작위 트랙을 눌러 다시 도전하세요.");
+      toast("게임 오버.");
       updateHUD();
     }
 
@@ -2751,7 +2751,7 @@
       state.phase = "victory";
       state.paused = true;
       setBigMessage("승리!", `You survived all ${state.waves.length} waves. Refresh for a new random track.`);
-      toast("Victory! 🍭");
+      toast("승리! 🍭");
       updateHUD();
     }
 
@@ -2799,7 +2799,7 @@
 
       // place tower
       if (state.phase !== "planning") {
-        toast("Build between waves 🧠");
+        toast("웨이브 사이에 건설 🧠");
         return;
       }
       if (!buildPick) {
@@ -2810,13 +2810,13 @@
       }
 
       if (!isBuildable(gx, gy)) {
-        toast("Can't build there.");
+        toast("거기엔 지을 수 없습니다.");
         return;
       }
 
       const def = towerById[buildPick];
       if (state.gold < def.cost) {
-        toast("Not enough gold.");
+        toast("골드가 부족합니다.");
         return;
       }
 
@@ -2836,7 +2836,7 @@
       if (e.key === "Escape") {
         buildPick = null;
         updateShopSelection();
-        toast("Placement cancelled.");
+        toast("배치를 취소했습니다.");
       }
       if (e.key === " " || e.code === "Space") {
         e.preventDefault();
@@ -2860,7 +2860,7 @@
         const t = TOWERS[n-1];
         if (!t) return;
         if (state.phase !== "planning") {
-          toast("Pick towers between waves.");
+          toast("웨이브 사이에 타워를 고르세요.");
           return;
         }
         buildPick = (buildPick === t.id) ? null : t.id;
@@ -2891,7 +2891,7 @@
     ui.btnSell.addEventListener("click", () => {
       if (!selectedTower) return;
       if (state.phase !== "planning") {
-        toast("Sell between waves.");
+        toast("웨이브 사이에 판매하세요.");
         return;
       }
       const val = selectedTower.sellValue();
@@ -3246,7 +3246,7 @@
       ctx.textBaseline = "top";
       ctx.fillStyle = "rgba(27,23,48,0.55)";
       const pad = 12;
-      const msg = state.phase === "planning" ? "Planning: build/upgrade" : "Wave: defend!";
+      const msg = state.phase === "planning" ? "준비: 건설/업그레이드" : "웨이브: 방어!";
       ctx.fillText(msg, pad, pad);
 
       if (state.phase === "wave" && state.activeWave) {

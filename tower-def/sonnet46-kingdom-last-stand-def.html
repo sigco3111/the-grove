@@ -302,7 +302,7 @@ body{background:#1a1a2e;font-family:'Nunito',sans-serif;overflow:auto;user-selec
 <div class="overlay" id="gameOverlay">
   <div class="ov-card">
     <div class="ov-emoji" id="ovEmoji">💀</div>
-    <div class="ov-title" id="ovTitle">Game Over</div>
+    <div class="ov-title" id="ovTitle">게임 오버</div>
     <div class="ov-msg" id="ovMsg"></div>
     <button class="ov-btn" onclick="restartGame()">🔄 Play Again</button>
   </div>
@@ -349,7 +349,7 @@ const TDEFS = {
   frost:{
     id:'frost', name:'Frost', emoji:'❄️',
     bodyColor:'#1d6ae5', roofColor:'#1a5cbf', accentColor:'#7eb8ff',
-    cost:100, desc:'Slows enemies',
+    cost:100, desc:'적 둔화',
     levels:[
       {name:'Frost Tower',    dmg:8,   range:3.2, rate:1400,cost:0,   desc:'Chills enemies',      special:{slow:0.40}},
       {name:'Ice Spire',      dmg:14,  range:3.5, rate:1250,cost:110, desc:'Deeper chill',        special:{slow:0.55}},

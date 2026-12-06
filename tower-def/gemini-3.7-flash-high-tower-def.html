@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Chrono-Mycelium: Echo-Spore Defense</title>
+    <title>크로노 균사체: 에코 포자 방어전</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -877,37 +877,37 @@
             </a>
             <div class="logo-title">
                 <span>🍄</span>
-                <span class="title-text">CHRONO-MYCELIUM</span>
+                <span class="title-text">크로노 균사체</span>
                 <span class="logo-badge">GEMINI 3.7 FLASH</span>
             </div>
         </div>
 
         <div class="hud-stats">
-            <div class="stat-pill biomass" title="Living Biomass (Currency)">
+            <div class="stat-pill biomass" title="살아있는 바이오매스 (재화)">
                 <span class="stat-icon">🧬</span>
                 <span class="stat-val" id="statBiomass">280</span>
             </div>
-            <div class="stat-pill core-hp" title="Heart-Spore Core Integrity">
+            <div class="stat-pill core-hp" title="심장 포자 코어 내구도">
                 <span class="stat-icon">💚</span>
                 <span class="stat-val" id="statCoreHp">20/20</span>
             </div>
-            <div class="stat-pill wave-count" title="Current Wave / Total Waves">
+            <div class="stat-pill wave-count" title="현재 웨이브 / 전체 웨이브">
                 <span class="stat-icon">🌊</span>
-                <span class="stat-val" id="statWave">Wave 1/20</span>
+                <span class="stat-val" id="statWave">웨이브 1/20</span>
             </div>
         </div>
 
         <div class="header-actions">
             <div class="speed-group">
-                <button class="speed-btn" id="btnPause" title="Pause Game (Space)">⏸</button>
-                <button class="speed-btn active" id="btnSpeed1" title="1x Speed">1x</button>
-                <button class="speed-btn" id="btnSpeed2" title="2x Speed">2x</button>
-                <button class="speed-btn" id="btnSpeed4" title="4x Speed">4x</button>
+                <button class="speed-btn" id="btnPause" title="일시정지 (Space)">⏸</button>
+                <button class="speed-btn active" id="btnSpeed1" title="1배속">1x</button>
+                <button class="speed-btn" id="btnSpeed2" title="2배속">2x</button>
+                <button class="speed-btn" id="btnSpeed4" title="4배속">4x</button>
             </div>
-            <button class="btn-icon" id="btnRerollTrack" title="Reroll Procedural Track">🎲</button>
-            <button class="btn-icon" id="btnSoundToggle" title="Toggle Web Audio Sound">🔊</button>
-            <button class="btn-icon" id="btnLoreModal" title="Lore & Backstory">📜</button>
-            <button class="btn-icon" id="btnBestiaryModal" title="Dissonance Bestiary">👾</button>
+            <button class="btn-icon" id="btnRerollTrack" title="절차적 트랙 다시 생성">🎲</button>
+            <button class="btn-icon" id="btnSoundToggle" title="웹 오디오 사운드 켜기/끄기">🔊</button>
+            <button class="btn-icon" id="btnLoreModal" title="배경 이야기">📜</button>
+            <button class="btn-icon" id="btnBestiaryModal" title="불협화음 도감">👾</button>
         </div>
     </header>
 
@@ -920,19 +920,19 @@
 
             <!-- Wave Announcement Banner -->
             <div class="wave-banner" id="waveBanner">
-                <div class="wave-banner-title" id="waveBannerTitle">Wave 1 Incoming</div>
-                <div class="wave-banner-sub" id="waveBannerSub">The Whispering Glitch-Mites</div>
+                <div class="wave-banner-title" id="waveBannerTitle">웨이브 1 접근 중</div>
+                <div class="wave-banner-sub" id="waveBannerSub">속삭이는 글리치 진드기</div>
             </div>
 
             <!-- Wave Play Control Bar -->
             <div class="stage-overlay-bar">
                 <button class="btn-wave-start" id="btnStartWave">
                     <span>▶</span>
-                    <span id="btnStartWaveText">START WAVE 1</span>
+                    <span id="btnStartWaveText">웨이브 1 시작</span>
                 </button>
                 <label class="auto-wave-toggle">
                     <input type="checkbox" id="checkAutoWave">
-                    <span>Auto-Start</span>
+                    <span>자동 시작</span>
                 </label>
             </div>
         </section>
@@ -943,8 +943,8 @@
             <!-- Build Towers Section -->
             <div class="sidebar-section">
                 <div class="sidebar-section-title">
-                    <span>Cultivate Bio-Towers</span>
-                    <span style="font-size:0.65rem; color:var(--neon-emerald)">HOTKEYS [1-5]</span>
+                    <span>바이오 타워 재배</span>
+                    <span style="font-size:0.65rem; color:var(--neon-emerald)">단축키 [1-5]</span>
                 </div>
                 <div class="towers-grid" id="towersGrid">
                     <!-- Dynamic Tower Build Buttons -->
@@ -954,8 +954,8 @@
             <!-- Tower Inspector Panel -->
             <div class="inspector-panel" id="inspectorPanel" style="display: none;">
                 <div class="inspector-header">
-                    <div class="inspector-name" id="inspName">Pollen-Pulser</div>
-                    <div class="inspector-tier" id="inspTier">Tier 1</div>
+                    <div class="inspector-name" id="inspName">꽃가루 펄서</div>
+                    <div class="inspector-tier" id="inspTier">1단계</div>
                 </div>
                 
                 <div class="inspector-stats-row">
@@ -978,7 +978,7 @@
                 </div>
 
                 <div class="targeting-group">
-                    <span class="targeting-label">Targeting Priority</span>
+                    <span class="targeting-label">타겟 우선순위</span>
                     <div class="targeting-pills" id="targetingPills">
                         <div class="target-pill active" data-target="FIRST">FIRST</div>
                         <div class="target-pill" data-target="LAST">LAST</div>
@@ -990,11 +990,11 @@
 
                 <div class="inspector-actions">
                     <button class="btn-upgrade" id="btnUpgradeTower">
-                        <span id="upgradePerkName">Resonance Cap</span>
+                        <span id="upgradePerkName">공명 한도</span>
                         <span id="upgradeCostTag">🧬 60</span>
                     </button>
                     <button class="btn-sell" id="btnSellTower">
-                        <span>Recycle Tower</span>
+                        <span>타워 회수</span>
                         <span id="sellRefundTag">+🧬 45</span>
                     </button>
                 </div>
@@ -1003,7 +1003,7 @@
             <!-- Wave Preview Box -->
             <div class="wave-preview-card" id="wavePreviewCard">
                 <div class="wave-preview-header">
-                    <span>UPCOMING THREAT</span>
+                    <span>다음 위협</span>
                     <span id="previewWaveNum">웨이브 1</span>
                 </div>
                 <div class="wave-enemies-list" id="previewEnemiesList">
@@ -1020,29 +1020,29 @@
             <div class="modal-header">
                 <div class="modal-title">
                     <span>📜</span>
-                    <span>The Resonance Loom of Epsilon-7</span>
+                    <span>엡실론-7의 공명 베틀</span>
                 </div>
                 <button class="btn-icon" id="btnCloseLore">✕</button>
             </div>
             <div class="modal-body">
                 <div class="lore-quote">
-                    "Before the celestial seas dried, the Primordial Fruiting Body was sown. A trillion hyper-conductive mycelial threads weaving through the mantle of Asteroid Epsilon-7, vibrating in perfect harmony to hold the atmospheric seal."
+                    "천상의 바다가 마르기 전, 태초의 자실체가 뿌려졌다. 수조 가닥의 초전도성 균사가 소행성 엡실론-7의 맨틀을 가로지르며 완벽한 조화로 진동해 대기 봉인을 지켜냈다."
                 </div>
                 <p>
-                    In Year 412 of the Spore-Age, deep tectonic fissures tore through the crust. From the silent void emerged the <strong>Dissonance Swarm</strong>: calcified horrors, glitch-mites, and phase-wraiths driven mad by harmonic silence.
+                    In Year 412 of the Spore-Age, deep tectonic fissures tore through the crust. From the silent void emerged the <strong>불협화음 군집</strong>: calcified horrors, glitch-mites, and phase-wraiths driven mad by harmonic silence.
                 </p>
                 <p>
-                    As the <strong>Master Weaver of Myco-Acoustics</strong>, you must germinate resonant fungal towers along the magnetic spore-trails. Tune their sonic frequencies, lob explosive spore-pods, snare foes in honeyed amber, focus prismatic lasers, and unleash bio-electric tempest arcs before the swarm breaches the Heart-Spore.
+                    As the <strong>균음향 마스터 위버</strong>, you must germinate resonant fungal towers along the magnetic spore-trails. Tune their sonic frequencies, lob explosive spore-pods, snare foes in honeyed amber, focus prismatic lasers, and unleash bio-electric tempest arcs before the swarm breaches the Heart-Spore.
                 </p>
-                <h4 style="color:var(--neon-emerald); margin-top:8px;">Strategic Weaver Directives:</h4>
+                <h4 style="color:var(--neon-emerald); margin-top:8px;">전략 위버 지침:</h4>
                 <ul style="padding-left:20px; font-size:0.8rem; display:flex; flex-direction:column; gap:6px;">
-                    <li><strong>Preparation Phase:</strong> In between waves, study the incoming threat and upgrade key defensive choke-points.</li>
-                    <li><strong>4 Upgrades per Spore:</strong> Each fungal tower evolves through 4 distinct visual and mechanical tiers.</li>
-                    <li><strong>Synergistic Elements:</strong> Goo-Hyphae slime renders enemies vulnerable to bonus damage; Tesla-Chanter shocks can chain through clustered swarms.</li>
+                    <li><strong>준비 단계:</strong> 웨이브 사이에 다가오는 위협을 살피고 핵심 길목을 업그레이드하세요.</li>
+                    <li><strong>포자당 4단계 업그레이드:</strong> 각 균류 타워는 외형과 성능이 다른 4단계로 진화합니다.</li>
+                    <li><strong>시너지 요소:</strong> Goo-Hyphae slime renders enemies vulnerable to bonus damage; Tesla-Chanter shocks can chain through clustered swarms.</li>
                 </ul>
             </div>
             <div class="modal-footer">
-                <button class="btn-primary" id="btnAcceptLore">Tune the Loom</button>
+                <button class="btn-primary" id="btnAcceptLore">베틀 조율</button>
             </div>
         </div>
     </div>
@@ -1053,48 +1053,48 @@
             <div class="modal-header">
                 <div class="modal-title">
                     <span>👾</span>
-                    <span>Dissonance Bestiary</span>
+                    <span>불협화음 도감</span>
                 </div>
                 <button class="btn-icon" id="btnCloseBestiary">✕</button>
             </div>
             <div class="modal-body">
                 <div class="bestiary-grid">
                     <div class="bestiary-item">
-                        <div class="bestiary-item-title"><span>🕷️</span> Glitch-Mite</div>
-                        <div class="bestiary-item-desc">High speed, low HP swarmers. Vulnerable to rapid Pollen-Pulser fire and Tesla arcs.</div>
+                        <div class="bestiary-item-title"><span>🕷️</span> 글리치 진드기</div>
+                        <div class="bestiary-item-desc">빠르고 체력이 낮은 무리. 꽃가루 펄서의 빠른 연사와 테슬라 아크에 약합니다.</div>
                     </div>
                     <div class="bestiary-item">
-                        <div class="bestiary-item-title"><span>🛡️</span> Calcified Crustacean</div>
+                        <div class="bestiary-item-title"><span>🛡️</span> 석회질 갑각류</div>
                         <div class="bestiary-item-desc">Heavy crystalline armor. Takes reduced damage from fast pellets; melt with Prism lasers.</div>
                     </div>
                     <div class="bestiary-item">
-                        <div class="bestiary-item-title"><span>👻</span> Phase-Wraith</div>
-                        <div class="bestiary-item-desc">Periodically shifts into the aether, briefly dodging projectiles. Snare with Goo-Hyphae roots.</div>
+                        <div class="bestiary-item-title"><span>👻</span> 위상 망령</div>
+                        <div class="bestiary-item-desc">주기적으로 에테르로 넘어가 투사체를 잠시 피합니다. 점액 균사 뿌리로 묶으세요.</div>
                     </div>
                     <div class="bestiary-item">
-                        <div class="bestiary-item-title"><span>🫧</span> Mitosis Beast</div>
-                        <div class="bestiary-item-desc">Medium crawler that splits into two mini-scuttlers upon destruction. Blast with Spore-Mortars.</div>
+                        <div class="bestiary-item-title"><span>🫧</span> 분열 짐승</div>
+                        <div class="bestiary-item-desc">파괴되면 작은 스커틀러 둘로 갈라지는 중형 기어다니는 적. 포자 박격포로 쓸어버리세요.</div>
                     </div>
                     <div class="bestiary-item">
-                        <div class="bestiary-item-title"><span>⚡</span> Aether-Racer</div>
-                        <div class="bestiary-item-desc">Accelerates to hyper-velocity on straightaways. Must be slowed down with Goo-Hyphae.</div>
+                        <div class="bestiary-item-title"><span>⚡</span> 에테르 레이서</div>
+                        <div class="bestiary-item-desc">직선 구간에서 초고속으로 가속합니다. 점액 균사로 늦춰야 합니다.</div>
                     </div>
                     <div class="bestiary-item">
-                        <div class="bestiary-item-title"><span>🔰</span> Shield-Scarab</div>
-                        <div class="bestiary-item-desc">Projects a glowing protective forcefield bubble over neighboring swarm allies.</div>
+                        <div class="bestiary-item-title"><span>🔰</span> 방패 풍뎅이</div>
+                        <div class="bestiary-item-desc">주변 무리 동료 위에 빛나는 보호막을 펼칩니다.</div>
                     </div>
                     <div class="bestiary-item">
-                        <div class="bestiary-item-title"><span>🐉</span> Lithic Titan (Boss)</div>
-                        <div class="bestiary-item-desc">Colossal HP behemoth that stomps the earth. Appears on major wave thresholds (5, 10, 15, 20).</div>
+                        <div class="bestiary-item-title"><span>🐉</span> 암석 거인 (보스)</div>
+                        <div class="bestiary-item-desc">대지를 짓밟는 거대한 체력의 괴수. 주요 웨이브(5, 10, 15, 20)에 등장합니다.</div>
                     </div>
                     <div class="bestiary-item">
-                        <div class="bestiary-item-title"><span>🌌</span> Singularity Leviathan</div>
-                        <div class="bestiary-item-desc">The final apex entity on Wave 20 with phase-shifting shields and devastating vitality.</div>
+                        <div class="bestiary-item-title"><span>🌌</span> 특이점 리바이어던</div>
+                        <div class="bestiary-item-desc">20웨이브의 최종 존재. 위상 변이 방어막과 엄청난 생명력을 지녔습니다.</div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn-primary" id="btnAcceptBestiary">Close Archive</button>
+                <button class="btn-primary" id="btnAcceptBestiary">도감 닫기</button>
             </div>
         </div>
     </div>
@@ -1105,15 +1105,15 @@
             <div class="modal-header">
                 <div class="modal-title" id="endgameTitle">
                     <span>🏆</span>
-                    <span>Harmonic Resonance Preserved</span>
+                    <span>조화 공명 보존됨</span>
                 </div>
             </div>
             <div class="modal-body" id="endgameBody">
                 <!-- Dynamic Summary -->
             </div>
             <div class="modal-footer">
-                <button class="btn-primary" id="btnRestartGame">Weave New Spore-Trail</button>
-                <button class="btn-primary" id="btnContinueEndless" style="display:none; background:var(--neon-violet);">Enter Endless Phase</button>
+                <button class="btn-primary" id="btnRestartGame">새 포자 트랙 짜기</button>
+                <button class="btn-primary" id="btnContinueEndless" style="display:none; background:var(--neon-violet);">무한 단계 진입</button>
             </div>
         </div>
     </div>
@@ -1144,7 +1144,7 @@
                         this.initialized = true;
                     }
                 } catch(e) {
-                    console.warn("Web Audio API not supported", e);
+                    console.warn("웹 오디오 API를 지원하지 않습니다", e);
                 }
             }
 
@@ -1303,20 +1303,20 @@
         const TOWER_SPECS = {
             PULSER: {
                 id: 'PULSER',
-                name: 'Pollen-Pulser',
+                name: '꽃가루 펄서',
                 icon: '🌸',
                 baseCost: 75,
                 color: '#00f5a0',
-                role: 'Rapid Sonic Rings',
+                role: '신속 음파 고리',
                 range: 135,
                 fireRate: 1.8, // shots per sec
                 damage: 14,
                 projSpeed: 380,
                 upgrades: [
-                    { name: 'Resonance Cap', cost: 65, dmgBonus: 6, rngBonus: 20, rateBonus: 0.4, desc: '+Fire rate & +Range oscillation' },
-                    { name: 'Twin-Harmonic', cost: 110, dmgBonus: 10, rngBonus: 15, rateBonus: 0.5, desc: 'Fires twin alternating sonic rings' },
-                    { name: 'Echo Chime', cost: 175, dmgBonus: 16, rngBonus: 25, rateBonus: 0.3, desc: 'Hits echo-bounce to 2 nearby foes' },
-                    { name: 'Crescendo Bell', cost: 260, dmgBonus: 28, rngBonus: 30, rateBonus: 0.8, desc: 'Hyper-barrage with periodic stun shockwaves' }
+                    { name: '공명 한도', cost: 65, dmgBonus: 6, rngBonus: 20, rateBonus: 0.4, desc: '+발사 속도 및 +사거리 진동' },
+                    { name: 'Twin-Harmonic', cost: 110, dmgBonus: 10, rngBonus: 15, rateBonus: 0.5, desc: '쌍둥이 음파 고리를 번갈아 발사' },
+                    { name: '에코 차임', cost: 175, dmgBonus: 16, rngBonus: 25, rateBonus: 0.3, desc: '적중 시 근처 적 2명에게 메아리 튕김' },
+                    { name: '크레셴도 종', cost: 260, dmgBonus: 28, rngBonus: 30, rateBonus: 0.8, desc: '주기적 기절 충격파가 있는 초고속 연사' }
                 ]
             },
             MORTAR: {
@@ -1325,17 +1325,17 @@
                 icon: '💣',
                 baseCost: 110,
                 color: '#ffaa00',
-                role: 'Lobbed Bio-AoE',
+                role: '투척형 바이오 범위 공격',
                 range: 220,
                 fireRate: 0.55,
                 damage: 48,
                 splashRadius: 65,
                 projSpeed: 190,
                 upgrades: [
-                    { name: 'Dense Bulb', cost: 90, dmgBonus: 24, rngBonus: 25, splashBonus: 15, desc: '+Damage & +Explosion crater radius' },
-                    { name: 'Noxious Mist', cost: 150, dmgBonus: 35, rngBonus: 20, splashBonus: 10, desc: 'Leaves toxic lingering DoT spore cloud' },
-                    { name: 'Cluster Pods', cost: 220, dmgBonus: 50, rngBonus: 30, splashBonus: 20, desc: 'Detonation fragments into 3 mini-puffs' },
-                    { name: 'Void Spore', cost: 340, dmgBonus: 85, rngBonus: 40, splashBonus: 30, desc: 'Massive crater with creeping spore blight' }
+                    { name: '밀집 구근', cost: 90, dmgBonus: 24, rngBonus: 25, splashBonus: 15, desc: '+피해량 및 +폭발 분화구 반경' },
+                    { name: '유독 안개', cost: 150, dmgBonus: 35, rngBonus: 20, splashBonus: 10, desc: '독성 포자 구름이 남아 지속 피해' },
+                    { name: '클러스터 포드', cost: 220, dmgBonus: 50, rngBonus: 30, splashBonus: 20, desc: '폭발 파편이 작은 퍼프 3개로 분열' },
+                    { name: '공허 포자', cost: 340, dmgBonus: 85, rngBonus: 40, splashBonus: 30, desc: '포자 마름병이 번지는 거대 분화구' }
                 ]
             },
             GOO: {
@@ -1344,17 +1344,17 @@
                 icon: '🍯',
                 baseCost: 85,
                 color: '#ffb703',
-                role: 'Slow & Acid Aura',
+                role: '둔화 및 산성 오라',
                 range: 125,
                 fireRate: 2.0,
                 damage: 5,
                 slowPct: 0.35,
                 slowDuration: 2.5,
                 upgrades: [
-                    { name: 'Amber Resin', cost: 70, dmgBonus: 4, rngBonus: 25, slowBonus: 0.12, desc: '+Stronger slow & expanded aura' },
-                    { name: 'Caustic Mucus', cost: 120, dmgBonus: 8, rngBonus: 20, slowBonus: 0.08, desc: 'Slowed enemies take +30% extra damage' },
-                    { name: 'Root Tangles', cost: 180, dmgBonus: 14, rngBonus: 25, slowBonus: 0.10, desc: 'Periodically hard-roots targets for 1.5s' },
-                    { name: 'Nectar Parasite', cost: 275, dmgBonus: 22, rngBonus: 35, slowBonus: 0.10, desc: 'Slain slowed enemies yield +40% bonus biomass' }
+                    { name: '호박 수지', cost: 70, dmgBonus: 4, rngBonus: 25, slowBonus: 0.12, desc: '+강한 둔화 및 확장된 오라' },
+                    { name: '부식 점액', cost: 120, dmgBonus: 8, rngBonus: 20, slowBonus: 0.08, desc: '둔화된 적이 +30% 추가 피해를 입음' },
+                    { name: '뿌리 엉킴', cost: 180, dmgBonus: 14, rngBonus: 25, slowBonus: 0.10, desc: '주기적으로 대상을 1.5초간 뿌리로 고정' },
+                    { name: '꿀 기생충', cost: 275, dmgBonus: 22, rngBonus: 35, slowBonus: 0.10, desc: '둔화된 적 처치 시 +40% 보너스 바이오매스' }
                 ]
             },
             PRISM: {
@@ -1363,15 +1363,15 @@
                 icon: '💎',
                 baseCost: 130,
                 color: '#00d2ff',
-                role: 'Focus Laser Beam',
+                role: '집중 레이저 빔',
                 range: 150,
                 fireRate: 6.0, // beam tick rate
                 damage: 6,     // continuous damage per tick, ramping up
                 upgrades: [
-                    { name: 'Refined Facet', cost: 100, dmgBonus: 4, rngBonus: 30, rampBonus: 0.4, desc: '+Range & faster laser ramp-up' },
-                    { name: 'Refractive Split', cost: 170, dmgBonus: 7, rngBonus: 25, rampBonus: 0.5, desc: 'Splits beam into 2 secondary lasers' },
-                    { name: 'Solar Flare', cost: 240, dmgBonus: 12, rngBonus: 30, rampBonus: 0.6, desc: 'Periodic flash blinds and burns target' },
-                    { name: 'Singularity Ray', cost: 360, dmgBonus: 22, rngBonus: 40, rampBonus: 0.8, desc: 'Vaporizes armor & incinerates max HP' }
+                    { name: '정제된 단면', cost: 100, dmgBonus: 4, rngBonus: 30, rampBonus: 0.4, desc: '+사거리 및 더 빠른 레이저 충전' },
+                    { name: '굴절 분할', cost: 170, dmgBonus: 7, rngBonus: 25, rampBonus: 0.5, desc: '빔이 보조 레이저 2개로 갈라짐' },
+                    { name: '태양 플레어', cost: 240, dmgBonus: 12, rngBonus: 30, rampBonus: 0.6, desc: '주기적 섬광이 대상을 실명시키고 태움' },
+                    { name: '특이점 광선', cost: 360, dmgBonus: 22, rngBonus: 40, rampBonus: 0.8, desc: '방어구를 증발시키고 최대 체력을 불태움' }
                 ]
             },
             TESLA: {
@@ -1380,16 +1380,16 @@
                 icon: '⚡',
                 baseCost: 140,
                 color: '#9d4edd',
-                role: 'Chain Lightning',
+                role: '체인 라이트닝',
                 range: 145,
                 fireRate: 0.9,
                 damage: 32,
                 maxChains: 3,
                 upgrades: [
-                    { name: 'Overcharge', cost: 95, dmgBonus: 14, rngBonus: 20, chainBonus: 1, desc: 'Arcs to +1 additional target' },
-                    { name: 'Static Mark', cost: 160, dmgBonus: 22, rngBonus: 20, chainBonus: 1, desc: 'Electrified foes shock adjacent enemies' },
-                    { name: 'Ion Tempest', cost: 250, dmgBonus: 36, rngBonus: 30, chainBonus: 2, desc: 'Chains up to 6 foes with zero damage falloff' },
-                    { name: 'Tempest Lord', cost: 380, dmgBonus: 60, rngBonus: 40, chainBonus: 2, desc: 'Continuous chain aura + orbital lightning strikes' }
+                    { name: 'Overcharge', cost: 95, dmgBonus: 14, rngBonus: 20, chainBonus: 1, desc: '대상 +1명에게 추가로 번짐' },
+                    { name: '정전 표식', cost: 160, dmgBonus: 22, rngBonus: 20, chainBonus: 1, desc: '감전된 적이 인접한 적에게 전기 충격' },
+                    { name: '이온 폭풍', cost: 250, dmgBonus: 36, rngBonus: 30, chainBonus: 2, desc: '피해 감쇠 없이 최대 6명에게 연쇄' },
+                    { name: '폭풍의 군주', cost: 380, dmgBonus: 60, rngBonus: 40, chainBonus: 2, desc: '지속 연쇄 오라 + 궤도 번개 낙뢰' }
                 ]
             }
         };
@@ -1399,16 +1399,16 @@
         ------------------------------------------------------------- */
         const WAVE_DATABASE = [
             {
-                title: "Wave 1: The Whispering Scouts",
-                sub: "Scattered Glitch-Mites probing the mycelial boundary.",
+                title: "웨이브 1: 속삭이는 정찰병",
+                sub: "흩어진 글리치 진드기가 균사 경계를 탐색합니다.",
                 reward: 60,
                 groups: [
                     { type: 'MITE', count: 10, delay: 0.9 }
                 ]
             },
             {
-                title: "Wave 2: Calcite Encroachment",
-                sub: "Armored Crustaceans marching alongside fast mites.",
+                title: "웨이브 2: 방해석 침식",
+                sub: "장갑 갑각류가 빠른 진드기와 함께 행진합니다.",
                 reward: 70,
                 groups: [
                     { type: 'MITE', count: 8, delay: 0.8 },
@@ -1416,8 +1416,8 @@
                 ]
             },
             {
-                title: "Wave 3: Ethereal Echoes",
-                sub: "Phase-Wraiths flickering through harmonic gaps.",
+                title: "웨이브 3: 에테르 메아리",
+                sub: "위상 망령이 조화의 틈 사이로 깜빡입니다.",
                 reward: 80,
                 groups: [
                     { type: 'WRAITH', count: 6, delay: 1.2 },
@@ -1425,8 +1425,8 @@
                 ]
             },
             {
-                title: "Wave 4: Cellular Fission",
-                sub: "Mitosis Beasts splitting upon destruction.",
+                title: "웨이브 4: 세포 분열",
+                sub: "분열 짐승이 파괴되면 갈라집니다.",
                 reward: 90,
                 groups: [
                     { type: 'MITOSIS', count: 6, delay: 1.4 },
@@ -1434,8 +1434,8 @@
                 ]
             },
             {
-                title: "Wave 5: ⚠️ CRUST GOLEM (BOSS)",
-                sub: "The Lithic Tremor awakens from the tectonic rift.",
+                title: "웨이브 5: ⚠️ 지각 골렘 (보스)",
+                sub: "암석 진동이 지각 균열에서 깨어납니다.",
                 reward: 150,
                 isBoss: true,
                 groups: [
@@ -1445,8 +1445,8 @@
                 ]
             },
             {
-                title: "Wave 6: The Aether-Stragglers",
-                sub: "High-speed predators sprinting along the spore trails.",
+                title: "웨이브 6: 에테르 낙오자",
+                sub: "고속 포식자들이 포자 길을 질주합니다.",
                 reward: 100,
                 groups: [
                     { type: 'RACER', count: 8, delay: 0.9 },
@@ -1454,8 +1454,8 @@
                 ]
             },
             {
-                title: "Wave 7: Aegis Phalanx",
-                sub: "Shield-Scarabs protecting dense cluster swarms.",
+                title: "웨이브 7: 이지스 방진",
+                sub: "방패 풍뎅이가 밀집한 무리를 보호합니다.",
                 reward: 110,
                 groups: [
                     { type: 'SCARAB', count: 4, delay: 1.8 },
@@ -1463,8 +1463,8 @@
                 ]
             },
             {
-                title: "Wave 8: Spectral Incursion",
-                sub: "Dense waves of Phase-Wraiths and Mitosis Beasts.",
+                title: "웨이브 8: 유령 침입",
+                sub: "위상 망령과 분열 짐승의 빽빽한 물결.",
                 reward: 120,
                 groups: [
                     { type: 'WRAITH', count: 10, delay: 1.0 },
@@ -1473,8 +1473,8 @@
                 ]
             },
             {
-                title: "Wave 9: The Harmonic Siphon",
-                sub: "Massive mixed vanguard testing all choke-points.",
+                title: "웨이브 9: 조화의 흡입",
+                sub: "모든 길목을 시험하는 대규모 혼성 선봉.",
                 reward: 135,
                 groups: [
                     { type: 'SCARAB', count: 5, delay: 1.5 },
@@ -1483,8 +1483,8 @@
                 ]
             },
             {
-                title: "Wave 10: ⚠️ PHASE-DRAGON (BOSS)",
-                sub: "The Chromatic Spectral Wyrm phase-shifts across the ley-lines.",
+                title: "웨이브 10: ⚠️ 위상 드래곤 (보스)",
+                sub: "색채 스펙트럼 비룡이 지맥을 따라 위상 이동합니다.",
                 reward: 220,
                 isBoss: true,
                 groups: [
@@ -1494,8 +1494,8 @@
                 ]
             },
             {
-                title: "Wave 11: Regeneration Swarm",
-                sub: "Bio-Hydras regenerating vitality continuously.",
+                title: "웨이브 11: 재생 군집",
+                sub: "바이오 히드라가 생명력을 계속 재생합니다.",
                 reward: 150,
                 groups: [
                     { type: 'HYDRA', count: 8, delay: 1.3 },
@@ -1503,8 +1503,8 @@
                 ]
             },
             {
-                title: "Wave 12: Kinetic Blitz",
-                sub: "Swarms of Aether-Racers flanked by Shield-Scarabs.",
+                title: "웨이브 12: 운동 급습",
+                sub: "방패 풍뎅이가 측면을 지키는 에테르 레이서 무리.",
                 reward: 165,
                 groups: [
                     { type: 'SCARAB', count: 6, delay: 1.5 },
@@ -1512,8 +1512,8 @@
                 ]
             },
             {
-                title: "Wave 13: The Fission Cascade",
-                sub: "Heavy Mitosis Beasts splitting into endless scuttlers.",
+                title: "웨이브 13: 분열 연쇄",
+                sub: "중형 분열 짐승이 끝없이 스커틀러로 갈라집니다.",
                 reward: 180,
                 groups: [
                     { type: 'MITOSIS', count: 14, delay: 1.0 },
@@ -1521,8 +1521,8 @@
                 ]
             },
             {
-                title: "Wave 14: The Heavy Legion",
-                sub: "Armored Crustaceans marching under double Aegis shields.",
+                title: "웨이브 14: 중무장 군단",
+                sub: "이중 이지스 방패 아래 행진하는 장갑 갑각류.",
                 reward: 200,
                 groups: [
                     { type: 'SCARAB', count: 8, delay: 1.3 },
@@ -1530,8 +1530,8 @@
                 ]
             },
             {
-                title: "Wave 15: ⚠️ BROODMOTHER (BOSS)",
-                sub: "The Hive Matriarch continuously gestates living swarms.",
+                title: "웨이브 15: ⚠️ 여왕벌 (보스)",
+                sub: "군집의 어미가 살아있는 무리를 끊임없이 잉태합니다.",
                 reward: 300,
                 isBoss: true,
                 groups: [
@@ -1541,8 +1541,8 @@
                 ]
             },
             {
-                title: "Wave 16: Phantasmal Deluge",
-                sub: "Phase-Wraiths and Hydra regenerative vanguards.",
+                title: "웨이브 16: 환영의 홍수",
+                sub: "위상 망령과 히드라의 재생 선봉대.",
                 reward: 225,
                 groups: [
                     { type: 'WRAITH', count: 16, delay: 0.8 },
@@ -1550,8 +1550,8 @@
                 ]
             },
             {
-                title: "Wave 17: Supersonic Stampede",
-                sub: "Overcharged Aether-Racers sprinting in rapid bursts.",
+                title: "웨이브 17: 초음속 질주",
+                sub: "과충전된 에테르 레이서가 짧은 폭발로 질주합니다.",
                 reward: 250,
                 groups: [
                     { type: 'RACER', count: 24, delay: 0.4 },
@@ -1559,8 +1559,8 @@
                 ]
             },
             {
-                title: "Wave 18: Armored Leviathans",
-                sub: "Massive formations of reinforced Crustaceans and Mitosis beasts.",
+                title: "웨이브 18: 장갑 리바이어던",
+                sub: "강화된 갑각류와 분열 짐승의 거대한 대형.",
                 reward: 275,
                 groups: [
                     { type: 'CRUSTACEAN', count: 22, delay: 0.7 },
@@ -1569,8 +1569,8 @@
                 ]
             },
             {
-                title: "Wave 19: The Dissonant Surge",
-                sub: "All enemy breeds coalescing for the final assault.",
+                title: "웨이브 19: 불협화음 쇄도",
+                sub: "모든 적 종족이 최후의 공격을 위해 하나로 뭉칩니다.",
                 reward: 320,
                 groups: [
                     { type: 'MITE', count: 20, delay: 0.3 },
@@ -1581,8 +1581,8 @@
                 ]
             },
             {
-                title: "Wave 20: 🌌 THE SINGULARITY (FINAL BOSS)",
-                sub: "The Void Singularity Leviathan arrives to consume the Heart-Spore.",
+                title: "웨이브 20: 🌌 특이점 (최종 보스)",
+                sub: "공허의 특이점 리바이어던이 심장 포자를 집어삼키러 옵니다.",
                 reward: 500,
                 isBoss: true,
                 groups: [
@@ -1599,7 +1599,7 @@
         ------------------------------------------------------------- */
         const ENEMY_SPECS = {
             MITE: {
-                name: 'Glitch-Mite',
+                name: '글리치 진드기',
                 icon: '🕷️',
                 baseHp: 45,
                 speed: 105,
@@ -1608,7 +1608,7 @@
                 radius: 11
             },
             CRUSTACEAN: {
-                name: 'Calcified Crustacean',
+                name: '석회질 갑각류',
                 icon: '🛡️',
                 baseHp: 210,
                 speed: 48,
@@ -1618,7 +1618,7 @@
                 radius: 15
             },
             WRAITH: {
-                name: 'Phase-Wraith',
+                name: '위상 망령',
                 icon: '👻',
                 baseHp: 130,
                 speed: 82,
@@ -1628,7 +1628,7 @@
                 radius: 13
             },
             MITOSIS: {
-                name: 'Mitosis Beast',
+                name: '분열 짐승',
                 icon: '🫧',
                 baseHp: 175,
                 speed: 68,
@@ -1638,7 +1638,7 @@
                 radius: 14
             },
             RACER: {
-                name: 'Aether-Racer',
+                name: '에테르 레이서',
                 icon: '⚡',
                 baseHp: 110,
                 speed: 155,
@@ -1647,7 +1647,7 @@
                 radius: 12
             },
             SCARAB: {
-                name: 'Shield-Scarab',
+                name: '방패 풍뎅이',
                 icon: '🔰',
                 baseHp: 260,
                 speed: 52,
@@ -1667,7 +1667,7 @@
                 radius: 16
             },
             BOSS_LITHIC: {
-                name: 'Lithic Tremor Golem',
+                name: '암석 진동 골렘',
                 icon: '🐉',
                 baseHp: 1850,
                 speed: 38,
@@ -1677,7 +1677,7 @@
                 isBoss: true
             },
             BOSS_PHASE: {
-                name: 'Chromatic Phase-Wyrm',
+                name: '색채 위상 비룡',
                 icon: '🌌',
                 baseHp: 3200,
                 speed: 46,
@@ -1688,7 +1688,7 @@
                 isBoss: true
             },
             BOSS_BROOD: {
-                name: 'The Hive Broodmother',
+                name: '군집의 어미 여왕벌',
                 icon: '👑',
                 baseHp: 5200,
                 speed: 34,
@@ -1699,7 +1699,7 @@
                 isBoss: true
             },
             BOSS_SINGULARITY: {
-                name: 'The Singularity Leviathan',
+                name: '특이점 리바이어던',
                 icon: '💥',
                 baseHp: 9500,
                 speed: 36,
@@ -1959,7 +1959,7 @@
                 document.getElementById('btnRerollTrack').addEventListener('click', () => {
                     if (this.gameState === 'PREP' && this.currentWaveIdx === 0 && this.towers.length === 0) {
                         this.generateNewMap();
-                    } else if (confirm("Generate a fresh spore trail? (Resets existing towers)")) {
+                    } else if (confirm("새 포자 트랙을 생성할까요? (기존 타워 초기화)")) {
                         this.biomass = 280;
                         this.currentWaveIdx = 0;
                         this.coreHp = 20;
@@ -1972,7 +1972,7 @@
                 soundBtn.addEventListener('click', () => {
                     const isMuted = SOUND.toggleMute();
                     soundBtn.textContent = isMuted ? '🔇' : '🔊';
-                    soundBtn.title = isMuted ? 'Unmute Sound' : 'Mute Sound';
+                    soundBtn.title = isMuted ? '소리 켜기' : '소리 끄기';
                 });
 
                 // Lore Modal
@@ -2268,7 +2268,7 @@
                     upCost.textContent = `🧬 ${upData.cost}`;
                     upBtn.disabled = this.biomass < upData.cost;
                 } else {
-                    upPerk.textContent = '★ MAX RESONANCE';
+                    upPerk.textContent = '★ 최대 공명';
                     upCost.textContent = '';
                     upBtn.disabled = true;
                 }
@@ -2314,7 +2314,7 @@
                 // Update Preview Card
                 const previewNum = document.getElementById('previewWaveNum');
                 const previewList = document.getElementById('previewEnemiesList');
-                const waveData = WAVE_DATABASE[this.currentWaveIdx] || { title: "Endless Surge", groups: [] };
+                const waveData = WAVE_DATABASE[this.currentWaveIdx] || { title: "무한 쇄도", groups: [] };
 
                 previewNum.textContent = `Wave ${this.currentWaveIdx + 1}`;
                 previewList.innerHTML = '';
@@ -2744,7 +2744,7 @@
                             // Tier 3 Root Tangles
                             if (tower.tier >= 2 && Math.random() < 0.35) {
                                 e.rootedTimer = 1.5;
-                                this.addFloatingText(e.x, e.y - 12, 'ROOTED!', '#ffb703');
+                                this.addFloatingText(e.x, e.y - 12, '뿌리 고정!', '#ffb703');
                             }
 
                             this.damageEnemy(e, tower.damage, tower);
@@ -2940,7 +2940,7 @@
                 document.getElementById('endgameTitle').innerHTML = '<span>🏆</span> <span>Harmonic Resonance Preserved!</span>';
                 document.getElementById('endgameBody').innerHTML = `
                     <div class="lore-quote">
-                        "The Heart-Spore pulses in pristine resonance. The Dissonance Swarm has dissolved into cosmic stardust, cementing your legacy as the Supreme Weaver of Epsilon-7."
+                        "심장 포자가 순수한 공명으로 맥동합니다. 불협화음 군집은 우주의 별먼지로 흩어졌고, 당신은 엡실론-7의 최고 위버로 이름을 남겼습니다."
                     </div>
                     <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-family:var(--font-mono); font-size:0.85rem; margin-top:10px;">
                         <div class="inspector-stat"><span class="inspector-stat-label">Waves Cleared:</span> <span class="inspector-stat-val">20 / 20</span></div>
@@ -2959,7 +2959,7 @@
                 document.getElementById('endgameTitle').innerHTML = '<span>💀</span> <span>Harmonic Resonance Severed</span>';
                 document.getElementById('endgameBody').innerHTML = `
                     <div class="lore-quote">
-                        "The Primordial Fruiting Body has fallen to the Dissonance Swarm. The atmospheric seal has ruptured across Epsilon-7."
+                        "태초의 자실체가 불협화음 군집에 무너졌습니다. 엡실론-7 전역의 대기 봉인이 터져 버렸습니다."
                     </div>
                     <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-family:var(--font-mono); font-size:0.85rem; margin-top:10px;">
                         <div class="inspector-stat"><span class="inspector-stat-label">Waves Survived:</span> <span class="inspector-stat-val">${this.currentWaveIdx}</span></div>

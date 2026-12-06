@@ -156,7 +156,7 @@ aside{width:340px;flex:0 0 340px;display:flex;flex-direction:column;gap:12px}
       <section class="panel-card" id="wavePanel">
         <div class="wave-head">
           <div>
-            <div class="wave-kicker" id="waveKicker">Next wave</div>
+            <div class="wave-kicker" id="waveKicker">다음 웨이브</div>
             <div class="wave-title" id="waveTitle">웨이브 1</div>
           </div>
           <button class="btn small" id="btnReroll" title="Roll a new winding path">🎲 new path</button>
@@ -1376,7 +1376,7 @@ function syncSel(force){
 let lastChipsKey='';
 function syncWavePanel(force){
   const def=waveDef(waveNum);
-  setTxt(ui.waveKicker,phase==='combat'?'Now playing':'Next wave');
+  setTxt(ui.waveKicker,phase==='combat'?'Now playing':'다음 웨이브');
   setTxt(ui.waveTitle,'Wave '+waveNum+(def.n?' — '+def.n:''));
   const ck=String(waveNum);
   if(force||ck!==lastChipsKey){

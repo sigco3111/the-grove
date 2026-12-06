@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>CODEX IMPERIUM — The Master Typographer's Last Stand</title>
+    <title>코덱스 임페리움 — 대인쇄장의 마지막 항전</title>
     <style>
         :root {
             --bg-desk: #1a1410;
@@ -652,33 +652,33 @@
     <!-- Top Brass Navigation & Telemetry -->
     <header class="brass-banner">
         <div class="title-group">
-            <h1>CODEX IMPERIUM <span class="badge">1888 A.D.</span></h1>
-            <p class="sub">The Master Typographer's Last Stand · Imperial Vault of Alexandria</p>
+            <h1>코덱스 임페리움 <span class="badge">1888 A.D.</span></h1>
+            <p class="sub">대인쇄장의 마지막 항전 · 알렉산드리아 황실 금고</p>
         </div>
 
         <div class="status-indicators">
-            <div class="stat-pill steam" title="Steam Energy (Foundry Currency)">
+            <div class="stat-pill steam" title="증기 에너지 (주조소 재화)">
                 <span class="icon">⚙️</span>
                 <span class="val" id="disp-steam">400</span>
             </div>
-            <div class="stat-pill lives" title="Vellum Integrity (Archive Health)">
+            <div class="stat-pill lives" title="양피지 무결성 (기록 보관소 체력)">
                 <span class="icon">📜</span>
                 <span class="val" id="disp-lives">20</span>
             </div>
-            <div class="stat-pill wave" title="Current Manuscript Chapter">
+            <div class="stat-pill wave" title="현재 원고 장">
                 <span class="icon">📖</span>
                 <span class="val" id="disp-wave">1 / 20</span>
             </div>
-            <div class="stat-pill score" title="Typographic Score">
+            <div class="stat-pill score" title="활자 점수">
                 <span class="icon">✒️</span>
                 <span class="val" id="disp-score">0</span>
             </div>
         </div>
 
         <div class="top-controls">
-            <button class="brass-btn" id="btn-sound" title="Toggle Mechanical Audio (M)">🔊 Sound: ON</button>
-            <button class="brass-btn" id="btn-codex" title="Open Codex Compendium (L)">📜 Lore</button>
-            <button class="brass-btn" id="btn-reroll" title="Generate New Vellum Ribbon Map">🎲 새 길</button>
+            <button class="brass-btn" id="btn-sound" title="기계 오디오 켜기/끄기 (M)">🔊 소리: 켜짐</button>
+            <button class="brass-btn" id="btn-codex" title="코덱스 도감 열기 (L)">📜 배경 이야기</button>
+            <button class="brass-btn" id="btn-reroll" title="새 양피지 리본 지도 생성">🎲 새 길</button>
         </div>
     </header>
 
@@ -688,36 +688,36 @@
 
         <!-- Dynamic Chapter / Wave Notification -->
         <div id="wave-banner">
-            <h3 id="wb-title">Chapter I</h3>
-            <p id="wb-sub">The Gutter Incursion · Typos Skitter in the Margins</p>
+            <h3 id="wb-title">제1장</h3>
+            <p id="wb-sub">여백 침입 · 오타들이 여백에서 기어 나온다</p>
         </div>
 
         <!-- Tower Inspector / Upgrade Overlay -->
         <div id="inspector-panel">
             <div class="insp-header">
-                <span class="insp-title" id="insp-name">Hot-Lead Typecaster</span>
-                <span class="insp-tier" id="insp-tier">Tier 1</span>
+                <span class="insp-title" id="insp-name">뜨거운 납 활자 주조기</span>
+                <span class="insp-tier" id="insp-tier">1단계</span>
             </div>
-            <p class="insp-body" id="insp-desc">Spits molten punctuation marks along the feeder line.</p>
+            <p class="insp-body" id="insp-desc">급송 라인을 따라 녹은 구두점을 뱉어냅니다.</p>
             <div class="insp-stats-grid">
-                <div class="stat-item"><span class="stat-label">Damage:</span><span class="stat-value" id="insp-stat-dmg">12</span></div>
-                <div class="stat-item"><span class="stat-label">Cadence:</span><span class="stat-value" id="insp-stat-rate">2.2/s</span></div>
-                <div class="stat-item"><span class="stat-label">Range:</span><span class="stat-value" id="insp-stat-range">130</span></div>
-                <div class="stat-item"><span class="stat-label">Total Kills:</span><span class="stat-value" id="insp-stat-kills">0</span></div>
+                <div class="stat-item"><span class="stat-label">피해:</span><span class="stat-value" id="insp-stat-dmg">12</span></div>
+                <div class="stat-item"><span class="stat-label">연사 속도:</span><span class="stat-value" id="insp-stat-rate">2.2/s</span></div>
+                <div class="stat-item"><span class="stat-label">사거리:</span><span class="stat-value" id="insp-stat-range">130</span></div>
+                <div class="stat-item"><span class="stat-label">총 처치 수:</span><span class="stat-value" id="insp-stat-kills">0</span></div>
             </div>
             <div class="insp-target-mode">
-                <span>Targeting Priority:</span>
+                <span>타겟 우선순위:</span>
                 <select id="insp-target-select">
-                    <option value="first">First in Line</option>
-                    <option value="last">Last in Line</option>
-                    <option value="strongest">Strongest Erratum</option>
-                    <option value="weakest">Weakest Erratum</option>
-                    <option value="closest">Closest to Turret</option>
+                    <option value="first">선두</option>
+                    <option value="last">후미</option>
+                    <option value="strongest">가장 강한 오자</option>
+                    <option value="weakest">가장 약한 오자</option>
+                    <option value="closest">포탑에 가장 가까운 적</option>
                 </select>
             </div>
             <div class="insp-actions">
-                <button class="brass-btn btn-upgrade" id="btn-upgrade-tower">Refit: ⚙️ 120</button>
-                <button class="brass-btn btn-sell" id="btn-sell-tower">Scrap: ⚙️ 75</button>
+                <button class="brass-btn btn-upgrade" id="btn-upgrade-tower">개조: ⚙️ 120</button>
+                <button class="brass-btn btn-sell" id="btn-sell-tower">고철: ⚙️ 75</button>
                 <button class="brass-btn" id="btn-close-insp">✕</button>
             </div>
         </div>
@@ -730,11 +730,11 @@
         </div>
 
         <div class="deck-actions">
-            <button class="start-wave-btn" id="btn-call-wave">Call Wave 1</button>
+            <button class="start-wave-btn" id="btn-call-wave">웨이브 1 호출</button>
             <div class="deck-sub-controls">
-                <button class="brass-btn" id="btn-speed" title="Adjust Simulation Velocity (Tab)">Velocity: 1x</button>
-                <button class="brass-btn" id="btn-pause" title="Halt / Resume (Space)">일시정지</button>
-                <button class="brass-btn" id="btn-auto-wave" title="Automatically call next wave upon clearing">Auto: OFF</button>
+                <button class="brass-btn" id="btn-speed" title="시뮬레이션 속도 조절 (Tab)">속도: 1배</button>
+                <button class="brass-btn" id="btn-pause" title="정지 / 재개 (Space)">일시정지</button>
+                <button class="brass-btn" id="btn-auto-wave" title="웨이브를 처치하면 다음 웨이브를 자동 호출">자동: 꺼짐</button>
             </div>
         </div>
     </div>
@@ -744,39 +744,39 @@
 <div class="modal-backdrop" id="modal-codex">
     <div class="modal-window">
         <div class="modal-header">
-            <h2>The Typographer's Field Ledger (1888)</h2>
+            <h2>인쇄장의 현장 장부 (1888)</h2>
             <button class="brass-btn" id="btn-close-codex">✕</button>
         </div>
         <div class="modal-body">
-            <h3>The Imperial Archive &amp; The Obscurantist Rot</h3>
+            <h3>황실 기록 보관소와 은폐주의 부패</h3>
             <p>Beneath Alexandria-on-Thames, the steam-engine press <em>Codex Aegis</em> prints humanity's final archive upon endless vellum ribbons. But from the mouldering gutters rises the <strong>Obscurantist Rot</strong>—malevolent entities born of sour iron gall ink, redacted dossiers, and lost punctuation. They seek to taint the Master Matrix.</p>
 
-            <h3>The Foundry Blueprints (5 Brass Mechanisms)</h3>
+            <h3>주조소 설계도 (황동 장치 5종)</h3>
             <ul>
-                <li><strong>Hot-Lead Typecaster:</strong> Rapid kinetic linotype chamber spitting molten metal characters (<em>!</em>, <em>?</em>, <em>&amp;</em>, <em>Q</em>). Excellent against single skirmishers.</li>
-                <li><strong>Vitriol Illuminator:</strong> Pressurized siphon spraying acidic gall-nut ink and gum arabic. Slows passing errata and coats the vellum in caustic puddles.</li>
-                <li><strong>The Gilded Platen:</strong> Massive hydraulic stamper that strikes the parchment with concussive shockwaves, knocking back swarm units and crumbling armor.</li>
-                <li><strong>Optic Prism Loupe:</strong> Ruby-ground solar telescope concentrating ambient light into piercing solar lances. Incredible range and armor penetration.</li>
-                <li><strong>Bookbinder's Coil:</strong> Spinning copper bobbins launching electrified bookbinding thread that arcs between errata and tethers them together.</li>
+                <li><strong>뜨거운 납 활자 주조기:</strong> Rapid kinetic linotype chamber spitting molten metal characters (<em>!</em>, <em>?</em>, <em>&amp;</em>, <em>Q</em>). Excellent against single skirmishers.</li>
+                <li><strong>비트리올 조명기:</strong> 압축 사이펀이 산성 오배자 잉크와 아라비아 고무를 분사합니다. 지나가는 오자를 둔화시키고 양피지를 부식성 웅덩이로 덮습니다.</li>
+                <li><strong>금박 압반:</strong> 거대한 유압 압인기가 충격파로 양피지를 내리쳐 무리를 밀어내고 장갑을 부숩니다.</li>
+                <li><strong>광학 프리즘 루페:</strong> 홍옥으로 간 태양 망원경이 주변 빛을 꿰뚫는 태양 창으로 모읍니다. 놀라운 사거리와 방어구 관통력.</li>
+                <li><strong>제본공의 코일:</strong> 회전하는 구리 실패가 전기를 띤 제본 실을 쏘아 오자 사이로 아크를 튀기고 서로 묶습니다.</li>
             </ul>
 
-            <h3>Erratum Classification</h3>
+            <h3>오자 분류</h3>
             <ul>
-                <li><strong>Typo-Mite:</strong> Nimble comma-bugs that scurry in rapid packs.</li>
-                <li><strong>Ink-Blot:</strong> Squishy liquid blots that split into two Micro-Blots upon death.</li>
-                <li><strong>Redaction Bar:</strong> Heavy black censor slabs that soak projectile damage.</li>
-                <li><strong>Ampersand Gorgon:</strong> Slithering serpentine glyphs that surge in quick bursts.</li>
-                <li><strong>Dog-Ear Golem:</strong> Hulking folded-parchment brutes resistant to blunt force.</li>
-                <li><strong>The Censor's Shears (Miniboss):</strong> Snapping iron blades with sudden forward charges.</li>
-                <li><strong>The Palimpsest Phantom (Boss):</strong> Ghostly manuscript that periodically phases out of reality.</li>
-                <li><strong>THE OBLIVION LEXICON (Final Boss):</strong> Multi-phase flying grimoire of absolute bibliographic erasure!</li>
+                <li><strong>오타 진드기:</strong> 빠른 무리로 종종걸음 치는 민첩한 쉼표 벌레.</li>
+                <li><strong>잉크 얼룩:</strong> 말랑한 액체 얼룩. 죽으면 마이크로 얼룩 2개로 갈라집니다.</li>
+                <li><strong>삭제 막대:</strong> 투사체 피해를 흡수하는 묵직한 검정 검열 판.</li>
+                <li><strong>앰퍼샌드 고르곤:</strong> 짧은 폭발로 돌진하는 구불구불한 뱀 모양 글리프.</li>
+                <li><strong>접힌 귀 골렘:</strong> 둔기에 강한 접힌 양피지로 된 거구의 괴물.</li>
+                <li><strong>검열관의 가위 (미니보스):</strong> 갑자기 앞으로 돌진하며 딱딱 닫히는 쇠 날.</li>
+                <li><strong>팰림프세스트 유령 (보스):</strong> 주기적으로 현실에서 위상 이탈하는 유령 같은 원고.</li>
+                <li><strong>망각의 사전 (최종 보스):</strong> 서지 말소를 노리는 다단계 비행 마도서!</li>
             </ul>
 
-            <h3>Keyboard Controls</h3>
+            <h3>키보드 조작</h3>
             <p><code>1-5</code> Select Tower to Place · <code>U</code> Upgrade Selected · <code>S</code> Scrap Selected · <code>Space</code> Pause/Resume · <code>Tab</code> Cycle Speed · <code>M</code> Mute Sound · <code>Esc</code> Close Windows</p>
         </div>
         <div class="modal-footer">
-            <button class="brass-btn" id="btn-close-codex-ft">Understood, Master Printer</button>
+            <button class="brass-btn" id="btn-close-codex-ft">알겠습니다, 마스터 인쇄공</button>
         </div>
     </div>
 </div>
@@ -785,21 +785,21 @@
 <div class="modal-backdrop" id="modal-gameover">
     <div class="modal-window" style="max-width: 480px; text-align: center;">
         <div class="modal-header">
-            <h2 id="go-title">MANUSCRIPT COMPLETE</h2>
+            <h2 id="go-title">원고 완성</h2>
         </div>
         <div class="modal-body" style="align-items: center;">
             <div id="go-icon" style="font-size: 3rem; margin: 8px 0;">📜</div>
             <p id="go-msg" style="font-size: 1rem; color: #ecd5a0;"></p>
             <div style="background: rgba(0,0,0,0.4); border: 1px solid var(--brass-mid); border-radius: 4px; padding: 10px 16px; width: 100%; margin: 8px 0; font-family: var(--font-mono); text-align: left;">
-                <div>Waves Repelled: <span id="go-waves" style="color:#ffd770; font-weight:bold;">20</span></div>
-                <div>Erratum Purged: <span id="go-kills" style="color:#6ee2ff; font-weight:bold;">0</span></div>
-                <div>Final Typographic Score: <span id="go-score" style="color:#bdf88d; font-weight:bold;">0</span></div>
+                <div>격퇴한 웨이브: <span id="go-waves" style="color:#ffd770; font-weight:bold;">20</span></div>
+                <div>제거한 오자: <span id="go-kills" style="color:#6ee2ff; font-weight:bold;">0</span></div>
+                <div>최종 활자 점수: <span id="go-score" style="color:#bdf88d; font-weight:bold;">0</span></div>
             </div>
             <p id="go-sub" style="font-size: 0.8rem; font-style: italic; color: #a99a86;"></p>
         </div>
         <div class="modal-footer" style="justify-content: center; gap: 10px;">
-            <button class="brass-btn" id="btn-restart-game">Re-Inscribe (New Game)</button>
-            <button class="brass-btn" id="btn-endless-mode" style="display:none;">Enter Endless Folio</button>
+            <button class="brass-btn" id="btn-restart-game">다시 새기기 (새 게임)</button>
+            <button class="brass-btn" id="btn-endless-mode" style="display:none;">무한 폴리오 진입</button>
         </div>
     </div>
 </div>
@@ -1017,77 +1017,77 @@
     const TOWER_DEFINITIONS = [
         {
             id: 'typecaster',
-            name: 'Hot-Lead Typecaster',
+            name: '뜨거운 납 활자 주조기',
             shortName: 'Typecaster',
             cost: 100,
             icon: '🖨️',
-            desc: 'High-speed rotary linotype spitfire discharging molten metal ligatures.',
+            desc: '녹은 금속 합자를 뿜는 고속 회전 라이노타입 기관총.',
             tiers: [
-                { name: 'Apprentice Type-Stick', dmg: 14, rate: 2.4, range: 130, cost: 0, desc: 'Punches lead punctuation marks (!, ?, &) with crisp velocity.' },
-                { name: 'Linotype Rotary', dmg: 26, rate: 3.6, range: 145, cost: 110, desc: 'Dual-lead extrusion drums dramatically increase firing cadence.' },
-                { name: 'Pica Perforator', dmg: 52, rate: 4.6, range: 160, cost: 230, desc: 'Hardened brass type-slugs slice through 35% of enemy armor.' },
-                { name: 'Heavy Font Foundry', dmg: 98, rate: 6.2, range: 180, cost: 460, desc: 'Molten lead explodes in micro-splashes on impact.' },
-                { name: 'Gutenberg Colossus', dmg: 195, rate: 8.8, range: 215, cost: 920, desc: 'Unleashes hurricane of glowing capital ligatures with massive fragmentation!' }
+                { name: '견습 활자 스틱', dmg: 14, rate: 2.4, range: 130, cost: 0, desc: '납 구두점(!, ?, &)을 경쾌한 속도로 찍어냅니다.' },
+                { name: '라이노타입 로터리', dmg: 26, rate: 3.6, range: 145, cost: 110, desc: '이중 납 압출 드럼이 연사 속도를 크게 높입니다.' },
+                { name: '파이카 천공기', dmg: 52, rate: 4.6, range: 160, cost: 230, desc: '단련된 황동 활자 탄이 적 방어구의 35%를 베어냅니다.' },
+                { name: '중량 활자 주조소', dmg: 98, rate: 6.2, range: 180, cost: 460, desc: '녹은 납이 적중 시 미세한 파편으로 튑니다.' },
+                { name: '구텐베르크 거상', dmg: 195, rate: 8.8, range: 215, cost: 920, desc: '빛나는 대문자 합자의 폭풍을 쏟아내며 막대한 파편화를 일으킵니다!' }
             ]
         },
         {
             id: 'vitriol',
-            name: 'Vitriol Illuminator',
+            name: '비트리올 조명기',
             shortName: '채색사',
             cost: 125,
             icon: '🧪',
-            desc: 'Pressurized siphon spraying corrosive iron-gall acid & adhesive resin.',
+            desc: '부식성 오배자 산과 접착 수지를 분사하는 압축 사이펀.',
             tiers: [
-                { name: 'Gall-Nut Spritz', dmg: 5, rate: 1.0, range: 110, cost: 0, desc: 'Sprays corrosive mist slowing errata by 25% for 2.2s.' },
-                { name: 'Tannic Quencher', dmg: 11, rate: 1.25, range: 125, cost: 140, desc: 'Dense purple mist slows by 40% and shreds 20% armor.' },
-                { name: 'Vitriolic Wash', dmg: 22, rate: 1.5, range: 140, cost: 290, desc: 'Leaves boiling acidic ink puddles on the track that burn over time.' },
-                { name: 'Gum Arabic Lacquer', dmg: 44, rate: 1.85, range: 160, cost: 520, desc: 'Slows by 60%; coated targets take 30% bonus damage from all sources.' },
-                { name: 'Scriptorium\'s Elixir', dmg: 88, rate: 2.3, range: 185, cost: 1050, desc: 'Flash-freezes errata; dying enemies shatter into acidic slowing shrapnel!' }
+                { name: '오배자 분무', dmg: 5, rate: 1.0, range: 110, cost: 0, desc: '부식성 안개를 뿌려 오자를 2.2초간 25% 둔화시킵니다.' },
+                { name: '탄닌 소화기', dmg: 11, rate: 1.25, range: 125, cost: 140, desc: '짙은 보랏빛 안개가 40% 둔화시키고 방어구를 20% 깎습니다.' },
+                { name: '비트리올 세척', dmg: 22, rate: 1.5, range: 140, cost: 290, desc: '트랙에 끓는 산성 잉크 웅덩이를 남겨 시간이 지날수록 태웁니다.' },
+                { name: '아라비아 고무 래커', dmg: 44, rate: 1.85, range: 160, cost: 520, desc: 'Slows by 60%; coated targets take 30% bonus damage from all sources.' },
+                { name: '필사실의 영약', dmg: 88, rate: 2.3, range: 185, cost: 1050, desc: 'Flash-freezes errata; dying enemies shatter into acidic slowing shrapnel!' }
             ]
         },
         {
             id: 'platen',
-            name: 'The Gilded Platen',
-            shortName: 'Platen Stamp',
+            name: '금박 압반',
+            shortName: '압반 도장',
             cost: 150,
             icon: '🔨',
-            desc: 'Hydraulic lever press stamping royal seals into vellum with concussive tremors.',
+            desc: '유압 레버 프레스가 충격 진동과 함께 왕실 인장을 양피지에 찍습니다.',
             tiers: [
-                { name: 'Brass Stamp', dmg: 42, rate: 0.65, range: 95, cost: 0, desc: 'Pounds the vellum with a radial kinetic shockwave.' },
-                { name: 'Embossing Lever', dmg: 90, rate: 0.8, range: 110, cost: 170, desc: 'Heavy concussive tremor crumbles 30% of target armor.' },
-                { name: 'Gold-Leaf Sledge', dmg: 180, rate: 0.9, range: 125, cost: 340, desc: 'Shockwave knocks back light errata (with target cooldown per Lesson 92).' },
-                { name: 'Pneumatic Impression Cyl.', dmg: 340, rate: 1.05, range: 140, cost: 630, desc: 'Twin hydraulic pistons strike in rapid succession, stunning for 1.2s.' },
-                { name: 'Imperial Sovereign Seal', dmg: 720, rate: 1.25, range: 165, cost: 1250, desc: 'Cataclysmic royal crest stamp leaves burning golden glyphs on ground for 4s.' }
+                { name: '황동 도장', dmg: 42, rate: 0.65, range: 95, cost: 0, desc: '원형 운동 충격파로 양피지를 내리찍습니다.' },
+                { name: '엠보싱 레버', dmg: 90, rate: 0.8, range: 110, cost: 170, desc: '묵직한 충격 진동이 대상 방어구의 30%를 부숩니다.' },
+                { name: '금박 대형 망치', dmg: 180, rate: 0.9, range: 125, cost: 340, desc: '충격파가 가벼운 오자를 밀어냅니다 (대상별 재사용 대기 적용).' },
+                { name: '공압 압인 실린더', dmg: 340, rate: 1.05, range: 140, cost: 630, desc: '쌍둥이 유압 피스톤이 연이어 내리쳐 1.2초간 기절시킵니다.' },
+                { name: '제국 군주의 인장', dmg: 720, rate: 1.25, range: 165, cost: 1250, desc: '파멸적인 왕실 문장 도장이 바닥에 타오르는 황금 글리프를 4초간 남깁니다.' }
             ]
         },
         {
             id: 'loupe',
-            name: 'Optic Prism Loupe',
-            shortName: 'Prism Loupe',
+            name: '광학 프리즘 루페',
+            shortName: '프리즘 루페',
             cost: 160,
             icon: '🔍',
-            desc: 'Precision ruby-ground optical telescope focusing sunlight into incisive lances.',
+            desc: '홍옥으로 간 정밀 광학 망원경이 햇빛을 날카로운 창으로 모읍니다.',
             tiers: [
-                { name: 'Jeweler\'s Loupe', dmg: 95, rate: 0.55, range: 230, cost: 0, desc: 'Long-range focused solar needle prioritizing distant threats.' },
-                { name: 'Achromatic Refractor', dmg: 210, rate: 0.65, range: 270, cost: 190, desc: 'Doublet optical lens grants 35% chance for a 2.5x critical strike.' },
-                { name: 'Collimating Beam', dmg: 420, rate: 0.75, range: 310, cost: 380, desc: 'Hyper-dense laser penetrates up to 3 enemies in a straight line.' },
-                { name: 'Spectral Tri-Splitter', dmg: 680, rate: 0.85, range: 350, cost: 740, desc: 'Prism splits sunlight into 3 simultaneous laser beams.' },
-                { name: 'Archimedes Solar Monocle', dmg: 1550, rate: 0.95, range: 410, cost: 1400, desc: 'Superheated thermal lance obliterates targets with incandescent solar fury!' }
+                { name: '보석상의 루페', dmg: 95, rate: 0.55, range: 230, cost: 0, desc: '먼 위협을 우선하는 장거리 집속 태양 바늘.' },
+                { name: '색수차 보정 굴절기', dmg: 210, rate: 0.65, range: 270, cost: 190, desc: '이중 광학 렌즈가 35% 확률로 2.5배 치명타를 부여합니다.' },
+                { name: '평행 광선', dmg: 420, rate: 0.75, range: 310, cost: 380, desc: '초고밀도 레이저가 일직선상의 적 최대 3명을 관통합니다.' },
+                { name: '스펙트럼 삼분할기', dmg: 680, rate: 0.85, range: 350, cost: 740, desc: '프리즘이 햇빛을 동시에 3개의 레이저 빔으로 나눕니다.' },
+                { name: '아르키메데스 태양 외알안경', dmg: 1550, rate: 0.95, range: 410, cost: 1400, desc: '초고열 열선이 작열하는 태양의 분노로 대상을 섬멸합니다!' }
             ]
         },
         {
             id: 'coil',
-            name: 'Bookbinder\'s Coil',
-            shortName: 'Binder Coil',
+            name: '제본공의 코일',
+            shortName: '제본 코일',
             cost: 140,
             icon: '⚡',
-            desc: 'Electrified copper bobbins launching tensile stitching threads that chain between errata.',
+            desc: '전기를 띤 구리 실패가 오자 사이로 이어지는 인장 봉합 실을 쏩니다.',
             tiers: [
-                { name: 'Hemp Bobbin', dmg: 28, rate: 1.3, range: 130, cost: 0, desc: 'Zaps primary target and arcs electric spark to 1 adjacent foe.' },
-                { name: 'Copper Stitcher', dmg: 58, rate: 1.5, range: 150, cost: 160, desc: 'Arcs to 3 targets with brief 0.2s micro-stuns.' },
-                { name: 'Bookbinder\'s Spine', dmg: 115, rate: 1.7, range: 170, cost: 330, desc: 'Tethers up to 4 targets together: 35% of damage dealt to one echoes to all!' },
-                { name: 'Silver Filament Weave', dmg: 215, rate: 2.0, range: 195, cost: 660, desc: 'Arcs to 6 targets; electrocuted units pulse lightning to nearby enemies.' },
-                { name: 'Celestial Folio Binding', dmg: 440, rate: 2.3, range: 225, cost: 1300, desc: 'Golden celestial threads trap enemies in runic cages, rooting them for 2s!' }
+                { name: '삼베 실패', dmg: 28, rate: 1.3, range: 130, cost: 0, desc: '주 대상을 감전시키고 인접한 적 1명에게 전기 불꽃을 튀깁니다.' },
+                { name: '구리 봉합기', dmg: 58, rate: 1.5, range: 150, cost: 160, desc: '대상 3명에게 아크가 튀며 0.2초의 짧은 기절을 줍니다.' },
+                { name: '제본공의 책등', dmg: 115, rate: 1.7, range: 170, cost: 330, desc: '대상 최대 4명을 묶어, 한 명이 받은 피해의 35%가 모두에게 울립니다!' },
+                { name: '은실 직조', dmg: 215, rate: 2.0, range: 195, cost: 660, desc: 'Arcs to 6 targets; electrocuted units pulse lightning to nearby enemies.' },
+                { name: '천상의 폴리오 제본', dmg: 440, rate: 2.3, range: 225, cost: 1300, desc: '황금 천상의 실이 적을 룬 우리에 가두고 2초간 뿌리 고정합니다!' }
             ]
         }
     ];
@@ -1104,7 +1104,7 @@
             score: 50,
             color: '#c44133',
             size: 10,
-            desc: 'Nimble comma-mites scuttling swiftly.'
+            desc: '재빠르게 내달리는 민첩한 쉼표 진드기.'
         },
         blot: {
             name: 'Ink-Blot',
@@ -1117,7 +1117,7 @@
             color: '#1a1824',
             size: 14,
             splits: true,
-            desc: 'Squishy ink droplet that splits into two micro-blots.'
+            desc: '말랑한 잉크 방울. 마이크로 얼룩 2개로 갈라집니다.'
         },
         microblot: {
             name: 'Micro-Blot',
@@ -1129,10 +1129,10 @@
             score: 40,
             color: '#282338',
             size: 8,
-            desc: 'Offspring of a ruptured Ink-Blot.'
+            desc: '터진 잉크 얼룩의 새끼.'
         },
         redaction: {
-            name: 'Redaction Bar',
+            name: '삭제 막대',
             glyph: 'bar',
             hp: 450,
             speed: 0.65,
@@ -1141,10 +1141,10 @@
             score: 180,
             color: '#111014',
             size: 16,
-            desc: 'Armored censor rectangle shielding followers.'
+            desc: '뒤따르는 적을 보호하는 장갑 검열 직사각형.'
         },
         ampersand: {
-            name: 'Ampersand Gorgon',
+            name: '앰퍼샌드 고르곤',
             glyph: 'ampersand',
             hp: 260,
             speed: 1.15,
@@ -1154,10 +1154,10 @@
             color: '#9e3d8f',
             size: 13,
             bursts: true,
-            desc: 'Serpentine glyph that periodically surges in velocity.'
+            desc: '주기적으로 속도가 급증하는 뱀 모양 글리프.'
         },
         dogear: {
-            name: 'Dog-Ear Golem',
+            name: '접힌 귀 골렘',
             glyph: 'dogear',
             hp: 850,
             speed: 0.52,
@@ -1166,10 +1166,10 @@
             score: 280,
             color: '#967d58',
             size: 18,
-            desc: 'Hulking folded-vellum tank, heavily resistant to kinetic hits.'
+            desc: '타격에 매우 강한 접힌 양피지의 거구 탱커.'
         },
         moth: {
-            name: 'Vellum Moth',
+            name: '양피지 나방',
             glyph: 'moth',
             hp: 200,
             speed: 1.3,
@@ -1179,7 +1179,7 @@
             color: '#c2b395',
             size: 12,
             flying: true,
-            desc: 'Airborne parasite evading ground puddles.'
+            desc: '지상 웅덩이를 피해 날아다니는 기생충.'
         },
         leech: {
             name: 'Ink-Leech',
@@ -1192,11 +1192,11 @@
             color: '#6e1919',
             size: 14,
             frenzies: true,
-            desc: 'Accelerates dramatically as its health drops.'
+            desc: '체력이 줄수록 급격히 빨라집니다.'
         },
         // --- Bosses ---
         censor_shears: {
-            name: 'The Censor\'s Shears',
+            name: '검열관의 가위',
             glyph: 'shears',
             hp: 2800,
             speed: 0.75,
@@ -1206,10 +1206,10 @@
             color: '#828794',
             size: 24,
             isBoss: true,
-            desc: 'Miniboss: Snapping iron shears that sprint in violent charges.'
+            desc: '미니보스: 맹렬히 돌진하는 딱딱거리는 쇠가위.'
         },
         palimpsest: {
-            name: 'The Palimpsest Phantom',
+            name: '팰림프세스트 유령',
             glyph: 'phantom',
             hp: 6500,
             speed: 0.65,
@@ -1220,10 +1220,10 @@
             size: 26,
             isBoss: true,
             phases: true,
-            desc: 'Boss: Translucent manuscript ghost that phases out of physical reality.'
+            desc: '보스: 물리 현실에서 위상 이탈하는 반투명 원고 유령.'
         },
         oblivion_lexicon: {
-            name: 'THE OBLIVION LEXICON',
+            name: '망각의 사전',
             glyph: 'lexicon',
             hp: 26000,
             speed: 0.45,
@@ -1233,38 +1233,38 @@
             color: '#461461',
             size: 34,
             isFinalBoss: true,
-            desc: 'Final Boss: Colossal floating grimoire of absolute bibliographic erasure!'
+            desc: '최종 보스: 서지 말소를 노리는 거대한 떠다니는 마도서!'
         }
     };
 
     // --- 20 Distinct Handcrafted Waves ---
     const WAVE_SCRIPTS = [
         {
-            title: "Chapter I: The Gutter Incursion",
-            sub: "Punctuation mites scuttle across the margins.",
+            title: "제1장: 여백 침입",
+            sub: "구두점 진드기가 여백을 가로질러 내달립니다.",
             spawns: [
                 { type: 'typo', count: 10, interval: 1.2, delay: 0.5 }
             ]
         },
         {
-            title: "Chapter II: Iron Gall Leaks",
-            sub: "Dense ink-blots split into sticky remnants.",
+            title: "제2장: 오배자 잉크 누출",
+            sub: "짙은 잉크 얼룩이 끈적한 잔해로 갈라집니다.",
             spawns: [
                 { type: 'typo', count: 8, interval: 1.0, delay: 0.2 },
                 { type: 'blot', count: 5, interval: 1.8, delay: 4.0 }
             ]
         },
         {
-            title: "Chapter III: The Heavy Redactions",
-            sub: "Armored censor bars march to stifle the text.",
+            title: "제3장: 중무장 삭제",
+            sub: "장갑 검열 막대가 글을 억누르려 행진합니다.",
             spawns: [
                 { type: 'redaction', count: 3, interval: 2.8, delay: 0.5 },
                 { type: 'typo', count: 12, interval: 0.8, delay: 3.0 }
             ]
         },
         {
-            title: "Chapter IV: Sinuous Ampersands",
-            sub: "Twisting typographic serpents sprint along the guide lines.",
+            title: "제4장: 구불구불한 앰퍼샌드",
+            sub: "뒤틀린 활자 뱀이 안내선을 따라 질주합니다.",
             spawns: [
                 { type: 'ampersand', count: 7, interval: 1.5, delay: 0.5 },
                 { type: 'blot', count: 6, interval: 1.4, delay: 4.0 },
@@ -1272,8 +1272,8 @@
             ]
         },
         {
-            title: "Chapter V: The Censor's Shears (Miniboss)",
-            sub: "The Great Iron Shears snip through the first galley proofs!",
+            title: "제5장: 검열관의 가위 (미니보스)",
+            sub: "거대한 쇠가위가 첫 교정쇄를 싹둑 자릅니다!",
             spawns: [
                 { type: 'censor_shears', count: 1, interval: 1.0, delay: 1.0 },
                 { type: 'redaction', count: 4, interval: 2.0, delay: 4.0 },
@@ -1281,16 +1281,16 @@
             ]
         },
         {
-            title: "Chapter VI: The Airborne Infestation",
-            sub: "Vellum moths flutter above the parchment ribbons.",
+            title: "제6장: 공중 창궐",
+            sub: "양피지 나방이 양피지 리본 위를 날아다닙니다.",
             spawns: [
                 { type: 'moth', count: 10, interval: 1.1, delay: 0.5 },
                 { type: 'blot', count: 8, interval: 1.3, delay: 3.5 }
             ]
         },
         {
-            title: "Chapter VII: Folded Parchment Brutes",
-            sub: "Dense Dog-Ear Golems absorb kinetic artillery.",
+            title: "제7장: 접힌 양피지 괴물들",
+            sub: "빽빽한 접힌 귀 골렘이 운동 포격을 흡수합니다.",
             spawns: [
                 { type: 'dogear', count: 3, interval: 3.5, delay: 0.5 },
                 { type: 'ampersand', count: 8, interval: 1.2, delay: 3.0 },
@@ -1298,8 +1298,8 @@
             ]
         },
         {
-            title: "Chapter VIII: The Leeching Ink",
-            sub: "Frenzied Ink-Leeches accelerate as they take wounds.",
+            title: "제8장: 피 빠는 잉크",
+            sub: "광분한 잉크 거머리가 상처를 입을수록 빨라집니다.",
             spawns: [
                 { type: 'leech', count: 8, interval: 1.4, delay: 0.5 },
                 { type: 'redaction', count: 5, interval: 2.2, delay: 4.0 },
@@ -1307,8 +1307,8 @@
             ]
         },
         {
-            title: "Chapter IX: The Gilded Proof Swarm",
-            sub: "A chaotic blend of flyers, splitters, and rushers.",
+            title: "제9장: 금박 교정쇄 떼",
+            sub: "비행형, 분열형, 돌격형이 뒤섞인 혼돈.",
             spawns: [
                 { type: 'moth', count: 12, interval: 0.9, delay: 0.5 },
                 { type: 'blot', count: 10, interval: 1.1, delay: 3.0 },
@@ -1316,8 +1316,8 @@
             ]
         },
         {
-            title: "Chapter X: The Palimpsest Phantom (Major Boss)",
-            sub: "The spectral residue of erased manuscripts phases into our world!",
+            title: "제10장: 팰림프세스트 유령 (대형 보스)",
+            sub: "지워진 원고의 유령 잔재가 우리 세계로 위상 이동해 옵니다!",
             spawns: [
                 { type: 'palimpsest', count: 1, interval: 1.0, delay: 1.0 },
                 { type: 'moth', count: 10, interval: 1.0, delay: 3.0 },
@@ -1326,8 +1326,8 @@
             ]
         },
         {
-            title: "Chapter XI: The Corrosive Gutter",
-            sub: "Fast swarms protected by thick iron redactions.",
+            title: "제11장: 부식하는 여백",
+            sub: "두꺼운 쇠 삭제 막대로 보호받는 빠른 무리.",
             spawns: [
                 { type: 'redaction', count: 8, interval: 1.6, delay: 0.5 },
                 { type: 'typo', count: 25, interval: 0.4, delay: 2.0 },
@@ -1335,8 +1335,8 @@
             ]
         },
         {
-            title: "Chapter XII: The Folded Phalanx",
-            sub: "Multiple Dog-Ear Golems marching shoulder to shoulder.",
+            title: "제12장: 접힌 방진",
+            sub: "여러 접힌 귀 골렘이 어깨를 맞대고 행진합니다.",
             spawns: [
                 { type: 'dogear', count: 6, interval: 2.5, delay: 0.5 },
                 { type: 'leech', count: 12, interval: 1.0, delay: 4.0 },
@@ -1344,8 +1344,8 @@
             ]
         },
         {
-            title: "Chapter XIII: Sanguine Siphons",
-            sub: "Heavy ink-leeches accompanied by multiplying blots.",
+            title: "제13장: 붉은 흡혈관",
+            sub: "불어나는 얼룩을 동반한 중형 잉크 거머리.",
             spawns: [
                 { type: 'leech', count: 14, interval: 0.9, delay: 0.5 },
                 { type: 'blot', count: 14, interval: 1.0, delay: 3.0 },
@@ -1353,8 +1353,8 @@
             ]
         },
         {
-            title: "Chapter XIV: The Night Cloud",
-            sub: "A dense swarm of high-evasion moths cloaks the track.",
+            title: "제14장: 밤의 구름",
+            sub: "회피력 높은 나방의 빽빽한 무리가 트랙을 뒤덮습니다.",
             spawns: [
                 { type: 'moth', count: 24, interval: 0.6, delay: 0.5 },
                 { type: 'dogear', count: 5, interval: 2.2, delay: 4.0 },
@@ -1362,8 +1362,8 @@
             ]
         },
         {
-            title: "Chapter XV: The Twin Shears of Censorship",
-            sub: "Dual iron shears converge to dissect the archive!",
+            title: "제15장: 검열의 쌍둥이 가위",
+            sub: "쇠가위 한 쌍이 기록 보관소를 해부하려 모여듭니다!",
             spawns: [
                 { type: 'censor_shears', count: 2, interval: 4.0, delay: 1.0 },
                 { type: 'ampersand', count: 14, interval: 0.8, delay: 3.0 },
@@ -1371,8 +1371,8 @@
             ]
         },
         {
-            title: "Chapter XVI: The Iron Press Cataclysm",
-            sub: "High-density armored units in continuous formation.",
+            title: "제16장: 철 인쇄기 대재앙",
+            sub: "고밀도 장갑 부대가 끊임없이 대열을 이룹니다.",
             spawns: [
                 { type: 'redaction', count: 12, interval: 1.2, delay: 0.5 },
                 { type: 'dogear', count: 8, interval: 2.0, delay: 3.0 },
@@ -1380,8 +1380,8 @@
             ]
         },
         {
-            title: "Chapter XVII: Scriptorium Under Siege",
-            sub: "Swarms of fast ampersands and splitting ink beasts.",
+            title: "제17장: 포위된 필사실",
+            sub: "빠른 앰퍼샌드와 갈라지는 잉크 괴수 무리.",
             spawns: [
                 { type: 'ampersand', count: 20, interval: 0.6, delay: 0.5 },
                 { type: 'blot', count: 18, interval: 0.8, delay: 3.0 },
@@ -1389,8 +1389,8 @@
             ]
         },
         {
-            title: "Chapter XVIII: The Vanguard of Oblivion",
-            sub: "All known classifications surging together in fury.",
+            title: "제18장: 망각의 선봉",
+            sub: "알려진 모든 분류가 분노하며 한꺼번에 쇄도합니다.",
             spawns: [
                 { type: 'dogear', count: 8, interval: 1.8, delay: 0.5 },
                 { type: 'redaction', count: 12, interval: 1.2, delay: 3.0 },
@@ -1399,8 +1399,8 @@
             ]
         },
         {
-            title: "Chapter XIX: The Phantom Vanguard",
-            sub: "A second Palimpsest Phantom charges with an elite cohort!",
+            title: "제19장: 유령 선봉",
+            sub: "두 번째 팰림프세스트 유령이 정예 부대와 함께 돌진합니다!",
             spawns: [
                 { type: 'palimpsest', count: 1, interval: 1.0, delay: 0.5 },
                 { type: 'censor_shears', count: 1, interval: 1.0, delay: 3.0 },
@@ -1409,8 +1409,8 @@
             ]
         },
         {
-            title: "Chapter XX: THE OBLIVION LEXICON",
-            sub: "The Great Floating Grimoire arrives to close the book on mankind!",
+            title: "제20장: 망각의 사전",
+            sub: "거대한 떠다니는 마도서가 인류의 책을 덮으러 도착합니다!",
             spawns: [
                 { type: 'oblivion_lexicon', count: 1, interval: 1.0, delay: 1.0 },
                 { type: 'redaction', count: 10, interval: 1.5, delay: 5.0 },
@@ -1536,7 +1536,7 @@
         generateRandomTrack() {
             // Guard: don't reroll mid-combat
             if (this.waveActive && this.enemies.length > 0) {
-                alert("Cannot lay new parchment while errata are on the feeder line!");
+                alert("오자가 급송 라인에 있는 동안은 새 양피지를 깔 수 없습니다!");
                 return;
             }
 
@@ -1729,7 +1729,7 @@
             document.getElementById('btn-auto-wave').addEventListener('click', () => this.toggleAutoWave());
             document.getElementById('btn-sound').addEventListener('click', (e) => {
                 const on = sound.toggleMute();
-                e.target.textContent = on ? "🔊 Sound: ON" : "🔇 Sound: OFF";
+                e.target.textContent = on ? "🔊 소리: 켜짐" : "🔇 소리: 꺼짐";
             });
             document.getElementById('btn-codex').addEventListener('click', () => this.toggleCodexModal(true));
             document.getElementById('btn-close-codex').addEventListener('click', () => this.toggleCodexModal(false));
@@ -1777,7 +1777,7 @@
                     this.sellInspectedTower();
                 } else if (e.key.toLowerCase() === 'm') {
                     const on = sound.toggleMute();
-                    document.getElementById('btn-sound').textContent = on ? "🔊 Sound: ON" : "🔇 Sound: OFF";
+                    document.getElementById('btn-sound').textContent = on ? "🔊 소리: 켜짐" : "🔇 소리: 꺼짐";
                 } else if (e.key.toLowerCase() === 'l') {
                     this.toggleCodexModal();
                 } else if (e.key === 'Escape') {
@@ -1896,7 +1896,7 @@
             if (!def || socket.tower) return false;
 
             if (this.steam < def.cost) {
-                this.addFloatText(socket.x, socket.y - 15, "Insufficient Steam!", "#ff6363");
+                this.addFloatText(socket.x, socket.y - 15, "증기가 부족합니다!", "#ff6363");
                 return false;
             }
 
@@ -1959,7 +1959,7 @@
                 upBtn.title = `Upgrade to ${nextTier.name}: DMG ${nextTier.dmg}, RNG ${nextTier.range}`;
             } else {
                 upBtn.style.display = 'block';
-                upBtn.textContent = `Masterwork (MAX)`;
+                upBtn.textContent = `걸작 (최대)`;
                 upBtn.disabled = true;
             }
 
@@ -1976,7 +1976,7 @@
             const nextTier = t.def.tiers[t.tier + 1];
 
             if (this.steam < nextTier.cost) {
-                this.addFloatText(t.x, t.y - 15, "Insufficient Steam!", "#ff6363");
+                this.addFloatText(t.x, t.y - 15, "증기가 부족합니다!", "#ff6363");
                 return false;
             }
 
@@ -2029,7 +2029,7 @@
                 const mult = 1 + (this.waveIndex - 19) * 0.35;
                 waveData = {
                     title: `Endless Folio: Vol. ${this.waveIndex + 1}`,
-                    sub: "The unwritten abyss unleashes escalating dissonance.",
+                    sub: "쓰이지 않은 심연이 점점 커지는 불협화음을 풀어놓습니다.",
                     spawns: [
                         { type: 'typo', count: Math.floor(20 * mult), interval: 0.4, delay: 0.5 },
                         { type: 'redaction', count: Math.floor(8 * mult), interval: 1.2, delay: 3.0 },
@@ -2215,7 +2215,7 @@
                                 const pushDist = 0.045; // 4.5% of track backwards
                                 enemy.progress = Math.max(0, enemy.progress - pushDist);
                                 enemy.knockbackCooldown = 2.5; // 2.5s cooldown
-                                this.addFloatText(enemy.x, enemy.y - 10, "PUNCH!", "#ffd770");
+                                this.addFloatText(enemy.x, enemy.y - 10, "펀치!", "#ffd770");
                             }
 
                             if (tower.tier >= 3) {
@@ -2257,7 +2257,7 @@
 
                     this.applyDamage(target, finalDmg, tower);
                     this.spawnLaserBeam(tower.x, tower.y, target.x, target.y, crit ? '#ffd770' : '#4fc3f7');
-                    if (crit) this.addFloatText(target.x, target.y - 20, "CRIT!", "#ffd770");
+                    if (crit) this.addFloatText(target.x, target.y - 20, "치명타!", "#ffd770");
                     break;
 
                 case 'coil':
@@ -2690,16 +2690,16 @@
             document.getElementById('go-score').textContent = this.score;
 
             if (victory) {
-                title.textContent = "THE ARCHIVE IS PRESERVED";
+                title.textContent = "기록 보관소가 지켜졌습니다";
                 title.style.color = "#ffd977";
-                msg.textContent = "The Master Matrix has finished printing the Universal Compendium! The Obscurantist Rot dissolves back into the shadows.";
-                sub.textContent = "You have proven worthy of the title Grand Imperial Typographer.";
+                msg.textContent = "마스터 매트릭스가 만유 개요서 인쇄를 마쳤습니다! 은폐주의 부패가 그림자 속으로 녹아 사라집니다.";
+                sub.textContent = "당신은 대제국 인쇄장이라는 칭호에 걸맞음을 증명했습니다.";
                 endlessBtn.style.display = 'inline-flex';
             } else {
-                title.textContent = "MANUSCRIPT CURDLED";
+                title.textContent = "원고가 엉겨 굳었습니다";
                 title.style.color = "#ff6363";
-                msg.textContent = "The Obscurantist Rot reached the Master Matrix. Sour iron gall ink curtails the last pages of recorded memory.";
-                sub.textContent = "History dissolves into illegible charcoal stains.";
+                msg.textContent = "은폐주의 부패가 마스터 매트릭스에 닿았습니다. 시큼한 오배자 잉크가 기록된 기억의 마지막 장을 잘라냅니다.";
+                sub.textContent = "역사가 읽을 수 없는 숯 얼룩으로 녹아내립니다.";
                 endlessBtn.style.display = 'none';
             }
 
@@ -2879,8 +2879,8 @@
             const startPt = this.densePath[0];
             const endPt = this.densePath[this.densePath.length - 1];
 
-            this.drawFeederPortal(ctx, startPt.x, startPt.y, "FEEDER HOPPER", "#382714");
-            this.drawFeederPortal(ctx, endPt.x, endPt.y, "MASTER MATRIX", "#1e4d2b");
+            this.drawFeederPortal(ctx, startPt.x, startPt.y, "급송 호퍼", "#382714");
+            this.drawFeederPortal(ctx, endPt.x, endPt.y, "마스터 매트릭스", "#1e4d2b");
         }
 
         drawFeederPortal(ctx, x, y, label, col) {

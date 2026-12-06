@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f66e78">
-  <title>Jam Jar Jamboree — Tower Defense</title>
+  <title>잼 병 잼버리 — 타워 디펜스</title>
   <style>
     :root {
       --ink: #40334c;
@@ -964,7 +964,7 @@
         <div class="brand-mark" aria-hidden="true">🍓</div>
         <div>
           <h1>잼 병 잼버리</h1>
-          <p>Defend the picnic jam before the snacklings arrive.</p>
+          <p>스낵링이 오기 전에 피크닉 잼을 지키세요.</p>
         </div>
       </div>
       <div class="stats" aria-label="게임 상태">
@@ -974,7 +974,7 @@
         </div>
         <div class="stat">
           <span class="stat-icon" aria-hidden="true">🫙</span>
-          <div><small>Jar seals</small><strong id="sealCount">20</strong></div>
+          <div><small>병 봉인</small><strong id="sealCount">20</strong></div>
         </div>
         <div class="stat">
           <span class="stat-icon" aria-hidden="true">🌼</span>
@@ -984,37 +984,37 @@
     </header>
 
     <main class="game-layout">
-      <aside class="panel tower-panel" aria-label="Tower tray">
+      <aside class="panel tower-panel" aria-label="타워 트레이">
         <div class="panel-heading">
-          <h2>Picnic pals</h2>
-          <span>1–5 to pick</span>
+          <h2>피크닉 친구들</h2>
+          <span>1–5로 선택</span>
         </div>
         <div class="tower-tray" id="towerTray"></div>
-        <div class="tip-box"><b>Build time only.</b> Pick a pal, then click the grass. A rosy circle means the blanket path is too close.</div>
+        <div class="tip-box"><b>건설 시간 전용.</b> 친구를 고른 뒤 잔디를 클릭하세요. 장밋빛 원은 담요 길이 너무 가깝다는 뜻입니다.</div>
       </aside>
 
-      <section class="stage-area" aria-label="Game board">
+      <section class="stage-area" aria-label="게임판">
         <div class="canvas-frame" id="canvasFrame">
-          <canvas id="gameCanvas" width="1080" height="640" tabindex="0" role="application" aria-label="Jam Jar Jamboree game board. Select a picnic pal, then click grass to place it."></canvas>
-          <div class="corner-tag" id="phaseTag"><span class="corner-dot"></span><span id="phaseLabel">Quiet picnic — build time</span></div>
+          <canvas id="gameCanvas" width="1080" height="640" tabindex="0" role="application" aria-label="잼 병 잼버리 게임판. 피크닉 친구를 선택한 뒤 잔디를 클릭해 배치하세요."></canvas>
+          <div class="corner-tag" id="phaseTag"><span class="corner-dot"></span><span id="phaseLabel">조용한 피크닉 — 건설 시간</span></div>
           <div class="toast" id="toast" role="status" aria-live="polite"></div>
         </div>
         <div class="under-stage">
           <div class="wave-card" id="wavePanel"></div>
           <div class="actions">
-            <button class="button primary" id="startWave" type="button">Serve wave 1</button>
+            <button class="button primary" id="startWave" type="button">웨이브 1 내놓기</button>
             <button class="button ghost" id="pauseButton" type="button" disabled>일시정지</button>
-            <button class="button ghost" id="speedButton" type="button">1× speed</button>
-            <button class="button ghost" id="newPicnic" type="button">New picnic</button>
+            <button class="button ghost" id="speedButton" type="button">1배속</button>
+            <button class="button ghost" id="newPicnic" type="button">새 피크닉</button>
           </div>
         </div>
-        <p class="keys"><kbd>1</kbd>–<kbd>5</kbd> choose a pal · <kbd>Space</kbd> serve the next wave · <kbd>P</kbd> pause · click a pal on the meadow to inspect it.</p>
+        <p class="keys"><kbd>1</kbd>–<kbd>5</kbd> 친구 선택 · <kbd>Space</kbd> 다음 웨이브 내놓기 · <kbd>P</kbd> 일시정지 · 풀밭의 친구를 클릭하면 살펴볼 수 있습니다.</p>
       </section>
 
-      <aside class="panel inspector" aria-label="Tower inspector">
+      <aside class="panel inspector" aria-label="타워 검사기">
         <div class="panel-heading">
-          <h2>Jam lab</h2>
-          <span id="trackSeed">track #------</span>
+          <h2>잼 실험실</h2>
+          <span id="trackSeed">트랙 #------</span>
         </div>
         <div class="inspector-inner" id="inspector"></div>
       </aside>
@@ -1052,108 +1052,108 @@
       var TOWERS = {
         berry: {
           icon: "🍓",
-          name: "Berry Slingshot",
-          role: "Heavy shots · strongest first",
+          name: "베리 새총",
+          role: "묵직한 사격 · 가장 강한 적부터",
           cost: 90,
           tint: "#fde0df",
           upgrades: [
-            { name: "Taut Twine", detail: "Fires faster.", cost: 40 },
-            { name: "Bouncy Basket", detail: "Berries ricochet twice.", cost: 75 },
-            { name: "Jamstone", detail: "Pierces snackling armor.", cost: 115 },
-            { name: "Orchard Volley", detail: "Every 4th shot fans out.", cost: 165 }
+            { name: "팽팽한 끈", detail: "더 빨리 발사합니다.", cost: 40 },
+            { name: "통통 튀는 바구니", detail: "베리가 두 번 도탄합니다.", cost: 75 },
+            { name: "Jamstone", detail: "스낵링의 방어구를 관통합니다.", cost: 115 },
+            { name: "과수원 일제사격", detail: "4번째 발사마다 부채꼴로 퍼집니다.", cost: 165 }
           ]
         },
         beetle: {
           icon: "🐞",
-          name: "Button Beetle",
-          role: "Rapid shots · front line",
+          name: "단추 딱정벌레",
+          role: "빠른 사격 · 전열",
           cost: 75,
           tint: "#f9e5b7",
           upgrades: [
-            { name: "Polished Buttons", detail: "More range and speed.", cost: 35 },
-            { name: "Ladybug Loop", detail: "Every 6th hit bursts.", cost: 70 },
-            { name: "Needle Nose", detail: "Shots pierce one target.", cost: 105 },
-            { name: "Beetle Brigade", detail: "Regular three-shot parade.", cost: 145 }
+            { name: "윤나는 단추", detail: "사거리와 속도 증가.", cost: 35 },
+            { name: "무당벌레 고리", detail: "6번째 적중마다 폭발합니다.", cost: 70 },
+            { name: "바늘코", detail: "발사체가 대상 하나를 관통합니다.", cost: 105 },
+            { name: "딱정벌레 여단", detail: "정기적인 3연발 퍼레이드.", cost: 145 }
           ]
         },
         honey: {
           icon: "🍯",
-          name: "Honey Hive",
-          role: "Homing bees · sticky control",
+          name: "꿀 벌통",
+          role: "유도 벌 · 끈적한 제어",
           cost: 105,
           tint: "#fff0ad",
           upgrades: [
-            { name: "Busy Buzz", detail: "Sends three bees at once.", cost: 45 },
-            { name: "Sticky Drizzle", detail: "Honey slows snacklings.", cost: 80 },
-            { name: "Royal Jelly", detail: "Marked targets take extra sting.", cost: 120 },
-            { name: "Queen's Call", detail: "Every 4th volley splashes.", cost: 170 }
+            { name: "바쁜 윙윙", detail: "벌 세 마리를 한꺼번에 보냅니다.", cost: 45 },
+            { name: "끈적한 보슬비", detail: "꿀이 스낵링을 둔화시킵니다.", cost: 80 },
+            { name: "로열 젤리", detail: "표식이 붙은 대상은 침을 더 아프게 맞습니다.", cost: 120 },
+            { name: "여왕의 부름", detail: "4번째 일제사격마다 범위 피해가 터집니다.", cost: 170 }
           ]
         },
         tea: {
           icon: "🫖",
-          name: "Teapot Toad",
-          role: "Lobbed tea · splash damage",
+          name: "찻주전자 두꺼비",
+          role: "투척하는 차 · 범위 피해",
           cost: 125,
           tint: "#dceece",
           upgrades: [
-            { name: "Bigger Brew", detail: "A roomier tea splash.", cost: 50 },
-            { name: "Bubble Bop", detail: "Center targets get stunned.", cost: 85 },
-            { name: "Minty Steam", detail: "Splashes leave warm puddles.", cost: 130 },
-            { name: "High Tea", detail: "Every 5th lob is enormous.", cost: 180 }
+            { name: "더 큰 우림", detail: "더 넓은 차 물보라.", cost: 50 },
+            { name: "거품 쾅", detail: "중앙의 대상이 기절합니다.", cost: 85 },
+            { name: "박하 증기", detail: "물보라가 따뜻한 웅덩이를 남깁니다.", cost: 130 },
+            { name: "하이 티", detail: "5번째 투척마다 어마어마합니다.", cost: 180 }
           ]
         },
         moon: {
           icon: "🌙",
-          name: "Moonflower Lamp",
-          role: "Gentle beam · friendly aura",
+          name: "달맞이꽃 등",
+          role: "부드러운 빔 · 우호 오라",
           cost: 140,
           tint: "#e8ddff",
           upgrades: [
-            { name: "Long Light", detail: "Brighter, longer beam.", cost: 55 },
-            { name: "Glowdust", detail: "Nearby pals fire faster.", cost: 90 },
-            { name: "Petal Prism", detail: "Beam chains to one more.", cost: 135 },
-            { name: "Midnight Bloom", detail: "Periodic picnic-wide slow.", cost: 190 }
+            { name: "긴 빛", detail: "더 밝고 더 긴 빔.", cost: 55 },
+            { name: "Glowdust", detail: "근처 친구들이 더 빨리 발사합니다.", cost: 90 },
+            { name: "꽃잎 프리즘", detail: "빔이 한 명 더 연쇄됩니다.", cost: 135 },
+            { name: "한밤의 꽃", detail: "주기적으로 피크닉 전체를 둔화시킵니다.", cost: 190 }
           ]
         }
       };
 
       var ENEMIES = {
-        scout: { name: "Crumb Scout", icon: "•", hp: 54, speed: 52, reward: 8, armor: 0, leak: 1, color: "#ee8d81", eye: "#4e3e48" },
-        skipper: { name: "Puddle Skipper", icon: "•", hp: 30, speed: 96, reward: 6, armor: 0, leak: 1, color: "#9d8bed", eye: "#453d69" },
-        rollie: { name: "Rollie Pollie", icon: "•", hp: 150, speed: 36, reward: 16, armor: 6, leak: 1, color: "#6f9dc4", eye: "#334f6b" },
-        snail: { name: "Butter Snail", icon: "•", hp: 345, speed: 21, reward: 32, armor: 3, leak: 2, color: "#a9c769", eye: "#4f7140" },
-        puff: { name: "Pollen Puff", icon: "•", hp: 85, speed: 47, reward: 14, armor: 0, leak: 1, color: "#f3ce67", eye: "#715944", shield: 28 },
+        scout: { name: "부스러기 정찰병", icon: "•", hp: 54, speed: 52, reward: 8, armor: 0, leak: 1, color: "#ee8d81", eye: "#4e3e48" },
+        skipper: { name: "물웅덩이 스키퍼", icon: "•", hp: 30, speed: 96, reward: 6, armor: 0, leak: 1, color: "#9d8bed", eye: "#453d69" },
+        rollie: { name: "공벌레", icon: "•", hp: 150, speed: 36, reward: 16, armor: 6, leak: 1, color: "#6f9dc4", eye: "#334f6b" },
+        snail: { name: "버터 달팽이", icon: "•", hp: 345, speed: 21, reward: 32, armor: 3, leak: 2, color: "#a9c769", eye: "#4f7140" },
+        puff: { name: "꽃가루 퍼프", icon: "•", hp: 85, speed: 47, reward: 14, armor: 0, leak: 1, color: "#f3ce67", eye: "#715944", shield: 28 },
         thorn: { name: "Thornball", icon: "•", hp: 78, speed: 62, reward: 15, armor: 1, leak: 1, color: "#c96e83", eye: "#6c3a4c" },
-        bubble: { name: "Bubble Beetle", icon: "•", hp: 110, speed: 63, reward: 19, armor: 2, leak: 1, color: "#67c9ce", eye: "#2a6268" },
-        baron: { name: "Picnic Baron", icon: "•", hp: 1180, speed: 27, reward: 125, armor: 8, leak: 4, color: "#a85d77", eye: "#fff7dc" },
-        seed: { name: "Thorn Seed", icon: "•", hp: 22, speed: 108, reward: 3, armor: 0, leak: 1, color: "#e68d9c", eye: "#6c3a4c" }
+        bubble: { name: "거품 딱정벌레", icon: "•", hp: 110, speed: 63, reward: 19, armor: 2, leak: 1, color: "#67c9ce", eye: "#2a6268" },
+        baron: { name: "피크닉 남작", icon: "•", hp: 1180, speed: 27, reward: 125, armor: 8, leak: 4, color: "#a85d77", eye: "#fff7dc" },
+        seed: { name: "가시 씨앗", icon: "•", hp: 22, speed: 108, reward: 3, armor: 0, leak: 1, color: "#e68d9c", eye: "#6c3a4c" }
       };
 
       var WAVE_DEFS = [
-        { title: "Crumb Scouts", bonus: 28, note: "A gentle parade to test your aim.", groups: [{ type: "scout", count: 8, gap: .55 }] },
-        { title: "Blanket Breadcrumbs", bonus: 32, note: "More scouts wander in from the grass.", groups: [{ type: "scout", count: 14, gap: .42 }] },
-        { title: "Skipper Sprinkle", bonus: 35, note: "Tiny feet, very quick snackers.", groups: [{ type: "skipper", count: 14, gap: .32 }] },
-        { title: "Mixed Munchies", bonus: 38, note: "Scouts lead a puddle-skipping party.", groups: [{ type: "scout", count: 10, gap: .36 }, { type: "skipper", count: 10, gap: .28, pause: .7 }] },
-        { title: "Armored Antics", bonus: 42, note: "Rollie Pollies are bringing their shells.", groups: [{ type: "rollie", count: 7, gap: .58 }, { type: "scout", count: 11, gap: .3, pause: .4 }] },
-        { title: "Dizzy Dash", bonus: 46, note: "A fast, fizzy dash around the jam.", groups: [{ type: "skipper", count: 24, gap: .2 }, { type: "scout", count: 8, gap: .4, pause: .55 }] },
-        { title: "Snail Mail", bonus: 52, note: "Slow shells, huge appetites.", groups: [{ type: "snail", count: 2, gap: 1.25 }, { type: "scout", count: 13, gap: .3, pause: .7 }] },
-        { title: "Rolling Rush", bonus: 56, note: "Armor up front; speed behind.", groups: [{ type: "rollie", count: 10, gap: .42 }, { type: "skipper", count: 18, gap: .22, pause: .65 }] },
-        { title: "Pollen Party", bonus: 62, note: "Puffs share their little shields.", groups: [{ type: "puff", count: 7, gap: .64 }, { type: "scout", count: 20, gap: .24, pause: .3 }] },
-        { title: "Thorny Tumble", bonus: 66, note: "Pop thornballs before they split.", groups: [{ type: "thorn", count: 13, gap: .42 }, { type: "skipper", count: 14, gap: .23, pause: .45 }] },
-        { title: "The Jam Baron", bonus: 82, note: "A grand snackling and a scout escort.", groups: [{ type: "baron", count: 1, gap: 1 }, { type: "scout", count: 18, gap: .26, pause: .45 }] },
-        { title: "Sugar Sprint", bonus: 74, note: "A staggered, speedy buffet line.", groups: [{ type: "skipper", count: 18, gap: .22 }, { type: "scout", count: 15, gap: .28, pause: .5 }, { type: "skipper", count: 12, gap: .18, pause: .45 }] },
-        { title: "Shell Shelf", bonus: 78, note: "A sturdy row of rollies.", groups: [{ type: "rollie", count: 16, gap: .37 }, { type: "puff", count: 4, gap: .55, pause: .4 }] },
-        { title: "Butter & Pollen", bonus: 86, note: "Snails hide inside a cloudy shield.", groups: [{ type: "puff", count: 7, gap: .46 }, { type: "snail", count: 5, gap: .8, pause: .35 }] },
-        { title: "Thornball Cascade", bonus: 90, note: "A pop can become a crowd.", groups: [{ type: "thorn", count: 23, gap: .27 }, { type: "scout", count: 12, gap: .25, pause: .4 }] },
-        { title: "Bubble Trouble", bonus: 96, note: "Watch for beetles hiding in bubbles.", groups: [{ type: "bubble", count: 16, gap: .35 }, { type: "skipper", count: 16, gap: .2, pause: .35 }] },
-        { title: "Picnic Procession", bonus: 104, note: "A long mixed parade with no quiet gaps.", groups: [{ type: "scout", count: 18, gap: .2 }, { type: "rollie", count: 10, gap: .4, pause: .2 }, { type: "puff", count: 9, gap: .32, pause: .2 }, { type: "skipper", count: 19, gap: .18, pause: .25 }] },
-        { title: "Snail Convoy", bonus: 112, note: "Puffs, shells, then an impatient rear guard.", groups: [{ type: "puff", count: 10, gap: .32 }, { type: "snail", count: 7, gap: .66, pause: .25 }, { type: "skipper", count: 18, gap: .19, pause: .25 }] },
-        { title: "Armored Appetite", bonus: 120, note: "Fast snacklings shelter behind shells.", groups: [{ type: "rollie", count: 14, gap: .34 }, { type: "skipper", count: 29, gap: .16, pause: .35 }] },
-        { title: "Baron's Parade", bonus: 145, note: "The Baron returns with a polished escort.", groups: [{ type: "puff", count: 7, gap: .34 }, { type: "baron", count: 1, gap: 1.2, pause: .2 }, { type: "rollie", count: 12, gap: .36, pause: .2 }, { type: "scout", count: 17, gap: .2, pause: .25 }] },
-        { title: "Bristle & Bubble", bonus: 132, note: "Splinters and disappearing beetles.", groups: [{ type: "thorn", count: 19, gap: .25 }, { type: "bubble", count: 16, gap: .3, pause: .25 }, { type: "skipper", count: 15, gap: .17, pause: .25 }] },
-        { title: "Elite Shells", bonus: 140, note: "Dense armor needs a clever answer.", groups: [{ type: "rollie", count: 21, gap: .3 }, { type: "snail", count: 5, gap: .67, pause: .25 }, { type: "puff", count: 7, gap: .28, pause: .2 }] },
-        { title: "Everything Picnic", bonus: 155, note: "The whole snackling society arrives.", groups: [{ type: "scout", count: 15, gap: .17 }, { type: "skipper", count: 18, gap: .16, pause: .16 }, { type: "thorn", count: 13, gap: .23, pause: .2 }, { type: "bubble", count: 10, gap: .27, pause: .2 }, { type: "puff", count: 7, gap: .3, pause: .2 }, { type: "snail", count: 4, gap: .62, pause: .2 }] },
-        { title: "The Grand Jam Heist", bonus: 220, note: "Two Barons, plenty of pals, one precious jar.", groups: [{ type: "puff", count: 9, gap: .28 }, { type: "baron", count: 1, gap: 1.1, pause: .2 }, { type: "snail", count: 6, gap: .58, pause: .16 }, { type: "thorn", count: 18, gap: .2, pause: .15 }, { type: "baron", count: 1, gap: 1.05, pause: .2 }, { type: "bubble", count: 13, gap: .24, pause: .16 }, { type: "skipper", count: 25, gap: .14, pause: .15 }] }
+        { title: "부스러기 정찰병들", bonus: 28, note: "조준 실력을 시험하는 온화한 퍼레이드.", groups: [{ type: "scout", count: 8, gap: .55 }] },
+        { title: "담요 빵부스러기", bonus: 32, note: "풀밭에서 정찰병이 더 많이 어슬렁거립니다.", groups: [{ type: "scout", count: 14, gap: .42 }] },
+        { title: "스키퍼 뿌리기", bonus: 35, note: "작은 발, 아주 빠른 간식꾼.", groups: [{ type: "skipper", count: 14, gap: .32 }] },
+        { title: "뒤섞인 간식", bonus: 38, note: "정찰병이 물웅덩이를 건너뛰는 파티를 이끕니다.", groups: [{ type: "scout", count: 10, gap: .36 }, { type: "skipper", count: 10, gap: .28, pause: .7 }] },
+        { title: "장갑 소동", bonus: 42, note: "공벌레들이 껍데기를 챙겨 왔습니다.", groups: [{ type: "rollie", count: 7, gap: .58 }, { type: "scout", count: 11, gap: .3, pause: .4 }] },
+        { title: "어지러운 질주", bonus: 46, note: "잼 주위를 도는 빠르고 톡 쏘는 질주.", groups: [{ type: "skipper", count: 24, gap: .2 }, { type: "scout", count: 8, gap: .4, pause: .55 }] },
+        { title: "달팽이 우편", bonus: 52, note: "느린 껍데기, 엄청난 식욕.", groups: [{ type: "snail", count: 2, gap: 1.25 }, { type: "scout", count: 13, gap: .3, pause: .7 }] },
+        { title: "구르는 쇄도", bonus: 56, note: "Armor up front; speed behind.", groups: [{ type: "rollie", count: 10, gap: .42 }, { type: "skipper", count: 18, gap: .22, pause: .65 }] },
+        { title: "꽃가루 파티", bonus: 62, note: "퍼프가 작은 방패를 나눠 갖습니다.", groups: [{ type: "puff", count: 7, gap: .64 }, { type: "scout", count: 20, gap: .24, pause: .3 }] },
+        { title: "가시 공 구르기", bonus: 66, note: "가시 공이 갈라지기 전에 터뜨리세요.", groups: [{ type: "thorn", count: 13, gap: .42 }, { type: "skipper", count: 14, gap: .23, pause: .45 }] },
+        { title: "잼 남작", bonus: 82, note: "위대한 스낵링과 정찰병 호위대.", groups: [{ type: "baron", count: 1, gap: 1 }, { type: "scout", count: 18, gap: .26, pause: .45 }] },
+        { title: "설탕 질주", bonus: 74, note: "어긋나게 줄 선 빠른 뷔페 줄.", groups: [{ type: "skipper", count: 18, gap: .22 }, { type: "scout", count: 15, gap: .28, pause: .5 }, { type: "skipper", count: 12, gap: .18, pause: .45 }] },
+        { title: "껍데기 선반", bonus: 78, note: "튼튼한 공벌레 행렬.", groups: [{ type: "rollie", count: 16, gap: .37 }, { type: "puff", count: 4, gap: .55, pause: .4 }] },
+        { title: "버터 & 꽃가루", bonus: 86, note: "달팽이가 흐린 방패 안에 숨습니다.", groups: [{ type: "puff", count: 7, gap: .46 }, { type: "snail", count: 5, gap: .8, pause: .35 }] },
+        { title: "가시 공 폭포", bonus: 90, note: "하나 터뜨리면 군중이 될 수 있습니다.", groups: [{ type: "thorn", count: 23, gap: .27 }, { type: "scout", count: 12, gap: .25, pause: .4 }] },
+        { title: "거품 소동", bonus: 96, note: "거품 속에 숨은 딱정벌레를 조심하세요.", groups: [{ type: "bubble", count: 16, gap: .35 }, { type: "skipper", count: 16, gap: .2, pause: .35 }] },
+        { title: "피크닉 행렬", bonus: 104, note: "조용한 틈 없이 길게 이어지는 혼성 퍼레이드.", groups: [{ type: "scout", count: 18, gap: .2 }, { type: "rollie", count: 10, gap: .4, pause: .2 }, { type: "puff", count: 9, gap: .32, pause: .2 }, { type: "skipper", count: 19, gap: .18, pause: .25 }] },
+        { title: "달팽이 호송대", bonus: 112, note: "퍼프, 껍데기, 그리고 성급한 후위.", groups: [{ type: "puff", count: 10, gap: .32 }, { type: "snail", count: 7, gap: .66, pause: .25 }, { type: "skipper", count: 18, gap: .19, pause: .25 }] },
+        { title: "장갑 식욕", bonus: 120, note: "빠른 스낵링이 껍데기 뒤에 숨습니다.", groups: [{ type: "rollie", count: 14, gap: .34 }, { type: "skipper", count: 29, gap: .16, pause: .35 }] },
+        { title: "남작의 퍼레이드", bonus: 145, note: "남작이 윤나는 호위대와 함께 돌아옵니다.", groups: [{ type: "puff", count: 7, gap: .34 }, { type: "baron", count: 1, gap: 1.2, pause: .2 }, { type: "rollie", count: 12, gap: .36, pause: .2 }, { type: "scout", count: 17, gap: .2, pause: .25 }] },
+        { title: "가시털 & 거품", bonus: 132, note: "파편과 사라지는 딱정벌레.", groups: [{ type: "thorn", count: 19, gap: .25 }, { type: "bubble", count: 16, gap: .3, pause: .25 }, { type: "skipper", count: 15, gap: .17, pause: .25 }] },
+        { title: "정예 껍데기", bonus: 140, note: "단단한 장갑에는 영리한 해법이 필요합니다.", groups: [{ type: "rollie", count: 21, gap: .3 }, { type: "snail", count: 5, gap: .67, pause: .25 }, { type: "puff", count: 7, gap: .28, pause: .2 }] },
+        { title: "올 피크닉", bonus: 155, note: "스낵링 사회 전체가 몰려옵니다.", groups: [{ type: "scout", count: 15, gap: .17 }, { type: "skipper", count: 18, gap: .16, pause: .16 }, { type: "thorn", count: 13, gap: .23, pause: .2 }, { type: "bubble", count: 10, gap: .27, pause: .2 }, { type: "puff", count: 7, gap: .3, pause: .2 }, { type: "snail", count: 4, gap: .62, pause: .2 }] },
+        { title: "대잼 강탈", bonus: 220, note: "남작 둘, 수많은 친구들, 소중한 병 하나.", groups: [{ type: "puff", count: 9, gap: .28 }, { type: "baron", count: 1, gap: 1.1, pause: .2 }, { type: "snail", count: 6, gap: .58, pause: .16 }, { type: "thorn", count: 18, gap: .2, pause: .15 }, { type: "baron", count: 1, gap: 1.05, pause: .2 }, { type: "bubble", count: 13, gap: .24, pause: .16 }, { type: "skipper", count: 25, gap: .14, pause: .15 }] }
       ];
 
       var game;
@@ -1337,12 +1337,12 @@
         makeTrack(seed);
         trackSeed.textContent = "track #" + seed.toString(16).toUpperCase().padStart(6, "0");
         refreshAllUi();
-        say("A fresh picnic blanket has been laid out. Build your defense.");
-        showToast("Fresh blanket, fresh jam. Place a picnic pal!");
+        say("새 피크닉 담요가 펼쳐졌습니다. 방어선을 구축하세요.");
+        showToast("새 담요, 새 잼. 피크닉 친구를 배치하세요!");
       }
 
       function requestNewPicnic() {
-        if ((game.phase === "combat" || towers.length > 0) && !window.confirm("Set a fresh picnic? This clears your placed pals, upgrades, and current wave.")) {
+        if ((game.phase === "combat" || towers.length > 0) && !window.confirm("새 피크닉을 차릴까요? 배치한 친구, 업그레이드, 현재 웨이브가 초기화됩니다.")) {
           return;
         }
         newGame();
@@ -1452,13 +1452,13 @@
           var locked = !done && !next;
           var status = done ? "✓" : index + 1;
           var price = done ? "Done" : "🍪 " + upgrade.cost;
-          markup += '<button type="button" class="upgrade' + (done ? " done" : "") + '" data-upgrade="' + index + '" ' + (allowed ? "" : "disabled") + ' title="' + (locked ? "Buy the earlier improvement first." : upgrade.detail) + '">';
+          markup += '<button type="button" class="upgrade' + (done ? " done" : "") + '" data-upgrade="' + index + '" ' + (allowed ? "" : "disabled") + ' title="' + (locked ? "이전 개선을 먼저 구매하세요." : upgrade.detail) + '">';
           markup += '<span class="upgrade-number">' + status + "</span>";
-          markup += '<span class="upgrade-copy"><b>' + upgrade.name + "</b><small>" + (locked ? "Unlock earlier improvements first." : upgrade.detail) + "</small></span>";
+          markup += '<span class="upgrade-copy"><b>' + upgrade.name + "</b><small>" + (locked ? "이전 개선을 먼저 해제하세요." : upgrade.detail) + "</small></span>";
           markup += '<span class="upgrade-price">' + price + "</span></button>";
         });
         markup += "</div>";
-        markup += '<div class="sell-row"><small>' + (canPlan() ? "Selling returns 62% of crumbs spent." : "Selling is available when the picnic is quiet.") + '</small><button class="button ghost" type="button" id="sellTower" ' + (canPlan() ? "" : "disabled") + ">Sell · 🍪 " + sellValue + "</button></div>";
+        markup += '<div class="sell-row"><small>' + (canPlan() ? "판매하면 쓴 부스러기의 62%가 돌아옵니다." : "피크닉이 조용할 때만 판매할 수 있습니다.") + '</small><button class="button ghost" type="button" id="sellTower" ' + (canPlan() ? "" : "disabled") + ">Sell · 🍪 " + sellValue + "</button></div>";
         inspector.innerHTML = markup;
       }
 
@@ -1474,17 +1474,17 @@
       }
 
       function phaseCopy() {
-        if (game.phase === "combat") return game.paused ? "Jam alert — paused" : "Jam alert — defend!";
-        if (game.phase === "won") return "Jam saved — picnic complete!";
-        if (game.phase === "lost") return "The jam jar needs a new picnic.";
-        return "Quiet picnic — build time";
+        if (game.phase === "combat") return game.paused ? "잼 경보 — 일시정지" : "잼 경보 — 방어!";
+        if (game.phase === "won") return "잼을 지켰습니다 — 피크닉 완료!";
+        if (game.phase === "lost") return "잼 병에 새 피크닉이 필요합니다.";
+        return "조용한 피크닉 — 건설 시간";
       }
 
       function previewCopy() {
-        if (game.phase === "won") return { eyebrow: "Grand picnic complete", title: "The jar is glittering clean!", detail: "All 24 waves are tucked away. Start a new picnic for another random path." };
-        if (game.phase === "lost") return { eyebrow: "Jar unsealed", title: "The snacklings reached the jam", detail: "Try a new picnic and rearrange your pals." };
+        if (game.phase === "won") return { eyebrow: "대피크닉 완료", title: "병이 반짝반짝 깨끗합니다!", detail: "24웨이브를 모두 정리했습니다. 새 피크닉을 시작해 다른 무작위 경로를 즐기세요." };
+        if (game.phase === "lost") return { eyebrow: "병 봉인 해제", title: "스낵링이 잼에 닿았습니다", detail: "새 피크닉을 차리고 친구들을 재배치해 보세요." };
         var wave = WAVE_DEFS[game.phase === "combat" ? game.activeWave : game.waveIndex];
-        if (!wave) return { eyebrow: "Picnic complete", title: "No more snacklings", detail: "Start a fresh blanket whenever you like." };
+        if (!wave) return { eyebrow: "피크닉 완료", title: "더 이상 스낵링이 없습니다", detail: "원할 때 언제든 새 담요를 펼치세요." };
         var summary = wave.groups.map(function (group) {
           return group.count + " " + ENEMIES[group.type].name + (group.count > 1 ? "s" : "");
         }).join(" · ");
@@ -1511,10 +1511,10 @@
           startWaveButton.textContent = "Serve wave " + (game.waveIndex + 1);
           startWaveButton.disabled = false;
         } else if (game.phase === "won" || game.phase === "lost") {
-          startWaveButton.textContent = "Set a new picnic";
+          startWaveButton.textContent = "새 피크닉 차리기";
           startWaveButton.disabled = false;
         } else {
-          startWaveButton.textContent = "Wave in progress";
+          startWaveButton.textContent = "웨이브 진행 중";
           startWaveButton.disabled = true;
         }
         pauseButton.disabled = game.phase !== "combat";
@@ -1545,7 +1545,7 @@
 
       function selectBuild(type) {
         if (!canPlan()) {
-          showToast("The snacklings are moving — build again after the wave.");
+          showToast("스낵링이 움직이는 중입니다. 웨이브가 끝난 뒤 다시 지으세요.");
           return;
         }
         selectedBuild = selectedBuild === type ? null : type;
@@ -1572,7 +1572,7 @@
       function addTower(type, x, y) {
         var def = TOWERS[type];
         if (!canPlan()) {
-          showToast("Place picnic pals between waves.");
+          showToast("웨이브 사이에 피크닉 친구를 배치하세요.");
           return false;
         }
         if (game.crumbs < def.cost) {
@@ -1580,7 +1580,7 @@
           return false;
         }
         if (!placementIsClear(x, y)) {
-          showToast("That spot needs more grass between the path and its pals.");
+          showToast("그 자리는 길과 친구들 사이에 잔디가 더 필요합니다.");
           return false;
         }
         var tower = {
@@ -1619,11 +1619,11 @@
         var def = TOWERS[tower.type];
         var upgrade = def.upgrades[index];
         if (!canPlan()) {
-          showToast("Upgrades are a quiet-picnic activity.");
+          showToast("업그레이드는 조용한 피크닉 때 하는 일입니다.");
           return;
         }
         if (index !== tower.level) {
-          showToast("Finish the earlier improvement first.");
+          showToast("이전 개선을 먼저 끝내세요.");
           return;
         }
         if (game.crumbs < upgrade.cost) {
@@ -1785,7 +1785,7 @@
               game.globalSlowUntil = Math.max(game.globalSlowUntil, game.time + 1.45);
               bursts.push({ x: tower.x, y: tower.y, radius: 13, maxRadius: 270, life: .8, maxLife: .8, color: "#d7b4ff", ring: true });
               spawnBurst(tower.x, tower.y, "#f0d9ff", 18);
-              showToast("Midnight Bloom slows the whole picnic!");
+              showToast("한밤의 꽃이 피크닉 전체를 둔화시킵니다!");
             }
           }
           var loops = 0;
@@ -2118,8 +2118,8 @@
           game.paused = false;
           selectedBuild = null;
           refreshAllUi();
-          showToast("The jar ran out of seals. Set a new picnic and try again!");
-          say("The jam jar was unsealed.");
+          showToast("병의 봉인이 다 떨어졌습니다. 새 피크닉을 차리고 다시 도전하세요!");
+          say("잼 병의 봉인이 풀렸습니다.");
         }
       }
 
@@ -2130,12 +2130,12 @@
         game.activeWave = null;
         if (game.waveIndex >= WAVE_DEFS.length) {
           game.phase = "won";
-          showToast("The picnic is safe! You defended all 24 waves.");
-          say("All waves complete. The jam jar is safe.");
+          showToast("피크닉은 안전합니다! 24웨이브를 모두 막아냈습니다.");
+          say("모든 웨이브 완료. 잼 병은 안전합니다.");
         } else {
           game.phase = "planning";
           showToast("웨이브 클리어! +" + wave.bonus + " crumbs. Time to upgrade.");
-          say("Wave clear. Build and upgrade before the next wave.");
+          say("웨이브 클리어. 다음 웨이브 전에 건설하고 업그레이드하세요.");
         }
         refreshAllUi();
       }
@@ -2823,7 +2823,7 @@
         if (game.phase !== "combat") return;
         game.paused = !game.paused;
         refreshControls();
-        showToast(game.paused ? "Jam alert paused." : "Back to defending!");
+        showToast(game.paused ? "잼 경보 일시정지." : "다시 방어로!");
       });
       speedButton.addEventListener("click", function () {
         game.speed = game.speed === 1 ? 2 : game.speed === 2 ? 3 : 1;

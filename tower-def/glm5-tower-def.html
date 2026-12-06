@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Whimsical Tower Defense</title>
+    <title>기발한 타워 디펜스</title>
     <style>
         * {
             margin: 0;
@@ -423,13 +423,13 @@
         </div>
         <div id="controlPanel">
             <button class="control-btn" id="startWaveBtn">웨이브 시작</button>
-            <button class="control-btn" id="speedBtn">Speed: 1x</button>
+            <button class="control-btn" id="speedBtn">속도: 1배</button>
         </div>
     </div>
 
     <div id="gameOver">
         <div class="modal-content">
-            <h2>Game Over</h2>
+            <h2>게임 오버</h2>
             <p>You reached wave <span id="finalWave">0</span>!</p>
             <button class="modal-btn" onclick="location.reload()">다시 플레이</button>
         </div>
@@ -438,7 +438,7 @@
     <div id="victory">
         <div class="modal-content">
             <h2>승리!</h2>
-            <p>You defended all 20 waves!</p>
+            <p>20웨이브 전부를 막아냈습니다!</p>
             <button class="modal-btn" onclick="location.reload()">다시 플레이</button>
         </div>
     </div>
@@ -462,7 +462,7 @@
                 fireRate: 800,
                 projectileColor: '#8B4513',
                 projectileSpeed: 8,
-                description: 'Fast attacks, long range'
+                description: '빠른 공격, 긴 사거리'
             },
             cannon: {
                 name: 'Cannon',
@@ -474,7 +474,7 @@
                 splash: 40,
                 projectileColor: '#2C2C2C',
                 projectileSpeed: 5,
-                description: 'Splash damage, slow'
+                description: '범위 피해, 느림'
             },
             ice: {
                 name: 'Ice',
@@ -487,7 +487,7 @@
                 slowDuration: 2000,
                 projectileColor: '#ADD8E6',
                 projectileSpeed: 6,
-                description: 'Slows enemies'
+                description: '적 둔화'
             },
             lightning: {
                 name: 'Lightning',
@@ -512,41 +512,41 @@
                 poisonDuration: 3000,
                 projectileColor: '#90EE90',
                 projectileSpeed: 7,
-                description: 'Damage over time'
+                description: '지속 피해'
             }
         };
 
         // Tower upgrades
         const TOWER_UPGRADES = {
             archer: [
-                { name: 'Sharp Arrows', cost: 40, damage: 10 },
-                { name: 'Eagle Eye', cost: 60, range: 30 },
-                { name: 'Quick Draw', cost: 80, fireRate: -150 },
-                { name: 'Master Archer', cost: 120, damage: 20, range: 20 }
+                { name: '날카로운 화살', cost: 40, damage: 10 },
+                { name: '매의 눈', cost: 60, range: 30 },
+                { name: '빠른 뽑기', cost: 80, fireRate: -150 },
+                { name: '명궁', cost: 120, damage: 20, range: 20 }
             ],
             cannon: [
-                { name: 'Bigger Bombs', cost: 50, splash: 15, damage: 15 },
-                { name: 'Heavy Shells', cost: 70, damage: 25 },
-                { name: 'Quick Load', cost: 90, fireRate: -300 },
-                { name: 'Artillery Master', cost: 150, splash: 25, damage: 30 }
+                { name: '더 큰 폭탄', cost: 50, splash: 15, damage: 15 },
+                { name: '중량 포탄', cost: 70, damage: 25 },
+                { name: '빠른 장전', cost: 90, fireRate: -300 },
+                { name: '포병 달인', cost: 150, splash: 25, damage: 30 }
             ],
             ice: [
                 { name: 'Permafrost', cost: 45, slow: 0.1, slowDuration: 500 },
-                { name: 'Bigger Blast', cost: 65, range: 25 },
+                { name: '더 큰 폭발', cost: 65, range: 25 },
                 { name: 'Frostbite', cost: 85, damage: 8 },
                 { name: 'Blizzard', cost: 130, slow: 0.15, damage: 10, range: 20 }
             ],
             lightning: [
-                { name: 'Arc Lightning', cost: 55, chain: 1 },
-                { name: 'High Voltage', cost: 75, damage: 15 },
-                { name: 'Chain Reaction', cost: 95, chain: 1 },
-                { name: 'Storm Lord', cost: 160, damage: 25, chain: 2 }
+                { name: '아크 라이트닝', cost: 55, chain: 1 },
+                { name: '고전압', cost: 75, damage: 15 },
+                { name: '연쇄 반응', cost: 95, chain: 1 },
+                { name: '폭풍의 군주', cost: 160, damage: 25, chain: 2 }
             ],
             poison: [
-                { name: 'Toxic Fumes', cost: 50, poisonDamage: 2 },
-                { name: 'Lingering Death', cost: 70, poisonDuration: 1000 },
+                { name: '독성 연기', cost: 50, poisonDamage: 2 },
+                { name: '길게 남는 죽음', cost: 70, poisonDuration: 1000 },
                 { name: 'Corrosive', cost: 80, damage: 5, poisonDamage: 3 },
-                { name: 'Plague Bearer', cost: 140, poisonDamage: 5, range: 25 }
+                { name: '역병 운반자', cost: 140, poisonDamage: 5, range: 25 }
             ]
         };
 

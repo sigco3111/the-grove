@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>KINTSUGI: The Seventh Kiln — Porcelain Tower Defense</title>
+  <title>킨츠기: 일곱 번째 가마 — 도자기 타워 디펜스</title>
   <style>
     :root {
       /* Roasted Yakisugi Cedar & Ceramic Studio Tokens */
@@ -1375,66 +1375,66 @@
       <div class="brand-titles">
         <h1>KINTSUGI</h1>
         <div class="brand-sub">
-          <span>The Seventh Kiln</span>
-          <span class="kiln-code" id="kiln-code">KILN #7-000</span>
+          <span>일곱 번째 가마</span>
+          <span class="kiln-code" id="kiln-code">가마 #7-000</span>
         </div>
       </div>
     </div>
 
-    <div class="hud-stats" aria-label="Kiln Status">
-      <div class="stat-pill gold" title="Gold Dust for placing and upgrading instruments">
+    <div class="hud-stats" aria-label="가마 상태">
+      <div class="stat-pill gold" title="도구를 놓고 업그레이드하는 데 쓰는 금가루">
         <span class="stat-label">Gold</span>
         <span class="stat-val" id="hud-gold">165 ✦</span>
       </div>
-      <div class="stat-pill integrity" id="pill-integrity" title="Heart Chawan vessel integrity">
+      <div class="stat-pill integrity" id="pill-integrity" title="하트 찻사발의 그릇 온전도">
         <span class="stat-label">그릇</span>
         <span class="stat-val" id="hud-lives">20 / 20</span>
       </div>
-      <div class="stat-pill watch" title="Current Firing Watch">
+      <div class="stat-pill watch" title="현재 소성 당직">
         <span class="stat-label">Watch</span>
         <span class="stat-val" id="hud-wave">0 / 24</span>
       </div>
-      <div class="stat-pill temp" title="Kiln firing temperature">
+      <div class="stat-pill temp" title="가마 소성 온도">
         <span class="stat-label">Kiln</span>
         <span class="stat-val" id="hud-temp">420°C</span>
       </div>
-      <div class="stat-pill kintsugi" id="pill-kintsugi" hidden title="Golden Kintsugi scars mend cracks and empower all instruments">
+      <div class="stat-pill kintsugi" id="pill-kintsugi" hidden title="금빛 킨츠기 흉터가 균열을 메우고 모든 도구를 강화합니다">
         <span class="stat-label">Seam</span>
         <span class="stat-val" id="hud-kintsugi">+0%</span>
       </div>
     </div>
 
     <div class="top-actions">
-      <button type="button" class="btn-chip" id="btn-speed" aria-label="Cycle firing speed" title="속도 전환 (F)">
+      <button type="button" class="btn-chip" id="btn-speed" aria-label="소성 속도 전환" title="속도 전환 (F)">
         <span id="speed-label">1×</span>
       </button>
-      <button type="button" class="btn-chip" id="btn-pause" aria-pressed="false" title="Pause simulation (P)">
+      <button type="button" class="btn-chip" id="btn-pause" aria-pressed="false" title="시뮬레이션 일시정지 (P)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <rect x="6" y="4" width="4" height="16" rx="1"></rect>
           <rect x="14" y="4" width="4" height="16" rx="1"></rect>
         </svg>
         <span id="pause-label">일시정지</span>
       </button>
-      <button type="button" class="btn-chip" id="btn-audio" aria-pressed="true" title="Toggle workshop audio (M)">
+      <button type="button" class="btn-chip" id="btn-audio" aria-pressed="true" title="공방 오디오 켜기/끄기 (M)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
           <path id="audio-waves" d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"></path>
         </svg>
         <span id="audio-label">소리</span>
       </button>
-      <button type="button" class="btn-chip" id="btn-codex" title="Open Master Jiro's Kiln Journal (J)">
+      <button type="button" class="btn-chip" id="btn-codex" title="지로 장인의 가마 일지 열기 (J)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
           <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
         </svg>
         <span>일지</span>
       </button>
-      <button type="button" class="btn-chip accent" id="btn-new-kiln" title="Generate a fresh random kiln track">
+      <button type="button" class="btn-chip accent" id="btn-new-kiln" title="새 무작위 가마 트랙 생성">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M23 4v6h-6"></path>
           <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
         </svg>
-        <span>New Kiln</span>
+        <span>새 가마</span>
       </button>
     </div>
   </header>
@@ -1442,10 +1442,10 @@
   <!-- ==================== MAIN WORKBENCH ==================== -->
   <main class="studio-stage">
     <!-- Left/Center Kiln Slab -->
-    <section class="kiln-column" aria-label="Porcelain Kiln Chamber">
+    <section class="kiln-column" aria-label="도자기 가마 방">
       <div class="canvas-frame">
         <div class="canvas-inner">
-          <canvas id="game-canvas" width="1080" height="660" aria-label="Kintsugi Seventh Kiln interactive playing field"></canvas>
+          <canvas id="game-canvas" width="1080" height="660" aria-label="킨츠기 일곱 번째 가마 플레이 필드"></canvas>
           <div class="canvas-toast" id="canvas-toast" aria-hidden="true"></div>
           <div class="canvas-hint" id="canvas-hint" aria-hidden="true"></div>
         </div>
@@ -1455,34 +1455,34 @@
       <div class="firing-log-bar">
         <div class="log-content">
           <div class="log-meta">
-            <span>Master Jiro's Firing Log</span>
-            <span class="log-stage-badge" id="log-stage">PREHEAT · 420°C</span>
-            <span id="log-watch-name">Before the Match</span>
+            <span>지로 장인의 소성 기록</span>
+            <span class="log-stage-badge" id="log-stage">예열 · 420°C</span>
+            <span id="log-watch-name">시합 전에</span>
           </div>
           <p class="log-quote" id="log-quote">
-            “Set two instruments beside the first bend, Mina. Never hurry wet clay, and never fear a hairline crack—gold was born to fill it.”
+            "미나, 첫 번째 굽이 옆에 도구 두 개를 놓아라. 젖은 흙은 절대 서두르지 말고, 실금은 결코 두려워 마라. 금은 그것을 메우려고 태어났단다."
           </p>
         </div>
-        <button type="button" class="btn-chip" id="btn-open-log" aria-label="Read full Kiln Journal">
-          <span>Read Log</span>
+        <button type="button" class="btn-chip" id="btn-open-log" aria-label="가마 일지 전체 읽기">
+          <span>기록 읽기</span>
         </button>
       </div>
     </section>
 
     <!-- Right Command Drawer -->
-    <aside class="command-drawer" aria-label="Workshop Controls">
+    <aside class="command-drawer" aria-label="공방 조작">
       <!-- Wave Dispatch & Manifest -->
       <div class="drawer-card dispatch-card">
         <div class="card-header">
-          <h2 class="card-title" id="dispatch-heading">Intermission · Prepare Kiln</h2>
-          <span class="card-sub" id="dispatch-sub">Upgrade freely</span>
+          <h2 class="card-title" id="dispatch-heading">휴식 · 가마 준비</h2>
+          <span class="card-sub" id="dispatch-sub">자유롭게 업그레이드</span>
         </div>
 
         <div class="dispatch-row">
           <button type="button" class="btn-fire" id="btn-send-wave">
-            <span id="btn-send-label">Fire Watch 1</span>
+            <span id="btn-send-label">소성 당직 1</span>
           </button>
-          <button type="button" class="btn-auto" id="btn-auto-wave" aria-pressed="false" title="Automatically launch next watch after intermission">
+          <button type="button" class="btn-auto" id="btn-auto-wave" aria-pressed="false" title="휴식 후 다음 당직 자동 시작">
             <span>자동</span>
             <strong id="auto-state">OFF</strong>
           </button>
@@ -1493,8 +1493,8 @@
             <div class="wave-bar-fill" id="wave-bar-fill"></div>
           </div>
           <div class="card-header">
-            <span class="card-sub" id="manifest-title">Watch 1 Manifest · Awakening Flaws</span>
-            <span class="card-sub" id="manifest-reward">+34 ✦ bonus</span>
+            <span class="card-sub" id="manifest-title">당직 1 명단 · 깨어나는 결함</span>
+            <span class="card-sub" id="manifest-reward">+34 ✦ 보너스</span>
           </div>
           <div class="manifest-list" id="manifest-list"></div>
         </div>
@@ -1503,8 +1503,8 @@
       <!-- 5 Ceramicist Instruments -->
       <div class="drawer-card">
         <div class="card-header">
-          <h2 class="card-title">Ceramicist's Shelf</h2>
-          <span class="card-sub">Keys 1–5 · Esc cancel</span>
+          <h2 class="card-title">도예가의 선반</h2>
+          <span class="card-sub">1–5 키 · Esc 취소</span>
         </div>
         <div class="tower-grid" id="tower-shelf"></div>
       </div>
@@ -1512,12 +1512,12 @@
       <!-- Selected Tower Inspector & 4-Upgrade Bench -->
       <div class="drawer-card" id="inspector-card">
         <div class="card-header">
-          <h2 class="card-title" id="inspector-heading">Upgrade Bench</h2>
-          <span class="card-sub" id="inspector-sub">Select placed tower</span>
+          <h2 class="card-title" id="inspector-heading">업그레이드 작업대</h2>
+          <span class="card-sub" id="inspector-sub">배치된 타워 선택</span>
         </div>
         <div id="inspector-body">
           <p class="inspector-empty">
-            Select an instrument from the <strong>Ceramicist's Shelf</strong> and click any glazed porcelain tile to set it beside the ash-flue.<br><br>
+            Select an instrument from the <strong>도예가의 선반</strong> and click any glazed porcelain tile to set it beside the ash-flue.<br><br>
             Click any placed instrument during or between watches to unlock its <strong>4 bespoke upgrades</strong>, adjust targeting, or reclaim <strong>75% Gold Dust</strong>.
           </p>
         </div>
@@ -1528,14 +1528,14 @@
   <!-- ==================== KILN JOURNAL / CODEX DIALOG ==================== -->
   <dialog id="codex-dialog" closedby="any" aria-labelledby="codex-title">
     <div class="dialog-header">
-      <h2 id="codex-title">Master Jiro's Kiln Journal</h2>
-      <button type="button" class="dialog-close" data-close-dialog aria-label="Close journal">✕</button>
+      <h2 id="codex-title">지로 장인의 가마 일지</h2>
+      <button type="button" class="dialog-close" data-close-dialog aria-label="일지 닫기">✕</button>
     </div>
     <div class="dialog-body">
-      <div class="codex-tabs" role="tablist" aria-label="Journal Sections">
-        <button type="button" class="codex-tab" role="tab" id="tab-lore" aria-selected="true" aria-controls="panel-lore">Story &amp; Firing Log</button>
-        <button type="button" class="codex-tab" role="tab" id="tab-towers" aria-selected="false" aria-controls="panel-towers">5 Instruments &amp; Upgrades</button>
-        <button type="button" class="codex-tab" role="tab" id="tab-flaws" aria-selected="false" aria-controls="panel-flaws">8 Kiln Flaws</button>
+      <div class="codex-tabs" role="tablist" aria-label="일지 항목">
+        <button type="button" class="codex-tab" role="tab" id="tab-lore" aria-selected="true" aria-controls="panel-lore">이야기 &amp; 소성 기록</button>
+        <button type="button" class="codex-tab" role="tab" id="tab-towers" aria-selected="false" aria-controls="panel-towers">도구 5종 &amp; 업그레이드</button>
+        <button type="button" class="codex-tab" role="tab" id="tab-flaws" aria-selected="false" aria-controls="panel-flaws">가마 결함 8종</button>
       </div>
 
       <div id="panel-lore" role="tabpanel" aria-labelledby="tab-lore">
@@ -1563,15 +1563,15 @@
       </div>
     </div>
     <div class="dialog-footer">
-      <button type="button" class="btn-primary-dlg" data-close-dialog autofocus>Return to Kiln</button>
+      <button type="button" class="btn-primary-dlg" data-close-dialog autofocus>가마로 돌아가기</button>
     </div>
   </dialog>
 
   <!-- ==================== VICTORY / DEFEAT DIALOG ==================== -->
   <dialog id="outcome-dialog" closedby="closerequest" aria-labelledby="outcome-title">
     <div class="dialog-header">
-      <h2 id="outcome-title">Vitrification Complete</h2>
-      <button type="button" class="dialog-close" data-close-dialog aria-label="Close summary">✕</button>
+      <h2 id="outcome-title">유리화 완료</h2>
+      <button type="button" class="dialog-close" data-close-dialog aria-label="요약 닫기">✕</button>
     </div>
     <div class="dialog-body">
       <div class="lore-box" id="outcome-lore"></div>
@@ -1583,18 +1583,18 @@
   <!-- ==================== NEW KILN CONFIRMATION DIALOG ==================== -->
   <dialog id="reroll-dialog" closedby="any" aria-labelledby="reroll-title">
     <div class="dialog-header">
-      <h2 id="reroll-title">Throw a Fresh Kiln Chamber?</h2>
-      <button type="button" class="dialog-close" data-close-dialog aria-label="Close confirmation">✕</button>
+      <h2 id="reroll-title">새 가마 방을 만들까요?</h2>
+      <button type="button" class="dialog-close" data-close-dialog aria-label="확인 닫기">✕</button>
     </div>
     <div class="dialog-body">
       <p style="font-size: 0.9rem; color: var(--text-soft); line-height: 1.55;">
-        Starting a fresh firing will cool this chamber, clear placed instruments, and generate a brand-new random ash-flue track.
+        새로 소성을 시작하면 이 방이 식고, 배치한 도구가 지워지며, 완전히 새로운 무작위 재 굴뚝 트랙이 생성됩니다.
       </p>
     </div>
     <div class="dialog-footer">
       <form method="dialog" style="display: flex; gap: 0.6rem;">
-        <button value="confirm" class="btn-secondary-dlg" style="border-color: rgba(209,70,47,0.55); color: #f7b0a2;">Throw New Track</button>
-        <button value="cancel" class="btn-primary-dlg" autofocus>Keep Firing</button>
+        <button value="confirm" class="btn-secondary-dlg" style="border-color: rgba(209,70,47,0.55); color: #f7b0a2;">새 트랙 빚기</button>
+        <button value="cancel" class="btn-primary-dlg" autofocus>계속 굽기</button>
       </form>
     </div>
   </dialog>
@@ -1624,36 +1624,36 @@
       brush: {
         id: 'brush',
         key: '1',
-        name: 'Cobalt Brush',
-        epithet: 'Arita Needle',
-        role: 'Precision piercing & mark',
+        name: '코발트 붓',
+        epithet: '아리타 바늘',
+        role: '정밀 관통 & 표식',
         cost: 55,
         accent: '#376ec4',
         base: { damage: 22, range: 162, rate: 1.12, projSpeed: 540, armorPierce: 0.15, markBonus: 0, critEvery: 0, twinPierce: false, executePct: 0 },
-        lore: 'A horsehair calligrapher’s nib set on a porcelain gimbal. Flicks sapphire underglaze darts cleanly through stubborn shells.',
+        lore: '도자기 짐벌에 얹은 말총 서예 펜촉. 사파이어빛 밑그림 다트를 단단한 껍질 사이로 깔끔하게 튕깁니다.',
         upgrades: [
           {
-            name: 'Fine Horsehair Tip',
+            name: '고운 말총 끝',
             cost: 45,
-            desc: '+35% damage, +15% fire rate.',
+            desc: '+35% 피해, +15% 발사 속도.',
             apply: s => { s.damage = Math.round(s.damage * 1.35); s.rate *= 1.15; }
           },
           {
-            name: 'Cobalt Underglaze',
+            name: '코발트 밑그림',
             cost: 75,
-            desc: 'Marks targets (+22% damage taken, 3.5s) & pierces 35% armor.',
+            desc: '대상에 표식(받는 피해 +22%, 3.5초) & 방어구 35% 관통.',
             apply: s => { s.damage = Math.round(s.damage * 1.24); s.markBonus = 0.22; s.armorPierce = 0.35; }
           },
           {
-            name: 'Sovereign Stroke',
+            name: '군주의 붓질',
             cost: 115,
             desc: '+24% range, +38% damage; every 4th shot crits for 2.2×.',
             apply: s => { s.range = Math.round(s.range * 1.24); s.damage = Math.round(s.damage * 1.38); s.critEvery = 4; }
           },
           {
-            name: 'Blue Dragon Brush',
+            name: '청룡 붓',
             cost: 175,
-            desc: 'Masterwork: Twin bolts pierce 3 flaws & shatter foes under 14% HP.',
+            desc: '걸작: 쌍둥이 화살이 결함 3개를 관통하고 체력 14% 미만의 적을 산산조각 냅니다.',
             apply: s => { s.damage = Math.round(s.damage * 1.28); s.rate *= 1.18; s.armorPierce = 0.6; s.twinPierce = true; s.executePct = 0.14; }
           }
         ]
@@ -1662,36 +1662,36 @@
       mortar: {
         id: 'mortar',
         key: '2',
-        name: 'Urushi Mortar',
-        epithet: 'Cinnabar Kiln-Pot',
-        role: 'Splash lacquer & sticky puddles',
+        name: '우루시 박격포',
+        epithet: '진사 가마 단지',
+        role: '옻칠 비말 & 끈적한 웅덩이',
         cost: 80,
         accent: '#d1462f',
         base: { damage: 30, range: 152, rate: 0.52, projSpeed: 295, splash: 62, puddleDur: 0, puddleSlow: 0, burnDps: 0, armorMelt: 0, sealEvery: 0 },
-        lore: 'A bubbling tripod cauldron of molten cinnabar tree-sap. Lobs heavy crimson globules that drench entire clusters.',
+        lore: '끓어오르는 삼발이 가마솥에 담긴 용융 진사 수액. 묵직한 진홍 방울을 던져 무리 전체를 흠뻑 적십니다.',
         upgrades: [
           {
-            name: 'Thickened Sap',
+            name: '걸쭉한 수액',
             cost: 55,
-            desc: '+32% impact damage & +26% splash radius.',
+            desc: '+32% 충격 피해, +26% 범위 반경.',
             apply: s => { s.damage = Math.round(s.damage * 1.32); s.splash = Math.round(s.splash * 1.26); }
           },
           {
-            name: 'Sticky Glaze Pool',
+            name: '끈적한 유약 웅덩이',
             cost: 85,
-            desc: 'Leaves molten puddles (3.4s) slowing 34% & searing foes.',
+            desc: '용융 웅덩이(3.4초)를 남겨 34% 둔화시키고 적을 지집니다.',
             apply: s => { s.damage = Math.round(s.damage * 1.18); s.puddleDur = 3.4; s.puddleSlow = 0.34; s.burnDps = 14; }
           },
           {
-            name: 'Pine-Ash Flux',
+            name: '소나무 재 융제',
             cost: 130,
             desc: '+42% impact & sear damage; melts 42% enemy armor.',
             apply: s => { s.damage = Math.round(s.damage * 1.42); s.burnDps = Math.round(s.burnDps * 1.5); s.armorMelt = 0.42; }
           },
           {
-            name: 'Imperial Vermilion Seal',
+            name: '제국 주홍 인장',
             cost: 195,
-            desc: 'Masterwork: Every 3rd lob drops a Giant Seal (48% slow + 0.7s stun).',
+            desc: '걸작: 3번째 투척마다 거대 인장을 떨굽니다 (둔화 48% + 0.7초 기절).',
             apply: s => { s.damage = Math.round(s.damage * 1.34); s.splash = Math.round(s.splash * 1.18); s.puddleSlow = 0.46; s.burnDps = Math.round(s.burnDps * 1.4); s.sealEvery = 3; }
           }
         ]
@@ -1700,36 +1700,36 @@
       prism: {
         id: 'prism',
         key: '3',
-        name: 'Sun-Kiln Prism',
-        epithet: 'The Ember Lens',
-        role: 'Ramping heat beam (boss melter)',
+        name: '태양 가마 프리즘',
+        epithet: '불씨 렌즈',
+        role: '증폭되는 열선 (보스 용해기)',
         cost: 95,
         accent: '#e09a32',
         base: { damage: 24, range: 146, rate: 1.0, maxRamp: 2.2, rampRate: 0.42, beams: 1, ignoreArmor: false, flashBoom: false },
-        lore: 'Faceted quartz-glaze lens suspended in brass gimbals. Locks a singing solar ray that burns hotter each unbroken second.',
+        lore: '놋쇠 짐벌에 매달린 다면 석영 유약 렌즈. 끊기지 않는 매 초마다 더 뜨거워지는 노래하는 태양 광선을 고정합니다.',
         upgrades: [
           {
-            name: 'Double-Fired Quartz',
+            name: '이중 소성 석영',
             cost: 65,
-            desc: '+28% base beam DPS & ramps faster up to 2.8× heat.',
+            desc: '+28% 기본 빔 DPS, 열 배율이 최대 2.8배까지 더 빨리 증폭.',
             apply: s => { s.damage = Math.round(s.damage * 1.28); s.maxRamp = 2.8; s.rampRate = 0.58; }
           },
           {
-            name: 'Split Refraction',
+            name: '분할 굴절',
             cost: 100,
-            desc: 'Refracts a 2nd scorching beam onto a nearby flaw.',
+            desc: '두 번째 작열 빔을 근처 결함에 굴절시킵니다.',
             apply: s => { s.damage = Math.round(s.damage * 1.2); s.beams = 2; }
           },
           {
-            name: 'Vitrifying Focus',
+            name: '유리화 초점',
             cost: 145,
-            desc: '+20% range, ignores ALL armor, ramps to 3.7× peak heat.',
+            desc: '+20% 사거리, 모든 방어구 무시, 최고 열 3.7배까지 증폭.',
             apply: s => { s.range = Math.round(s.range * 1.2); s.damage = Math.round(s.damage * 1.28); s.ignoreArmor = true; s.maxRamp = 3.7; s.rampRate = 0.75; }
           },
           {
-            name: 'Kiln-Crown Crucible',
+            name: '가마 왕관 도가니',
             cost: 210,
-            desc: 'Masterwork: 3 beams & heated kills erupt in a Solar Flash AoE.',
+            desc: '걸작: 빔 3개, 가열된 처치가 태양 섬광 범위 폭발을 일으킵니다.',
             apply: s => { s.damage = Math.round(s.damage * 1.3); s.beams = 3; s.maxRamp = 4.3; s.flashBoom = true; }
           }
         ]
@@ -1738,34 +1738,34 @@
       chime: {
         id: 'chime',
         key: '4',
-        name: 'Celadon Chime',
-        epithet: 'Harmonic Bell',
-        role: 'Radial slow, silence & tower buff',
+        name: '청자 차임',
+        epithet: '조화의 종',
+        role: '방사 둔화, 침묵 & 타워 강화',
         cost: 75,
         accent: '#5ea48c',
         base: { damage: 11, range: 122, rate: 0.62, slowAmt: 0.28, slowDur: 2.2, silenceDur: 0, auraSpeed: 0, auraRange: 0, brittleBonus: 1.0, freezeEvery: 0 },
-        lore: 'A high-fired celadon jade bell beneath a dark-wood frame. Its resonance steadies neighboring hands while rattling brittle flaws.',
+        lore: '짙은 나무틀 아래 걸린 고온 소성 청자 비취 종. 그 울림이 이웃한 손길을 안정시키고 깨지기 쉬운 결함을 흔듭니다.',
         upgrades: [
           {
-            name: 'Clear Glaze Ring',
+            name: '맑은 유약 고리',
             cost: 50,
-            desc: '+18% radius, 38% slow, & silences Steam healers (3s).',
+            desc: '+18% 반경, 38% 둔화, 증기 치유사 침묵 (3초).',
             apply: s => { s.range = Math.round(s.range * 1.18); s.slowAmt = 0.38; s.slowDur = 2.7; s.silenceDur = 3.2; s.damage = Math.round(s.damage * 1.35); }
           },
           {
-            name: 'Workshop Harmony',
+            name: '공방의 조화',
             cost: 85,
-            desc: 'Passive Aura: Neighboring instruments fire +22% faster.',
+            desc: '패시브 오라: 이웃한 도구의 발사 속도 +22%.',
             apply: s => { s.auraSpeed = 0.22; s.damage = Math.round(s.damage * 1.3); }
           },
           {
-            name: 'Shatter Pitch',
+            name: '부서짐 음높이',
             cost: 125,
             desc: '2.2× damage vs swift flaws & strips haste bursts.',
             apply: s => { s.damage = Math.round(s.damage * 1.55); s.brittleBonus = 2.2; s.rate *= 1.15; }
           },
           {
-            name: 'Temple Carillon',
+            name: '사원 카리용',
             cost: 185,
             desc: 'Masterwork: Aura +35% speed & +14% range; every 3rd toll stuns 0.95s.',
             apply: s => { s.rate *= 1.32; s.auraSpeed = 0.35; s.auraRange = 0.14; s.slowAmt = 0.48; s.freezeEvery = 3; s.damage = Math.round(s.damage * 1.35); }
@@ -1776,36 +1776,36 @@
       wheel: {
         id: 'wheel',
         key: '5',
-        name: "Potter's Wheel",
-        epithet: 'Kintsugi Spinner',
-        role: 'Chain-ricochet discs & bonus Gold',
+        name: "도공의 물레",
+        epithet: '킨츠기 스피너',
+        role: '연쇄 도탄 원반 & 보너스 골드',
         cost: 90,
         accent: '#c7973c',
         base: { damage: 17, range: 142, rate: 0.92, projSpeed: 470, bounces: 2, bounceRange: 105, gildBonus: 0, knockback: 0, twinVolley: false, bounceScale: 0.84 },
-        lore: 'A kinetic stoneware kick-wheel flinging gold-rimmed porcelain discs that skip across crowds and gild shattered shards.',
+        lore: '금테 두른 도자기 원반을 무리 위로 튕겨 던지고 깨진 파편에 금을 입히는 운동형 석기 발물레.',
         upgrades: [
           {
-            name: 'Balanced Flywheel',
+            name: '균형 플라이휠',
             cost: 60,
-            desc: '+2 ricochet bounces (4 hits) & +22% spin speed.',
+            desc: '+2 도탄 (4회 적중), +22% 회전 속도.',
             apply: s => { s.bounces = 4; s.rate *= 1.22; s.damage = Math.round(s.damage * 1.2); }
           },
           {
             name: '24k Gold Leaf Edge',
             cost: 95,
-            desc: '+28% damage & Gilds foes (+2 bonus Gold Dust on kill).',
+            desc: '+28% 피해, 적에게 금칠 (처치 시 금가루 +2 보너스).',
             apply: s => { s.damage = Math.round(s.damage * 1.28); s.gildBonus = 2; }
           },
           {
-            name: 'Heavy Rim-Throw',
+            name: '묵직한 테두리 투척',
             cost: 140,
-            desc: 'Bounces up to 6 targets, minimal falloff, nudges flaws backward.',
+            desc: '최대 6명에게 튕기고 감쇠 최소, 결함을 뒤로 밀어냅니다.',
             apply: s => { s.bounces = 6; s.bounceRange = 128; s.bounceScale = 0.94; s.knockback = 15; s.damage = Math.round(s.damage * 1.32); }
           },
           {
-            name: 'Golden Cyclone Wheel',
+            name: '황금 회오리 물레',
             cost: 205,
-            desc: 'Masterwork: Twin discs chain 8 foes, escalate +10% per bounce, +4 Gold!',
+            desc: '걸작: 쌍둥이 원반이 8명에게 연쇄, 도탄마다 +10% 증가, 골드 +4!',
             apply: s => { s.twinVolley = true; s.bounces = 8; s.bounceScale = 1.10; s.gildBonus = 4; s.damage = Math.round(s.damage * 1.18); s.rate *= 1.12; }
           }
         ]
@@ -1818,7 +1818,7 @@
     const ENEMY_DEFS = {
       spider: {
         id: 'spider',
-        name: 'Crazing Spider',
+        name: '금 가는 거미',
         tag: 'Swarm',
         color: '#2b2a33',
         accent: '#7ea2d6',
@@ -1829,11 +1829,11 @@
         lives: 1,
         radius: 11,
         brittle: true,
-        desc: 'Quick six-legged fracture lines skittering out of cooling glaze in chattering clutches.'
+        desc: '식어가는 유약에서 재잘거리며 무리지어 기어 나오는 재빠른 여섯 다리 균열선.'
       },
       lump: {
         id: 'lump',
-        name: 'Bisque Lump',
+        name: '초벌 덩어리',
         tag: 'Sturdy',
         color: '#8e6c5a',
         accent: '#c7a48e',
@@ -1843,11 +1843,11 @@
         reward: 10,
         lives: 1,
         radius: 15,
-        desc: 'Plump, wet unfired clay clods that soak heavy punishment while shielding swifter pests.'
+        desc: '구워지지 않은 통통하고 젖은 흙덩이. 큰 타격을 흡수하며 더 빠른 해충을 보호합니다.'
       },
       moth: {
         id: 'moth',
-        name: 'Soot Moth',
+        name: '그을음 나방',
         tag: 'Swift',
         color: '#3a302d',
         accent: '#f0823a',
@@ -1864,7 +1864,7 @@
       },
       jug: {
         id: 'jug',
-        name: 'Stoneware Jug',
+        name: '석기 항아리',
         tag: '장갑',
         color: '#435870',
         accent: '#a9c1db',
@@ -1874,11 +1874,11 @@
         reward: 16,
         lives: 2,
         radius: 17,
-        desc: 'Thick high-fired amphora with heavy flat armor. Melt it with Urushi, pierce with Brush, or vitrify with Prism.'
+        desc: '두껍게 고온 소성한 암포라로 단단한 평면 방어구를 가졌습니다. 우루시로 녹이고, 붓으로 꿰뚫고, 프리즘으로 유리화하세요.'
       },
       nesting: {
         id: 'nesting',
-        name: 'Nesting Pot',
+        name: '중첩 단지',
         tag: 'Splits',
         color: '#9c4c39',
         accent: '#f0d394',
@@ -1890,11 +1890,11 @@
         radius: 15,
         splitsInto: 'spider',
         splitCount: 3,
-        desc: 'A sealed striped tea canister that cracks open on defeat, releasing 3 brisk Crazing Spiders!'
+        desc: '줄무늬가 있는 밀봉 찻통. 처치되면 갈라져 재빠른 금 가는 거미 3마리를 풀어놓습니다!'
       },
       steam: {
         id: 'steam',
-        name: 'Steam Phantom',
+        name: '증기 유령',
         tag: 'Healer',
         color: '#73a89a',
         accent: '#e2f5ee',
@@ -1908,11 +1908,11 @@
         healInterval: 2.5,
         healRadius: 96,
         healPct: 0.13,
-        desc: 'Milky celadon-vapor spirit that periodically mends nearby flaws. Silence it with a Celadon Chime.'
+        desc: '주변 결함을 주기적으로 메우는 우윳빛 청자 증기 정령. 청자 차임으로 침묵시키세요.'
       },
       shard: {
         id: 'shard',
-        name: 'Thermal Shard',
+        name: '열 파편',
         tag: 'Dasher',
         color: '#e55c2e',
         accent: '#fff3c4',
@@ -1924,11 +1924,11 @@
         radius: 11,
         dasher: true,
         brittle: true,
-        desc: 'White-hot porcelain splinter that surges forward in blistering thermal bursts.'
+        desc: '작열하는 열 폭발로 앞으로 돌진하는 백열 도자기 조각.'
       },
       boss: {
         id: 'boss',
-        name: 'Kiln Slag Colossus',
+        name: '가마 슬래그 거상',
         tag: 'BOSS',
         color: '#251a17',
         accent: '#ff8a3d',
@@ -1948,134 +1948,134 @@
     /* 24 Handcrafted Firing Watches with Lore & Kiln Temperature Arc */
     const WAVES = [
       {
-        title: 'Warming the Flue', stage: 'PREHEAT', temp: 460,
-        note: '“A good kiln wakes slowly. Listen to the pine kindling before you listen for trouble.”',
+        title: '굴뚝 데우기', stage: 'PREHEAT', temp: 460,
+        note: '"좋은 가마는 천천히 깨어난다. 문제를 듣기 전에 소나무 불쏘시개 소리를 들어라."',
         groups: [{ type: 'spider', count: 8, gap: 0.95 }]
       },
       {
-        title: 'Wet Clay & Hairlines', stage: 'PREHEAT', temp: 500,
-        note: '“Raw bisque lumps carry moisture from the cellar. Give them time to dry—or shatter them early.”',
+        title: '젖은 흙과 실금', stage: 'PREHEAT', temp: 500,
+        note: '"초벌 덩어리는 지하 저장고의 습기를 머금고 있다. 마르도록 시간을 주거나, 일찍 부숴라."',
         groups: [{ type: 'spider', count: 6, gap: 0.8 }, { type: 'lump', count: 4, gap: 1.35, delay: 1.2 }]
       },
       {
-        title: 'Draft of Pine Ash', stage: 'PREHEAT', temp: 540,
-        note: '“Soot moths slip past careless hands. A splash of warm lacquer or a ringing chime slows their dance.”',
+        title: '소나무 재 바람', stage: 'PREHEAT', temp: 540,
+        note: '"그을음 나방은 부주의한 손을 빠져나간다. 따뜻한 옻칠 한 방울이나 울리는 차임이 춤을 늦춘다."',
         groups: [{ type: 'moth', count: 7, gap: 0.78 }, { type: 'spider', count: 8, gap: 0.65, delay: 1.5 }]
       },
       {
-        title: 'The Heavy Amphorae', stage: 'WATER-SMOKE', temp: 580,
-        note: '“Old stoneware jugs remember every fire they survived. Thin darts glance off—heat or acid lacquer bites deeper.”',
+        title: '묵직한 암포라', stage: '물연기', temp: 580,
+        note: '"오래된 석기 항아리는 겪은 모든 불을 기억한다. 얇은 다트는 튕겨 나가고, 열이나 산성 옻칠이 더 깊이 문다."',
         groups: [{ type: 'jug', count: 3, gap: 2.0 }, { type: 'lump', count: 6, gap: 1.05, delay: 1.0 }]
       },
       {
-        title: 'Nested Secrets', stage: 'WATER-SMOKE', temp: 630,
-        note: '“Never trust a lidded canister in Kiln Seven. What breaks open always holds smaller mischief inside.”',
+        title: '중첩된 비밀', stage: '물연기', temp: 630,
+        note: '"일곱 번째 가마에서는 뚜껑 있는 단지를 절대 믿지 마라. 열리는 것마다 안에 더 작은 장난이 들어 있다."',
         groups: [{ type: 'nesting', count: 5, gap: 1.45 }, { type: 'spider', count: 8, gap: 0.58, delay: 1.8 }]
       },
       {
-        title: 'First Quartz Stress', stage: 'QUARTZ SHIFT', temp: 685,
-        note: '“At 573 degrees quartz expands in a blink. Watch for Thermal Shards—they leap like sparks from green cedar.”',
+        title: '첫 석영 응력', stage: '석영 변이', temp: 685,
+        note: '"573도에서 석영은 눈 깜짝할 새 팽창한다. 열 파편을 조심해라. 푸른 삼나무에서 튀는 불똥처럼 뛴다."',
         groups: [{ type: 'shard', count: 6, gap: 0.85 }, { type: 'moth', count: 8, gap: 0.65, delay: 1.2 }]
       },
       {
-        title: 'Mist in the Damper', stage: 'QUARTZ SHIFT', temp: 740,
-        note: '“Steam Phantoms mend cracked bisque as they drift. Ring a Clear Glaze Chime to hush their vapor.”',
+        title: '댐퍼 속의 안개', stage: '석영 변이', temp: 740,
+        note: '"증기 유령은 떠돌며 금 간 초벌을 메운다. 맑은 유약 차임을 울려 증기를 잠재워라."',
         groups: [{ type: 'jug', count: 4, gap: 1.75 }, { type: 'steam', count: 4, gap: 1.75, delay: 0.9 }, { type: 'lump', count: 6, gap: 0.9, delay: 1.5 }]
       },
       {
-        title: 'The Ash Overseer', stage: 'FIRST TRIAL', temp: 800,
-        bossName: 'ASH OVERSEER',
-        note: '“The first Slag Warden crawls from the grate! Lock a Sun-Kiln Prism upon its crust and let the heat climb.”',
-        groups: [{ type: 'lump', count: 5, gap: 1.0 }, { type: 'boss', count: 1, gap: 1.0, delay: 1.5, hpMult: 1.0, bossTitle: 'Ash Overseer' }, { type: 'spider', count: 10, gap: 0.45, delay: 2.0 }]
+        title: '재의 감독관', stage: '첫 시련', temp: 800,
+        bossName: '재의 감독관',
+        note: '"첫 번째 슬래그 감시자가 쇠살대에서 기어 나온다! 태양 가마 프리즘을 껍질에 고정하고 열이 오르게 하라."',
+        groups: [{ type: 'lump', count: 5, gap: 1.0 }, { type: 'boss', count: 1, gap: 1.0, delay: 1.5, hpMult: 1.0, bossTitle: '재의 감독관' }, { type: 'spider', count: 10, gap: 0.45, delay: 2.0 }]
       },
       {
-        title: 'Spindle of Cracks', stage: 'BISQUE FIRE', temp: 850,
-        note: '“I broke your mother’s favorite bowl the winter you were born. That night I learned gold is kinder than glue.”',
+        title: '균열의 물레가락', stage: '초벌 소성', temp: 850,
+        note: '"네가 태어난 겨울에 네 어머니가 아끼던 사발을 내가 깨뜨렸다. 그날 밤 금이 풀보다 다정하다는 걸 알았지."',
         groups: [{ type: 'nesting', count: 8, gap: 1.05 }, { type: 'spider', count: 14, gap: 0.38, delay: 1.2 }]
       },
       {
-        title: 'Cinder Gale', stage: 'BISQUE FIRE', temp: 900,
-        note: '“Open the upper peephole—embers are racing the flue! Swift blades and spinning wheels hold the narrows.”',
+        title: '재 돌풍', stage: '초벌 소성', temp: 900,
+        note: '"위쪽 관찰구를 열어라. 불씨가 굴뚝과 경주 중이다! 빠른 칼날과 도는 물레가 좁은 길목을 지킨다."',
         groups: [{ type: 'shard', count: 10, gap: 0.62 }, { type: 'moth', count: 12, gap: 0.48, delay: 1.0 }]
       },
       {
-        title: 'Procession of Kiln-Jugs', stage: 'BISQUE FIRE', temp: 945,
-        note: '“The valley factory throws away ten thousand chipped cups a week. Kiln Seven keeps every orphan bowl.”',
+        title: '가마 항아리 행렬', stage: '초벌 소성', temp: 945,
+        note: '"골짜기 공장은 일주일에 이가 빠진 컵 만 개를 버린다. 일곱 번째 가마는 버려진 사발을 모두 거둔다."',
         groups: [{ type: 'jug', count: 8, gap: 1.35 }, { type: 'steam', count: 5, gap: 1.5, delay: 1.2 }]
       },
       {
-        title: 'Crackle & Lacquer', stage: 'GLAZE MELT', temp: 990,
-        note: '“Listen—the feldspar glaze begins to sigh and run. From here, every upgrade matters twice.”',
+        title: '빙열과 옻칠', stage: '유약 용융', temp: 990,
+        note: '"들어봐라. 장석 유약이 한숨 쉬며 흘러내리기 시작한다. 이제부터 모든 업그레이드가 두 배로 중요하다."',
         groups: [{ type: 'lump', count: 8, gap: 0.85 }, { type: 'nesting', count: 7, gap: 1.0, delay: 1.0 }, { type: 'shard', count: 8, gap: 0.6, delay: 1.5 }]
       },
       {
-        title: 'The Vapor Choir', stage: 'REDUCTION', temp: 1035,
-        note: '“Close the side vents for reduction fire. The phantoms thicken when pine smoke turns blue.”',
+        title: '증기 합창', stage: 'REDUCTION', temp: 1035,
+        note: '"환원 소성을 위해 옆 통풍구를 닫아라. 소나무 연기가 푸르게 변하면 유령이 짙어진다."',
         groups: [{ type: 'steam', count: 8, gap: 1.05 }, { type: 'jug', count: 7, gap: 1.25, delay: 0.8 }, { type: 'lump', count: 8, gap: 0.75, delay: 1.5 }]
       },
       {
-        title: 'Origami Ember-Storm', stage: 'REDUCTION', temp: 1075,
-        note: '“Soot moths and thermal splinters ride the same hot draft. Keep your chimes humming beside your spinners.”',
+        title: '종이접기 불씨 폭풍', stage: 'REDUCTION', temp: 1075,
+        note: '"그을음 나방과 열 파편이 같은 뜨거운 기류를 탄다. 스피너 곁에서 차임을 계속 울려라."',
         groups: [{ type: 'moth', count: 14, gap: 0.42 }, { type: 'shard', count: 12, gap: 0.48, delay: 1.2 }, { type: 'nesting', count: 6, gap: 0.95, delay: 1.2 }]
       },
       {
-        title: 'Russian Doll Kiln', stage: 'REDUCTION', temp: 1110,
-        note: '“Jars within jars within jars—so much clay afraid to stand alone in the heat.”',
+        title: '마트료시카 가마', stage: 'REDUCTION', temp: 1110,
+        note: '"단지 속의 단지 속의 단지. 뜨거운 불길 속에서 홀로 서기 두려운 흙이 이렇게나 많구나."',
         groups: [{ type: 'nesting', count: 13, gap: 0.78 }, { type: 'steam', count: 5, gap: 1.4, delay: 1.2 }, { type: 'jug', count: 6, gap: 1.15, delay: 1.4 }]
       },
       {
-        title: 'Twin Slag Wardens', stage: 'SECOND TRIAL', temp: 1150,
-        bossName: 'TWIN SLAG WARDENS',
-        note: '“Two iron-blistered wardens climb together! Split your prisms or melt their shells in cinnabar pools.”',
-        groups: [{ type: 'boss', count: 2, gap: 4.4, hpMult: 0.95, bossTitle: 'Slag Warden' }, { type: 'shard', count: 10, gap: 0.52, delay: 1.8 }, { type: 'steam', count: 4, gap: 1.5, delay: 1.5 }]
+        title: '쌍둥이 슬래그 감시자', stage: '두 번째 시련', temp: 1150,
+        bossName: '쌍둥이 슬래그 감시자',
+        note: '"철 물집이 잡힌 감시자 둘이 함께 기어오른다! 프리즘을 나누거나 진사 웅덩이로 껍질을 녹여라."',
+        groups: [{ type: 'boss', count: 2, gap: 4.4, hpMult: 0.95, bossTitle: '슬래그 감시자' }, { type: 'shard', count: 10, gap: 0.52, delay: 1.8 }, { type: 'steam', count: 4, gap: 1.5, delay: 1.5 }]
       },
       {
-        title: 'Iron-Clay Avalanche', stage: 'HIGH FIRE', temp: 1185,
-        note: '“My hands shook at this hour thirty years ago, Mina. Steady breath—the bowl does not ask for perfection.”',
+        title: '철점토 눈사태', stage: '고온 소성', temp: 1185,
+        note: '"삼십 년 전 이맘때 내 손도 떨렸단다, 미나. 숨을 고르거라. 사발은 완벽함을 요구하지 않는다."',
         groups: [{ type: 'jug', count: 12, gap: 0.95 }, { type: 'lump', count: 14, gap: 0.6, delay: 1.0 }, { type: 'steam', count: 6, gap: 1.2, delay: 1.5 }]
       },
       {
-        title: 'White-Hot Surge', stage: 'HIGH FIRE', temp: 1215,
-        note: '“The bricks glow pale apricot now. Every splinter streaks like a comet across celadon.”',
+        title: '백열 쇄도', stage: '고온 소성', temp: 1215,
+        note: '"벽돌이 이제 연한 살구빛으로 빛난다. 모든 파편이 청자 위로 혜성처럼 긋고 지나간다."',
         groups: [{ type: 'shard', count: 18, gap: 0.36 }, { type: 'moth', count: 18, gap: 0.34, delay: 1.0 }, { type: 'nesting', count: 8, gap: 0.75, delay: 1.2 }]
       },
       {
-        title: 'Chorus of Imperfection', stage: 'VITRIFICATION', temp: 1245,
-        note: '“Every kiln flaw rises at once before the clay turns glass. Show them our workshop plays in harmony.”',
+        title: '불완전의 합창', stage: 'VITRIFICATION', temp: 1245,
+        note: '"흙이 유리로 변하기 전에 모든 가마 결함이 한꺼번에 일어난다. 우리 공방이 조화롭게 연주함을 보여 주어라."',
         groups: [{ type: 'jug', count: 10, gap: 0.85 }, { type: 'steam', count: 7, gap: 1.0, delay: 0.8 }, { type: 'nesting', count: 10, gap: 0.7, delay: 1.2 }, { type: 'shard', count: 12, gap: 0.42, delay: 1.2 }]
       },
       {
-        title: 'The Kiln Sovereign', stage: 'APEX FIRE', temp: 1270,
-        bossName: 'THE KILN SOVEREIGN',
-        note: '“The Sovereign of Unmended Shards! Pour Masterwork gold across its armor—do not let the Heart Chawan fall!”',
-        groups: [{ type: 'jug', count: 6, gap: 1.0 }, { type: 'boss', count: 1, gap: 1.0, delay: 1.5, hpMult: 1.75, bossTitle: 'Kiln Sovereign' }, { type: 'steam', count: 7, gap: 1.05, delay: 1.2 }, { type: 'moth', count: 14, gap: 0.36, delay: 2.0 }]
+        title: '가마의 군주', stage: '정점 소성', temp: 1270,
+        bossName: '가마의 군주',
+        note: '"메워지지 않은 파편의 군주다! 걸작 금을 갑옷에 쏟아부어라. 하트 찻사발이 쓰러지게 두지 마라!"',
+        groups: [{ type: 'jug', count: 6, gap: 1.0 }, { type: 'boss', count: 1, gap: 1.0, delay: 1.5, hpMult: 1.75, bossTitle: '가마의 군주' }, { type: 'steam', count: 7, gap: 1.05, delay: 1.2 }, { type: 'moth', count: 14, gap: 0.36, delay: 2.0 }]
       },
       {
-        title: 'Shredded Crucible', stage: 'APEX FIRE', temp: 1285,
-        note: '“Past 1,280 degrees the ash itself turns to emerald glass. Only four watches remain until dawn.”',
+        title: '산산이 부서진 도가니', stage: '정점 소성', temp: 1285,
+        note: '"1,280도를 넘으면 재마저 에메랄드 유리로 변한다. 새벽까지 당직이 네 번 남았다."',
         groups: [{ type: 'nesting', count: 16, gap: 0.62 }, { type: 'shard', count: 16, gap: 0.38, delay: 1.0 }, { type: 'jug', count: 10, gap: 0.9, delay: 1.4 }]
       },
       {
-        title: 'The Celadon Mists', stage: 'SOAK PHASE', temp: 1298,
-        note: '“The phantoms are frantic—they know once the glaze sets, nothing can undo its beauty.”',
+        title: '청자 안개', stage: '침투 단계', temp: 1298,
+        note: '"유령들이 다급하다. 유약이 굳으면 그 아름다움을 되돌릴 수 없음을 알기에."',
         groups: [{ type: 'steam', count: 12, gap: 0.72 }, { type: 'jug', count: 12, gap: 0.85, delay: 0.8 }, { type: 'moth', count: 16, gap: 0.34, delay: 1.5 }]
       },
       {
-        title: 'The Penultimate Glow', stage: 'SOAK PHASE', temp: 1310,
-        note: '“Feed the last split pine. Tomorrow the village will drink clear tea from whatever scars we kept whole.”',
-        groups: [{ type: 'boss', count: 1, gap: 1.0, hpMult: 1.25, bossTitle: 'Vanguard Slag' }, { type: 'nesting', count: 12, gap: 0.65, delay: 1.2 }, { type: 'shard', count: 16, gap: 0.34, delay: 1.2 }, { type: 'steam', count: 8, gap: 0.85, delay: 1.2 }]
+        title: '마지막 전의 빛', stage: '침투 단계', temp: 1310,
+        note: '"마지막 쪼갠 소나무를 지펴라. 내일 마을은 우리가 온전히 지킨 흉터에서 맑은 차를 마실 것이다."',
+        groups: [{ type: 'boss', count: 1, gap: 1.0, hpMult: 1.25, bossTitle: '선봉 슬래그' }, { type: 'nesting', count: 12, gap: 0.65, delay: 1.2 }, { type: 'shard', count: 16, gap: 0.34, delay: 1.2 }, { type: 'steam', count: 8, gap: 0.85, delay: 1.2 }]
       },
       {
-        title: 'FINIS: The Great Fracture', stage: 'PEAK VITRIFICATION', temp: 1320,
-        bossName: 'THE GREAT FRACTURE',
-        note: '“Everything Kiln Seven ever feared marches now. Stand steady, Mina—let gold bind the last watch!”',
+        title: '피니스: 대균열', stage: '최고 유리화', temp: 1320,
+        bossName: '대균열',
+        note: '"일곱 번째 가마가 두려워한 모든 것이 이제 행진한다. 굳건히 서라, 미나. 금이 마지막 당직을 묶게 하라!"',
         groups: [
-          { type: 'boss', count: 1, gap: 1.0, hpMult: 1.05, bossTitle: 'Left Slag Pillar' },
+          { type: 'boss', count: 1, gap: 1.0, hpMult: 1.05, bossTitle: '왼쪽 슬래그 기둥' },
           { type: 'jug', count: 8, gap: 0.8, delay: 1.0 },
-          { type: 'boss', count: 1, gap: 1.0, delay: 2.2, hpMult: 2.35, bossTitle: 'THE GREAT FRACTURE' },
+          { type: 'boss', count: 1, gap: 1.0, delay: 2.2, hpMult: 2.35, bossTitle: '대균열' },
           { type: 'steam', count: 8, gap: 0.85, delay: 1.0 },
           { type: 'shard', count: 16, gap: 0.34, delay: 1.4 },
-          { type: 'boss', count: 1, gap: 1.0, delay: 2.0, hpMult: 1.05, bossTitle: 'Right Slag Pillar' }
+          { type: 'boss', count: 1, gap: 1.0, delay: 2.0, hpMult: 1.05, bossTitle: '오른쪽 슬래그 기둥' }
         ]
       }
     ];
@@ -3104,10 +3104,10 @@
       }
       return {
         title: `Endless Addendum · Cycle ${extra}`,
-        stage: 'ETERNAL FIRE',
+        stage: '영원한 불',
         temp: 1320 + extra * 10,
         bossName: isBossWatch ? `ETERNAL FRACTURE #${extra}` : null,
-        note: '“The kiln has passed beyond every ledger. Only gold and steady hands remain.”',
+        note: '"가마는 모든 장부를 넘어섰다. 이제 금과 굳건한 손만 남았다."',
         groups
       };
     }
@@ -3264,7 +3264,7 @@
       // Execute check (Blue Dragon Brush Masterwork)
       if (!enemy.isBoss && opts.executePct && enemy.hp > 0 && enemy.hp / enemy.maxHp <= opts.executePct) {
         enemy.hp = 0;
-        addFloater(enemy.x, enemy.y - 16, 'VITRIFIED!', '#74a8ff');
+        addFloater(enemy.x, enemy.y - 16, '유리화 완료!', '#74a8ff');
       }
 
       if (opts.crit) {
@@ -3323,7 +3323,7 @@
           const offsetDist = Math.max(0, enemy.dist - 10 + i * 11);
           spawnEnemy(def.splitsInto, { dist: offsetDist, hpMult: 0.72, isSplit: true });
         }
-        addFloater(enemy.x, enemy.y - 10, 'CRACKED ×3', '#f0d394');
+        addFloater(enemy.x, enemy.y - 10, '금 감 ×3', '#f0d394');
       }
     }
 
@@ -4074,10 +4074,10 @@
         ctx.font = '700 28px Georgia, serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('CHAMBER PAUSED', W / 2, H / 2 - 8);
+        ctx.fillText('방 일시정지', W / 2, H / 2 - 8);
         ctx.fillStyle = '#f4d06f';
         ctx.font = '14px ui-monospace, monospace';
-        ctx.fillText('Press P or click Resume to continue firing', W / 2, H / 2 + 22);
+        ctx.fillText('P를 누르거나 재개를 클릭해 소성을 계속하세요', W / 2, H / 2 + 22);
       }
 
       ctx.restore();
@@ -5076,9 +5076,9 @@
 
       // Firing log shows current wave's note (or pre-wave intro)
       if (state.waveIndex === 0) {
-        elLogStage.textContent = 'PREHEAT · 420°C';
-        elLogWatchName.textContent = 'Before the Match';
-        elLogQuote.textContent = '“Set two instruments beside the first bend, Mina. Never hurry wet clay, and never fear a hairline crack—gold was born to fill it.”';
+        elLogStage.textContent = '예열 · 420°C';
+        elLogWatchName.textContent = '시합 전에';
+        elLogQuote.textContent = '"미나, 첫 번째 굽이 옆에 도구 두 개를 놓아라. 젖은 흙은 절대 서두르지 말고, 실금은 결코 두려워 마라. 금은 그것을 메우려고 태어났단다."';
       } else {
         const curBp = getWaveBlueprint(state.waveIndex);
         elLogStage.textContent = `${curBp.stage} · ${curBp.temp}°C`;
@@ -5088,8 +5088,8 @@
 
       // Dispatch CTA
       if (state.phase === 'intermission') {
-        elDispatchHeading.textContent = state.waveIndex === 0 ? 'Prepare the Chamber' : 'Intermission · Upgrade Bench Open';
-        elDispatchSub.textContent = state.autoAdvance && state.waveIndex > 0 ? 'Auto-firing soon' : 'No rush between watches';
+        elDispatchHeading.textContent = state.waveIndex === 0 ? '방 준비' : '휴식 · 업그레이드 작업대 열림';
+        elDispatchSub.textContent = state.autoAdvance && state.waveIndex > 0 ? '곧 자동 소성' : '당직 사이엔 서두를 필요 없음';
         btnSendWave.classList.remove('active-wave');
         btnSendWave.setAttribute('aria-disabled', 'false');
         elBtnSendLabel.textContent = `Fire Watch ${nextNum}`;
@@ -5101,7 +5101,7 @@
         btnSendWave.setAttribute('aria-disabled', 'true');
         elBtnSendLabel.textContent = `Firing Watch ${state.waveIndex}…`;
       } else {
-        elDispatchHeading.textContent = state.phase === 'victory' ? 'Firing Complete' : 'Vessel Shattered';
+        elDispatchHeading.textContent = state.phase === 'victory' ? '소성 완료' : '그릇이 깨졌습니다';
         elDispatchSub.textContent = '';
         btnSendWave.setAttribute('aria-disabled', 'true');
         elBtnSendLabel.textContent = state.phase === 'victory' ? 'Vitrified' : 'Cooled';
@@ -5139,8 +5139,8 @@
       const tower = state.towers.find(t => t.id === state.selectedTowerId);
       elTowerShelf.classList.toggle('compact', Boolean(tower));
       if (!tower) {
-        elInspectorHeading.textContent = 'Upgrade Bench';
-        elInspectorSub.textContent = 'Select placed tower';
+        elInspectorHeading.textContent = '업그레이드 작업대';
+        elInspectorSub.textContent = '배치된 타워 선택';
         elInspectorBody.innerHTML = `
           <p class="inspector-empty">
             Select an instrument from the <strong>Ceramicist's Shelf</strong> and click any glazed porcelain tile to place it beside the ash-flue.<br><br>
@@ -5152,7 +5152,7 @@
 
       const def = TOWER_DEFS[tower.type];
       const s = tower.stats;
-      const tierLabels = ['Base', 'Tier I', 'Tier II', 'Tier III', 'Masterwork'];
+      const tierLabels = ['Base', '1단계', '2단계', '3단계', 'Masterwork'];
       const refund = Math.round(tower.invested * SELL_RATIO);
 
       elInspectorHeading.textContent = def.name;
@@ -5200,7 +5200,7 @@
       const targetHtml = tower.type === 'chime' ? '' : `
         <div class="target-row">
           <span class="target-label">Targeting</span>
-          <div class="target-btns" role="group" aria-label="Target priority">
+          <div class="target-btns" role="group" aria-label="타겟 우선순위">
             ${targetModes.map(m => `
               <button type="button" class="target-btn" data-target-mode="${m.id}" aria-pressed="${tower.targetMode === m.id ? 'true' : 'false'}">${m.label}</button>
             `).join('')}
@@ -5235,7 +5235,7 @@
           </div>
 
           <div class="insp-actions">
-            <button type="button" class="btn-sell" id="btn-sell-tower" title="Reclaim 75% Gold Dust (S)">Reclaim +${refund} ✦</button>
+            <button type="button" class="btn-sell" id="btn-sell-tower" title="금가루 75% 회수 (S)">Reclaim +${refund} ✦</button>
             <button type="button" class="btn-deselect" id="btn-deselect-tower">Close</button>
           </div>
         </div>
@@ -5315,7 +5315,7 @@
             <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-muted);">${w.stage} · ${w.temp}°C</span>
           </div>
           <div class="codex-item-body" style="font-family:var(--font-serif); font-style:italic;">
-            ${isOpen ? w.note : 'Reach this Firing Watch to unseal Master Jiro’s note.'}
+            ${isOpen ? w.note : '이 소성 당직에 도달하면 지로 장인의 쪽지가 열립니다.'}
           </div>
         `;
         logList.appendChild(li);
@@ -5384,7 +5384,7 @@
     function triggerVictory() {
       state.phase = 'victory';
       audio.play('victory');
-      announce('Victory! Vitrification complete across all 24 watches!');
+      announce('승리! 24번의 당직 모두에서 유리화가 완료되었습니다!');
       showOutcomeDialog(true);
       updateUI();
     }
@@ -5392,7 +5392,7 @@
     function triggerGameOver() {
       state.phase = 'gameover';
       audio.play('boss');
-      announce('The Heart Chawan shattered. Firing ended.');
+      announce('하트 찻사발이 깨졌습니다. 소성이 끝났습니다.');
       showOutcomeDialog(false);
       updateUI();
     }
@@ -5411,13 +5411,13 @@
       const mvpLabel = mvp ? `${TOWER_DEFS[mvp.type].name} (${Math.round(mvp.totalDamage).toLocaleString()} dmg)` : 'None';
 
       if (isVictory) {
-        titleEl.textContent = 'Vitrification Complete · Dawn at Kiln Seven';
+        titleEl.textContent = '유리화 완료 · 일곱 번째 가마의 새벽';
         const seamLine = state.scars.length === 0
-          ? 'Not a single hairline marred the glaze—a pure celadon Chawan of Still Water shines beneath the morning cedar.'
+          ? '실금 하나 없이 유약이 완성되었습니다. 아침 삼나무 아래 \'고요한 물\'의 순수한 청자 찻사발이 빛납니다.'
           : `Braided with ${state.scars.length} shimmering 24k gold Kintsugi seams (+${Math.round(state.scars.length * KINTSUGI_BONUS_PER_SCAR * 100)}% resonance), the Chawan emerges stronger and rarer than perfection ever promised.`;
         loreEl.innerHTML = `<p>“Lift the damper, Mina. Seventy-two hours of pine fire and steady hands—the village will drink clear tea this winter.”</p><p>${seamLine}</p>`;
       } else {
-        titleEl.textContent = 'The Heart Chawan Shattered';
+        titleEl.textContent = '하트 찻사발이 깨졌습니다';
         loreEl.innerHTML = `<p>“Let the brick cool, Mina. Even Master Kato lost three kilns before his finest bowl stood whole. Sweep the ash, keep the gold dust, and throw a fresh chamber.”</p>`;
       }
 
@@ -5435,12 +5435,12 @@
         const endlessBtn = document.createElement('button');
         endlessBtn.type = 'button';
         endlessBtn.className = 'btn-secondary-dlg';
-        endlessBtn.textContent = 'Continue Endless Kiln (Watch 25+)';
+        endlessBtn.textContent = '무한 가마 계속 (당직 25+)';
         endlessBtn.addEventListener('click', () => {
           state.endless = true;
           state.phase = 'intermission';
           outcomeDialog.close();
-          showToast('Endless Kiln Addendum Opened!', false, 3000);
+          showToast('무한 가마 부록이 열렸습니다!', false, 3000);
           updateUI();
         });
         actionsEl.appendChild(endlessBtn);
@@ -5450,7 +5450,7 @@
       freshBtn.type = 'button';
       freshBtn.className = 'btn-primary-dlg';
       freshBtn.setAttribute('autofocus', '');
-      freshBtn.textContent = 'Throw a Fresh Kiln (New Random Track)';
+      freshBtn.textContent = '새 가마 빚기 (새 무작위 트랙)';
       freshBtn.addEventListener('click', () => {
         outcomeDialog.close();
         resetGame();

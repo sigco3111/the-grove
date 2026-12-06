@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>ESSENTIA: The Spagyric Perfumery</title>
+  <title>에센시아: 연금술 향수 공방</title>
   <style>
     :root {
       --bg-slate: #0d1117;
@@ -708,37 +708,37 @@
       <div class="brand-icon">⚗️</div>
       <div class="brand-title">
         <h1>에센시아</h1>
-        <p>The Spagyric Perfumery • Grasse 1888</p>
+        <p>연금술 향수 공방 • 그라스 1888</p>
       </div>
     </div>
 
     <div class="hud-metrics">
-      <div class="metric-chip purity" title="Flacon Purity (Lives)">
-        <span>Flacon:</span>
+      <div class="metric-chip purity" title="플라콘 순도 (생명)">
+        <span>플라콘:</span>
         <span class="val" id="hudPurity">100%</span>
       </div>
-      <div class="metric-chip essence" title="Distilled Essence (Gold)">
-        <span>Essence:</span>
+      <div class="metric-chip essence" title="증류 에센스 (골드)">
+        <span>에센스:</span>
         <span class="val" id="hudEssence">400</span>
       </div>
-      <div class="metric-chip wave" title="Current Distillation Watch">
-        <span>Watch:</span>
+      <div class="metric-chip wave" title="현재 증류 당직">
+        <span>당직:</span>
         <span class="val" id="hudWave">1 / 20</span>
       </div>
       <div class="metric-chip score" title="점수">
-        <span>Score:</span>
+        <span>점수:</span>
         <span class="val" id="hudScore">0</span>
       </div>
     </div>
 
     <div class="hud-controls">
-      <button class="btn-ctrl" id="btnSpeed1" title="Normal Speed (1x)">1x</button>
-      <button class="btn-ctrl" id="btnSpeed2" title="Fast Speed (2x)">2x</button>
-      <button class="btn-ctrl" id="btnSpeed3" title="Super Speed (3x)">3x</button>
-      <button class="btn-ctrl" id="btnPause" title="Pause Game (Space)">❚❚</button>
+      <button class="btn-ctrl" id="btnSpeed1" title="보통 속도 (1배)">1x</button>
+      <button class="btn-ctrl" id="btnSpeed2" title="빠른 속도 (2배)">2x</button>
+      <button class="btn-ctrl" id="btnSpeed3" title="초고속 (3배)">3x</button>
+      <button class="btn-ctrl" id="btnPause" title="일시정지 (Space)">❚❚</button>
       <button class="btn-ctrl" id="btnMute" title="소리 켜기/끄기">🔊</button>
-      <button class="btn-ctrl" id="btnNewTrack" title="새 길 생성">⚗ New Track</button>
-      <button class="btn-ctrl" id="btnJournal" title="View Perfumer's Journal">📖 Lore</button>
+      <button class="btn-ctrl" id="btnNewTrack" title="새 길 생성">⚗ 새 트랙</button>
+      <button class="btn-ctrl" id="btnJournal" title="조향사의 일지 보기">📖 배경 이야기</button>
     </div>
   </header>
 
@@ -750,22 +750,22 @@
       <!-- Inter-wave Stage Overlay -->
       <div class="stage-overlay" id="stageOverlay">
         <div class="overlay-header">
-          <h3 id="overlayTitle">Watch I: First Steam</h3>
-          <span class="wave-badge" id="overlayWaveBadge">WATCH 1 OF 20</span>
+          <h3 id="overlayTitle">당직 I: 첫 증기</h3>
+          <span class="wave-badge" id="overlayWaveBadge">20 중 1번째 당직</span>
         </div>
         <div class="overlay-quote" id="overlayQuote">
-          "The grease traps shudder. Fragile tallow creeps have caught scent of the Seventh Distillate..."
+          "기름 트랩이 덜덜 떨린다. 연약한 수지 크리프들이 제7 증류액의 냄새를 맡았다..."
         </div>
         <div class="overlay-intel" id="overlayIntel">
-          <div><strong>Incoming Threat:</strong> <span id="intelEnemies">12x Tallow Mites (Fast, Swarming)</span></div>
-          <div><strong>Apothecary Advice:</strong> <span id="intelAdvice">Deploy Bergamot Pipettes near corners to puncture creeping tallow.</span></div>
+          <div><strong>다가오는 위협:</strong> <span id="intelEnemies">수지 진드기 12마리 (빠름, 떼지어 다님)</span></div>
+          <div><strong>약사의 조언:</strong> <span id="intelAdvice">모퉁이 근처에 베르가못 피펫을 배치해 기어오는 수지를 꿰뚫으세요.</span></div>
         </div>
         <div class="overlay-actions">
           <label class="auto-toggle-label">
-            <input type="checkbox" id="chkAutoWave"> Auto-commence next watch
+            <input type="checkbox" id="chkAutoWave"> 다음 당직 자동 시작
           </label>
           <button class="btn-commence" id="btnCommenceWave">
-            <span>🔥 Open Steam Valve</span>
+            <span>🔥 증기 밸브 열기</span>
           </button>
         </div>
       </div>
@@ -776,8 +776,8 @@
       <!-- Section 1: Spagyric Stills (Palette) -->
       <div class="sidebar-section">
         <div class="section-title">
-          <span>Spagyric Stills</span>
-          <span style="font-size:0.75rem; color:var(--text-muted);">Click to place</span>
+          <span>연금술 증류기</span>
+          <span style="font-size:0.75rem; color:var(--text-muted);">클릭하여 배치</span>
         </div>
         <div class="tower-palette" id="towerPalette">
           <!-- Populated by JS -->
@@ -787,26 +787,26 @@
       <!-- Section 2: Tower Inspector & Crucible -->
       <div class="sidebar-section" style="flex:1;">
         <div class="section-title">
-          <span>Alembic Crucible</span>
+          <span>증류기 도가니</span>
           <span id="inspectSub">조사</span>
         </div>
 
         <div class="inspector-empty" id="inspectorEmpty">
-          Click on any still on the workbench to inspect stats, tune targeting priority, or distill upgrades.
+          작업대의 증류기를 클릭하면 능력치를 보고, 타겟 우선순위를 조정하고, 증류 업그레이드를 할 수 있습니다.
         </div>
 
         <div class="inspector-content hidden" id="inspectorContent">
           <div class="inspector-header">
             <div class="inspector-icon" id="inspectIcon">🌱</div>
             <div class="inspector-title">
-              <h3 id="inspectName">Bergamot Pipette</h3>
+              <h3 id="inspectName">베르가못 피펫</h3>
               <div class="tier-pips" id="inspectTierPips">◆◇◇◇◇</div>
             </div>
           </div>
 
           <div class="stat-grid">
             <div class="stat-item">
-              <span class="stat-label">Power (DPS)</span>
+              <span class="stat-label">공격력 (DPS)</span>
               <span class="stat-val" id="inspectDPS">32</span>
             </div>
             <div class="stat-item">
@@ -814,18 +814,18 @@
               <span class="stat-val" id="inspectRange">140 px</span>
             </div>
             <div class="stat-item">
-              <span class="stat-label">Rate of Fire</span>
+              <span class="stat-label">발사 속도</span>
               <span class="stat-val" id="inspectFireRate">2.2 / s</span>
             </div>
             <div class="stat-item">
-              <span class="stat-label">Total Slain</span>
+              <span class="stat-label">총 처치 수</span>
               <span class="stat-val" id="inspectKills">0</span>
             </div>
           </div>
 
           <!-- Targeting Priority -->
           <div class="target-prio-block">
-            <span class="stat-label">Targeting Priority</span>
+            <span class="stat-label">타겟 우선순위</span>
             <div class="prio-buttons">
               <button class="btn-prio" data-prio="first">First</button>
               <button class="btn-prio" data-prio="last">Last</button>
@@ -836,15 +836,15 @@
 
           <!-- Upgrade Box -->
           <div class="upgrade-box" id="upgradeBox">
-            <div class="upgrade-name" id="upgradeTitle">Next: Cold-Press Needle</div>
-            <div class="upgrade-desc" id="upgradeDesc">+35% fire rate, +20% range. Sharpened citrus jet.</div>
+            <div class="upgrade-name" id="upgradeTitle">다음: 냉압착 바늘</div>
+            <div class="upgrade-desc" id="upgradeDesc">+35% 발사 속도, +20% 사거리. 날카로워진 시트러스 분사.</div>
             <button class="btn-upgrade" id="btnUpgradeTower">
-              <span>Distill Upgrade</span> (<span id="upgradeCost">75</span> Essence)
+              <span>증류 업그레이드</span> (<span id="upgradeCost">75</span> 에센스)
             </button>
           </div>
 
           <button class="btn-sell" id="btnSellTower">
-            <span>♻ Salvage Still</span> (<span id="sellRefund">75</span> Essence)
+            <span>♻ 증류기 회수</span> (<span id="sellRefund">75</span> 에센스)
           </button>
         </div>
       </div>
@@ -852,32 +852,32 @@
   </main>
 
   <footer class="bottom-bar">
-    <span>ESSENTIA © 1888 — Pure Vanilla HTML5 Canvas • Procedural Audio • Responsive</span>
-    <span>Hotkeys: Space (Play/Pause) • 1/2/3 (Speed) • Esc (Deselect)</span>
+    <span>에센시아 © 1888 — 순수 바닐라 HTML5 캔버스 • 절차적 오디오 • 반응형</span>
+    <span>단축키: Space (재생/일시정지) • 1/2/3 (속도) • Esc (선택 해제)</span>
   </footer>
 
   <!-- Lore Journal Modal -->
   <div class="modal-backdrop hidden" id="journalModal">
     <div class="journal-modal">
       <div class="journal-modal-header">
-        <h2>Field Notes of Jean-Luc Vaneau (1888)</h2>
-        <button class="btn-ctrl" id="btnCloseJournal">✕ Close</button>
+        <h2>장 뤼크 바노의 현장 노트 (1888)</h2>
+        <button class="btn-ctrl" id="btnCloseJournal">✕ 닫기</button>
       </div>
       <div class="journal-body">
-        <p><em>"They told me at the Guild that scent is transient — that once the stopper is pulled, memory disperses into the ceiling plaster and is gone forever. They are blind fools. Smell is the only bridge to the primordial soul."</em></p>
+        <p><em>"길드에서는 향기가 덧없다고 했다. 마개를 뽑는 순간 기억은 천장 석고 속으로 흩어져 영영 사라진다고. 눈먼 바보들이다. 향기야말로 태초의 영혼으로 가는 유일한 다리다."</em></p>
         
-        <h4>The Discovery of the Septième Distillat</h4>
-        <p>In November of 1888, sixty fathoms beneath the limestone vaults of Grasse, my alembics condensed the Seventh Essence. It radiates the soft warmth of childhood dawn: sunlit linen, rain on warm stone, and orange blossom honey. But its distillation created an ethereal fracture. The Abyssal Malodors — ancient spirits of sour tallow, stagnant bile, and corrosive industrial vapor — smell its purity and crawl toward the Grand Flacon.</p>
+        <h4>제7 증류액의 발견</h4>
+        <p>1888년 11월, 그라스의 석회암 지하 저장고 60패덤 아래에서 내 증류기가 제7 에센스를 응축해 냈다. 햇볕에 말린 리넨, 따뜻한 돌 위의 비, 오렌지 꽃 꿀 같은, 어린 시절 새벽의 부드러운 온기가 퍼진다. 그러나 그 증류는 영묘한 균열을 만들었다. 심연의 악취, 곧 시큼한 수지와 고인 담즙과 부식성 공업 증기의 고대 정령들이 그 순수함을 맡고 그랜드 플라콘을 향해 기어온다.</p>
 
-        <h4>The Five Distillation Stills</h4>
-        <p><strong>The Bergamot Pipette:</strong> Rapidly drops acidic citrus darts. Upgrades grant needle piercing, armor dissolution, and tri-burst solar ignitions.</p>
-        <p><strong>The Lavender Cryo-Condenser:</strong> Emits frosty mist coils that chill approaching vapors. High tiers flash-freeze enemies into shattering ice.</p>
-        <p><strong>The Ambergris Mortar:</strong> Catapults heavy blobs of sticky sperm-whale resin that detonate into burning, slowing craters.</p>
-        <p><strong>The Clove-Spark Coil:</strong> Discharges crackling arcs of eugenol bio-electricity that leap between multiple targets with micro-stuns.</p>
-        <p><strong>The Rose-Attar Prism:</strong> Ramps an unbroken beam of thermal Damascena ruby light that incinerates heavy monstrosities.</p>
+        <h4>다섯 개의 증류기</h4>
+        <p><strong>베르가못 피펫:</strong> 산성 시트러스 다트를 빠르게 쏩니다. 업그레이드하면 바늘 관통, 방어구 용해, 3연발 태양 발화가 생깁니다.</p>
+        <p><strong>라벤더 극저온 응축기:</strong> 다가오는 증기를 얼리는 서리 안개 고리를 내뿜습니다. 상위 단계에서는 적을 순간 동결시켜 얼음으로 부숩니다.</p>
+        <p><strong>앰버그리스 박격포:</strong> 끈적한 향유고래 수지 덩어리를 투척해 불타며 둔화시키는 분화구로 폭발시킵니다.</p>
+        <p><strong>정향 스파크 코일:</strong> 오이게놀 생체 전기의 지직거리는 아크를 방출해 여러 대상 사이를 튀며 짧게 기절시킵니다.</p>
+        <p><strong>장미 아타르 프리즘:</strong> 다마스크 홍옥빛 열선을 끊김 없이 증폭해 거대한 괴물을 불태웁니다.</p>
 
-        <h4>The Watches of the Night</h4>
-        <p>Survive 20 escalating watches of distillation. Beware the Putrefactive Goliath at Watch 5 & 15, the Ammonia Chimera at Watch 10, and the Grand Miasma Lord at Watch 20.</p>
+        <h4>밤의 당직</h4>
+        <p>점점 거세지는 20번의 증류 당직을 버티세요. 당직 5와 15의 부패 골리앗, 당직 10의 암모니아 키메라, 당직 20의 그랜드 미아즈마 군주를 조심하세요.</p>
       </div>
     </div>
   </div>
@@ -885,10 +885,10 @@
   <!-- Game Over / Victory Modal -->
   <div class="modal-backdrop hidden" id="endgameModal">
     <div class="endgame-modal" id="endgameBox">
-      <h2 id="endgameHeading">Distillation Complete!</h2>
-      <p id="endgameMessage">The Grand Flacon remains unblemished. The Seventh Distillate is sealed in amber forever.</p>
+      <h2 id="endgameHeading">증류 완료!</h2>
+      <p id="endgameMessage">그랜드 플라콘은 티끌 하나 없이 남았습니다. 제7 증류액은 영원히 호박 속에 봉인되었습니다.</p>
       <button class="btn-commence" id="btnRestartGame" style="margin: 0 auto;">
-        <span>⚗ Re-Ignite Alembic</span>
+        <span>⚗ 증류기 재점화</span>
       </button>
     </div>
   </div>
@@ -916,7 +916,7 @@
               this.initialized = true;
             }
           } catch(e) {
-            console.warn('Web Audio not available:', e);
+            console.warn('웹 오디오를 사용할 수 없음:', e);
           }
         },
 
@@ -1035,31 +1035,31 @@
       const TOWER_TYPES = {
         pipette: {
           id: 'pipette',
-          name: 'Bergamot Pipette',
+          name: '베르가못 피펫',
           icon: '🍋',
-          desc: 'Rapid citrus acid darts that puncture miasma.',
+          desc: '미아즈마를 꿰뚫는 빠른 시트러스 산성 다트.',
           baseCost: 100,
           color: '#4ade80',
           bulletColor: '#86efac',
           tiers: [
             {
-              tierName: 'Bergamot Pipette',
+              tierName: '베르가못 피펫',
               cost: 0,
               range: 140,
               fireRate: 2.4, // attacks per second
               damage: 16,
-              perk: 'Fast citrus kinetic dart.'
+              perk: '빠른 시트러스 운동 다트.'
             },
             {
-              tierName: 'Cold-Press Needle',
+              tierName: '냉압착 바늘',
               cost: 75,
               range: 165,
               fireRate: 3.4,
               damage: 22,
-              perk: '+40% attack speed, extended range.'
+              perk: '+40% 공격 속도, 사거리 증가.'
             },
             {
-              tierName: 'Neroli Puncture',
+              tierName: '네롤리 관통',
               cost: 130,
               range: 180,
               fireRate: 3.8,
@@ -1068,17 +1068,17 @@
               perk: 'Punctures armor; reduces physical resistance by 35%.'
             },
             {
-              tierName: 'Solar Limonene',
+              tierName: '태양 리모넨',
               cost: 220,
               range: 200,
               fireRate: 4.4,
               damage: 46,
               pierce: 2,
               shred: 0.35,
-              perk: 'Darts pierce through up to 2 consecutive enemies.'
+              perk: '다트가 연속된 적 최대 2명을 관통합니다.'
             },
             {
-              tierName: 'Sun of Calabria',
+              tierName: '칼라브리아의 태양',
               cost: 380,
               range: 220,
               fireRate: 5.2,
@@ -1092,15 +1092,15 @@
         },
         cryo: {
           id: 'cryo',
-          name: 'Lavender Cryo-Condenser',
+          name: '라벤더 극저온 응축기',
           icon: '❄️',
-          desc: 'Aura of chilled mist that slows and freezes creeps.',
+          desc: '크리프를 둔화시키고 얼리는 냉각 안개 오라.',
           baseCost: 130,
           color: '#a78bfa',
           bulletColor: '#c4b5fd',
           tiers: [
             {
-              tierName: 'Lavender Cryo-Condenser',
+              tierName: '라벤더 극저온 응축기',
               cost: 0,
               range: 115,
               fireRate: 1.5,
@@ -1108,10 +1108,10 @@
               slow: 0.25,
               slowDuration: 2.2,
               isAura: true,
-              perk: 'Pulsing frosty mist slows enemies by 25%.'
+              perk: '맥동하는 서리 안개가 적을 25% 둔화시킵니다.'
             },
             {
-              tierName: 'Herbal Mist Coil',
+              tierName: '허브 안개 코일',
               cost: 90,
               range: 140,
               fireRate: 1.8,
@@ -1119,10 +1119,10 @@
               slow: 0.35,
               slowDuration: 2.8,
               isAura: true,
-              perk: 'Aura radius +25%, slow increased to 35%.'
+              perk: '오라 반경 +25%, 둔화 35%로 증가.'
             },
             {
-              tierName: 'Absolute Hydrosol',
+              tierName: '앱솔루트 하이드로졸',
               cost: 150,
               range: 160,
               fireRate: 2.0,
@@ -1130,10 +1130,10 @@
               slow: 0.45,
               vuln: 0.25,
               isAura: true,
-              perk: 'Vulnerable: Chilled targets suffer +25% damage from all stills.'
+              perk: '취약: 냉각된 대상은 모든 증류기로부터 +25% 피해를 입습니다.'
             },
             {
-              tierName: 'Cryo-Coumarin Glaze',
+              tierName: '극저온 쿠마린 글레이즈',
               cost: 240,
               range: 175,
               fireRate: 2.2,
@@ -1142,10 +1142,10 @@
               vuln: 0.25,
               flashFreeze: true,
               isAura: true,
-              perk: 'Every 4th pulse flash-freezes enemies in place for 1.2s.'
+              perk: '4번째 펄스마다 적을 1.2초간 제자리에서 순간 동결시킵니다.'
             },
             {
-              tierName: 'Permafrost Still',
+              tierName: '영구동토 증류기',
               cost: 420,
               range: 195,
               fireRate: 2.5,
@@ -1154,41 +1154,41 @@
               vuln: 0.35,
               shatterDeath: true,
               isAura: true,
-              perk: 'Enemies slain while frozen shatter into icy shrapnel.'
+              perk: '동결 상태에서 죽은 적은 얼음 파편으로 부서집니다.'
             }
           ]
         },
         mortar: {
           id: 'mortar',
-          name: 'Ambergris Mortar',
+          name: '앰버그리스 박격포',
           icon: '🪨',
-          desc: 'Catapults viscous resin blobs that explode in sticky pools.',
+          desc: '끈적한 수지 덩어리를 투척해 끈적한 웅덩이로 폭발시킵니다.',
           baseCost: 150,
           color: '#f59e0b',
           bulletColor: '#fbbf24',
           tiers: [
             {
-              tierName: 'Ambergris Mortar',
+              tierName: '앰버그리스 박격포',
               cost: 0,
               range: 220,
               fireRate: 0.65,
               damage: 55,
               splashRadius: 50,
               isLobber: true,
-              perk: 'High-arc lobbed resin orb with heavy splash.'
+              perk: '높은 포물선으로 던지는 수지 구슬, 강력한 범위 피해.'
             },
             {
-              tierName: 'Balsamic Munition',
+              tierName: '발삼 탄약',
               cost: 110,
               range: 245,
               fireRate: 0.75,
               damage: 90,
               splashRadius: 65,
               isLobber: true,
-              perk: '+30% blast radius, +60% explosion damage.'
+              perk: '+30% 폭발 반경, +60% 폭발 피해.'
             },
             {
-              tierName: 'Smoldering Frankincense',
+              tierName: '그을린 유향',
               cost: 180,
               range: 260,
               fireRate: 0.85,
@@ -1196,10 +1196,10 @@
               splashRadius: 75,
               burningPuddle: 4.0, // seconds
               isLobber: true,
-              perk: 'Leaves a sticky burning puddle on the track for 4s.'
+              perk: '트랙에 끈적하게 타는 웅덩이를 4초간 남깁니다.'
             },
             {
-              tierName: 'Supercritical Resin',
+              tierName: '초임계 수지',
               cost: 280,
               range: 280,
               fireRate: 0.95,
@@ -1208,10 +1208,10 @@
               knockback: 35, // impulse capped
               burningPuddle: 5.0,
               isLobber: true,
-              perk: 'Direct blast impacts knock back non-boss targets.'
+              perk: '직격 폭발이 보스가 아닌 대상을 밀어냅니다.'
             },
             {
-              tierName: 'Imperial Oudh Cataclysm',
+              tierName: '제왕 우드 대재앙',
               cost: 480,
               range: 300,
               fireRate: 1.1,
@@ -1227,15 +1227,15 @@
         },
         coil: {
           id: 'coil',
-          name: 'Clove-Spark Coil',
+          name: '정향 스파크 코일',
           icon: '⚡',
-          desc: 'Chains crackling eugenol electricity between targets.',
+          desc: '대상 사이로 지직거리는 오이게놀 전기를 연쇄시킵니다.',
           baseCost: 175,
           color: '#38bdf8',
           bulletColor: '#7dd3fc',
           tiers: [
             {
-              tierName: 'Clove-Spark Coil',
+              tierName: '정향 스파크 코일',
               cost: 0,
               range: 135,
               fireRate: 1.1,
@@ -1243,10 +1243,10 @@
               chainCount: 3,
               chainDecay: 0.8,
               isBeamChain: true,
-              perk: 'Chains electrical eugenol arc up to 3 nearby targets.'
+              perk: '오이게놀 전기 아크가 근처 대상 최대 3명에게 연쇄됩니다.'
             },
             {
-              tierName: 'Zanzibar Electrode',
+              tierName: '잔지바르 전극',
               cost: 125,
               range: 155,
               fireRate: 1.3,
@@ -1257,7 +1257,7 @@
               perk: 'Chains up to 5 targets; +15% range.'
             },
             {
-              tierName: 'Hyper-Eugenol Surge',
+              tierName: '하이퍼 오이게놀 서지',
               cost: 190,
               range: 170,
               fireRate: 1.5,
@@ -1269,7 +1269,7 @@
               perk: '25% chance per chain hit to micro-stun for 0.5s.'
             },
             {
-              tierName: 'Conductive Vapor',
+              tierName: '전도성 증기',
               cost: 310,
               range: 185,
               fireRate: 1.8,
@@ -1281,7 +1281,7 @@
               perk: 'Zero damage falloff across chains; 35% stun chance.'
             },
             {
-              tierName: 'Storm of Madagascar',
+              tierName: '마다가스카르의 폭풍',
               cost: 520,
               range: 205,
               fireRate: 2.2,
@@ -1297,35 +1297,35 @@
         },
         prism: {
           id: 'prism',
-          name: 'Rose-Attar Prism',
+          name: '장미 아타르 프리즘',
           icon: '🌹',
-          desc: 'Continuous ruby laser beam with escalating thermal intensity.',
+          desc: '열 강도가 점점 오르는 연속 홍옥 레이저 빔.',
           baseCost: 220,
           color: '#e83a62',
           bulletColor: '#fb7185',
           tiers: [
             {
-              tierName: 'Rose-Attar Prism',
+              tierName: '장미 아타르 프리즘',
               cost: 0,
               range: 155,
               fireRate: 10.0, // ticks per second
               damage: 4, // base per tick (ramp up to 3x)
               maxRamp: 3.5,
               isLaser: true,
-              perk: 'Locks onto target, ramping damage up to 3.5x over time.'
+              perk: '대상을 고정해 시간이 지날수록 피해가 최대 3.5배까지 증가합니다.'
             },
             {
-              tierName: 'Crimson Decanter',
+              tierName: '진홍 디캔터',
               cost: 150,
               range: 180,
               fireRate: 10.0,
               damage: 6.5,
               maxRamp: 4.5,
               isLaser: true,
-              perk: 'Beam ramps faster and scales up to 4.5x damage.'
+              perk: '빔이 더 빨리 증폭되어 피해가 최대 4.5배까지 늘어납니다.'
             },
             {
-              tierName: 'Damascena Focal Point',
+              tierName: '다마스크 초점',
               cost: 240,
               range: 200,
               fireRate: 10.0,
@@ -1333,10 +1333,10 @@
               maxRamp: 5.5,
               laserSlow: 0.30,
               isLaser: true,
-              perk: 'Blinds target in radiant glare, slowing it by 30%.'
+              perk: '대상을 눈부신 빛으로 실명시켜 30% 둔화시킵니다.'
             },
             {
-              tierName: 'Thermal Splitter',
+              tierName: '열 분할기',
               cost: 360,
               range: 220,
               fireRate: 10.0,
@@ -1345,10 +1345,10 @@
               laserSlow: 0.35,
               splitTarget: true,
               isLaser: true,
-              perk: 'Refracts a secondary ruby beam at an adjacent target.'
+              perk: '인접한 대상에게 보조 홍옥 빔을 굴절시킵니다.'
             },
             {
-              tierName: 'The Eternal Soliflore',
+              tierName: '영원한 솔리플로르',
               cost: 600,
               range: 245,
               fireRate: 10.0,
@@ -1358,7 +1358,7 @@
               splitTarget: true,
               floralBurst: true,
               isLaser: true,
-              perk: 'Enemies vaporized by the beam burst into lethal petal clouds.'
+              perk: '빔에 증발한 적이 치명적인 꽃잎 구름으로 터집니다.'
             }
           ]
         }
@@ -1367,7 +1367,7 @@
       // 8 Enemy Archetypes
       const ENEMY_TYPES = {
         mite: {
-          name: 'Tallow Mite',
+          name: '수지 진드기',
           speed: 2.2,
           hp: 55,
           armor: 0,
@@ -1375,10 +1375,10 @@
           radius: 9,
           color: '#d1d5db',
           eyeColor: '#ef4444',
-          desc: 'Fragile skittering fat-droplet.'
+          desc: '연약하게 종종걸음 치는 지방 방울.'
         },
         shade: {
-          name: 'Vinegar Shade',
+          name: '식초 그림자',
           speed: 2.8,
           hp: 85,
           armor: 0,
@@ -1391,7 +1391,7 @@
           desc: 'Vaporous phantom; immune to cold slows.'
         },
         bruiser: {
-          name: 'Smog Bruiser',
+          name: '스모그 불량배',
           speed: 0.85,
           hp: 310,
           armor: 0.25,
@@ -1402,7 +1402,7 @@
           desc: 'Dense industrial smoke; high durability.'
         },
         spore: {
-          name: 'Mold Sporeling',
+          name: '곰팡이 포자체',
           speed: 1.35,
           hp: 150,
           armor: 0,
@@ -1411,7 +1411,7 @@
           radius: 13,
           color: '#84cc16',
           eyeColor: '#10b981',
-          desc: 'Splits into 2 Mini-Spores upon defeat.'
+          desc: '처치되면 미니 포자 2개로 갈라집니다.'
         },
         minispore: {
           name: 'Mini-Spore',
@@ -1422,10 +1422,10 @@
           radius: 7,
           color: '#bef264',
           eyeColor: '#059669',
-          desc: 'Fast budding fungal spore.'
+          desc: '빠르게 싹 트는 균류 포자.'
         },
         carapace: {
-          name: 'Ferrous Rust-Carapace',
+          name: '철 녹 갑각',
           speed: 0.7,
           hp: 520,
           armor: 0.55,
@@ -1436,7 +1436,7 @@
           desc: 'Heavy oxidized plate; 55% physical armor.'
         },
         skater: {
-          name: 'Camphor Skater',
+          name: '장뇌 스케이터',
           speed: 1.9,
           hp: 180,
           armor: 0,
@@ -1448,7 +1448,7 @@
           desc: 'Crystalline insect; performs sudden speed dashes.'
         },
         goliath: {
-          name: 'Putrefactive Goliath',
+          name: '부패 골리앗',
           speed: 0.6,
           hp: 1600,
           armor: 0.35,
@@ -1457,10 +1457,10 @@
           isBoss: true,
           color: '#15803d',
           eyeColor: '#facc15',
-          desc: 'Miniboss: Putrid rotting sludge titan.'
+          desc: '미니보스: 썩어가는 악취 진흙 거인.'
         },
         chimera: {
-          name: 'The Ammonia Chimera',
+          name: '암모니아 키메라',
           speed: 0.75,
           hp: 3400,
           armor: 0.2,
@@ -1470,10 +1470,10 @@
           silencesTowers: true,
           color: '#38bdf8',
           eyeColor: '#ffffff',
-          desc: 'Miniboss: Emits pungent clouds that silence stills.'
+          desc: '미니보스: 증류기를 침묵시키는 코를 찌르는 구름을 내뿜습니다.'
         },
         miasmaLord: {
-          name: 'The Grand Miasma Lord',
+          name: '그랜드 미아즈마 군주',
           speed: 0.5,
           hp: 9500,
           armor: 0.45,
@@ -1482,130 +1482,130 @@
           isBoss: true,
           color: '#581c87',
           eyeColor: '#f43f5e',
-          desc: 'Grand Boss: Three-phase living apocalypse of decay.'
+          desc: '대보스: 부패의 3단계 살아있는 종말.'
         }
       };
 
       // 20 Narrative Waves with Story & Balanced Spawns
       const WAVES = [
         {
-          title: 'Watch I: First Steam',
-          quote: '"The grease traps shudder. Fragile tallow creeps have caught scent of the Seventh Distillate..."',
-          advice: 'Bergamot Pipettes puncture fast tallow skitterers with ease.',
+          title: '당직 I: 첫 증기',
+          quote: '"기름 트랩이 덜덜 떨린다. 연약한 수지 크리프들이 제7 증류액의 냄새를 맡았다..."',
+          advice: '베르가못 피펫은 빠른 수지 스케이터를 쉽게 꿰뚫습니다.',
           spawns: [ { type: 'mite', count: 12, interval: 0.85 } ]
         },
         {
-          title: 'Watch II: Sour Whispers',
-          quote: '"Vinegar fumes seep through mortar joints. The vapor moves with uncanny haste."',
-          advice: 'Vinegar Shades ignore cold slows. Use rapid kinetic or electrical stills.',
+          title: '당직 II: 시큼한 속삭임',
+          quote: '"식초 증기가 모르타르 틈새로 스며든다. 증기가 기이하게 빠르게 움직인다."',
+          advice: '식초 그림자는 냉각 둔화를 무시합니다. 빠른 운동형이나 전기형 증류기를 쓰세요.',
           spawns: [ { type: 'mite', count: 8, interval: 0.7 }, { type: 'shade', count: 6, interval: 1.0 } ]
         },
         {
-          title: 'Watch III: Soot in the Flue',
-          quote: '"Dark industrial chimney soot condenses into thick hulking forms."',
+          title: '당직 III: 굴뚝 속 그을음',
+          quote: '"어두운 공업용 굴뚝 그을음이 응축되어 두툼한 거대 형체가 된다."',
           advice: 'Smog Bruisers absorb direct hits; Cryo-Condensers keep them in firing zones.',
           spawns: [ { type: 'mite', count: 10, interval: 0.6 }, { type: 'bruiser', count: 4, interval: 1.8 } ]
         },
         {
-          title: 'Watch IV: The Mold Bloom',
-          quote: '"Wet limestone produces green mycelium bulbs that burst into mini-spores."',
-          advice: 'Ambergris Mortars or Clove-Spark Coils clear clusters of split spores.',
+          title: '당직 IV: 곰팡이 개화',
+          quote: '"젖은 석회암에서 초록 균사 구근이 자라 미니 포자로 터진다."',
+          advice: '앰버그리스 박격포나 정향 스파크 코일로 갈라진 포자 무리를 쓸어내세요.',
           spawns: [ { type: 'spore', count: 8, interval: 1.2 }, { type: 'shade', count: 8, interval: 0.9 } ]
         },
         {
-          title: 'Watch V: The Goliath of the Sump',
-          quote: '"A monstrous mound of rancid tallow and rotting grease heaves up from the cellar drain."',
-          advice: 'Focus your stills! Upgrade to Neroli Puncture or Rose-Attar Prism to melt boss HP.',
+          title: '당직 V: 하수구의 골리앗',
+          quote: '"썩은 수지와 부패한 기름의 괴물 같은 더미가 지하 배수구에서 솟아오른다."',
+          advice: '증류기를 집중하세요! 네롤리 관통이나 장미 아타르 프리즘으로 업그레이드해 보스 체력을 녹이세요.',
           spawns: [ { type: 'goliath', count: 1, interval: 0, hpMult: 1.0 }, { type: 'mite', count: 14, interval: 0.7 } ]
         },
         {
-          title: 'Watch VI: Camphor Crystals',
-          quote: '"Sublimated camphor needles skate along the brass tubes in sudden velocity bursts."',
-          advice: 'Camphor Skaters sprint forward in surges. Cryo-Condensers help blunt their dashes.',
+          title: '당직 VI: 장뇌 결정',
+          quote: '"승화된 장뇌 바늘이 황동 관을 따라 갑작스러운 속도 폭발로 미끄러진다."',
+          advice: '장뇌 스케이터는 급가속하며 질주합니다. 극저온 응축기로 돌진을 둔화시키세요.',
           spawns: [ { type: 'skater', count: 10, interval: 1.0 }, { type: 'bruiser', count: 5, interval: 1.6 } ]
         },
         {
-          title: 'Watch VII: Oxidized Bile',
-          quote: '"Flakes of corrosive red oxide encase the creeping vapors in heavy iron plate."',
-          advice: 'Rust-Carapaces shrug off physical darts. Use Clove-Spark or Rose-Attar beams!',
+          title: '당직 VII: 산화된 담즙',
+          quote: '"부식성 붉은 산화물 조각이 기어다니는 증기를 무거운 철판으로 감싼다."',
+          advice: '철 녹 갑각은 물리 다트를 튕겨냅니다. 정향 스파크나 장미 아타르 빔을 쓰세요!',
           spawns: [ { type: 'carapace', count: 8, interval: 1.5 }, { type: 'shade', count: 10, interval: 0.8 } ]
         },
         {
-          title: 'Watch VIII: Hyphal Explosion',
-          quote: '"The cellar humidity spikes. Fungal nodules bud by the dozens."',
-          advice: 'Area-of-effect damage is vital against massive swarms of splitting spores.',
+          title: '당직 VIII: 균사 폭발',
+          quote: '"지하 습도가 치솟는다. 균류 결절이 수십 개씩 싹튼다."',
+          advice: '범위 피해는 갈라지는 포자의 대규모 무리에 필수적입니다.',
           spawns: [ { type: 'spore', count: 16, interval: 0.8 }, { type: 'skater', count: 6, interval: 1.2 } ]
         },
         {
-          title: 'Watch IX: The Smog Escort',
-          quote: '"Heavy coal soot pillows the approach of lightning-fast vinegar phantoms."',
-          advice: 'Set some stills to Strongest to prioritize armored escorts, others to First.',
+          title: '당직 IX: 스모그 호위',
+          quote: '"무거운 석탄 그을음이 번개처럼 빠른 식초 유령의 길목을 덮는다."',
+          advice: '일부 증류기는 \'가장 강한 적\', 나머지는 \'선두\'로 설정해 장갑 호위병부터 노리세요.',
           spawns: [ { type: 'bruiser', count: 10, interval: 1.4 }, { type: 'shade', count: 12, interval: 0.6 } ]
         },
         {
-          title: 'Watch X: The Ammonia Chimera',
-          quote: '"A suffocating cloud of caustic spirit descends, choking the breath from our alembic burners."',
-          advice: 'The Chimera intermittently silences nearby stills. Spread your defense in depth!',
+          title: '당직 X: 암모니아 키메라',
+          quote: '"숨 막히는 부식성 증기 구름이 내려와 증류 버너의 숨을 틀어막는다."',
+          advice: '키메라는 주변 증류기를 간헐적으로 침묵시킵니다. 방어를 깊이 분산하세요!',
           spawns: [ { type: 'chimera', count: 1, interval: 0, hpMult: 1.0 }, { type: 'skater', count: 10, interval: 0.9 }, { type: 'carapace', count: 5, interval: 1.6 } ]
         },
         {
-          title: 'Watch XI: The Rancid Torrent',
-          quote: '"The secondary exhaust flues fail! Millions of tallow droplets fuse into a living river."',
-          advice: 'Clove-Spark Coils with Hyper-Eugenol Surge can stun chain through swarms.',
+          title: '당직 XI: 부패한 급류',
+          quote: '"보조 배기 굴뚝이 무너졌다! 수백만 방울의 수지가 합쳐 살아있는 강이 된다."',
+          advice: '하이퍼 오이게놀 서지를 단 정향 스파크 코일은 무리 사이로 기절을 연쇄시킵니다.',
           spawns: [ { type: 'mite', count: 26, interval: 0.4 }, { type: 'bruiser', count: 7, interval: 1.2 } ]
         },
         {
-          title: 'Watch XII: Acetic Phantoms',
-          quote: '"Pure glacial acetic acid vaporizes, bypassing physical barriers like specters."',
-          advice: 'Rose-Attar prisms pierce spiritual resistance with pure focused light.',
+          title: '당직 XII: 아세트산 유령',
+          quote: '"순수한 빙초산이 기화해 유령처럼 물리 장벽을 통과한다."',
+          advice: '장미 아타르 프리즘은 집중된 순수한 빛으로 영적 저항을 꿰뚫습니다.',
           spawns: [ { type: 'shade', count: 18, interval: 0.6 }, { type: 'carapace', count: 7, interval: 1.5 } ]
         },
         {
-          title: 'Watch XIII: Sublimated Blitz',
-          quote: '"Camphor needles swarm across the workspace in synchronized dashing wedges."',
-          advice: 'Lavender permafrost stills shatter swift runners as they burst past.',
+          title: '당직 XIII: 승화 급습',
+          quote: '"장뇌 바늘이 작업 공간 전체를 동기화된 쐐기 대형으로 질주한다."',
+          advice: '라벤더 영구동토 증류기는 질주해 지나가는 적을 산산조각 냅니다.',
           spawns: [ { type: 'skater', count: 20, interval: 0.7 }, { type: 'spore', count: 10, interval: 1.0 } ]
         },
         {
-          title: 'Watch XIV: The Iron Vanguard',
-          quote: '"Ancient boiler rust plates march forward in dense phalanxes."',
-          advice: 'Deploy Ambergris Mortars with Imperial Oudh to crush heavy iron plate.',
+          title: '당직 XIV: 철의 선봉',
+          quote: '"고대 보일러 녹판이 빽빽한 방진을 이루어 전진한다."',
+          advice: '제왕 우드를 단 앰버그리스 박격포를 배치해 두꺼운 철판을 부수세요.',
           spawns: [ { type: 'carapace', count: 15, interval: 1.2 }, { type: 'bruiser', count: 8, interval: 1.4 } ]
         },
         {
-          title: 'Watch XV: The Caustic Colossus',
-          quote: '"The sump goliath returns, steeped in boiling caustic lye and necrotic mold."',
-          advice: 'A colossal threat! Maximize your Rose-Attar ramp damage to melt its vast health.',
+          title: '당직 XV: 부식성 거상',
+          quote: '"하수구 골리앗이 끓는 부식성 잿물과 괴사 곰팡이에 잠겨 돌아온다."',
+          advice: '거대한 위협! 장미 아타르의 증폭 피해를 극대화해 막대한 체력을 녹이세요.',
           spawns: [ { type: 'goliath', count: 1, interval: 0, hpMult: 2.8 }, { type: 'carapace', count: 8, interval: 1.1 }, { type: 'shade', count: 14, interval: 0.5 } ]
         },
         {
-          title: 'Watch XVI: Fungal Deluge',
-          quote: '"The walls dissolve into carpet-thick spore bulbs. They split upon every breath."',
-          advice: 'Smoldering Frankincense puddles incinerate budding mini-spores instantly.',
+          title: '당직 XVI: 균류 홍수',
+          quote: '"벽이 카펫처럼 두꺼운 포자 구근으로 녹아내린다. 숨 쉴 때마다 갈라진다."',
+          advice: '그을린 유향 웅덩이는 싹트는 미니 포자를 즉시 태웁니다.',
           spawns: [ { type: 'spore', count: 24, interval: 0.6 }, { type: 'skater', count: 12, interval: 0.8 } ]
         },
         {
-          title: 'Watch XVII: The Stygian Inversion',
-          quote: '"Pitch-black smog rolls over the bench, choking the copper condensers."',
-          advice: 'Combine Cryo vulnerability with high-tier Clove-Spark Storms.',
+          title: '당직 XVII: 스틱스의 역전',
+          quote: '"칠흑 같은 스모그가 작업대 위로 밀려와 구리 응축기를 질식시킨다."',
+          advice: '극저온 취약과 고단계 정향 스파크 폭풍을 조합하세요.',
           spawns: [ { type: 'bruiser', count: 16, interval: 1.0 }, { type: 'carapace', count: 10, interval: 1.2 }, { type: 'shade', count: 14, interval: 0.6 } ]
         },
         {
-          title: 'Watch XVIII: The Grand Malodor Cadence',
-          quote: '"Every forgotten failure in alchemy unites: tallow, soot, acid, and iron."',
-          advice: 'All five still types must sing in harmony. Check your targeting priorities.',
+          title: '당직 XVIII: 대악취의 칸타타',
+          quote: '"연금술의 잊힌 모든 실패가 하나로 뭉친다: 수지, 그을음, 산, 그리고 철."',
+          advice: '다섯 증류기 종류가 모두 조화롭게 노래해야 합니다. 타겟 우선순위를 확인하세요.',
           spawns: [ { type: 'carapace', count: 12, interval: 1.1 }, { type: 'skater', count: 14, interval: 0.7 }, { type: 'spore', count: 14, interval: 0.7 }, { type: 'shade', count: 14, interval: 0.7 } ]
         },
         {
-          title: 'Watch XIX: The Darkness Before Dawn',
-          quote: '"The room grows freezing cold. The scent of sweet orange blossom shines like a lone torch."',
-          advice: 'Sell outdated stills to fund Tier 4 masterworks before the final watch.',
+          title: '당직 XIX: 새벽 전의 어둠',
+          quote: '"방이 얼어붙듯 차가워진다. 달콤한 오렌지 꽃 향이 홀로 선 횃불처럼 빛난다."',
+          advice: '마지막 당직 전에 낡은 증류기를 팔아 4단계 걸작을 마련하세요.',
           spawns: [ { type: 'bruiser', count: 18, interval: 0.8 }, { type: 'carapace', count: 14, interval: 1.0 }, { type: 'mite', count: 30, interval: 0.3 } ]
         },
         {
-          title: 'Watch XX: THE GRAND MIASMA LORD',
-          quote: '"The primordial avatar of decay descends from the abyss to claim the Seventh Essence."',
-          advice: 'THE FINAL TEST! The Lord shifts forms and summons waves of minions. Do not let the Flacon shatter!',
+          title: '당직 XX: 그랜드 미아즈마 군주',
+          quote: '"부패의 태초 화신이 제7 에센스를 차지하려 심연에서 내려온다."',
+          advice: '최후의 시험! 군주는 형태를 바꾸고 부하 무리를 소환합니다. 플라콘이 깨지게 두지 마세요!',
           spawns: [ { type: 'miasmaLord', count: 1, interval: 0, hpMult: 1.0 }, { type: 'skater', count: 12, interval: 1.5 }, { type: 'carapace', count: 8, interval: 2.0 }, { type: 'spore', count: 10, interval: 1.8 } ]
         }
       ];
@@ -1999,7 +1999,7 @@
 
           document.getElementById('btnNewTrack').addEventListener('click', () => {
             if (this.state === 'WAVE_ACTIVE') {
-              if (!confirm('Generating a new track will reset active defense progress. Proceed?')) return;
+              if (!confirm('새 트랙을 생성하면 진행 중인 방어 상황이 초기화됩니다. 계속할까요?')) return;
             }
             this.resetWithNewTrack();
           });
@@ -2654,7 +2654,7 @@
 
                 if (tier.flashFreeze && Math.random() < 0.25) {
                   e.freezeTimer = 1.2;
-                  this.addFloatingText(e.x, e.y - 10, 'FROZEN!', '#a78bfa');
+                  this.addFloatingText(e.x, e.y - 10, '동결!', '#a78bfa');
                 }
               }
             }
@@ -2977,11 +2977,11 @@
           box.className = 'endgame-modal ' + (victory ? 'victory' : 'defeat');
 
           if (victory) {
-            heading.textContent = 'Distillation Sealed in Eternity!';
+            heading.textContent = '증류가 영원히 봉인되었습니다!';
             message.textContent = `Magnificent, Master! The Seventh Distillate has survived all 20 watches with ${this.purity}% purity! Final Score: ${this.score}. The Memory of Dawn is immortalized.`;
             AudioSys.playGong();
           } else {
-            heading.textContent = 'The Flacon Has Shattered';
+            heading.textContent = '플라콘이 깨졌습니다';
             message.textContent = `The Abyssal Malodors have contaminated the Seventh Essence at Watch ${this.currentWave + 1}. The cellar plunges into rancid darkness. Final Score: ${this.score}.`;
             AudioSys.playThud();
           }
