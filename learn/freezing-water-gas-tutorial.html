@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Freezing Water with Gas — An Interactive Tutorial</title>
+<title>기체로 물 얼리기 — 대화형 튜토리얼</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -368,14 +368,14 @@ footer p { color: #5a708a; }
 <!-- =========================== NAV =========================== -->
 <nav class="topnav" id="topnav">
   <div class="nav-inner">
-    <div class="nav-logo">CRYO<span>·</span>TUTORIAL</div>
+    <div class="nav-logo">극저온<span>·</span>튜토리얼</div>
     <div class="nav-links">
-      <a href="#intro">Intro</a>
-      <a href="#temperature">Temperature</a>
-      <a href="#idealgas">Gas Law</a>
-      <a href="#adiabatic">Adiabatic</a>
-      <a href="#cycle">Cycle</a>
-      <a href="#freezing">Freezing</a>
+      <a href="#intro">소개</a>
+      <a href="#temperature">온도</a>
+      <a href="#idealgas">기체 법칙</a>
+      <a href="#adiabatic">단열</a>
+      <a href="#cycle">사이클</a>
+      <a href="#freezing">결빙</a>
       <a href="#sim">시뮬레이터</a>
     </div>
   </div>
@@ -385,49 +385,49 @@ footer p { color: #5a708a; }
 <header class="hero">
   <canvas id="hero-canvas"></canvas>
   <div class="container hero-content">
-    <div class="section-num">An interactive thermodynamics tutorial</div>
-    <h1>Freezing Water<br>with Compressed Gas</h1>
-    <p class="subtitle">How squeezing and releasing a gas can pull enough heat out of water to turn it solid — and the physics behind every refrigerator, air conditioner, and heat pump on Earth.</p>
-    <a href="#intro" class="hero-cta">Begin the tutorial →</a>
-    <div class="scroll-hint"><div class="arrow"></div>SCROLL</div>
+    <div class="section-num">대화형 열역학 튜토리얼</div>
+    <h1>물 얼리기<br>압축 기체로</h1>
+    <p class="subtitle">기체를 누르고 놓는 것만으로 어떻게 물에서 열을 빼내 단단히 얼릴 수 있는지, 그리고 지구의 모든 냉장고, 에어컨, 히트 펌프 뒤에 있는 물리를 설명합니다.</p>
+    <a href="#intro" class="hero-cta">튜토리얼 시작 →</a>
+    <div class="scroll-hint"><div class="arrow"></div>스크롤</div>
   </div>
   <div class="hero-meta">
-    <span>SELF-CONTAINED HTML</span>
-    <span>· NO INSTALL ·</span>
-    <span>INTERACTIVE PHYSICS</span>
+    <span>독립형 HTML</span>
+    <span>· 설치 없음 ·</span>
+    <span>대화형 물리</span>
   </div>
 </header>
 
 <!-- =========================== 1. INTRO =========================== -->
 <section id="intro">
   <div class="container">
-    <div class="section-num">01 — The puzzle</div>
-    <h2>Can squeezing a gas really freeze water?</h2>
-    <p class="lead">It sounds like a magic trick. You take a gas, push it together into a smaller space, let it cool down, then release it — and the gas comes out cold enough to freeze water solid. Yet this is exactly how the refrigerator in your kitchen works, and how the first commercial ice was manufactured in the 1830s.</p>
+    <div class="section-num">01 — 수수께끼</div>
+    <h2>기체를 누르는 것만으로 정말 물이 얼까요?</h2>
+    <p class="lead">마술처럼 들립니다. 기체를 모아 더 작은 공간으로 밀어 넣고, 식힌 다음 풀어 주면, 기체가 물을 단단히 얼릴 만큼 차갑게 나옵니다. 그런데 이것이 바로 부엌 냉장고가 작동하는 방식이며, 1830년대에 최초의 상업용 얼음이 만들어진 방식입니다.</p>
 
     <div class="grid-2">
       <div>
-        <p>The puzzle deepens when you remember that gases are <em>invisible, weightless-feeling stuff</em>. They have no obvious connection to temperature. But they do — and the connection is one of the deepest ideas in physics. <strong>Temperature <em>is</em> motion of molecules</strong>. Anything that systematically slows molecules down — including letting them push outward against a piston — will cool them.</p>
-        <p>This tutorial builds the explanation piece by piece. We will start from what temperature actually means at the molecular level, work our way through the ideal gas law and adiabatic processes, see exactly why expansion cools a gas, walk through the four-step refrigeration cycle that uses this fact, calculate the energy needed to freeze water, and finally put everything together in a working simulator.</p>
-        <p>By the end, you should be able to look at your fridge and understand every component on the back of it.</p>
+        <p>The puzzle deepens when you remember that gases are <em>invisible, weightless-feeling stuff</em>. They have no obvious connection to temperature. But they do — and the connection is one of the deepest ideas in physics. <strong>온도 <em>is</em> motion of molecules</strong>. Anything that systematically slows molecules down — including letting them push outward against a piston — will cool them.</p>
+        <p>이 튜토리얼은 설명을 한 조각씩 쌓아 갑니다. 분자 수준에서 온도가 실제로 무엇을 뜻하는지에서 시작해, 이상 기체 법칙과 단열 과정을 거쳐, 팽창이 왜 기체를 식히는지 정확히 보고, 이 사실을 쓰는 4단계 냉동 사이클을 따라가고, 물을 얼리는 데 필요한 에너지를 계산한 뒤, 마지막으로 모든 것을 작동하는 시뮬레이터로 합칩니다.</p>
+        <p>끝날 즈음에는 냉장고를 보고 뒷면의 모든 부품을 이해할 수 있게 됩니다.</p>
       </div>
       <div class="card card-accent">
-        <h3>What you will learn</h3>
+        <h3>배울 내용</h3>
         <ul>
-          <li>Why temperature is just molecular motion — and how we measure it</li>
-          <li>The ideal gas law <code>PV = nRT</code> and what each letter means</li>
+          <li>온도가 왜 단지 분자 운동인지, 그리고 어떻게 측정하는지</li>
+          <li>이상 기체 법칙 <code>PV = nRT</code> 그리고 각 문자의 뜻</li>
           <li>Why <strong>compressing</strong> a gas heats it and <strong>expanding</strong> it cools it (adiabatic processes)</li>
-          <li>The Joule–Thomson effect: why real gases cool when throttled</li>
-          <li>The four stages of the vapor-compression refrigeration cycle</li>
-          <li>How much energy must be removed to freeze a kilogram of water</li>
-          <li>Why we use special refrigerants instead of plain air</li>
+          <li>줄–톰슨 효과: 실제 기체가 교축될 때 식는 이유</li>
+          <li>증기 압축 냉동 사이클의 4단계</li>
+          <li>물 1킬로그램을 얼리려면 얼마의 에너지를 빼내야 하는지</li>
+          <li>왜 그냥 공기가 아닌 특수 냉매를 쓰는지</li>
         </ul>
       </div>
     </div>
 
     <div class="callout">
-      <div class="callout-title">A quick roadmap</div>
-      <p>The core idea is simple: <strong>compression heats, expansion cools</strong>. The genius of refrigeration is doing both at the right places — heating the gas <em>outside</em> the fridge so it can dump heat to the room, then cooling it <em>inside</em> the fridge so it can absorb heat from your food. The next sections explain each link in that chain.</p>
+      <div class="callout-title">간단한 로드맵</div>
+      <p>핵심 아이디어는 간단합니다: <strong>압축하면 데워지고, 팽창하면 식는다</strong>. The genius of refrigeration is doing both at the right places — heating the gas <em>outside</em> the fridge so it can dump heat to the room, then cooling it <em>inside</em> the fridge so it can absorb heat from your food. The next sections explain each link in that chain.</p>
     </div>
   </div>
 </section>
@@ -437,32 +437,32 @@ footer p { color: #5a708a; }
 <!-- =========================== 2. TEMPERATURE =========================== -->
 <section id="temperature">
   <div class="container">
-    <div class="section-num">02 — Foundation</div>
-    <h2>Temperature is molecular motion</h2>
-    <p class="lead">Before we can understand why expanding a gas cools it, we need to be honest about what temperature actually is. It is not a substance. It is not a fluid. It is a measure of how fast molecules are jiggling.</p>
+    <div class="section-num">02 — 기초</div>
+    <h2>온도는 분자 운동입니다</h2>
+    <p class="lead">기체를 팽창시키면 왜 식는지 이해하기 전에, 온도가 실제로 무엇인지 솔직해져야 합니다. 온도는 물질도, 유체도 아닙니다. 분자가 얼마나 빨리 떨고 있는지의 척도입니다.</p>
 
     <div class="grid-2">
       <div>
-        <h3>The kinetic picture</h3>
+        <h3>운동론적 그림</h3>
         <p>Every gas — air, helium, refrigerant vapor — is made of an enormous number of tiny molecules flying in straight lines until they collide with each other or with the walls of their container. The molecules carry kinetic energy: <code class="mono">KE = ½ m v²</code>.</p>
-        <p>The <strong>temperature</strong> of the gas is just the average kinetic energy of those molecules. Double the temperature (on the Kelvin scale) and you have doubled the average kinetic energy. Cool the gas and you have slowed the molecules down. Cool it enough and they slow to a complete stop — that happens at <code>0 K</code>, absolute zero, <code>−273.15 °C</code>.</p>
-        <p>When you touch something hot, what you feel as "hot" is billions of fast molecules slamming into your skin, transferring kinetic energy to your nerve cells. When something feels cold, your skin's faster molecules are losing energy to the slower molecules of the cold object. <strong>Heat always flows from faster molecules to slower ones, until the averages equalize.</strong></p>
+        <p>구리 <strong>temperature</strong> of the gas is just the average kinetic energy of those molecules. Double the temperature (on the Kelvin scale) and you have doubled the average kinetic energy. Cool the gas and you have slowed the molecules down. Cool it enough and they slow to a complete stop — that happens at <code>0 K</code>, absolute zero, <code>−273.15 °C</code>.</p>
+        <p>뜨거운 것을 만지면 “뜨겁다”고 느끼는 것은 수십억 개의 빠른 분자가 피부에 부딪혀 신경 세포에 운동 에너지를 전달하는 것입니다. 차갑다고 느낄 때는 피부의 더 빠른 분자가 차가운 물체의 더 느린 분자에게 에너지를 잃고 있는 것입니다. <strong>열은 평균이 같아질 때까지 항상 빠른 분자에서 느린 분자로 흐릅니다.</strong></p>
       </div>
       <div>
-        <h3>Pressure is collisions</h3>
-        <p>Pressure on the walls of a container is the cumulative effect of trillions of molecule–wall collisions per second. Each molecule bounces off a wall, reversing momentum, and the wall feels a tiny push. Summed over the whole surface, that push is pressure.</p>
-        <p>This immediately tells us two things:</p>
+        <h3>압력은 충돌입니다</h3>
+        <p>용기 벽에 가해지는 압력은 초당 수조 번의 분자–벽 충돌이 쌓인 결과입니다. 각 분자는 벽에 부딪혀 운동량이 반대로 바뀌고, 벽은 아주 작은 힘을 느낍니다. 표면 전체에 걸쳐 합치면 그 힘이 압력입니다.</p>
+        <p>이로부터 곧바로 두 가지를 알 수 있습니다:</p>
         <ul>
-          <li><strong>More molecules</strong> (more collisions per second) → higher pressure</li>
-          <li><strong>Faster molecules</strong> (harder collisions, more frequent) → higher pressure</li>
+          <li><strong>분자가 더 많을수록</strong> (초당 충돌이 더 많음) → 압력이 높음</li>
+          <li><strong>분자가 더 빠를수록</strong> (더 세게, 더 자주 충돌) → 압력이 높음</li>
         </ul>
         <p>So pressure rises both when you crowd more molecules into the same space, and when you make them move faster (heat them up). This single observation is the seed of the entire ideal gas law.</p>
       </div>
     </div>
 
     <div class="callout">
-      <div class="callout-title">Key takeaway</div>
-      <p>Cooling a gas = slowing its molecules down. <em>Any</em> process that systematically removes kinetic energy from the molecules will lower the temperature. The trick of refrigeration is finding a process that does this — and <strong>expansion</strong> turns out to be exactly such a process.</p>
+      <div class="callout-title">핵심 정리</div>
+      <p>기체를 식힌다 = 분자를 느리게 한다. <em>Any</em> process that systematically removes kinetic energy from the molecules will lower the temperature. The trick of refrigeration is finding a process that does this — and <strong>expansion</strong> turns out to be exactly such a process.</p>
     </div>
   </div>
 </section>
@@ -472,9 +472,9 @@ footer p { color: #5a708a; }
 <!-- =========================== 3. IDEAL GAS LAW =========================== -->
 <section id="idealgas">
   <div class="container">
-    <div class="section-num">03 — The relationship</div>
-    <h2>The ideal gas law: PV = nRT</h2>
-    <p class="lead">Three centuries of experiments on gases boil down to one equation. For any gas at moderate pressures, four quantities — pressure, volume, amount, and temperature — are locked together by a constant.</p>
+    <div class="section-num">03 — 관계</div>
+    <h2>이상 기체 법칙: PV = nRT</h2>
+    <p class="lead">기체에 대한 3세기의 실험이 하나의 방정식으로 요약됩니다. 적당한 압력의 모든 기체에서 압력, 부피, 양, 온도의 네 양은 하나의 상수로 묶여 있습니다.</p>
 
     <div class="eq">
       <span class="var">P</span><span class="op">·</span><span class="var">V</span> <span class="op">=</span> <span class="var">n</span><span class="op">·</span><span class="var">R</span><span class="op">·</span><span class="var">T</span>
@@ -482,10 +482,10 @@ footer p { color: #5a708a; }
 
     <div class="grid-2">
       <div>
-        <h3>What each letter means</h3>
+        <h3>각 문자의 뜻</h3>
         <table class="tbl">
-          <tr><th>Symbol</th><th>Meaning</th><th>Units</th></tr>
-          <tr><td class="mono">P</td><td>Pressure — force per unit area on the walls</td><td class="mono">pascals (Pa)</td></tr>
+          <tr><th>기호</th><th>뜻</th><th>단위</th></tr>
+          <tr><td class="mono">P</td><td>압력 — 벽에 가해지는 단위 면적당 힘</td><td class="mono">pascals (Pa)</td></tr>
           <tr><td class="mono">V</td><td>Volume — space the gas fills</td><td class="mono">m³</td></tr>
           <tr><td class="mono">n</td><td>Amount — number of moles of gas</td><td class="mono">mol</td></tr>
           <tr><td class="mono">R</td><td>Universal gas constant</td><td class="mono">8.314 J/(mol·K)</td></tr>
@@ -497,7 +497,7 @@ footer p { color: #5a708a; }
         <h3>The two special cases</h3>
         <p>Real refrigerators manipulate <code>P</code>, <code>V</code>, and <code>T</code> along two idealized paths:</p>
         <p><strong class="text-hot">Isothermal</strong> — temperature held constant. Heat is allowed to flow in or out freely, so changes in <code>V</code> are balanced by changes in <code>P</code> with no temperature change. <span class="small">This is what the condenser coil approximates: hot gas dumps heat to the room while slowly condensing at roughly constant temperature.</span></p>
-        <p><strong class="text-cold">Adiabatic</strong> — no heat flows in or out. Changes happen too fast, or the container is too well insulated, for heat exchange. Here <code>P</code>, <code>V</code>, <em>에서</em> <code>T</code> all change together. <span class="small">This is what happens inside the compressor and the expansion valve.</span></p>
+        <p><strong class="text-cold">단열</strong> — no heat flows in or out. Changes happen too fast, or the container is too well insulated, for heat exchange. Here <code>P</code>, <code>V</code>, <em>에서</em> <code>T</code> all change together. <span class="small">This is what happens inside the compressor and the expansion valve.</span></p>
         <p>The next section is about why adiabatic processes are the magic behind cooling.</p>
       </div>
     </div>
@@ -522,7 +522,7 @@ footer p { color: #5a708a; }
           </div>
         </div>
         <div class="ig-result">
-          <div class="label">Temperature</div>
+          <div class="label">온도</div>
           <div class="value" id="igT">298</div>
           <div class="unit">K · <span id="igTc">25</span> °C</div>
         </div>
@@ -578,7 +578,7 @@ footer p { color: #5a708a; }
         </div>
         <div class="gauges">
           <div class="gauge">
-            <div class="gauge-label">Temperature</div>
+            <div class="gauge-label">온도</div>
             <div class="gauge-value temp"><span id="gTemp">298</span> K <span style="font-size:0.85rem;color:#8aa0b8;">(<span id="gTempC">25</span> °C)</span></div>
             <div class="gauge-bar"><div class="gauge-bar-fill temp" id="gTempBar" style="width:50%"></div></div>
           </div>
@@ -1582,7 +1582,7 @@ footer p { color: #5a708a; }
     document.getElementById('wHeat').textContent = Math.round(heatRemoved) + ' kJ';
     let phase = 'Liquid';
     if(frozenFrac >= 1) phase = 'Solid ice';
-    else if(frozenFrac > 0) phase = 'Freezing';
+    else if(frozenFrac > 0) phase = '결빙';
     else if(waterTemp <= 0) phase = 'Supercooled';
     document.getElementById('wPhase').textContent = phase;
   }, 100);
@@ -1826,7 +1826,7 @@ footer p { color: #5a708a; }
     document.getElementById('simFridge').textContent = Math.round(fridgeT) + ' °C';
     let phase = 'Liquid';
     if(waterFrozen >= 1) phase = 'Frozen';
-    else if(waterFrozen > 0) phase = 'Freezing';
+    else if(waterFrozen > 0) phase = '결빙';
     document.getElementById('simWater').textContent = phase + ' · ' + Math.round(waterT) + ' °C';
     requestAnimationFrame(loop);
   }
