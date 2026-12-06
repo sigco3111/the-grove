@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>StegScan — Deep Text Steganography Forensic Station</title>
+  <title>StegScan — 심층 텍스트 스테가노그래피 포렌식 스테이션</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,600;0,800;1,400&family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
@@ -1103,22 +1103,22 @@
     <!-- Header -->
     <header>
       <div class="brand">
-        <div class="brand-radar" title="System Status: Operational"></div>
+        <div class="brand-radar" title="시스템 상태: 정상 작동"></div>
         <div class="brand-text">
           <h1>STEG<span class="accent">·SCAN</span> <span class="ver">v3.5-PRO</span></h1>
-          <p>Deep Text Steganography Forensic Station &amp; Cryptanalytic Decoder</p>
+          <p>심층 텍스트 스테가노그래피 포렌식 스테이션 및 암호 해독기</p>
         </div>
       </div>
 
       <div class="header-actions">
-        <button id="sfx-toggle-btn" class="nav-btn" title="Toggle Sound FX">
-          <span id="sfx-icon">🔊</span> AUDIO: <span id="sfx-status">ON</span>
+        <button id="sfx-toggle-btn" class="nav-btn" title="효과음 켜기/끄기">
+          <span id="sfx-icon">🔊</span> AUDIO: <span id="sfx-status">켜짐</span>
         </button>
-        <button id="shader-mode-btn" class="nav-btn" title="Toggle Shader Intensity">
-          <span>✨</span> GL SHADER: <span id="shader-status">HYPER</span>
+        <button id="shader-mode-btn" class="nav-btn" title="셰이더 강도 켜기/끄기">
+          <span>✨</span> GL 셰이더: <span id="shader-status">HYPER</span>
         </button>
-        <a href="index.html" class="nav-btn" title="Return to Utils Hub">
-          &larr; UTILS HUB
+        <a href="index.html" class="nav-btn" title="유틸 허브로 돌아가기">
+          ← 유틸 허브
         </a>
       </div>
     </header>
@@ -1140,12 +1140,12 @@
       <div class="panel" id="input-panel">
         <div class="panel-header">
           <div class="panel-title">
-            <span class="icon">📡</span> Carrier Stream Analysis
+            <span class="icon">📡</span> 캐리어 스트림 분석
           </div>
           <div class="tool-group">
-            <button id="clear-btn" class="action-btn" title="Clear input text">Clear</button>
-            <button id="paste-btn" class="action-btn" title="Paste from clipboard">Paste</button>
-            <label class="action-btn" title="Load text file" style="cursor: pointer;">
+            <button id="clear-btn" class="action-btn" title="입력 텍스트 지우기">Clear</button>
+            <button id="paste-btn" class="action-btn" title="클립보드에서 붙여넣기">Paste</button>
+            <label class="action-btn" title="텍스트 파일 불러오기" style="cursor: pointer;">
               Upload <input type="file" id="file-input" accept=".txt,.md,.json,.html" style="display:none;">
             </label>
           </div>
@@ -1166,18 +1166,18 @@
 
         <div class="scan-btn-container">
           <button id="scan-trigger-btn" class="primary-scan-btn">
-            <span>⚡</span> RUN DEEP MULTI-SCAN
+            <span>⚡</span> 심층 다중 스캔 실행
           </button>
         </div>
 
         <!-- Telemetry Meters -->
         <div class="telemetry-grid">
           <div class="stat-card" id="card-entropy">
-            <div class="stat-lbl">Shannon Entropy</div>
+            <div class="stat-lbl">섀넌 엔트로피</div>
             <div class="stat-val" id="val-entropy">0.00</div>
           </div>
           <div class="stat-card" id="card-invis">
-            <div class="stat-lbl">Invisible Chars</div>
+            <div class="stat-lbl">보이지 않는 문자</div>
             <div class="stat-val" id="val-invis">0</div>
           </div>
           <div class="stat-card" id="card-homo">
@@ -1195,19 +1195,19 @@
       <div class="panel" id="results-panel">
         <div class="tab-bar">
           <button class="tab-btn active" data-tab="tab-payloads">
-            <span>🎯</span> Forensic Findings <span class="badge-count zero" id="badge-payloads">0</span>
+            <span>🎯</span> 포렌식 발견 사항 <span class="badge-count zero" id="badge-payloads">0</span>
           </button>
           <button class="tab-btn" data-tab="tab-xray">
-            <span>🔬</span> Unicode X-Ray Lens
+            <span>🔬</span> 유니코드 X선 렌즈
           </button>
           <button class="tab-btn" data-tab="tab-matrix">
-            <span>📊</span> Forensic Matrix
+            <span>📊</span> 포렌식 매트릭스
           </button>
           <button class="tab-btn" data-tab="tab-stats">
             <span>📈</span> Statistics
           </button>
           <button class="tab-btn" data-tab="tab-studio">
-            <span>🧪</span> Stego Studio
+            <span>🧪</span> 스테가노 스튜디오
           </button>
         </div>
 
@@ -1216,8 +1216,8 @@
           <div id="payloads-container">
             <div class="empty-state">
               <div class="empty-icon">🔍</div>
-              <div style="font-family:var(--display); font-weight:700; color:#fff;">NO FINDINGS YET</div>
-              <div>Select a specimen puzzle above or paste suspicious text and trigger a Deep Multi-Scan.</div>
+              <div style="font-family:var(--display); font-weight:700; color:#fff;">아직 발견 없음</div>
+              <div>위의 견본 퍼즐을 선택하거나 의심스러운 텍스트를 붙여넣고 심층 다중 스캔을 실행하세요.</div>
             </div>
           </div>
         </div>
@@ -1237,7 +1237,7 @@
               <div class="legend-item"><span class="legend-badge xray-acrostic">ACRO</span> Null/Acrostic</div>
             </div>
             <div class="xray-display" id="xray-content">
-              <span style="color:var(--text-dim)">[ X-Ray view will highlight all invisible code points, disguised homoglyphs, and spacing channels here... ]</span>
+              <span style="color:var(--text-dim)">[ X선 보기는 보이지 않는 코드 포인트, 위장된 동형 문자, 간격 채널을 여기에 강조합니다... ]</span>
             </div>
           </div>
         </div>
@@ -1249,10 +1249,10 @@
               <thead>
                 <tr>
                   <th>Method</th>
-                  <th>Channel Type</th>
-                  <th>Extracted Size</th>
-                  <th>Evidence</th>
-                  <th>Status</th>
+                  <th>채널 유형</th>
+                  <th>추출 크기</th>
+                  <th>증거</th>
+                  <th>상태</th>
                 </tr>
               </thead>
               <tbody id="matrix-tbody">
@@ -1267,8 +1267,8 @@
           <div id="stats-content" style="display:flex; flex-direction:column; gap:1rem;">
             <div class="empty-state">
               <div class="empty-icon">📈</div>
-              <div style="font-family:var(--display); font-weight:700; color:#fff;">NO STATISTICAL DATA YET</div>
-              <div>Run a Deep Multi-Scan to build a letter &amp; word frequency profile.</div>
+              <div style="font-family:var(--display); font-weight:700; color:#fff;">아직 통계 데이터 없음</div>
+              <div>심층 다중 스캔을 실행해 글자·단어 빈도 프로파일을 만드세요.</div>
             </div>
           </div>
         </div>
@@ -1277,7 +1277,7 @@
         <div class="tab-pane" id="tab-studio">
           <div class="studio-form">
             <div class="form-group">
-              <label class="form-label">Steganography Technique</label>
+              <label class="form-label">스테가노그래피 기법</label>
               <select class="form-select" id="studio-method">
                 <option value="zw-binary">Zero-Width Binary (ZWSP + ZWNJ) [Stealthy]</option>
                 <option value="zw-tag">Unicode Language Tag Watermark (U+E0000) [AI Tagging]</option>
@@ -1289,31 +1289,31 @@
             </div>
 
             <div class="form-group">
-              <label class="form-label">Secret Payload to Hide</label>
-              <input type="text" class="form-input" id="studio-secret" placeholder="e.g. rendezvous at 0400" value="rendezvous at 0400">
+              <label class="form-label">숨길 비밀 페이로드</label>
+              <input type="text" class="form-input" id="studio-secret" placeholder="예: 04시에 접선" value="rendezvous at 0400">
             </div>
 
             <div class="form-group">
-              <label class="form-label">Cover Carrier Text</label>
+              <label class="form-label">커버 캐리어 텍스트</label>
               <textarea class="form-input" id="studio-cover" rows="3" placeholder="Cover message...">The quarterly financial report looks complete. All teams have met their targets for this cycle.</textarea>
             </div>
 
             <div style="display:flex; gap:0.5rem;">
               <button id="studio-encode-btn" class="action-btn" style="flex:1; justify-content:center; padding:0.6rem; background:rgba(0,240,255,0.15); border-color:var(--cyan); font-weight:700; color:#fff;">
-                ⚡ ENCODE SECRET PAYLOAD
+                ⚡ 비밀 페이로드 인코딩
               </button>
-              <button id="studio-send-btn" class="action-btn" style="padding:0.6rem 0.9rem;" title="Load encoded text into decoder">
-                &rarr; Send to Decoder
+              <button id="studio-send-btn" class="action-btn" style="padding:0.6rem 0.9rem;" title="인코딩한 텍스트를 디코더에 불러오기">
+                → 디코더로 보내기
               </button>
             </div>
 
             <div class="studio-result">
               <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span style="font-size:0.72rem; color:var(--cyan); font-weight:700; text-transform:uppercase;">Encoded Stego Output</span>
+                <span style="font-size:0.72rem; color:var(--cyan); font-weight:700; text-transform:uppercase;">인코딩된 스테가노 출력</span>
                 <button class="copy-btn" id="studio-copy-btn">📋 Copy</button>
               </div>
               <div class="payload-box" id="studio-output" style="max-height:100px; color:#fff; font-size:0.82rem;">
-                (Click encode above to generate steganographic carrier)
+                (위에서 인코딩을 누르면 스테가노그래피 캐리어가 생성됩니다)
               </div>
             </div>
           </div>
@@ -1326,10 +1326,10 @@
     <!-- Footer -->
     <footer>
       <div>
-        STEG·SCAN Forensic Tool &middot; Part of <a href="../">The Grove</a>
+        STEG·SCAN 포렌식 도구 · 소속: <a href="../">더 그로브</a>
       </div>
       <div>
-        Engine: Evidence-Classified Multi-Pass &middot; WebGL2 Shader Core
+        엔진: 증거 분류 다중 패스 · WebGL2 셰이더 코어
       </div>
     </footer>
   </div>
@@ -3107,7 +3107,7 @@
           const icon = findingKind === 'decoded' ? '✨' : (findingKind === 'lead' ? '◇' : '🔎');
           const colorCss = res.evidence && res.evidence.color && /^#[0-9A-F]{6}$/i.test(res.evidence.color.css) ? res.evidence.color.css : null;
           const evidenceHtml = res.evidenceText ? `<div class="finding-evidence">${escapeHtml(res.evidenceText)}</div>` : '';
-          const copyLabel = findingKind === 'decoded' ? 'Copy Payload' : (findingKind === 'lead' ? 'Copy Candidate' : 'Copy Evidence');
+          const copyLabel = findingKind === 'decoded' ? '페이로드 복사' : (findingKind === 'lead' ? '후보 복사' : '증거 복사');
 
           html += `
             <div class="finding-card ${findingKind}">
@@ -3141,7 +3141,7 @@
             const payload = results[idx] && results[idx].payload;
             if (payload != null && navigator.clipboard) {
               navigator.clipboard.writeText(String(payload)).then(() => {
-                showToast("Payload copied to clipboard");
+                showToast("페이로드를 클립보드에 복사했습니다");
                 playTone(880, 'sine', 0.08);
               });
             }
@@ -3229,9 +3229,9 @@
           { name: "Whitespace SNOW Trailing", type: "Spacing Stream", match: results.find(r => r.method.includes("Whitespace SNOW")) },
           { name: "Inter-Word Spacing Binary", type: "Spacing Mod", match: results.find(r => r.method.includes("Inter-Word")) },
           { name: "Unicode Space Variants", type: "Spacing Mod", match: results.find(r => r.method.includes("Space Variant") || r.method.includes("Exotic Unicode Space")) },
-          { name: "Null Cipher (2nd Letters)", type: "Arrangement", match: results.find(r => r.method.includes("2nd Letter")) },
-          { name: "Word Acrostic (1st Letters)", type: "Arrangement", match: results.find(r => r.method.includes("Word Acrostic")) },
-          { name: "Diagonal / Stride Null", type: "Arrangement", match: results.find(r => r.method.includes("Diagonal") || r.method.includes("Fixed-Stride")) },
+          { name: "Null Cipher (2nd Letters)", type: "배열", match: results.find(r => r.method.includes("2nd Letter")) },
+          { name: "Word Acrostic (1st Letters)", type: "배열", match: results.find(r => r.method.includes("Word Acrostic")) },
+          { name: "Diagonal / Stride Null", type: "배열", match: results.find(r => r.method.includes("Diagonal") || r.method.includes("Fixed-Stride")) },
           { name: "Bacon's 5-bit Case Cipher", type: "Case Modulation", match: results.find(r => r.method.includes("Bacon")) },
           { name: "Binary Case Modulation", type: "Case Modulation", match: results.find(r => r.method.includes("Binary Case")) },
           { name: "Vowel/Consonant Binary", type: "Phonetic Modulation", match: results.find(r => r.method.includes("Vowel/Consonant")) },
@@ -3386,9 +3386,9 @@
             updateTelemetry();
             triggerScan();
             playTone(550, 'sine', 0.08);
-            showToast("Text pasted from clipboard");
+            showToast("클립보드에서 텍스트를 붙여넣었습니다");
           }).catch(() => {
-            showToast("Clipboard permission denied");
+            showToast("클립보드 권한이 거부되었습니다");
           });
         }
       });
@@ -3533,7 +3533,7 @@
 
         studioOutput.textContent = encoded;
         playTone(920, 'sine', 0.1);
-        showToast("Encoded steganographic text generated!");
+        showToast("인코딩된 스테가노그래피 텍스트를 생성했습니다!");
       }
 
       studioEncodeBtn.addEventListener('click', executeStudioEncode);
@@ -3547,14 +3547,14 @@
         tabBtns[0].click();
         updateTelemetry();
         triggerScan();
-        showToast("Loaded encoded text into decoder!");
+        showToast("인코딩된 텍스트를 디코더에 불러왔습니다!");
       });
 
       studioCopyBtn.addEventListener('click', () => {
         const text = studioOutput.textContent;
         if (navigator.clipboard) {
           navigator.clipboard.writeText(text).then(() => {
-            showToast("Encoded text copied to clipboard");
+            showToast("인코딩된 텍스트를 클립보드에 복사했습니다");
             playTone(880, 'sine', 0.08);
           });
         }
