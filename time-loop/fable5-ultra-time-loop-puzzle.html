@@ -208,7 +208,7 @@ const LEVELS = [
       'One flat between the practical and its spike. The counterweight',
       'pedal holds it out — while somebody is standing on it.',
       '한 번에 두 곳에 설 수는 없습니다. 하지만 전에 연습해 본 적이 있지요.',
-      'Run a pass. Then run another one alongside it.',
+      '패스를 한 번 돌리세요. 그리고 나란히 하나 더 돌리세요.',
     ],
     map: [
       '##############',
@@ -226,8 +226,8 @@ const LEVELS = [
     ],
   },
   {
-    cue: 'Cue 23',
-    name: 'The Piano',
+    cue: '큐 23',
+    name: '피아노',
     // Intended solution:
     //   pass 1 rolls the piano up onto the pedal (it weighs enough) and
     //   stops: RRRRRRRUUX
@@ -236,11 +236,11 @@ const LEVELS = [
     //   spike: WRURRRUUUUUUUDDDRRRRRRDDDDD
     solution: ['RRRRRRRUUX', 'UUUUUUUURX', 'WRURRRUUUUUUUDDDRRRRRRDDDDD'],
     brief: [
-      'Good. The parlor held. Now the big shift.',
-      'The piano rolls — push it, don’t pull it, you know the rule.',
-      'It’s heavy enough to keep a pedal down all on its own.',
-      'Mind where the crew walks. They’ll do exactly what you did,',
-      'count for count. The house doesn’t improvise.',
+      '좋아요. 응접실은 버텼어요. 이제 큰 전환이에요.',
+      '피아노는 굴러갑니다. 당기지 말고 미세요. 규칙 알잖아요.',
+      '혼자서 페달을 누르고 있을 만큼 무겁습니다.',
+      '스태프가 어디를 걷는지 보세요. 당신이 한 그대로 할 거예요,',
+      '박자 하나까지 똑같이. 극장은 즉흥을 하지 않아요.',
     ],
     map: [
       '##############',
@@ -258,8 +258,8 @@ const LEVELS = [
     ],
   },
   {
-    cue: 'Cue 47',
-    name: 'The Bow',
+    cue: '큐 47',
+    name: '인사',
     // Intended solution:
     //   pass 1 crosses the deck and takes the centre aisle up to the
     //   pedal, counts 1..13, and stands: RRRRRRUUUUUUUX
@@ -274,12 +274,12 @@ const LEVELS = [
     //   WRRRRRRWWUUUUULLLLLUUDDRRRRRRRRUURR
     solution: ['RRRRRRUUUUUUUX', 'URRRRWWRRRRRX', 'WRRRRRRWWUUUUULLLLLUUDDRRRRRRRRUURR'],
     brief: [
-      'Last cue. The bow. Everything downstage has to move at once,',
-      'and the aisle only fits one body — or one piano.',
-      'You already know the fastest way. Look at the plot first.',
-      'Look at where you’ve already walked, and when.',
-      'The quickest change in the world is worth nothing',
-      'if it runs over your own crew. Protect the pass, love.',
+      '마지막 큐. 인사예요. 무대 앞쪽의 모든 것이 한꺼번에 움직여야 하는데,',
+      '통로엔 한 사람, 아니면 피아노 한 대만 들어가요.',
+      '가장 빠른 길은 이미 알잖아요. 먼저 플롯을 보세요.',
+      '이미 걸어온 곳과 그 시점을 보세요.',
+      '세상에서 가장 빠른 전환도 아무 가치가 없어요',
+      '당신의 스태프를 밟고 지나간다면요. 패스를 지켜 줘요, 자기.',
       'Standby.',
     ],
     map: [
@@ -1181,7 +1181,7 @@ function drawHoldOverlay(snap) {
   ], x + 26, y + 116, 26, 'italic 15.5px Georgia, serif', '#4d3f2e', 'left');
   drawLines([
     h.refused ? '극장은 이번 차례를 받아주지 않습니다. 마흔 박자를 넘기면 찢어집니다.'
-              : 'History holds, or the curtain never rises.',
+              : '역사가 버티거나, 막이 오르지 않거나.',
   ], x + 26, y + 176, 0, 'italic 15px Georgia, serif', '#4d3f2e', 'left', 0.85);
   drawLines([
     'Z — walk it back a count      B — strike this pass      R — top of the cue',
@@ -1197,8 +1197,8 @@ function drawPassFullOverlay() {
   cx.fillStyle = PAL.gaffer; cx.font = 'italic 26px Georgia, serif'; cx.textAlign = 'left';
   cx.fillText('That’s four passes, love.', x + 26, y + 42);
   drawLines([
-    'The house holds four memories and not one more. The change',
-    'isn’t made, and there’s no room left to remember this one.',
+    '극장은 기억을 네 개만 품습니다. 전환은',
+    '이뤄지지 않고, 이것을 기억할 자리도 남지 않았어요.',
   ], x + 26, y + 76, 24, 'italic 15.5px Georgia, serif', PAL.ink, 'left');
   drawLines([
     'Z — walk it back      B — strike this pass      R — top of the cue',
@@ -1210,12 +1210,12 @@ function drawWonOverlay(levelIndex) {
   cx.fillRect(0, 0, CANVAS_W, CANVAS_H);
   const lines = [
     ['거실 세트 끝. 깔끔해요. 봐요, 당신은 한 번도 일손이 모자란 적이 없었어요.',
-     'You just hadn’t met them yet.'],
-    ['The piano’s on its mark and nobody walked through anybody.',
-     'One cue left. The big one.'],
+     '아직 만나지 못했을 뿐이에요.'],
+    ['피아노는 제 자리에 있고 아무도 서로를 통과해 걷지 않았어요.',
+     '큐가 하나 남았어요. 큰 거요.'],
     [],
   ][levelIndex] || [];
-  drawLines(['— the change is made —'], CANVAS_W / 2, 300, 0,
+  drawLines(['— 전환 완료 —'], CANVAS_W / 2, 300, 0,
     'italic 34px Georgia, serif', PAL.amber);
   drawLines(lines, CANVAS_W / 2, 356, 28, 'italic 17px Georgia, serif', PAL.chalk, 'center', 0.9);
   const blink = 0.45 + 0.4 * Math.sin(nowMs / 500);
@@ -1254,15 +1254,15 @@ function drawEnding(tMs) {
   if (t > 1) lines.push('…and curtain. That’s the changeover. That’s the show.');
   if (t > 4) lines.push('모두 수고했어요. 그래요, 모두. 인사하세요. 네 번이나 그럴 자격이 있으니까.');
   if (t > 7) lines.push('내일 아침 가랜드를 철거합니다. 세트, 레일, 무대 바닥까지.');
-  if (t > 10) lines.push('But not tonight. Tonight the house is full of everything we did,');
-  if (t > 12.5) lines.push('doing it again, count for count, whenever the lamp is lit.');
+  if (t > 10) lines.push('하지만 오늘 밤은 아니에요. 오늘 밤 극장은 우리가 한 모든 것으로 가득하고,');
+  if (t > 12.5) lines.push('등불이 켜져 있는 한 박자 하나까지 똑같이 그것을 다시 합니다.');
   if (t > 15.5) lines.push('Leave it burning, love.');
   drawLines(lines, CANVAS_W / 2, 170, 30, 'italic 17px Georgia, serif', PAL.chalk, 'center', 0.92);
   if (t > 18) {
     const blink = 0.45 + 0.4 * Math.sin(nowMs / 500);
     drawLines(['THE GARLAND — good night'], CANVAS_W / 2, 680, 0,
       'italic 22px Georgia, serif', PAL.tape, 'center', 0.9);
-    drawLines(['— any key leaves the lamp on —'], CANVAS_W / 2, 712, 0,
+    drawLines(['— 아무 키나 누르면 등불을 켜 둡니다 —'], CANVAS_W / 2, 712, 0,
       'italic 14px Georgia, serif', PAL.amber, 'center', blink);
   }
 }
@@ -1567,7 +1567,7 @@ function drawSelftestOverlay() {
   });
   cx.font = 'italic 15px Georgia, serif';
   cx.fillStyle = st.allOK ? '#5a6844' : PAL.gaffer;
-  cx.fillText(st.allOK ? 'Every pass holds. We can open.' : 'Something tears. We do not open.', x + 24, y + H - 18);
+  cx.fillText(st.allOK ? '모든 패스가 버팁니다. 열어도 좋습니다.' : 'Something tears. We do not open.', x + 24, y + H - 18);
 }
 
 /* ------------------------------------------------------------------ */
@@ -1584,7 +1584,7 @@ function drawPlayScene() {
   if (game.confirmRestart) {
     cx.fillStyle = PAL.amber; cx.globalAlpha = 0.9;
     cx.font = 'italic 15px Georgia, serif'; cx.textAlign = 'center';
-    cx.fillText('top of the cue? R again scrubs everything — any other key stays', CANVAS_W / 2, 82);
+    cx.fillText('큐 처음으로? R을 한 번 더 누르면 전부 지웁니다. 다른 키는 그대로 둡니다', CANVAS_W / 2, 82);
     cx.globalAlpha = 1;
   }
   if (game.snap.hold) drawHoldOverlay(game.snap);
