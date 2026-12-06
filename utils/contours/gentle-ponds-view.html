@@ -154,89 +154,89 @@ button,input{font:inherit;color:inherit}
       <p class="sub">7.51 acres in five lots &#183; Wilderness Creek Falls, Murphy, Cherokee County, North Carolina &#183; listed at $899,000 (MLS 432863) &#183; high point at <span id="hpll"></span></p>
     </div>
     <dl class="stats">
-      <div><dt>Property high point</dt><dd id="st-high">&#8212;</dd></div>
-      <div><dt>Property low point</dt><dd id="st-low">&#8212;</dd></div>
-      <div><dt>Relief on property</dt><dd id="st-rel">&#8212;</dd></div>
-      <div><dt>Terrain in view</dt><dd id="st-vis">&#8212;</dd></div>
-      <div><dt>Farthest skyline</dt><dd id="st-far">&#8212;</dd></div>
+      <div><dt>부지 최고점</dt><dd id="st-high">&#8212;</dd></div>
+      <div><dt>부지 최저점</dt><dd id="st-low">&#8212;</dd></div>
+      <div><dt>부지 내 고저차</dt><dd id="st-rel">&#8212;</dd></div>
+      <div><dt>시야에 들어오는 지형</dt><dd id="st-vis">&#8212;</dd></div>
+      <div><dt>가장 먼 스카이라인</dt><dd id="st-far">&#8212;</dd></div>
     </dl>
   </header>
 
   <main class="scene" id="scene">
     <canvas id="gl"></canvas>
     <div id="labels" aria-hidden="true"></div>
-    <div class="hud" id="status" role="status">Decoding elevation data&#8230;<div class="bar"><i id="statusBar"></i></div></div>
+    <div class="hud" id="status" role="status">고도 데이터 해독 중…<div class="bar"><i id="statusBar"></i></div></div>
 
     <div class="hud" id="compass" title="North"><svg viewBox="0 0 44 44" id="compassSvg"><polygon points="22,4 27,24 22,20 17,24" fill="#B23A2E"/><polygon points="22,40 27,20 22,24 17,20" fill="currentColor" opacity=".55"/><text x="22" y="14" text-anchor="middle" font-size="9" font-family="Archivo Narrow, sans-serif" font-weight="700" fill="#fff">N</text></svg></div>
 
-    <aside class="hud panel" aria-label="Map layers and viewpoint">
+    <aside class="hud panel" aria-label="지도 레이어와 시점">
       <div class="grp">
-        <h2>Contours</h2>
-        <div class="seg" role="group" aria-label="Contour interval">
+        <h2>등고선</h2>
+        <div class="seg" role="group" aria-label="등고선 간격">
           <button type="button" data-iv="12.192" aria-pressed="true">40 ft</button>
           <button type="button" data-iv="20" aria-pressed="false">20 m</button>
-          <button type="button" data-iv="0" aria-pressed="false">Off</button>
+          <button type="button" data-iv="0" aria-pressed="false">꺼짐</button>
         </div>
       </div>
       <div class="grp">
-        <h2>Layers</h2>
-        <label class="sw"><span><i class="k" style="background:var(--vis)"></i>Visible from viewpoint</span><input type="checkbox" id="lyVis" checked></label>
-        <label class="sw"><span><i class="k nfk"></i>National Forest land</span><input type="checkbox" id="lyNf" checked></label>
-        <label class="sw"><span><i class="k" style="background:var(--ink)"></i>Property boundaries</span><input type="checkbox" id="lyParcel" checked></label>
-        <label class="sw"><span><i class="k" style="background:var(--water)"></i>Roads, river, lakes</span><input type="checkbox" id="lyRoads" checked></label>
-        <label class="sw"><span><i class="k" style="background:var(--ink-3)"></i>Peak &amp; place names</span><input type="checkbox" id="lyLabels" checked></label>
+        <h2>레이어</h2>
+        <label class="sw"><span><i class="k" style="background:var(--vis)"></i>시점에서 보이는 곳</span><input type="checkbox" id="lyVis" checked></label>
+        <label class="sw"><span><i class="k nfk"></i>국유림 토지</span><input type="checkbox" id="lyNf" checked></label>
+        <label class="sw"><span><i class="k" style="background:var(--ink)"></i>부지 경계</span><input type="checkbox" id="lyParcel" checked></label>
+        <label class="sw"><span><i class="k" style="background:var(--water)"></i>도로, 강, 호수</span><input type="checkbox" id="lyRoads" checked></label>
+        <label class="sw"><span><i class="k" style="background:var(--ink-3)"></i>봉우리·지명</span><input type="checkbox" id="lyLabels" checked></label>
       </div>
       <div class="grp">
-        <h2>Viewpoint</h2>
-        <p class="hint">Click anywhere on the terrain to move the viewpoint. Visibility and the skyline recompute from there.</p>
-        <label class="rng"><span class="row"><span>Eye height above ground</span><output id="eyeOut">10 ft</output></span><input type="range" id="eye" min="6" max="80" step="1" value="10"></label>
-        <div class="btns"><button type="button" class="btn primary" id="btnHigh">Back to property high point</button></div>
+        <h2>시점</h2>
+        <p class="hint">지형 아무 데나 클릭하면 시점이 옮겨집니다. 가시권과 스카이라인이 그 자리에서 다시 계산됩니다.</p>
+        <label class="rng"><span class="row"><span>지면 위 눈높이</span><output id="eyeOut">10 ft</output></span><input type="range" id="eye" min="6" max="80" step="1" value="10"></label>
+        <div class="btns"><button type="button" class="btn primary" id="btnHigh">부지 최고점으로 돌아가기</button></div>
       </div>
       <div class="grp key">
-        <h2>Key</h2>
+        <h2>범례</h2>
         <div class="ramp"></div>
-        <div class="rl"><span id="lg-lo">&#8212;</span><span>elevation</span><span id="lg-hi">&#8212;</span></div>
-        <div class="ch"><i class="k cont"></i>Contours every 40 ft, heavier every 200 ft</div>
-        <div class="ch"><i class="k line"></i><span id="kListed">Listed property</span></div>
-        <div class="ch"><i class="k dash"></i>Adjoining tracts, same owner</div>
+        <div class="rl"><span id="lg-lo">&#8212;</span><span>고도</span><span id="lg-hi">&#8212;</span></div>
+        <div class="ch"><i class="k cont"></i>등고선은 40피트마다, 200피트마다 굵게</div>
+        <div class="ch"><i class="k line"></i><span id="kListed">매물 부지</span></div>
+        <div class="ch"><i class="k dash"></i>인접 필지, 같은 소유주</div>
       </div>
       <div class="grp">
-        <h2>Camera</h2>
-        <label class="rng"><span class="row"><span>Vertical scale</span><output id="exOut">&#215;1.0</output></span><input type="range" id="exag" min="1" max="2.5" step="0.05" value="1"></label>
+        <h2>카메라</h2>
+        <label class="rng"><span class="row"><span>수직 배율</span><output id="exOut">&#215;1.0</output></span><input type="range" id="exag" min="1" max="2.5" step="0.05" value="1"></label>
         <div class="btns">
-          <button type="button" class="btn" data-cam="approach">Approach from the south</button>
-          <button type="button" class="btn" data-cam="overview">Overview, north up</button>
-          <button type="button" class="btn" data-cam="stand">Stand at the viewpoint</button>
+          <button type="button" class="btn" data-cam="approach">남쪽에서 접근</button>
+          <button type="button" class="btn" data-cam="overview">전체 보기, 북쪽이 위</button>
+          <button type="button" class="btn" data-cam="stand">시점에 서기</button>
         </div>
       </div>
     </aside>
 
-    <div class="hud" id="readout">Move over the terrain for elevation.</div>
+    <div class="hud" id="readout">지형 위로 움직이면 고도가 표시됩니다.</div>
 
 </div>
   </main>
 
-  <section class="pano" aria-label="Skyline panorama">
+  <section class="pano" aria-label="스카이라인 파노라마">
     <div class="pano-head">
       <div>
-        <h2>Skyline from the viewpoint</h2>
-        <p class="sub" id="panoSub">360&#176; horizon from bare-earth elevation, out to 75 mi. Drag or scroll sideways to look around.</p>
+        <h2>시점에서 본 스카이라인</h2>
+        <p class="sub" id="panoSub">맨땅 고도로 계산한 75마일까지의 360° 지평선. 드래그하거나 옆으로 스크롤해서 둘러보세요.</p>
       </div>
-      <div class="pano-tools" role="group" aria-label="Look toward">
+      <div class="pano-tools" role="group" aria-label="바라보는 방향">
         <button type="button" class="btn" data-az="0">N</button>
         <button type="button" class="btn" data-az="90">E</button>
         <button type="button" class="btn" data-az="180">S</button>
         <button type="button" class="btn" data-az="270">W</button>
-        <span id="panoRead">Hover the skyline for bearing and distance.</span>
+        <span id="panoRead">스카이라인 위에 올리면 방위와 거리가 표시됩니다.</span>
       </div>
     </div>
     <div class="pano-scroll" id="panoScroll"><canvas id="pano" width="3600" height="250"></canvas></div>
   </section>
 
   <footer class="src">
-    <p><b>Elevation</b> USGS 3DEP bare-earth model, sampled at 40 ft cells for the map and 450 ft cells for the far horizon. Earth curvature and standard refraction are applied to sightlines.</p>
-    <p><b>Boundaries</b> County GIS via NC OneMap. <b>Roads, river, peaks</b> OpenStreetMap. <b>Forest ownership</b> USDA Forest Service. Lakes are read from the hydro-flattened elevation surface.</p>
-    <p><b>Caveat</b> Visibility ignores trees and buildings. The tract is wooded, so actual sightlines depend on what is cleared at a building site.</p>
+    <p><b>고도</b> USGS 3DEP 맨땅 모델. 지도는 40피트 격자, 먼 지평선은 450피트 격자로 표본을 뽑았습니다. 시선 계산에는 지구 곡률과 표준 굴절을 적용했습니다.</p>
+    <p><b>경계</b> NC OneMap을 통한 카운티 GIS. <b>도로, 강, 봉우리</b> OpenStreetMap. <b>산림 소유 현황</b> 미국 산림청. 호수는 수문 평탄화된 고도 표면에서 읽었습니다.</p>
+    <p><b>유의 사항</b> 가시권은 나무와 건물을 무시합니다. 이 부지는 숲이 우거져 있어, 실제 시야는 건물을 세울 자리에서 무엇을 개간하느냐에 달려 있습니다.</p>
   </footer>
 </div>
 
@@ -262,7 +262,7 @@ const cssVar = name => getComputedStyle(document.documentElement).getPropertyVal
 async function inflate(b64){
   const bin = atob(b64), u8 = new Uint8Array(bin.length);
   for (let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
-  if (!('DecompressionStream' in window)) throw new Error('This browser cannot decompress the terrain data (needs DecompressionStream).');
+  if (!('DecompressionStream' in window)) throw new Error('이 브라우저는 지형 데이터를 압축 해제할 수 없습니다(DecompressionStream 필요).');
   const stream = new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'));
   return new Uint8Array(await new Response(stream).arrayBuffer());
 }
@@ -482,7 +482,7 @@ canvas.addEventListener('pointerup', e => { if (drag && !drag.moved && drag.btn=
 canvas.addEventListener('pointercancel', ()=> drag=null);
 canvas.addEventListener('contextmenu', e => e.preventDefault());
 canvas.addEventListener('wheel', e => { e.preventDefault(); ctl.radius = Math.min(ctl.maxR, Math.max(ctl.minR, ctl.radius*Math.exp(e.deltaY*0.0012))); applyCamera(); }, {passive:false});
-canvas.addEventListener('pointerleave', ()=> { $('readout').innerHTML='Move over the terrain for elevation.'; });
+canvas.addEventListener('pointerleave', ()=> { $('readout').innerHTML='지형 위로 움직이면 고도가 표시됩니다.'; });
 // touch pinch
 let pinch=null;
 canvas.addEventListener('touchstart', e=>{ if (e.touches.length===2){ pinch=Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY); drag=null; } }, {passive:true});
@@ -690,7 +690,7 @@ document.querySelectorAll('[data-az]').forEach(b => b.addEventListener('click', 
     if (!panoInfo) return; const rect=pano.getBoundingClientRect(); const x=(e.clientX-rect.left)/rect.width*PW; const az=x/PPD; const a=Math.min(NA-1,Math.floor(az/AZSTEP));
     const deg=Math.atan(skyTan[a])*180/Math.PI;
     $('panoRead').innerHTML = '<b>'+az.toFixed(0)+'\u00b0 '+cardinal(az)+'</b> \u00b7 skyline <b>'+(skyDist[a]*MI).toFixed(1)+' mi</b> away at '+ft(skyZ[a])+' \u00b7 '+(deg>=0?'+':'')+deg.toFixed(1)+'\u00b0 from eye level'; });
-  sc.addEventListener('pointerleave', ()=> $('panoRead').textContent='Hover the skyline for bearing and distance.');
+  sc.addEventListener('pointerleave', ()=> $('panoRead').textContent='스카이라인 위에 올리면 방위와 거리가 표시됩니다.');
 }
 
 // ---------- HTML labels in the 3D view ----------
@@ -719,7 +719,7 @@ D.lakes.filter(l=>l.name).forEach(l => addLabel('water', l.name, l.x, l.y, 3, {m
     addLabel('edge', t.name+' '+arrow+' '+(Math.hypot(dx,dy)*MI).toFixed(0)+' mi', ex, ey, 60, {minR:0, maxR:90000, noOcclude:true, always:true}); });
 }
 if (D.summit){ const w = D.summit.where==='owner' ? 'adjoining tract, same owner' : 'off the property'; addLabel('peak', 'Summit<small>'+fmt(D.summit.z*FT)+' ft \u00b7 '+w+'</small>', D.summit.x, D.summit.y, 4, {minR:0, maxR:40000, always:true}); }
-const vpLabel = document.createElement('div'); vpLabel.className='lbl viewpoint'; vpLabel.textContent='Viewpoint'; labelsEl.appendChild(vpLabel);
+const vpLabel = document.createElement('div'); vpLabel.className='lbl viewpoint'; vpLabel.textContent='시점'; labelsEl.appendChild(vpLabel);
 let labelsDirty = true;
 const _v = new THREE.Vector3();
 function updateLabels(){
@@ -741,7 +741,7 @@ function updateLabels(){
 // ---------- hover readout ----------
 function hover(e){
   const hit = pick(e.clientX, e.clientY); const ro=$('readout');
-  if (!hit){ ro.innerHTML='Move over the terrain for elevation.'; return; }
+  if (!hit){ ro.innerHTML='지형 위로 움직이면 고도가 표시됩니다.'; return; }
   const z = dem[Math.round(hit.r)*n+Math.round(hit.c)]; const [lat,lon]=tileToLL(hit.tx,hit.ty);
   const [otx,oty]=rcToTile(obs.r,obs.c); const dist=Math.hypot(hit.tx-otx, hit.ty-oty);
   const vis = visMask[Math.round(hit.r)*n+Math.round(hit.c)];

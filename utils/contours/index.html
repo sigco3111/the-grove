@@ -110,7 +110,7 @@ $('count').textContent = R.props.length + ' tracts';
 async function inflate(b64){ const bin=atob(b64), u8=new Uint8Array(bin.length); for (let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
   const s = new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip')); return new Uint8Array(await new Response(s).arrayBuffer()); }
 const gl = canvas.getContext('webgl2', {antialias:false, alpha:false, powerPreference:'high-performance'});
-if (!gl || !('DecompressionStream' in window)){ fallback('This browser cannot draw the relief.'); return; }
+if (!gl || !('DecompressionStream' in window)){ fallback('이 브라우저는 지형을 그릴 수 없습니다.'); return; }
 const [demBytes, waterBytes] = await Promise.all([inflate(R.dem), inflate(R.water)]);
 const d16 = new Int16Array(demBytes.buffer); const elev = new Float32Array(TW*TH);
 for (let r=0;r<TH;r++){ let acc=0; const o=r*TW; for (let c=0;c<TW;c++){ acc+=d16[o+c]; elev[o+c]=acc; } }
