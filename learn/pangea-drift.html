@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="description" content="An interactive colour-ASCII atlas of continental drift: watch Pangaea break apart from 250 million years ago to today, rendered from the Young et al. (2019) plate reconstruction model. Pan, zoom and scrub time with mouse, touch or keyboard.">
-<title>Pangaea to Present — An Interactive ASCII Atlas</title>
+<title>판게아에서 현재까지 — 인터랙티브 ASCII 지도</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -293,23 +293,23 @@
 </div>
 
 <div class="ui card" id="brand">
-  <h1>Pangaea &rarr; Present</h1>
-  <p>Colour-ASCII globe &middot; Young et al. 2019 plate model</p>
+  <h1>판게아 → 현재</h1>
+  <p>컬러 ASCII 지구본 · Young 외 2019 판 모델</p>
 </div>
 
 <div class="ui card" id="hud">
   <div class="age" id="ageOut">0<small>Ma</small></div>
-  <div class="era" id="eraOut">Present day</div>
+  <div class="era" id="eraOut">현재</div>
   <div class="sub" id="hudView">view &mdash;</div>
 </div>
 
 <div class="ui card" id="tools">
-  <button id="zoomIn" title="Zoom in (+)" aria-label="확대">+</button>
-  <button id="zoomOut" title="Zoom out (-)" aria-label="Zoom out">&minus;</button>
-  <button id="res" title="ASCII resolution (Z)" aria-label="Toggle ASCII resolution">&#9646;</button>
-  <button id="home" title="Reset view (0)" aria-label="보기 초기화">&#8962;</button>
-  <button id="tourBtn" title="Guided tour (G)" aria-label="Guided tour">&#9654;</button>
-  <button id="aboutBtn" title="How to read this (?)" aria-label="About">?</button>
+  <button id="zoomIn" title="확대 (+)" aria-label="확대">+</button>
+  <button id="zoomOut" title="축소 (-)" aria-label="축소">&minus;</button>
+  <button id="res" title="ASCII 해상도 (Z)" aria-label="ASCII 해상도 전환">&#9646;</button>
+  <button id="home" title="시점 초기화 (0)" aria-label="보기 초기화">&#8962;</button>
+  <button id="tourBtn" title="안내 투어 (G)" aria-label="안내 투어">&#9654;</button>
+  <button id="aboutBtn" title="읽는 법 (?)" aria-label="소개">?</button>
 </div>
 
 <div class="ui card" id="chapter">
@@ -343,7 +343,7 @@
     <div class="speed" id="speed"></div>
     <span id="speedLabel">3 Myr/s</span>
     <div class="spacer"></div>
-    <button id="tourBtn2" aria-label="Guided tour">Guided tour</button>
+    <button id="tourBtn2" aria-label="안내 투어">안내 투어</button>
     <button id="themeBtn" aria-label="Toggle light and dark theme">&#9789; Dark</button>
   </div>
 </div>
@@ -453,7 +453,7 @@
     <h3>출처</h3>
     <ul id="srcList"></ul>
     <p style="margin-top:14px">
-      <a href="index.html">&larr; Back to Learn</a>
+      <a href="index.html">← 배우기로 돌아가기</a>
     </p>
   </div>
 </div>
@@ -1013,7 +1013,7 @@ const ERAS = [
   [66, 56, 'Paleocene'], [56, 33.9, 'Eocene'], [33.9, 23, 'Oligocene'],
   [23, 5.3, 'Miocene'], [5.3, 2.6, 'Pliocene'], [2.6, 0, 'Quaternary'],
 ];
-function eraFor(v) { for (const [a, b, n] of ERAS) if (v > b && v <= a) return n; return 'Present day'; }
+function eraFor(v) { for (const [a, b, n] of ERAS) if (v > b && v <= a) return n; return '현재'; }
 
 function togglePlay() { anim = null; playing = !playing; $('play').innerHTML = playing ? '&#10073;&#10073; Pause' : '&#9654; Play'; }
 function flipDir() { dir *= -1; $('rev').setAttribute('aria-pressed', String(dir > 0)); }
@@ -1040,7 +1040,7 @@ const CHAPTERS = [
     body: 'Antarctica\'s first continent-scale ice sheet forms at 34 Ma, the sharpest cooling step of the Cenozoic. The Tasmanian gateway between Australia and Antarctica has just opened to deep water, and Drake Passage, between South America and the Antarctic Peninsula, is opening too, though its timing is debated. Together they let the Antarctic Circumpolar Current isolate the continent, but falling carbon dioxide is thought to be the main driver of the glaciation.' },
   { ma: 20, lon: 60, lat: 20, z: 0.80, era: 'Early Miocene', title: 'The Tethys closes',
     body: 'Arabia has collided with Eurasia and cut the Tethys seaway in two: the Mediterranean is its western remnant, the Indian Ocean its eastern. Land mammals begin crossing between Africa and Eurasia. The Red Sea rift is splitting Arabia from Africa, though no sea floor forms until much later. India keeps driving into Asia and the Himalaya and Tibetan Plateau keep rising. The Antarctic ice sheet, in place since 34 Ma, grows to its present scale after 14 Ma.' },
-  { ma: 0, lon: -30, lat: 15, z: 0.40, era: 'Present day', title: 'The modern world',
+  { ma: 0, lon: -30, lat: 15, z: 0.40, era: '현재', title: 'The modern world',
     body: 'The Atlantic, Indian, Pacific, Southern and Arctic oceans are all in place. Australia is clear of Antarctica and still heading north at about 7 cm a year, India is part of Asia and the Himalaya stand highest on Earth, and the Isthmus of Panama, closed within the last few million years, joins the Americas. Africa, this atlas\'s reference plate, has barely moved over the mantle for 30 million years, so holding it fixed is a fair convention for recent time.' },
 ];
 

@@ -464,7 +464,7 @@
   <div class="topbar-inner">
     <a class="crumb" href="./">&larr; <span class="c-grove">The Grove /</span> 배우기</a>
     <span class="status" id="gpuStatusBadge"><i aria-hidden="true"></i><span id="gpuStatusText">WebGL2 &middot; 4 &times; RGBA16F targets</span></span>
-    <dl class="meters" aria-label="Live performance">
+    <dl class="meters" aria-label="실시간 성능">
       <div class="m-fps"><dt>fps</dt><dd id="telemetryFps">&mdash;</dd></div>
       <div class="m-sps"><dt>steps/s</dt><dd id="telemetrySps">&mdash;</dd></div>
       <div><dt>steps</dt><dd id="telemetryTotalSteps">0</dd></div>
@@ -477,10 +477,10 @@
 <div class="page">
   <header class="hero">
     <div>
-      <p class="eyebrow">Neural cellular automata &middot; WebGL2 workbench</p>
-      <h1>Sixteen channels, <span>one shader pass.</span></h1>
+      <p class="eyebrow">신경 세포 자동자 · WebGL2 워크벤치</p>
+      <h1>열여섯 개의 채널, <span>하나의 셰이더 패스.</span></h1>
     </div>
-    <p class="lede">Every cell on this grid carries sixteen numbers and runs the same small neural network. Each step it reads its 3&nbsp;&times;&nbsp;3 neighborhood through four filters, sends the 64 results through two dense layers, and adds the answer to its own state; the GPU writes all sixteen channels in a single pass. <strong>Paint emitters, voids and anchors into the running medium, or scramble its hidden state and see what each rule makes of the wreckage.</strong></p>
+    <p class="lede">Every cell on this grid carries sixteen numbers and runs the same small neural network. Each step it reads its 3&nbsp;&times;&nbsp;3 neighborhood through four filters, sends the 64 results through two dense layers, and adds the answer to its own state; the GPU writes all sixteen channels in a single pass. <strong>실행 중인 매질에 방출기, 공허, 앵커를 그려 넣거나 숨은 상태를 뒤섞어서, 각 규칙이 그 잔해를 어떻게 처리하는지 보세요.</strong></p>
   </header>
 
   <noscript><p class="noscript">This workbench needs JavaScript and WebGL2. The notes below still explain how it works.</p></noscript>
@@ -489,26 +489,26 @@
     <!-- LEFT: brush, run controls, cell probe -->
     <div class="col tools">
       <section class="panel" aria-labelledby="h-brush">
-        <header class="panel-head"><span class="idx">01</span><h2 id="h-brush">Brush</h2><span class="aside">drag on the field</span></header>
-        <div class="brushes" role="group" aria-label="Brush">
+        <header class="panel-head"><span class="idx">01</span><h2 id="h-brush">브러시</h2><span class="aside">필드 위에서 드래그</span></header>
+        <div class="brushes" role="group" aria-label="브러시">
           <button class="brush" type="button" data-brush="obstacle" aria-pressed="true" style="--c: var(--void)">
-            <span class="sw" aria-hidden="true"></span><span class="nm">Void<small>a hole waves can&rsquo;t cross</small></span><span class="ch">c1</span>
+            <span class="sw" aria-hidden="true"></span><span class="nm">공허<small>파동이 건널 수 없는 구멍</small></span><span class="ch">c1</span>
           </button>
           <button class="brush" type="button" data-brush="source" aria-pressed="false" style="--c: var(--emitter)">
-            <span class="sw" aria-hidden="true"></span><span class="nm">Emitter<small>a source of waves</small></span><span class="ch">c0</span>
+            <span class="sw" aria-hidden="true"></span><span class="nm">방출기<small>파동의 원천</small></span><span class="ch">c0</span>
           </button>
           <button class="brush" type="button" data-brush="anchor" aria-pressed="false" style="--c: var(--anchor)">
-            <span class="sw" aria-hidden="true"></span><span class="nm">Anchor<small>a slow source, or a sponge</small></span><span class="ch">c2</span>
+            <span class="sw" aria-hidden="true"></span><span class="nm">앵커<small>느린 원천 또는 스펀지</small></span><span class="ch">c2</span>
           </button>
           <button class="brush" type="button" data-brush="damage" aria-pressed="false" style="--c: var(--warn)">
-            <span class="sw" aria-hidden="true"></span><span class="nm">Damage<small>wipes state, keeps the sensors</small></span><span class="ch">c3&ndash;c15</span>
+            <span class="sw" aria-hidden="true"></span><span class="nm">손상<small>상태를 지우되 센서는 유지</small></span><span class="ch">c3&ndash;c15</span>
           </button>
           <button class="brush" type="button" data-brush="erase" aria-pressed="false" style="--c: var(--text-2)">
-            <span class="sw hollow" aria-hidden="true"></span><span class="nm">Eraser<small>clears every channel</small></span><span class="ch">all</span>
+            <span class="sw hollow" aria-hidden="true"></span><span class="nm">지우개<small>모든 채널을 지움</small></span><span class="ch">전체</span>
           </button>
         </div>
         <div class="slider" style="margin-top: 15px">
-          <div class="slider-head"><label for="sliderBrushRadius">Radius</label><output id="lblBrushRadius" for="sliderBrushRadius">10 cells</output></div>
+          <div class="slider-head"><label for="sliderBrushRadius">반경</label><output id="lblBrushRadius" for="sliderBrushRadius">10칸</output></div>
           <input id="sliderBrushRadius" type="range" min="2" max="32" step="1" value="10">
         </div>
       </section>
@@ -520,33 +520,33 @@
           <button class="btn" id="btnStepOnce" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.6v8.8c0 .5.5.8.9.5l6.6-4.4c.4-.3.4-.8 0-1L4.4 3.1c-.4-.3-.9 0-.9.5z"/><rect x="11.5" y="3" width="2" height="10" rx="1"/></svg><span>한 단계</span></button>
         </div>
         <div class="stack">
-          <button class="btn btn-row btn-warn" id="btnCorruptHidden" type="button"><span>Scramble 40% of cells</span><span class="tag">c3&ndash;c15</span></button>
-          <button class="btn btn-row" id="btnPunchObstacles" type="button"><span>Drop three random voids</span><span class="tag">c1</span></button>
-          <button class="btn btn-row" id="btnResetScene" type="button"><span>Reset the scene</span><span class="tag">시드</span></button>
+          <button class="btn btn-row btn-warn" id="btnCorruptHidden" type="button"><span>셀의 40% 뒤섞기</span><span class="tag">c3&ndash;c15</span></button>
+          <button class="btn btn-row" id="btnPunchObstacles" type="button"><span>무작위 공허 세 개 놓기</span><span class="tag">c1</span></button>
+          <button class="btn btn-row" id="btnResetScene" type="button"><span>장면 초기화</span><span class="tag">시드</span></button>
         </div>
-        <p class="panel-note" style="margin-top: 12px">None of the rules settles: emitters keep firing, so the field never stops moving. Lower <i>p</i> or the steps per frame under Step shader to slow it down.</p>
+        <p class="panel-note" style="margin-top: 12px">어떤 규칙도 안정되지 않습니다. 방출기가 계속 발화하므로 필드는 멈추지 않습니다. 느리게 하려면 다음을 낮추세요: <i>p</i> 또는 Step shader의 프레임당 스텝 수.</p>
       </section>
 
       <section class="panel" aria-labelledby="h-probe">
-        <header class="panel-head"><span class="idx">03</span><h2 id="h-probe">Cell probe</h2><span class="aside" id="probeCoords">x 128 &middot; y 128</span></header>
-        <p class="panel-note">Hover or touch the field to read all sixteen channels of one cell, laid out as the four textures that hold them.</p>
+        <header class="panel-head"><span class="idx">03</span><h2 id="h-probe">셀 탐침</h2><span class="aside" id="probeCoords">x 128 &middot; y 128</span></header>
+        <p class="panel-note">필드 위에 마우스를 올리거나 터치하면 한 셀의 열여섯 채널을 그것을 담은 네 텍스처 형태로 읽을 수 있습니다.</p>
         <div class="plate" id="channelProbeGrid"></div>
-        <p class="scale-key"><span><i class="neg"></i>negative</span><span><i class="pos"></i>positive</span><span>clamped to &plusmn;4</span></p>
+        <p class="scale-key"><span><i class="neg"></i>음수</span><span><i class="pos"></i>양수</span><span>±4로 제한</span></p>
       </section>
     </div>
 
     <!-- CENTER: the field -->
     <section class="stage" aria-label="시뮬레이션">
       <div class="stage-bar">
-        <div class="seg" role="group" aria-label="Display">
-          <button type="button" data-vis="0" aria-pressed="true">Composite</button>
-          <button type="button" data-vis="1" aria-pressed="false">Readout</button>
+        <div class="seg" role="group" aria-label="표시">
+          <button type="button" data-vis="0" aria-pressed="true">합성</button>
+          <button type="button" data-vis="1" aria-pressed="false">판독</button>
           <button type="button" data-vis="2" aria-pressed="false" class="mono">c4&ndash;c6</button>
           <button type="button" data-vis="3" aria-pressed="false" class="mono">c8&ndash;c10</button>
           <button type="button" data-vis="4" aria-pressed="false" class="mono">c12&ndash;c14</button>
-          <button type="button" data-vis="5" aria-pressed="false">Sensors</button>
+          <button type="button" data-vis="5" aria-pressed="false">센서</button>
         </div>
-        <div class="seg" role="group" aria-label="Grid size">
+        <div class="seg" role="group" aria-label="격자 크기">
           <button type="button" data-res="128" aria-pressed="false" class="mono">128&sup2;</button>
           <button type="button" data-res="256" aria-pressed="true" class="mono">256&sup2;</button>
           <button type="button" data-res="512" aria-pressed="false" class="mono">512&sup2;</button>
@@ -557,32 +557,32 @@
         <div class="axis axis-x" id="axisX" aria-hidden="true"></div>
         <div class="axis axis-y" id="axisY" aria-hidden="true"></div>
         <div class="field">
-          <canvas id="ncaCanvas" role="img" aria-label="The simulation field. Drag to paint with the selected brush."></canvas>
+          <canvas id="ncaCanvas" role="img" aria-label="시뮬레이션 필드. 선택한 브러시로 드래그해 그립니다."></canvas>
           <div class="badge" id="canvasCursorBadge" aria-hidden="true">Void &middot; r 10</div>
           <div class="field-msg" id="fieldMsg" role="alert" hidden></div>
         </div>
         <figcaption class="caption">
           <div class="legend" id="legend"></div>
-          <div class="rule-name">Rule &middot; <b id="hudPresetDescription">Pacemaker waves</b></div>
+          <div class="rule-name">Rule &middot; <b id="hudPresetDescription">페이스메이커 파동</b></div>
         </figcaption>
       </figure>
 
-      <ol class="banks" aria-label="Where the sixteen channels live">
+      <ol class="banks" aria-label="열여섯 채널이 있는 곳">
         <li class="bank">
           <span class="lanes" aria-hidden="true"><i style="--c: var(--emitter)"></i><i style="--c: var(--void)"></i><i style="--c: var(--anchor)"></i><i style="--c: var(--readout)"></i></span>
-          <span class="att">Attachment 0</span><strong>c0&ndash;c3</strong><span class="desc">emitter, void, anchor, readout</span>
+          <span class="att">첨부 0</span><strong>c0&ndash;c3</strong><span class="desc">방출기, 공허, 앵커, 판독</span>
         </li>
         <li class="bank">
           <span class="lanes" aria-hidden="true"><i style="--c: var(--latent)"></i><i style="--c: var(--latent); --o: .75"></i><i style="--c: var(--latent); --o: .55"></i><i style="--c: var(--latent); --o: .35"></i></span>
-          <span class="att">Attachment 1</span><strong>c4&ndash;c7</strong><span class="desc">the medium&rsquo;s own state</span>
+          <span class="att">첨부 1</span><strong>c4&ndash;c7</strong><span class="desc">매질 자체의 상태</span>
         </li>
         <li class="bank">
           <span class="lanes" aria-hidden="true"><i style="--c: var(--flux)"></i><i style="--c: var(--flux); --o: .75"></i><i style="--c: var(--flux); --o: .55"></i><i style="--c: var(--flux); --o: .35"></i></span>
-          <span class="att">Attachment 2</span><strong>c8&ndash;c11</strong><span class="desc">gradients of the medium</span>
+          <span class="att">첨부 2</span><strong>c8&ndash;c11</strong><span class="desc">매질의 기울기</span>
         </li>
         <li class="bank">
           <span class="lanes" aria-hidden="true"><i style="--c: var(--memory)"></i><i style="--c: var(--memory); --o: .75"></i><i style="--c: var(--memory); --o: .55"></i><i style="--c: var(--memory); --o: .35"></i></span>
-          <span class="att">Attachment 3</span><strong>c12&ndash;c15</strong><span class="desc">slow memory and clocks</span>
+          <span class="att">첨부 3</span><strong>c12&ndash;c15</strong><span class="desc">느린 기억과 시계</span>
         </li>
       </ol>
     </section>
@@ -590,10 +590,10 @@
     <!-- RIGHT: rule, step shader, weight texture -->
     <div class="col inspector">
       <section class="panel" aria-labelledby="h-rule">
-        <header class="panel-head"><span class="idx">04</span><h2 id="h-rule">Rule</h2><span class="aside">64 &times; 21 weights</span></header>
+        <header class="panel-head"><span class="idx">04</span><h2 id="h-rule">규칙</h2><span class="aside">64 × 21 가중치</span></header>
         <fieldset class="presets">
-          <legend class="sr-only">Weight preset</legend>
-          <label class="preset"><input type="radio" name="preset" value="pacemakers" checked><span class="pn">Pacemaker waves</span><span class="pl">Rings race out, and the fastest clock wins</span></label>
+          <legend class="sr-only">가중치 프리셋</legend>
+          <label class="preset"><input type="radio" name="preset" value="pacemakers" checked><span class="pn">페이스메이커 파동</span><span class="pl">Rings race out, and the fastest clock wins</span></label>
           <label class="preset"><input type="radio" name="preset" value="ripples"><span class="pn">Ripple tank</span><span class="pl">Waves interfere, bounce and soak in</span></label>
           <label class="preset"><input type="radio" name="preset" value="turbulence"><span class="pn">Spiral turbulence</span><span class="pl">Beats too fast for the tissue shatter</span></label>
         </fieldset>
@@ -602,31 +602,31 @@
           <label class="btn"><input id="inputBinFile" class="sr-only" type="file" accept=".bin,application/octet-stream">Load .bin</label>
           <button class="btn" id="btnExportBin" type="button">Export .bin</button>
         </div>
-        <p class="micro">Raw float32 texture &middot; exactly 21,504 bytes</p>
+        <p class="micro">원시 float32 텍스처 · 정확히 21,504바이트</p>
       </section>
 
       <section class="panel" aria-labelledby="h-step">
-        <header class="panel-head"><span class="idx">05</span><h2 id="h-step">Step shader</h2></header>
+        <header class="panel-head"><span class="idx">05</span><h2 id="h-step">스텝 셰이더</h2></header>
         <div class="slider">
-          <div class="slider-head"><label for="sliderStepsPerFrame">Steps per frame</label><output id="lblStepsPerFrame" for="sliderStepsPerFrame">4</output></div>
+          <div class="slider-head"><label for="sliderStepsPerFrame">프레임당 스텝 수</label><output id="lblStepsPerFrame" for="sliderStepsPerFrame">4</output></div>
           <input id="sliderStepsPerFrame" type="range" min="1" max="12" step="1" value="4">
         </div>
         <div class="slider">
-          <div class="slider-head"><label for="sliderUpdateProb">Update probability <i>p</i></label><output id="lblUpdateProb" for="sliderUpdateProb">0.60</output></div>
+          <div class="slider-head"><label for="sliderUpdateProb">갱신 확률 <i>p</i></label><output id="lblUpdateProb" for="sliderUpdateProb">0.60</output></div>
           <input id="sliderUpdateProb" type="range" min="0.10" max="1.00" step="0.05" value="0.60">
         </div>
         <p class="panel-note" style="margin-top: 10px">Each step, a hash of the cell&rsquo;s position and the step count decides whether it updates; the rest keep their state and skip the neighborhood reads entirely.</p>
       </section>
 
       <section class="panel" aria-labelledby="h-weights">
-        <header class="panel-head"><span class="idx">06</span><h2 id="h-weights">Weight texture</h2><span class="aside" id="weightNonzero"></span></header>
+        <header class="panel-head"><span class="idx">06</span><h2 id="h-weights">가중치 텍스처</h2><span class="aside" id="weightNonzero"></span></header>
         <div class="wmap">
           <div class="wmap-cols" aria-hidden="true"><span>identity</span><span>Sobel x</span><span>Sobel y</span><span>Laplacian</span></div>
           <div class="wmap-rows" aria-hidden="true"><span>W1</span><span>W2</span><span>b</span></div>
-          <canvas id="weightMinimapCanvas" role="img" aria-label="The 64 by 21 weight texture, one square per weight. Hover to read one."></canvas>
+          <canvas id="weightMinimapCanvas" role="img" aria-label="64 × 21 가중치 텍스처이며 가중치 하나당 정사각형 하나입니다. 마우스를 올리면 값을 읽을 수 있습니다."></canvas>
         </div>
-        <p class="wread" id="weightReadout" aria-live="polite">Each texel is drawn as four squares (r g / b a). Hover or tap one to see what it connects.</p>
-        <p class="scale-key"><span><i class="neg"></i>negative</span><span><i class="pos"></i>positive</span><span>dark = 0</span></p>
+        <p class="wread" id="weightReadout" aria-live="polite">각 텍셀은 네 개의 정사각형(r g / b a)으로 그려집니다. 마우스를 올리거나 눌러 무엇을 연결하는지 확인하세요.</p>
+        <p class="scale-key"><span><i class="neg"></i>음수</span><span><i class="pos"></i>양수</span><span>어두움 = 0</span></p>
       </section>
     </div>
   </main>
@@ -634,50 +634,50 @@
   <section class="notes" aria-labelledby="how-title">
     <div class="notes-head">
       <p class="eyebrow">사용법</p>
-      <h2 id="how-title">One update, start to finish</h2>
+      <h2 id="how-title">한 번의 갱신, 처음부터 끝까지</h2>
     </div>
 
-    <ol class="pipeline" aria-label="The steps of one update">
-      <li><b>3 &times; 3</b><span>neighborhood, sixteen channels per cell</span></li>
-      <li><b>&times; 4</b><span>filters: identity, Sobel x, Sobel y, Laplacian</span></li>
-      <li><b>64</b><span>perception inputs per cell</span></li>
-      <li><b>64</b><span>hidden units, ReLU</span></li>
-      <li><b>16</b><span>deltas, with c0&ndash;c2 held at zero</span></li>
-      <li><b>s + &Delta;</b><span>added to the state, clamped to &plusmn;4</span></li>
+    <ol class="pipeline" aria-label="한 번의 갱신 단계">
+      <li><b>3 &times; 3</b><span>이웃, 셀당 열여섯 채널</span></li>
+      <li><b>&times; 4</b><span>필터: 항등, Sobel x, Sobel y, 라플라시안</span></li>
+      <li><b>64</b><span>셀당 지각 입력</span></li>
+      <li><b>64</b><span>은닉 유닛, ReLU</span></li>
+      <li><b>16</b><span>델타, c0–c2는 0으로 고정</span></li>
+      <li><b>s + &Delta;</b><span>상태에 더해지고 ±4로 제한</span></li>
     </ol>
 
     <div class="notes-grid">
       <article>
-        <h3>Sixteen channels in four textures</h3>
-        <p>The state lives in four RGBA16F textures of four channels each. One fragment-shader pass reads all four and writes four render targets at once (WebGL2&rsquo;s multiple render targets), so every channel updates together. Two copies take turns: one is read while the other is written.</p>
-        <p>c0&ndash;c2 are the inputs you paint. The network reads them but can never change them. c3 is the readout, shown as &sigma;(2&middot;c3), and c4&ndash;c15 are hidden working memory.</p>
+        <h3>네 텍스처에 담긴 열여섯 채널</h3>
+        <p>상태는 각각 네 채널을 가진 RGBA16F 텍스처 네 개에 있습니다. 프래그먼트 셰이더 패스 한 번이 넷을 모두 읽고 렌더 타깃 넷에 동시에 쓰므로(WebGL2의 다중 렌더 타깃) 모든 채널이 함께 갱신됩니다. 사본 두 개가 번갈아 쓰이며, 하나를 읽는 동안 다른 하나에 씁니다.</p>
+        <p>c0–c2는 여러분이 그리는 입력입니다. 신경망은 이를 읽을 수만 있고 바꿀 수는 없습니다. c3은 σ(2·c3)로 표시되는 판독값이고, c4–c15는 은닉 작업 메모리입니다.</p>
       </article>
       <article>
-        <h3>What a cell sees</h3>
-        <p>Every channel passes through four 3&nbsp;&times;&nbsp;3 filters: identity, Sobel x and Sobel y (scaled by &frac18;) and a Laplacian (scaled by 1/16). The grid wraps at its edges, so every cell has eight neighbors. Sixteen channels times four filters gives 64 numbers per cell: the perception step of Growing Neural Cellular Automata with a Laplacian added.</p>
+        <h3>셀이 보는 것</h3>
+        <p>모든 채널은 네 개의 3 × 3 필터, 즉 항등, Sobel x와 Sobel y(⅛ 배율), 라플라시안(1/16 배율)을 거칩니다. 격자는 가장자리에서 이어지므로 모든 셀에 이웃이 여덟 개 있습니다. 열여섯 채널 곱하기 필터 네 개로 셀당 64개의 숫자가 나옵니다. 이것이 라플라시안을 더한 Growing Neural Cellular Automata의 지각 단계입니다.</p>
       </article>
       <article>
-        <h3>A network in every cell</h3>
-        <p>A dense layer maps the 64 inputs to 64 ReLU units, and a second maps those to 16 deltas: 5,120 multiply-adds per cell per step. The shader computes four hidden units at a time and folds each group straight into the output, so the hidden layer is never stored. A random gate updates each cell with probability <i>p</i>, so cells don&rsquo;t move in lockstep.</p>
+        <h3>모든 셀 안의 신경망</h3>
+        <p>완전연결 층이 64개 입력을 64개의 ReLU 유닛으로 보내고, 두 번째 층이 이를 16개의 델타로 보냅니다. 셀당 스텝당 곱셈-덧셈이 5,120번입니다. 셰이더는 은닉 유닛을 네 개씩 계산해 각 묶음을 곧바로 출력에 합치므로 은닉층은 저장되지 않습니다. 무작위 게이트가 각 셀을 다음 확률로 갱신합니다: <i>p</i>, so cells don&rsquo;t move in lockstep.</p>
       </article>
       <article>
-        <h3>Weights in a 64 &times; 21 texture</h3>
-        <p>All 5,376 parameters sit in one RGBA32F texture. Rows 0&ndash;15 hold W1 (a row per four hidden units, a column per input), rows 16&ndash;19 hold W2 (a row per four output channels, a column per hidden unit), and row 20 holds the biases: b1 in columns 0&ndash;15, b2 in 16&ndash;19. Inputs run filter by filter: 0&ndash;15 identity, 16&ndash;31 Sobel x, 32&ndash;47 Sobel y, 48&ndash;63 Laplacian.</p>
-        <p>A .bin file is that texture as raw little-endian float32, row 0 first and RGBA within each texel.</p>
+        <h3>64 × 21 텍스처에 담긴 가중치</h3>
+        <p>5,376개의 모든 매개변수가 RGBA32F 텍스처 하나에 있습니다. 0–15행은 W1(은닉 유닛 네 개당 한 행, 입력당 한 열), 16–19행은 W2(출력 채널 네 개당 한 행, 은닉 유닛당 한 열), 20행은 편향(b1은 0–15열, b2는 16–19열)을 담습니다. 입력은 필터별로 이어집니다: 0–15 항등, 16–31 Sobel x, 32–47 Sobel y, 48–63 라플라시안.</p>
+        <p>.bin 파일은 그 텍스처를 원시 little-endian float32로, 0행부터 텍셀 안에서는 RGBA 순으로 저장한 것입니다.</p>
       </article>
     </div>
 
     <aside class="callout">
-      <h3>About the three presets</h3>
+      <h3>세 가지 프리셋 소개</h3>
       <p>They are wired by hand, not trained: each is a textbook equation written as one hidden layer. A linear term costs a pair of ReLU units, one passing +x and one passing &minus;x. A threshold costs two more, a steep ramp clipped at 0 and 1. A term that should act only inside a painted sensor gets a pair whose bias keeps it switched off wherever that sensor is 0. Pacemaker waves and Spiral turbulence are the same excitable medium (a piecewise-linear FitzHugh&ndash;Nagumo model) with different recovery rates; the ripple tank is the damped wave equation, driven by a clock that every cell keeps. Hover the weight map to trace any term. To try trained weights, export a .bin to see the layout, then load your own.</p>
     </aside>
 
-    <p class="sources">Background: <a href="https://distill.pub/2020/growing-ca/">Growing Neural Cellular Automata</a> (Mordvintsev, Randazzo, Niklasson and Levin, Distill, 2020) introduced the Sobel perception, residual update and random per-cell updates used here. Everything runs on your GPU; nothing is uploaded.</p>
+    <p class="sources">배경: <a href="https://distill.pub/2020/growing-ca/">Growing Neural Cellular Automata</a> (Mordvintsev, Randazzo, Niklasson and Levin, Distill, 2020) introduced the Sobel perception, residual update and random per-cell updates used here. Everything runs on your GPU; nothing is uploaded.</p>
   </section>
 
   <footer class="foot">
-    <a href="./">&larr; Back to Learn</a>
-    <span>Part of The Grove</span>
+    <a href="./">← 배우기로 돌아가기</a>
+    <span>The Grove의 일부</span>
   </footer>
 </div>
 
@@ -686,15 +686,15 @@
 <dialog class="shaders" id="shaderModal" aria-labelledby="shaderTitle">
   <div class="dlg-head">
     <div>
-      <h2 id="shaderTitle">GLSL ES 3.00 shaders</h2>
-      <p>Each pass draws one full-screen triangle. The step and brush passes write all four state textures at once.</p>
+      <h2 id="shaderTitle">GLSL ES 3.00 셰이더</h2>
+      <p>각 패스는 전체 화면 삼각형 하나를 그립니다. 스텝 패스와 브러시 패스는 네 개의 상태 텍스처에 동시에 씁니다.</p>
     </div>
     <button class="btn btn-ghost" id="btnCloseShaderModal" type="button">닫기</button>
   </div>
-  <div class="seg dlg-tabs" role="group" aria-label="Shader">
+  <div class="seg dlg-tabs" role="group" aria-label="셰이더">
     <button type="button" data-src="step" aria-pressed="true">한 단계</button>
-    <button type="button" data-src="brush" aria-pressed="false">Brush</button>
-    <button type="button" data-src="display" aria-pressed="false">Display</button>
+    <button type="button" data-src="brush" aria-pressed="false">브러시</button>
+    <button type="button" data-src="display" aria-pressed="false">표시</button>
   </div>
   <pre class="code" id="shaderSourcePreview" tabindex="0"></pre>
 </dialog>
@@ -1127,7 +1127,7 @@ void main() {
     // One hidden unit, ReLU(sum of w * input + bias), feeding each listed channel delta with weight w
     function unit(inputs, bias, outputs) {
       const hIdx = nextUnit++;
-      if (hIdx > 63) throw new Error("A preset can use at most 64 hidden units.");
+      if (hIdx > 63) throw new Error("프리셋은 은닉 유닛을 최대 64개까지 쓸 수 있습니다.");
       for (const [inIdx, w] of inputs) setWeight(buf, 1, hIdx, inIdx, w);
       if (bias) setBias(buf, 1, hIdx, bias);
       for (const [ch, w] of outputs) setWeight(buf, 2, ch, hIdx, w);
@@ -1277,7 +1277,7 @@ void main() {
     fieldMsg.textContent = message;
     fieldMsg.hidden = false;
     document.getElementById("gpuStatusBadge").classList.add("bad");
-    document.getElementById("gpuStatusText").textContent = "GPU unavailable";
+    document.getElementById("gpuStatusText").textContent = "GPU 사용 불가";
   }
 
   const gl = canvas.getContext("webgl2", {
@@ -1288,12 +1288,12 @@ void main() {
   });
 
   if (!gl) {
-    showFieldMessage("This workbench needs WebGL2, and this browser didn’t provide it.");
+    showFieldMessage("이 워크벤치에는 WebGL2가 필요한데 이 브라우저가 제공하지 않았습니다.");
     throw new Error("WebGL2 is required for 4x RGBA16F Multiple Render Targets.");
   }
 
   if (!gl.getExtension("EXT_color_buffer_float")) {
-    showFieldMessage("This GPU can’t render into floating-point textures (EXT_color_buffer_float), which the sixteen-channel state needs.");
+    showFieldMessage("이 GPU는 열여섯 채널 상태에 필요한 부동소수점 텍스처(EXT_color_buffer_float)에 렌더링할 수 없습니다.");
     throw new Error("EXT_color_buffer_float is required.");
   }
 
@@ -1301,7 +1301,7 @@ void main() {
   canvas.addEventListener("webglcontextlost", (e) => {
     e.preventDefault();
     contextLost = true;
-    showFieldMessage("The GPU context was lost. Reload the page to start again.");
+    showFieldMessage("GPU 컨텍스트를 잃었습니다. 페이지를 새로고침해 다시 시작하세요.");
   });
 
   // Compile shader utility
@@ -1311,7 +1311,7 @@ void main() {
     gl.compileShader(sh);
     if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
       const info = gl.getShaderInfoLog(sh);
-      console.error("Shader compile error:", info);
+      console.error("셰이더 컴파일 오류:", info);
       throw new Error(info);
     }
     return sh;
@@ -1450,7 +1450,7 @@ void main() {
     ping = createMRTFramebuffer(w, h);
     pong = createMRTFramebuffer(w, h);
     if (!ping.complete || !pong.complete) {
-      showFieldMessage("This GPU can’t attach four RGBA16F render targets to one framebuffer, which the step pass needs.");
+      showFieldMessage("이 GPU는 스텝 패스에 필요한 RGBA16F 렌더 타깃 네 개를 하나의 프레임버퍼에 연결할 수 없습니다.");
     }
 
     // State memory (2 buffers * 4 attachments * w * h * 8 bytes for RGBA16F)
@@ -1896,13 +1896,13 @@ void main() {
 
   // Brushes
   const brushModeMap = {
-    obstacle: { code: 0, name: "Void" },
-    source:   { code: 1, name: "Emitter" },
-    anchor:   { code: 2, name: "Anchor" },
-    damage:   { code: 3, name: "Damage" },
-    erase:    { code: 4, name: "Eraser" }
+    obstacle: { code: 0, name: "공허" },
+    source:   { code: 1, name: "방출기" },
+    anchor:   { code: 2, name: "앵커" },
+    damage:   { code: 3, name: "손상" },
+    erase:    { code: 4, name: "지우개" }
   };
-  const brushNames = ["Void", "Emitter", "Anchor", "Damage", "Eraser"];
+  const brushNames = ["공허", "방출기", "앵커", "손상", "지우개"];
 
   function setPressed(selector, active) {
     document.querySelectorAll(selector).forEach((b) => b.setAttribute("aria-pressed", String(b === active)));
@@ -1953,7 +1953,7 @@ void main() {
   document.getElementById("btnCorruptHidden").addEventListener("click", () => {
     if (contextLost) return;
     applyGPUBrushPass(0, 0, 0, 5);
-    showToast("Scrambled the hidden state in 40% of cells.");
+    showToast("셀의 40%에서 은닉 상태를 뒤섞었습니다.");
   });
 
   document.getElementById("btnPunchObstacles").addEventListener("click", () => {
@@ -1964,13 +1964,13 @@ void main() {
       const rr = Math.floor(gridWidth * (0.035 + Math.random() * 0.04));
       applyGPUBrushPass(rx, ry, rr, 0);
     }
-    showToast("Dropped three random voids.");
+    showToast("무작위 공허 세 개를 놓았습니다.");
   });
 
   document.getElementById("btnResetScene").addEventListener("click", () => {
     if (contextLost) return;
     seedDefaultEngineeringScene();
-    showToast("Scene reset to the default pads and voids.");
+    showToast("장면을 기본 패드와 공허로 초기화했습니다.");
   });
 
   // Display mode & grid size
@@ -1995,7 +1995,7 @@ void main() {
   // Weight presets
   const presetMeta = {
     pacemakers: {
-      name: "Pacemaker waves",
+      name: "페이스메이커 파동",
       channels: { 4: "excitation", 5: "recovery", 6: "firing", 8: "heading x", 9: "heading y", 10: "front", 12: "echo", 13: "slow echo", 14: "slowest echo" },
       summary:
         "An excitable medium, written as a piecewise-linear FitzHugh–Nagumo model. A cell fires when its excitation (c4) climbs past a threshold, then stays refractory until its recovery (c5) wears off, so each front leaves a dead zone behind it and colliding fronts annihilate. Emitters (c0) carry enough current to fire on their own; anchors (c2) carry less, so they fire more slowly, and voids (c1) can’t fire at all. Within a minute or so the emitters’ faster rings push back the anchors’ and take them over. c6 copies the firing gate, c8–c9 point the way each wave travels, and c12–c14 remember recent firing at three speeds."
@@ -2069,7 +2069,7 @@ void main() {
     a.click();
     document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast("Exported 21,504 bytes of weights.");
+    showToast("가중치 21,504바이트를 내보냈습니다.");
   });
 
   // Step shader uniforms

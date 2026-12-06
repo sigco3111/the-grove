@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Loop Engineering in Antigravity — Plain Language Guide & Simulator</title>
+  <title>Antigravity의 루프 엔지니어링 — 쉬운 설명과 시뮬레이터</title>
   <meta name="description" content="An interactive, beginner-friendly visual guide explaining Loop Engineering, AI safety guardrails, and autonomous decision cycles in Google Antigravity.">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800&family=Share+Tech+Mono&display=swap');
@@ -657,46 +657,46 @@
     
     <!-- Top Header Navigation -->
     <header>
-      <a href="index.html" class="back-btn">&larr; Back to Learn Hub</a>
+      <a href="index.html" class="back-btn">← 배우기 허브로 돌아가기</a>
 
       <div class="nav-tabs">
-        <a href="#topology" class="nav-link">Decision Cycle</a>
-        <a href="#architecture" class="nav-link">Loop Spectrum</a>
-        <a href="#principles" class="nav-link">Safety Principles</a>
-        <a href="#trajectory" class="nav-link">Case Study</a>
-        <a href="#simulator" class="nav-link">Live Simulator</a>
+        <a href="#topology" class="nav-link">의사결정 사이클</a>
+        <a href="#architecture" class="nav-link">루프 스펙트럼</a>
+        <a href="#principles" class="nav-link">안전 원칙</a>
+        <a href="#trajectory" class="nav-link">사례 연구</a>
+        <a href="#simulator" class="nav-link">라이브 시뮬레이터</a>
       </div>
 
       <div class="brand-badge">
         <span class="pulse-dot"></span>
-        Antigravity Loop V2.0
+        Antigravity 루프 V2.0
       </div>
     </header>
 
     <!-- Hero Section -->
     <section class="hero">
-      <div class="hero-eyebrow">How Autonomous AI Thinks, Acts &amp; Verifies</div>
+      <div class="hero-eyebrow">자율 AI는 어떻게 생각하고, 행동하고, 검증하는가</div>
       <h1>안티그래비티의 루프 엔지니어링</h1>
       <p class="hero-subtitle">
-        Loop Engineering is the strategy of connecting an AI model to an environment through continuous feedback loops. Instead of making blind guesses, the AI inspects real evidence, sets safety boundaries, tests its own actions, and remembers past mistakes.
+        루프 엔지니어링은 AI 모델을 지속적인 피드백 루프로 환경에 연결하는 전략입니다. 맹목적으로 추측하는 대신 AI가 실제 증거를 살피고, 안전 경계를 정하고, 자신의 행동을 시험하고, 과거의 실수를 기억합니다.
       </p>
 
       <div class="hero-metrics">
         <div class="metric-card">
-          <div class="metric-val">Fact-Based</div>
-          <div class="metric-label">Inspects Actual System Data</div>
+          <div class="metric-val">사실 기반</div>
+          <div class="metric-label">실제 시스템 데이터를 점검</div>
         </div>
         <div class="metric-card">
-          <div class="metric-val">Sandboxed</div>
-          <div class="metric-label">Delegates Safely to Helpers</div>
+          <div class="metric-val">샌드박스</div>
+          <div class="metric-label">도우미에게 안전하게 위임</div>
         </div>
         <div class="metric-card">
-          <div class="metric-val">Rule-Bound</div>
-          <div class="metric-label">Follows Strict Safety Policies</div>
+          <div class="metric-val">규칙 준수</div>
+          <div class="metric-label">엄격한 안전 정책을 따름</div>
         </div>
         <div class="metric-card">
-          <div class="metric-val">Self-Learning</div>
-          <div class="metric-label">Never Repeats a Mistake</div>
+          <div class="metric-val">자기 학습</div>
+          <div class="metric-label">같은 실수를 반복하지 않음</div>
         </div>
       </div>
     </section>
@@ -705,37 +705,37 @@
     <section id="topology" class="card-panel">
       <div class="section-title">
         <span class="section-tag">01</span>
-        The 5-Step AI Decision Cycle
+        5단계 AI 의사결정 사이클
       </div>
       <p class="section-desc">
-        Click any stage in the interactive loop diagram below to see how Antigravity guides AI agents through an orderly, secure cycle of observation, planning, action, verification, and memory.
+        아래 인터랙티브 루프 다이어그램의 단계를 눌러, Antigravity가 AI 에이전트를 관찰, 계획, 실행, 검증, 기억의 질서 있고 안전한 사이클로 어떻게 이끄는지 확인하세요.
       </p>
 
       <div class="loop-topology-container">
         <div class="canvas-wrapper">
           <canvas id="topology-canvas"></canvas>
-          <div class="topology-overlay-hint">💡 Click or hover any stage to inspect how it works</div>
+          <div class="topology-overlay-hint">💡 단계를 누르거나 가리켜 동작 방식을 확인하세요</div>
         </div>
 
         <div class="node-detail-panel" id="node-detail">
           <div class="node-detail-header">
             <div class="node-icon-badge" id="node-icon" style="background: rgba(16, 185, 129, 0.2); color: var(--emerald);">1</div>
             <div>
-              <div class="node-detail-title" id="node-title">Inspect Evidence (Gather Facts)</div>
-              <div style="font-size: 0.75rem; color: var(--text-dim);" id="node-subtitle">Step 1 of 5</div>
+              <div class="node-detail-title" id="node-title">증거 점검 (사실 수집)</div>
+              <div style="font-size: 0.75rem; color: var(--text-dim);" id="node-subtitle">5단계 중 1단계</div>
             </div>
           </div>
           <div class="node-detail-body" id="node-body">
-            <p>The AI starts every task by gathering real, objective facts from the environment:</p>
-            <h4>What the AI inspects</h4>
+            <p>AI는 모든 작업을 환경에서 실제의 객관적 사실을 모으는 것으로 시작합니다:</p>
+            <h4>AI가 점검하는 것</h4>
             <ul>
-              <li>Actual system status and raw log files</li>
-              <li>Security policies and user guidelines</li>
-              <li>Inbox messages from helper AI assistants</li>
-              <li>A memory list of past mistakes to avoid</li>
+              <li>실제 시스템 상태와 원본 로그 파일</li>
+              <li>보안 정책과 사용자 지침</li>
+              <li>도우미 AI 어시스턴트가 보낸 받은편지함 메시지</li>
+              <li>피해야 할 과거 실수의 기억 목록</li>
             </ul>
-            <h4>Golden Rule</h4>
-            <div class="code-chip">Don't guess what went wrong. Inspect the real error reports first.</div>
+            <h4>황금률</h4>
+            <div class="code-chip">무엇이 잘못됐는지 추측하지 마세요. 먼저 실제 오류 보고서를 점검하세요.</div>
           </div>
         </div>
       </div>
@@ -745,66 +745,66 @@
     <section id="architecture" class="card-panel">
       <div class="section-title">
         <span class="section-tag">02</span>
-        The 4 Types of AI Feedback Loops
+        AI 피드백 루프 4가지
       </div>
       <p class="section-desc">
-        Antigravity uses four distinct feedback loops operating across different timeframes to keep work safe, focused, and accurate.
+        Antigravity는 서로 다른 시간 척도에서 작동하는 네 가지 피드백 루프로 작업을 안전하고, 집중되고, 정확하게 유지합니다.
       </p>
 
       <div class="loops-grid">
         <div class="loop-type-card">
           <div class="loop-type-header">
-            <span class="loop-type-pill pill-inner">Action Loop</span>
-            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-dim);">Instant Feedback</span>
+            <span class="loop-type-pill pill-inner">행동 루프</span>
+            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-dim);">즉각 피드백</span>
           </div>
-          <h3>Direct Action Loop</h3>
-          <p>Instant feedback for routine tasks (e.g. AI proposes a small change &rarr; system checks syntax &rarr; AI fixes any immediate typos). Think of it like smart auto-correct for complex workflows.</p>
+          <h3>직접 행동 루프</h3>
+          <p>일상 작업에 대한 즉각 피드백입니다(예: AI가 작은 변경을 제안 → 시스템이 구문을 검사 → AI가 즉시 오타를 수정). 복잡한 워크플로를 위한 똑똑한 자동 고침이라고 생각하세요.</p>
           <div class="loop-type-specs">
-            <div><span class="spec-key">Speed:</span> <span class="spec-val">Sub-second</span></div>
-            <div><span class="spec-key">Risk Level:</span> <span class="spec-val">Minimal (Local Scope)</span></div>
-            <div><span class="spec-key">목적:</span> <span class="spec-val">Quick syntax &amp; formatting fixes</span></div>
+            <div><span class="spec-key">속도:</span> <span class="spec-val">1초 미만</span></div>
+            <div><span class="spec-key">위험 수준:</span> <span class="spec-val">최소 (로컬 범위)</span></div>
+            <div><span class="spec-key">목적:</span> <span class="spec-val">빠른 구문 및 서식 수정</span></div>
           </div>
         </div>
 
         <div class="loop-type-card">
           <div class="loop-type-header">
-            <span class="loop-type-pill pill-subagent">Helper Network</span>
-            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-dim);">Isolated Sandboxes</span>
+            <span class="loop-type-pill pill-subagent">도우미 네트워크</span>
+            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-dim);">격리된 샌드박스</span>
           </div>
-          <h3>Assistant Delegation Loop</h3>
-          <p>The primary AI delegates heavy research or risk-heavy experiments to specialized helper AI assistants running safely inside isolated sandboxes, protecting the main workspace.</p>
+          <h3>어시스턴트 위임 루프</h3>
+          <p>주 AI는 무거운 조사나 위험이 큰 실험을 격리된 샌드박스 안에서 안전하게 돌아가는 전문 도우미 AI 어시스턴트에게 위임해 메인 작업 공간을 보호합니다.</p>
           <div class="loop-type-specs">
-            <div><span class="spec-key">Security:</span> <span class="spec-val">Sandboxed &amp; Isolated</span></div>
-            <div><span class="spec-key">Clutter:</span> <span class="spec-val">Zero main context bloat</span></div>
-            <div><span class="spec-key">Communication:</span> <span class="spec-val">Structured status reports</span></div>
+            <div><span class="spec-key">보안:</span> <span class="spec-val">샌드박스 및 격리</span></div>
+            <div><span class="spec-key">군더더기:</span> <span class="spec-val">메인 컨텍스트 부풀림 없음</span></div>
+            <div><span class="spec-key">소통:</span> <span class="spec-val">구조화된 상태 보고</span></div>
           </div>
         </div>
 
         <div class="loop-type-card">
           <div class="loop-type-header">
-            <span class="loop-type-pill pill-memory">Persistent Memory</span>
+            <span class="loop-type-pill pill-memory">영속 메모리</span>
             <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-dim);">계속</span>
           </div>
-          <h3>Self-Improvement Memory Loop</h3>
-          <p>When the AI receives a correction or hits a failure, it records the anti-pattern in <code>tasks/lessons.md</code>. This permanent memory automatically constrains all future AI actions.</p>
+          <h3>자기 개선 메모리 루프</h3>
+          <p>AI가 수정 지시를 받거나 실패하면 안티패턴을 다음에 기록합니다: <code>tasks/lessons.md</code>. 이 영구 메모리가 이후 모든 AI 행동을 자동으로 제약합니다.</p>
           <div class="loop-type-specs">
-            <div><span class="spec-key">범위:</span> <span class="spec-val">Permanent / Project-wide</span></div>
-            <div><span class="spec-key">Trigger:</span> <span class="spec-val">User correction or policy alert</span></div>
-            <div><span class="spec-key">Memory File:</span> <span class="spec-val">tasks/lessons.md</span></div>
+            <div><span class="spec-key">범위:</span> <span class="spec-val">영구 / 프로젝트 전체</span></div>
+            <div><span class="spec-key">트리거:</span> <span class="spec-val">사용자 수정 또는 정책 경고</span></div>
+            <div><span class="spec-key">메모리 파일:</span> <span class="spec-val">tasks/lessons.md</span></div>
           </div>
         </div>
 
         <div class="loop-type-card">
           <div class="loop-type-header">
-            <span class="loop-type-pill pill-cron">Watchdog Loop</span>
+            <span class="loop-type-pill pill-cron">감시 루프</span>
             <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-dim);">배경</span>
           </div>
-          <h3>Automated Monitoring Loop</h3>
-          <p>Background timers and health checkers monitor long-running operations or remote cloud deployments, automatically alerting the AI if something stalls or fails.</p>
+          <h3>자동 모니터링 루프</h3>
+          <p>백그라운드 타이머와 상태 점검기가 장시간 작업이나 원격 클라우드 배포를 감시하고, 멈추거나 실패하면 AI에게 자동으로 알립니다.</p>
           <div class="loop-type-specs">
-            <div><span class="spec-key">Monitoring:</span> <span class="spec-val">Background &amp; Scheduled</span></div>
-            <div><span class="spec-key">메커니즘:</span> <span class="spec-val">Schedule &amp; Cron timers</span></div>
-            <div><span class="spec-key">Benefit:</span> <span class="spec-val">No endless waiting or CPU waste</span></div>
+            <div><span class="spec-key">모니터링:</span> <span class="spec-val">백그라운드 및 예약</span></div>
+            <div><span class="spec-key">메커니즘:</span> <span class="spec-val">스케줄 및 크론 타이머</span></div>
+            <div><span class="spec-key">이점:</span> <span class="spec-val">끝없는 대기나 CPU 낭비 없음</span></div>
           </div>
         </div>
       </div>
@@ -814,35 +814,35 @@
     <section id="principles" class="card-panel">
       <div class="section-title">
         <span class="section-tag">03</span>
-        4 Laws of Safe AI Loop Engineering
+        안전한 AI 루프 엔지니어링의 4가지 법칙
       </div>
       <p class="section-desc">
-        Core security and operational principles for controlling autonomous AI agents safely in enterprise settings.
+        기업 환경에서 자율 AI 에이전트를 안전하게 통제하기 위한 핵심 보안 및 운영 원칙.
       </p>
 
       <div class="principles-grid">
         <div class="principle-card">
           <div class="principle-num">01</div>
-          <h3>Facts Over Assumptions</h3>
-          <p>Never let an AI guess why an issue happened. Force the AI to inspect raw system logs and evidence before making any changes.</p>
+          <h3>가정보다 사실</h3>
+          <p>AI가 문제의 원인을 추측하게 두지 마세요. 변경하기 전에 원본 시스템 로그와 증거를 점검하도록 강제하세요.</p>
         </div>
 
         <div class="principle-card">
           <div class="principle-num">02</div>
-          <h3>Strict Safety Guardrails</h3>
-          <p>Every autonomous loop must have clear stopping rules and boundaries to prevent the AI from repeating an action endlessly or making unapproved changes.</p>
+          <h3>엄격한 안전 가드레일</h3>
+          <p>모든 자율 루프에는 AI가 같은 행동을 끝없이 반복하거나 승인되지 않은 변경을 하지 못하게 하는 분명한 중단 규칙과 경계가 있어야 합니다.</p>
         </div>
 
         <div class="principle-card">
           <div class="principle-num">03</div>
-          <h3>Sandboxed Assistant Delegation</h3>
-          <p>Keep the main AI's workspace clean and secure by letting helper assistants handle exploratory background tasks inside isolated sandbox environments.</p>
+          <h3>샌드박스 어시스턴트 위임</h3>
+          <p>탐색적 백그라운드 작업은 격리된 샌드박스 환경의 도우미 어시스턴트가 맡게 해 주 AI의 작업 공간을 깨끗하고 안전하게 유지하세요.</p>
         </div>
 
         <div class="principle-card">
           <div class="principle-num">04</div>
-          <h3>Trust, But Verify</h3>
-          <p>Never take the AI's word that a task is complete. Require empirical proof—such as passing automated security checks and system health tests—before accepting a result.</p>
+          <h3>믿되, 검증하라</h3>
+          <p>작업이 끝났다는 AI의 말을 그대로 받아들이지 마세요. 결과를 받아들이기 전에 자동 보안 검사 통과나 시스템 상태 테스트 같은 실증 증거를 요구하세요.</p>
         </div>
       </div>
     </section>
@@ -851,27 +851,27 @@
     <section id="trajectory" class="card-panel">
       <div class="section-title">
         <span class="section-tag">04</span>
-        Interactive Case Study
+        인터랙티브 사례 연구
       </div>
       <p class="section-desc">
-        Step through a plain-language scenario: <em>Fixing a Security &amp; Rate-Limiting Defect in a Customer Portal</em> without interrupting live operations.
+        쉬운 말로 된 시나리오를 따라가 보세요: <em>고객 포털의 보안 및 속도 제한 결함 고치기</em> 실서비스를 중단하지 않고.
       </p>
 
       <div class="trajectory-container">
         <div class="trajectory-controls">
-          <div class="step-indicator" id="step-counter">Step 1 of 5: Inspecting Evidence</div>
+          <div class="step-indicator" id="step-counter">5단계 중 1단계: 증거 점검</div>
           <div class="btn-group">
-            <button class="action-btn" id="prev-step-btn" disabled>&larr; Previous Step</button>
-            <button class="action-btn primary" id="next-step-btn">Next Step &rarr;</button>
-            <button class="action-btn" id="auto-play-btn">▶ Auto-Play</button>
+            <button class="action-btn" id="prev-step-btn" disabled>← 이전 단계</button>
+            <button class="action-btn primary" id="next-step-btn">다음 단계 →</button>
+            <button class="action-btn" id="auto-play-btn">▶ 자동 재생</button>
           </div>
         </div>
 
         <div class="trajectory-log-window">
           <div class="log-meta-bar">
-            <div>STAGE: <span class="log-phase phase-observe" id="traj-phase">1. INSPECT EVIDENCE</span></div>
-            <div>AI WORKLOAD: <span style="color: var(--cyan);" id="traj-tokens">Focused &amp; Clean</span></div>
-            <div>ACTION: <span style="color: var(--amber);" id="traj-tool">Reading Security System Logs</span></div>
+            <div>단계: <span class="log-phase phase-observe" id="traj-phase">1. 증거 점검</span></div>
+            <div>AI 작업량: <span style="color: var(--cyan);" id="traj-tokens">집중되고 깔끔함</span></div>
+            <div>동작: <span style="color: var(--amber);" id="traj-tool">보안 시스템 로그 읽는 중</span></div>
           </div>
           <div class="log-content-area" id="traj-body">
             <!-- Dynamic step contents injected via JS -->
@@ -884,22 +884,22 @@
     <section id="simulator" class="card-panel">
       <div class="section-title">
         <span class="section-tag">05</span>
-        Live Loop Simulator Sandbox
+        라이브 루프 시뮬레이터 샌드박스
       </div>
       <p class="section-desc">
-        Watch autonomous AI agent loops resolve incoming system tasks in real-time. Adjust the safety controls and speed below to see how helper assistants, guardrails, and memory retention impact task resolution.
+        자율 AI 에이전트 루프가 들어오는 시스템 작업을 실시간으로 해결하는 모습을 보세요. 아래에서 안전 제어와 속도를 조절해 도우미 어시스턴트, 가드레일, 기억 유지가 작업 해결에 어떤 영향을 주는지 확인하세요.
       </p>
 
       <!-- Explainer Guide Box -->
       <div style="background: rgba(10, 14, 26, 0.85); border: 1px solid var(--bg-surface-border); border-radius: 12px; padding: 1.2rem; margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--text-muted);">
         <div style="font-weight: 700; color: var(--cyan); margin-bottom: 0.6rem; font-family: var(--font-mono); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.08em; display: flex; align-items: center; gap: 0.5rem;">
-          💡 What am I looking at in this simulation?
+          💡 이 시뮬레이션에서 무엇을 보고 있나요?
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; line-height: 1.5;">
-          <div><strong style="color: var(--cyan);">1. Incoming Incidents:</strong> System tasks arrive on the left (e.g. <em>Access Control Flaw</em>, <em>Rate-Limit Spike</em>).</div>
-          <div><strong style="color: var(--amber);">2. 5-Stage Agent Loops:</strong> AI Assistants pick up tasks and cycle through <code>Inspect</code> &rarr; <code>Plan</code> &rarr; <code>Act</code> &rarr; <code>Verify</code> &rarr; <code>Remember</code>.</div>
-          <div><strong style="color: var(--purple);">3. Audit Shields:</strong> Green audit rings verify the fix before moving tasks to the <strong>Verified Vault</strong>.</div>
-          <div><strong style="color: var(--emerald);">4. Memory Bank:</strong> When Memory is enabled, past incident fixes are remembered so similar future tasks resolve instantly without retries!</div>
+          <div><strong style="color: var(--cyan);">1. 들어오는 사건:</strong> 시스템 작업이 왼쪽에서 들어옵니다(예: <em>접근 제어 결함</em>, <em>속도 제한 급증</em>).</div>
+          <div><strong style="color: var(--amber);">2. 5단계 에이전트 루프:</strong> AI 어시스턴트가 작업을 맡아 다음을 순환합니다 <code>Inspect</code> &rarr; <code>Plan</code> &rarr; <code>Act</code> &rarr; <code>Verify</code> &rarr; <code>Remember</code>.</div>
+          <div><strong style="color: var(--purple);">3. 감사 방패:</strong> 초록색 감사 링이 수정을 검증한 뒤 작업을 다음으로 옮깁니다: <strong>검증 금고</strong>.</div>
+          <div><strong style="color: var(--emerald);">4. 메모리 뱅크:</strong> 메모리가 켜져 있으면 과거 사건의 수정 내용이 기억되어 비슷한 미래 작업이 재시도 없이 즉시 해결됩니다!</div>
         </div>
       </div>
 
@@ -907,7 +907,7 @@
         <div class="sim-controls-panel">
           <div class="control-group">
             <label>
-              Simulation Speed
+              시뮬레이션 속도
               <span class="control-val" id="val-speed">0.50x (Readable)</span>
             </label>
             <input type="range" id="input-speed" min="0.1" max="1.5" step="0.1" value="0.5">
@@ -915,7 +915,7 @@
 
           <div class="control-group">
             <label>
-              Helper AI Assistants
+              도우미 AI 어시스턴트
               <span class="control-val" id="val-swarm">3 Assistants</span>
             </label>
             <input type="range" id="input-swarm" min="1" max="8" value="3">
@@ -923,7 +923,7 @@
 
           <div class="control-group">
             <label>
-              Safety Guardrails
+              안전 가드레일
               <span class="control-val" id="val-guard">Strict Audit</span>
             </label>
             <input type="range" id="input-guard" min="1" max="3" value="3">
@@ -931,7 +931,7 @@
 
           <div class="control-group">
             <label>
-              System Unpredictability
+              시스템 예측 불가능성
               <span class="control-val" id="val-noise">15% Noise</span>
             </label>
             <input type="range" id="input-noise" min="0" max="50" value="15">
@@ -939,7 +939,7 @@
 
           <div class="control-group" style="margin-bottom: 0;">
             <label class="toggle-switch">
-              Remember Past Mistakes (Memory)
+              과거 실수 기억하기 (메모리)
               <input type="checkbox" id="input-memory" checked style="accent-color: var(--amber);">
             </label>
           </div>
@@ -953,19 +953,19 @@
           <div class="sim-telemetry-bar">
             <div class="tele-card">
               <div class="tele-val" id="tele-time">5.4s</div>
-              <div class="tele-label">Resolution Speed</div>
+              <div class="tele-label">해결 속도</div>
             </div>
             <div class="tele-card">
               <div class="tele-val" id="tele-tokens">94.2%</div>
-              <div class="tele-label">Efficiency Score</div>
+              <div class="tele-label">효율 점수</div>
             </div>
             <div class="tele-card">
               <div class="tele-val" id="tele-success">99.4%</div>
-              <div class="tele-label">Security Pass Rate</div>
+              <div class="tele-label">보안 통과율</div>
             </div>
             <div class="tele-card">
               <div class="tele-val" id="tele-thrashes" style="color: var(--purple);">0</div>
-              <div class="tele-label">Wasted Retries</div>
+              <div class="tele-label">낭비된 재시도</div>
             </div>
           </div>
         </div>
@@ -974,7 +974,7 @@
 
     <!-- Footer -->
     <footer>
-      Loop Engineering in Google Antigravity &middot; Part of <a href="index.html">The Grove Learn Hub</a>
+      Google Antigravity의 루프 엔지니어링 · 소속: <a href="index.html">The Grove 배우기 허브</a>
     </footer>
 
   </div>
@@ -1054,17 +1054,17 @@
       resizeTop();
 
       const nodes = [
-        { id: 1, title: '1. Inspect', sub: 'Gather Evidence', color: '#10b981', angle: -Math.PI / 2 },
-        { id: 2, title: '2. Plan', sub: 'Set Safety Rules', color: '#f59e0b', angle: -Math.PI / 2 + (Math.PI * 2 / 5) },
-        { id: 3, title: '3. Act', sub: 'Targeted Execution', color: '#38bdf8', angle: -Math.PI / 2 + (Math.PI * 2 / 5 * 2) },
-        { id: 4, title: '4. Verify', sub: 'Empirical Audit', color: '#a855f7', angle: -Math.PI / 2 + (Math.PI * 2 / 5 * 3) },
-        { id: 5, title: '5. Remember', sub: 'Continuous Memory', color: '#f43f5e', angle: -Math.PI / 2 + (Math.PI * 2 / 5 * 4) }
+        { id: 1, title: '1. Inspect', sub: '증거 수집', color: '#10b981', angle: -Math.PI / 2 },
+        { id: 2, title: '2. Plan', sub: '안전 규칙 설정', color: '#f59e0b', angle: -Math.PI / 2 + (Math.PI * 2 / 5) },
+        { id: 3, title: '3. Act', sub: '표적 실행', color: '#38bdf8', angle: -Math.PI / 2 + (Math.PI * 2 / 5 * 2) },
+        { id: 4, title: '4. Verify', sub: '실증 감사', color: '#a855f7', angle: -Math.PI / 2 + (Math.PI * 2 / 5 * 3) },
+        { id: 5, title: '5. Remember', sub: '지속적 기억', color: '#f43f5e', angle: -Math.PI / 2 + (Math.PI * 2 / 5 * 4) }
       ];
 
       const nodeDetailsData = {
         1: {
           icon: '1', color: 'var(--emerald)',
-          title: 'Inspect Evidence (Gather Facts)', sub: 'Step 1 of 5',
+          title: '증거 점검 (사실 수집)', sub: '5단계 중 1단계',
           body: `
             <p>The AI starts every task by gathering real, objective facts from the environment:</p>
             <h4>What the AI inspects</h4>
@@ -1080,7 +1080,7 @@
         },
         2: {
           icon: '2', color: 'var(--amber)',
-          title: 'Plan (Strategy & Safety Bounds)', sub: 'Step 2 of 5',
+          title: '계획 (전략과 안전 경계)', sub: '5단계 중 2단계',
           body: `
             <p>Formulate an explicit, step-by-step action plan before making system changes:</p>
             <h4>Planning Safeguards</h4>
@@ -1095,7 +1095,7 @@
         },
         3: {
           icon: '3', color: 'var(--cyan)',
-          title: 'Act (Targeted Execution)', sub: 'Step 3 of 5',
+          title: '실행 (표적 실행)', sub: '5단계 중 3단계',
           body: `
             <p>Make precise, minimal system updates or delegate tasks to helper AI assistants:</p>
             <h4>Execution Methods</h4>
@@ -1110,7 +1110,7 @@
         },
         4: {
           icon: '4', color: 'var(--purple)',
-          title: 'Verify (Empirical Audit)', sub: 'Step 4 of 5',
+          title: '검증 (실증 감사)', sub: '5단계 중 4단계',
           body: `
             <p>Gather concrete evidence proving that the AI's action resolved the issue safely:</p>
             <h4>Audit Procedures</h4>
@@ -1125,7 +1125,7 @@
         },
         5: {
           icon: '5', color: '#f43f5e',
-          title: 'Remember (Continuous Learning)', sub: 'Step 5 of 5',
+          title: '기억 (지속적 학습)', sub: '5단계 중 5단계',
           body: `
             <p>Feed lessons learned from mistakes directly back into permanent memory:</p>
             <h4>Memory Maintenance</h4>
@@ -1244,8 +1244,8 @@
         {
           step: 1,
           phase: '1. INSPECT EVIDENCE', phaseClass: 'phase-observe',
-          tokens: 'Focused & Clean',
-          tool: 'Reading Security System Logs',
+          tokens: '집중되고 깔끔함',
+          tool: '보안 시스템 로그 읽는 중',
           body: `
             <div style="color: var(--emerald); font-weight: 700;">[INCIDENT AUDIT: RATE-LIMIT BLOCK]</div>
             <p>An automated alert reported that legitimate customer logins were being blocked during peak traffic. The AI reads raw system logs to find the root cause:</p>
@@ -1258,8 +1258,8 @@
         {
           step: 2,
           phase: '2. PLAN SAFETY BOUNDS', phaseClass: 'phase-plan',
-          tokens: 'Focused & Clean',
-          tool: 'Formulating Action & Safety Plan',
+          tokens: '집중되고 깔끔함',
+          tool: '행동 및 안전 계획 수립 중',
           body: `
             <div style="color: var(--amber); font-weight: 700;">[SAFETY PLAN CREATED]</div>
             <p>The AI outlines an action plan with explicit safety guardrails before making changes:</p>
@@ -1273,8 +1273,8 @@
         {
           step: 3,
           phase: '3. ACT & DELEGATE', phaseClass: 'phase-act',
-          tokens: 'Focused & Clean',
-          tool: 'Updating Config & Spawning Helper Assistant',
+          tokens: '집중되고 깔끔함',
+          tool: '설정 갱신 및 도우미 어시스턴트 생성 중',
           body: `
             <div style="color: var(--cyan); font-weight: 700;">[SANDBOXED ASSISTANT DEPLOYED]</div>
             <p>The AI updates the threshold configuration and sends a helper assistant to test it safely:</p>
@@ -1287,8 +1287,8 @@
         {
           step: 4,
           phase: '4. VERIFY & AUDIT', phaseClass: 'phase-verify',
-          tokens: 'Focused & Clean',
-          tool: 'Running Automated Security Checks',
+          tokens: '집중되고 깔끔함',
+          tool: '자동 보안 검사 실행 중',
           body: `
             <div style="color: var(--purple); font-weight: 700;">[EMPIRICAL PROOF VERIFIED]</div>
             <p>The AI runs automated verification tests to confirm the fix succeeded:</p>
@@ -1301,13 +1301,13 @@
         {
           step: 5,
           phase: '5. REMEMBER LESSONS', phaseClass: 'phase-observe',
-          tokens: 'Focused & Clean',
-          tool: 'Updating Permanent Memory File',
+          tokens: '집중되고 깔끔함',
+          tool: '영구 메모리 파일 갱신 중',
           body: `
             <div style="color: var(--emerald); font-weight: 700;">[LESSON SAVED TO MEMORY]</div>
             <p>The AI records the incident rule in <code>tasks/lessons.md</code> to prevent future rate-limiting misconfigurations:</p>
             <div class="log-result-pass">
-              Memory Rule Saved: "Always benchmark rate-limit adjustments against peak traffic profiles before updating live security filters."
+              Memory Rule Saved: "실서비스 보안 필터를 갱신하기 전에 항상 속도 제한 조정을 피크 트래픽 프로파일에 대해 벤치마크하세요."
             </div>
           `
         }
@@ -1341,9 +1341,9 @@
         if (autoPlayTimer) {
           clearInterval(autoPlayTimer);
           autoPlayTimer = null;
-          this.textContent = '▶ Auto-Play';
+          this.textContent = '▶ 자동 재생';
         } else {
-          this.textContent = '⏸ Pause Replay';
+          this.textContent = '⏸ 재생 일시정지';
           autoPlayTimer = setInterval(() => {
             currentStepIdx = (currentStepIdx + 1) % stepsData.length;
             renderStep(currentStepIdx);
@@ -1389,10 +1389,10 @@
 
       // Incident Task Types
       const taskCatalog = [
-        { type: 'rate-limit', title: 'Rate-Limit Spike', color: '#38bdf8' },
-        { type: 'auth-flaw', title: 'Access Control Flaw', color: '#f59e0b' },
-        { type: 'config-leak', title: 'Config Secret Leak', color: '#f43f5e' },
-        { type: 'log-error', title: 'Unhandled Log Flaw', color: '#a855f7' }
+        { type: 'rate-limit', title: '속도 제한 급증', color: '#38bdf8' },
+        { type: 'auth-flaw', title: '접근 제어 결함', color: '#f59e0b' },
+        { type: 'config-leak', title: '설정 비밀 유출', color: '#f43f5e' },
+        { type: 'log-error', title: '처리되지 않은 로그 결함', color: '#a855f7' }
       ];
 
       const activeTasks = [];
@@ -1531,7 +1531,7 @@
         simCtx.fillStyle = '#38bdf8';
         simCtx.font = '700 11px JetBrains Mono';
         simCtx.textAlign = 'left';
-        simCtx.fillText('📥 INBOX', inboxX + 10, 32);
+        simCtx.fillText('📥 받은함', inboxX + 10, 32);
 
         // Draw Right Column: VAULT
         simCtx.fillStyle = 'rgba(15, 23, 42, 0.6)';
@@ -1543,7 +1543,7 @@
         simCtx.fillStyle = '#10b981';
         simCtx.font = '700 11px JetBrains Mono';
         simCtx.textAlign = 'left';
-        simCtx.fillText('🔐 VAULT', vaultX + 10, 32);
+        simCtx.fillText('🔐 금고', vaultX + 10, 32);
 
         // Draw Bottom Bar: MEMORY BANK
         simCtx.fillStyle = 'rgba(15, 23, 42, 0.75)';
@@ -1584,7 +1584,7 @@
           simCtx.fillStyle = '#64748b';
           simCtx.font = '10px Outfit';
           simCtx.textAlign = 'left';
-          simCtx.fillText('Enable Memory toggle to store lessons from past errors', margin + 145, memY + 27);
+          simCtx.fillText('메모리 토글을 켜면 과거 오류의 교훈을 저장합니다', margin + 145, memY + 27);
         }
 
         // Spawn timer (Slower, scaled to speed)
@@ -1620,7 +1620,7 @@
           if (t.hasGlitch) {
             simCtx.fillStyle = '#f43f5e';
             simCtx.font = '700 8px JetBrains Mono';
-            simCtx.fillText('⚠️ NOISE', cardX + 6, t.y + 29);
+            simCtx.fillText('⚠️ 노이즈', cardX + 6, t.y + 29);
           }
         });
 
@@ -1660,7 +1660,7 @@
             // Memory Recalled Fast-Track
             if (a.memoryRecalled) {
               a.state = 'VERIFY';
-              a.statusText = '🧠 LESSON RECALLED';
+              a.statusText = '🧠 교훈 상기됨';
               a.progress += dt;
 
               // Memory beam
@@ -1676,19 +1676,19 @@
 
               if (a.progress < 2.5) {
                 a.state = 'INSPECT';
-                a.statusText = '🔍 1. INSPECTING';
+                a.statusText = '🔍 1. 점검 중';
                 simCtx.fillStyle = 'rgba(56, 189, 248, 0.15)';
                 simCtx.fillRect(cardX, task.y, cardW, cardH);
               } else if (a.progress < 5.0) {
                 a.state = 'PLAN';
-                a.statusText = '📋 2. PLANNING';
+                a.statusText = '📋 2. 계획 중';
                 simCtx.beginPath();
                 simCtx.arc(a.x, a.y, 20, 0, Math.PI * 2);
                 simCtx.fillStyle = 'rgba(245, 158, 11, 0.15)';
                 simCtx.fill();
               } else if (a.progress < 7.5) {
                 a.state = 'ACT';
-                a.statusText = '⚡ 3. ACTING';
+                a.statusText = '⚡ 3. 실행 중';
                 simCtx.beginPath();
                 simCtx.moveTo(a.x, a.y);
                 simCtx.lineTo(cardX + cardW, task.y + 16);
@@ -1697,7 +1697,7 @@
                 simCtx.stroke();
               } else if (a.progress < 10.0) {
                 a.state = 'VERIFY';
-                a.statusText = '🛡️ 4. VERIFYING';
+                a.statusText = '🛡️ 4. 검증 중';
 
                 simCtx.beginPath();
                 simCtx.arc(cardX + (cardW / 2), task.y + 16, 20, 0, Math.PI * 2);
@@ -1713,7 +1713,7 @@
                   if (inMemory.checked) {
                     memoryLessons.add(task.type);
                     a.state = 'REMEMBER';
-                    a.statusText = '🧠 5. LESSON SAVED';
+                    a.statusText = '🧠 5. 교훈 저장됨';
                   } else {
                     a.progress = 0;
                   }
