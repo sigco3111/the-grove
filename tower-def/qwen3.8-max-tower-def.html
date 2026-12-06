@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GLOWGROT — A Sporekeeper's Vigil</title>
+<title>글로우그롯 — 포자지기의 철야</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%F0%9F%8D%84%3C/text%3E%3C/svg%3E">
 <style>
   :root{
@@ -216,12 +216,12 @@
 <div id="app">
   <header id="hud">
     <div class="hud-group">
-      <div class="stat" id="stat-lives" title="Heartspore integrity"><i class="ico">❥</i><b id="ui-lives">20</b></div>
-      <div class="stat" id="stat-motes" title="Lightmotes — spend to cultivate"><i class="ico">✦</i><b id="ui-motes">130</b></div>
+      <div class="stat" id="stat-lives" title="심장포자 무결성"><i class="ico">❥</i><b id="ui-lives">20</b></div>
+      <div class="stat" id="stat-motes" title="빛알갱이 — 가꾸는 데 쓰세요"><i class="ico">✦</i><b id="ui-motes">130</b></div>
     </div>
-    <div id="hud-title">the garden sleeps</div>
+    <div id="hud-title">정원이 잠들어 있다</div>
     <div class="hud-group">
-      <button class="hbtn" id="btn-speed" title="Game speed (F)">1×</button>
+      <button class="hbtn" id="btn-speed" title="게임 속도 (F)">1×</button>
       <button class="hbtn" id="btn-pause" title="일시정지 (P)">❚❚</button>
       <button class="hbtn on" id="btn-sound" title="소리">♪</button>
       <button class="hbtn" id="btn-codex" title="도감 (C)">✧</button>
@@ -230,16 +230,16 @@
 
   <main id="stage">
     <div id="wrap">
-      <canvas id="cv" width="960" height="600" role="img" aria-label="Glowgrot cavern battlefield"></canvas>
+      <canvas id="cv" width="960" height="600" role="img" aria-label="글로우그롯 동굴 전장"></canvas>
 
-      <div class="hint" id="hint">tap the cavern floor to cultivate</div>
+      <div class="hint" id="hint">동굴 바닥을 탭해 가꾸세요</div>
 
       <div id="banner" class="hide">
-        <div id="b-title">WAVE 1 — FIRST WHISPER</div>
-        <div id="b-line">They smell the light.</div>
+        <div id="b-title">웨이브 1 — 첫 속삭임</div>
+        <div id="b-line">그들은 빛 냄새를 맡는다.</div>
         <div id="b-row">
           <span id="b-count">—</span>
-          <button class="btn" id="btn-summon">Summon the Wave</button>
+          <button class="btn" id="btn-summon">웨이브 소환</button>
         </div>
       </div>
 
@@ -250,36 +250,32 @@
       <div id="tpanel" class="hide">
         <div class="tp-head">
           <canvas id="tp-icon" width="88" height="88"></canvas>
-          <div><b id="tp-name">Tower</b><span class="tp-tier" id="tp-tier">TIER I</span></div>
+          <div><b id="tp-name">Tower</b><span class="tp-tier" id="tp-tier">1단계</span></div>
           <button id="tp-close" aria-label="닫기">✕</button>
         </div>
         <div id="tp-flavor"></div>
         <div id="tp-stats"></div>
         <div id="tp-perk"></div>
         <div class="tp-actions">
-          <button class="btn" id="tp-up">Bloom ✦0</button>
-          <button class="btn ghost" id="tp-sell">Uproot +✦0</button>
+          <button class="btn" id="tp-up">개화 ✦0</button>
+          <button class="btn ghost" id="tp-sell">뽑기 +✦0</button>
         </div>
       </div>
 
       <div id="toasts"></div>
-      <div id="pauseveil" class="hide"><span>— the garden holds its breath —</span></div>
+      <div id="pauseveil" class="hide"><span>— 정원이 숨을 죽이고 있다 —</span></div>
     </div>
 
     <div class="overlay" id="ov-start">
       <div class="card">
         <h1>GLOWGROT</h1>
-        <div class="sub">a sporekeeper's vigil</div>
-        <p>Ten thousand years ago, the <b style="color:var(--teal)">First Spore</b> took root in a cavern beneath
-        the oldest forest, and its dreaming mycelium — the <b style="color:var(--gold)">Heartspore</b> — has kept the
-        dark gentle ever since. Tonight a chasm yawns in the deep, and the <b style="color:var(--rose)">Dusk Tide</b>,
-        eyeless things starved since before trees, climb toward the scent of light. The order of Sporekeepers is gone.
-        You are what remains. Grow the old gardens. Hold the vigil.</p>
+        <div class="sub">포자지기의 철야</div>
+        <p>1만 년 전,  <b style="color:var(--teal)">최초의 포자</b> 가 가장 오래된 숲 아래 동굴에 뿌리를 내렸고, 그 꿈꾸는 균사체 — <b style="color:var(--gold)">심장포자</b> — 는 그 뒤로 어둠을 부드럽게 지켜 왔다. 오늘 밤 깊은 곳에 균열이 벌어졌고, <b style="color:var(--rose)">황혼 조수</b>, 나무보다 먼저 굶주려 온 눈 없는 것들이 빛의 냄새를 향해 기어오른다. 포자지기 교단은 사라졌다. 남은 것은 당신뿐이다. 오래된 정원을 가꾸고 철야를 지켜라.</p>
         <ul class="rules">
-          <li><b>Cultivate</b> — tap any cavern floor to plant one of five living towers.</li>
-          <li><b>Bloom</b> — tap a tower to upgrade it, four blooms deep. Between waves you have time to tend.</li>
-          <li><b>생존</b> — 24 waves of the Tide. Each vigil grows a new, random vein.</li>
-          <li><b>Be bold</b> — summoning a wave early earns bonus lightmotes ✦.</li>
+          <li><b>가꾸기</b> — 동굴 바닥 아무 곳이나 탭해 살아 있는 타워 다섯 중 하나를 심으세요.</li>
+          <li><b>개화</b> — 타워를 탭해 업그레이드하세요. 개화 네 단계까지. 웨이브 사이에 돌볼 시간이 있습니다.</li>
+          <li><b>생존</b> — 조수의 24웨이브. 철야마다 새로운 무작위 맥이 자랍니다.</li>
+          <li><b>대담하게</b> — 웨이브를 일찍 소환하면 보너스 빛알갱이 ✦를 얻습니다.</li>
         </ul>
         <div class="rowbtns"><button class="btn" id="btn-begin" style="font-size:16px;padding:12px 34px">불침번 시작</button></div>
       </div>
@@ -292,8 +288,8 @@
         <p id="end-text"></p>
         <div class="endstats" id="end-stats"></div>
         <div class="rowbtns">
-          <button class="btn" id="btn-again">Grow a New Vein</button>
-          <button class="btn ghost" id="btn-endless">The Long Dusk (endless)</button>
+          <button class="btn" id="btn-again">새 맥 가꾸기</button>
+          <button class="btn ghost" id="btn-endless">긴 황혼 (무한)</button>
         </div>
       </div>
     </div>
@@ -301,7 +297,7 @@
     <div class="overlay hide" id="codex">
       <div class="card">
         <div style="display:flex;align-items:center">
-          <h2 style="border:none;margin:0;flex:1">Sporekeeper's Codex</h2>
+          <h2 style="border:none;margin:0;flex:1">포자지기 도감</h2>
           <button class="hbtn" id="btn-codex-close">✕</button>
         </div>
         <div id="cx-body"></div>
@@ -366,107 +362,107 @@ const Snd={
    DEFINITIONS
    ============================================================ */
 const TOWERS={
-  puff:{name:'Sporeling Puffball',col:'#a8ff6e',cost:50,role:'Rapid spore darts',
-    lore:'The gardener\u2019s first friend: cheerful, prolific, and only slightly sentient.',
+  puff:{name:'포자 퍼프볼',col:'#a8ff6e',cost:50,role:'빠른 포자 다트',
+    lore:'정원사의 첫 친구: 쾌활하고 다산이며 아주 조금만 지성이 있다.',
     tiers:[
       {dmg:7, rate:2.2, range:110},
       {cost:40, dmg:12, rate:2.4, range:120},
       {cost:70, dmg:17, rate:2.6, range:132},
       {cost:110,dmg:26, rate:2.8, range:145},
-      {cost:180,dmg:26, rate:3.0, range:158, twin:true, perk:'Twin Spores — every shot bursts in pairs.'},
+      {cost:180,dmg:26, rate:3.0, range:158, twin:true, perk:'쌍둥이 포자 — 사격마다 쌍으로 터집니다.'},
     ]},
-  lantern:{name:'Lantern Bloom',col:'#ffd166',cost:60,role:'Lures and slows the Tide',
-    lore:'Cave-things cannot ignore light. The Bloom weaponizes their longing.',
+  lantern:{name:'등불 꽃',col:'#ffd166',cost:60,role:'조수를 유인하고 늦춥니다',
+    lore:'동굴 생물은 빛을 외면하지 못한다. 꽃은 그들의 갈망을 무기로 삼는다.',
     tiers:[
       {slow:0.25, range:95, dps:0},
       {cost:50, slow:0.35, range:110, dps:4},
       {cost:85, slow:0.45, range:125, dps:8},
       {cost:140,slow:0.55, range:140, dps:13},
-      {cost:220,slow:0.62, range:155, dps:18, strobe:true, perk:'Strobe Pulse — every 4s the Bloom flashes and roots prey for a moment.'},
+      {cost:220,slow:0.62, range:155, dps:18, strobe:true, perk:'스트로브 펄스 — 4초마다 꽃이 번쩍여 먹잇감을 잠깐 뿌리 고정합니다.'},
     ]},
-  pitcher:{name:'Pitcher Maw',col:'#ff6f91',cost:80,role:'Lobbed acid, splashes groups',
-    lore:'It purrs when it is fed. Sporekeepers learn not to listen.',
+  pitcher:{name:'주머니 아가리',col:'#ff6f91',cost:80,role:'산을 던져 무리에 튑니다',
+    lore:'먹이를 주면 가르랑거린다. 포자지기는 듣지 않는 법을 배운다.',
     tiers:[
       {dmg:26, splash:46, rate:0.55, range:125},
       {cost:65, dmg:40, splash:52, rate:0.58, range:132},
       {cost:105,dmg:62, splash:58, rate:0.60, range:142},
       {cost:170,dmg:95, splash:66, rate:0.65, range:152},
-      {cost:260,dmg:140,splash:74, rate:0.70, range:162, pool:true, perk:'Digestive Pool — globs leave a churning acid pool on the vein.'},
+      {cost:260,dmg:140,splash:74, rate:0.70, range:162, pool:true, perk:'소화 웅덩이 — 덩어리가 맥에 들끓는 산성 웅덩이를 남깁니다.'},
     ]},
-  crystal:{name:'Crystalcap Resonator',col:'#7ce7ff',cost:90,role:'Long shards pierce lines',
-    lore:'Grown around one perfect note. Its shards still remember the chord.',
+  crystal:{name:'수정갓 공명기',col:'#7ce7ff',cost:90,role:'긴 파편이 줄을 관통합니다',
+    lore:'하나의 완벽한 음을 중심으로 자랐다. 파편은 아직 그 화음을 기억한다.',
     tiers:[
       {dmg:34, rate:0.80, range:170},
       {cost:70, dmg:52, rate:0.85, range:185},
       {cost:115,dmg:80, rate:0.90, range:200},
       {cost:185,dmg:120,rate:0.95, range:215},
-      {cost:300,dmg:175,rate:1.00, range:232, shatter:true, perk:'Shatter — pierced foes fling shards into neighbours.'},
+      {cost:300,dmg:175,rate:1.00, range:232, shatter:true, perk:'산산조각 — 관통된 적이 이웃에게 파편을 던집니다.'},
     ]},
-  vine:{name:'Gloomvine',col:'#c58fff',cost:70,role:'Venom melts armour',
-    lore:'The garden\u2019s quiet cruelty. What it bites, it keeps.',
+  vine:{name:'Gloomvine',col:'#c58fff',cost:70,role:'독이 방어구를 녹입니다',
+    lore:'정원의 조용한 잔혹함. 문 것은 간직한다.',
     tiers:[
       {dmg:5, rate:1.10, range:105, pois:6, pdur:3.0, pmax:30},
       {cost:55, dmg:8, rate:1.15, range:112, pois:9, pdur:3.0, pmax:45},
       {cost:95, dmg:12,rate:1.20, range:120, pois:13,pdur:3.2, pmax:65},
       {cost:150,dmg:17,rate:1.25, range:130, pois:18,pdur:3.2, pmax:90},
-      {cost:240,dmg:22,rate:1.30, range:140, pois:24,pdur:3.5, pmax:120, burst:true, perk:'Sporeburst — foes slain by venom erupt and infect their neighbours.'},
+      {cost:240,dmg:22,rate:1.30, range:140, pois:24,pdur:3.5, pmax:120, burst:true, perk:'포자 폭발 — 독으로 쓰러진 적이 폭발해 이웃을 감염시킵니다.'},
     ]},
 };
 const TOWER_ORDER=['puff','lantern','pitcher','crystal','vine'];
 
 const ENEMIES={
-  mite:      {name:'Cave Mite',hp:9,spd:78,dmg:1,bounty:3,r:7,col:'#ffd98a',
-    lore:'A single hunger is small. A thousand are weather.',hint:'Feeble alone — pray they stay that way.'},
-  silverfish:{name:'Silverfish Skitter',hp:18,spd:105,dmg:1,bounty:5,r:9,col:'#cfd8ea',
-    lore:'Mercury, with an appetite.',hint:'Quick but frail. Puffballs love them.'},
-  beetle:    {name:'Shellback Beetle',hp:80,spd:44,dmg:2,bounty:12,r:12,armor:3,col:'#8fa3bf',
-    lore:'Patient as stone, and wearing some.',hint:'Plates shrug off weak hits. Venom ignores armour.'},
-  slug:      {name:'Gloam Slug',hp:190,spd:25,dmg:3,bounty:22,r:14,regen:2,col:'#b8a1e8',
-    lore:'It drinks the dark and grows heavy with it.',hint:'Slow, vast, and knitting itself whole. Burn it fast.'},
+  mite:      {name:'동굴 진드기',hp:9,spd:78,dmg:1,bounty:3,r:7,col:'#ffd98a',
+    lore:'하나의 굶주림은 작다. 천 개는 날씨다.',hint:'홀로는 약하다 — 그대로이길 빌어라.'},
+  silverfish:{name:'좀벌레 질주',hp:18,spd:105,dmg:1,bounty:5,r:9,col:'#cfd8ea',
+    lore:'식욕을 가진 수은.',hint:'빠르지만 연약하다. 퍼프볼이 좋아한다.'},
+  beetle:    {name:'등딱지 딱정벌레',hp:80,spd:44,dmg:2,bounty:12,r:12,armor:3,col:'#8fa3bf',
+    lore:'돌처럼 참을성 있고, 돌을 두르고 있다.',hint:'판이 약한 타격을 튕깁니다. 독은 방어구를 무시합니다.'},
+  slug:      {name:'어스름 민달팽이',hp:190,spd:25,dmg:3,bounty:22,r:14,regen:2,col:'#b8a1e8',
+    lore:'어둠을 마시고 그것으로 무거워진다.',hint:'느리고 거대하며 스스로를 이어 붙인다. 빨리 태우세요.'},
   blink:     {name:'Blinkmoth',hp:46,spd:62,dmg:2,bounty:11,r:10,col:'#9fffe0',
-    lore:'It folds the dark like a page.',hint:'Teleports forward between heartbeats. Root it with a Strobe.'},
-  burrower:  {name:'Vein Burrower',hp:105,spd:56,dmg:2,bounty:15,r:11,col:'#d9a066',
-    lore:'The vein remembers every tunnel it digs.',hint:'Dives underground where towers cannot reach.'},
-  brood:     {name:'The Broodmother',hp:750,spd:30,dmg:10,bounty:140,r:20,armor:4,col:'#e08fae',boss:true,
-    lore:'Her children ride her back, chittering.',hint:'Spawns mites as she crawls. Focus everything.'},
-  matron:    {name:'The Pale Matron',hp:1700,spd:23,dmg:12,bounty:220,r:22,regen:5,col:'#e8e4f4',boss:true,
-    lore:'Even the mites keep their distance.',hint:'Her hush shields nearby prey from your lanterns.'},
-  tyrant:    {name:'Burrower Tyrant',hp:2200,spd:38,dmg:14,bounty:320,r:20,col:'#c98d4f',boss:true,
-    lore:'It tastes the roots of the world.',hint:'A burrower the size of a river. Strike between dives.'},
-  king:      {name:'The Blind King',hp:6200,spd:21,dmg:20,bounty:600,r:26,armor:7,col:'#5a4d7a',boss:true,
-    lore:'It opens its thousand eyes.',hint:'Armoured, ancient, and summoning. When it enrages — hold on.'},
+    lore:'어둠을 책장처럼 접는다.',hint:'심장박동 사이에 앞으로 순간이동합니다. 스트로브로 뿌리 고정하세요.'},
+  burrower:  {name:'맥 굴착자',hp:105,spd:56,dmg:2,bounty:15,r:11,col:'#d9a066',
+    lore:'맥은 자신이 판 모든 터널을 기억한다.',hint:'타워가 닿지 않는 땅속으로 잠수합니다.'},
+  brood:     {name:'새끼 어미',hp:750,spd:30,dmg:10,bounty:140,r:20,armor:4,col:'#e08fae',boss:true,
+    lore:'새끼들이 재잘대며 그녀의 등에 탄다.',hint:'기어가며 진드기를 낳습니다. 모든 것을 집중하세요.'},
+  matron:    {name:'창백한 여사',hp:1700,spd:23,dmg:12,bounty:220,r:22,regen:5,col:'#e8e4f4',boss:true,
+    lore:'진드기조차 거리를 둔다.',hint:'그녀의 고요가 근처 먹잇감을 당신의 등불에서 가립니다.'},
+  tyrant:    {name:'굴착 폭군',hp:2200,spd:38,dmg:14,bounty:320,r:20,col:'#c98d4f',boss:true,
+    lore:'세상의 뿌리를 맛본다.',hint:'강만 한 굴착자. 잠수 사이에 공격하세요.'},
+  king:      {name:'눈먼 왕',hp:6200,spd:21,dmg:20,bounty:600,r:26,armor:7,col:'#5a4d7a',boss:true,
+    lore:'천 개의 눈을 뜬다.',hint:'무장했고, 오래되었고, 소환한다. 격노하면 — 버텨라.'},
 };
 
 const WAVES=[
- {name:'First Whisper',line:'They smell the light. First come the silverfish, quick as spilled mercury.',g:[['silverfish',8,1.1,0]]},
- {name:'Scuttling Tide',line:'Mites ride the chasm drafts. Small hungers, in great numbers.',g:[['silverfish',10,0.9,0],['mite',10,0.3,5]]},
- {name:'Plates of Stone',line:'Shellbacks grind along the vein. Their plates turn aside soft spores.',g:[['beetle',4,2.4,0],['silverfish',8,0.8,3]]},
- {name:'The Garden Hums',line:'The garden hums. The Heartspore knows you are awake.',g:[['mite',22,0.26,0],['silverfish',10,0.9,4]]},
- {name:'In Formation',line:'Something is teaching them formation. They come in columns now.',g:[['beetle',6,1.9,0],['blink',5,1.6,4]]},
- {name:'The Broodmother',line:'The Broodmother climbs. Her children ride her back, chittering.',g:[['brood',1,0,0],['silverfish',12,1.0,2]]},
- {name:'Drinking the Dark',line:'Gloam slugs drink the dark and grow heavy with it.',g:[['slug',3,4,0],['mite',18,0.28,3]]},
- {name:'Folded Distance',line:'Blinkmoths fold the distance. Watch where they will be, not where they were.',g:[['blink',10,1.2,0],['silverfish',12,0.7,5]]},
- {name:'Stones Remember',line:'The records say the Tide drowned a garden like this once. The stones remember.',g:[['beetle',9,1.6,0],['slug',3,4,6]]},
- {name:'Between Breaths',line:'Burrowers. They move beneath the vein — strike them between breaths.',g:[['burrower',6,2.2,0],['mite',20,0.25,4]]},
- {name:'Bright Lanterns',line:'Your lanterns burn bright tonight. The Tide hates them. Good.',g:[['slug',5,3.2,0],['blink',8,1.3,5]]},
- {name:'The Pale Matron',line:'The Pale Matron arrives wrapped in hush. Even the mites keep their distance.',g:[['matron',1,0,0],['beetle',8,1.8,3]]},
- {name:'Silver Flood',line:'A silver flood. Do not count them — count your spores instead.',g:[['silverfish',26,0.38,0],['mite',12,0.3,8]]},
- {name:'Parallel Roads',line:'They dig in parallel now. Learning. The chasm teaches them.',g:[['burrower',10,1.7,0],['beetle',8,1.7,4]]},
- {name:'Slug-Song',line:'Slug-song carries through the stone. It sounds almost like a lullaby.',g:[['slug',7,2.8,0],['mite',26,0.24,6]]},
- {name:'Thrown Coins',line:'Blinkmoths scatter like thrown coins. Keep a vine for every shadow.',g:[['blink',14,1.0,0],['burrower',8,1.9,6]]},
- {name:'Grow Something Cruel',line:'The Tide\u2019s armour thickens. Grow something cruel, gardener.',g:[['beetle',14,1.3,0],['slug',6,3.0,5]]},
- {name:'The Root-Taster',line:'The Tyrant tunnels under the garden, tasting roots. Stop it before it drinks.',g:[['tyrant',1,0,0],['burrower',8,2.0,3]]},
- {name:'Small Hungers',line:'The air is thick with small hungers tonight.',g:[['mite',44,0.18,0],['blink',12,1.1,6]]},
- {name:'Longest Night',line:'Halfway through the longest night. Steady your hands.',g:[['slug',10,2.4,0],['beetle',12,1.4,6]]},
- {name:'Two Directions',line:'They come from two directions in the dark — yet the chasm is one. Strange.',g:[['burrower',14,1.5,0],['blink',10,1.2,8]]},
- {name:'Everything It Has',line:'Everything the Tide has, it brings tonight.',g:[['beetle',12,1.3,0],['slug',8,2.6,4],['blink',10,1.1,10]]},
- {name:'The Swept Road',line:'Before a king walks, his road is swept clean. Survive the sweeping.',g:[['silverfish',30,0.35,0],['beetle',14,1.2,6],['slug',10,2.4,12]]},
- {name:'The Blind King',line:'The Blind King opens his thousand eyes. Keep one light for yourself.',g:[['king',1,0,0],['beetle',10,2.0,2],['blink',10,1.4,10]]},
+ {name:'첫 속삭임',line:'그들은 빛 냄새를 맡는다. 먼저 쏟아진 수은처럼 빠른 좀벌레가 온다.',g:[['silverfish',8,1.1,0]]},
+ {name:'허둥대는 조수',line:'진드기가 균열의 바람을 탄다. 작은 굶주림, 엄청난 수.',g:[['silverfish',10,0.9,0],['mite',10,0.3,5]]},
+ {name:'돌의 판',line:'등딱지 딱정벌레가 맥을 따라 갈며 온다. 판이 부드러운 포자를 비껴 낸다.',g:[['beetle',4,2.4,0],['silverfish',8,0.8,3]]},
+ {name:'정원이 웅웅거린다',line:'정원이 웅웅거린다. 심장포자는 당신이 깨어 있음을 안다.',g:[['mite',22,0.26,0],['silverfish',10,0.9,4]]},
+ {name:'대열',line:'무언가가 그들에게 대열을 가르치고 있다. 이제 종대로 온다.',g:[['beetle',6,1.9,0],['blink',5,1.6,4]]},
+ {name:'새끼 어미',line:'새끼 어미가 기어오른다. 새끼들이 재잘대며 등에 탄다.',g:[['brood',1,0,0],['silverfish',12,1.0,2]]},
+ {name:'어둠을 마시다',line:'어스름 민달팽이는 어둠을 마시고 그것으로 무거워진다.',g:[['slug',3,4,0],['mite',18,0.28,3]]},
+ {name:'접힌 거리',line:'깜빡나방은 거리를 접는다. 있었던 곳이 아니라 있을 곳을 보라.',g:[['blink',10,1.2,0],['silverfish',12,0.7,5]]},
+ {name:'돌은 기억한다',line:'기록에 따르면 조수는 한때 이런 정원을 삼켰다. 돌은 기억한다.',g:[['beetle',9,1.6,0],['slug',3,4,6]]},
+ {name:'숨 사이',line:'굴착자. 맥 아래로 움직인다 — 숨 사이에 공격하라.',g:[['burrower',6,2.2,0],['mite',20,0.25,4]]},
+ {name:'밝은 등불',line:'오늘 밤 등불이 밝게 탄다. 조수는 그것을 싫어한다. 좋다.',g:[['slug',5,3.2,0],['blink',8,1.3,5]]},
+ {name:'창백한 여사',line:'창백한 여사가 고요를 두르고 도착한다. 진드기조차 거리를 둔다.',g:[['matron',1,0,0],['beetle',8,1.8,3]]},
+ {name:'은빛 홍수',line:'은빛 홍수. 세지 마라. 대신 포자를 세어라.',g:[['silverfish',26,0.38,0],['mite',12,0.3,8]]},
+ {name:'나란한 길',line:'이제 나란히 판다. 배우고 있다. 균열이 가르친다.',g:[['burrower',10,1.7,0],['beetle',8,1.7,4]]},
+ {name:'Slug-Song',line:'민달팽이의 노래가 돌을 타고 흐른다. 거의 자장가처럼 들린다.',g:[['slug',7,2.8,0],['mite',26,0.24,6]]},
+ {name:'던져진 동전',line:'깜빡나방이 던진 동전처럼 흩어진다. 그림자마다 덩굴 하나를 두어라.',g:[['blink',14,1.0,0],['burrower',8,1.9,6]]},
+ {name:'잔혹한 것을 키워라',line:'조수의 방어구가 두꺼워진다. 잔혹한 것을 키워라, 정원사여.',g:[['beetle',14,1.3,0],['slug',6,3.0,5]]},
+ {name:'뿌리 맛보는 자',line:'폭군이 정원 아래로 굴을 파며 뿌리를 맛본다. 마시기 전에 막아라.',g:[['tyrant',1,0,0],['burrower',8,2.0,3]]},
+ {name:'작은 굶주림들',line:'오늘 밤 공기는 작은 굶주림으로 두껍다.',g:[['mite',44,0.18,0],['blink',12,1.1,6]]},
+ {name:'가장 긴 밤',line:'가장 긴 밤의 절반. 손을 가누어라.',g:[['slug',10,2.4,0],['beetle',12,1.4,6]]},
+ {name:'두 방향',line:'어둠 속 두 방향에서 온다 — 그런데 균열은 하나다. 이상하다.',g:[['burrower',14,1.5,0],['blink',10,1.2,8]]},
+ {name:'가진 모든 것',line:'조수가 가진 모든 것을 오늘 밤 끌고 온다.',g:[['beetle',12,1.3,0],['slug',8,2.6,4],['blink',10,1.1,10]]},
+ {name:'쓸어낸 길',line:'왕이 걷기 전에 그의 길은 깨끗이 쓸린다. 쓸어내기를 버텨라.',g:[['silverfish',30,0.35,0],['beetle',14,1.2,6],['slug',10,2.4,12]]},
+ {name:'눈먼 왕',line:'눈먼 왕이 천 개의 눈을 뜬다. 자신을 위한 빛 하나는 남겨 두어라.',g:[['king',1,0,0],['beetle',10,2.0,2],['blink',10,1.4,10]]},
 ];
 const ENDLESS_LINES=[
- 'The Tide does not end. It was never going to end.','Dawn forgot this place. Keep tending anyway.',
- 'The Heartspore dreams of you, gardener.','What climbs out of the chasm now has no name yet.',
- 'Your hands are green with old light.','The vein sings. The Tide answers.',
+ '조수는 끝나지 않는다. 처음부터 끝날 리 없었다.','새벽은 이곳을 잊었다. 그래도 계속 가꿔라.',
+ '심장포자가 당신을 꿈꾼다, 정원사여.','지금 균열에서 기어 나오는 것에는 아직 이름이 없다.',
+ '당신의 손은 오래된 빛으로 푸르다.','맥이 노래한다. 조수가 대답한다.',
 ];
 
 /* ============================================================
@@ -651,7 +647,7 @@ function newGame(seed){
   for(let i=0;i<nM;i++)MOTES_AMB.push({x:rnd()*W,y:rnd()*H,vx:(rnd()-0.5)*8,vy:-4-rnd()*10,s:0.6+rnd()*1.6,p:rnd()*TAU});
   closeBMenu();hideTPanel();
   showBanner();updateHUD();
-  toast('A new vein has grown. Cultivate, Sporekeeper.');
+  toast('새 맥이 자랐습니다. 가꾸세요, 포자지기여.');
 }
 
 /* ============================================================
@@ -687,17 +683,17 @@ function winGame(){
   showEnd(true);
 }
 function showEnd(won){
-  el.endTitle.textContent=won?'빛이 버팁니다':'THE LIGHT FADES';
+  el.endTitle.textContent=won?'빛이 버팁니다':'빛이 스러진다';
   el.endTitle.style.color=won?'var(--teal)':'var(--rose)';
-  el.endSub.textContent=won?'the vigil, kept':'the vigil, broken at wave '+S.wave;
+  el.endSub.textContent=won?'철야를 지켜냈다':'the vigil, broken at wave '+S.wave;
   el.endText.textContent=won
-    ?'Dawn, somewhere far above, pushes through root and stone. The Heartspore pulses once — gratitude, or recognition. The Dusk Tide has broken itself against your garden. (The Long Dusk awaits, if you are not yet ready to sleep.)'
-    :'The lanterns gutter out. In the dark, the Tide drinks ten thousand years of light\u2026 but spores are patient things. Grow again.';
+    ?'아주 높은 곳 어딘가에서 새벽이 뿌리와 돌을 뚫고 밀려든다. 심장포자가 한 번 맥동한다. 감사일까, 알아봄일까. 황혼 조수는 당신의 정원에 부딪혀 스스로 부서졌다. (아직 잠들 준비가 안 되었다면 긴 황혼이 기다린다.)'
+    :'등불이 깜빡이다 꺼진다. 어둠 속에서 조수가 1만 년의 빛을 마신다… 그러나 포자는 참을성 있는 것. 다시 키워라.';
   el.endStats.innerHTML=
-    '<div><b>'+S.stats.waves+'</b>WAVES HELD</div>'+
-    '<div><b>'+S.stats.kills+'</b>TIDE SLAIN</div>'+
-    '<div><b>'+S.stats.earned+'</b>MOTES GATHERED</div>'+
-    '<div><b>'+S.towers.length+'</b>CULTIVARS</div>';
+    '<div><b>'+S.stats.waves+'</b>버틴 웨이브</div>'+
+    '<div><b>'+S.stats.kills+'</b>처치한 조수</div>'+
+    '<div><b>'+S.stats.earned+'</b>모은 빛알갱이</div>'+
+    '<div><b>'+S.towers.length+'</b>재배종</div>';
   el.btnEndless.style.display=won?'':'none';
   el.ovEnd.classList.remove('hide');
 }
@@ -841,7 +837,7 @@ function updateWave(dt){
     }else if(e.type==='king'){
       e.sumT-=dt;
       if(e.sumT<=0){e.sumT=7;for(let i=0;i<3;i++){spawnEnemy('mite',S.wave);const m=S.enemies[S.enemies.length-1];m.d=Math.max(0,e.d-10-i*12);}}
-      if(!e.enraged&&e.hp<e.maxhp*0.5){e.enraged=true;toast('The Blind King opens his thousand eyes','boss');ring(e.x,e.y,140,'#ff5d5d');}
+      if(!e.enraged&&e.hp<e.maxhp*0.5){e.enraged=true;toast('눈먼 왕이 천 개의 눈을 뜬다','boss');ring(e.x,e.y,140,'#ff5d5d');}
     }
     // move
     let sp=e.spd*(e.sub?0.75:1)*e.slow*(e.enraged?1.6:1);
@@ -986,8 +982,8 @@ function updateFx(dt){
 function cellBuildable(ci){return !PATH_SET.has((ci%COLS)+','+Math.floor(ci/COLS))&&!S.towerByCell[ci];}
 function tryBuild(type,ci,silent){
   const def=TOWERS[type];
-  if(!cellBuildable(ci)){if(!silent)toast('Nothing takes root there','bad');return false;}
-  if(S.motes<def.cost){if(!silent)toast('Not enough lightmotes ✦','bad');return false;}
+  if(!cellBuildable(ci)){if(!silent)toast('거기엔 아무것도 뿌리내리지 못합니다','bad');return false;}
+  if(S.motes<def.cost){if(!silent)toast('빛알갱이 ✦ 부족','bad');return false;}
   const cx=ci%COLS,cy=Math.floor(ci/COLS);
   const tw={type,tier:0,cx,cy,x:cx*CELL+CELL/2,y:cy*CELL+CELL/2,cool:0,strobeT:2,spent:def.cost,seed:rnd()*TAU};
   S.motes-=def.cost;S.towers.push(tw);S.towerByCell[ci]=tw;S.stats.built++;
@@ -999,9 +995,9 @@ function tryBuild(type,ci,silent){
 }
 function tryUpgrade(tw,silent){
   const tiers=TOWERS[tw.type].tiers;
-  if(tw.tier>=tiers.length-1){if(!silent)toast('Already in full bloom','bad');return false;}
+  if(tw.tier>=tiers.length-1){if(!silent)toast('이미 만개했습니다','bad');return false;}
   const cost=tiers[tw.tier+1].cost;
-  if(S.motes<cost){if(!silent)toast('Not enough lightmotes ✦','bad');return false;}
+  if(S.motes<cost){if(!silent)toast('빛알갱이 ✦ 부족','bad');return false;}
   S.motes-=cost;tw.spent+=cost;tw.tier++;
   ring(tw.x,tw.y,tiers[tw.tier].range,TOWERS[tw.type].col);
   burst(tw.x,tw.y,TOWERS[tw.type].col,12);Snd.up();
@@ -1357,7 +1353,7 @@ function updateHUD(){
     el.hudTitle.innerHTML='<b>WAVE '+(S.wave>LAST_WAVE?'∞':S.wave)+(S.wave<=LAST_WAVE?'/'+LAST_WAVE:'')+'</b> · '+remaining+' of the Tide remain';
   }else if(S.mode==='prep'){
     el.hudTitle.innerHTML='prepare · wave <b>'+(S.wave+1)+'</b> approaches';
-  }else el.hudTitle.textContent='the garden sleeps';
+  }else el.hudTitle.textContent='정원이 잠들어 있다';
   refreshBMenuAfford();
   if(S.sel&&!el.tpanel.classList.contains('hide'))refreshTPanel();
 }
@@ -1391,7 +1387,7 @@ function initBMenu(){
     b.addEventListener('pointerdown',ev=>{
       ev.stopPropagation();
       if(S.bmenuCell==null)return;
-      if(S.motes<TOWERS[type].cost){toast('Not enough lightmotes ✦','bad');return;}
+      if(S.motes<TOWERS[type].cost){toast('빛알갱이 ✦ 부족','bad');return;}
       const ci=S.bmenuCell;closeBMenu();
       tryBuild(type,ci);
     });
@@ -1453,7 +1449,7 @@ function refreshTPanel(){
     el.tpUp.textContent='Bloom → Tier '+ROMAN[tw.tier+1]+' · '+nc+' ✦';
     if(S.motes<nc)el.tpUp.style.opacity='.55';else el.tpUp.style.opacity='1';
   }else{
-    el.tpUp.disabled=true;el.tpUp.textContent='In full bloom';el.tpUp.style.opacity='1';
+    el.tpUp.disabled=true;el.tpUp.textContent='만개했습니다';el.tpUp.style.opacity='1';
   }
   el.tpSell.textContent='Uproot +'+Math.floor(tw.spent*7/10)+' ✦';
 }
@@ -1464,19 +1460,19 @@ el.tpSell.addEventListener('click',()=>{if(S.sel)sellTower(S.sel);});
 
 /* ----- codex ----- */
 function buildCodex(){
-  let h='<h2>The Vigil — how to hold</h2><div class="cx-grid">'+
-   '<div class="cx-row"><div><div class="nm">Cultivate</div><div class="fl">Tap empty cavern floor to open the seed ring and plant a living tower. Veins and occupied floor take no root.</div></div></div>'+
-   '<div class="cx-row"><div><div class="nm">Bloom</div><div class="fl">Tap a tower to inspect it. Four upgrades deepen every cultivar; the fourth bloom unlocks a perk. Tending between waves is the whole art.</div></div></div>'+
-   '<div class="cx-row"><div><div class="nm">Summon boldly</div><div class="fl">Calling the next wave early pays bonus lightmotes ✦ — the Heartspore rewards courage.</div></div></div>'+
+  let h='<h2>철야 — 지키는 법</h2><div class="cx-grid">'+
+   '<div class="cx-row"><div><div class="nm">가꾸기</div><div class="fl">빈 동굴 바닥을 탭해 씨앗 고리를 열고 살아 있는 타워를 심으세요. 맥과 이미 차지된 바닥에는 뿌리내리지 못합니다.</div></div></div>'+
+   '<div class="cx-row"><div><div class="nm">개화</div><div class="fl">타워를 탭해 살펴보세요. 업그레이드 네 번이 모든 재배종을 깊게 하고, 네 번째 개화는 특전을 엽니다. 웨이브 사이의 돌봄이 기술의 전부입니다.</div></div></div>'+
+   '<div class="cx-row"><div><div class="nm">대담한 소환</div><div class="fl">다음 웨이브를 일찍 부르면 보너스 빛알갱이 ✦를 줍니다. 심장포자는 용기에 보답합니다.</div></div></div>'+
    '</div>';
-  h+='<h2>Cultivars</h2><div class="cx-grid">';
+  h+='<h2>재배종</h2><div class="cx-grid">';
   for(const type of TOWER_ORDER){
     const d=TOWERS[type];
     h+='<div class="cx-row"><canvas data-ticon="'+type+'" width="84" height="84"></canvas><div>'+
        '<div class="nm">'+d.name+' <span style="color:var(--gold);font-weight:600">· '+d.cost+' ✦</span></div>'+
        '<div class="rl">'+d.role+'</div><div class="fl">'+d.lore+'</div></div></div>';
   }
-  h+='</div><h2>The Dusk Tide — bestiary</h2><div class="cx-grid">';
+  h+='</div><h2>황혼 조수 — 도감</h2><div class="cx-grid">';
   for(const k in ENEMIES){
     const d=ENEMIES[k];
     h+='<div class="cx-row"><canvas data-eicon="'+k+'" width="84" height="84"></canvas><div>'+

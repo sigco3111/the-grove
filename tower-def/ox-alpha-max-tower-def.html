@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>TERRA INCOGNITA — A Tower Defense of the Unmapped World</title>
+<title>테라 인코그니타 — 미지 세계의 타워 디펜스</title>
 <style>
   :root{
     --parch:#e9dbb7; --parch2:#dfcda0; --parch-dark:#cdb488;
@@ -236,14 +236,14 @@
 <body>
 <header id="hud">
   <span id="gameTitle">테라 인코그니타</span>
-  <span class="stat" title="Ink — currency of the Survey"><span class="ico">&#9998;</span><b id="inkVal">0</b></span>
-  <span class="stat" id="livesStat" title="Vellum integrity — when it tears, the map is lost"><span class="ico">&#9878;</span><b id="livesVal">0</b></span>
-  <span class="stat" title="Current survey wave"><span class="ico">&#9873;</span><b id="waveVal">0</b>/<span id="waveMax">24</span></span>
+  <span class="stat" title="잉크 — 조사의 화폐"><span class="ico">&#9998;</span><b id="inkVal">0</b></span>
+  <span class="stat" id="livesStat" title="양피지 무결성 — 찢어지면 지도를 잃습니다"><span class="ico">&#9878;</span><b id="livesVal">0</b></span>
+  <span class="stat" title="현재 조사 웨이브"><span class="ico">&#9873;</span><b id="waveVal">0</b>/<span id="waveMax">24</span></span>
   <span class="spacer"></span>
-  <button id="btnWave" class="primary">Begin Survey</button>
-  <button id="btnSpeed" class="iconbtn" title="Expedite the survey">&#9654;1&#215;</button>
+  <button id="btnWave" class="primary">조사 시작</button>
+  <button id="btnSpeed" class="iconbtn" title="조사 서두르기">&#9654;1&#215;</button>
   <button id="btnPause" class="iconbtn" title="일시정지">&#10073;&#10073;</button>
-  <button id="btnHelp" class="iconbtn" title="The Field Manual">?</button>
+  <button id="btnHelp" class="iconbtn" title="야전 교범">?</button>
 </header>
 <main>
   <div id="stage">
@@ -254,51 +254,51 @@
     <div class="overlay" id="introOverlay">
       <div class="tome">
         <h1>테라 인코그니타</h1>
-        <div class="rule">&#10022; Here be dragons &#10022;</div>
-        <p class="first">The Empire&rsquo;s atlas was once complete. Every coast, every river, every road &mdash; inked, certified, and archived in the Hall of Maps. Then the Fraying began: coastlines unremembered themselves, roads wandered off their bearings, and whole provinces slid quietly off the edge of the known world.</p>
-        <p>The Guild&rsquo;s scholars learned a terrible truth. The map does not describe the world &mdash; <em>the world obeys the map</em>. What is drawn endures. What is left blank dissolves into the Unmapped, and the things that live there &mdash; Blots, Errata, the great pale Leviathans of the empty margins &mdash; pour through wherever the ink runs thin.</p>
-        <p>You are the last Cartographer of the First Chair. With compass, pen, and whatever instruments the Guild archive still yields, you must hold the final survey line: draw your defenses upon the vellum and keep the Unmapped from reaching the map&rsquo;s heart &mdash; the <em>Rose of Winds</em> &mdash; for if it falls, every place ever named will be unnamed again.</p>
+        <div class="rule">✦ 여기 용이 있으리라 ✦</div>
+        <p class="first">제국의 아틀라스는 한때 완전했다. 모든 해안, 모든 강, 모든 길이 잉크로 쓰이고 인증되어 지도의 전당에 보관되었다. 그러다 풀림이 시작되었다. 해안선은 스스로를 잊고, 길은 방위를 벗어나 헤매고, 여러 지방이 알려진 세계의 가장자리 밖으로 조용히 미끄러졌다.</p>
+        <p>길드의 학자들은 끔찍한 진실을 알게 되었다. 지도는 세상을 묘사하지 않는다 — <em>세상이 지도에 복종한다</em>. 그려진 것은 남는다. 비워 둔 것은 미지로 녹아들고, 그곳에 사는 것들 — 얼룩, 오탈자, 빈 여백의 거대한 창백한 리바이어던 — 이 잉크가 얇아지는 곳마다 쏟아져 들어온다.</p>
+        <p>당신은 제1석의 마지막 지도 제작자다. 컴퍼스와 펜, 그리고 길드 기록 보관소가 아직 내주는 어떤 기구든 들고 마지막 조사선을 지켜야 한다. 양피지 위에 방어를 그리고 미지가 지도의 심장, 즉  <em>바람장미</em> — 그것이 무너지면 이름 붙은 모든 곳이 다시 이름을 잃기 때문이다.</p>
         <div class="compass-rose">&#10016; &#10038; &#10016;</div>
         <div class="fieldlist">
-          <div><b>Draw towers:</b> pick an instrument below, then click open vellum to set it down.</div>
-          <div><b>Between waves:</b> the horde pauses &mdash; upgrade, repair your line, then Begin Survey.</div>
-          <div><b>1–5 키</b> select instruments &middot; <b>Esc</b> deselects &middot; <b>Space</b> starts waves &middot; <b>P</b> pauses.</div>
-          <div><b>Ink &#9998;</b> buys and upgrades &mdash; earned by mapping (destroying) intruders.</div>
+          <div><b>타워 그리기:</b> 아래에서 기구를 고른 뒤 빈 양피지를 클릭해 내려놓으세요.</div>
+          <div><b>웨이브 사이:</b> 무리가 멈춥니다 — 업그레이드하고 방어선을 수리한 뒤 조사 시작을 누르세요.</div>
+          <div><b>1–5 키</b> 기구 선택 · <b>Esc</b> 선택 해제 · <b>Space</b> 웨이브 시작 · <b>P</b> pauses.</div>
+          <div><b>잉크 ✎</b> 구매와 업그레이드 — 침입자를 도면화(파괴)해 얻습니다.</div>
         </div>
-        <p style="font-style:italic;font-size:.82rem;color:#6b5836">&ldquo;A map is not a picture of a place. A map is a promise made to a place.&rdquo;<br>&mdash; Marginalia of the First Atlas</p>
+        <p style="font-style:italic;font-size:.82rem;color:#6b5836">“지도는 장소의 그림이 아니다. 지도는 장소에게 한 약속이다.”<br>— 첫 아틀라스의 여백 메모</p>
         <div class="btnrow">
-          <button class="primary" id="btnStart">Unroll the Vellum</button>
-          <button id="btnSkipLore">Straight to the Survey</button>
+          <button class="primary" id="btnStart">양피지 펼치기</button>
+          <button id="btnSkipLore">곧장 조사로</button>
         </div>
       </div>
     </div>
     <!-- ============ PAUSE ============ -->
     <div class="overlay hidden" id="pauseOverlay">
       <div class="tome" style="text-align:center">
-        <h1 style="font-size:1.5rem">Survey Suspended</h1>
+        <h1 style="font-size:1.5rem">조사 중단</h1>
         <div class="rule">&#10022; &#10022; &#10022;</div>
-        <p>The Unmapped waits. It is patient. It has all the space in the world &mdash; literally.</p>
+        <p>미지는 기다린다. 인내심이 있다. 말 그대로 세상의 모든 공간을 가졌다.</p>
         <div class="btnrow">
-          <button class="primary" id="btnResume">Resume the Vigil</button>
+          <button class="primary" id="btnResume">철야 재개</button>
         </div>
       </div>
     </div>
     <!-- ============ END ============ -->
     <div class="overlay hidden" id="endOverlay">
       <div class="tome">
-        <h1 id="endTitle">The Vellum Tears</h1>
+        <h1 id="endTitle">양피지가 찢어진다</h1>
         <div class="rule">&#10022; &#10022; &#10022;</div>
         <p id="endFlavor"></p>
         <div id="resultStats"></div>
         <p id="endEpigraph" style="font-style:italic;font-size:.82rem;color:#6b5836"></p>
-        <div class="btnrow"><button class="primary" id="btnRestart">Begin Again, Elsewhere</button></div>
+        <div class="btnrow"><button class="primary" id="btnRestart">다른 곳에서 다시 시작</button></div>
       </div>
     </div>
   </div>
 
   <aside id="panel">
     <section id="inspector">
-      <h3>Instrument Detail <small id="inspTier"></small></h3>
+      <h3>기구 상세 <small id="inspTier"></small></h3>
       <div class="insp-head">
         <canvas id="inspIcon" width="104" height="104"></canvas>
         <div>
@@ -315,11 +315,11 @@
       <div class="lorebit" id="inspLore"></div>
     </section>
     <section id="buildSec">
-      <h3>Guild Instruments <small>click, then place on vellum</small></h3>
+      <h3>길드 기구 <small>클릭한 뒤 양피지에 배치</small></h3>
       <div id="shopList"></div>
     </section>
     <section id="waveSec">
-      <h3>Next Expedition <small id="wpWaveNo"></small></h3>
+      <h3>다음 원정 <small id="wpWaveNo"></small></h3>
       <div id="nextWaveName" style="margin:.15rem 0 .3rem"></div>
       <div id="wavePreview"></div>
       <div class="lorebit" id="waveLore" style="margin-top:.5rem"></div>
@@ -353,62 +353,62 @@ const fmt=n=>n>=10000?(n/1000).toFixed(1)+"k":Math.floor(n).toString();
 const TOWERS=[
 {
   id:"astrolabe", key:"1", name:"Astrolabe", cost:60,
-  desc:"Sweeping brass rings fix a star-point and fire measured darts of calibrated light.",
-  lore:"The Guild\u2019s oldest instrument. It does not aim at things \u2014 it declares where they should be, and the dart agrees.",
+  desc:"휘도는 놋쇠 고리가 별 한 점을 고정하고 보정된 빛의 다트를 쏩니다.",
+  lore:"길드에서 가장 오래된 기구. 사물을 겨누지 않는다. 있어야 할 곳을 선언하면 다트가 동의한다.",
   base:{range:120, rate:1.1, dmg:12},
   upg:[
-    {name:"Gnomon Ring",    cost:45,  desc:"+25% damage.",                                  mod:{dmg:1.25}},
-    {name:"Equatorial Mount",cost:85, desc:"+30% range, +15% fire rate.",                   mod:{range:1.30,rate:1.15}},
-    {name:"Alidade of the First Chair",cost:150,desc:"+40% damage; darts pierce Blot armor.", mod:{dmg:1.40,pierce:true}},
-    {name:"Fixed Star",     cost:280, desc:"Darts become starlight: double damage, vast range.",mod:{dmg:2.0,range:1.35,star:true}},
+    {name:"그노몬 고리",    cost:45,  desc:"피해 +25%.",                                  mod:{dmg:1.25}},
+    {name:"적도의",cost:85, desc:"사거리 +30%, 연사 +15%.",                   mod:{range:1.30,rate:1.15}},
+    {name:"제1석의 조준기",cost:150,desc:"+40% damage; darts pierce Blot armor.", mod:{dmg:1.40,pierce:true}},
+    {name:"고정된 별",     cost:280, desc:"다트가 별빛이 됩니다: 2배 피해, 광대한 사거리.",mod:{dmg:2.0,range:1.35,star:true}},
   ],
 },
 {
   id:"compassrose", key:"2", name:"나침반 장미", cost:70,
-  desc:"A drawn rose whose needles slow everything crossing its bearing lines.",
-  lore:"North is a promise. Intruders who cross the rose forget which way they were going.",
+  desc:"방위선을 가로지르는 모든 것을 늦추는 바늘을 지닌 그려진 장미.",
+  lore:"북쪽은 약속이다. 장미를 가로지른 침입자는 가던 방향을 잊는다.",
   base:{range:95, rate:.5, dmg:3, auraSlow:.42},
   upg:[
-    {name:"Needle of Iron",      cost:50,  desc:"Slow grows stronger.",                       mod:{auraSlow:.55}},
-    {name:"Declination Dial",    cost:85,  desc:"+35% radius of influence.",                  mod:{range:1.35}},
-    {name:"Rose of Winds Attuned",cost:160,desc:"Slowed intruders take +20% damage from all instruments.",mod:{auraSlow:.60,vuln:.20}},
-    {name:"True North",          cost:260, desc:"Near the rose all movement is a crawl; +25% vulnerability.",mod:{auraSlow:.72,vuln:.25}},
+    {name:"철 바늘",      cost:50,  desc:"둔화가 강해집니다.",                       mod:{auraSlow:.55}},
+    {name:"편각 다이얼",    cost:85,  desc:"영향 반경 +35%.",                  mod:{range:1.35}},
+    {name:"조율된 바람장미",cost:160,desc:"둔화된 침입자는 모든 기구에게서 +20% 피해를 받습니다.",mod:{auraSlow:.60,vuln:.20}},
+    {name:"진북",          cost:260, desc:"Near the rose all movement is a crawl; +25% vulnerability.",mod:{auraSlow:.72,vuln:.25}},
   ],
 },
 {
-  id:"quill", key:"3", name:"Siege Quill", cost:90,
-  desc:"A tower-sized pen rewrites intruders with heavy ink-blots \u2014 splash damage included.",
-  lore:"Every blot it writes is a small erasure. The Unmapped fear being named out of existence.",
+  id:"quill", key:"3", name:"공성 깃펜", cost:90,
+  desc:"탑만 한 펜이 침입자를 묵직한 잉크 얼룩으로 다시 씁니다. 범위 피해 포함.",
+  lore:"쓰는 얼룩마다 작은 지움이다. 미지는 이름 붙여져 존재가 사라지는 것을 두려워한다.",
   base:{range:135, rate:.45, dmg:26, splash:46},
   upg:[
-    {name:"Iron-Gall Ink",   cost:65,  desc:"+40% damage per blot.",                          mod:{dmg:1.4}},
-    {name:"Broad Nib",       cost:110, desc:"Splash radius +45%, +15% damage.",               mod:{splash:1.45,dmg:1.15}},
-    {name:"마지널리아",      cost:190, desc:"Blots leave corrosive marginalia: damage over time.",mod:{burn:22}},
-    {name:"삭제자",    cost:320, desc:"Blots strike twice as hard and erase armor entirely.",mod:{dmg:1.9,strip:true}},
+    {name:"오배자 잉크",   cost:65,  desc:"얼룩당 피해 +40%.",                          mod:{dmg:1.4}},
+    {name:"넓은 펜촉",       cost:110, desc:"범위 반경 +45%, 피해 +15%.",               mod:{splash:1.45,dmg:1.15}},
+    {name:"마지널리아",      cost:190, desc:"얼룩이 부식성 여백 메모를 남깁니다: 지속 피해.",mod:{burn:22}},
+    {name:"삭제자",    cost:320, desc:"얼룩이 2배 세게 치고 방어구를 완전히 지웁니다.",mod:{dmg:1.9,strip:true}},
   ],
 },
 {
-  id:"sextant", key:"4", name:"Sextant Sniper", cost:120,
-  desc:"Long-lensed instrument measuring impossible distances \u2014 then closing them with one shot.",
-  lore:"It measures the angle between here and a Blot\u2019s heart. The shot travels along the measurement.",
+  id:"sextant", key:"4", name:"육분의 저격수", cost:120,
+  desc:"긴 렌즈의 기구가 불가능한 거리를 재고, 한 발로 그 거리를 닫는다.",
+  lore:"여기서 얼룩의 심장까지의 각도를 잰다. 사격은 그 측정선을 따라 날아간다.",
   base:{range:230, rate:.32, dmg:55},
   upg:[
-    {name:"Fine Vernier",     cost:90,  desc:"+35% damage.",                                 mod:{dmg:1.35}},
-    {name:"Chronometer Sync", cost:140, desc:"+60% fire rate.",                              mod:{rate:1.6}},
-    {name:"Horizon Glass",    cost:230, desc:"+25% range; shots arc to never miss.",         mod:{range:1.25,homing:true}},
-    {name:"Noon Sight",       cost:380, desc:"Charged execution shot against wounded giants.",mod:{exec:true}},
+    {name:"정밀 버니어",     cost:90,  desc:"피해 +35%.",                                 mod:{dmg:1.35}},
+    {name:"크로노미터 동기", cost:140, desc:"연사 +60%.",                              mod:{rate:1.6}},
+    {name:"수평선 유리",    cost:230, desc:"+25% range; shots arc to never miss.",         mod:{range:1.25,homing:true}},
+    {name:"정오 관측",       cost:380, desc:"부상당한 거인에게 쏘는 충전 처형 사격.",mod:{exec:true}},
   ],
 },
 {
-  id:"lithograph", key:"5", name:"Lithograph Press", cost:150,
-  desc:"Prints rapid sheets of stone-ink in a cone \u2014 shreds crowds at close range.",
-  lore:"The press prints so many copies of reality that the Unmapped cannot tell which one to invade.",
+  id:"lithograph", key:"5", name:"석판 인쇄기", cost:150,
+  desc:"원뿔 모양으로 돌잉크 낱장을 빠르게 찍어냅니다. 근거리에서 군중을 찢습니다.",
+  lore:"인쇄기가 현실의 사본을 너무 많이 찍어 미지는 어느 쪽을 침공할지 알 수 없다.",
   base:{range:88, rate:4.2, dmg:6},
   upg:[
-    {name:"Oiled Rollers",     cost:75,  desc:"+30% print speed.",                            mod:{rate:1.3}},
-    {name:"Double-Impression", cost:120, desc:"Two sheets per pass: +45% damage.",            mod:{dmg:1.45}},
-    {name:"Chromolithography", cost:210, desc:"Ink stains slow what they touch by 20%.",      mod:{chromo:.2}},
-    {name:"Folio Edition",     cost:340, desc:"Vast folio sheets: +70% damage, +25% range.",  mod:{dmg:1.7,range:1.25}},
+    {name:"기름칠한 롤러",     cost:75,  desc:"인쇄 속도 +30%.",                            mod:{rate:1.3}},
+    {name:"Double-Impression", cost:120, desc:"한 번에 두 장: 피해 +45%.",            mod:{dmg:1.45}},
+    {name:"Chromolithography", cost:210, desc:"잉크 얼룩이 닿은 것을 20% 늦춥니다.",      mod:{chromo:.2}},
+    {name:"폴리오 판",     cost:340, desc:"광대한 폴리오 낱장: 피해 +70%, 사거리 +25%.",  mod:{dmg:1.7,range:1.25}},
   ],
 },
 ];
@@ -417,31 +417,31 @@ const TOWERS=[
 const ENEMIES={
   smudge:{
     name:"얼룩", hp:26, speed:52, bounty:7, r:9,
-    desc:"A thumbprint of nothing. Weak alone, endless in numbers.",
+    desc:"무(無)의 지문. 홀로는 약하고, 수로는 끝이 없다.",
   },
   blot:{
     name:"잉크 얼룩", hp:64, speed:44, bounty:11, armor:2, r:12,
-    desc:"Where a name was forgotten. Armor soaks fixed damage from every hit.",
+    desc:"이름을 잊은 자리. 방어구가 모든 타격의 고정 피해를 흡수한다.",
   },
   erratum:{
     name:"Erratum", hp:38, speed:88, bounty:10, r:10,
-    desc:"A mistake given legs. It runs because it knows it is wrong.",
+    desc:"다리가 생긴 실수. 틀렸음을 알기에 달린다.",
     onDeathHeal:true,
   },
   palimpsest:{
     name:"Palimpsest", hp:150, speed:34, bounty:18, armor:4, regen:6, r:14,
-    desc:"Scraped and rewritten many times. It heals what it remembers.",
+    desc:"여러 번 긁어내 다시 쓰였다. 기억하는 것을 치유한다.",
   },
   leviathan:{
-    name:"Margin Leviathan", hp:900, speed:26, bounty:80, armor:8, r:22,
+    name:"여백 리바이어던", hp:900, speed:26, bounty:80, armor:8, r:22,
     boss:true,
-    desc:"A great pale thing swimming the empty margins of old maps.",
+    desc:"옛 지도의 빈 여백을 헤엄치는 거대한 창백한 것.",
     immuneSlow:false,
   },
   cartograph:{
-    name:"The False Cartographer", hp:2200, speed:22, bounty:200, armor:10, r:26,
+    name:"가짜 지도 제작자", hp:2200, speed:22, bounty:200, armor:10, r:26,
     boss:true,
-    desc:"It draws its own maps, and on those maps, you are the error.",
+    desc:"자기만의 지도를 그리고, 그 지도에서 오류는 당신이다.",
     shieldPhase:true,
   },
 };
@@ -451,12 +451,12 @@ const ENEMIES={
 /* ============================ WAVES ==================================
    24 named expeditions. Composition scales; every 6th wave is a boss.  */
 const WAVE_NAMES=[
- "The First Blank Page","Smudges at the Margin","Errata Corrigenda","The Ink Thickens",
- "A Palimpsest Surfaces","The Margin Swims","Cartouche of Teeth","The Fraying Widens",
- "Running Corrections","The Blot Tide","Rewritten Roads","The Leviathan&rsquo;s Wake",
- "A Map of Itself","The Second Leviathan","Erratum Swarm","The Ink Never Dries",
- "Palimpsest Procession","The Margins Close In","The False Survey","What the Sea Forgot",
- "The Third Leviathan","Everything Unnamed","The Cartographer&rsquo;s Shadow",
+ "첫 백지","여백의 얼룩","정오표","잉크가 짙어진다",
+ "팰림프세스트가 떠오른다","여백이 헤엄친다","이빨의 카르투슈","풀림이 넓어진다",
+ "이어지는 정정","얼룩 조수","다시 쓰인 길","The Leviathan&rsquo;s Wake",
+ "자기 자신의 지도","두 번째 리바이어던","오탈자 떼","잉크는 마르지 않는다",
+ "팰림프세스트 행렬","여백이 조여든다","거짓 조사","바다가 잊은 것",
+ "세 번째 리바이어던","이름 없는 모든 것","The Cartographer&rsquo;s Shadow",
  "테라 인코그니타",
 ];
 const WAVE_LORE=[
@@ -637,7 +637,7 @@ function canPlace(x,y){
 }
 function placeTower(type,x,y){
   const def=TOWERS.find(d=>d.id===type);
-  if(S.ink<def.cost){toast("Not enough ink.");return false;}
+  if(S.ink<def.cost){toast("잉크가 부족합니다.");return false;}
   S.ink-=def.cost;
   S.towers.push({type,x,y,r:14,tier:0,cd:0,ang:-Math.PI/2,kills:0});
   drawShop(); updateHUD();
@@ -796,7 +796,7 @@ function updateFoes(dt){
       f.shieldT-=dt;
       if(f.shield>0){
         if(f.shieldT<=0){f.shield--;f.shieldT=6;
-          toast("The False Cartographer sheds a shield \u2014 it is more writable now!");
+          toast("가짜 지도 제작자가 방패를 벗었습니다 — 이제 더 쉽게 쓸 수 있습니다!");
           S.fx.push({kind:"pulse",x:f.x,y:f.y,r:90,life:.5,max:.5,col:"#33271a"});}
       }
     }
@@ -837,7 +837,7 @@ function startWave(){
   S.waveTime=0;S.spawnedAll=false;
   banner("Expedition "+S.wave+" \u2014 "+WAVE_NAMES[S.wave-1].replace(/&rsquo;/g,"\u2019").replace(/&ldquo;/g,"\u201C").replace(/&rdquo;/g,"\u201D").replace(/&mdash;/g,"\u2014"), htmlDecode(WAVE_LORE[S.wave-1]));
   document.getElementById("btnWave").disabled=true;
-  document.getElementById("btnWave").textContent="Surveying\u2026";
+  document.getElementById("btnWave").textContent="조사 중…";
   updateHUD(); renderWavePreview();
 }
 function endWaveCheck(){
@@ -847,7 +847,7 @@ function endWaveCheck(){
     if(S.wave>=WAVE_NAMES.length){victory();return;}
     S.phase="build";
     document.getElementById("btnWave").disabled=false;
-    document.getElementById("btnWave").textContent="Begin Survey \u271A";
+    document.getElementById("btnWave").textContent="조사 시작 ✚";
     toast("The line holds. The Guild wires "+bonus+" ink for supplies.");
     renderWavePreview();
   }
@@ -865,10 +865,10 @@ function currentHpMul(){return buildWave(S.wave).hpMul;}
 /* ======================= GAME FLOW =================================== */
 function gameOver(win){
   S.phase="over";
-  document.getElementById("endTitle").textContent=win?"The Atlas Endures":"The Vellum Tears";
+  document.getElementById("endTitle").textContent=win?"The Atlas Endures":"양피지가 찢어진다";
   document.getElementById("endFlavor").innerHTML=win
-   ? "The Rose of Winds holds. Around it, in your hand, the last true map of the world is still wet \u2014 and every line you drew <em>stayed drawn</em>. Somewhere beyond the margins, the Unmapped learns what every cartographer eventually knows: a promise, kept long enough, becomes geography."
-   : "The ink runs out before the world does. The Unmapped pours across the vellum, and the Rose of Winds blurs into everything around it. But paper remembers pressure \u2014 and somewhere, a fresh sheet is already being stretched.";
+   ? "바람장미가 버틴다. 그 주위, 당신의 손에서 세상의 마지막 참된 지도가 아직 마르지 않았고, 당신이 그린 모든 선은 <em>그려진 채 남았다</em>. 여백 너머 어딘가에서 미지는 모든 지도 제작자가 결국 아는 것을 배운다. 충분히 오래 지킨 약속은 지리가 된다는 것을."
+   : "세상이 끝나기 전에 잉크가 떨어진다. 미지가 양피지 위로 쏟아지고 바람장미는 주변의 모든 것과 번져 흐려진다. 그러나 종이는 압력을 기억한다. 그리고 어딘가에서는 새 종이가 벌써 펼쳐지고 있다.";
   document.getElementById("resultStats").innerHTML=
     "expeditions survived: "+(win?WAVE_NAMES.length:S.wave-1)+" / "+WAVE_NAMES.length+"<br>"+
     "intruders mapped (destroyed): "+S.kills+"<br>"+
@@ -883,7 +883,7 @@ function victory(){gameOver(true);}
 function newGame(){
   Object.assign(S,{ink:140,lives:20,wave:0,phase:"build",speed:1,towers:[],foes:[],shots:[],fx:[],sel:null,placing:null,kills:0,spawnQ:[],shake:0});
   resize();hide("endOverlay");updateHUD();drawShop();renderWavePreview();
-  const bw=document.getElementById("btnWave");bw.disabled=false;bw.textContent="Begin Survey \u271A";
+  const bw=document.getElementById("btnWave");bw.disabled=false;bw.textContent="조사 시작 ✚";
 }
 </script>
 
@@ -1009,7 +1009,7 @@ function drawRose(){
   ctx.strokeStyle="#33271a";ctx.lineWidth=1;ctx.stroke();
   ctx.restore();
   ctx.fillStyle="rgba(51,39,26,.75)";ctx.font="small-caps 700 11px Georgia";ctx.textAlign="center";
-  ctx.fillText("rose of winds",cx,cy+R+16);
+  ctx.fillText("바람장미",cx,cy+R+16);
 }
 </script>
 
@@ -1275,7 +1275,7 @@ function renderInspector(t){
     b.innerHTML='<span class="u-cost">&#9998; '+u.cost+'</span><span class="u-name">'+u.name+'</span><span class="u-desc">'+u.desc+'</span>';
     if(!afford)b.disabled=true;
     b.addEventListener("click",()=>{
-      if(S.ink<u.cost)return toast("Not enough ink.");
+      if(S.ink<u.cost)return toast("잉크가 부족합니다.");
       S.ink-=u.cost;t.tier++;
       toast(def.name+" improved: "+u.name+".");
       S.fx.push({kind:"pulse",x:t.x,y:t.y,r:40+t.tier*8,life:.5,max:.5});
@@ -1284,22 +1284,22 @@ function renderInspector(t){
     ul.appendChild(b);
   } else {
     const b=document.createElement("button");b.className="upg-btn maxed";
-    b.innerHTML='<span class="u-name">Masterwork \u2014 fully inscribed</span>';
+    b.innerHTML='<span class="u-name">명작 — 완전히 새겨짐</span>';
     ul.appendChild(b);
   }
-  $("sellInfo").textContent="Erase refunds:";
+  $("sellInfo").textContent="지움 환불:";
   $("btnSell").textContent="\u270E "+towerValue(t);
   $("btnSell").onclick=()=>{
     S.ink+=towerValue(t);
     S.towers=S.towers.filter(x=>x!==t);
-    hideInspector();updateHUD();toast("The instrument is erased from the vellum.");
+    hideInspector();updateHUD();toast("기구가 양피지에서 지워졌습니다.");
   };
 }
 function hideInspector(){$("inspector").classList.remove("show");$("buildSec").style.display="";}
 /* ---------- wave preview ---------- */
 function renderWavePreview(){
   const n=S.wave+1;
-  $("wpWaveNo").textContent=(S.wave>=WAVE_NAMES.length)?"survey complete":("expedition "+n+" of "+WAVE_NAMES.length);
+  $("wpWaveNo").textContent=(S.wave>=WAVE_NAMES.length)?"조사 완료":("expedition "+n+" of "+WAVE_NAMES.length);
   if(n>WAVE_NAMES.length){$("nextWaveName").textContent="The Atlas Endures";$("wavePreview").innerHTML="";$("waveLore").innerHTML="";return;}
   $("nextWaveName").textContent=WAVE_NAMES[n-1];
   const w=buildWave(n);
@@ -1334,7 +1334,7 @@ cvs.addEventListener("click",ev=>{
   if(S.placing){
     const def=TOWERS.find(d=>d.id===S.placing);
     const ok=canPlace(p.x,p.y);
-    if(!ok){toast("Too close to the route or another instrument.");return;}
+    if(!ok){toast("경로나 다른 기구와 너무 가깝습니다.");return;}
     if(placeTower(S.placing,p.x,p.y)&&!ev.shiftKey){/* keep placing mode */}
     drawShop();
   }
@@ -1359,7 +1359,7 @@ function togglePause(){
 }
 $("btnPause").addEventListener("click",togglePause);
 $("btnResume").addEventListener("click",togglePause);
-$("btnHelp").addEventListener("click",()=>{if(S.phase!=="intro"){$("btnStart").style.display="none";$("btnSkipLore").textContent="Return to the Survey";show("introOverlay");S.prevPhase=S.phase==="paused"?S.prevPhase:S.phase;S.phase="paused";}});
+$("btnHelp").addEventListener("click",()=>{if(S.phase!=="intro"){$("btnStart").style.display="none";$("btnSkipLore").textContent="조사로 돌아가기";show("introOverlay");S.prevPhase=S.phase==="paused"?S.prevPhase:S.phase;S.phase="paused";}});
 $("btnSkipLore").addEventListener("click",()=>{hide("introOverlay");
   if(S.phase==="intro")startFromIntro();else{S.phase="build";$("btnStart").style.display="";}});
 $("btnStart").addEventListener("click",startFromIntro);
@@ -1367,7 +1367,7 @@ $("btnRestart").addEventListener("click",newGame);
 function startFromIntro(){
   hide("introOverlay");
   if(S.phase==="over")newGame();
-  if(S.phase==="intro"){S.phase="build";toast("Choose an instrument, then set it upon the vellum.");}
+  if(S.phase==="intro"){S.phase="build";toast("기구를 고른 뒤 양피지 위에 놓으세요.");}
 }
 </script>
 

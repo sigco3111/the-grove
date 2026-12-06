@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>LAMPBLACK — Deep Shift</title>
+<title>램프블랙 — 깊은 교대</title>
 <style>
 /* ============================================================
    LAMPBLACK — Deep Shift
@@ -496,13 +496,13 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
       </svg>
       <div>
         <h1>램프블랙</h1>
-        <p>Deep Shift · Colliery No.7</p>
+        <p>깊은 교대 · 7번 탄광</p>
       </div>
     </div>
 
     <div class="stats">
       <div class="stat scrap"><b>Scrap</b><s id="sScrap">0</s></div>
-      <div class="stat core"><b>Pilot Flame</b><s id="sCore">100<small>%</small></s><div class="bar core"><i id="bCore" style="width:100%"></i></div></div>
+      <div class="stat core"><b>파일럿 불꽃</b><s id="sCore">100<small>%</small></s><div class="bar core"><i id="bCore" style="width:100%"></i></div></div>
       <div class="stat lumen"><b>Lumen</b><s id="sLumen">100<small>%</small></s><div class="bar lumen"><i id="bLumen" style="width:100%"></i></div></div>
       <div class="stat wave"><b>교대</b><s id="sWave">0<small>/25</small></s></div>
       <div class="stat"><b>Unlit</b><s id="sAlive">0</s></div>
@@ -510,10 +510,10 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 
     <div class="tools">
       <button class="btn icon" id="btnPause" title="일시정지 (P)" aria-pressed="false">❚❚</button>
-      <button class="btn" id="btnSpeed" title="Game speed (+ / -)">1×</button>
+      <button class="btn" id="btnSpeed" title="게임 속도 (+ / -)">1×</button>
       <button class="btn icon" id="btnSound" title="소리 (M)" aria-pressed="true">♪</button>
-      <button class="btn icon" id="btnHelp" title="Briefing (H)">?</button>
-      <button class="btn icon danger" id="btnRestart" title="New shaft (R)">⟲</button>
+      <button class="btn icon" id="btnHelp" title="브리핑 (H)">?</button>
+      <button class="btn icon danger" id="btnRestart" title="새 갱도 (R)">⟲</button>
     </div>
   </header>
 
@@ -527,24 +527,24 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 
     <div class="veil" id="veilTitle">
       <div class="card">
-        <div class="kicker">Coal Board / Deep Survey — Shaft Seven</div>
+        <div class="kicker">석탄청 / 심부 조사 — 7번 갱도</div>
         <h2>램프블랙</h2>
         <p>The pumps failed at the sixth level and something came up the old rail line. It has no
         shape you can hold in your head. It only has <em>appetite for light</em>.</p>
-        <p>You are the last lamplighter. The <b>Pilot Flame</b> at the shaft head must still be
+        <p>You are the last lamplighter. The <b>파일럿 불꽃</b> at the shaft head must still be
         burning in twenty-five shifts, or the whole coalfield goes dark.</p>
         <ul class="rules">
-          <li><b>Light is a weapon.</b> Every machine you build throws a lumen field. Anything standing in it is <b>REVEALED</b> and takes full damage.</li>
-          <li><b>The dark is armour.</b> Outside every lumen field the Unlit are <em>SHROUDED</em> — they take 45% damage, move 18% faster, and knit themselves back together.</li>
-          <li><b>Sound sees through it.</b> The Resonance Sounder reveals by echo, not by light, and ignores the shroud entirely.</li>
-          <li><b>They fight back.</b> Lightleeches drink your lamps dry. Nightcaps smother them. Snuff those first.</li>
-          <li><b>Every leak dims the mine.</b> As the Pilot Flame fails, every lumen field in the shaft shrinks with it.</li>
+          <li><b>빛은 무기다.</b> Every machine you build throws a lumen field. Anything standing in it is <b>REVEALED</b> and takes full damage.</li>
+          <li><b>어둠은 갑옷이다.</b> Outside every lumen field the Unlit are <em>SHROUDED</em> — they take 45% damage, move 18% faster, and knit themselves back together.</li>
+          <li><b>소리는 그것을 꿰뚫어 본다.</b> 공명 탐지기는 빛이 아니라 메아리로 드러내며 장막을 완전히 무시합니다.</li>
+          <li><b>그들도 반격한다.</b> 광거머리는 램프를 말려 마시고, 밤모자는 램프를 질식시킵니다. 먼저 처치하세요.</li>
+          <li><b>누출될 때마다 광산이 어두워진다.</b> 파일럿 불꽃이 약해질수록 갱도의 모든 루멘 장이 줄어듭니다.</li>
         </ul>
         <div class="acts">
-          <button class="btn primary" id="btnStart">Take the lamp ▸</button>
-          <button class="btn" id="btnReroll">Another shaft ⟲</button>
+          <button class="btn primary" id="btnStart">램프를 들다 ▸</button>
+          <button class="btn" id="btnReroll">다른 갱도 ⟲</button>
         </div>
-        <p style="font-size:11px;color:#5f574f;margin-top:14px" id="mobileNote">Tap a machine, then tap open ground to build. Tap a built machine to upgrade it.</p>
+        <p style="font-size:11px;color:#5f574f;margin-top:14px" id="mobileNote">기계를 탭한 뒤 빈 땅을 탭해 건설하세요. 건설한 기계를 탭하면 업그레이드합니다.</p>
       </div>
     </div>
 
@@ -554,13 +554,13 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
         <h2 id="endTitle">—</h2>
         <p id="endText">—</p>
         <div class="score">
-          <div><b>Shifts held</b><s id="endWaves">0</s></div>
-          <div><b>Unlit snuffed</b><s id="endKills">0</s></div>
-          <div><b>Scrap earned</b><s id="endScrap">0</s></div>
-          <div><b>Flame left</b><s id="endCore">0%</s></div>
+          <div><b>버텨낸 교대</b><s id="endWaves">0</s></div>
+          <div><b>꺼뜨린 어둠이</b><s id="endKills">0</s></div>
+          <div><b>번 고철</b><s id="endScrap">0</s></div>
+          <div><b>남은 불꽃</b><s id="endCore">0%</s></div>
         </div>
         <div class="acts">
-          <button class="btn primary" id="btnAgain">New shaft ▸</button>
+          <button class="btn primary" id="btnAgain">새 갱도 ▸</button>
         </div>
       </div>
     </div>
@@ -569,28 +569,28 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
   <aside id="rail">
     <section class="pane plate" id="paneShop">
       <span class="bolt tr"></span>
-      <h3>Machine Shop <u id="shopHint">1–5</u></h3>
+      <h3>기계 공방 <u id="shopHint">1–5</u></h3>
       <div id="shop"></div>
     </section>
 
     <section class="pane plate" id="paneWave">
       <span class="bolt tr"></span>
-      <h3>Next Shift <u>Space</u></h3>
+      <h3>다음 교대 <u>Space</u></h3>
       <div id="waveinfo"></div>
-      <button class="btn primary wide" id="btnSend">Sound the klaxon ▸</button>
+      <button class="btn primary wide" id="btnSend">경적을 울려라 ▸</button>
       <div style="display:flex;gap:6px;margin-top:6px">
-        <button class="btn" id="btnStoke" style="flex:1" title="Restore the Pilot Flame">Stoke ⬆</button>
+        <button class="btn" id="btnStoke" style="flex:1" title="파일럿 불꽃 복구">불 때기 ⬆</button>
       </div>
     </section>
 
     <section class="pane plate" id="paneInspect">
       <span class="bolt tr"></span>
-      <h3>Works Order</h3>
-      <div id="inspect"><div class="none">No machine selected.<br>Pick a machine from the shop, or click one on the floor to service it.</div></div>
+      <h3>작업 지시서</h3>
+      <div id="inspect"><div class="none">선택된 기계 없음.<br>상점에서 기계를 고르거나, 현장의 기계를 클릭해 정비하세요.</div></div>
     </section>
 
     <section class="pane plate" id="paneLog" style="flex:1 1 auto;min-height:78px">
-      <h3>Shaft Log</h3>
+      <h3>갱도 일지</h3>
       <div id="ticker"></div>
     </section>
   </aside>
@@ -960,83 +960,83 @@ const DMG = {
 /* ---- the five machines. levels[0] is the base build, 1..4 are upgrades ---- */
 const TOWERS = [
   {
-    key: 'lamp', name: 'Carbide Lamp', role: 'Illumination · Burn', cost: 55,
+    key: 'lamp', name: '카바이드 램프', role: '조명 · 화상', cost: 55,
     dmg: 'fire', col: '#ffc861', hot: '#fff0c0', shortcut: '1',
-    blurb: 'A caged carbide flame on a swivel. Barely a weapon — but it throws the widest lumen field in the shop, and light is what the Unlit cannot stand.',
+    blurb: '회전대에 얹은 철창 속 카바이드 불꽃. 무기라 하기 어렵지만 상점에서 가장 넓은 루멘 장을 던지며, 어둠은 빛을 견디지 못한다.',
     levels: [
       { dmg: 5, rate: 1.2, range: 2.3, lumen: 5.6 },
-      { name: 'Bright Mantle', cost: 60, dmg: 8, rate: 1.35, range: 2.7, lumen: 6.6,
-        text: 'Re-gassed mantle. <b>+60% damage</b>, <b>+1 tile lumen</b>.' },
+      { name: '밝은 맨틀', cost: 60, dmg: 8, rate: 1.35, range: 2.7, lumen: 6.6,
+        text: '가스를 다시 채운 맨틀. <b>피해 +60%</b>, <b>루멘 +1칸</b>.' },
       { name: 'Searlight', cost: 110, dmg: 13, rate: 1.5, range: 3.0, lumen: 7.2, burn: 7, burnLife: 2.5,
-        text: 'Focused reflector ignites the target: <b>7 burn/s for 2.5s</b>.' },
+        text: '집광 반사경이 대상에 불을 붙입니다: <b>2.5초간 초당 7 화상</b>.' },
       { name: 'Beacon', cost: 190, dmg: 18, rate: 1.5, range: 3.2, lumen: 8.4, burn: 9, burnLife: 2.5, beacon: 0.14,
-        text: 'A rally light. Every machine deals <b>+14% damage</b> to anything inside this lumen field.' },
+        text: '집결 등불. 이 루멘 장 안의 모든 대상에게 모든 기계가 <b>+14% 피해</b>를 줍니다.' },
       { name: 'SUNLAMP', cost: 340, dmg: 24, rate: 1.6, range: 3.4, lumen: 9.6, burn: 12, burnLife: 3, beacon: 0.14, pulse: 58, pulseEvery: 4.5, vuln: 0.22,
-        text: 'Overpressured. A <b>58 damage searing pulse</b> fills the lumen field every 4.5s, and everything inside takes <b>+22% damage</b>.' },
+        text: '과압. 4.5초마다 <b>58 피해의 작열 펄스</b>가 루멘 장을 채우고, 안의 모든 것이 <b>+22% 피해</b>를 받습니다.' },
     ],
   },
   {
-    key: 'rivet', name: 'Rivet Gun', role: 'Single target · Armour pen', cost: 70,
+    key: 'rivet', name: '리벳 건', role: '단일 대상 · 방어구 관통', cost: 70,
     dmg: 'phys', col: '#d6c8b0', hot: '#fff4dc', shortcut: '2',
-    blurb: 'Pneumatic riveter bolted to a swivel mount. Cheap, fast, and it puts a hardened spike through the middle of one thing at a time.',
+    blurb: '회전 마운트에 볼트로 고정한 공압 리벳 기계. 싸고 빠르며, 한 번에 하나의 한가운데에 경화 못을 박는다.',
     levels: [
       { dmg: 12, rate: 1.9, range: 3.1, lumen: 1.9, pen: 2 },
-      { name: 'Feed Belt', cost: 65, dmg: 14, rate: 2.7, range: 3.1, lumen: 1.9, pen: 2,
-        text: 'Belt-fed hopper. <b>+42% fire rate</b>.' },
-      { name: 'Ricochet Heads', cost: 120, dmg: 18, rate: 2.7, range: 3.2, lumen: 2.0, pen: 3, bounce: 1,
-        text: 'Spikes skip off bone. Each hit <b>ricochets to 1 more target</b>.' },
-      { name: 'Carbide Rounds', cost: 210, dmg: 26, rate: 2.9, range: 3.3, lumen: 2.1, pen: 9, bounce: 1, crit: 0.16, critMul: 2.1,
-        text: 'Tungsten tips: <b>armour pen 9</b>, <b>16% crit for 2.1×</b>.' },
+      { name: '급탄 벨트', cost: 65, dmg: 14, rate: 2.7, range: 3.1, lumen: 1.9, pen: 2,
+        text: '벨트 급탄 호퍼. <b>연사 속도 +42%</b>.' },
+      { name: '도탄 헤드', cost: 120, dmg: 18, rate: 2.7, range: 3.2, lumen: 2.0, pen: 3, bounce: 1,
+        text: '못이 뼈에 튕깁니다. 적중마다 <b>1명 더 도탄</b>.' },
+      { name: '카바이드 탄', cost: 210, dmg: 26, rate: 2.9, range: 3.3, lumen: 2.1, pen: 9, bounce: 1, crit: 0.16, critMul: 2.1,
+        text: '텅스텐 끝: <b>방어구 관통 9</b>, <b>16% 확률 2.1배 치명타</b>.' },
       { name: 'SPIKEDRIVER', cost: 380, dmg: 36, rate: 3.5, range: 3.5, lumen: 2.3, pen: 14, bounce: 1, crit: 0.18, critMul: 2.2, pierce: 2, pin: 0.12,
-        text: 'Full-bore driver. Spikes <b>punch through 2 more bodies</b> and <b>pin</b> (12% stun 0.9s).' },
+        text: '전구경 드라이버. 못이 <b>2명을 더 관통</b>하고 <b>고정</b>시킵니다(12% 확률 0.9초 기절).' },
     ],
   },
   {
-    key: 'slag', name: 'Slag Thrower', role: 'Splash · Ground denial', cost: 115,
+    key: 'slag', name: '슬래그 투척기', role: '범위 · 지면 차단', cost: 115,
     dmg: 'fire', col: '#ff8c3a', hot: '#ffd79a', shortcut: '3',
-    blurb: 'A tipping ladle of furnace slag on a counterweight. Lobs a burning glob that keeps burning where it lands.',
+    blurb: '평형추에 달린 용광로 슬래그 기울임 국자. 불타는 덩어리를 던져 떨어진 곳에서 계속 탑니다.',
     levels: [
       { dmg: 20, rate: 0.62, range: 2.9, lumen: 2.6, splash: 1.05, pool: { dps: 7, life: 2.6, slow: 0 } },
-      { name: 'Wide Ladle', cost: 100, dmg: 28, rate: 0.62, range: 3.0, lumen: 2.8, splash: 1.35, pool: { dps: 8, life: 2.8, slow: 0 },
-        text: '<b>+40% damage</b>, <b>+30% splash radius</b>.' },
-      { name: 'Tar Pit', cost: 170, dmg: 34, rate: 0.65, range: 3.1, lumen: 3.0, splash: 1.4, pool: { dps: 11, life: 3.4, slow: 0.3 },
-        text: 'Slag sets like tar: pools <b>slow 30%</b> and burn for <b>11/s over 3.4s</b>.' },
+      { name: '넓은 국자', cost: 100, dmg: 28, rate: 0.62, range: 3.0, lumen: 2.8, splash: 1.35, pool: { dps: 8, life: 2.8, slow: 0 },
+        text: '<b>피해 +40%</b>, <b>범위 반경 +30%</b>.' },
+      { name: '타르 구덩이', cost: 170, dmg: 34, rate: 0.65, range: 3.1, lumen: 3.0, splash: 1.4, pool: { dps: 11, life: 3.4, slow: 0.3 },
+        text: '슬래그가 타르처럼 굳습니다: 웅덩이가 <b>30% 둔화</b>시키고 <b>3.4초간 초당 11</b>로 탑니다.' },
       { name: 'Whitehot', cost: 280, dmg: 46, rate: 0.68, range: 3.2, lumen: 3.4, splash: 1.6, pool: { dps: 15, life: 3.8, slow: 0.34 },
-        text: 'Tapped straight off the furnace. <b>+35% damage</b>, bigger splash, hotter pools.' },
+        text: '용광로에서 곧장 따랐다. <b>피해 +35%</b>, 더 넓은 범위, 더 뜨거운 웅덩이.' },
       { name: 'BESSEMER', cost: 470, dmg: 58, rate: 0.5, range: 3.4, lumen: 3.8, splash: 1.8, salvo: 3, pool: { dps: 22, life: 4.5, slow: 0.45 },
-        text: 'Converter vessel: a <b>3-shell salvo</b> that leaves <b>lava fissures</b> (22/s, slow 45%).' },
+        text: '전로 용기: <b>3발 일제 사격</b>이 <b>용암 균열</b>을 남깁니다(초당 22, 45% 둔화).' },
     ],
   },
   {
-    key: 'arc', name: 'Arc Choir', role: 'Chain · Anti-armour', cost: 135,
+    key: 'arc', name: '아크 합창단', role: '연쇄 · 대방어구', cost: 135,
     dmg: 'arc', col: '#63dfff', hot: '#d9fbff', shortcut: '4',
-    blurb: 'Three salvaged pit-cage coils that sing when they discharge. The arc walks from body to body and it loves anything wearing plate.',
+    blurb: '방전할 때 노래하는, 구해 온 승강기 코일 셋. 아크는 몸에서 몸으로 걸으며 판금을 두른 것이라면 뭐든 사랑한다.',
     levels: [
       { dmg: 15, rate: 1.0, range: 2.8, lumen: 2.2, chain: 2, chainRange: 2.0, vsArmour: 0.45 },
-      { name: 'Third Bell', cost: 115, dmg: 19, rate: 1.0, range: 2.9, lumen: 2.3, chain: 3, chainRange: 2.1, vsArmour: 0.45,
-        text: 'A third coil joins in: <b>chains to 3 targets</b>.' },
-      { name: 'Static Field', cost: 190, dmg: 24, rate: 1.05, range: 3.0, lumen: 2.5, chain: 3, chainRange: 2.3, vsArmour: 0.5, stun: 0.16, stunLife: 0.4, mark: 0.12,
-        text: 'Charged air: <b>16% stun</b>, and struck bodies take <b>+12% damage</b> for 3s.' },
+      { name: '세 번째 종', cost: 115, dmg: 19, rate: 1.0, range: 2.9, lumen: 2.3, chain: 3, chainRange: 2.1, vsArmour: 0.45,
+        text: '세 번째 코일이 합류합니다: <b>3명에게 연쇄</b>.' },
+      { name: '정전기 장', cost: 190, dmg: 24, rate: 1.05, range: 3.0, lumen: 2.5, chain: 3, chainRange: 2.3, vsArmour: 0.5, stun: 0.16, stunLife: 0.4, mark: 0.12,
+        text: '대전된 공기: <b>16% 기절</b>, 맞은 몸은 3초간 <b>피해 +12%</b>를 받습니다.' },
       { name: 'Overvolt', cost: 320, dmg: 33, rate: 1.15, range: 3.1, lumen: 2.7, chain: 5, chainRange: 2.6, vsArmour: 0.55, stun: 0.18, stunLife: 0.45, mark: 0.12,
-        text: 'Cores rewound: <b>chains to 5</b>, longer jumps, <b>+38% damage</b>.' },
-      { name: 'STORM BELL', cost: 520, dmg: 45, rate: 1.2, range: 3.3, lumen: 3.0, chain: 7, chainRange: 3.0, vsArmour: 0.6, stun: 0.2, stunLife: 0.5, mark: 0.15, smite: 100, smiteEvery: 8, smiteN: 5,
-        text: 'Every 8s the bell tolls: <b>100 arc damage to the 5 strongest</b> Unlit anywhere in the shaft.' },
+        text: '코어를 다시 감았습니다: <b>5명 연쇄</b>, 더 긴 도약, <b>피해 +38%</b>.' },
+      { name: '폭풍 종', cost: 520, dmg: 45, rate: 1.2, range: 3.3, lumen: 3.0, chain: 7, chainRange: 3.0, vsArmour: 0.6, stun: 0.2, stunLife: 0.5, mark: 0.15, smite: 100, smiteEvery: 8, smiteN: 5,
+        text: '8초마다 종이 울립니다: 갱도 어디서든 <b>가장 강한 어둠 5명에게 아크 피해 100</b>.' },
     ],
   },
   {
-    key: 'sounder', name: 'Resonance Sounder', role: 'Sniper · Reveal · Fracture', cost: 160,
+    key: 'sounder', name: '공명 탐지기', role: '저격 · 드러냄 · 균열', cost: 160,
     dmg: 'sonic', col: '#b98cff', hot: '#e9dcff', shortcut: '5',
-    blurb: 'A survey drill turned listening horn. It maps by echo, so the dark hides nothing from it — and its percussion cracks armour open for everyone else.',
+    blurb: '청취 나팔로 바뀐 조사용 드릴. 메아리로 지도를 그리니 어둠이 아무것도 숨기지 못하고, 그 타악이 방어구를 깨 모두에게 이득을 준다.',
     levels: [
       { dmg: 65, rate: 0.5, range: 6.2, lumen: 1.6, sonar: 2.2, pen: 4, fracArmour: 0.5, fracAmp: 0.15, fracLife: 4 },
-      { name: 'Long Bore', cost: 140, dmg: 90, rate: 0.5, range: 7.2, lumen: 1.6, sonar: 2.4, pen: 6, fracArmour: 0.5, fracAmp: 0.15, fracLife: 4,
-        text: 'Deeper bore: <b>+38% damage</b>, <b>+1 tile range</b>.' },
-      { name: 'Echo Array', cost: 230, dmg: 105, rate: 0.52, range: 7.4, lumen: 1.7, sonar: 4.6, pen: 8, fracArmour: 0.5, fracAmp: 0.18, fracLife: 4.5,
-        text: 'Horn array: a <b>4.6 tile sonar sweep</b> that <b>reveals</b> the Unlit for every machine, light or not.' },
-      { name: 'Deep Fracture', cost: 350, dmg: 145, rate: 0.58, range: 7.6, lumen: 1.8, sonar: 4.8, pen: 12, fracArmour: 0.35, fracAmp: 0.3, fracLife: 5,
-        text: 'Resonant hammer: fracture strips <b>65% armour</b> and adds <b>+30% damage taken</b>.' },
+      { name: '긴 시추공', cost: 140, dmg: 90, rate: 0.5, range: 7.2, lumen: 1.6, sonar: 2.4, pen: 6, fracArmour: 0.5, fracAmp: 0.15, fracLife: 4,
+        text: '더 깊은 시추공: <b>피해 +38%</b>, <b>사거리 +1칸</b>.' },
+      { name: '메아리 배열', cost: 230, dmg: 105, rate: 0.52, range: 7.4, lumen: 1.7, sonar: 4.6, pen: 8, fracArmour: 0.5, fracAmp: 0.18, fracLife: 4.5,
+        text: '나팔 배열: <b>4.6칸 소나 탐색</b>이 빛이 있든 없든 모든 기계에게 어둠을 <b>드러냅니다</b>.' },
+      { name: '깊은 균열', cost: 350, dmg: 145, rate: 0.58, range: 7.6, lumen: 1.8, sonar: 4.8, pen: 12, fracArmour: 0.35, fracAmp: 0.3, fracLife: 5,
+        text: '공명 망치: 균열이 <b>방어구 65%</b>를 벗기고 <b>받는 피해 +30%</b>를 더합니다.' },
       { name: 'DEEPCALL', cost: 560, dmg: 250, rate: 0.72, range: 8.2, lumen: 2.0, sonar: 5.4, pen: 99, fracArmour: 0.35, fracAmp: 0.3, fracLife: 5, rail: true,
-        text: 'A note from the sixth level. The shot <b>ignores armour</b> and <b>runs through every body in the line</b>.' },
+        text: '6층에서 온 음 하나. 사격이 <b>방어구를 무시</b>하고 <b>일직선상의 모든 몸을 관통</b>합니다.' },
     ],
   },
 ];
@@ -1046,132 +1046,132 @@ TOWERS.forEach(t => { TOWER_BY_KEY[t.key] = t; });
 /* --------------------------------------------------------- the Unlit ---- */
 const FOES = {
   crawler: {
-    name: 'Sump Crawler', hp: 60, spd: 1.05, armour: 0, bounty: 7, leak: 4, r: 13,
+    name: '집수 크롤러', hp: 60, spd: 1.05, armour: 0, bounty: 7, leak: 4, r: 13,
     col: '#4a4038', eye: '#ffb15e',
-    note: 'Rank and file. Nothing special except how many of them there are.',
+    note: '병졸. 그 수가 많다는 것 외에 특별한 건 없다.',
   },
   skitter: {
-    name: 'Cinder Skitter', hp: 28, spd: 2.15, armour: 0, bounty: 4, leak: 2, r: 8,
+    name: '재 스키터', hp: 28, spd: 2.15, armour: 0, bounty: 4, leak: 2, r: 8,
     col: '#6b3a22', eye: '#ff7b31',
-    note: 'Fast, brittle, arrives in floods. Splash work.',
+    note: '빠르고 부서지기 쉽고 홍수처럼 온다. 범위 공격용.',
   },
   hauler: {
-    name: 'Slag Hauler', hp: 240, spd: 0.62, armour: 7, bounty: 18, leak: 7, r: 20,
+    name: '슬래그 운반꾼', hp: 240, spd: 0.62, armour: 7, bounty: 18, leak: 7, r: 20,
     col: '#3c3630', eye: '#c9331b', res: { fire: 0.35 },
-    note: 'Drags a shell of cooled slag. Shrugs off fire.',
+    note: '식은 슬래그 껍질을 끌고 다닌다. 불에 끄떡없다.',
   },
   wisp: {
     name: 'Gloamwisp', hp: 78, spd: 1.55, armour: 1, bounty: 12, leak: 5, r: 12,
     col: '#2b2540', eye: '#8a5adf', fly: true, slowImmune: true, selfShroud: 0.55,
-    note: 'Floats above the ground effects, cannot be slowed, and only the <b>inner</b> half of a lumen field reveals it.',
+    note: '지면 효과 위를 떠다니며 둔화되지 않고, 루멘 장의 <b>안쪽</b> 절반만 그것을 드러냅니다.',
   },
   ironback: {
     name: 'Ironback', hp: 480, spd: 0.48, armour: 16, bounty: 30, leak: 9, r: 22,
     col: '#4b4a48', eye: '#ffb15e', res: { fire: 0.5, phys: 0.2 },
-    note: 'Plated. Fire and spikes glance off — arc goes straight through the plate.',
+    note: '판금 무장. 불과 못은 튕기고 — 아크는 판금을 곧장 통과한다.',
   },
   leech: {
     name: 'Lightleech', hp: 140, spd: 1.3, armour: 2, bounty: 17, leak: 6, r: 14,
     col: '#3d2b46', eye: '#d8ff8a', drain: 1.7,
-    note: 'Drinks lamps. Any machine it passes has its lumen field <b>choked to a quarter</b> for 2.5s.',
+    note: '램프를 마신다. 지나간 모든 기계의 루멘 장이 2.5초간 <b>4분의 1로 졸아듭니다</b>.',
   },
   brood: {
     name: 'Rotbrood', hp: 175, spd: 0.85, armour: 3, bounty: 20, leak: 7, r: 18,
     col: '#3f3a22', eye: '#a8c24a', split: ['mote', 'mote', 'mote'],
-    note: 'A walking sac. Bursts into <b>3 brood motes</b> when it dies.',
+    note: '걸어 다니는 주머니. 죽으면 <b>새끼 입자 3개</b>로 터집니다.',
   },
   mote: {
-    name: 'Brood Mote', hp: 22, spd: 1.9, armour: 0, bounty: 2, leak: 1, r: 7,
+    name: '새끼 입자', hp: 22, spd: 1.9, armour: 0, bounty: 2, leak: 1, r: 7,
     col: '#5a5a2a', eye: '#c9e05a', hidden: true,
-    note: 'Spilled from a Rotbrood.',
+    note: '썩은 새끼에서 쏟아졌다.',
   },
   candle: {
     name: 'Candlewretch', hp: 120, spd: 0.95, armour: 1, bounty: 19, leak: 5, r: 14,
     col: '#4a3f2c', eye: '#ffe09a', heal: 17, healR: 2.3,
-    note: 'Carries a stub of tallow and <b>mends everything near it</b>. Snipe it first.',
+    note: '수지 토막을 지니고 <b>주변 모든 것을 치유</b>합니다. 먼저 저격하세요.',
   },
   nightcap: {
     name: 'Nightcap', hp: 280, spd: 0.68, armour: 5, bounty: 26, leak: 8, r: 18,
     col: '#2f2438', eye: '#b78cff', suppress: 2.7,
-    note: 'Spills a smothering cap of ink. Machines inside lose most of their lumen and light cannot reveal anything in it — only sonar can.',
+    note: '질식시키는 잉크 덮개를 쏟습니다. 안의 기계는 루멘 대부분을 잃고 빛으로는 아무것도 드러낼 수 없으며 소나만 가능합니다.',
   },
   borer: {
     name: 'Boreworm', hp: 200, spd: 1.1, armour: 4, bounty: 22, leak: 7, r: 15,
     col: '#4a3226', eye: '#ff9d5e', burrow: { up: 2.4, down: 1.2, spd: 1.7 },
-    note: 'Dives under the floor for 1.2s at a time — <b>untargetable and faster</b> while under.',
+    note: '한 번에 1.2초씩 바닥 아래로 잠수합니다 — 잠수 중에는 <b>대상 지정 불가에 더 빠름</b>.',
   },
   revenant: {
-    name: 'Cinder Revenant', hp: 310, spd: 1.22, armour: 4, bounty: 28, leak: 8, r: 16,
+    name: '잿불 망령', hp: 310, spd: 1.22, armour: 4, bounty: 28, leak: 8, r: 16,
     col: '#4d2418', eye: '#ff5a2a', res: { fire: 0.6 }, deathBlast: 1.8,
-    note: 'Burns already, so fire bores it. When it dies it <b>bursts and stuns every machine</b> within 1.8 tiles.',
+    note: '이미 타고 있어 불이 소용없다. 죽으면 1.8칸 내 <b>모든 기계가 터져 기절</b>합니다.',
   },
   warden: {
-    name: 'Shaft Warden', hp: 2600, spd: 0.8, armour: 12, bounty: 170, leak: 22, r: 26,
+    name: '갱도 감독관', hp: 2600, spd: 0.8, armour: 12, bounty: 170, leak: 22, r: 26,
     col: '#2c2c33', eye: '#8affe0', res: { arc: 0.5 }, drain: 2.5, boss: true, stunImmune: true,
-    note: 'An overman that never came up. Grounded against arc, and it drinks lumen in a wide circle.',
+    note: '올라오지 못한 감독. 아크에 접지되었고 넓은 원으로 루멘을 마신다.',
   },
   widow: {
-    name: 'The Colliery Widow', hp: 4400, spd: 0.42, armour: 20, bounty: 250, leak: 30, r: 34,
+    name: '탄광의 과부', hp: 4400, spd: 0.42, armour: 20, bounty: 250, leak: 30, r: 34,
     col: '#241c2c', eye: '#c07bff', suppress: 3.3, spawn: { key: 'skitter', every: 2.2 },
     boss: true, stunImmune: true, res: { sonic: 0.2 },
-    note: 'Trails a shroud you cannot light and sheds skitters as she walks.',
+    note: '불을 밝힐 수 없는 장막을 끌고, 걸으며 스키터를 흘린다.',
   },
   sovereign: {
-    name: 'Slag Sovereign', hp: 9800, spd: 0.38, armour: 30, bounty: 430, leak: 45, r: 38,
+    name: '슬래그 군주', hp: 9800, spd: 0.38, armour: 30, bounty: 430, leak: 45, r: 38,
     col: '#3a2a22', eye: '#ff8c2a', res: { fire: 0.8, phys: 0.3 }, spawn: { key: 'hauler', every: 4.2 },
     boss: true, stunImmune: true,
-    note: 'A furnace that learned to walk. Nearly fireproof and calving haulers.',
+    note: '걷는 법을 배운 용광로. 거의 불에 안 타고 운반꾼을 낳는다.',
   },
   deepmother: {
-    name: 'The Deepmother', hp: 27000, spd: 0.32, armour: 36, bounty: 1200, leak: 100, r: 46,
+    name: '깊은 어머니', hp: 27000, spd: 0.32, armour: 36, bounty: 1200, leak: 100, r: 46,
     col: '#1c1626', eye: '#e0a0ff', res: { fire: 0.25, phys: 0.25, arc: 0.25, sonic: 0.15 },
     heal: 30, healR: 3.4, suppress: 4.2, spawn: { key: 'revenant', every: 5 },
     boss: true, stunImmune: true, enrage: true,
-    note: 'Whatever the sixth level was digging toward. It mends, it smothers, it breeds, and it gets angry.',
+    note: '6층이 향해 파던 그것. 치유하고, 질식시키고, 번식하고, 화를 낸다.',
   },
 };
 
 /* ------------------------------------------------------- shift modifiers */
 const MODS = {
-  none:     { name: 'Quiet Shift',   col: '#8d8378', desc: 'Nothing unusual on the wind.' },
-  swarm:    { name: 'Swarm',         col: '#e2b13c', desc: 'The line is thick with small bodies. Splash damage earns its keep.' },
-  blackout: { name: 'Blackout',      col: '#8a5adf', desc: 'Pumps down, ambient light gone. Every lumen field shrinks 18%.', ambient: 0, lumen: 0.82 },
-  firedamp: { name: 'Firedamp',      col: '#ff7b31', desc: 'Gas in the air: fire damage +45%, but the Unlit move 18% faster.', fire: 1.45, speed: 1.18 },
-  damp:     { name: 'Damp Air',      col: '#63dfff', desc: 'Seep water everywhere: burn effects halved, the Unlit slowed 12%.', burn: 0.5, speed: 0.88 },
-  static:   { name: '노이즈 폭풍',  col: '#63dfff', desc: 'Charged air: arc damage +40%, the Unlit move 15% faster.', arc: 1.4, speed: 1.15 },
-  veil:     { name: 'The Veil',      col: '#8a5adf', desc: 'Something is eating the light. Every lumen field shrinks 32%.', lumen: 0.68 },
-  rush:     { name: 'Collapse Rush', col: '#c9331b', desc: 'The roof is going. The Unlit move 28% faster and drop 25% more scrap.', speed: 1.28, bounty: 1.25 },
-  boss:     { name: 'Deep Horror',   col: '#c9331b', desc: 'Something big is coming up the line. Everything else is an escort.' },
+  none:     { name: '조용한 교대',   col: '#8d8378', desc: '바람에 특이한 건 없다.' },
+  swarm:    { name: 'Swarm',         col: '#e2b13c', desc: '줄이 작은 몸들로 빽빽하다. 범위 피해가 제값을 한다.' },
+  blackout: { name: 'Blackout',      col: '#8a5adf', desc: '펌프 정지, 주변 빛 사라짐. 모든 루멘 장이 18% 줄어듭니다.', ambient: 0, lumen: 0.82 },
+  firedamp: { name: 'Firedamp',      col: '#ff7b31', desc: '공기 중 가스: 화염 피해 +45%, 하지만 어둠이 18% 더 빨리 움직입니다.', fire: 1.45, speed: 1.18 },
+  damp:     { name: '축축한 공기',      col: '#63dfff', desc: '사방에 스민 물: 화상 효과 절반, 어둠 12% 둔화.', burn: 0.5, speed: 0.88 },
+  static:   { name: '노이즈 폭풍',  col: '#63dfff', desc: '대전된 공기: 아크 피해 +40%, 어둠이 15% 더 빨리 움직입니다.', arc: 1.4, speed: 1.15 },
+  veil:     { name: '장막',      col: '#8a5adf', desc: '무언가가 빛을 먹고 있다. 모든 루멘 장이 32% 줄어듭니다.', lumen: 0.68 },
+  rush:     { name: '붕괴 쇄도', col: '#c9331b', desc: '천장이 무너진다. 어둠이 28% 더 빨리 움직이고 고철을 25% 더 떨어뜨립니다.', speed: 1.28, bounty: 1.25 },
+  boss:     { name: '깊은 공포',   col: '#c9331b', desc: '큰 무언가가 갱도를 타고 올라온다. 나머지는 모두 호위다.' },
 };
 
 /* --------------------------------------------------------------- shifts */
 /* group = [foe, count, gap seconds, start delay seconds] */
 const WAVES = [
-  { t: 'First Bell',        m: 'none',     g: [['crawler', 8, 0.95, 0]] },
+  { t: '첫 종',        m: 'none',     g: [['crawler', 8, 0.95, 0]] },
   { t: 'Cinders',           m: 'none',     g: [['crawler', 10, 0.8, 0], ['skitter', 6, 0.36, 8]] },
   { t: '홍수',         m: 'swarm',    g: [['skitter', 18, 0.3, 0], ['crawler', 6, 1.0, 3]] },
-  { t: 'Heavy Ground',      m: 'none',     g: [['crawler', 10, 0.8, 0], ['hauler', 2, 3.0, 5]] },
+  { t: '무거운 지반',      m: 'none',     g: [['crawler', 10, 0.8, 0], ['hauler', 2, 3.0, 5]] },
   { t: 'Gloam',             m: 'none',     g: [['wisp', 8, 0.85, 0], ['crawler', 10, 0.7, 4]] },
-  { t: 'Pumps Down',        m: 'blackout', g: [['crawler', 12, 0.7, 0], ['skitter', 12, 0.32, 6]] },
-  { t: 'Thirsty Things',    m: 'none',     g: [['leech', 4, 2.6, 0], ['crawler', 10, 0.7, 2], ['skitter', 8, 0.35, 10]] },
-  { t: 'Carrion Load',      m: 'none',     g: [['brood', 5, 2.2, 0], ['hauler', 3, 3.2, 4], ['crawler', 8, 0.8, 8]] },
+  { t: '펌프 정지',        m: 'blackout', g: [['crawler', 12, 0.7, 0], ['skitter', 12, 0.32, 6]] },
+  { t: '목마른 것들',    m: 'none',     g: [['leech', 4, 2.6, 0], ['crawler', 10, 0.7, 2], ['skitter', 8, 0.35, 10]] },
+  { t: '시체 적재',      m: 'none',     g: [['brood', 5, 2.2, 0], ['hauler', 3, 3.2, 4], ['crawler', 8, 0.8, 8]] },
   { t: 'Seep',              m: 'damp',     g: [['nightcap', 2, 5.0, 0], ['crawler', 14, 0.6, 2], ['wisp', 6, 1.1, 8]] },
-  { t: 'The Widow',         m: 'boss',     g: [['widow', 1, 1, 0], ['skitter', 14, 0.6, 4], ['crawler', 8, 1.1, 14]] },
+  { t: '과부',         m: 'boss',     g: [['widow', 1, 1, 0], ['skitter', 14, 0.6, 4], ['crawler', 8, 1.1, 14]] },
   { t: 'Firedamp',          m: 'firedamp', g: [['ironback', 3, 4.0, 0], ['revenant', 5, 1.8, 3], ['crawler', 12, 0.6, 9]] },
-  { t: 'Tallow & Rot',      m: 'none',     g: [['candle', 4, 3.2, 0], ['brood', 6, 1.8, 3], ['hauler', 4, 2.8, 9]] },
+  { t: '수지와 부패',      m: 'none',     g: [['candle', 4, 3.2, 0], ['brood', 6, 1.8, 3], ['hauler', 4, 2.8, 9]] },
   { t: '노이즈 폭풍',      m: 'static',   g: [['borer', 8, 1.4, 0], ['skitter', 20, 0.26, 4], ['leech', 4, 2.4, 12]] },
-  { t: 'The Overman',       m: 'boss',     g: [['warden', 1, 1, 0], ['leech', 6, 1.8, 3], ['nightcap', 2, 5, 8], ['skitter', 14, 0.4, 12]] },
-  { t: 'The Veil Falls',    m: 'veil',     g: [['wisp', 12, 0.8, 0], ['leech', 6, 1.6, 5], ['revenant', 5, 1.9, 11]] },
-  { t: 'Plate Column',      m: 'none',     g: [['ironback', 5, 3.2, 0], ['hauler', 6, 1.9, 4], ['brood', 6, 1.7, 12]] },
-  { t: 'Lights Out',        m: 'blackout', g: [['nightcap', 4, 3.4, 0], ['candle', 4, 2.6, 4], ['crawler', 18, 0.5, 6], ['borer', 6, 1.5, 14]] },
-  { t: 'The Sovereign',     m: 'boss',     g: [['sovereign', 1, 1, 0], ['hauler', 8, 2.2, 4], ['revenant', 6, 1.6, 12]] },
-  { t: 'Collapse Rush',     m: 'rush',     g: [['skitter', 32, 0.22, 0], ['borer', 10, 1.1, 4], ['wisp', 10, 0.7, 10]] },
-  { t: 'Gas & Iron',        m: 'firedamp', g: [['revenant', 10, 1.2, 0], ['ironback', 6, 2.6, 3], ['brood', 8, 1.4, 11]] },
-  { t: 'Choir of Wretches', m: 'none',     g: [['candle', 6, 2.4, 0], ['nightcap', 5, 2.8, 3], ['leech', 8, 1.3, 8], ['wisp', 10, 0.7, 13]] },
-  { t: 'Two Overmen',       m: 'veil',     g: [['warden', 2, 6.0, 0], ['ironback', 6, 2.4, 5], ['leech', 6, 1.5, 13]] },
-  { t: 'Everything Below',  m: 'static',   g: [['ironback', 6, 2.2, 0], ['revenant', 8, 1.2, 3], ['brood', 8, 1.3, 8], ['borer', 10, 1.0, 13], ['candle', 5, 2.2, 18]] },
-  { t: 'Double Dark',       m: 'blackout', g: [['widow', 1, 1, 0], ['sovereign', 1, 1, 9], ['nightcap', 5, 2.6, 3], ['skitter', 24, 0.3, 14]] },
-  { t: 'The Deepmother',    m: 'boss',     g: [['deepmother', 1, 1, 0], ['nightcap', 4, 3.0, 5], ['revenant', 10, 1.2, 10], ['ironback', 6, 2.4, 18], ['skitter', 26, 0.28, 24]] },
+  { t: '감독',       m: 'boss',     g: [['warden', 1, 1, 0], ['leech', 6, 1.8, 3], ['nightcap', 2, 5, 8], ['skitter', 14, 0.4, 12]] },
+  { t: '장막이 걷힌다',    m: 'veil',     g: [['wisp', 12, 0.8, 0], ['leech', 6, 1.6, 5], ['revenant', 5, 1.9, 11]] },
+  { t: '판금 행렬',      m: 'none',     g: [['ironback', 5, 3.2, 0], ['hauler', 6, 1.9, 4], ['brood', 6, 1.7, 12]] },
+  { t: '소등',        m: 'blackout', g: [['nightcap', 4, 3.4, 0], ['candle', 4, 2.6, 4], ['crawler', 18, 0.5, 6], ['borer', 6, 1.5, 14]] },
+  { t: '군주',     m: 'boss',     g: [['sovereign', 1, 1, 0], ['hauler', 8, 2.2, 4], ['revenant', 6, 1.6, 12]] },
+  { t: '붕괴 쇄도',     m: 'rush',     g: [['skitter', 32, 0.22, 0], ['borer', 10, 1.1, 4], ['wisp', 10, 0.7, 10]] },
+  { t: '가스와 철',        m: 'firedamp', g: [['revenant', 10, 1.2, 0], ['ironback', 6, 2.6, 3], ['brood', 8, 1.4, 11]] },
+  { t: '비참한 자들의 합창', m: 'none',     g: [['candle', 6, 2.4, 0], ['nightcap', 5, 2.8, 3], ['leech', 8, 1.3, 8], ['wisp', 10, 0.7, 13]] },
+  { t: '감독 둘',       m: 'veil',     g: [['warden', 2, 6.0, 0], ['ironback', 6, 2.4, 5], ['leech', 6, 1.5, 13]] },
+  { t: '아래의 모든 것',  m: 'static',   g: [['ironback', 6, 2.2, 0], ['revenant', 8, 1.2, 3], ['brood', 8, 1.3, 8], ['borer', 10, 1.0, 13], ['candle', 5, 2.2, 18]] },
+  { t: '이중 어둠',       m: 'blackout', g: [['widow', 1, 1, 0], ['sovereign', 1, 1, 9], ['nightcap', 5, 2.6, 3], ['skitter', 24, 0.3, 14]] },
+  { t: '깊은 어머니',    m: 'boss',     g: [['deepmother', 1, 1, 0], ['nightcap', 4, 3.0, 5], ['revenant', 10, 1.2, 10], ['ironback', 6, 2.4, 18], ['skitter', 26, 0.28, 24]] },
 ];
 
 /* wave HP curve — regular Unlit only; bosses carry their own bulk */
@@ -2068,7 +2068,7 @@ function bakeBackground() {
   }
 
   /* --- stencilled signage --- */
-  const signs = ['SHAFT VII', 'NO NAKED LIGHT', 'LEVEL VI ↓', 'KEEP CLEAR', 'DEPUTY ONLY', 'FIREDAMP'];
+  const signs = ['갱도 VII', '나화 금지', '6층 ↓', '통행 금지', '감독관 전용', 'FIREDAMP'];
   shuffle(signs).slice(0, 3 + Math.floor(RNG() * 2)).forEach(s => {
     c.save();
     c.translate(RNG() * (W - 260) + 130, RNG() * (H - 120) + 60);
@@ -2607,7 +2607,7 @@ function waveDone() {
   G.mod = MODS.none; G.modKey = 'none';
   if (G.wave >= WAVES.length) { endGame(true); return; }
   G.phase = 'prep';
-  banner('Shift held', `Pay: ${income} scrap · service your machines`);
+  banner('교대 유지', `Pay: ${income} scrap · service your machines`);
   log(`Shift ${G.wave} held. Pay <b>${income}</b> scrap.`, 'good');
   Audio2.chord([261, 329, 392, 523], 0.7, 0.05);
   dirty.wave = true; dirty.shop = true;
@@ -2626,11 +2626,11 @@ function leak(e) {
 
 function endGame(won) {
   G.phase = 'over'; G.won = won;
-  document.getElementById('endKick').textContent = won ? 'Coal Board / Deep Survey — Shaft Seven' : 'Coal Board / Incident Report';
-  document.getElementById('endTitle').textContent = won ? 'The flame holds' : 'Lights out';
+  document.getElementById('endKick').textContent = won ? '석탄청 / 심부 조사 — 7번 갱도' : '석탄청 / 사고 보고서';
+  document.getElementById('endTitle').textContent = won ? '불꽃이 버틴다' : '소등';
   document.getElementById('endText').innerHTML = won
-    ? 'Twenty-five shifts. The Deepmother is scattered across the sixth level and the Pilot Flame is still burning. Nobody up top will ever know what you held back down here.'
-    : 'The Pilot Flame guttered and the dark closed over Shaft Seven. Whatever came up the rail line is on the surface now.';
+    ? '스물다섯 교대. 깊은 어머니는 6층 곳곳에 흩어졌고 파일럿 불꽃은 아직 타고 있다. 위의 누구도 당신이 이 아래에서 무엇을 막아 냈는지 결코 모를 것이다.'
+    : '파일럿 불꽃이 깜빡이다 꺼지고 어둠이 7번 갱도를 덮었다. 선로를 타고 올라온 무엇인가가 이제 지상에 있다.';
   document.getElementById('endWaves').textContent = G.wave + (won ? '' : ' / 25');
   document.getElementById('endKills').textContent = G.kills;
   document.getElementById('endScrap').textContent = fmt(G.earned);
@@ -3501,8 +3501,8 @@ function renderInspect() {
         statRow('Rate', bk.levels[0].rate.toFixed(2), undefined, '/s') +
         statRow('Range', bk.levels[0].range.toFixed(1), undefined, 't') +
         statRow('Lumen', bk.levels[0].lumen.toFixed(1), undefined, 't') +
-        `</div><button class="btn wide" id="cancelBuild">Cancel (Esc)</button>`
-      : `<div class="none">No machine selected.<br>Pick a machine from the shop, or click one on the floor to service it.</div>`;
+        `</div><button class="btn wide" id="cancelBuild">취소 (Esc)</button>`
+      : `<div class="none">선택된 기계 없음.<br>상점에서 기계를 고르거나, 현장의 기계를 클릭해 정비하세요.</div>`;
     const cb = el('cancelBuild');
     if (cb) cb.addEventListener('click', () => selectBuild(null));
     return;
@@ -3520,7 +3520,7 @@ function renderInspect() {
     nx ? Math.round(nx.dmg * nx.rate * (nx.salvo || 1) * (1 + (nx.pierce || 0) * 0.4)) : undefined);
   h += statRow('Range', st.range.toFixed(1), nx ? nx.range.toFixed(1) : undefined, 't');
   h += statRow('Lumen', st.lumen.toFixed(1), nx ? nx.lumen.toFixed(1) : undefined, 't');
-  if (st.pen || (nx && nx.pen)) h += statRow('Armour pen', st.pen || 0, nx ? (nx.pen || 0) : undefined);
+  if (st.pen || (nx && nx.pen)) h += statRow('방어구 관통', st.pen || 0, nx ? (nx.pen || 0) : undefined);
   if (st.splash || (nx && nx.splash)) h += statRow('Splash', (st.splash || 0).toFixed(2), nx ? (nx.splash || 0).toFixed(2) : undefined, 't');
   if (st.chain || (nx && nx.chain)) h += statRow('Chain', st.chain || 0, nx ? (nx.chain || 0) : undefined);
   if (st.sonar || (nx && nx.sonar)) h += statRow('Sonar', (st.sonar || 0).toFixed(1), nx ? (nx.sonar || 0).toFixed(1) : undefined, 't');
@@ -3535,11 +3535,11 @@ function renderInspect() {
       `<span class="r1"><span class="un">▲ ${nx.name}</span><span class="uc">${nx.cost}</span></span>` +
       `<span class="ud">${nx.text}</span></button>`;
   } else {
-    h += `<div class="maxed">◆ Fully worked ◆</div>`;
+    h += `<div class="maxed">◆ 완전 정비 ◆</div>`;
   }
   h += `<div class="iActs">` +
-    `<button class="btn" id="doMode" title="Targeting (F)">◎ ${MODE_LABEL[t.mode]}</button>` +
-    `<button class="btn danger" id="doSell" title="Strip (X)">Strip ${Math.floor(t.invested * 0.55)}</button>` +
+    `<button class="btn" id="doMode" title="조준 (F)">◎ ${MODE_LABEL[t.mode]}</button>` +
+    `<button class="btn danger" id="doSell" title="해체 (X)">Strip ${Math.floor(t.invested * 0.55)}</button>` +
     `</div>`;
   inspectEl.innerHTML = h;
   const u = el('doUpg'); if (u) u.addEventListener('click', () => { upgrade(t); });
@@ -3573,7 +3573,7 @@ function renderWave() {
   });
   const b = el('btnSend');
   b.disabled = G.phase !== 'prep';
-  b.textContent = G.phase === 'wave' ? 'Shift in progress…' : 'Sound the klaxon ▸';
+  b.textContent = G.phase === 'wave' ? '교대 진행 중…' : '경적을 울려라 ▸';
   const s = el('btnStoke');
   const cost = stokeCost();
   s.textContent = `Stoke +20% · ${cost}`;
@@ -3611,7 +3611,7 @@ function showTip(worldObj, shopDef) {
   }
 }
 function showTipFoe(d) {
-  tipEl.innerHTML = `<div class="tn">${d.name}</div><div class="tl">${d.boss ? 'Deep horror' : 'Unlit'}</div>` +
+  tipEl.innerHTML = `<div class="tn">${d.name}</div><div class="tl">${d.boss ? '깊은 공포' : 'Unlit'}</div>` +
     `<div class="tr2"><span>Vitality</span><s>${fmt(d.hp)}</s></div>` +
     `<div class="tr2"><span>Pace</span><s>${d.spd.toFixed(2)} t/s</s></div>` +
     `<div class="tr2"><span>Armour</span><s>${d.armour}</s></div>` +
@@ -3640,7 +3640,7 @@ function tipForWorld() {
   if (h.foe) {
     const e = h.foe, d = e.def;
     tipEl.innerHTML = `<div class="tn">${d.name}</div>` +
-      `<div class="tl">${e.revealed ? 'Revealed' : 'Shrouded — 45% damage'}</div>` +
+      `<div class="tl">${e.revealed ? 'Revealed' : '장막 — 피해 45%'}</div>` +
       `<div class="tr2"><span>Vitality</span><s>${fmt(Math.max(0, e.hp))} / ${fmt(e.hpMax)}</s></div>` +
       `<div class="tr2"><span>Armour</span><s>${e.armour}${e.fracUntil > G.time ? ' (fractured)' : ''}</s></div>` +
       `<div class="tr2"><span>Bounty</span><s>${d.bounty}</s></div>` +
@@ -3653,7 +3653,7 @@ function tipForWorld() {
       `<div class="tr2"><span>Damage</span><s>${st.dmg} ${DMG[t.def.dmg].name}</s></div>` +
       `<div class="tr2"><span>Rate</span><s>${st.rate.toFixed(2)}/s</s></div>` +
       `<div class="tr2"><span>Lumen now</span><s>${(t.lumR / TILE).toFixed(1)} t</s></div>` +
-      `<div class="tt">Click to service. ${t.lvl < 4 ? 'Next: <b>' + t.def.levels[t.lvl + 1].name + '</b>' : 'Fully worked.'}</div>`;
+      `<div class="tt">Click to service. ${t.lvl < 4 ? 'Next: <b>' + t.def.levels[t.lvl + 1].name + '</b>' : '완전 정비.'}</div>`;
     positionTipAtEl();
   } else hideTip();
 }
@@ -3701,7 +3701,7 @@ cv.addEventListener('pointerdown', ev => {
   if (G.build) {
     if (!place(G.build, cx, cy)) {
       Audio2.tick(160, 0.08, 'sawtooth', 0.05);
-      if (G.scrap < TOWER_BY_KEY[G.build].cost) log('Not enough scrap.', 'bad');
+      if (G.scrap < TOWER_BY_KEY[G.build].cost) log('고철이 부족합니다.', 'bad');
     }
     return;
   }
@@ -3736,7 +3736,7 @@ function togglePause() {
   G.paused = !G.paused;
   el('btnPause').setAttribute('aria-pressed', G.paused ? 'true' : 'false');
   el('btnPause').textContent = G.paused ? '▶' : '❚❚';
-  log(G.paused ? '일시정지됨.' : 'Resumed.');
+  log(G.paused ? '일시정지됨.' : '재개했습니다.');
 }
 function setSpeed(s) {
   G.speed = s;
@@ -3754,7 +3754,7 @@ el('btnSound').addEventListener('click', () => {
 });
 el('btnHelp').addEventListener('click', () => {
   el('veilTitle').classList.add('show');
-  el('btnStart').textContent = G.phase === 'title' ? 'Take the lamp ▸' : 'Back to the shaft ▸';
+  el('btnStart').textContent = G.phase === 'title' ? '램프를 들다 ▸' : '갱도로 돌아가기 ▸';
   el('btnReroll').style.display = G.phase === 'title' ? '' : 'none';
 });
 el('btnRestart').addEventListener('click', restart);
@@ -3767,7 +3767,7 @@ el('btnStoke').addEventListener('click', () => {
   burst(G.track.core.x, G.track.core.y, 34, '255,210,140', 150, { life: 0.9, grav: -60, size: 3 });
   G.fx.push({ kind: 'ring', x: G.track.core.x, y: G.track.core.y, r: 0, rmax: 140, life: 0, max: 0.7, col: '255,220,160' });
   Audio2.chord([392, 587], 0.7, 0.07); Audio2.thump(80, 0.4, 0.25);
-  log('Pilot Flame stoked — <b>+20% integrity</b>.', 'good');
+  log('파일럿 불꽃에 불을 땠습니다 — <b>무결성 +20%</b>.', 'good');
   dirty.wave = true; dirty.shop = true;
 });
 el('btnStart').addEventListener('click', () => {
@@ -3775,8 +3775,8 @@ el('btnStart').addEventListener('click', () => {
   el('veilTitle').classList.remove('show');
   if (G.phase === 'title') {
     G.phase = 'prep';
-    log('Lamp lit. <b>Shaft Seven</b> is yours.', 'hot');
-    banner('Shaft Seven', 'Build before you sound the klaxon');
+    log('램프가 켜졌습니다. <b>7번 갱도</b>는 당신의 것입니다.', 'hot');
+    banner('7번 갱도', '경적을 울리기 전에 건설하세요');
     dirty.wave = true;
   }
 });
@@ -3784,7 +3784,7 @@ el('btnReroll').addEventListener('click', () => {
   Audio2.resume();
   newShaft();
   Audio2.hiss(0.3, 700, 0.07);
-  log('New shaft surveyed.');
+  log('새 갱도를 조사했습니다.');
 });
 el('btnAgain').addEventListener('click', () => { el('veilEnd').classList.remove('show'); restart(); });
 
@@ -3798,7 +3798,7 @@ function restart() {
   G.phase = 'title'; G.shake = 0; G.flash = 0;
   el('veilEnd').classList.remove('show');
   el('veilTitle').classList.add('show');
-  el('btnStart').textContent = 'Take the lamp ▸';
+  el('btnStart').textContent = '램프를 들다 ▸';
   el('btnReroll').style.display = '';
   el('btnPause').setAttribute('aria-pressed', 'false');
   el('btnPause').textContent = '❚❚';
@@ -3806,7 +3806,7 @@ function restart() {
   tickerEl.innerHTML = '';
   newShaft();
   dirty.shop = dirty.inspect = dirty.wave = true;
-  log('Shaft Seven surveyed. Twenty-five shifts to hold.');
+  log('7번 갱도를 조사했습니다. 버텨야 할 교대는 스물다섯.');
 }
 
 /* ================================================================= LOOP */
@@ -3842,7 +3842,7 @@ function frame(now) {
       const want = G.phase !== 'prep';
       if (sd.disabled !== want) {
         sd.disabled = want;
-        sd.textContent = want ? 'Shift in progress…' : 'Sound the klaxon ▸';
+        sd.textContent = want ? '교대 진행 중…' : '경적을 울려라 ▸';
       }
     }
   }
@@ -3858,7 +3858,7 @@ renderInspect();
 renderWave();
 updateHud();
 el('veilTitle').classList.add('show');
-log('Shaft Seven surveyed. Twenty-five shifts to hold.');
+log('7번 갱도를 조사했습니다. 버텨야 할 교대는 스물다섯.');
 requestAnimationFrame(frame);
 
 /* expose a small hook for automated smoke tests */

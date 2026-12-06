@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#231f1b">
-<title>STET · a defence in movable type</title>
+<title>STET · 활자로 짠 방어</title>
 <meta name="description" content="A tower defence set in the last print shop of a city that wrote everything down. Random river every edition, five type sorts with four retunings each, twenty-seven chapters.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f3ecdc'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='44' font-weight='700' font-style='italic' text-anchor='middle' fill='%23f0357f'%3E%26%3C/text%3E%3C/svg%3E">
 <style>
@@ -437,25 +437,25 @@ kbd{font:700 10px/1 var(--type);padding:3px 5px;border:1px solid currentColor;bo
     </div>
     <div class="chap" id="chapBox" aria-live="polite">
       <span class="cl" id="chL">A</span>
-      <div class="ct"><b id="chT">First Proof</b><small id="chS">Chapter 1 of 27</small></div>
+      <div class="ct"><b id="chT">초교</b><small id="chS">27장 중 1장</small></div>
       <div class="prog" id="chP" aria-hidden="true"></div>
     </div>
     <div class="stats">
-      <div class="stat" id="stInk" title="Ink: spend it on sorts and retunings"><svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg><b id="vInk">0</b><span class="lab">ink</span></div>
-      <div class="stat" id="stNames" title="Names kept. Every enemy that reaches the Colophon erases some."><svg class="ic" aria-hidden="true"><use href="#i-roll"/></svg><b id="vNames">100</b><span class="lab">names</span><span class="bar"><i id="vNamesBar"></i></span></div>
+      <div class="stat" id="stInk" title="잉크: 활자와 재조율에 쓰세요"><svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg><b id="vInk">0</b><span class="lab">ink</span></div>
+      <div class="stat" id="stNames" title="이름이 지켜진다. 콜로폰에 닿는 적마다 일부를 지운다."><svg class="ic" aria-hidden="true"><use href="#i-roll"/></svg><b id="vNames">100</b><span class="lab">names</span><span class="bar"><i id="vNamesBar"></i></span></div>
     </div>
     <div class="tools">
-      <button class="ib" id="bSpeed" aria-label="Game speed (F)" title="Game speed (F)">1&times;</button>
-      <button class="ib" id="bLog" aria-label="Marginalia and Errata" title="Errata &amp; marginalia"><svg aria-hidden="true"><use href="#i-book"/></svg></button>
+      <button class="ib" id="bSpeed" aria-label="게임 속도 (F)" title="게임 속도 (F)">1&times;</button>
+      <button class="ib" id="bLog" aria-label="여백 메모와 정오표" title="정오표 &amp; 여백 메모"><svg aria-hidden="true"><use href="#i-book"/></svg></button>
       <button class="ib" id="bSound" aria-label="소리 (M)" title="소리 (M)"><svg aria-hidden="true"><use href="#i-sound"/></svg></button>
-      <button class="ib" id="bMenu" aria-label="Menu (Esc)" title="Menu (Esc)"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+      <button class="ib" id="bMenu" aria-label="메뉴 (Esc)" title="메뉴 (Esc)"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </header>
 
   <main id="main">
-    <section id="stage" aria-label="The page">
+    <section id="stage" aria-label="페이지">
       <div id="boardWrap">
-        <canvas id="board" tabindex="0" role="application" aria-label="The page: the river of white runs from the Margin to the Colophon. Set type on the words beside it."></canvas>
+        <canvas id="board" tabindex="0" role="application" aria-label="페이지: 흰 강이 여백에서 콜로폰까지 흐릅니다. 그 옆 낱말들에 활자를 조판하세요."></canvas>
         <div id="bossBar" hidden><div class="bn"><b id="bossName">삭제자</b><small id="bossSub"></small></div><div class="bt"><i id="bossFill"></i></div></div>
         <div id="toast" hidden role="status"><button class="x" id="toastX" aria-label="Dismiss"><svg aria-hidden="true"><use href="#i-close"/></svg></button><span class="drop" id="toastL">A</span><div><b id="toastT"></b><p id="toastN"></p></div></div>
         <div id="hint" hidden role="status"></div>
@@ -464,23 +464,23 @@ kbd{font:700 10px/1 var(--type);padding:3px 5px;border:1px solid currentColor;bo
     </section>
 
     <aside id="side">
-      <section class="panel" id="pWave" aria-label="The press">
-        <div class="ph"><h2>The Press</h2><span class="tag" id="phTag">Bench open</span></div>
-        <div class="wave-head"><span class="drop" id="wvL">A</span><div><b id="wvT">First Proof</b><small id="wvS"></small></div></div>
+      <section class="panel" id="pWave" aria-label="인쇄기">
+        <div class="ph"><h2>인쇄기</h2><span class="tag" id="phTag">작업대 열림</span></div>
+        <div class="wave-head"><span class="drop" id="wvL">A</span><div><b id="wvT">초교</b><small id="wvS"></small></div></div>
         <div class="chips" id="wvChips"></div>
-        <button class="btn primary big" id="bStart" type="button"><span id="bStartT">Print Chapter A</span><kbd>Space</kbd></button>
+        <button class="btn primary big" id="bStart" type="button"><span id="bStartT">A장 인쇄</span><kbd>Space</kbd></button>
       </section>
 
-      <section class="panel" id="pCase" aria-label="The type case">
-        <div class="ph"><h2>The Type Case</h2><span class="tag ghost" id="caseTag">choose a sort</span></div>
+      <section class="panel" id="pCase" aria-label="활자 상자">
+        <div class="ph"><h2>활자 상자</h2><span class="tag ghost" id="caseTag">활자를 고르세요</span></div>
         <div class="cards" id="cards"></div>
       </section>
 
       <section class="panel" id="pInsp" aria-label="Inspector"><div id="insp"></div></section>
 
-      <section class="panel slim" id="pMarks" aria-label="Proofreader's marks">
-        <button class="mark" id="bDele" type="button" title="Delete one enemy outright (D). Elites lose 35% of their health, bosses 6%."><span class="mk">dele</span><b id="nDele">2</b><kbd>D</kbd></button>
-        <button class="mark" id="bStet" type="button" title="Let it stand: restore a dozen lost names (T)."><span class="mk stet">stet</span><b id="nStet">1</b><kbd>T</kbd></button>
+      <section class="panel slim" id="pMarks" aria-label="교정 부호">
+        <button class="mark" id="bDele" type="button" title="적 하나를 즉시 삭제합니다 (D). 정예는 체력 35%, 보스는 6%를 잃습니다."><span class="mk">dele</span><b id="nDele">2</b><kbd>D</kbd></button>
+        <button class="mark" id="bStet" type="button" title="그대로 두라: 잃은 이름 열두 개를 복원합니다 (T)."><span class="mk stet">stet</span><b id="nStet">1</b><kbd>T</kbd></button>
       </section>
     </aside>
   </main>
@@ -488,18 +488,18 @@ kbd{font:700 10px/1 var(--type);padding:3px 5px;border:1px solid currentColor;bo
   <div id="title" class="ov show" role="dialog" aria-modal="true" aria-labelledby="ttl">
     <div class="tsheet">
       <h1 id="ttl" aria-label="STET"><span>S</span><span>T</span><span>E</span><span>T</span></h1>
-      <p class="tag2">a defence in movable type</p>
+      <p class="tag2">활자로 짠 방어</p>
       <div class="prologue" id="prologue"></div>
       <div class="diffs" role="radiogroup" aria-label="Difficulty" id="diffs"></div>
       <p class="diffnote" id="diffNote"></p>
       <div class="trow">
-        <button class="btn primary big" id="bBegin" type="button">Set the type</button>
-        <button class="btn" id="bReroll" type="button" title="Print a different edition: a new river, a new Roll">Another edition</button>
+        <button class="btn primary big" id="bBegin" type="button">조판하기</button>
+        <button class="btn" id="bReroll" type="button" title="다른 판을 인쇄: 새 강, 새 명부">다른 판</button>
       </div>
       <div class="trow small">
         <button class="link" id="bHow" type="button">플레이 방법</button><span aria-hidden="true">&middot;</span>
         <button class="link" id="bErrata" type="button">Errata</button><span aria-hidden="true">&middot;</span>
-        <label class="seed">Edition <input id="seedIn" inputmode="numeric" pattern="[0-9]*" maxlength="6" aria-label="Edition number"></label>
+        <label class="seed">Edition <input id="seedIn" inputmode="numeric" pattern="[0-9]*" maxlength="6" aria-label="판 번호"></label>
       </div>
       <p class="best" id="bestLine"></p>
     </div>
@@ -507,16 +507,16 @@ kbd{font:700 10px/1 var(--type);padding:3px 5px;border:1px solid currentColor;bo
 
   <div id="menu" class="ov" hidden role="dialog" aria-modal="true" aria-labelledby="menuT">
     <div class="sheet narrow" tabindex="-1">
-      <div class="sh"><h2 id="menuT">The press is stopped</h2></div>
+      <div class="sh"><h2 id="menuT">인쇄기가 멈췄다</h2></div>
       <div class="stack">
         <button class="btn primary" id="mResume" type="button">재개</button>
-        <button class="btn" id="mLog" type="button">Errata &amp; marginalia</button>
+        <button class="btn" id="mLog" type="button">정오표 &amp; 여백 메모</button>
         <button class="btn" id="mHow" type="button">플레이 방법</button>
         <button class="btn" id="mSound" type="button">소리: 켜짐</button>
-        <button class="btn" id="mMusic" type="button">Music: on</button>
-        <button class="btn" id="mRestart" type="button">Reprint this edition</button>
-        <button class="btn" id="mNew" type="button">Another edition</button>
-        <button class="btn ghost" id="mTitle" type="button">Back to the title</button>
+        <button class="btn" id="mMusic" type="button">음악: 켬</button>
+        <button class="btn" id="mRestart" type="button">이 판 재인쇄</button>
+        <button class="btn" id="mNew" type="button">다른 판</button>
+        <button class="btn ghost" id="mTitle" type="button">타이틀로 돌아가기</button>
       </div>
     </div>
   </div>
@@ -544,9 +544,9 @@ kbd{font:700 10px/1 var(--type);padding:3px 5px;border:1px solid currentColor;bo
       <p class="endtext" id="endText"></p>
       <dl class="endstats" id="endStats"></dl>
       <div class="trow">
-        <button class="btn primary" id="eNew" type="button">Another edition</button>
-        <button class="btn" id="eAgain" type="button">Reprint this edition</button>
-        <button class="btn" id="eMore" type="button" hidden>Keep printing (&amp;)</button>
+        <button class="btn primary" id="eNew" type="button">다른 판</button>
+        <button class="btn" id="eAgain" type="button">이 판 재인쇄</button>
+        <button class="btn" id="eMore" type="button" hidden>계속 인쇄 (&amp;)</button>
       </div>
     </div>
   </div>
@@ -607,73 +607,73 @@ const TRAVEL = 36;               // seconds a speed-1.0 enemy takes to cross the
 const BENCH_REFUND = 0.7;        // sell value
 const CHAPTER_COUNT = 27;        // A-Z, then &
 const DIFFS = [
-  { key: 'draft', name: 'Rough Draft', hp: .74, ink: 60, blurb: 'Softer ink, kinder page. Enemies have 26% less health and you start with more ink.' },
-  { key: 'proof', name: 'Proof', hp: 1, ink: 0, blurb: 'The intended edition.' },
-  { key: 'fine', name: 'Fine Press', hp: 1.1, ink: -30, blurb: 'Enemies have 10% more health, and you start with less ink. For compositors who like it tight.' },
+  { key: 'draft', name: '초고', hp: .74, ink: 60, blurb: '더 부드러운 잉크, 더 친절한 페이지. 적 체력 26% 감소, 시작 잉크 증가.' },
+  { key: 'proof', name: 'Proof', hp: 1, ink: 0, blurb: '의도된 판.' },
+  { key: 'fine', name: '정밀 인쇄', hp: 1.1, ink: -30, blurb: '적 체력 10% 증가, 시작 잉크 감소. 빡빡한 걸 좋아하는 조판공을 위해.' },
 ];
 
 /* ---- towers (type sorts) ------------------------------------------------------------------- */
 const TOWER_ORDER = ['dagger', 'ampersand', 'pilcrow', 'interrobang', 'fleuron'];
 const TOWERS = {
   dagger: {
-    name: 'Dagger', title: 'The Obelus', glyph: '†', key: '1', cost: 100,
-    ink: '#2451d6', ink2: '#f0357f', role: 'Long reach · single target',
-    lore: 'Alexandrian scholars struck doubtful lines with a little spit, the obelus. It grew a crossguard. Now it strikes back.',
+    name: 'Dagger', title: '오벨루스', glyph: '†', key: '1', cost: 100,
+    ink: '#2451d6', ink2: '#f0357f', role: '긴 사거리 · 단일 대상',
+    lore: '알렉산드리아 학자들은 의심스러운 줄을 작은 침(오벨루스)으로 쳐냈다. 그것에 날밑이 자랐다. 이제는 되받아친다.',
     base: { range: 4.7, dmg: 34, reload: 1.1, pierce: 1, pspd: 19, mark: 0, dele: 0 },
     up: [
-      { name: 'Whetted', cost: 70, text: '+35% damage, +0.5 reach.', f(s) { s.dmg *= 1.35; s.range += .5; } },
-      { name: 'Double Dagger ‡', cost: 125, text: 'Blades pass through, striking up to 3 enemies. +10% damage, throws 8% faster.', f(s) { s.pierce = 3; s.dmg *= 1.1; s.reload *= .92; } },
-      { name: 'Suspect', cost: 190, text: 'Struck enemies are marked: +25% damage from every source for 4s.', f(s) { s.mark = .25; } },
-      { name: 'Dele', cost: 310, text: 'Every 4th throw deletes the first lesser enemy it strikes (elites lose 30% of their health, bosses 4%). +25% damage, 15% faster.', f(s) { s.dele = 1; s.dmg *= 1.25; s.reload *= .85; } },
+      { name: 'Whetted', cost: 70, text: '피해 +35%, 사거리 +0.5.', f(s) { s.dmg *= 1.35; s.range += .5; } },
+      { name: '이중 단검 ‡', cost: 125, text: '칼날이 관통해 최대 적 3명을 칩니다. 피해 +10%, 투척 8% 빨라짐.', f(s) { s.pierce = 3; s.dmg *= 1.1; s.reload *= .92; } },
+      { name: 'Suspect', cost: 190, text: '맞은 적은 표식이 찍힙니다: 4초간 모든 출처에서 +25% 피해.', f(s) { s.mark = .25; } },
+      { name: 'Dele', cost: 310, text: '4번째 투척마다 처음 맞은 하급 적을 삭제합니다(정예는 체력 30%, 보스는 4% 손실). 피해 +25%, 15% 빨라짐.', f(s) { s.dele = 1; s.dmg *= 1.25; s.reload *= .85; } },
     ],
-    stats: s => [['Damage', Math.round(s.dmg)], ['도달', s.range.toFixed(1)], ['Reload', s.reload.toFixed(2) + 's'], ['Pierce', s.pierce], s.mark ? ['Suspect', '+' + Math.round(s.mark * 100) + '%'] : null, s.dele ? ['Dele', 'every 4th'] : null],
+    stats: s => [['Damage', Math.round(s.dmg)], ['도달', s.range.toFixed(1)], ['Reload', s.reload.toFixed(2) + 's'], ['Pierce', s.pierce], s.mark ? ['Suspect', '+' + Math.round(s.mark * 100) + '%'] : null, s.dele ? ['Dele', '4번째마다'] : null],
   },
   ampersand: {
     name: 'Ampersand', title: 'Et per se and', glyph: '&', key: '2', cost: 120,
-    ink: '#f0357f', ink2: '#0b9b80', role: 'Chain arcs · crowds',
-    lore: 'Children once recited the alphabet to its end: x, y, z, and per se and. The last letter is a promise to continue.',
+    ink: '#f0357f', ink2: '#0b9b80', role: '연쇄 호 · 군중',
+    lore: '아이들은 알파벳을 끝까지 외웠다. x, y, z, 그리고 &. 마지막 글자는 계속하겠다는 약속이다.',
     base: { range: 3.5, dmg: 15, reload: .75, chain: 3, arc: 2.3, falloff: .2, grow: 0, link: 0, slow: 0 },
     up: [
-      { name: 'Ligature', cost: 80, text: '+1 jump, +15% damage.', f(s) { s.chain += 1; s.dmg *= 1.15; } },
-      { name: 'Tie', cost: 135, text: 'Arced enemies are bonded for 3s: damage to one echoes at 50% to its partner.', f(s) { s.link = .5; } },
-      { name: 'Et Cetera', cost: 205, text: '+3 jumps and a wider arc. Each jump slows its victim by 20%.', f(s) { s.chain += 3; s.arc = 2.7; s.slow = .2; } },
-      { name: 'And Per Se And', cost: 330, text: 'The chain never tires: each jump hits 10% harder instead of weaker. +2 jumps, +20% damage, reloads 8% faster.', f(s) { s.grow = .1; s.falloff = 0; s.chain += 2; s.dmg *= 1.2; s.reload *= .92; } },
+      { name: 'Ligature', cost: 80, text: '도약 +1, 피해 +15%.', f(s) { s.chain += 1; s.dmg *= 1.15; } },
+      { name: 'Tie', cost: 135, text: '호에 걸린 적은 3초간 묶입니다: 한쪽이 받은 피해가 짝에게 50%로 메아리칩니다.', f(s) { s.link = .5; } },
+      { name: '기타 등등', cost: 205, text: '도약 +3과 더 넓은 호. 도약마다 대상을 20% 늦춥니다.', f(s) { s.chain += 3; s.arc = 2.7; s.slow = .2; } },
+      { name: '그리고 &', cost: 330, text: '연쇄는 지치지 않습니다: 도약마다 약해지는 대신 10% 더 세집니다. 도약 +2, 피해 +20%, 재장전 8% 빨라짐.', f(s) { s.grow = .1; s.falloff = 0; s.chain += 2; s.dmg *= 1.2; s.reload *= .92; } },
     ],
-    stats: s => [['Damage', Math.round(s.dmg)], ['도달', s.range.toFixed(1)], ['Chain', s.chain + 1], ['Reload', s.reload.toFixed(2) + 's'], s.link ? ['Tie', 'echo 50%'] : null, s.grow ? ['Growth', '+10% / jump'] : null],
+    stats: s => [['Damage', Math.round(s.dmg)], ['도달', s.range.toFixed(1)], ['Chain', s.chain + 1], ['Reload', s.reload.toFixed(2) + 's'], s.link ? ['Tie', '메아리 50%'] : null, s.grow ? ['Growth', '+10% / 도약'] : null],
   },
   pilcrow: {
     name: 'Pilcrow', title: 'Capitulum', glyph: '¶', key: '3', cost: 90,
-    ink: '#e2412a', ink2: '#f0b400', role: 'Slows · controls the line',
-    lore: 'Latin for little head. Scribes painted one in red at every new thought so no reader could skim past. Everything slows at a paragraph.',
+    ink: '#e2412a', ink2: '#f0b400', role: '둔화 · 라인 제어',
+    lore: '라틴어로 작은 머리. 서기들은 새 생각마다 붉게 하나를 그려 독자가 훑고 넘어가지 못하게 했다. 문단에서는 모든 것이 느려진다.',
     base: { range: 2.5, slow: .3, rubric: 0, pushEvery: 0, pushDist: 0, stunEvery: 0, stunT: 0 },
     up: [
       { name: 'Leading', cost: 60, text: '+25% reach; slows by 38%.', f(s) { s.range *= 1.25; s.slow = .38; } },
-      { name: 'Rubric', cost: 110, text: 'Slowed enemies are rubricated in red: +22% damage from every source.', f(s) { s.rubric = .22; } },
-      { name: 'Carriage Return', cost: 170, text: 'Every 6s, everything in reach is thrown back 1.8 tiles (bosses barely budge).', f(s) { s.pushEvery = 6; s.pushDist = 1.8; } },
-      { name: 'New Paragraph', cost: 285, text: 'Every 8s, a blank line: everything in reach freezes for 1.5s. Slows by 50%, +0.4 reach.', f(s) { s.stunEvery = 8; s.stunT = 1.5; s.slow = .5; s.range += .4; } },
+      { name: 'Rubric', cost: 110, text: '둔화된 적은 붉게 주서됩니다: 모든 출처에서 +22% 피해.', f(s) { s.rubric = .22; } },
+      { name: '캐리지 리턴', cost: 170, text: '6초마다 사거리 내 모든 것이 1.8칸 뒤로 밀려납니다(보스는 거의 안 밀림).', f(s) { s.pushEvery = 6; s.pushDist = 1.8; } },
+      { name: '새 문단', cost: 285, text: '8초마다 빈 줄: 사거리 내 모든 것이 1.5초 얼어붙습니다. 둔화 50%, 사거리 +0.4.', f(s) { s.stunEvery = 8; s.stunT = 1.5; s.slow = .5; s.range += .4; } },
     ],
     stats: s => [['Slow', Math.round(s.slow * 100) + '%'], ['도달', s.range.toFixed(1)], s.rubric ? ['Rubric', '+' + Math.round(s.rubric * 100) + '%'] : null, s.pushEvery ? ['Return', 'every ' + s.pushEvery + 's'] : null, s.stunEvery ? ['Break', 'every ' + s.stunEvery + 's'] : null],
   },
   interrobang: {
-    name: 'Interrobang', title: 'The Shy One', glyph: '‽', key: '4', cost: 160,
-    ink: '#e7a90c', ink2: '#2451d6', role: 'Artillery · stuns · confuses',
-    lore: 'Coined in 1962 for the moment you must ask and shout at once. It never quite caught on. It is still the only mark that can do both.',
+    name: 'Interrobang', title: '수줍은 자', glyph: '‽', key: '4', cost: 160,
+    ink: '#e7a90c', ink2: '#2451d6', role: '포격 · 기절 · 혼란',
+    lore: '1962년에 묻고 동시에 외쳐야 할 순간을 위해 만들어졌다. 정착하지 못했다. 그래도 둘 다 할 수 있는 유일한 부호다.',
     base: { range: 5.4, dmg: 48, reload: 2.5, radius: 1.1, stun: .3, conf: 0, shells: 1 },
     up: [
-      { name: 'Bang', cost: 100, text: '+35% damage, wider blast.', f(s) { s.dmg *= 1.35; s.radius += .2; } },
-      { name: 'Query', cost: 155, text: 'Enemies caught in the blast are confused and walk backwards for 1.4s.', f(s) { s.conf = 1.4; } },
-      { name: 'Rhetorical', cost: 245, text: 'Two shells per volley, each to a different target.', f(s) { s.shells = 2; } },
-      { name: 'Shock & Awe', cost: 390, text: 'Blast +50% wider, damage ×1.8, confusion 2.2s, reloads 15% faster.', f(s) { s.dmg *= 1.8; s.radius *= 1.5; s.conf = 2.2; s.reload *= .85; } },
+      { name: 'Bang', cost: 100, text: '피해 +35%, 더 넓은 폭발.', f(s) { s.dmg *= 1.35; s.radius += .2; } },
+      { name: 'Query', cost: 155, text: '폭발에 휘말린 적은 혼란에 빠져 1.4초간 뒤로 걷습니다.', f(s) { s.conf = 1.4; } },
+      { name: 'Rhetorical', cost: 245, text: '일제 사격당 포탄 둘, 각각 다른 대상에게.', f(s) { s.shells = 2; } },
+      { name: '충격과 공포', cost: 390, text: '폭발 +50% 넓어짐, 피해 ×1.8, 혼란 2.2초, 재장전 15% 빨라짐.', f(s) { s.dmg *= 1.8; s.radius *= 1.5; s.conf = 2.2; s.reload *= .85; } },
     ],
     stats: s => [['Damage', Math.round(s.dmg)], ['Blast', s.radius.toFixed(1)], ['도달', s.range.toFixed(1)], ['Reload', s.reload.toFixed(2) + 's'], s.conf ? ['Confuse', s.conf + 's'] : null, s.shells > 1 ? ['Shells', s.shells] : null],
   },
   fleuron: {
-    name: 'Fleuron', title: 'Aldus Leaf', glyph: '❧', key: '5', cost: 110,
-    ink: '#0b9b80', ink2: '#e7a90c', role: 'Support · pays ink',
-    lore: 'A printer’s flower. It does no work except make the page worth staying on. The press pays better when it is near.',
+    name: 'Fleuron', title: '알두스 잎', glyph: '❧', key: '5', cost: 110,
+    ink: '#0b9b80', ink2: '#e7a90c', role: '지원 · 잉크 지급',
+    lore: '인쇄공의 꽃. 페이지가 머물 만한 곳이 되게 하는 것 외에는 아무 일도 하지 않는다. 가까울수록 인쇄기가 더 잘 지급한다.',
     base: { range: 2.6, rate: .18, dmgBuff: 0, rangeBuff: 0, income: 10, bounty: 0 },
     up: [
-      { name: 'Ornament', cost: 80, text: 'Neighbours fire 26% faster. +16 ink per chapter.', f(s) { s.rate = .26; s.income = 16; } },
+      { name: 'Ornament', cost: 80, text: '이웃이 26% 더 빨리 쏩니다. 장마다 잉크 +16.', f(s) { s.rate = .26; s.income = 16; } },
       { name: 'Rule', cost: 130, text: 'Neighbours also hit 12% harder.', f(s) { s.dmgBuff = .12; } },
       { name: 'Patronage', cost: 190, text: '+30 ink per chapter. Enemies dying near it pay 30% more.', f(s) { s.income = 30; s.bounty = .3; } },
       { name: 'Title Page', cost: 300, text: 'Neighbours fire 40% faster, hit 20% harder, reach 20% further. +48 ink per chapter. +0.4 reach.', f(s) { s.rate = .4; s.dmgBuff = .2; s.rangeBuff = .2; s.income = 48; s.range += .4; } },
@@ -741,7 +741,7 @@ const ENEMY_ORDER = ['typo', 'smudge', 'orphan', 'widow', 'hyphen', 'ghost', 're
 
 /* ---- the 27 chapters: composition [type, count, gap seconds, delay seconds] + marginalia ------- */
 const CH = [
-  { L: 'A', title: 'First Proof', hm: 1, groups: [['smudge', 8, 1.7, 0]],
+  { L: 'A', title: '초교', hm: 1, groups: [['smudge', 8, 1.7, 0]],
     note: `Clean on the first pull, which never happens. =Thea= would have said the ~ink was too wet~. It is.` },
   { L: 'B', title: 'The Margin', groups: [['smudge', 10, 1.3, 0], ['typo', 6, .6, 9]],
     note: `They say the white comes in from the margins. I keep my notes in the margins. ~I have started writing smaller.~` },
@@ -749,7 +749,7 @@ const CH = [
     note: `Typos, by the hundred. None dangerous alone; nothing is, alone. ~That is the whole trouble with a Roll: one name is a line and a thousand is a city.~` },
   { L: 'D', title: 'Split Names', groups: [['orphan', 12, .7, 0], ['smudge', 8, 1.2, 4]],
     note: `The little ones are first names, running. ~Somewhere a surname stands very still, waiting to be called.~` },
-  { L: 'E', title: 'The Widow', groups: [['widow', 2, 7, 0], ['typo', 12, .5, 2], ['smudge', 6, 1.4, 4]],
+  { L: 'E', title: '과부', groups: [['widow', 2, 7, 0], ['typo', 12, .5, 2], ['smudge', 6, 1.4, 4]],
     note: `Her first name went first, and then her children’s. ~She kept the surname and carried it like a lantern.~ I am sorry. I have to.` },
   { L: 'F', title: 'Hyphenation', groups: [['hyphen', 7, 1.6, 0], ['typo', 10, .5, 3]],
     note: `A word broken at the line’s end doesn’t feel it. ~A name broken in half feels like the long oh before bad news.~` },
@@ -2877,7 +2877,7 @@ UI.syncHud = function () {
 
   const ch = UI.chapterFor(G), n = Math.min(G.wi + 1, CHAPTER_COUNT), inWave = G.phase === 'wave';
   setText($('#chL'), ch.L); setText($('#chT'), ch.title);
-  setText($('#chS'), G.phase === 'won' ? 'The Roll is set' : G.phase === 'lost' ? 'The white reached the Colophon' : G.wi >= CHAPTER_COUNT ? 'Second printing' : `Chapter ${n} of ${CHAPTER_COUNT} · ${inWave ? 'on the press' : 'Bench open'}`);
+  setText($('#chS'), G.phase === 'won' ? 'The Roll is set' : G.phase === 'lost' ? 'The white reached the Colophon' : G.wi >= CHAPTER_COUNT ? 'Second printing' : `Chapter ${n} of ${CHAPTER_COUNT} · ${inWave ? 'on the press' : '작업대 열림'}`);
   const pips = $('#chP').children;
   for (let i = 0; i < pips.length; i++) { const c = pips[i], cls = (CH[i].boss ? 'b ' : '') + (i < G.wi ? 'd' : i === G.wi ? 'n' : ''); if (c.className !== cls) c.className = cls; }
 
@@ -2891,7 +2891,7 @@ UI.syncHud = function () {
   if (setText($('#bStartT'), label)) { /* */ }
   bs.disabled = dis || UI.modals.length > 0 || UI.phase !== 'play'; bs.classList.toggle('busy', busy);
   bs.querySelector('kbd').style.display = busy ? 'none' : '';
-  const tagT = G.phase === 'prep' ? 'Bench open' : inWave ? 'Press running' : G.phase === 'won' ? 'Set' : 'Stopped';
+  const tagT = G.phase === 'prep' ? '작업대 열림' : inWave ? 'Press running' : G.phase === 'won' ? 'Set' : 'Stopped';
   if (setText(tg, tagT)) tg.className = 'tag' + (inWave ? ' live' : G.phase === 'lost' ? ' locked' : '');
 
   // wave panel body
@@ -2911,7 +2911,7 @@ UI.syncHud = function () {
     b.classList.toggle('poor', poor); b.classList.toggle('sel', UI.place === b.dataset.type);
     b.setAttribute('aria-pressed', String(UI.place === b.dataset.type));
   }
-  setText($('#caseTag'), UI.place ? 'tap the page' : 'choose a sort');
+  setText($('#caseTag'), UI.place ? 'tap the page' : '활자를 고르세요');
 
   // speed
   setText($('#bSpeed'), UI.speed + '×'); $('#bSpeed').classList.toggle('on', UI.speed > 1);
@@ -3065,7 +3065,7 @@ UI.openModal = function (id) {
   const m = document.getElementById(id); if (!m) return;
   if (UI.modals.indexOf(id) >= 0) return;
   UI.returnFocus = document.activeElement; UI.modals.push(id); m.hidden = false; UI.setInert();
-  // the results screen takes focus itself, so a stray Space or Enter can't fire "Another edition"
+  // the results screen takes focus itself, so a stray Space or Enter can't fire "다른 판"
   const f = id === 'end' ? m.querySelector('.sheet') : m.querySelector('button:not([disabled]), input');
   if (f) setTimeout(() => f.focus({ preventScroll: true }), 30);
 };

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17123a">
-<title>🌙 Dream Defenders — Slumber Siege</title>
+<title>🌙 드림 디펜더스 — 잠의 포위전</title>
 <style>
 :root{
   --bg1:#17123a; --bg2:#241d5c;
@@ -124,14 +124,14 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-a
   <header>
     <div class="logo">🌙 <span>드림 디펜더스</span></div>
     <div class="stats">
-      <div class="chip gold" id="dustChip" title="Dream Dust — spend it on guardians">✨ <b id="dust">130</b></div>
-      <div class="chip pinkc" id="livesChip" title="Dream hearts — nightmares reaching the bed cost hearts">💜 <b id="lives">20</b></div>
+      <div class="chip gold" id="dustChip" title="꿈 가루 — 수호자에게 쓰세요">✨ <b id="dust">130</b></div>
+      <div class="chip pinkc" id="livesChip" title="꿈 하트 — 침대에 닿은 악몽은 하트를 깎습니다">💜 <b id="lives">20</b></div>
       <div class="chip" title="웨이브">🌊 <b id="waveNum">1/25</b></div>
     </div>
     <div class="ctrls">
-      <button class="iconBtn" id="speedBtn" title="Game speed (F)">⏩ 1×</button>
+      <button class="iconBtn" id="speedBtn" title="게임 속도 (F)">⏩ 1×</button>
       <button class="iconBtn" id="muteBtn" title="소리 (M)">🔊</button>
-      <button class="iconBtn" id="newBtn" title="Randomize the dream track & restart">🌀 New Dream</button>
+      <button class="iconBtn" id="newBtn" title="꿈 길을 무작위로 바꾸고 다시 시작">🌀 새 꿈</button>
     </div>
   </header>
   <main>
@@ -141,9 +141,9 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-a
       <div id="overlay"></div>
     </div>
     <aside id="side">
-      <section class="panel"><h3>🛍️ Dream Shop</h3><div id="shop"></div></section>
+      <section class="panel"><h3>🛍️ 꿈 상점</h3><div id="shop"></div></section>
       <section class="panel hidden" id="selPanel">
-        <h3>🧸 Chosen Guardian</h3>
+        <h3>🧸 선택한 수호자</h3>
         <div class="selHead"><canvas id="selIcon" width="92" height="92"></canvas>
           <div><div id="selName"></div><div class="pips" id="selPips"></div></div></div>
         <div id="selStats"></div>
@@ -151,11 +151,11 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-a
         <button class="iconBtn wide" id="sellBtn"></button>
       </section>
       <section class="panel">
-        <h3>🌊 Nightmare Watch</h3>
+        <h3>🌊 악몽 감시</h3>
         <div class="preview" id="preview"></div>
         <button id="startBtn">▶ 웨이브 1 시작</button>
       </section>
-      <p class="hint">Keys: 1–5 pick guardian · Esc cancel · Space start wave · F speed · M mute</p>
+      <p class="hint">키: 1–5 수호자 선택 · Esc 취소 · Space 웨이브 시작 · F 속도 · M 음소거</p>
     </aside>
   </main>
 </div>
@@ -169,31 +169,31 @@ const FONT='"Comic Sans MS","Chalkboard SE",ui-rounded,sans-serif';
 const START_DUST=130, START_LIVES=20, TOTAL_WAVES=25;
 
 const TOWERS={
-  star:{name:'Twinkle Turret',cost:50,desc:'Rapid twinkling star shots',color:'#ffd75e',levels:[
+  star:{name:'반짝 포탑',cost:50,desc:'빠른 반짝 별 사격',color:'#ffd75e',levels:[
     {dmg:6,rate:2.4,range:110},
     {dmg:9,rate:2.7,range:118,cost:40},
     {dmg:13,rate:3.0,range:126,cost:75},
     {dmg:18,rate:3.4,range:136,cost:120},
     {dmg:26,rate:4.0,range:150,cost:185}]},
-  moon:{name:'Luna Mage',cost:75,desc:'Moon orbs with splash damage',color:'#ffe9a3',levels:[
+  moon:{name:'루나 마법사',cost:75,desc:'범위 피해를 주는 달 구슬',color:'#ffe9a3',levels:[
     {dmg:14,rate:0.8,range:120,splash:46},
     {dmg:21,rate:0.85,range:126,splash:54,cost:60},
     {dmg:30,rate:0.9,range:132,splash:62,cost:105},
     {dmg:42,rate:1.0,range:140,splash:72,cost:165},
     {dmg:60,rate:1.1,range:150,splash:88,cost:250}]},
-  bear:{name:'Snuggle Bear',cost:65,desc:'Hug pulses slow all nearby foes',color:'#ff8fc7',levels:[
+  bear:{name:'포옹 곰',cost:65,desc:'포옹 펄스가 근처 모든 적을 늦춥니다',color:'#ff8fc7',levels:[
     {dmg:2,rate:1.4,range:100,slow:.25,slowDur:1.2},
     {dmg:3,rate:1.5,range:110,slow:.32,slowDur:1.3,cost:50},
     {dmg:5,rate:1.6,range:120,slow:.40,slowDur:1.4,cost:90},
     {dmg:7,rate:1.7,range:132,slow:.48,slowDur:1.5,cost:145},
     {dmg:10,rate:1.9,range:146,slow:.55,slowDur:1.6,sleep:.08,cost:210}]},
-  cloud:{name:'Nimbus Cannon',cost:90,desc:'Zappy chain lightning',color:'#fff3a0',levels:[
+  cloud:{name:'뭉게구름 대포',cost:90,desc:'지직 연쇄 번개',color:'#fff3a0',levels:[
     {dmg:10,rate:1.1,range:115,chains:2},
     {dmg:15,rate:1.2,range:120,chains:2,cost:70},
     {dmg:21,rate:1.3,range:128,chains:3,cost:120},
     {dmg:29,rate:1.4,range:136,chains:4,cost:185},
     {dmg:40,rate:1.6,range:146,chains:5,stun:.25,cost:270}]},
-  prism:{name:'Prism Weaver',cost:110,desc:'Piercing rainbow beam',color:'#c78bfa',levels:[
+  prism:{name:'프리즘 직조공',cost:110,desc:'관통 무지개 빔',color:'#c78bfa',levels:[
     {dmg:9,rate:1.3,range:130},
     {dmg:13,rate:1.4,range:138,cost:85},
     {dmg:18,rate:1.5,range:146,burn:4,cost:140},
@@ -204,16 +204,16 @@ const order=['star','moon','bear','cloud','prism'];
 
 const ENEMIES={
   gloom:{name:'Gloomling',hp:26,speed:55,reward:6,dmg:1,r:12,emoji:'👾'},
-  alarm:{name:'Jitter Alarm',hp:16,speed:105,reward:7,dmg:1,r:11,emoji:'⏰'},
-  moth:{name:'Dread Moth',hp:34,speed:70,reward:8,dmg:1,r:12,slowResist:.5,emoji:'🦋'},
+  alarm:{name:'떨림 알람',hp:16,speed:105,reward:7,dmg:1,r:11,emoji:'⏰'},
+  moth:{name:'공포 나방',hp:34,speed:70,reward:8,dmg:1,r:12,slowResist:.5,emoji:'🦋'},
   grumble:{name:'Grumble',hp:95,speed:38,reward:14,dmg:2,r:17,emoji:'👹'},
-  snail:{name:'Doom Snail',hp:230,speed:24,reward:26,dmg:3,r:16,emoji:'🐌'},
-  wisp:{name:'Panic Wisp',hp:22,speed:128,reward:9,dmg:1,r:10,emoji:'💨'},
-  gking:{name:'Grumble King',hp:850,speed:34,reward:110,dmg:5,r:26,boss:1,emoji:'👑'},
-  nmare:{name:'Night Mare',hp:1900,speed:56,reward:200,dmg:8,r:24,boss:1,emoji:'🦄'},
-  mqueen:{name:'Moth Queen',hp:3400,speed:46,reward:300,dmg:10,r:26,boss:1,slowResist:.7,emoji:'👸'},
-  nking:{name:'Nightmare King',hp:6500,speed:40,reward:480,dmg:14,r:30,boss:1,emoji:'😈'},
-  sandman:{name:'Sandman Undone',hp:13000,speed:44,reward:900,dmg:20,r:30,boss:1,emoji:'⏳'}
+  snail:{name:'파멸 달팽이',hp:230,speed:24,reward:26,dmg:3,r:16,emoji:'🐌'},
+  wisp:{name:'공황 도깨비불',hp:22,speed:128,reward:9,dmg:1,r:10,emoji:'💨'},
+  gking:{name:'투덜 왕',hp:850,speed:34,reward:110,dmg:5,r:26,boss:1,emoji:'👑'},
+  nmare:{name:'밤 악몽',hp:1900,speed:56,reward:200,dmg:8,r:24,boss:1,emoji:'🦄'},
+  mqueen:{name:'나방 여왕',hp:3400,speed:46,reward:300,dmg:10,r:26,boss:1,slowResist:.7,emoji:'👸'},
+  nking:{name:'악몽의 왕',hp:6500,speed:40,reward:480,dmg:14,r:30,boss:1,emoji:'😈'},
+  sandman:{name:'풀려난 샌드맨',hp:13000,speed:44,reward:900,dmg:20,r:30,boss:1,emoji:'⏳'}
 };
 
 const WAVES=[
@@ -808,12 +808,12 @@ function spawn(ev){
     x:pathPts[0].x,y:pathPts[0].y,ang:0,phase:Math.random()*7,
     slowFac:0,slowUntil:0,stunUntil:0,burns:[],flash:-9,dead:false,
     boss:!!d.boss,slowResist:d.slowResist||0});
-  if(d.boss){SFX.boss();showBanner('⚠️ '+d.name+'!','A boss nightmare!');}
+  if(d.boss){SFX.boss();showBanner('⚠️ '+d.name+'!','보스 악몽!');}
 }
 function startWave(){
   if(state!=='build')return;
   spawnQueue=buildQueue(wave);spawnT=0;state='wave';
-  showBanner('🌊 Wave '+wave,wave%5===0?'Something big stirs…':(endless?'The dream deepens…':''));
+  showBanner('🌊 Wave '+wave,wave%5===0?'큰 무언가가 꿈틀댑니다…':(endless?'꿈이 깊어집니다…':''));
   SFX.wave();syncUI();
 }
 function waveCleared(){
@@ -998,7 +998,7 @@ function specialTxt(type,st,nx){
   if(type==='moon')s='Splash '+st.splash;
   else if(type==='bear')s='Slow '+Math.round(st.slow*100)+'%'+(st.sleep?' +💤':'');
   else if(type==='cloud')s='Chain ×'+st.chains+(st.stun?' +stun':'');
-  else if(type==='prism')s='Pierce beam'+(st.burn?' +burn '+st.burn:'');
+  else if(type==='prism')s='관통 빔'+(st.burn?' +burn '+st.burn:'');
   return s;
 }
 function renderSel(){
@@ -1013,9 +1013,9 @@ function renderSel(){
     row('Rate',st.rate.toFixed(1)+'/s',nx?nx.rate.toFixed(1)+'/s':null)+
     row('Range',st.range,nx?nx.range:null)+
     row('Special',specialTxt(sel.type,st),null);
-  if(nx){upBtn.textContent='⬆ Upgrade · ✨'+nx.cost;upBtn.disabled=dust<nx.cost;}
-  else{upBtn.textContent='✦ MAX LEVEL ✦';upBtn.disabled=true;}
-  sellBtn.textContent='Sell · ✨'+Math.floor(sel.invested*.7);
+  if(nx){upBtn.textContent='⬆ 업그레이드 · ✨'+nx.cost;upBtn.disabled=dust<nx.cost;}
+  else{upBtn.textContent='✦ 최대 레벨 ✦';upBtn.disabled=true;}
+  sellBtn.textContent='판매 · ✨'+Math.floor(sel.invested*.7);
 }
 function doUpgrade(){
   if(!sel)return;
@@ -1048,7 +1048,7 @@ function syncUI(){
     startBtn.textContent='▶ Start Wave '+wave+(endless?' ∞':'');
     previewEl.innerHTML=previewFor(wave);}
   else if(state==='wave'){startBtn.disabled=true;startBtn.classList.remove('pulse');
-    startBtn.textContent='💤 Wave in progress…';
+    startBtn.textContent='💤 웨이브 진행 중…';
     previewEl.innerHTML='<span class="pvChip">🌊 '+(enemies.length+spawnQueue.length)+' foes remaining</span>';}
   else{startBtn.disabled=true;startBtn.classList.remove('pulse');}
 }
@@ -1064,33 +1064,33 @@ function toast(msg){
 function showOverlay(html){ov.innerHTML=html;ov.classList.remove('hidden');}
 function hideOverlay(){ov.classList.add('hidden');}
 function showStart(){
-  showOverlay('<div class="ovCard"><div class="ovEmoji">🌙</div><h1>Dream Defenders</h1>'+
-  '<p>Nightmares are slipping down the <b>Stardust River</b> toward the sleeping child. Summon dreamy guardians, upgrade them between waves, and survive <b>25 waves</b> — every dream (map) is random!</p>'+
+  showOverlay('<div class="ovCard"><div class="ovEmoji">🌙</div><h1>드림 디펜더스</h1>'+
+  '<p>악몽이 <b>별가루 강</b>을 타고 잠든 아이에게 미끄러져 옵니다. 꿈 같은 수호자를 소환하고 웨이브 사이에 업그레이드해 <b>25웨이브</b>를 버티세요. 모든 꿈(지도)은 무작위입니다!</p>'+
   '<ul class="howto">'+
-  '<li>🛍️ Pick a guardian in the shop, then tap the meadow to place it</li>'+
-  '<li>⬆️ Tap a placed guardian to upgrade it (<b>4 tiers!</b>) or sell it</li>'+
-  '<li>💜 Nightmares that reach the bed cost you hearts</li>'+
-  '<li>👑 Bosses every 5th wave · ⏩ speed toggle · hotkeys 1–5</li></ul>'+
-  '<button class="bigBtn" id="playBtn">✨ Enter the Dream</button></div>');
+  '<li>🛍️ 상점에서 수호자를 고른 뒤 초원을 탭해 배치하세요</li>'+
+  '<li>⬆️ 설치된 수호자를 탭해 업그레이드(<b>4단계!</b>)하거나 판매하세요</li>'+
+  '<li>💜 침대에 닿은 악몽은 하트를 깎습니다</li>'+
+  '<li>👑 5웨이브마다 보스 · ⏩ 속도 전환 · 단축키 1–5</li></ul>'+
+  '<button class="bigBtn" id="playBtn">✨ 꿈속으로</button></div>');
   $('playBtn').onclick=e=>{e.currentTarget.blur();audio();hideOverlay();state='build';
-    SFX.wave();toast('Build a guardian, then start Wave 1!');syncUI();};
+    SFX.wave();toast('수호자를 세운 뒤 웨이브 1을 시작하세요!');syncUI();};
 }
 function gameOver(){
   state='over';SFX.lose();
-  showOverlay('<div class="ovCard"><div class="ovEmoji">💔</div><h1>The Dreamer Woke…</h1>'+
+  showOverlay('<div class="ovCard"><div class="ovEmoji">💔</div><h1>꿈꾸던 이가 깼어요…</h1>'+
   '<p>The nightmares got through. You reached <b>Wave '+wave+'</b> and banished <b>'+kills+'</b> nightmares.</p>'+
-  '<button class="bigBtn pink" id="retryBtn">🌀 Dream Again</button></div>');
-  $('retryBtn').onclick=e=>{e.currentTarget.blur();audio();reset();toast('A fresh dream begins…');};
+  '<button class="bigBtn pink" id="retryBtn">🌀 다시 꿈꾸기</button></div>');
+  $('retryBtn').onclick=e=>{e.currentTarget.blur();audio();reset();toast('새 꿈이 시작됩니다…');};
 }
 function victory(){
   state='won';SFX.win();
-  showOverlay('<div class="ovCard"><div class="ovEmoji">🏆</div><h1>Sweet Dreams Prevail!</h1>'+
+  showOverlay('<div class="ovCard"><div class="ovEmoji">🏆</div><h1>달콤한 꿈이 이겼어요!</h1>'+
   '<p>All 25 waves repelled — '+kills+' nightmares banished! The child sleeps peacefully… but the dream goes deeper.</p>'+
-  '<button class="bigBtn" id="endlessBtn">♾️ Endless Dream</button><br><br>'+
-  '<button class="bigBtn pink" id="newDreamBtn">🌀 New Dream</button></div>');
+  '<button class="bigBtn" id="endlessBtn">♾️ 끝없는 꿈</button><br><br>'+
+  '<button class="bigBtn pink" id="newDreamBtn">🌀 새 꿈</button></div>');
   $('endlessBtn').onclick=e=>{e.currentTarget.blur();audio();endless=true;wave++;
     nextEndlessDef=makeEndless(wave);state='build';hideOverlay();
-    toast('Endless mode — waves scale forever!');syncUI();};
+    toast('끝없는 모드 — 웨이브가 영원히 강해집니다!');syncUI();};
   $('newDreamBtn').onclick=e=>{e.currentTarget.blur();audio();reset();};
 }
 function reset(){
@@ -1135,7 +1135,7 @@ function cycleSpeed(){gameSpeed=gameSpeed===1?2:gameSpeed===2?3:1;
 function toggleMute(){muted=!muted;muteBtn.textContent=muted?'🔇':'🔊';}
 muteBtn.addEventListener('click',()=>{audio();toggleMute();});
 speedBtn.addEventListener('click',()=>{audio();cycleSpeed();});
-newBtn.addEventListener('click',()=>{audio();reset();toast('🌀 A new dream unfolds…');});
+newBtn.addEventListener('click',()=>{audio();reset();toast('🌀 새 꿈이 펼쳐집니다…');});
 
 /* ============ ICONS & LOOP ============ */
 function drawIcons(){

@@ -344,51 +344,51 @@ const TOWERS = {
     ],
   },
   frost: {
-    name:'Frost', title:'요각류 냉각기', role:'Slow · Control', color:'#B9E6FF', accent:'#4f9fd6',
-    desc:'Exhales a chilling cone. Little damage but stacks Chill (slows foes) and makes them take extra damage.',
+    name:'Frost', title:'요각류 냉각기', role:'둔화 · 제어', color:'#B9E6FF', accent:'#4f9fd6',
+    desc:'서늘한 원뿔을 내뿜습니다. 피해는 적지만 냉기(적 둔화)를 쌓고 추가 피해를 받게 합니다.',
     target:'cone',
     levels:[
       {cost:95, dmg:6, range:160, fire:520, cone:0.9, slowPer:0.08, maxStacks:5, decay:1.0},
-      {up:'Deep Chill', cost:75, slowPer:0.11, decay:0.4,
-        note:'Stronger, longer-lasting slow.'},
-      {up:'Brittle Coat', cost:115, range:175, brittle:0.25,
-        note:'Chilled foes take +25% damage from ALL sources.'},
+      {up:'깊은 냉기', cost:75, slowPer:0.11, decay:0.4,
+        note:'더 강하고 오래가는 둔화.'},
+      {up:'부서지기 쉬운 껍질', cost:115, range:175, brittle:0.25,
+        note:'냉기에 걸린 적은 모든 출처에서 +25% 피해를 받습니다.'},
       {up:'Flash-Freeze', cost:160, freezeMs:1500, shatter:55, shatterR:60,
         note:'Max-stack foes FREEZE solid; killed frozen = shatter AoE.'},
-      {up:'Ice Age Cone', cost:230, lowTide360:true, trailSlow:0.30, trailMs:2500,
+      {up:'빙하기 원뿔', cost:230, lowTide360:true, trailSlow:0.30, trailMs:2500,
         note:'At LOW TIDE the cone becomes a 360° aura + freezes fast foes; leaves a slowing frost trail.'},
     ],
   },
   bolt: {
-    name:'Bolt', title:'Comb-Jelly', role:'Chain · Multi', color:'#5FE3C8', accent:'#1f9f8c',
-    desc:'Bio-electric ctenophore. Fast bolts that chain between foes — superb vs swarms. Conducts farther at HIGH TIDE.',
+    name:'Bolt', title:'Comb-Jelly', role:'연쇄 · 다중', color:'#5FE3C8', accent:'#1f9f8c',
+    desc:'생체 전기 빗해파리. 적들 사이를 연쇄하는 빠른 번개 — 떼에 최고. 밀물에 더 멀리 전도됩니다.',
     target:'first',
     levels:[
       {cost:100, dmg:20, range:175, fire:800, jumps:3, decay:0.15},
-      {up:'Extra Comb-Row', cost:80, dmg:23, jumps:5,
-        note:'+2 chain jumps for deeper swarm coverage.'},
-      {up:'Static Cling', cost:120, dmg:27, chargeSplash:30, chargeR:50,
-        note:'Re-hitting a charged foe detonates it for splash.'},
+      {up:'추가 빗살줄', cost:80, dmg:23, jumps:5,
+        note:'연쇄 +2회로 떼를 더 깊이 덮습니다.'},
+      {up:'정전기 달라붙음', cost:120, dmg:27, chargeSplash:30, chargeR:50,
+        note:'충전된 적을 다시 맞히면 폭발해 범위 피해를 줍니다.'},
       {up:'Superconductor', cost:165, jumps:6, highNoDecay:true,
-        note:'At HIGH TIDE: no damage decay between jumps.'},
-      {up:'Rainbow Discharge', cost:245, dmg:32, jumps:7, pulseMs:9000, pulseDmg:45,
-        note:'Every ~9s: a full-screen bioluminescent pulse hits every foe.'},
+        note:'밀물에: 도약 사이 피해 감소 없음.'},
+      {up:'무지개 방전', cost:245, dmg:32, jumps:7, pulseMs:9000, pulseDmg:45,
+        note:'약 9초마다: 전체 화면 생물발광 펄스가 모든 적을 칩니다.'},
     ],
   },
   sunny: {
-    name:'Sunny', title:'Diatom', role:'Sun · Support', color:'#FFD24C', accent:'#e0a41f',
-    desc:'Never attacks. Generates Sun (surges at LOW TIDE) and buffs the fire-rate of nearby heroes.',
+    name:'Sunny', title:'Diatom', role:'태양 · 지원', color:'#FFD24C', accent:'#e0a41f',
+    desc:'공격하지 않습니다. 태양을 생산하고(썰물에 급증) 근처 영웅의 연사 속도를 강화합니다.',
     target:'none',
     levels:[
       {cost:120, dmg:0, range:130, fire:0, sun:2.0, fireBuff:0.15},
       {up:'Photobank', cost:90, sun:3.0, bank:0.20,
-        note:'Banks low-tide Sun and pays it back +20% at high tide.'},
-      {up:'Radiant Aura', cost:120, range:165, fireBuff:0.18, rangeBuff:0.12,
+        note:'썰물의 태양을 저축했다가 밀물에 +20%로 돌려줍니다.'},
+      {up:'빛나는 오라', cost:120, range:165, fireBuff:0.18, rangeBuff:0.12,
         note:'Bigger aura; also grants +12% range to nearby heroes.'},
-      {up:'Silica Bloom', cost:170, daughter:true,
-        note:'Spawns a daughter diatom sharing 40% of its Sun.'},
+      {up:'실리카 개화', cost:170, daughter:true,
+        note:'태양의 40%를 공유하는 딸 규조류를 낳습니다.'},
       {up:'태양 플레어', cost:240, sun:4.0, flare:true,
-        note:'Once per tide cycle at peak LOW TIDE: stuns ALL foes 1.2s & resets nearby abilities.'},
+        note:'조수 주기마다 썰물 절정에 한 번: 모든 적을 1.2초 기절시키고 근처 능력을 초기화합니다.'},
     ],
   },
 };
@@ -412,18 +412,18 @@ function investedCost(typeId, tier){
 const ENEMIES = {
   grump:   {name:'Grumplankton', color:'#5FE3C8', hp:22,  speed:55,  bounty:4,  leak:1, r:11, shape:'mote'},
   zippo:   {name:'Zippo',        color:'#FFD24C', hp:30,  speed:118, bounty:6,  leak:1, r:11, shape:'teardrop', blink:true, zig:true},
-  barnacle:{name:'Barnacle Brute',color:'#C9F5FF',hp:150, speed:32,  bounty:14, leak:2, r:17, shape:'cone', armor:10, chillResist:true},
-  foram:   {name:'Bubblefloat Foram',color:'#DFF6FF',hp:72,speed:48, bounty:10, leak:1, r:14, shape:'spiral', floaty:true},
-  rotifer: {name:'Mama Rotifer', color:'#FF8FB1', hp:100, speed:55,  bounty:16, leak:2, r:16, shape:'barrel', splitter:'broodling', splitN:4},
+  barnacle:{name:'따개비 깡패',color:'#C9F5FF',hp:150, speed:32,  bounty:14, leak:2, r:17, shape:'cone', armor:10, chillResist:true},
+  foram:   {name:'거품 부유 유공충',color:'#DFF6FF',hp:72,speed:48, bounty:10, leak:1, r:14, shape:'spiral', floaty:true},
+  rotifer: {name:'엄마 윤충', color:'#FF8FB1', hp:100, speed:55,  bounty:16, leak:2, r:16, shape:'barrel', splitter:'broodling', splitN:4},
   broodling:{name:'Broodling',   color:'#FFC2D6', hp:10,  speed:98,  bounty:2,  leak:1, r:8,  shape:'tadpole'},
-  copperhead:{name:'Copperhead Raider',color:'#E8556B',hp:135,speed:78,bounty:18,leak:2, r:15, shape:'raider', armor:5, raider:true},
-  slime:   {name:'Slimeblob Amoeba',color:'#69d6a0',hp:230,speed:28, bounty:22, leak:3, r:19, shape:'amoeba', regen:12},
-  siphon:  {name:'Riptide Siphonophore',color:'#3aa8c9',hp:450,speed:38,bounty:30,leak:3, r:15, shape:'siphon', segHp:90},
+  copperhead:{name:'구리머리 습격자',color:'#E8556B',hp:135,speed:78,bounty:18,leak:2, r:15, shape:'raider', armor:5, raider:true},
+  slime:   {name:'점액 아메바',color:'#69d6a0',hp:230,speed:28, bounty:22, leak:3, r:19, shape:'amoeba', regen:12},
+  siphon:  {name:'이안류 관해파리',color:'#3aa8c9',hp:450,speed:38,bounty:30,leak:3, r:15, shape:'siphon', segHp:90},
   // ---- Bosses ----
-  crab:    {name:'The Old Crab Claw',color:'#E8556B',hp:3200,speed:22,bounty:220,leak:6,r:34,shape:'crab',boss:true,sweep:true,lowVuln:0.4},
-  jelly:   {name:'Maw of the Moon Jelly',color:'#DDF3FF',hp:5400,speed:26,bounty:320,leak:8,r:40,shape:'jelly',boss:true,inhale:true,openVuln:0.8},
-  king:    {name:'Pincer King',color:'#E8556B',hp:2200,speed:70,bounty:180,leak:5,r:24,shape:'king',boss:true,armor:8,raider:true,twin:true},
-  bloom:   {name:'The Great Red Bloom',color:'#E8556B',hp:12000,speed:16,bounty:600,leak:20,r:52,shape:'bloom',boss:true,redtint:true,arms:4},
+  crab:    {name:'늙은 게 집게',color:'#E8556B',hp:3200,speed:22,bounty:220,leak:6,r:34,shape:'crab',boss:true,sweep:true,lowVuln:0.4},
+  jelly:   {name:'보름달 해파리의 아가리',color:'#DDF3FF',hp:5400,speed:26,bounty:320,leak:8,r:40,shape:'jelly',boss:true,inhale:true,openVuln:0.8},
+  king:    {name:'집게 왕',color:'#E8556B',hp:2200,speed:70,bounty:180,leak:5,r:24,shape:'king',boss:true,armor:8,raider:true,twin:true},
+  bloom:   {name:'거대한 붉은 번성',color:'#E8556B',hp:12000,speed:16,bounty:600,leak:20,r:52,shape:'bloom',boss:true,redtint:true,arms:4},
 };
 
 // ================================================================
@@ -431,30 +431,30 @@ const ENEMIES = {
 //  group = {id, n, gap(ms between), delay(ms before group starts)}
 // ================================================================
 const WAVES = [
-  {t:'Low tide — a gentle first sip.', g:[{id:'grump',n:8,gap:900}]},
-  {t:'Clusters roll in with the tide.', g:[{id:'grump',n:7,gap:550},{id:'grump',n:7,gap:550,delay:4200}]},
+  {t:'썰물 — 부드러운 첫 모금.', g:[{id:'grump',n:8,gap:900}]},
+  {t:'무리가 조수와 함께 밀려온다.', g:[{id:'grump',n:7,gap:550},{id:'grump',n:7,gap:550,delay:4200}]},
   {t:'Zippos! Fast &amp; flickering.', g:[{id:'grump',n:10,gap:750},{id:'zippo',n:3,gap:1500,delay:1200}]},
-  {t:'HIGH-TIDE rush — everything sprints.', g:[{id:'zippo',n:6,gap:700},{id:'grump',n:12,gap:450,delay:600}], tideHint:'high'},
-  {t:'Armor arrives. Barnacles shrug off weak hits.', g:[{id:'barnacle',n:2,gap:3800},{id:'grump',n:16,gap:560,delay:900}]},
-  {t:'Mixed: armor & speed together.', g:[{id:'barnacle',n:3,gap:2800},{id:'zippo',n:8,gap:850,delay:1000}]},
-  {t:'A high-tide swarm crush.', g:[{id:'grump',n:20,gap:380},{id:'zippo',n:6,gap:700,delay:1200}], tideHint:'high'},
-  {t:'⚠ ACT I BOSS — The Old Crab Claw.', boss:true, g:[{id:'crab',n:1},{id:'barnacle',n:2,gap:600,delay:12000},{id:'barnacle',n:2,gap:600,delay:24000}]},
+  {t:'밀물 쇄도 — 모두가 전력 질주.', g:[{id:'zippo',n:6,gap:700},{id:'grump',n:12,gap:450,delay:600}], tideHint:'high'},
+  {t:'방어구 등장. 따개비는 약한 공격을 튕겨 냅니다.', g:[{id:'barnacle',n:2,gap:3800},{id:'grump',n:16,gap:560,delay:900}]},
+  {t:'혼합: 방어구와 속도가 함께.', g:[{id:'barnacle',n:3,gap:2800},{id:'zippo',n:8,gap:850,delay:1000}]},
+  {t:'밀물의 떼가 짓누른다.', g:[{id:'grump',n:20,gap:380},{id:'zippo',n:6,gap:700,delay:1200}], tideHint:'high'},
+  {t:'⚠ 1막 보스 — 늙은 게 집게.', boss:true, g:[{id:'crab',n:1},{id:'barnacle',n:2,gap:600,delay:12000},{id:'barnacle',n:2,gap:600,delay:24000}]},
   {t:'Forams float in — they rise at high tide.', g:[{id:'foram',n:5,gap:1400},{id:'grump',n:10,gap:650,delay:1200}]},
-  {t:'Mama Rotifers split when slain.', g:[{id:'rotifer',n:3,gap:2800},{id:'foram',n:8,gap:1100,delay:1500},{id:'grump',n:8,gap:600,delay:3000}]},
-  {t:'Raiders! They hunt your towers.', g:[{id:'copperhead',n:4,gap:2400},{id:'grump',n:14,gap:500,delay:900}]},
-  {t:'HIGH-TIDE floaty rush.', g:[{id:'zippo',n:10,gap:600},{id:'foram',n:6,gap:1100,delay:700}], tideHint:'high'},
-  {t:'LOW-TIDE siege — a slow armored wall.', g:[{id:'barnacle',n:5,gap:1700},{id:'rotifer',n:3,gap:2800,delay:2000}], tideHint:'low'},
-  {t:'Everything at once.', g:[{id:'copperhead',n:3,gap:2400},{id:'foram',n:4,gap:1400,delay:800},{id:'rotifer',n:3,gap:2800,delay:2200}]},
-  {t:'Pre-boss gauntlet.', g:[{id:'barnacle',n:6,gap:1400},{id:'copperhead',n:6,gap:1700,delay:1000},{id:'grump',n:12,gap:400,delay:2200}]},
-  {t:'⚠ ACT II BOSS — Maw of the Moon Jelly.', boss:true, g:[{id:'jelly',n:1},{id:'foram',n:6,gap:1500,delay:2500}]},
-  {t:'Regenerators. Burst them down fast.', g:[{id:'slime',n:3,gap:3400},{id:'grump',n:16,gap:430,delay:1000}]},
-  {t:'Segmented elites — kill tail-first.', g:[{id:'siphon',n:2,gap:4600},{id:'zippo',n:8,gap:680,delay:1600}]},
-  {t:'Regen + floaty + raiders under red tint.', g:[{id:'slime',n:4,gap:2800},{id:'foram',n:5,gap:1300,delay:1000},{id:'copperhead',n:4,gap:2100,delay:2600}]},
-  {t:'⚠ MINI-BOSS — the Pincer Kings.', boss:true, g:[{id:'king',n:2,gap:700},{id:'barnacle',n:6,gap:1200,delay:1800}]},
-  {t:'Dense elite blend.', g:[{id:'siphon',n:3,gap:3800},{id:'slime',n:4,gap:2800,delay:1600},{id:'grump',n:12,gap:500,delay:1000}]},
-  {t:'HIGH-TIDE murder-rush.', g:[{id:'zippo',n:14,gap:430},{id:'foram',n:8,gap:950,delay:900},{id:'siphon',n:2,gap:5000,delay:2000}], tideHint:'high'},
-  {t:'Final LOW-TIDE siege — bank your Sun.', g:[{id:'barnacle',n:8,gap:1150},{id:'slime',n:5,gap:2600,delay:1600},{id:'copperhead',n:4,gap:2100,delay:3200}], tideHint:'low'},
-  {t:'☠ FINAL BOSS — The Great Red Bloom.', boss:true, g:[{id:'bloom',n:1}]},
+  {t:'엄마 윤충은 죽으면 갈라집니다.', g:[{id:'rotifer',n:3,gap:2800},{id:'foram',n:8,gap:1100,delay:1500},{id:'grump',n:8,gap:600,delay:3000}]},
+  {t:'습격자! 당신의 타워를 사냥합니다.', g:[{id:'copperhead',n:4,gap:2400},{id:'grump',n:14,gap:500,delay:900}]},
+  {t:'밀물의 부유 쇄도.', g:[{id:'zippo',n:10,gap:600},{id:'foram',n:6,gap:1100,delay:700}], tideHint:'high'},
+  {t:'썰물 공성 — 느린 방어구의 벽.', g:[{id:'barnacle',n:5,gap:1700},{id:'rotifer',n:3,gap:2800,delay:2000}], tideHint:'low'},
+  {t:'모든 것이 한꺼번에.', g:[{id:'copperhead',n:3,gap:2400},{id:'foram',n:4,gap:1400,delay:800},{id:'rotifer',n:3,gap:2800,delay:2200}]},
+  {t:'보스 직전 시련.', g:[{id:'barnacle',n:6,gap:1400},{id:'copperhead',n:6,gap:1700,delay:1000},{id:'grump',n:12,gap:400,delay:2200}]},
+  {t:'⚠ 2막 보스 — 보름달 해파리의 아가리.', boss:true, g:[{id:'jelly',n:1},{id:'foram',n:6,gap:1500,delay:2500}]},
+  {t:'재생체. 빠르게 터뜨리세요.', g:[{id:'slime',n:3,gap:3400},{id:'grump',n:16,gap:430,delay:1000}]},
+  {t:'마디 정예 — 꼬리부터 처치하세요.', g:[{id:'siphon',n:2,gap:4600},{id:'zippo',n:8,gap:680,delay:1600}]},
+  {t:'붉은 빛 아래 재생 + 부유 + 습격자.', g:[{id:'slime',n:4,gap:2800},{id:'foram',n:5,gap:1300,delay:1000},{id:'copperhead',n:4,gap:2100,delay:2600}]},
+  {t:'⚠ 중간 보스 — 집게 왕들.', boss:true, g:[{id:'king',n:2,gap:700},{id:'barnacle',n:6,gap:1200,delay:1800}]},
+  {t:'빽빽한 정예 혼성.', g:[{id:'siphon',n:3,gap:3800},{id:'slime',n:4,gap:2800,delay:1600},{id:'grump',n:12,gap:500,delay:1000}]},
+  {t:'밀물의 살육 쇄도.', g:[{id:'zippo',n:14,gap:430},{id:'foram',n:8,gap:950,delay:900},{id:'siphon',n:2,gap:5000,delay:2000}], tideHint:'high'},
+  {t:'마지막 썰물 공성 — 태양을 저축하세요.', g:[{id:'barnacle',n:8,gap:1150},{id:'slime',n:5,gap:2600,delay:1600},{id:'copperhead',n:4,gap:2100,delay:3200}], tideHint:'low'},
+  {t:'☠ 최종 보스 — 거대한 붉은 번성.', boss:true, g:[{id:'bloom',n:1}]},
 ];
 
 // ================================================================
@@ -475,7 +475,7 @@ const G = {
 };
 
 // ================================================================
-//  PATH GENERATION — random winding "silt current" each game.
+//  PATH GENERATION — random winding "미사 해류" each game.
 // ================================================================
 function buildPath(){
   const margin = 70;
@@ -707,7 +707,7 @@ function killEnemy(e, opts={}){
   // pincer-king enrage
   if(e.def.twin){
     const other=G.enemies.find(o=>o.def.twin && !o.dead && o!==e);
-    if(other){ other.speed*=1.25; spawnFloat(other.x,other.y-other.r,'ENRAGED!','#E8556B',1.2); }
+    if(other){ other.speed*=1.25; spawnFloat(other.x,other.y-other.r,'격노!','#E8556B',1.2); }
   }
 }
 function areaDamage(x,y,radius,dmg,opts={}){
@@ -991,7 +991,7 @@ function updateEnemies(dt){
       e.eyeDir=a;
       if(dist(e.x,e.y,e.raidTarget.x,e.raidTarget.y)<e.r+14){
         e.raidTarget.disabled = e.def.twin?3500:4000; e.disableTouchCd=6000;
-        spawnFloat(e.raidTarget.x,e.raidTarget.y-24,'⚡DISABLED','#E8556B',1);
+        spawnFloat(e.raidTarget.x,e.raidTarget.y-24,'⚡비활성','#E8556B',1);
         burst(e.raidTarget.x,e.raidTarget.y,'#E8556B',12);
         e.raidTarget=null;
       }
@@ -1018,7 +1018,7 @@ function bossBehaviour(e,dt){
   if(e.def.shape==='crab'){
     if(e.tCast<=0){ e.tCast=7000;
       // sweep: displace nearest towers
-      spawnFloat(e.x,e.y-e.r-10,'SWEEP!','#E8556B',1.2); G.shake=Math.max(G.shake,8);
+      spawnFloat(e.x,e.y-e.r-10,'휩쓸기!','#E8556B',1.2); G.shake=Math.max(G.shake,8);
       for(const tw of G.towers){ if(dist(e.x,e.y,tw.x,tw.y)<170){
         const st=statsAt(tw.type,tw.tier);
         if(st.hardImmune) continue;
@@ -1048,8 +1048,8 @@ function bossBehaviour(e,dt){
       const thresholds=[0.80,0.66,0.52,0.40];
       const idx=4-e.armsLeft;
       if(e.armsLeft>0 && idx<thresholds.length && e.hp<=e.maxHp*thresholds[idx]){
-        e.armsLeft--; spawnFloat(e.x,e.y-e.r,'ARM SEVERED!','#FFD24C',1.4); ring(e.x,e.y,e.r+30,'#FFD24C'); G.shake=Math.max(G.shake,7);
-        if(e.armsLeft<=0){ e.phase=2; forceLowTideFinale(); spawnBanner('The tide goes out…','The Bloom beaches itself — strike now!',2600); }
+        e.armsLeft--; spawnFloat(e.x,e.y-e.r,'팔 절단!','#FFD24C',1.4); ring(e.x,e.y,e.r+30,'#FFD24C'); G.shake=Math.max(G.shake,7);
+        if(e.armsLeft<=0){ e.phase=2; forceLowTideFinale(); spawnBanner('조수가 빠진다…','번성체가 해변에 얹혔다 — 지금 공격하세요!',2600); }
       }
       // vomits swarms while it rages
       e.spawnCd-=dt;
@@ -1092,7 +1092,7 @@ function updateTide(dt){
 function tideBeat(){
   G.goldFlash=1; Audio_.beat();
   for(const t of G.towers){ if(t.type==='sunny'||t.type==='frost')continue; t.cd=0; } // free synchronized volley
-  spawnBanner('🌊 Tide Beat!','A free synchronized volley rings out.',1400);
+  spawnBanner('🌊 조수 박자!','무료 동기 일제 사격이 울려 퍼집니다.',1400);
 }
 function updateEconomy(dt){
   const dts=dt/1000;
@@ -1118,7 +1118,7 @@ function updateEconomy(dt){
         for(const e of G.enemies){ if(!e.dead && !e.def.boss) e.stunned=Math.max(e.stunned||0,1200); }
         for(const nt of G.towers){ if(nt!==t && dist(nt.x,nt.y,t.x,t.y)<=s.range){ nt.abilityCd=0; } }
         ring(t.x,t.y,s.range,'#FFD24C'); G.goldFlash=1; Audio_.chord([784,988,1175],0.3,'sine',0.14);
-        spawnFloat(t.x,t.y-30,'SOLAR FLARE','#FFD24C',1.3);
+        spawnFloat(t.x,t.y-30,'태양 플레어','#FFD24C',1.3);
       }
     }
   }
@@ -1176,7 +1176,7 @@ function updateWave(dt){
   if(G.spawnI>=G.spawnQ.length && G.enemies.length===0){
     if(G.wave>=WAVES.length){ endGame(true); return; }
     G.state='building'; updateHUD();
-    spawnBanner('Wave '+G.wave+' cleared!','Upgrade & fortify — send when ready.',1800);
+    spawnBanner('Wave '+G.wave+' cleared!','업그레이드하고 보강하세요 — 준비되면 보내세요.',1800);
   }
 }
 
@@ -1773,7 +1773,7 @@ function updateHUD(){
   $('sunVal').textContent=Math.floor(G.gold);
   $('lifeVal').textContent=G.lives;
   $('waveVal').textContent='Wave '+G.wave;
-  $('phaseVal').textContent = G.state==='wave'?'In combat':(G.state==='building'?'Build phase':'Ready');
+  $('phaseVal').textContent = G.state==='wave'?'전투 중':(G.state==='building'?'건설 단계':'Ready');
   // send button
   const sb=$('sendBtn');
   if(G.state==='building'){ sb.classList.remove('hidden'); $('sendLbl').textContent='Send Wave '+(G.wave+1); }
@@ -1855,7 +1855,7 @@ function positionCard(card,t){
 function closeCard(){ $('card').style.display='none'; G.selected=null; }
 function buyUpgrade(t,tier){
   if(t.tier!==tier-1) return; const lv=TOWERS[t.type].levels[tier];
-  if(G.gold<lv.cost){ toast('Not enough Sun!'); return; }
+  if(G.gold<lv.cost){ toast('태양이 부족합니다!'); return; }
   G.gold-=lv.cost; t.tier=tier; t.invested+=lv.cost;
   burst(t.x,t.y,'#FFD24C',16); ring(t.x,t.y,40,'#FFD24C'); Audio_.chord([660,880],0.2,'sine',0.12);
   openCard(t); updateHUD();
@@ -1880,7 +1880,7 @@ function canPlace(x,y){
 function tryPlace(x,y){
   if(!G.armed) return;
   const cost=TOWERS[G.armed].levels[0].cost;
-  if(G.gold<cost){ toast('Not enough Sun!'); return; }
+  if(G.gold<cost){ toast('태양이 부족합니다!'); return; }
   if(!canPlace(x,y)){ toast('거기엔 지을 수 없어요!'); return; }
   G.gold-=cost; const t=placeTower(G.armed,x,y);
   burst(x,y,TOWERS[G.armed].color,16); ring(x,y,40,'#5FE3C8'); Audio_.blip(520,0.12,'sine',0.14,700);
@@ -1938,18 +1938,18 @@ function startGame(){
   $('startOverlay').classList.add('hidden'); $('endOverlay').classList.add('hidden');
   $('pauseBtn').textContent='⏸'; $('speedBtn').textContent='1×';
   cancelArm(); closeCard(); updateHUD();
-  spawnBanner('물웅덩이 전술','Place your first hero, then press 🐚 Send Wave.',2600);
+  spawnBanner('물웅덩이 전술','첫 영웅을 배치한 뒤 🐚 웨이브 보내기를 누르세요.',2600);
 }
 function endGame(win){
   if(G.state==='over')return;
   G.state='over';
   const o=$('endOverlay'); o.classList.remove('hidden');
-  if(win){ $('endTitle').textContent='The Roe Hatch! 🎉'; $('endTitle').style.filter='';
-    $('endSub').textContent='You held the tide through all 24 waves.';
+  if(win){ $('endTitle').textContent='알이 부화한다! 🎉'; $('endTitle').style.filter='';
+    $('endSub').textContent='24웨이브 내내 조수를 지켜냈습니다.';
     $('endTag').textContent=`The eggs crack open and a shimmer of tiny copepods swims free into the deep. Marauders vanquished: ${G.killTotal}.`;
     Audio_.win();
   } else {
-    $('endTitle').textContent='The Roe Is Lost…';
+    $('endTitle').textContent='알을 잃었다…';
     $('endSub').textContent=`You fell on Wave ${G.wave} of 24.`;
     $('endTag').textContent=`The tide washes over the nest. Regroup, read the rhythm, and try again — the sea always gives another wave. Marauders vanquished: ${G.killTotal}.`;
     Audio_.lose();

@@ -980,7 +980,7 @@ function updateEnemies(dt){
     if(def.enrageAtPct && !e.enraged && e.hp<=e.maxHp*def.enrageAtPct){
       e.enraged=true; e.baseSpeed*=def.enrageMult;
       log('⚠️ The Leviathan enrages!');
-      spawnFloatingText(e.x,e.y-40,'ENRAGED!','#ff2ec4');
+      spawnFloatingText(e.x,e.y-40,'격노!','#ff2ec4');
     }
     if(def.spawnEvery){
       e.spawnTimer+=dt;
