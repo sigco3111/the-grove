@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dreamland Defense • Protect the Realm of Dreams</title>
+    <title>드림랜드 디펜스 • 꿈의 왕국을 지켜라</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;family=Comic+Neue:wght@700&amp;display=swap');
         
@@ -359,7 +359,7 @@
                 <div style="font-size: 42px;">🌙</div>
                 <div>
                     <h1>드림랜드 디펜스</h1>
-                    <span>Protect the Realm of Dreams</span>
+                    <span>꿈의 왕국을 지켜라</span>
                 </div>
             </div>
             
@@ -382,14 +382,14 @@
         <div class="main-content">
             <!-- Left Sidebar: Tower Shop -->
             <div class="sidebar">
-                <h3>🛍️ Dream Towers</h3>
+                <h3>🛍️ 꿈 타워</h3>
                 <div class="tower-grid" id="tower-shop">
                     <!-- Populated by JS -->
                 </div>
                 
                 <div style="margin-top: 20px; font-size: 12px; color: #C4B5FD; text-align: center;">
-                    Click a tower • Click map to place<br>
-                    <span style="color:#FBBF24">💡 Towers cannot overlap the path</span>
+                    타워 클릭 • 지도 클릭으로 배치<br>
+                    <span style="color:#FBBF24">💡 타워는 길과 겹칠 수 없습니다</span>
                 </div>
             </div>
             
@@ -401,35 +401,35 @@
             <!-- Right Sidebar: Info & Controls -->
             <div class="sidebar info-panel">
                 <div id="info-content">
-                    <h3>📜 Tower Info</h3>
+                    <h3>📜 타워 정보</h3>
                     <div style="text-align:center; padding: 40px 20px; color:#C4B5FD;">
                         <div style="font-size:42px; margin-bottom:12px;">🌙</div>
-                        <p style="font-size:14px;">Select a tower from the shop<br>or click a placed tower to upgrade</p>
+                        <p style="font-size:14px;">상점에서 타워를 고르거나<br>설치된 타워를 클릭해 업그레이드하세요</p>
                     </div>
                 </div>
                 
                 <div id="wave-controls" style="margin-top: 20px;">
                     <div class="wave-info">
                         <div class="wave-number">웨이브 <span id="current-wave">1</span></div>
-                        <div id="wave-status" style="font-size:13px; color:#C4B5FD; margin-top:4px;">Ready to begin</div>
+                        <div id="wave-status" style="font-size:13px; color:#C4B5FD; margin-top:4px;">시작 준비 완료</div>
                     </div>
                     
                     <div class="controls">
                         <button id="start-wave-btn" class="btn-primary" style="width:100%;">
-                            ▶️ Start Wave 1
+                            ▶️ 웨이브 1 시작
                         </button>
                         
                         <div style="display:flex; gap:8px;">
                             <button id="pause-btn" class="btn-secondary" style="flex:1; font-size:13px;">
-                                ⏸️ Pause
+                                ⏸️ 일시정지
                             </button>
                             <button id="speed-btn" class="btn-secondary" style="flex:1; font-size:13px;">
-                                1× Speed
+                                1배속
                             </button>
                         </div>
                         
                         <button id="how-to-btn" class="btn-secondary" style="width:100%; font-size:13px; margin-top:4px;">
-                            ❓ How to Play
+                            ❓ 플레이 방법
                         </button>
                     </div>
                 </div>
@@ -443,12 +443,12 @@
             <div class="game-over">
                 <div style="font-size:64px; margin-bottom:12px;">😴</div>
                 <h2>게임 오버</h2>
-                <p id="game-over-text">The nightmares broke through...</p>
+                <p id="game-over-text">악몽이 뚫고 들어왔습니다...</p>
                 <div style="margin: 24px 0; font-size:15px; color:#C4B5FD;">
-                    You protected the dreams for <span id="final-wave">0</span> waves
+                    꿈을 지켜낸 웨이브: <span id="final-wave">0</span> waves
                 </div>
                 <button onclick="restartGame()" class="btn-primary" style="padding:14px 42px; font-size:16px;">
-                    🌟 Try Again
+                    🌟 다시 도전
                 </button>
             </div>
         </div>
@@ -458,10 +458,10 @@
         <div class="modal">
             <div style="text-align:center;">
                 <div style="font-size:72px; margin-bottom:8px;">🌟</div>
-                <h2 style="color:#FCD34D;">Dreamland is Saved!</h2>
-                <p style="margin:16px 0 24px;">You defended the realm through all 20 waves!<br>The nightmares have been banished forever.</p>
+                <h2 style="color:#FCD34D;">드림랜드를 지켰습니다!</h2>
+                <p style="margin:16px 0 24px;">20웨이브 내내 왕국을 지켜냈습니다!<br>악몽은 영원히 추방되었습니다.</p>
                 <button onclick="restartGame()" class="btn-primary" style="padding:14px 42px; font-size:16px;">
-                    ✨ Play Again
+                    ✨ 다시 플레이
                 </button>
             </div>
         </div>
@@ -471,13 +471,13 @@
         <div class="modal" style="max-width:520px; text-align:left;">
             <h2 style="text-align:center; margin-bottom:20px;">플레이 방법</h2>
             <div style="font-size:14px; line-height:1.7; color:#C4B5FD;">
-                <p><strong>1. Place Towers</strong> — Click a tower in the shop, then click on the map to place it (away from the glowing path).</p>
-                <p style="margin-top:12px;"><strong>2. Defend the Path</strong> — Enemies follow the dream path. Stop them before they reach the end!</p>
-                <p style="margin-top:12px;"><strong>3. Upgrade Between Waves</strong> — After each wave, click any tower to upgrade it (up to 4 upgrades).</p>
-                <p style="margin-top:12px;"><strong>4. Earn Gold</strong> — Defeat enemies to buy more towers and upgrades.</p>
-                <p style="margin-top:12px;"><strong>5. Survive 20 Waves</strong> — Different enemies have unique speeds and strengths. Good luck, Dream Guardian!</p>
+                <p><strong>1. 타워 배치</strong> — 상점에서 타워를 클릭한 뒤 지도를 클릭해 배치하세요(빛나는 길에서 떨어져서).</p>
+                <p style="margin-top:12px;"><strong>2. 길 방어</strong> — 적은 꿈의 길을 따라옵니다. 끝에 닿기 전에 막으세요!</p>
+                <p style="margin-top:12px;"><strong>3. 웨이브 사이에 업그레이드</strong> — 웨이브가 끝날 때마다 타워를 클릭해 업그레이드하세요(최대 4회).</p>
+                <p style="margin-top:12px;"><strong>4. 골드 획득</strong> — 적을 처치해 타워와 업그레이드를 더 사세요.</p>
+                <p style="margin-top:12px;"><strong>5. 20웨이브 버티기</strong> — 적마다 속도와 강함이 다릅니다. 행운을 빌어요, 꿈의 수호자!</p>
             </div>
-            <button onclick="closeHowTo()" class="btn-primary" style="width:100%; margin-top:24px;">Got it!</button>
+            <button onclick="closeHowTo()" class="btn-primary" style="width:100%; margin-top:24px;">알겠어요!</button>
         </div>
     </div>
     
@@ -516,94 +516,94 @@
         // Tower configurations
         const towerTypes = {
             moonbeam: {
-                name: "Moonbeam Tower",
+                name: "달빛 타워",
                 icon: "🌙",
                 cost: 75,
                 color: "#A78BFA",
                 baseDmg: 18,
                 baseRange: 210,
                 baseRate: 1100,
-                desc: "Long-range star sniper",
+                desc: "장거리 별 저격",
                 upgrades: [
-                    { name: "Lunar Sharpen", stat: "dmg", value: 9, cost: 55 },
-                    { name: "Star Lens", stat: "range", value: 45, cost: 85 },
-                    { name: "Phase Shift", stat: "rate", value: -180, cost: 110 },
-                    { name: "Celestial Burst", stat: "special", value: "crit", cost: 145 }
+                    { name: "달의 예리함", stat: "dmg", value: 9, cost: 55 },
+                    { name: "별 렌즈", stat: "range", value: 45, cost: 85 },
+                    { name: "위상 변환", stat: "rate", value: -180, cost: 110 },
+                    { name: "천상의 폭발", stat: "special", value: "crit", cost: 145 }
                 ]
             },
             cloudburst: {
-                name: "Cloudburst Tower",
+                name: "먹구름 타워",
                 icon: "☁️",
                 cost: 95,
                 color: "#60A5FA",
                 baseDmg: 12,
                 baseRange: 160,
                 baseRate: 950,
-                desc: "Area cloud explosions",
+                desc: "범위 구름 폭발",
                 upgrades: [
-                    { name: "Puffy Clouds", stat: "dmg", value: 7, cost: 60 },
-                    { name: "Wider Storm", stat: "range", value: 35, cost: 90 },
+                    { name: "몽글몽글 구름", stat: "dmg", value: 7, cost: 60 },
+                    { name: "더 넓은 폭풍", stat: "range", value: 35, cost: 90 },
                     { name: "Thunderclap", stat: "rate", value: -140, cost: 115 },
-                    { name: "Rain of Stars", stat: "special", value: "splash", cost: 155 }
+                    { name: "별의 비", stat: "special", value: "splash", cost: 155 }
                 ]
             },
             feather: {
-                name: "Feather Dart",
+                name: "깃털 다트",
                 icon: "🪶",
                 cost: 65,
                 color: "#F9FAFB",
                 baseDmg: 7,
                 baseRange: 145,
                 baseRate: 280,
-                desc: "Rapid-fire feather darts",
+                desc: "속사 깃털 다트",
                 upgrades: [
-                    { name: "Sharper Quill", stat: "dmg", value: 4, cost: 45 },
-                    { name: "Longer Flight", stat: "range", value: 30, cost: 75 },
-                    { name: "Swift Wings", stat: "rate", value: -45, cost: 95 },
-                    { name: "Piercing Feathers", stat: "special", value: "pierce", cost: 130 }
+                    { name: "더 날카로운 깃", stat: "dmg", value: 4, cost: 45 },
+                    { name: "더 긴 비행", stat: "range", value: 30, cost: 75 },
+                    { name: "재빠른 날개", stat: "rate", value: -45, cost: 95 },
+                    { name: "관통 깃털", stat: "special", value: "pierce", cost: 130 }
                 ]
             },
             net: {
-                name: "Dream Net",
+                name: "꿈 그물",
                 icon: "🕸️",
                 cost: 85,
                 color: "#FCD34D",
                 baseDmg: 9,
                 baseRange: 175,
                 baseRate: 720,
-                desc: "Slows enemies with magic webs",
+                desc: "마법 거미줄로 적을 둔화",
                 upgrades: [
-                    { name: "Tighter Weave", stat: "dmg", value: 5, cost: 55 },
-                    { name: "Bigger Net", stat: "range", value: 40, cost: 80 },
-                    { name: "Sticky Thread", stat: "special", value: "slow", cost: 105 },
-                    { name: "Eternal Slumber", stat: "special", value: "strongslow", cost: 140 }
+                    { name: "촘촘한 직조", stat: "dmg", value: 5, cost: 55 },
+                    { name: "더 큰 그물", stat: "range", value: 40, cost: 80 },
+                    { name: "끈적한 실", stat: "special", value: "slow", cost: 105 },
+                    { name: "영원한 잠", stat: "special", value: "strongslow", cost: 140 }
                 ]
             },
             pillow: {
-                name: "Pillow Barrage",
+                name: "베개 폭격",
                 icon: "🛏️",
                 cost: 110,
                 color: "#F472B6",
                 baseDmg: 28,
                 baseRange: 120,
                 baseRate: 1450,
-                desc: "Heavy slow-hitting pillows",
+                desc: "묵직하고 느리게 때리는 베개",
                 upgrades: [
-                    { name: "Fluffier Pillow", stat: "dmg", value: 14, cost: 70 },
-                    { name: "Long Throw", stat: "range", value: 25, cost: 95 },
-                    { name: "Heavy Stuffing", stat: "rate", value: -220, cost: 125 },
-                    { name: "Dream Crush", stat: "special", value: "stun", cost: 160 }
+                    { name: "더 폭신한 베개", stat: "dmg", value: 14, cost: 70 },
+                    { name: "긴 투척", stat: "range", value: 25, cost: 95 },
+                    { name: "묵직한 솜", stat: "rate", value: -220, cost: 125 },
+                    { name: "꿈 분쇄", stat: "special", value: "stun", cost: 160 }
                 ]
             }
         };
         
         // Enemy types
         const enemyTypes = {
-            sprite: { name: "Dream Sprite", hp: 22, speed: 2.8, reward: 6, color: "#F472B6", size: 17, emoji: "✨" },
-            goblin: { name: "Grump Goblin", hp: 45, speed: 1.9, reward: 9, color: "#34D399", size: 22, emoji: "👺" },
-            ogre: { name: "Shadow Ogre", hp: 135, speed: 1.05, reward: 16, color: "#6B7280", size: 30, emoji: "👹" },
-            phantom: { name: "Night Phantom", hp: 68, speed: 2.2, reward: 11, color: "#A78BFA", size: 19, emoji: "👻" },
-            boss: { name: "Nightmare Lord", hp: 480, speed: 0.85, reward: 55, color: "#DC2626", size: 42, emoji: "😈" }
+            sprite: { name: "꿈 요정", hp: 22, speed: 2.8, reward: 6, color: "#F472B6", size: 17, emoji: "✨" },
+            goblin: { name: "투덜 고블린", hp: 45, speed: 1.9, reward: 9, color: "#34D399", size: 22, emoji: "👺" },
+            ogre: { name: "그림자 오우거", hp: 135, speed: 1.05, reward: 16, color: "#6B7280", size: 30, emoji: "👹" },
+            phantom: { name: "밤의 유령", hp: 68, speed: 2.2, reward: 11, color: "#A78BFA", size: 19, emoji: "👻" },
+            boss: { name: "악몽 군주", hp: 480, speed: 0.85, reward: 55, color: "#DC2626", size: 42, emoji: "😈" }
         };
         
         // Generate 20 varied waves
@@ -1217,7 +1217,7 @@
             
             document.getElementById('start-wave-btn').disabled = false;
             document.getElementById('start-wave-btn').innerHTML = `▶️ Start Wave ${currentWave + 1}`;
-            document.getElementById('wave-status').textContent = 'Wave complete! ✨';
+            document.getElementById('wave-status').textContent = '웨이브 완료! ✨';
             
             // Check for win
             if (currentWave >= 20) {
@@ -1588,7 +1588,7 @@
                     
                     <div style="margin-top: 14px;">
                         <button onclick="upgradeSelectedTower()" class="upgrade-btn" style="width:100%; ${selectedTower.level >= 5 || gold < getUpgradeCost(selectedTower) ? 'opacity:0.5; pointer-events:none;' : ''}">
-                            ${selectedTower.level >= 5 ? 'MAX LEVEL ✨' : `⬆️ Upgrade (${getUpgradeCost(selectedTower)} ✨)`}
+                            ${selectedTower.level >= 5 ? '최대 레벨 ✨' : `⬆️ Upgrade (${getUpgradeCost(selectedTower)} ✨)`}
                         </button>
                         
                         <button onclick="sellTower()" class="btn-secondary" style="width:100%; margin-top:8px; font-size:13px;">
@@ -1598,7 +1598,7 @@
                     
                     <div style="margin-top:16px; font-size:12px; color:#C4B5FD; line-height:1.4;">
                         ${base.desc}<br>
-                        ${selectedTower.level < 5 ? 'Next upgrade: ' + base.upgrades[selectedTower.level - 1].name : 'Fully upgraded!'}
+                        ${selectedTower.level < 5 ? 'Next upgrade: ' + base.upgrades[selectedTower.level - 1].name : '완전 업그레이드!'}
                     </div>
                 `;
             } else if (selectedTowerType) {
@@ -1779,7 +1779,7 @@
             // Pause
             document.getElementById('pause-btn').addEventListener('click', () => {
                 isPaused = !isPaused;
-                document.getElementById('pause-btn').innerHTML = isPaused ? '▶️ Resume' : '⏸️ Pause';
+                document.getElementById('pause-btn').innerHTML = isPaused ? '▶️ 재개' : '⏸️ 일시정지';
             });
             
             // Speed control
@@ -1804,7 +1804,7 @@
                 }
                 if (e.key.toLowerCase() === 'p') {
                     isPaused = !isPaused;
-                    document.getElementById('pause-btn').innerHTML = isPaused ? '▶️ Resume' : '⏸️ Pause';
+                    document.getElementById('pause-btn').innerHTML = isPaused ? '▶️ 재개' : '⏸️ 일시정지';
                 }
                 if (e.key === 'Escape') {
                     selectedTowerType = null;
@@ -1854,9 +1854,9 @@
             document.getElementById('wave').textContent = '1 / 20';
             document.getElementById('current-wave').textContent = '1';
             document.getElementById('start-wave-btn').disabled = false;
-            document.getElementById('start-wave-btn').innerHTML = '▶️ Start Wave 1';
-            document.getElementById('wave-status').textContent = 'Ready to begin';
-            document.getElementById('pause-btn').innerHTML = '⏸️ Pause';
+            document.getElementById('start-wave-btn').innerHTML = '▶️ 웨이브 1 시작';
+            document.getElementById('wave-status').textContent = '시작 준비 완료';
+            document.getElementById('pause-btn').innerHTML = '⏸️ 일시정지';
             document.getElementById('speed-btn').innerHTML = '1× Speed';
             
             // New random path
@@ -1896,7 +1896,7 @@
                 if (!inWave && towers.length === 0) {
                     const hint = document.createElement('div');
                     hint.style.cssText = 'position:absolute; bottom:22px; left:50%; transform:translateX(-50%); background:rgba(124,58,237,0.9); color:white; padding:6px 18px; border-radius:9999px; font-size:12px; white-space:nowrap; box-shadow:0 4px 15px rgba(0,0,0,0.3);';
-                    hint.innerHTML = '👆 Click a tower above to begin defending!';
+                    hint.innerHTML = '👆 위의 타워를 클릭해 방어를 시작하세요!';
                     document.querySelector('.canvas-wrapper').appendChild(hint);
                     
                     setTimeout(() => {

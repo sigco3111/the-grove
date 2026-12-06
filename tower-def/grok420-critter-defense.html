@@ -314,7 +314,7 @@
                 <div class="resource">❤️ <span id="lives">20</span></div>
                 <div class="resource">🌊 웨이브 <span id="waveNum">1</span><span id="waveTotal">/25</span></div>
             </div>
-            <button id="nextWaveBtn">▶️ NEXT WAVE</button>
+            <button id="nextWaveBtn">▶️ 다음 웨이브</button>
         </header>
 
         <div class="main">
@@ -327,22 +327,22 @@
 
                 <!-- GAME OVER MODAL -->
                 <div id="gameOverModal" class="modal">
-                    <h1>💥 Game Over!</h1>
-                    <p style="font-size:24px;margin:20px 0">You survived <span id="finalWave"></span> waves!</p>
+                    <h1>💥 게임 오버!</h1>
+                    <p style="font-size:24px;margin:20px 0">버텨낸 웨이브: <span id="finalWave"></span> waves!</p>
                     <button onclick="restartGame()" style="padding:16px 40px;font-size:22px;background:#ff9ff3;border:none;border-radius:9999px;cursor:pointer;">다시 플레이</button>
                 </div>
 
                 <!-- WIN MODAL -->
                 <div id="winModal" class="modal">
-                    <h1>🎉 YOU WIN!</h1>
-                    <p style="font-size:24px;margin:20px 0">All 25 waves defended!</p>
+                    <h1>🎉 승리!</h1>
+                    <p style="font-size:24px;margin:20px 0">25웨이브 모두 방어했습니다!</p>
                     <button onclick="restartGame()" style="padding:16px 40px;font-size:22px;background:#4a9c6e;border:none;border-radius:9999px;cursor:pointer;">다시 플레이</button>
                 </div>
             </div>
 
             <!-- SIDE PANEL -->
             <div class="side-panel">
-                <div class="panel-title">Selected Tower</div>
+                <div class="panel-title">선택한 타워</div>
                 <div id="tower-details">
                     <div style="text-align:center;font-size:80px;margin:20px 0;height:100px;" id="selected-emoji">👀</div>
                     <h2 id="selected-name" style="text-align:center;margin:8px 0;">—</h2>
@@ -350,7 +350,7 @@
                         <div>레벨 <span id="selected-level">1</span>/5</div>
                         <div>피해: <span id="selected-dmg">—</span></div>
                         <div>사거리: <span id="selected-range">—</span></div>
-                        <div>Fire rate: <span id="selected-rate">—</span></div>
+                        <div>연사: <span id="selected-rate">—</span></div>
                     </div>
                 </div>
 
@@ -358,14 +358,14 @@
                 <button id="sellBtn" class="upgrade-btn sell-btn" onclick="sellSelected()">💰 Sell (—)</button>
 
                 <div style="margin-top:auto;padding-top:20px;font-size:13px;color:#777;text-align:center;">
-                    Click map to place<br>
-                    Click tower to select
+                    지도를 클릭해 배치<br>
+                    타워를 클릭해 선택
                 </div>
             </div>
         </div>
 
         <div class="footer">
-            Random cute track • 5 tower types • 25 waves • Pure HTML/JS ❤️
+            무작위 귀여운 트랙 • 타워 5종 • 25웨이브 • 순수 HTML/JS ❤️
         </div>
     </div>
 
@@ -403,7 +403,7 @@
         // TOWER DEFINITIONS (5 types, 4 upgrades each → level 1-5)
         const TOWER_DEFS = {
             daisy: {
-                name: "Daisy Dart",
+                name: "데이지 다트",
                 emoji: "🌼",
                 baseCost: 55,
                 baseDmg: 14,
@@ -419,7 +419,7 @@
                 ]
             },
             bee: {
-                name: "Bee Hive",
+                name: "벌집",
                 emoji: "🐝",
                 baseCost: 75,
                 baseDmg: 6,
@@ -435,7 +435,7 @@
                 ]
             },
             cactus: {
-                name: "Cactus Spike",
+                name: "선인장 가시",
                 emoji: "🌵",
                 baseCost: 110,
                 baseDmg: 42,
@@ -451,7 +451,7 @@
                 ]
             },
             shroom: {
-                name: "Spore Shroom",
+                name: "포자 버섯",
                 emoji: "🍄",
                 baseCost: 85,
                 baseDmg: 11,
@@ -467,7 +467,7 @@
                 ]
             },
             owl: {
-                name: "Storm Owl",
+                name: "폭풍 올빼미",
                 emoji: "🦉",
                 baseCost: 135,
                 baseDmg: 26,
@@ -812,7 +812,7 @@
             // check wave end
             if (spawnQueue.length === 0 && enemies.length === 0) {
                 gameState = 'between';
-                document.getElementById('nextWaveBtn').textContent = '▶️ NEXT WAVE';
+                document.getElementById('nextWaveBtn').textContent = '▶️ 다음 웨이브';
             }
 
             // UI update
@@ -932,7 +932,7 @@
                 document.getElementById('selected-rate').textContent = (1000 / stats.cd).toFixed(1) + ' /s';
 
                 const nextCost = stats.nextUpgradeCost;
-                document.getElementById('upgradeBtn').textContent = nextCost ? `⬆️ Upgrade (${nextCost})` : 'MAXED!';
+                document.getElementById('upgradeBtn').textContent = nextCost ? `⬆️ Upgrade (${nextCost})` : '최대!';
                 document.getElementById('upgradeBtn').disabled = !nextCost || money < nextCost;
 
                 const sellValue = Math.floor((TOWER_DEFS[selectedTower.type].baseCost + (selectedTower.level * 35)) * 0.65);
@@ -1044,7 +1044,7 @@
                 return;
             }
             gameState = 'playing';
-            document.getElementById('nextWaveBtn').textContent = '⚔️ WAVE IN PROGRESS';
+            document.getElementById('nextWaveBtn').textContent = '⚔️ 웨이브 진행 중';
             spawnWave();
         }
 

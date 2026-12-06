@@ -327,30 +327,30 @@ dialog.codex::backdrop{background:rgba(3,4,10,.72);backdrop-filter:blur(3px)}
       </svg>
       <div class="brand-text">
         <h1>저녁 종소리</h1>
-        <span class="sub" id="valleyLine">A tower defense in twenty nights</span>
+        <span class="sub" id="valleyLine">스무 밤의 타워 디펜스</span>
       </div>
     </div>
     <div class="chips" aria-live="polite">
-      <div class="chip" title="Brass buys bells and tuning"><span class="k">Brass</span><b id="brassVal">0</b></div>
-      <div class="chip" title="Bells are your lives. Each Stilled enemy that reaches the belfry silences one. The Gatebreaker silences two, and the Unstruck Bell ends the vigil."><span class="k">Bells</span><b id="bellsVal">0</b></div>
-      <div class="chip" title="Nights rung so far"><span class="k">밤</span><b id="nightVal">0/20</b></div>
+      <div class="chip" title="놋쇠로 종과 조율을 삽니다"><span class="k">Brass</span><b id="brassVal">0</b></div>
+      <div class="chip" title="종은 곧 생명입니다. 종탑에 닿은 잠잠이 하나마다 종 하나가 침묵합니다. 문 파괴자는 둘을, 울리지 않는 종은 철야를 끝냅니다."><span class="k">Bells</span><b id="bellsVal">0</b></div>
+      <div class="chip" title="지금까지 울린 밤"><span class="k">밤</span><b id="nightVal">0/20</b></div>
     </div>
     <div class="tools">
       <div class="seg" role="group" aria-label="게임 속도">
-        <button type="button" data-speed="1" aria-pressed="true" title="Normal speed (F cycles)">1×</button>
-        <button type="button" data-speed="2" aria-pressed="false" title="Double speed">2×</button>
-        <button type="button" data-speed="3" aria-pressed="false" title="Triple speed">3×</button>
+        <button type="button" data-speed="1" aria-pressed="true" title="보통 속도 (F로 순환)">1×</button>
+        <button type="button" data-speed="2" aria-pressed="false" title="2배속">2×</button>
+        <button type="button" data-speed="3" aria-pressed="false" title="3배속">3×</button>
       </div>
       <button type="button" class="btn icon-btn" id="pauseBtn" title="일시정지 (스페이스)" aria-label="일시정지">❚❚</button>
-      <button type="button" class="btn icon-btn" id="muteBtn" title="Sound on/off (M)" aria-label="소리 전환" aria-pressed="false">♪</button>
-      <button type="button" class="btn" id="codexBtn" title="Codex (C)">코덱스</button>
-      <button type="button" class="btn" id="newBtn" title="Start a new valley">New valley</button>
+      <button type="button" class="btn icon-btn" id="muteBtn" title="소리 켜기/끄기 (M)" aria-label="소리 전환" aria-pressed="false">♪</button>
+      <button type="button" class="btn" id="codexBtn" title="도감 (C)">코덱스</button>
+      <button type="button" class="btn" id="newBtn" title="새 골짜기 시작">새 골짜기</button>
     </div>
   </header>
 
   <main class="stage">
     <div class="field" id="field">
-      <canvas id="cv" aria-label="Battlefield. Click a plinth to place a bell, or click a bell to tune it."></canvas>
+      <canvas id="cv" aria-label="전장. 대좌를 클릭해 종을 놓거나, 종을 클릭해 조율하세요."></canvas>
       <div class="field-hint" id="hint" aria-live="polite"></div>
       <div class="toasts" id="toasts" aria-live="polite"></div>
 
@@ -361,19 +361,19 @@ dialog.codex::backdrop{background:rgba(3,4,10,.72);backdrop-filter:blur(3px)}
             <rect x="8" y="31" width="32" height="3.6" rx="1.8" fill="#8f6322"/>
             <circle cx="24" cy="39.6" r="3.2" fill="#f2c86f"/>
           </svg>
-          <div class="valley" id="titleValley">The Vale of Tollmere</div>
+          <div class="valley" id="titleValley">톨미어 골짜기</div>
           <h2 id="titleH">저녁 종소리</h2>
           <div class="preface">
-            <p>For three hundred years the Vale has rung its bells at dusk. The Evening Peal holds the Stillness asleep beneath the Blackmere, where silence pools in the lakebed like ink.</p>
-            <p>Then the Great Bell cracked. Guildmother Hesper went down to recast it and did not come back, and the Stillness came up through the crack. <em>Twenty nights remain</em> before the dark moon, when the Stillness will be strong enough to wrap the whole Vale in felt.</p>
-            <p>You are the new Ringer. Hang your bells. Tune them. Keep the Vale singing.</p>
+            <p>삼백 년 동안 골짜기는 해 질 녘마다 종을 울렸다. 저녁 종소리가 블랙미어 아래 잠든 정적을 붙들고 있다. 그곳에서는 침묵이 호수 바닥에 잉크처럼 고인다.</p>
+            <p>그러다 대종에 금이 갔다. 길드마더 헤스퍼가 다시 주조하러 내려갔다가 돌아오지 않았고, 정적은 그 금을 타고 올라왔다. <em>스무 밤이 남았다</em> 그믐달이 뜨기 전까지. 그때가 되면 정적이 골짜기 전체를 펠트로 감쌀 만큼 강해진다.</p>
+            <p>당신은 새 종지기다. 종을 걸고, 조율하라. 골짜기가 계속 노래하게 하라.</p>
           </div>
           <div class="row">
-            <button type="button" class="btn primary" id="startBtn">Begin the vigil</button>
-            <button type="button" class="btn" id="rerollBtn">Reroll the valley</button>
+            <button type="button" class="btn primary" id="startBtn">철야 시작</button>
+            <button type="button" class="btn" id="rerollBtn">골짜기 다시 뽑기</button>
             <button type="button" class="btn" id="titleCodex">코덱스</button>
           </div>
-          <p class="fine">Keys: 1–5 choose a bell · Space pause · N ring the night · F speed · M sound · C codex · Esc cancel</p>
+          <p class="fine">키: 1–5 종 선택 · Space 일시정지 · N 밤 울리기 · F 속도 · M 소리 · C 도감 · Esc 취소</p>
         </div>
       </div>
 
@@ -384,10 +384,10 @@ dialog.codex::backdrop{background:rgba(3,4,10,.72);backdrop-filter:blur(3px)}
             <rect x="8" y="31" width="32" height="3.6" rx="1.8" fill="#2c2f45"/>
             <circle cx="24" cy="39.6" r="3.2" fill="#6a6f8c"/>
           </svg>
-          <h2 id="overH">The valley fell silent</h2>
+          <h2 id="overH">골짜기가 침묵했다</h2>
           <p class="epitaph" id="overText"></p>
           <div class="stats" id="overStats"></div>
-          <div class="row"><button type="button" class="btn primary" data-again>다시 울리기</button><button type="button" class="btn" data-newvale>New valley</button></div>
+          <div class="row"><button type="button" class="btn primary" data-again>다시 울리기</button><button type="button" class="btn" data-newvale>새 골짜기</button></div>
         </div>
       </div>
 
@@ -402,7 +402,7 @@ dialog.codex::backdrop{background:rgba(3,4,10,.72);backdrop-filter:blur(3px)}
           <div class="rank" id="rank">A</div>
           <p class="epitaph" id="winText"></p>
           <div class="stats" id="winStats"></div>
-          <div class="row"><button type="button" class="btn primary" data-again>다시 울리기</button><button type="button" class="btn" data-newvale>New valley</button></div>
+          <div class="row"><button type="button" class="btn primary" data-again>다시 울리기</button><button type="button" class="btn" data-newvale>새 골짜기</button></div>
         </div>
       </div>
     </div>
@@ -415,16 +415,16 @@ dialog.codex::backdrop{background:rgba(3,4,10,.72);backdrop-filter:blur(3px)}
 
     <aside class="side" aria-label="조작">
       <section class="panel" data-panel="foundry">
-        <div class="panel-head"><h2>Bellfoundry <small>place bells on plinths</small></h2></div>
+        <div class="panel-head"><h2>Bellfoundry <small>대좌에 종을 놓으세요</small></h2></div>
         <div class="shop" id="shop"></div>
-        <div class="keyhint"><kbd>1</kbd>–<kbd>5</kbd> choose · <kbd>Esc</kbd> cancel · <kbd>Del</kbd> sell selected</div>
+        <div class="keyhint"><kbd>1</kbd>–<kbd>5</kbd> 선택 · <kbd>Esc</kbd> 취소 · <kbd>Del</kbd> 선택 판매</div>
       </section>
       <section class="panel" data-panel="tune">
-        <div class="panel-head"><h2>Tuning <small id="tuneSub">select a bell</small></h2></div>
+        <div class="panel-head"><h2>Tuning <small id="tuneSub">종을 선택하세요</small></h2></div>
         <div id="inspector"></div>
       </section>
       <section class="panel" data-panel="night">
-        <div class="panel-head"><h2>The night <small id="nightSub"></small></h2></div>
+        <div class="panel-head"><h2>밤 <small id="nightSub"></small></h2></div>
         <div id="nightPanel"></div>
       </section>
     </aside>
@@ -433,13 +433,13 @@ dialog.codex::backdrop{background:rgba(3,4,10,.72);backdrop-filter:blur(3px)}
   <dialog class="codex" id="codex" aria-labelledby="codexH">
     <div class="codex-inner">
       <div class="codex-head">
-        <h2 id="codexH">Codex of the Vale</h2>
+        <h2 id="codexH">골짜기 도감</h2>
         <button type="button" class="btn" id="codexClose">닫기</button>
       </div>
       <div class="lorebox" id="codexLore"></div>
-      <h3>The bells</h3>
+      <h3>종들</h3>
       <div class="codex-grid" id="codexBells"></div>
-      <h3>The Stilled</h3>
+      <h3>잠잠이들</h3>
       <div class="codex-grid" id="codexHush"></div>
       <h3>Harmony</h3>
       <div class="lorebox" id="codexHarmony"></div>
@@ -468,139 +468,139 @@ const SELL_RATE = 0.7;
 const BELL_ORDER = ['handbell', 'tenor', 'fork', 'organ', 'chime'];
 const BELLS = {
   handbell: {
-    name: 'Handbell', role: 'Rapid · single target', pitch: 0, note: 'C', cost: 60, color: '#f2c86f',
+    name: 'Handbell', role: '속사 · 단일 대상', pitch: 0, note: 'C', cost: 60, color: '#f2c86f',
     base: { range: 2.4, interval: 0.55, dmg: 6, twin: false, crit: 0, critMul: 2 },
     tiers: [
-      { name: 'Bright Brass', cost: 58, text: 'Clapper strikes harder: damage 6 → 9.', apply: s => { s.dmg = 9; } },
-      { name: 'Quickened Wrist', cost: 91, text: 'Rings faster: every 0.55 s → 0.42 s.', apply: s => { s.interval = 0.42; } },
-      { name: 'Twin Clappers', cost: 143, text: 'Each ring also strikes a neighbour within 1.2 cells for half damage.', apply: s => { s.twin = true; } },
-      { name: '절대음감', cost: 208, text: 'A quarter of rings land true for double damage. Reach +0.4.', apply: s => { s.crit = 0.25; s.range += 0.4; } },
+      { name: '밝은 놋쇠', cost: 58, text: '추가 더 세게 칩니다: 피해 6 → 9.', apply: s => { s.dmg = 9; } },
+      { name: '빨라진 손목', cost: 91, text: '더 빨리 웁니다: 0.55초마다 → 0.42초마다.', apply: s => { s.interval = 0.42; } },
+      { name: '쌍둥이 추', cost: 143, text: '한 번 울릴 때마다 1.2칸 이내 이웃도 절반 피해로 칩니다.', apply: s => { s.twin = true; } },
+      { name: '절대음감', cost: 208, text: '4분의 1은 정확히 맞아 2배 피해. 사거리 +0.4.', apply: s => { s.crit = 0.25; s.range += 0.4; } },
     ],
-    lore: 'Every apprentice learns on a handbell first. Quick hands, a small voice, and a ring that finds the gap in the fog. It is the first bell a Ringer is trusted with, and the last one put down.',
+    lore: '모든 견습생은 손종으로 먼저 배운다. 빠른 손, 작은 목소리, 안개의 틈을 찾아내는 울림. 종지기가 처음 맡는 종이자 마지막까지 내려놓지 않는 종이다.',
   },
   tenor: {
-    name: 'Tenor Bell', role: 'Heavy · area', pitch: 7, note: 'G', cost: 90, color: '#d9a35a',
+    name: '테너 종', role: '묵직함 · 범위', pitch: 7, note: 'G', cost: 90, color: '#d9a35a',
     base: { range: 2.1, interval: 1.6, dmg: 16, radius: 1.0, knock: 0, peal: 0 },
     tiers: [
-      { name: 'Heavier Lip', cost: 78, text: 'Thicker bronze: damage 16 → 26.', apply: s => { s.dmg = 26; } },
-      { name: 'Wider Swing', cost: 117, text: 'The shockwave widens: radius 1.0 → 1.6 cells.', apply: s => { s.radius = 1.6; } },
-      { name: 'Backbeat', cost: 169, text: 'Each strike knocks enemies back 0.8 cells. Bosses stand firm.', apply: s => { s.knock = 0.8; } },
-      { name: 'Full Peal', cost: 234, text: 'Every fourth ring is a full peal: double damage and a 0.6 s stun.', apply: s => { s.peal = 4; } },
+      { name: '더 무거운 입술', cost: 78, text: '더 두꺼운 청동: 피해 16 → 26.', apply: s => { s.dmg = 26; } },
+      { name: '더 넓은 휘두름', cost: 117, text: '충격파가 넓어집니다: 반경 1.0 → 1.6칸.', apply: s => { s.radius = 1.6; } },
+      { name: 'Backbeat', cost: 169, text: '타격마다 적을 0.8칸 밀어냅니다. 보스는 버팁니다.', apply: s => { s.knock = 0.8; } },
+      { name: '풀 피일', cost: 234, text: '네 번째 울림마다 풀 피일: 2배 피해와 0.6초 기절.', apply: s => { s.peal = 4; } },
     ],
-    lore: 'The Vale’s heaviest voice. Its ring rolls over the fields like wind through barley, and everything it touches remembers being struck. It was cast for the Evening Peal and never meant to be quiet.',
+    lore: '골짜기에서 가장 무거운 목소리. 그 울림은 보리밭을 지나는 바람처럼 들판을 굴러가고, 닿은 모든 것이 맞았던 걸 기억한다. 저녁 종소리를 위해 주조되었으며 조용해질 생각은 없었다.',
   },
   fork: {
-    name: '소리굽쇠', role: 'Support · slow', pitch: 9, note: 'A', cost: 80, color: '#7fd6c6',
+    name: '소리굽쇠', role: '지원 · 둔화', pitch: 9, note: 'A', cost: 80, color: '#7fd6c6',
     base: { range: 2.2, slow: 0.35, slowTime: 1.0, vuln: 0, dps: 3 },
     tiers: [
-      { name: 'Long Hum', cost: 65, text: 'The hum lingers 2 s after an enemy leaves its reach.', apply: s => { s.slowTime = 2.0; } },
-      { name: 'Deeper Tines', cost: 104, text: 'Reach +0.6 cells and a stronger slow: 35% → 45%.', apply: s => { s.range += 0.6; s.slow = 0.45; } },
-      { name: 'Out of Tune', cost: 156, text: 'Hummed enemies take 20% more damage from every bell.', apply: s => { s.vuln = 0.2; } },
-      { name: 'Resonance', cost: 221, text: 'Hummed enemies take 8 damage a second and slow to half pace.', apply: s => { s.dps = 8; s.slow = 0.5; } },
+      { name: '긴 웅웅거림', cost: 65, text: '적이 사거리를 벗어난 뒤에도 웅웅거림이 2초 남습니다.', apply: s => { s.slowTime = 2.0; } },
+      { name: '더 깊은 갈래', cost: 104, text: '사거리 +0.6칸, 더 강한 둔화: 35% → 45%.', apply: s => { s.range += 0.6; s.slow = 0.45; } },
+      { name: '음이 어긋남', cost: 156, text: '웅웅거림에 걸린 적은 모든 종에게서 20% 더 많은 피해를 받습니다.', apply: s => { s.vuln = 0.2; } },
+      { name: 'Resonance', cost: 221, text: '웅웅거림에 걸린 적은 초당 8 피해를 받고 절반 속도로 느려집니다.', apply: s => { s.dps = 8; s.slow = 0.5; } },
     ],
-    lore: 'Surveyors strike it on a knee and press the stem to stone. It hums at A, the note the old roads were laid out by. Whatever hears it loses its grip on the silence.',
+    lore: '측량사들은 무릎에 쳐서 줄기를 돌에 댄다. 라음으로 웅웅거리는데, 옛 길은 이 음으로 닦였다. 이를 듣는 것은 침묵을 붙잡던 힘을 잃는다.',
   },
   organ: {
-    name: 'Pipe Organ', role: 'Beam · sustained', pitch: 4, note: 'E', cost: 130, color: '#e7b872',
+    name: '파이프 오르간', role: '빔 · 지속', pitch: 4, note: 'E', cost: 130, color: '#e7b872',
     base: { range: 3.0, dps: 14, width: 0.3, ramp: false, choir: false },
     tiers: [
-      { name: 'Bellows', cost: 91, text: 'The bellows pump harder: 14 → 22 damage a second.', apply: s => { s.dps = 22; } },
-      { name: 'Full Stops', cost: 143, text: 'The beam widens from 0.3 to 0.5 cells.', apply: s => { s.width = 0.5; } },
-      { name: 'Overture', cost: 195, text: 'The longer a beam holds one target, the harder it hits, up to +120%.', apply: s => { s.ramp = true; } },
-      { name: 'Cathedral Choir', cost: 260, text: 'Two side beams at 18° each carry 45% of the damage.', apply: s => { s.choir = true; } },
+      { name: 'Bellows', cost: 91, text: '풀무가 더 세게 펌프질합니다: 초당 피해 14 → 22.', apply: s => { s.dps = 22; } },
+      { name: '풀 스톱', cost: 143, text: '빔이 0.3에서 0.5칸으로 넓어집니다.', apply: s => { s.width = 0.5; } },
+      { name: 'Overture', cost: 195, text: '한 대상에 빔을 오래 유지할수록 더 세게 때립니다. 최대 +120%.', apply: s => { s.ramp = true; } },
+      { name: '성당 합창단', cost: 260, text: '18° 각도의 측면 빔 두 개가 각각 피해의 45%를 줍니다.', apply: s => { s.choir = true; } },
     ],
-    lore: 'Carried out of the chapel the night the choir went quiet. Its bellows still breathe. Each pipe is a stop in one long, low prayer, and the Stillness does not care to be prayed at.',
+    lore: '합창단이 침묵한 밤 성당에서 들려 나왔다. 풀무는 아직도 숨을 쉰다. 파이프 하나하나가 길고 낮은 기도의 한 음정이며, 정적은 기도받는 걸 좋아하지 않는다.',
   },
   chime: {
-    name: 'Chime Engine', role: 'Chain · strikes', pitch: 2, note: 'D', cost: 110, color: '#b9a6ff',
+    name: '차임 기관', role: '연쇄 · 타격', pitch: 2, note: 'D', cost: 110, color: '#b9a6ff',
     base: { range: 2.6, interval: 0.9, dmg: 18, bounces: 2, jump: 1.8, chainMul: 0.6, stun: 0, hour: 0 },
     tiers: [
-      { name: 'Extra Escapement', cost: 78, text: 'The chimes leap four times instead of two.', apply: s => { s.bounces = 4; } },
-      { name: 'Longer Chain', cost: 117, text: 'Jump range 1.8 → 2.6 cells. Chained chimes hit for 75%.', apply: s => { s.jump = 2.6; s.chainMul = 0.75; } },
-      { name: 'Clockwork Stun', cost: 182, text: 'Each strike stuns its target for 0.3 s.', apply: s => { s.stun = 0.3; } },
-      { name: 'The Hour Strikes', cost: 247, text: 'Every twelfth strike rings the hour: 40 damage to everything in range.', apply: s => { s.hour = 12; } },
+      { name: '추가 탈진기', cost: 78, text: '차임이 둘 대신 네 번 건너뜁니다.', apply: s => { s.bounces = 4; } },
+      { name: '더 긴 연쇄', cost: 117, text: '도약 거리 1.8 → 2.6칸. 연쇄 차임은 75% 피해.', apply: s => { s.jump = 2.6; s.chainMul = 0.75; } },
+      { name: '태엽 기절', cost: 182, text: '타격마다 대상을 0.3초 기절시킵니다.', apply: s => { s.stun = 0.3; } },
+      { name: '시각을 알리다', cost: 247, text: '열두 번째 타격마다 시각을 울립니다: 사거리 내 모든 것에 40 피해.', apply: s => { s.hour = 12; } },
     ],
-    lore: 'A clock tower’s carillon that has counted every hour since the Peal stopped. Its rods chase one another through a crowd like a sentence finishing itself.',
+    lore: '종소리가 멎은 뒤로 모든 시각을 세어 온 시계탑의 카리용. 그 막대들은 군중 속에서 끝나가는 문장처럼 서로를 쫓는다.',
   },
 };
 
 /* ---------- data: the Stilled ---------- */
 const HUSH = {
   hush: { name: 'Lull', hp: 16, speed: 0.95, bounty: 3, armor: 0, size: 44, color: '#c9cfdc',
-    lore: 'A breath of grey felt drifting along the lanes. It has no mouth, only a small, polite O, as if it has forgotten the rest of the word.' },
-  hound: { name: 'Padded Hound', hp: 26, speed: 1.65, bounty: 4, armor: 0, size: 52, color: '#b9a088',
-    lore: 'The Vale’s dogs stopped barking first. Now they run the lanes with their pads wrapped in felt, and they still come when called.' },
+    lore: '길을 따라 떠도는 회색 펠트의 한 숨결. 입은 없고 작고 공손한 O만 있다. 단어의 나머지를 잊어버린 듯.' },
+  hound: { name: '덧댄 사냥개', hp: 26, speed: 1.65, bounty: 4, armor: 0, size: 52, color: '#b9a088',
+    lore: '골짜기의 개들이 가장 먼저 짖기를 멈췄다. 이제 발바닥을 펠트로 감싸고 길을 달리지만, 부르면 여전히 온다.' },
   stopper: { name: 'Stopper', hp: 12, speed: 2.4, bounty: 3, armor: 0, size: 36, color: '#a5764f',
-    lore: 'Cork-headed things from the cellars. They plug the wells as they run. Nobody remembers who stoppered the first one.' },
+    lore: '지하실에서 올라온 코르크 머리 것들. 달리면서 우물을 막는다. 첫 마개를 누가 박았는지 아무도 기억하지 못한다.' },
   muffler: { name: 'Muffler', hp: 110, speed: 0.55, bounty: 10, armor: 2, size: 58, color: '#8b93a8',
-    lore: 'A bell-founder who stopped singing. Felt grows over the mouth like moss, but the hands keep working the bronze.' },
+    lore: '노래를 멈춘 종 주조공. 입 위로 이끼처럼 펠트가 자라지만, 손은 여전히 청동을 다룬다.' },
   ram: { name: 'Ram', hp: 210, speed: 0.72, bounty: 16, armor: 5, size: 70, color: '#7b879d',
-    lore: 'The Vale’s oxen, shorn of their lowing. Their horns are still bronze, and the Stillness has wrapped the rest of them in plate.' },
-  moth: { name: 'Lantern Moth', hp: 22, speed: 1.1, bounty: 6, armor: 0, size: 46, color: '#aab6cf', fly: true,
-    lore: 'Lantern moths that flew too near the Blackmere. They came back grey with no light left to follow, and now they cross the sky with the fog.' },
+    lore: '울음을 잃은 골짜기의 소들. 뿔은 아직 청동이고, 정적이 나머지를 판금으로 감쌌다.' },
+  moth: { name: '등불 나방', hp: 22, speed: 1.1, bounty: 6, armor: 0, size: 46, color: '#aab6cf', fly: true,
+    lore: '블랙미어에 너무 가까이 날아간 등불 나방. 따라갈 빛이 없는 회색으로 돌아와 이제 안개와 함께 하늘을 건넌다.' },
   echo: { name: 'Echo', hp: 46, speed: 0.8, bounty: 5, armor: 0, size: 60, color: '#7fd6d0', splits: 'reverb',
-    lore: 'The last syllable of a lullaby, still repeating. Strike it and it splits into the words it used to be.' },
+    lore: '자장가의 마지막 음절, 아직도 되풀이된다. 치면 원래 말이었던 단어들로 갈라진다.' },
   reverb: { name: 'Reverb', hp: 12, speed: 1.25, bounty: 2, armor: 0, size: 32, color: '#9fe3dc',
-    lore: 'A half-remembered echo. Quick, quiet, and a little out of tune.' },
+    lore: '반쯤 기억난 메아리. 빠르고 조용하며 약간 음이 어긋나 있다.' },
   silencer: { name: 'Silencer', hp: 70, speed: 0.6, bounty: 14, armor: 1, size: 56, color: '#4a5073', aura: 2.1,
-    lore: 'A robed figure with one finger to its lips. Where it walks, bells sound thin and towers forget their time.' },
+    lore: '손가락 하나를 입술에 댄 로브 차림의 인물. 걷는 곳에서 종소리는 가늘어지고 타워는 시간을 잊는다.' },
   gatebreaker: { name: 'Gatebreaker', hp: 1300, speed: 0.45, bounty: 120, armor: 8, size: 120, color: '#6d4b36', boss: true, leak: 2, charge: true,
-    lore: 'The Vale’s oldest ram, who never once set a hoof on the flower beds. Now it walks through everything with its horns wrapped in felt, and it does not look down.' },
-  unstruck: { name: 'The Unstruck Bell', hp: 3500, speed: 0.34, bounty: 300, armor: 4, size: 180, color: '#2b2440', boss: true, leak: 3, final: true, pulse: true, escorts: [0.66, 0.33],
-    lore: 'The Great Bell, cast in silence at the bottom of the Blackmere. It has no tongue and no ring, and it is listening for a voice it has not heard since Guildmother Hesper walked into the lake.' },
+    lore: '꽃밭에 발굽 한 번 디딘 적 없는 골짜기의 가장 늙은 숫양. 이제 뿔을 펠트로 감싼 채 모든 것을 뚫고 걸으며, 아래를 보지 않는다.' },
+  unstruck: { name: '울리지 않는 종', hp: 3500, speed: 0.34, bounty: 300, armor: 4, size: 180, color: '#2b2440', boss: true, leak: 3, final: true, pulse: true, escorts: [0.66, 0.33],
+    lore: '블랙미어 바닥에서 침묵 속에 주조된 대종. 혀도 울림도 없이, 길드마더 헤스퍼가 호수로 걸어 들어간 뒤로 듣지 못한 목소리를 기다리며 귀 기울이고 있다.' },
 };
 
 /* ---------- data: the nights ---------- */
 // groups: [hushed key, count, seconds between spawns, start second]
 const NIGHTS = [
-  { name: 'The Dog in the Lane', log: 'Brannoch’s shepherd was waiting at the end of the lane this morning, wrapped in grey felt from nose to tail. Its mouth was open on a bark that never arrived. The Peal rings at dusk. Ring it true.',
+  { name: '길 위의 개', log: '브래녹의 양치기 개가 오늘 아침 길 끝에서 기다리고 있었다. 코끝부터 꼬리까지 회색 펠트로 감싸인 채. 입은 끝내 오지 않은 짖음 하나를 물고 열려 있었다. 종소리는 해 질 녘에 울린다. 진실하게 울려라.',
     g: [['hush', 8, 1.2, 0]] },
-  { name: 'Lamps Gone Soft', log: 'The lamps along the millrace dim from the edges inward. The Stillness does not rush. It comes like a draught under a door, and then the door is gone.',
+  { name: '부드러워진 등불', log: '물레방앗간 수로를 따라 늘어선 등불이 가장자리부터 어두워진다. 정적은 서두르지 않는다. 문 밑의 외풍처럼 찾아오고, 그 뒤엔 문이 사라진다.',
     g: [['hush', 12, 1.0, 0], ['hound', 4, 1.6, 10]] },
-  { name: 'Hounds in the Orchard', log: 'They run in packs now, pads silent on the cobbles. They cannot hear the bells, but they feel them through the ground. Keep the ground shaking.',
+  { name: '과수원의 사냥개들', log: '이제 무리 지어 달리며 자갈 위 발소리가 없다. 종소리는 못 듣지만 땅으로 느낀다. 땅을 계속 흔들어라.',
     g: [['hound', 10, 0.9, 0], ['hush', 8, 1.2, 4]] },
-  { name: 'A Muffled Sermon', log: 'Father Ansel’s sermon ended in the middle of a word. He has been walking the aisles since, speaking without sound, and the mufflers follow him out of the chapel. They are slow. They feel every strike.',
+  { name: '소리 죽인 설교', log: '안셀 신부의 설교는 단어 중간에서 끝났다. 그 뒤로 소리 없이 말하며 통로를 걷고, 소음기들이 성당 밖까지 그를 따른다. 그들은 느리다. 모든 타격을 느낀다.',
     g: [['hush', 12, 0.9, 0], ['muffler', 3, 5, 6]] },
-  { name: 'The Man Who Shushes', log: 'A figure in grey robes stands at the edge of the Vale with one finger to its lips. Where it stands, the bells lose their pitch. Find it before it finds the belfry.',
+  { name: '쉿 하는 남자', log: '회색 로브의 인물이 한 손가락을 입술에 대고 골짜기 가장자리에 서 있다. 그가 선 곳에서 종은 음높이를 잃는다. 종탑에 닿기 전에 그를 찾아라.',
     g: [['silencer', 1, 0, 8], ['hound', 8, 1.0, 0], ['muffler', 2, 6, 12]] },
-  { name: 'Moths Over Blackmere', log: 'Lantern moths cross the sky without their light. They no longer keep to the road, so the bells must find them in the open air.',
+  { name: '블랙미어 위의 나방', log: '등불 나방이 빛 없이 하늘을 건넌다. 더는 길을 따르지 않으니 종이 허공에서 그들을 찾아야 한다.',
     g: [['moth', 8, 1.6, 0], ['hush', 12, 0.8, 4]] },
-  { name: 'Corks in the Cellar', log: 'The wine cellars are empty. Every cork has climbed the stairs after the bells, and they are very fast. Don’t let one reach a well.',
+  { name: '지하실의 코르크', log: '포도주 지하실이 비었다. 코르크가 모두 종을 따라 계단을 올라왔고, 매우 빠르다. 하나도 우물에 닿게 하지 마라.',
     g: [['stopper', 16, 0.55, 0], ['hush', 6, 1.0, 6]] },
-  { name: 'The Choir Remembers', log: 'A lullaby still sounds from the choir loft, each syllable splitting and splitting again. Strike an echo and it becomes two. Strike it carefully.',
+  { name: '합창단이 기억한다', log: '합창석에서 아직 자장가가 들린다. 음절마다 갈라지고 또 갈라진다. 메아리를 치면 둘이 된다. 조심해서 쳐라.',
     g: [['echo', 6, 2.6, 0], ['hush', 10, 0.9, 3], ['moth', 4, 3, 15]] },
-  { name: 'The Ram at the Gate', log: 'The ox-herd tried to lead the great ram back to the barn. It stood in the gateway and would not move. Its horns are wrapped in felt now, and it is walking this way.',
+  { name: '문 앞의 숫양', log: '소치기가 큰 숫양을 헛간으로 되돌리려 했다. 숫양은 문간에 서서 움직이지 않았다. 이제 뿔은 펠트로 감싸였고, 이쪽으로 걸어온다.',
     g: [['ram', 2, 8, 6], ['muffler', 4, 3.5, 0], ['hound', 10, 0.8, 12]] },
-  { name: 'The Gatebreaker', log: 'They say the Gatebreaker never once stepped on a flower bed. Tonight it walks through the herb garden, the orchard and the churchyard without looking down.',
+  { name: '문 파괴자', log: '문 파괴자는 꽃밭을 한 번도 밟지 않았다고들 한다. 오늘 밤 그것은 아래를 보지 않고 약초밭, 과수원, 묘지를 가로지른다.',
     g: [['gatebreaker', 1, 0, 0], ['stopper', 12, 0.7, 6], ['silencer', 2, 5, 10], ['moth', 6, 2, 14]] },
-  { name: 'Felt on the Windows', log: 'Every window on the millrace has been stuffed with felt to keep the Stillness out. It came through the glass anyway, the way light does.',
+  { name: '창문의 펠트', log: '물레방앗간 수로의 모든 창이 정적을 막으려 펠트로 틀어막혔다. 그래도 빛처럼 유리를 통과해 들어왔다.',
     g: [['hound', 16, 0.6, 0], ['muffler', 5, 3, 4], ['echo', 4, 4, 14]] },
-  { name: 'Between Verses', log: 'The Stillness comes in the silences between hymns, the breath before each line. Listen for the gap. It is always there, and it is getting longer.',
+  { name: '절 사이', log: '정적은 찬송가 사이의 침묵, 각 소절 앞의 숨결에 찾아온다. 틈에 귀 기울여라. 틈은 언제나 있고, 점점 길어진다.',
     g: [['silencer', 3, 4, 0], ['hush', 24, 0.4, 6]] },
-  { name: 'The Reverb Choir', log: 'Every echo answers back in two. Strike them all at once, or they will sing you to the belfry door.',
+  { name: '반향 합창단', log: '모든 메아리는 둘로 되돌아온다. 한꺼번에 쳐라. 아니면 종탑 문까지 노래로 끌려간다.',
     g: [['echo', 8, 2, 0], ['moth', 10, 1.2, 4], ['hush', 10, 0.7, 14]] },
-  { name: 'The Long Grey', log: 'The fields have lost their colour. Mufflers march through the furrows as though they had always been there, and the corks come up behind them like a tide.',
+  { name: '긴 회색', log: '들판이 색을 잃었다. 소음기들이 처음부터 거기 있었던 듯 고랑을 행진하고, 코르크가 밀물처럼 뒤따른다.',
     g: [['muffler', 10, 2.2, 0], ['stopper', 10, 0.7, 8], ['ram', 2, 10, 4]] },
-  { name: 'Dark of the Moon', log: 'The moon has gone behind the lake’s shadow. The Stillness is strongest now. You will hear it only in your teeth.',
+  { name: '그믐', log: '달이 호수의 그림자 뒤로 갔다. 정적이 가장 강하다. 이빨로만 들을 수 있다.',
     g: [['hound', 24, 0.45, 0], ['moth', 14, 1.0, 10], ['silencer', 5, 4, 6]] },
-  { name: 'The Shepherds’ Last Stand', log: 'The last shepherds have gathered in the bell yard with their crooks. The rams come in a line that cannot be turned. Hold the yard.',
+  { name: '양치기들의 마지막 저항', log: '마지막 양치기들이 지팡이를 들고 종 마당에 모였다. 숫양들이 돌릴 수 없는 줄로 온다. 마당을 지켜라.',
     g: [['ram', 6, 4, 0], ['silencer', 4, 5, 6], ['echo', 8, 2, 14]] },
-  { name: 'Corks Rain Down', log: 'The stoppers pour out of the cellars like a fall of cork. Count them and you will lose count. Keep ringing.',
+  { name: '코르크가 쏟아진다', log: '마개들이 코르크 소나기처럼 지하실에서 쏟아진다. 세면 놓친다. 계속 울려라.',
     g: [['stopper', 40, 0.3, 0], ['hush', 10, 1.0, 6]] },
-  { name: 'The Brass Goes Green', log: 'Fog has greened the bronze, and there are fewer bells than there were yesterday. Spend the brass carefully. Ring what can still ring.',
+  { name: '놋쇠가 녹슨다', log: '안개가 청동을 녹청으로 만들었고, 어제보다 종이 줄었다. 놋쇠를 아껴 써라. 아직 울릴 수 있는 것을 울려라.',
     g: [['muffler', 14, 1.8, 0], ['ram', 5, 6, 6], ['moth', 16, 1.0, 10]] },
-  { name: 'Before the Last Verse', log: 'The Stillness has gathered every voice it took. Everything comes at once tonight. Remember the Peal.',
+  { name: '마지막 절 앞에', log: '정적이 빼앗은 모든 목소리를 모았다. 오늘 밤은 모든 것이 한꺼번에 온다. 종소리를 기억하라.',
     g: [['ram', 4, 5, 0], ['muffler', 10, 2, 4], ['hound', 20, 0.5, 8], ['echo', 8, 2, 12], ['moth', 14, 1, 16], ['silencer', 5, 3, 2], ['stopper', 26, 0.4, 20]] },
-  { name: 'The Unstruck Bell', log: 'At the bottom of the Blackmere the Great Bell lies cast in silence. It is listening. Ring one true note and the Stillness must answer.',
+  { name: '울리지 않는 종', log: '블랙미어 바닥에 대종이 침묵 속에 주조된 채 누워 있다. 귀 기울이고 있다. 진실한 음 하나를 울리면 정적은 대답해야 한다.',
     g: [['unstruck', 1, 0, 0], ['stopper', 30, 0.5, 6], ['hound', 24, 0.6, 10], ['echo', 8, 2.2, 20], ['silencer', 4, 4, 14], ['moth', 16, 1, 18]] },
 ];
 
 /* ---------- data: the valley ---------- */
-const VALLEYS = ['Tollmere', 'Wennick', 'Ysmere', 'Carrow Hollow', 'Dunmarrow', 'Briarbell', 'Saltmarrow', 'Ambermere', 'Hollin Dale', 'Lanternmoor', 'Feldwick', 'Stillwater'];
+const VALLEYS = ['Tollmere', 'Wennick', 'Ysmere', '캐로 할로우', 'Dunmarrow', 'Briarbell', 'Saltmarrow', 'Ambermere', '홀린 데일', 'Lanternmoor', 'Feldwick', 'Stillwater'];
 const PALETTES = [
-  { season: 'Harvest dusk', meadow: '#3c4a2b', meadow2: '#33401f', meadowHi: '#56693b', road: '#8a7356', roadEdge: '#4d3f2f', roadHi: '#a58c6b', wood: '#23331f', woodHi: '#34492c', rock: '#6e6b72', accent: '#e0a84f', margin: '#1b1a1c', fog: '#c9a9d0' },
-  { season: 'Thaw dusk', meadow: '#3a5a48', meadow2: '#2f4d3d', meadowHi: '#4f7a5e', road: '#8e8474', roadEdge: '#4b463d', roadHi: '#aea18d', wood: '#213f32', woodHi: '#2f5545', rock: '#70777a', accent: '#8fd6c4', margin: '#152320', fog: '#b8d6cf' },
-  { season: 'Frost dusk', meadow: '#4a5b6b', meadow2: '#3f4f5e', meadowHi: '#62778a', road: '#8f98a3', roadEdge: '#4c5561', roadHi: '#b8c1cb', wood: '#2c3d4d', woodHi: '#3d5366', rock: '#7b8592', accent: '#b9d7ff', margin: '#131c26', fog: '#c8d4ea' },
+  { season: '수확의 황혼', meadow: '#3c4a2b', meadow2: '#33401f', meadowHi: '#56693b', road: '#8a7356', roadEdge: '#4d3f2f', roadHi: '#a58c6b', wood: '#23331f', woodHi: '#34492c', rock: '#6e6b72', accent: '#e0a84f', margin: '#1b1a1c', fog: '#c9a9d0' },
+  { season: '해빙의 황혼', meadow: '#3a5a48', meadow2: '#2f4d3d', meadowHi: '#4f7a5e', road: '#8e8474', roadEdge: '#4b463d', roadHi: '#aea18d', wood: '#213f32', woodHi: '#2f5545', rock: '#70777a', accent: '#8fd6c4', margin: '#152320', fog: '#b8d6cf' },
+  { season: '서리의 황혼', meadow: '#4a5b6b', meadow2: '#3f4f5e', meadowHi: '#62778a', road: '#8f98a3', roadEdge: '#4c5561', roadHi: '#b8c1cb', wood: '#2c3d4d', woodHi: '#3d5366', rock: '#7b8592', accent: '#b9d7ff', margin: '#131c26', fog: '#c8d4ea' },
 ];
 
 /* ---------- utilities ---------- */
@@ -843,7 +843,7 @@ function buildVale(seed) {
       buildable,
     };
   }
-  throw new Error('could not lay out a valley');
+  throw new Error('골짜기를 배치할 수 없었습니다');
 }
 
 function cellIndexAt(x, y) {
@@ -870,7 +870,7 @@ function intervalClass(pa, pb) {
   const d = (((pb - pa) % 12) + 12) % 12;
   return Math.min(d, 12 - d);
 }
-const INTERVAL_NAMES = ['unison', 'minor second', 'major second', 'minor third', 'major third', 'fourth or fifth', 'tritone'];
+const INTERVAL_NAMES = ['unison', '단2도', '장2도', '단3도', '장3도', '4도 또는 5도', 'tritone'];
 function pairHarmony(typeA, typeB) {
   const ic = intervalClass(BELLS[typeA].pitch, BELLS[typeB].pitch);
   if (ic === 0 || ic === 5) return { bonus: 0.12, quality: 'perfect', name: INTERVAL_NAMES[ic] };
@@ -1194,7 +1194,7 @@ function updateHushed(dt) {
           S.pending.push({ key: 'stopper', prog: Math.max(0, e.prog - 20 - k * 10) });
         }
         S.shake = Math.max(S.shake, 0.3);
-        floater(e.x, e.y - e.r, 'Escorts!', '#e7b0ff');
+        floater(e.x, e.y - e.r, '호위대!', '#e7b0ff');
       }
     }
   }
@@ -1204,7 +1204,7 @@ function bossTimers(e, dt) {
   const def = e.def;
   if (def.charge) {
     if (e.chargeT > 0) e.chargeT -= dt;
-    else { e.chargeCD -= dt; if (e.chargeCD <= 0) { e.chargeT = 2.5; e.chargeCD = 10; floater(e.x, e.y - e.r, 'Charge!', '#ff9c86'); } }
+    else { e.chargeCD -= dt; if (e.chargeCD <= 0) { e.chargeT = 2.5; e.chargeCD = 10; floater(e.x, e.y - e.r, '돌격!', '#ff9c86'); } }
   }
   if (def.pulse) {
     if (e.pulseT > 0) e.pulseT -= dt;
@@ -2454,7 +2454,7 @@ function renderHud() {
   el.night.textContent = `${S.nightNo}/${NIGHT_COUNT}`;
   el.pause.setAttribute('aria-pressed', S.paused ? 'true' : 'false');
   el.pause.textContent = S.paused ? '▶' : '❚❚';
-  el.pause.title = S.paused ? 'Resume (Space)' : '일시정지 (스페이스)';
+  el.pause.title = S.paused ? '재개 (Space)' : '일시정지 (스페이스)';
   el.mute.setAttribute('aria-pressed', S.muted ? 'true' : 'false');
   el.mute.textContent = S.muted ? '음소거됨' : '소리';
   for (const b of document.querySelectorAll('[data-speed]')) {
@@ -2465,13 +2465,13 @@ function renderHud() {
 function updateHint() {
   let txt;
   const dn = dispNight();
-  if (S.phase === 'title') txt = 'Reroll the valley until the track suits you, then begin the vigil.';
+  if (S.phase === 'title') txt = '길이 마음에 들 때까지 골짜기를 다시 뽑은 뒤 철야를 시작하세요.';
   else if (S.armed) txt = `Click a plinth to hang the ${BELLS[S.armed].name} (${BELLS[S.armed].cost} brass). Esc cancels.`;
   else if (S.selected) txt = `${BELLS[S.selected.type].name} selected. Click empty ground to deselect. Del sells it.`;
   else if (S.phase === 'wave') txt = `Night ${S.nightNo} is on. Hang and tune bells as the Stillness comes up the road.`;
   else if (S.phase === 'build') txt = `Night ${dn} waits. Hang and tune your bells, then ring the night (N).`;
-  else if (S.phase === 'over') txt = 'The valley is silent. Ring again to start another vigil.';
-  else txt = 'The vigil is kept. Ring again, or start a new valley.';
+  else if (S.phase === 'over') txt = '골짜기가 고요합니다. 다시 울려 또 다른 철야를 시작하세요.';
+  else txt = '철야를 지켜냈습니다. 다시 울리거나 새 골짜기를 시작하세요.';
   if (el.hint.textContent !== txt) el.hint.textContent = txt;
   el.hint.classList.toggle('hidden', S.phase === 'title');
 }
@@ -2513,7 +2513,7 @@ function renderInspector() {
   const t = S.selected;
   const armed = S.armed;
   if (!t && !armed) {
-    el.tuneSub.textContent = 'select a bell';
+    el.tuneSub.textContent = '종을 선택하세요';
     const html = `<p class="muted" style="margin:2px 0 10px">Click a bell on the field to tune it: four tiers each, with a choice of targeting. Click an empty plinth after choosing a bell in the Foundry to hang it.</p>
       <div class="harmony"><b>Harmony.</b> Bells have pitches (C, D, E, G, A). A fifth or fourth between neighbours within 2.4 cells adds 12% damage to both, a third or sixth adds 6%. Seconds and tritones add nothing.</div>`;
     setIfChanged(el.inspector, 'idle', html);

@@ -367,24 +367,24 @@
 <div class="app">
   <header class="topbar">
     <div class="brand">
-      <a class="back" href="index.html">← Missions</a>
-      <p class="eyebrow">Pellucid Municipal Works</p>
+      <a class="back" href="index.html">← 미션</a>
+      <p class="eyebrow">펠루시드 시 공사</p>
       <h1>아이리스 우물</h1>
     </div>
     <div class="docket">
-      <div class="docket-row"><span id="watch">First watch</span><span id="docketNum">Docket 1 / 24</span></div>
-      <div class="hue-row"><span id="hueDot" class="hue-dot"></span><strong id="hueName">Ledger Gray</strong></div>
+      <div class="docket-row"><span id="watch">첫 당직</span><span id="docketNum">Docket 1 / 24</span></div>
+      <div class="hue-row"><span id="hueDot" class="hue-dot"></span><strong id="hueName">레저 그레이</strong></div>
       <div id="pips" class="pips" aria-hidden="true"></div>
     </div>
     <div class="meters">
       <div class="meter"><span>Pigment</span><b id="goldNum">0</b></div>
       <div class="meter"><span>Hues</span><b id="lifeNum">20</b><i id="lifeBar"></i></div>
       <div class="tools">
-        <button type="button" id="speedBtn" aria-label="Cycle speed">1×</button>
+        <button type="button" id="speedBtn" aria-label="순환 속도">1×</button>
         <button type="button" id="pauseBtn">Hold</button>
         <button type="button" id="muteBtn" aria-pressed="false">소리</button>
         <button type="button" id="ledgerBtn">장부</button>
-        <button type="button" id="nightBtn">New night</button>
+        <button type="button" id="nightBtn">새 밤</button>
       </div>
     </div>
   </header>
@@ -393,7 +393,7 @@
     <div id="statusline" class="statusline"></div>
     <div id="stage">
       <div class="board-wrap">
-        <canvas id="board" width="960" height="600" aria-label="Stillroom floor. The glass pipes are the only road."></canvas>
+        <canvas id="board" width="960" height="600" aria-label="정적실 바닥. 유리 배관이 유일한 길이다."></canvas>
       </div>
     </div>
     <div id="toast" class="toast" hidden></div>
@@ -401,14 +401,14 @@
 
   <aside class="bench">
     <div class="bench-head">
-      <h2>The Bench</h2>
-      <p>Night apprentice · Lumen Vetch</p>
+      <h2>작업대</h2>
+      <p>야간 견습생 · 루멘 베치</p>
     </div>
     <div id="shop" class="shop"></div>
     <blockquote class="note" id="note"></blockquote>
     <div id="detail" class="detail"></div>
-    <button type="button" id="startBtn" class="go">Open the mains</button>
-    <p class="hint">Keys: 1–5 arm an instrument, U tunes it, Space opens the mains, Esc lowers your hand.</p>
+    <button type="button" id="startBtn" class="go">본관 열기</button>
+    <p class="hint">키: 1–5 기구 장착, U 조율, Space 본관 열기, Esc 손 내리기.</p>
     <p class="seedline" id="seedLine"></p>
   </aside>
 </div>
@@ -427,113 +427,113 @@ const TOWER_ORDER = ['quill', 'bell', 'loom', 'fan', 'siphon'];
 
 const TOWERS = {
   quill: {
-    id: 'quill', name: 'Vermilion Quill', cost: 70, hotkey: '1', accent: '#d4534a',
-    role: 'Fast red drops. Later they ignore armor and finish the almost-convinced.',
-    flavor: 'A glass nib and a reservoir the Bureau pretends is only for stamps.',
+    id: 'quill', name: '주홍 깃펜', cost: 70, hotkey: '1', accent: '#d4534a',
+    role: '빠른 붉은 방울. 후반엔 방어구를 무시하고 거의 설득된 자를 끝장냅니다.',
+    flavor: '유리 펜촉과, 국이 우표용일 뿐이라고 둘러대는 저장통.',
     levels: [
-      { name: 'Desk Quill', cost: 0, range: 2.7, damage: 10, rate: 0.48, desc: 'Flicks single drops of concentrated red.' },
-      { name: 'Hairline Nib', cost: 40, range: 2.85, damage: 11, rate: 0.32, desc: 'A finer point. The hand hurries.' },
-      { name: 'Carmine Reservoir', cost: 75, range: 3.0, damage: 18, rate: 0.32, desc: 'The reservoir deepens. Each drop lands heavier.' },
-      { name: 'Arterial Script', cost: 120, range: 3.15, damage: 20, rate: 0.28, pierce: 2, ignoreArmor: true, desc: 'The line goes through armor, and through the next bodies on the glass.' },
-      { name: 'Unsent Signature', cost: 175, range: 3.25, damage: 26, rate: 0.26, pierce: 3, ignoreArmor: true, execute: 0.16, phantom: 0.5, desc: 'Anyone almost convinced simply resigns. A fainter second stroke looks for someone else.' }
+      { name: '책상 깃펜', cost: 0, range: 2.7, damage: 10, rate: 0.48, desc: '농축된 붉은 물방울을 하나씩 튕깁니다.' },
+      { name: '가는 펜촉', cost: 40, range: 2.85, damage: 11, rate: 0.32, desc: '더 가는 끝. 손이 급해진다.' },
+      { name: '카민 저장통', cost: 75, range: 3.0, damage: 18, rate: 0.32, desc: '저장통이 깊어집니다. 방울마다 더 무겁게 떨어집니다.' },
+      { name: '동맥 필체', cost: 120, range: 3.15, damage: 20, rate: 0.28, pierce: 2, ignoreArmor: true, desc: '선이 방어구를 뚫고, 유리 위 다음 몸들까지 뚫는다.' },
+      { name: '부치지 않은 서명', cost: 175, range: 3.25, damage: 26, rate: 0.26, pierce: 3, ignoreArmor: true, execute: 0.16, phantom: 0.5, desc: '거의 설득된 자는 그냥 사직한다. 더 희미한 두 번째 획이 다른 이를 찾는다.' }
     ]
   },
   bell: {
-    id: 'bell', name: 'Cobalt Bell', cost: 80, hotkey: '2', accent: '#3d62c8',
-    role: 'Thickens the air. Everyone in the ring slows, and eventually stops.',
-    flavor: 'Cobalt glass, tuned a little below comfort. The truth has a low note.',
+    id: 'bell', name: '코발트 종', cost: 80, hotkey: '2', accent: '#3d62c8',
+    role: '공기를 짙게 만듭니다. 고리 안의 모두가 느려지다 결국 멈춥니다.',
+    flavor: '편안함보다 조금 낮게 조율된 코발트 유리. 진실에는 낮은 음이 있다.',
     levels: [
-      { name: 'Hand Bell', cost: 0, range: 2.15, slow: 0.32, linger: 0.15, desc: 'A modest blue note. Feet get heavier.' },
-      { name: 'Wider Rim', cost: 50, range: 2.75, slow: 0.34, linger: 0.15, desc: 'More of the pipe can hear it.' },
-      { name: 'Indigo Note', cost: 85, range: 2.85, slow: 0.48, linger: 0.25, desc: 'Lower, and less polite.' },
-      { name: 'Aftertone', cost: 120, range: 2.95, slow: 0.5, linger: 1.7, desc: 'The note stays in the body after they leave the ring.' },
-      { name: 'Midnight Peal', cost: 185, range: 3.1, slow: 0.55, linger: 1.8, freeze: 1.15, freezeEvery: 7.5, desc: 'Every so often the peal stops them outright.' }
+      { name: '손종', cost: 0, range: 2.15, slow: 0.32, linger: 0.15, desc: '소박한 푸른 음. 발이 무거워진다.' },
+      { name: '더 넓은 테두리', cost: 50, range: 2.75, slow: 0.34, linger: 0.15, desc: '배관의 더 많은 부분이 그 소리를 듣습니다.' },
+      { name: '남색 음', cost: 85, range: 2.85, slow: 0.48, linger: 0.25, desc: '더 낮고, 덜 공손하다.' },
+      { name: 'Aftertone', cost: 120, range: 2.95, slow: 0.5, linger: 1.7, desc: '고리를 떠난 뒤에도 음이 몸에 남습니다.' },
+      { name: '자정의 울림', cost: 185, range: 3.1, slow: 0.55, linger: 1.8, freeze: 1.15, freezeEvery: 7.5, desc: '이따금 울림이 그들을 완전히 멈춰 세웁니다.' }
     ]
   },
   loom: {
-    id: 'loom', name: "Gilder's Loom", cost: 105, hotkey: '3', accent: '#e2b657',
-    role: 'Gold thread. It keeps charging them, and they pay extra pigment when convinced.',
-    flavor: "Borrowed from the opera's retired hems. It itemizes whoever it touches.",
+    id: 'loom', name: "도금공의 베틀", cost: 105, hotkey: '3', accent: '#e2b657',
+    role: '금실. 계속 요금을 매기며, 설득되면 색소를 추가로 지불합니다.',
+    flavor: "오페라의 은퇴한 옷단에서 빌려 왔다. 닿는 모든 이를 항목별로 청구한다.",
     levels: [
-      { name: 'Single Bobbin', cost: 0, range: 2.65, rate: 0.9, dot: 8, dotDur: 3, gilt: 3, desc: 'Wraps one auditor in a small debt of gold.' },
-      { name: 'Finer Wire', cost: 55, range: 2.7, rate: 0.85, dot: 14, dotDur: 3.2, gilt: 3, desc: 'Thinner thread, meaner invoice.' },
-      { name: 'Long Measure', cost: 90, range: 2.85, rate: 0.85, dot: 16, dotDur: 5, gilt: 4, desc: 'The measure runs longer. They keep paying.' },
-      { name: "Patron's Cut", cost: 130, range: 3.05, rate: 0.8, dot: 18, dotDur: 5.2, gilt: 9, desc: 'Convinced enemies leave a patron’s percentage.' },
-      { name: 'Contagion Knot', cost: 190, range: 3.2, rate: 0.75, dot: 22, dotDur: 5.4, gilt: 9, spread: 1.55, spreadCount: 2, desc: 'The knot jumps to two neighbors.' }
+      { name: '단일 보빈', cost: 0, range: 2.65, rate: 0.9, dot: 8, dotDur: 3, gilt: 3, desc: '감사관 한 명을 작은 금 빚으로 감쌉니다.' },
+      { name: '더 가는 철사', cost: 55, range: 2.7, rate: 0.85, dot: 14, dotDur: 3.2, gilt: 3, desc: '더 가는 실, 더 야박한 청구서.' },
+      { name: '긴 측량', cost: 90, range: 2.85, rate: 0.85, dot: 16, dotDur: 5, gilt: 4, desc: '측량이 더 길어집니다. 그들은 계속 지불합니다.' },
+      { name: "후원자의 몫", cost: 130, range: 3.05, rate: 0.8, dot: 18, dotDur: 5.2, gilt: 9, desc: '설득된 적이 후원자의 몫을 남기고 갑니다.' },
+      { name: '전염 매듭', cost: 190, range: 3.2, rate: 0.75, dot: 22, dotDur: 5.4, gilt: 9, spread: 1.55, spreadCount: 2, desc: '매듭이 이웃 둘에게 건너뜁니다.' }
     ]
   },
   fan: {
-    id: 'fan', name: 'Prism Fan', cost: 135, hotkey: '4', accent: '#7d5cff',
-    role: 'Split light. Splashes a crowd, then bows to everyone in range.',
-    flavor: 'Five panes, five arguments. Light, once split, is harder to redact.',
+    id: 'fan', name: '프리즘 부채', cost: 135, hotkey: '4', accent: '#7d5cff',
+    role: '빛을 쪼갭니다. 무리에 튀고, 범위 안 모두에게 절합니다.',
+    flavor: '창 다섯, 논거 다섯. 한번 쪼개진 빛은 지우기 더 어렵다.',
     levels: [
-      { name: 'Pocket Fan', cost: 0, range: 2.45, rate: 1.12, damage: 16, splash: 0.95, desc: 'A short arc. Neighbors catch the edge of it.' },
-      { name: 'Extra Panes', cost: 80, range: 2.55, rate: 1.05, damage: 26, splash: 1.0, desc: 'More glass. A brighter argument.' },
-      { name: 'Hot Spectrum', cost: 115, range: 2.65, rate: 1.0, damage: 32, splash: 1.4, desc: 'The splash reaches farther along the pipe.' },
-      { name: 'Refraction', cost: 160, range: 2.8, rate: 0.95, damage: 34, splash: 1.2, chains: 2, desc: 'The beam bends toward two other bodies in range.' },
-      { name: 'Full Bow', cost: 220, range: 3.1, rate: 0.9, damage: 40, sweep: true, desc: 'The bow opens. Everyone in range is addressed.' }
+      { name: '포켓 부채', cost: 0, range: 2.45, rate: 1.12, damage: 16, splash: 0.95, desc: '짧은 호. 이웃이 그 가장자리를 맞습니다.' },
+      { name: '추가 창', cost: 80, range: 2.55, rate: 1.05, damage: 26, splash: 1.0, desc: '더 많은 유리. 더 밝은 논거.' },
+      { name: '뜨거운 스펙트럼', cost: 115, range: 2.65, rate: 1.0, damage: 32, splash: 1.4, desc: '튀는 범위가 배관을 따라 더 멀리 닿습니다.' },
+      { name: 'Refraction', cost: 160, range: 2.8, rate: 0.95, damage: 34, splash: 1.2, chains: 2, desc: '빔이 범위 안의 다른 두 몸으로 휩니다.' },
+      { name: '큰절', cost: 220, range: 3.1, rate: 0.9, damage: 40, sweep: true, desc: '절이 열립니다. 범위 안의 모두에게 말을 겁니다.' }
     ]
   },
   siphon: {
-    id: 'siphon', name: 'Well Siphon', cost: 185, hotkey: '5', accent: '#1f8a6e',
-    role: 'A heavy cup of the Well. Later it makes the neighboring instruments braver.',
-    flavor: 'Rude to everyone nearby, which the nearby instruments appreciate.',
+    id: 'siphon', name: '우물 사이펀', cost: 185, hotkey: '5', accent: '#1f8a6e',
+    role: '우물의 묵직한 잔. 후반엔 이웃 기구를 더 용감하게 만듭니다.',
+    flavor: '주변 모두에게 무례하며, 주변 기구들은 그걸 고마워한다.',
     levels: [
-      { name: 'Brass Cup', cost: 0, range: 3.2, rate: 1.7, damage: 54, splash: 0.65, desc: 'A slow glob of living color.' },
-      { name: 'Deeper Draft', cost: 110, range: 3.3, rate: 1.6, damage: 86, splash: 0.7, desc: 'Drawn from lower in the Well.' },
-      { name: 'Pressure', cost: 150, range: 3.4, rate: 1.15, damage: 92, splash: 0.75, desc: 'The stem is pressurized. The cup refills sooner.' },
-      { name: 'Chroma Field', cost: 195, range: 3.55, rate: 1.1, damage: 100, splash: 0.75, aura: 0.18, auraRange: 2.45, desc: 'Nearby instruments borrow a little certainty.' },
-      { name: 'Last Comet', cost: 250, range: 3.7, rate: 1.02, damage: 136, splash: 0.9, aura: 0.24, auraRange: 2.7, cometEvery: 4, cometMul: 2.2, stun: 0.65, desc: 'Every fourth shot is a comet: wider, ruder, and briefly stunning.' }
+      { name: '놋쇠 잔', cost: 0, range: 3.2, rate: 1.7, damage: 54, splash: 0.65, desc: '느린, 살아 있는 색의 덩어리.' },
+      { name: '더 깊은 한 모금', cost: 110, range: 3.3, rate: 1.6, damage: 86, splash: 0.7, desc: '우물의 더 아래에서 길어 올렸다.' },
+      { name: 'Pressure', cost: 150, range: 3.4, rate: 1.15, damage: 92, splash: 0.75, desc: '줄기에 압력이 찬다. 잔이 더 빨리 다시 찬다.' },
+      { name: '색채 장', cost: 195, range: 3.55, rate: 1.1, damage: 100, splash: 0.75, aura: 0.18, auraRange: 2.45, desc: '주변 기구가 약간의 확신을 빌립니다.' },
+      { name: '마지막 혜성', cost: 250, range: 3.7, rate: 1.02, damage: 136, splash: 0.9, aura: 0.24, auraRange: 2.7, cometEvery: 4, cometMul: 2.2, stun: 0.65, desc: '네 번째 사격마다 혜성: 더 넓고, 더 무례하고, 잠깐 기절시킵니다.' }
     ]
   }
 };
 
 const ENEMIES = {
-  clerk:   { name: 'Beige Clerk', hp: 34, speed: 0.95, radius: 0.30, armor: 0, regen: 0, slowResist: 0, bounty: 4, leak: 1, blurb: 'Ordinary staff. A stamp where a face should be.' },
-  runner:  { name: 'Pencil Runner', hp: 16, speed: 1.9, radius: 0.22, armor: 0, regen: 0, slowResist: 0.15, bounty: 3, leak: 1, facesPath: true, blurb: 'Frail and swift. They are always almost past you.' },
-  cabinet: { name: 'Filing Cabinet', hp: 168, speed: 0.62, radius: 0.36, armor: 0.5, regen: 0, slowResist: 0.05, bounty: 10, leak: 3, blurb: 'Ponderous, armored, and still angry about having been a tree.' },
-  tape:    { name: 'Red Tape', hp: 58, speed: 0.68, radius: 0.27, armor: 0, regen: 0.085, slowResist: 0.2, bounty: 6, leak: 2, facesPath: true, blurb: 'Cut it and it rewinds. You have to outpace the paperwork.' },
-  moth:    { name: 'Gray Moth', hp: 26, speed: 2.15, radius: 0.24, armor: 0, regen: 0, slowResist: 0.8, bounty: 4, leak: 1, facesPath: true, blurb: 'Swift, and almost deaf to bells. They follow the smell of pigment.' },
-  swatch:  { name: 'Swatch Thief', hp: 42, speed: 1.22, radius: 0.26, armor: 0, regen: 0, slowResist: 0.05, bounty: 6, leak: 1, steal: 10, blurb: 'If one reaches the Well it spends your pigment on the way out.' },
-  copy:    { name: 'Carbon Copy', hp: 62, speed: 0.86, radius: 0.28, armor: 0.15, regen: 0, slowResist: 0, bounty: 7, leak: 2, split: true, blurb: 'Tear one up and the smudges leave in a hurry.' },
-  smudge:  { name: '얼룩', hp: 20, speed: 1.4, radius: 0.2, armor: 0, regen: 0, slowResist: 0.05, bounty: 2, leak: 1, blurb: 'Not on the original docket. You made these.' },
-  warden:  { name: 'Whiteout Warden', hp: 228, speed: 0.66, radius: 0.34, armor: 0.58, regen: 0, slowResist: 1, bounty: 14, leak: 4, shell: true, blurb: 'The white shell holds until half their health is gone. Then they can be slowed.' },
-  auditor: { name: 'Auditor', hp: 100, speed: 0.8, radius: 0.3, armor: 0.2, regen: 0, slowResist: 0.25, bounty: 12, leak: 2, aura: 2.7, blurb: 'Nearby instruments grow 12% less sure, and it stacks a little.' },
-  seal:    { name: 'Commissioner', hp: 1200, speed: 0.5, radius: 0.48, armor: 0.28, regen: 0.012, slowResist: 0.35, bounty: 60, leak: 8, summon: true, boss: true, blurb: 'A walking seal. Signs clerks into being behind them. Do not let the pen finish.' }
+  clerk:   { name: '베이지 서기', hp: 34, speed: 0.95, radius: 0.30, armor: 0, regen: 0, slowResist: 0, bounty: 4, leak: 1, blurb: '평범한 직원. 얼굴 자리에 도장이 찍혀 있다.' },
+  runner:  { name: '연필 배달원', hp: 16, speed: 1.9, radius: 0.22, armor: 0, regen: 0, slowResist: 0.15, bounty: 3, leak: 1, facesPath: true, blurb: '연약하고 빠르다. 늘 거의 지나쳐 간다.' },
+  cabinet: { name: '서류 캐비닛', hp: 168, speed: 0.62, radius: 0.36, armor: 0.5, regen: 0, slowResist: 0.05, bounty: 10, leak: 3, blurb: '둔중하고 무장했으며, 나무였던 것에 아직도 화가 나 있다.' },
+  tape:    { name: '관료적 형식주의', hp: 58, speed: 0.68, radius: 0.27, armor: 0, regen: 0.085, slowResist: 0.2, bounty: 6, leak: 2, facesPath: true, blurb: '자르면 되감긴다. 서류 작업보다 빨라야 한다.' },
+  moth:    { name: '회색 나방', hp: 26, speed: 2.15, radius: 0.24, armor: 0, regen: 0, slowResist: 0.8, bounty: 4, leak: 1, facesPath: true, blurb: '빠르고 종소리가 거의 안 들린다. 색소 냄새를 따라간다.' },
+  swatch:  { name: '견본 도둑', hp: 42, speed: 1.22, radius: 0.26, armor: 0, regen: 0, slowResist: 0.05, bounty: 6, leak: 1, steal: 10, blurb: '하나가 우물에 닿으면 나가는 길에 당신의 색소를 씁니다.' },
+  copy:    { name: '먹지 복사본', hp: 62, speed: 0.86, radius: 0.28, armor: 0.15, regen: 0, slowResist: 0, bounty: 7, leak: 2, split: true, blurb: '하나를 찢으면 얼룩들이 서둘러 떠난다.' },
+  smudge:  { name: '얼룩', hp: 20, speed: 1.4, radius: 0.2, armor: 0, regen: 0, slowResist: 0.05, bounty: 2, leak: 1, blurb: '원래 안건에는 없었다. 당신이 만들었다.' },
+  warden:  { name: '화이트아웃 간수', hp: 228, speed: 0.66, radius: 0.34, armor: 0.58, regen: 0, slowResist: 1, bounty: 14, leak: 4, shell: true, blurb: '체력이 절반 줄 때까지 흰 껍질이 버팁니다. 그 뒤에야 둔화시킬 수 있습니다.' },
+  auditor: { name: 'Auditor', hp: 100, speed: 0.8, radius: 0.3, armor: 0.2, regen: 0, slowResist: 0.25, bounty: 12, leak: 2, aura: 2.7, blurb: '주변 기구의 확신이 12% 줄고, 조금씩 중첩됩니다.' },
+  seal:    { name: 'Commissioner', hp: 1200, speed: 0.5, radius: 0.48, armor: 0.28, regen: 0.012, slowResist: 0.35, bounty: 60, leak: 8, summon: true, boss: true, blurb: '걸어 다니는 인장. 뒤에서 서기들을 서명해 존재하게 한다. 펜이 끝나게 두지 마라.' }
 };
 
 const WAVES = [
-  { name: 'Ledger Gray', color: { h: 30, s: 18, l: 62 }, note: 'The color of chairs that have waited longer than the people who meant to sit in them.', hpMul: 1, reward: 16, groups: [{ type: 'clerk', count: 8, interval: 0.75 }] },
-  { name: 'Pencil Yellow', color: { h: 48, s: 82, l: 54 }, note: 'Runners prefer yellow. It looks like urgency, which they can file under purpose.', hpMul: 1, reward: 16, groups: [{ type: 'runner', count: 11, interval: 0.42 }] },
-  { name: 'Caution Cream', color: { h: 40, s: 42, l: 70 }, note: 'Cream is still permitted. That is why it is losing.', hpMul: 1.08, reward: 18, groups: [{ type: 'clerk', count: 7, interval: 0.62 }, { type: 'runner', count: 6, interval: 0.4 }] },
-  { name: 'Cabinet Oak', color: { h: 24, s: 46, l: 40 }, note: 'The cabinets want their oak back. They remember being trees, poorly.', hpMul: 1.12, reward: 22, groups: [{ type: 'cabinet', count: 3, interval: 1.35 }, { type: 'clerk', count: 6, interval: 0.55 }] },
-  { name: 'Unraveled Rose', color: { h: 348, s: 62, l: 56 }, note: 'A rose the glove shop discontinued in 1909. The tape has been holding the name shut.', hpMul: 1.18, reward: 20, groups: [{ type: 'tape', count: 8, interval: 0.72 }] },
-  { name: 'Mothwing Dust', color: { h: 220, s: 12, l: 72 }, note: 'Moths are not on the payroll. They are a custodial habit with wings.', hpMul: 1.08, reward: 22, groups: [{ type: 'moth', count: 15, interval: 0.34 }] },
-  { name: 'Mixed Docket', color: { h: 18, s: 66, l: 54 }, note: 'Even a bureau becomes dangerous once it learns to take turns.', hpMul: 1.28, reward: 24, groups: [{ type: 'clerk', count: 6, interval: 0.5 }, { type: 'runner', count: 6, interval: 0.38 }, { type: 'tape', count: 4, interval: 0.66 }] },
-  { name: 'Parade Pewter', color: { h: 210, s: 10, l: 64 }, note: 'Pewter is what a medal becomes if nobody polishes the reason.', hpMul: 1.4, reward: 28, groups: [{ type: 'cabinet', count: 5, interval: 1.15 }, { type: 'clerk', count: 8, interval: 0.46 }, { type: 'runner', count: 5, interval: 0.34 }] },
-  { name: 'Stolen Apricot', color: { h: 16, s: 84, l: 54 }, note: 'Someone is pocketing apricot. The Bureau resells it later as Caution Yellow.', hpMul: 1.36, reward: 26, groups: [{ type: 'swatch', count: 11, interval: 0.52 }, { type: 'runner', count: 4, interval: 0.36 }] },
-  { name: 'Carbon Black', color: { h: 262, s: 22, l: 32 }, note: 'Carbon black is not a color. It is a cheat, and it copies cleanly.', hpMul: 1.45, reward: 30, groups: [{ type: 'copy', count: 8, interval: 0.86 }] },
-  { name: 'Opera Violet', color: { h: 272, s: 64, l: 50 }, note: 'The curtain they boiled into navy. It grew back in the Well, offended.', hpMul: 1.5, reward: 32, groups: [{ type: 'auditor', count: 3, interval: 1.45 }, { type: 'clerk', count: 8, interval: 0.48 }] },
-  { name: 'Whiteout', color: { h: 200, s: 8, l: 86 }, note: 'Whiteout does not erase. It asks the eye to stop insisting.', hpMul: 1.6, reward: 34, groups: [{ type: 'warden', count: 4, interval: 1.3 }, { type: 'moth', count: 8, interval: 0.32 }] },
-  { name: 'Overtime Amber', color: { h: 36, s: 84, l: 52 }, note: 'After the twelfth hour the amber lamps are officially a rumor.', hpMul: 1.7, reward: 34, groups: [{ type: 'tape', count: 8, interval: 0.55 }, { type: 'runner', count: 10, interval: 0.3 }, { type: 'clerk', count: 6, interval: 0.42 }] },
-  { name: 'Second-Act Crimson', color: { h: 356, s: 74, l: 46 }, note: 'Crimson is classified as a warning, which is how they hope you will miss the love in it.', hpMul: 1.82, reward: 36, groups: [{ type: 'cabinet', count: 6, interval: 1.05 }, { type: 'tape', count: 6, interval: 0.6 }] },
-  { name: 'Duplicate Lilac', color: { h: 286, s: 50, l: 64 }, note: 'Lilac, duplicated until it means nothing. Meaninglessness is a kind of beige.', hpMul: 1.78, reward: 36, groups: [{ type: 'copy', count: 7, interval: 0.8 }, { type: 'swatch', count: 6, interval: 0.48 }] },
-  { name: 'Night-Moth Silver', color: { h: 220, s: 16, l: 74 }, note: 'Silver is what moonlight becomes after a committee.', hpMul: 1.62, reward: 34, groups: [{ type: 'moth', count: 18, interval: 0.26 }, { type: 'runner', count: 8, interval: 0.3 }] },
-  { name: 'Tram Green', color: { h: 152, s: 48, l: 40 }, note: 'The 1911 tram. Children who never saw it still know this green by heart.', hpMul: 2.0, reward: 40, groups: [{ type: 'auditor', count: 4, interval: 1.2 }, { type: 'warden', count: 3, interval: 1.25 }, { type: 'clerk', count: 8, interval: 0.4 }] },
-  { name: 'Redacted Violet', color: { h: 276, s: 72, l: 46 }, note: 'Violet with a line through its name. The color remains. Names are how they get you.', hpMul: 2.15, reward: 42, groups: [{ type: 'cabinet', count: 7, interval: 0.95 }, { type: 'tape', count: 6, interval: 0.5 }, { type: 'moth', count: 8, interval: 0.28 }] },
-  { name: 'Catastrophe Umber', color: { h: 18, s: 42, l: 32 }, note: 'Umber is the color of a glove after the hand has gone.', hpMul: 2.3, reward: 46, groups: [{ type: 'warden', count: 6, interval: 1.05 }, { type: 'auditor', count: 4, interval: 1.05 }] },
-  { name: 'The Seal', color: { h: 40, s: 62, l: 48 }, note: 'The Commissioner signs in a hue that is only a signature. Do not let the pen finish.', hpMul: 1.75, reward: 60, bossHp: 1750, groups: [{ type: 'seal', count: 1, interval: 0.4 }, { type: 'clerk', count: 8, interval: 0.7 }, { type: 'runner', count: 6, interval: 0.38 }] },
-  { name: 'After-Gavel Gold', color: { h: 46, s: 80, l: 52 }, note: 'Gold, after the gavel. It sounds expensive and photographs as gray.', hpMul: 2.35, reward: 46, groups: [{ type: 'copy', count: 8, interval: 0.72 }, { type: 'warden', count: 4, interval: 1.1 }, { type: 'swatch', count: 6, interval: 0.46 }] },
-  { name: 'Comet Orange', color: { h: 14, s: 90, l: 54 }, note: 'An orange nobody agrees they saw. Comets are difficult to file. That is the point.', hpMul: 1.9, reward: 54, bossHp: 1500, groups: [{ type: 'moth', count: 12, interval: 0.28 }, { type: 'seal', count: 1, interval: 0.3 }, { type: 'swatch', count: 6, interval: 0.5 }] },
-  { name: 'Polite Blue', color: { h: 208, s: 46, l: 48 }, note: 'The last polite blue. If it goes, the sky will need a permit.', hpMul: 2.55, reward: 50, groups: [{ type: 'auditor', count: 6, interval: 0.9 }, { type: 'warden', count: 5, interval: 1.0 }, { type: 'tape', count: 8, interval: 0.48 }] },
-  { name: "Iride's Window", color: { h: 168, s: 46, l: 52 }, note: 'She never named this one. It looks, depending on the hour, like a window.', hpMul: 2.2, reward: 72, bossHp: 1650, groups: [{ type: 'seal', count: 2, interval: 4.2 }, { type: 'warden', count: 4, interval: 1.05 }, { type: 'auditor', count: 4, interval: 0.95 }, { type: 'moth', count: 10, interval: 0.3 }] }
+  { name: '레저 그레이', color: { h: 30, s: 18, l: 62 }, note: '앉으려던 사람들보다 더 오래 기다린 의자의 색.', hpMul: 1, reward: 16, groups: [{ type: 'clerk', count: 8, interval: 0.75 }] },
+  { name: '연필 노랑', color: { h: 48, s: 82, l: 54 }, note: '배달원은 노랑을 좋아한다. 긴박해 보여서, 목적으로 분류할 수 있다.', hpMul: 1, reward: 16, groups: [{ type: 'runner', count: 11, interval: 0.42 }] },
+  { name: '주의 크림', color: { h: 40, s: 42, l: 70 }, note: '크림은 아직 허용된다. 그래서 지고 있다.', hpMul: 1.08, reward: 18, groups: [{ type: 'clerk', count: 7, interval: 0.62 }, { type: 'runner', count: 6, interval: 0.4 }] },
+  { name: '캐비닛 오크', color: { h: 24, s: 46, l: 40 }, note: '캐비닛은 오크를 돌려받고 싶어 한다. 나무였던 걸 어렴풋이 기억한다.', hpMul: 1.12, reward: 22, groups: [{ type: 'cabinet', count: 3, interval: 1.35 }, { type: 'clerk', count: 6, interval: 0.55 }] },
+  { name: '풀린 장미', color: { h: 348, s: 62, l: 56 }, note: '1909년 장갑 가게가 단종한 장미. 테이프가 그 이름을 닫아 두고 있었다.', hpMul: 1.18, reward: 20, groups: [{ type: 'tape', count: 8, interval: 0.72 }] },
+  { name: '나방 날개 가루', color: { h: 220, s: 12, l: 72 }, note: '나방은 급여 명단에 없다. 날개 달린 청소 습관이다.', hpMul: 1.08, reward: 22, groups: [{ type: 'moth', count: 15, interval: 0.34 }] },
+  { name: '혼합 안건', color: { h: 18, s: 66, l: 54 }, note: '국도 순서를 지킬 줄 알게 되면 위험해진다.', hpMul: 1.28, reward: 24, groups: [{ type: 'clerk', count: 6, interval: 0.5 }, { type: 'runner', count: 6, interval: 0.38 }, { type: 'tape', count: 4, interval: 0.66 }] },
+  { name: '퍼레이드 백랍', color: { h: 210, s: 10, l: 64 }, note: '백랍은 아무도 이유를 닦지 않은 메달이 되는 것이다.', hpMul: 1.4, reward: 28, groups: [{ type: 'cabinet', count: 5, interval: 1.15 }, { type: 'clerk', count: 8, interval: 0.46 }, { type: 'runner', count: 5, interval: 0.34 }] },
+  { name: '훔친 살구색', color: { h: 16, s: 84, l: 54 }, note: '누군가 살구색을 챙긴다. 국은 나중에 그것을 주의 노랑으로 되판다.', hpMul: 1.36, reward: 26, groups: [{ type: 'swatch', count: 11, interval: 0.52 }, { type: 'runner', count: 4, interval: 0.36 }] },
+  { name: '카본 블랙', color: { h: 262, s: 22, l: 32 }, note: '카본 블랙은 색이 아니다. 속임수이며, 깔끔하게 복사된다.', hpMul: 1.45, reward: 30, groups: [{ type: 'copy', count: 8, interval: 0.86 }] },
+  { name: '오페라 보라', color: { h: 272, s: 64, l: 50 }, note: '그들이 끓여 남색으로 만든 커튼. 우물에서 기분이 상한 채 다시 자랐다.', hpMul: 1.5, reward: 32, groups: [{ type: 'auditor', count: 3, interval: 1.45 }, { type: 'clerk', count: 8, interval: 0.48 }] },
+  { name: 'Whiteout', color: { h: 200, s: 8, l: 86 }, note: '화이트아웃은 지우지 않는다. 눈에게 우기기를 멈추라고 청한다.', hpMul: 1.6, reward: 34, groups: [{ type: 'warden', count: 4, interval: 1.3 }, { type: 'moth', count: 8, interval: 0.32 }] },
+  { name: '초과근무 호박색', color: { h: 36, s: 84, l: 52 }, note: '열두 번째 시간이 지나면 호박색 등은 공식적으로 소문이다.', hpMul: 1.7, reward: 34, groups: [{ type: 'tape', count: 8, interval: 0.55 }, { type: 'runner', count: 10, interval: 0.3 }, { type: 'clerk', count: 6, interval: 0.42 }] },
+  { name: '2막의 크림슨', color: { h: 356, s: 74, l: 46 }, note: '크림슨은 경고로 분류된다. 그 안의 사랑을 놓치길 바라서다.', hpMul: 1.82, reward: 36, groups: [{ type: 'cabinet', count: 6, interval: 1.05 }, { type: 'tape', count: 6, interval: 0.6 }] },
+  { name: '복제된 라일락', color: { h: 286, s: 50, l: 64 }, note: '의미가 없어질 때까지 복제된 라일락. 무의미는 일종의 베이지다.', hpMul: 1.78, reward: 36, groups: [{ type: 'copy', count: 7, interval: 0.8 }, { type: 'swatch', count: 6, interval: 0.48 }] },
+  { name: '밤나방 은색', color: { h: 220, s: 16, l: 74 }, note: '은색은 달빛이 위원회를 거친 뒤의 모습이다.', hpMul: 1.62, reward: 34, groups: [{ type: 'moth', count: 18, interval: 0.26 }, { type: 'runner', count: 8, interval: 0.3 }] },
+  { name: '전차 초록', color: { h: 152, s: 48, l: 40 }, note: '1911년의 전차. 본 적 없는 아이들도 이 초록은 외우고 있다.', hpMul: 2.0, reward: 40, groups: [{ type: 'auditor', count: 4, interval: 1.2 }, { type: 'warden', count: 3, interval: 1.25 }, { type: 'clerk', count: 8, interval: 0.4 }] },
+  { name: '삭제된 보라', color: { h: 276, s: 72, l: 46 }, note: '이름에 줄이 그어진 보라. 색은 남는다. 이름이 당신을 잡는 방법이다.', hpMul: 2.15, reward: 42, groups: [{ type: 'cabinet', count: 7, interval: 0.95 }, { type: 'tape', count: 6, interval: 0.5 }, { type: 'moth', count: 8, interval: 0.28 }] },
+  { name: '파국 엄버', color: { h: 18, s: 42, l: 32 }, note: '엄버는 손이 떠난 뒤 장갑의 색이다.', hpMul: 2.3, reward: 46, groups: [{ type: 'warden', count: 6, interval: 1.05 }, { type: 'auditor', count: 4, interval: 1.05 }] },
+  { name: '인장', color: { h: 40, s: 62, l: 48 }, note: '위원장은 서명일 뿐인 색조로 서명한다. 펜이 끝나게 두지 마라.', hpMul: 1.75, reward: 60, bossHp: 1750, groups: [{ type: 'seal', count: 1, interval: 0.4 }, { type: 'clerk', count: 8, interval: 0.7 }, { type: 'runner', count: 6, interval: 0.38 }] },
+  { name: '의사봉 뒤의 금색', color: { h: 46, s: 80, l: 52 }, note: '의사봉 뒤의 금. 비싸게 들리지만 사진엔 회색으로 나온다.', hpMul: 2.35, reward: 46, groups: [{ type: 'copy', count: 8, interval: 0.72 }, { type: 'warden', count: 4, interval: 1.1 }, { type: 'swatch', count: 6, interval: 0.46 }] },
+  { name: '혜성 주황', color: { h: 14, s: 90, l: 54 }, note: '아무도 봤다고 합의하지 않는 주황. 혜성은 문서로 정리하기 어렵다. 그게 핵심이다.', hpMul: 1.9, reward: 54, bossHp: 1500, groups: [{ type: 'moth', count: 12, interval: 0.28 }, { type: 'seal', count: 1, interval: 0.3 }, { type: 'swatch', count: 6, interval: 0.5 }] },
+  { name: '공손한 파랑', color: { h: 208, s: 46, l: 48 }, note: '마지막 공손한 파랑. 이게 사라지면 하늘은 허가증이 필요해진다.', hpMul: 2.55, reward: 50, groups: [{ type: 'auditor', count: 6, interval: 0.9 }, { type: 'warden', count: 5, interval: 1.0 }, { type: 'tape', count: 8, interval: 0.48 }] },
+  { name: "이리데의 창", color: { h: 168, s: 46, l: 52 }, note: '그녀는 이것에 이름을 붙이지 않았다. 시간에 따라 창처럼 보인다.', hpMul: 2.2, reward: 72, bossHp: 1650, groups: [{ type: 'seal', count: 2, interval: 4.2 }, { type: 'warden', count: 4, interval: 1.05 }, { type: 'auditor', count: 4, interval: 0.95 }, { type: 'moth', count: 10, interval: 0.3 }] }
 ];
 
 const MARGIN = [
-  'In Pellucid, color was once a public fountain. People drank from the Iris Well under the opera house and dreamed in extra hues. The tram company painted each car a green that would later require a permit.',
-  'The Bureau of Reasonable Tones was chartered to prevent chromatic riots. It discovered, in the same quarter, that a desaturated citizen is a cheaper one. Six tones stayed legal: Ledger Gray, Polite Cream, Caution Yellow, Stamp Red for warnings only, Night (a policy, not a color), and Municipal Blue, which was gray with a rumor attached.',
-  'Madame Iride resigned the morning they boiled the opera’s violet curtain down into navy. Above a closed glove shop she kept a stillroom, sealed a private branch of the pigment mains, and taught the pipes to dream. Dreaming pipes are embarrassed to be predictable. Each night they choose a new route. Auditors can walk only the glass.',
-  'You are Lumen Vetch, hired because you still flinch when something beautiful is filed. The quill reintroduces red until a clerk remembers and resigns. The bell thickens the air. The loom itemizes. The fan argues in several wavelengths. The siphon is a cup of the Well, and it makes the other instruments braver. Between dockets the pipes sleep. Iride leaves the color’s name in the margin.'
+  '펠루시드에서 색은 한때 공공 분수였다. 사람들은 오페라 극장 아래 아이리스 우물의 물을 마시며 덤으로 얻은 색조를 꿈꿨다. 전차 회사는 훗날 허가증이 필요해질 초록으로 모든 차량을 칠했다.',
+  '합리색조국은 색채 폭동을 막기 위해 설립되었다. 같은 분기에 국은 채도가 빠진 시민이 더 싸게 먹힌다는 걸 알아냈다. 여섯 색조만 합법으로 남았다. 레저 그레이, 공손한 크림, 주의 노랑, 경고 전용 도장 빨강, 밤(색이 아니라 방침), 그리고 소문이 붙은 회색인 시청 파랑.',
+  '마담 이리데는 오페라의 보라색 커튼이 끓여져 남색이 된 아침에 사직했다. 문 닫은 장갑 가게 위에 정적실을 두고 색소 본관의 사설 지선을 봉인한 뒤, 배관에게 꿈꾸는 법을 가르쳤다. 꿈꾸는 배관은 뻔해지는 것을 부끄러워한다. 밤마다 새 경로를 고른다. 감사관은 유리 위로만 걸을 수 있다.',
+  '당신은 루멘 베치다. 아름다운 것이 문서로 정리될 때 여전히 움찔하기에 고용되었다. 깃펜은 서기가 기억하고 사직할 때까지 붉은색을 다시 들여온다. 종은 공기를 짙게 한다. 베틀은 항목별로 청구한다. 부채는 여러 파장으로 논쟁한다. 사이펀은 우물의 한 잔이며 다른 기구를 더 용감하게 만든다. 안건 사이에 배관은 잠든다. 이리데는 여백에 색의 이름을 남긴다.'
 ];
 
 const state = {
@@ -761,7 +761,7 @@ function activeWave() {
 
 function liveColor(wave) {
   if (!wave) return { h: 30, s: 20, l: 60 };
-  if (wave.name === "Iride's Window") {
+  if (wave.name === "이리데의 창") {
     return { h: (wave.color.h + Math.sin(state.time * 0.45) * 22 + 360) % 360, s: 52, l: wave.color.l };
   }
   return wave.color;
@@ -773,11 +773,11 @@ function cssColor(c, alpha) {
 }
 
 function watchName(i) {
-  if (i < 6) return 'First watch';
-  if (i < 12) return 'Second watch';
-  if (i < 18) return 'Third watch';
-  if (i < 23) return 'The small hours';
-  return 'Almost dawn';
+  if (i < 6) return '첫 당직';
+  if (i < 12) return '두 번째 당직';
+  if (i < 18) return '세 번째 당직';
+  if (i < 23) return '새벽녘';
+  return '동트기 직전';
 }
 
 function selectedTower() {
@@ -885,7 +885,7 @@ function startWave() {
   if (typeof performance !== 'undefined' && performance.now() < (state.resumeAt || 0)) return;
   if (!state.towers.length && hasDom() && !state.confirmEmpty) {
     state.confirmEmpty = true;
-    toast('The plaster is still empty. Open again if you mean to.');
+    toast('회반죽은 아직 비어 있습니다. 그럴 생각이라면 다시 여세요.');
     return;
   }
   state.confirmEmpty = false;
@@ -1262,7 +1262,7 @@ function closeDocket() {
   if (state.waveIndex >= WAVES.length) {
     state.phase = 'won';
     state.ended = true;
-    announce('Dawn comes in a color without a form.');
+    announce('새벽이 형체 없는 색으로 찾아온다.');
     sfx('win');
     openWin();
   } else {
@@ -1319,13 +1319,13 @@ function placeAt(c, r) {
     return;
   }
   if (state.pathSet.has(keyOf(c, r))) {
-    toast('The glass is not yours to build on.');
+    toast('유리 위에는 건설할 수 없습니다.');
     return;
   }
   if (!canPlace(c, r)) return;
   const def = TOWERS[state.armed];
   if (state.gold < def.cost) {
-    toast('Not enough pigment.');
+    toast('색소가 부족합니다.');
     sfx('deny');
     return;
   }
@@ -1354,7 +1354,7 @@ function upgradeSelected() {
   if (tower.level >= 4) return;
   const next = TOWERS[tower.kind].levels[tower.level + 1];
   if (state.gold < next.cost) {
-    toast('Not enough pigment to tune.');
+    toast('조율할 색소가 부족합니다.');
     sfx('deny');
     return;
   }
@@ -2013,14 +2013,14 @@ function statBits(st) {
   if (st.gilt) bits.push('+' + st.gilt + ' pigment on resigning');
   if (st.splash && !st.sweep) bits.push('Splash ' + st.splash);
   if (st.pierce) bits.push('Through ' + (1 + st.pierce) + ' bodies');
-  if (st.ignoreArmor) bits.push('Ignores armor');
+  if (st.ignoreArmor) bits.push('방어구 무시');
   if (st.execute) bits.push('Resigns below ' + Math.round(st.execute * 100) + '%');
-  if (st.phantom) bits.push('A second, fainter stroke');
+  if (st.phantom) bits.push('더 희미한 두 번째 획');
   if (st.linger && st.linger > 0.3) bits.push('Lingers ' + st.linger + 's');
   if (st.freeze) bits.push('Peal freezes ' + st.freeze + 's');
   if (st.chains) bits.push('Bends to ' + st.chains + ' more');
-  if (st.sweep) bits.push('Addresses the whole reach');
-  if (st.spread) bits.push('Knot spreads');
+  if (st.sweep) bits.push('사거리 전체에 말을 건다');
+  if (st.spread) bits.push('매듭이 퍼진다');
   if (st.aura) bits.push('Neighbors +' + Math.round(st.aura * 100) + '%');
   if (st.cometEvery) bits.push('Every ' + st.cometEvery + 'th shot is a comet');
   return bits.join(' · ');
@@ -2097,7 +2097,7 @@ function syncDetail(force) {
     const st = statsOf(tower);
     const next = tower.level < 4 ? def.levels[tower.level + 1] : null;
     const modes = ['first', 'last', 'strong', 'near'];
-    const labels = { first: 'Nearest the Well', last: 'Nearest the valve', strong: 'Strongest', near: 'Closest' };
+    const labels = { first: '우물에 가장 가까운 것', last: '밸브에 가장 가까운 것', strong: 'Strongest', near: 'Closest' };
     root.innerHTML =
       '<h3>' + esc(st.name) + '</h3>' +
       '<p>' + esc(def.flavor) + '</p>' +
@@ -2107,7 +2107,7 @@ function syncDetail(force) {
       ).join('') + '</div>' +
       (next
         ? '<button type="button" class="upgrade" id="upgradeBtn">' + esc(next.name) + ' · ' + next.cost + ' pigment</button><p>' + esc(next.desc) + '</p>'
-        : '<p>This instrument is fully tuned.</p>') +
+        : '<p>이 기구는 완전히 조율되었습니다.</p>') +
       '<div class="row"><button type="button" class="sell" id="sellBtn">Melt down · ' + Math.floor(tower.invested * 0.6) + ' pigment</button></div>';
     root.querySelectorAll('[data-mode]').forEach(btn => btn.addEventListener('click', () => cycleTarget(btn.dataset.mode)));
     const up = document.getElementById('upgradeBtn');
@@ -2126,7 +2126,7 @@ function syncDetail(force) {
       '<p>' + esc(st.desc) + ' Four tunings wait after it is set on the plaster.</p>';
     return;
   }
-  root.innerHTML = '<h3>Bare plaster</h3><p>Arm an instrument, then touch a tile that is not glass. Between dockets the pipes sleep, which is the courteous time to tune.</p>';
+  root.innerHTML = '<h3>맨 회반죽</h3><p>기구를 장착한 뒤 유리가 아닌 타일을 터치하세요. 안건 사이에는 배관이 잠들며, 조율하기에 정중한 시간입니다.</p>';
 }
 
 function syncPips() {
@@ -2153,18 +2153,18 @@ function syncStatus() {
   const dot = document.getElementById('hueDot');
   const shown = state.phase === 'won' ? WAVES.length : state.waveIndex + 1;
   if (watch) watch.textContent = state.phase === 'won' ? 'Dawn' : watchName(state.waveIndex);
-  if (num) num.textContent = state.phase === 'won' ? 'All 24 dockets closed' : 'Docket ' + shown + ' / ' + WAVES.length;
+  if (num) num.textContent = state.phase === 'won' ? '24개 안건 모두 종결' : 'Docket ' + shown + ' / ' + WAVES.length;
   if (name) name.textContent = wave.name;
   const col = liveColor(wave);
   if (dot) dot.style.background = cssColor(col);
-  if (note) note.innerHTML = esc(wave.note) + '<cite>Iride, in the margin</cite>';
+  if (note) note.innerHTML = esc(wave.note) + '<cite>여백의 이리데</cite>';
   let status = '';
   if (state.phase === 'build') status = 'The pipes are sleeping. ' + wave.name + ' is next — ' + wave.reward + ' pigment if the Well holds.';
-  else if (state.phase === 'combat' && state.paused) status = 'Held. The ink is waiting. You may still tune.';
+  else if (state.phase === 'combat' && state.paused) status = '보류. 잉크가 기다립니다. 아직 조율할 수 있습니다.';
   else if (state.phase === 'combat') status = 'The mains are open. ' + state.enemies.length + ' still on the glass.';
-  else if (state.phase === 'won') status = 'Dawn is in the room.';
-  else if (state.phase === 'lost') status = 'The filing went through.';
-  else status = 'The stillroom is lit. The pipes have not chosen to move yet.';
+  else if (state.phase === 'won') status = '새벽이 방 안에 있습니다.';
+  else if (state.phase === 'lost') status = '서류가 접수되었습니다.';
+  else status = '정적실에 불이 켜졌습니다. 배관은 아직 움직이기로 하지 않았습니다.';
   if (line && line.textContent !== status) line.textContent = status;
   const seedLine = document.getElementById('seedLine');
   if (seedLine) seedLine.textContent = 'Pipes ' + (state.seed >>> 0).toString(16).toUpperCase().padStart(8, '0');
@@ -2173,7 +2173,7 @@ function syncStatus() {
     if (state.phase === 'build') {
       const cooling = typeof performance !== 'undefined' && performance.now() < (state.resumeAt || 0);
       start.disabled = cooling;
-      start.textContent = state.waveIndex > 0 ? 'Open the next docket' : 'Open the mains';
+      start.textContent = state.waveIndex > 0 ? '다음 안건 열기' : '본관 열기';
       start.classList.toggle('ready', !cooling);
     } else if (state.phase === 'combat') {
       start.disabled = true;
@@ -2182,7 +2182,7 @@ function syncStatus() {
     } else {
       start.disabled = true;
       start.classList.remove('ready');
-      start.textContent = 'The shift is over';
+      start.textContent = '근무 종료';
     }
   }
   const pauseBtn = document.getElementById('pauseBtn');
@@ -2234,17 +2234,17 @@ function openSheet(html) {
 
 function openIntro() {
   openSheet(
-    '<p class="kicker">Night shift · Bureau of Reasonable Tones</p>' +
-    '<h2 id="sheetTitle">The stillroom is lit</h2>' +
-    '<p>Madame Iride resigned the day they boiled the opera’s violet curtain down into navy. She kept one room above a glove shop, and a private branch of the pigment mains. The pipes dream, so the route is different every night. The Bureau can only walk the glass.</p>' +
-    '<p>You are Lumen Vetch. The auditors are employees: clerks, pencils, cabinets, tape that regrows, moths, thieves, copies, whiteout, and, on the worst nights, a Commissioner whose signature deletes a color. Your instruments do not quite kill. They remind. A fully convinced auditor resigns in a burst of pigment.</p>' +
+    '<p class="kicker">야간 근무 · 합리색조국</p>' +
+    '<h2 id="sheetTitle">정적실에 불이 켜졌습니다</h2>' +
+    '<p>마담 이리데는 오페라의 보라색 커튼이 끓여져 남색이 된 날 사직했다. 그녀는 장갑 가게 위의 방 하나와 색소 본관의 사설 지선을 지켰다. 배관은 꿈을 꾸므로 경로가 밤마다 다르다. 국은 유리 위로만 걸을 수 있다.</p>' +
+    '<p>당신은 루멘 베치다. 감사관은 직원이다. 서기, 연필, 캐비닛, 다시 자라는 테이프, 나방, 도둑, 복사본, 화이트아웃, 그리고 최악의 밤엔 서명이 색 하나를 지우는 위원장. 당신의 기구는 죽이지 않는다. 상기시킬 뿐이다. 완전히 설득된 감사관은 색소를 터뜨리며 사직한다.</p>' +
     '<ol class="rules">' +
-    '<li>Arm an instrument, then touch bare plaster. Never the glass.</li>' +
-    '<li>Open the mains when you are ready. Between dockets the pipes sleep, and that is when you tune.</li>' +
-    '<li>If they reach the Well, a hue is filed. Twenty hues, and the city wakes reasonable.</li>' +
+    '<li>기구를 장착한 뒤 맨 회반죽을 터치하세요. 유리는 안 됩니다.</li>' +
+    '<li>준비되면 본관을 여세요. 안건 사이에는 배관이 잠들며, 그때가 조율할 때입니다.</li>' +
+    '<li>그들이 우물에 닿으면 색조 하나가 접수됩니다. 색조 스무 개가 되면 도시는 합리적으로 깨어납니다.</li>' +
     '</ol>' +
-    '<button type="button" class="primary" data-act="begin">Take the night shift</button>' +
-    '<details><summary>The longer margin</summary>' +
+    '<button type="button" class="primary" data-act="begin">야간 근무 시작</button>' +
+    '<details><summary>더 긴 여백</summary>' +
     MARGIN.map(p => '<p>' + esc(p) + '</p>').join('') +
     '</details>'
   );
@@ -2266,24 +2266,24 @@ function openLedger() {
       '</p></div>';
   }).join('');
   openSheet(
-    '<p class="kicker">Stillroom ledger</p><h2 id="sheetTitle">What the night contains</h2>' +
+    '<p class="kicker">정적실 장부</p><h2 id="sheetTitle">밤이 품은 것</h2>' +
     '<p>' + MARGIN[3] + '</p>' +
-    '<h3>Instruments</h3>' + towers +
-    '<h3>The docket</h3>' + foes +
-    '<h3>Manners</h3><p>Nearest the Well is the usual aim. Bells buy time. Quills, once tuned, ignore armor. Thread ignores drawers and pays you. Fans answer swarms. The siphon is slow, heavy, and eventually generous to its neighbors. Auditors make instruments unsure. Wardens crack at half health. Copies become two. Thieves spend pigment if they arrive.</p>' +
-    '<button type="button" class="primary" data-act="close">Back to the bench</button>'
+    '<h3>기구</h3>' + towers +
+    '<h3>안건</h3>' + foes +
+    '<h3>예절</h3><p>우물에 가장 가까운 쪽을 노리는 것이 보통입니다. 종은 시간을 법니다. 깃펜은 조율되면 방어구를 무시합니다. 실은 서랍을 무시하고 당신에게 돈을 줍니다. 부채는 떼에 대응합니다. 사이펀은 느리고 무거우며 결국 이웃에게 후해집니다. 감사관은 기구를 불안하게 만듭니다. 간수는 체력 절반에서 깨집니다. 복사본은 둘이 됩니다. 도둑은 도착하면 색소를 씁니다.</p>' +
+    '<button type="button" class="primary" data-act="close">작업대로 돌아가기</button>'
   );
 }
 
 function openWin() {
   const chips = state.cleared.map(w => '<span class="chip" style="box-shadow:inset 0 0 0 2px ' + cssColor(w.color) + '">' + esc(w.name) + '</span>').join('');
   openSheet(
-    '<p class="kicker">Dawn</p><h2 id="sheetTitle">A color without a form</h2>' +
-    '<p>Dawn finds the Well a little deeper. Somewhere a tram is green again. The Bureau will call the night a clerical error, which is the only kind of miracle their stationery allows.</p>' +
+    '<p class="kicker">새벽</p><h2 id="sheetTitle">형체 없는 색</h2>' +
+    '<p>새벽은 우물이 조금 더 깊어졌음을 알려 준다. 어딘가에서 전차가 다시 초록이 된다. 국은 이 밤을 사무 착오라 부를 것이다. 그들의 문구류가 허락하는 유일한 기적이다.</p>' +
     '<p>' + state.kills + ' auditors resigned. ' + state.lives + ' hues are still in the Well.</p>' +
     '<div class="chips">' + chips + '</div>' +
-    '<button type="button" class="primary" data-act="fresh">A different night</button>' +
-    '<button type="button" class="secondary" data-act="retry">These same pipes</button>'
+    '<button type="button" class="primary" data-act="fresh">다른 밤</button>' +
+    '<button type="button" class="secondary" data-act="retry">같은 배관으로</button>'
   );
 }
 
@@ -2291,20 +2291,20 @@ function openLoss() {
   const wave = activeWave();
   const saved = state.cleared.map(w => esc(w.name)).join(', ') || 'nothing with a name';
   openSheet(
-    '<p class="kicker">Filed</p><h2 id="sheetTitle">The filing went through</h2>' +
+    '<p class="kicker">접수됨</p><h2 id="sheetTitle">서류가 접수되었습니다</h2>' +
     '<p>' + esc(wave.name) + ' left the city. Pellucid will wake reasonable, and no one will quite explain the fruit.</p>' +
     '<p>You kept ' + state.cleared.length + ' of 24: ' + saved + '.</p>' +
-    '<button type="button" class="primary" data-act="retry">Try these pipes again</button>' +
-    '<button type="button" class="secondary" data-act="fresh">A different night</button>'
+    '<button type="button" class="primary" data-act="retry">이 배관으로 다시 도전</button>' +
+    '<button type="button" class="secondary" data-act="fresh">다른 밤</button>'
   );
 }
 
 function openConfirm() {
   openSheet(
-    '<p class="kicker">Abandon the shift?</p><h2 id="sheetTitle">The pipes will forget this route</h2>' +
-    '<p>Pigment, tunings, and the colors saved tonight will be set down.</p>' +
-    '<button type="button" class="primary" data-act="fresh">A different night</button>' +
-    '<button type="button" class="secondary" data-act="close">Stay</button>'
+    '<p class="kicker">근무를 포기할까요?</p><h2 id="sheetTitle">배관이 이 경로를 잊습니다</h2>' +
+    '<p>색소, 조율, 오늘 밤 저장한 색은 내려놓게 됩니다.</p>' +
+    '<button type="button" class="primary" data-act="fresh">다른 밤</button>' +
+    '<button type="button" class="secondary" data-act="close">머무르기</button>'
   );
 }
 
@@ -2322,15 +2322,15 @@ function beginShift() {
   state.phase = 'build';
   closeSheet();
   syncAll();
-  toast('The plaster takes instruments. The glass does not.');
-  announce('The night shift has begun.');
+  toast('회반죽은 기구를 받습니다. 유리는 받지 않습니다.');
+  announce('야간 근무가 시작되었습니다.');
 }
 
 function beginFresh() {
   newGame((Math.random() * 0x100000000) >>> 0, false);
   ensureAudio();
   sfx('ui');
-  toast('The pipes have dreamed a new route.');
+  toast('배관이 새 경로를 꿈꿨습니다.');
 }
 
 function beginRetry() {
@@ -2458,7 +2458,7 @@ function frame(ts) {
 }
 
 function boot() {
-  if (WAVES.length < 20) throw new Error('The docket is short.');
+  if (WAVES.length < 20) throw new Error('안건이 짧습니다.');
   TOWER_ORDER.forEach(id => {
     if (!TOWERS[id] || TOWERS[id].levels.length !== 5) throw new Error('Tunings missing for ' + id);
   });

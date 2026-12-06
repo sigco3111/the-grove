@@ -483,13 +483,13 @@
         <p class="help-text">• 타워 종류 선택 → 빈 땅 클릭<br>
         • 설치된 타워 클릭 → 업그레이드 / 판매<br>
         • 웨이브 사이에는 자유롭게 건설할 수 있습니다<br>
-        • Path is random every game</p>
+        • 매 게임 길이 무작위로 바뀝니다</p>
       </div>
     </aside>
   </div>
 
   <footer>
-    <div id="message">Place your first Shadowpuffs, then start the wave.</div>
+    <div id="message">첫 그림자 퍼프를 배치한 뒤 웨이브를 시작하세요.</div>
     <button class="btn btn-next" id="btn-next" disabled>웨이브 1 시작</button>
   </footer>
 </div>
@@ -524,24 +524,24 @@
       id: 'puffshot',
       name: 'Puffshot',
       icon: '👁️',
-      desc: 'Fast single-target puffs',
+      desc: '빠른 단일 대상 퍼프',
       baseCost: 55,
       color: '#ff9ecd',
       range: 110,
       fireRate: 0.55,
       damage: 12,
       upgrades: [
-        { cost: 40, dmg: 1.4, range: 1.1, rate: 0.9, label: 'Sharper Gaze' },
-        { cost: 70, dmg: 1.5, range: 1.15, rate: 0.85, label: 'Twin Peepers' },
+        { cost: 40, dmg: 1.4, range: 1.1, rate: 0.9, label: '더 날카로운 응시' },
+        { cost: 70, dmg: 1.5, range: 1.15, rate: 0.85, label: '쌍둥이 관찰자' },
         { cost: 110, dmg: 1.6, range: 1.2, rate: 0.8, label: 'All-Seeing' },
-        { cost: 160, dmg: 1.8, range: 1.25, rate: 0.7, label: 'Void Stare' }
+        { cost: 160, dmg: 1.8, range: 1.25, rate: 0.7, label: '공허의 응시' }
       ]
     },
     {
       id: 'boomberry',
       name: 'Boomberry',
       icon: '💣',
-      desc: 'Exploding berry AoE',
+      desc: '폭발하는 베리 범위 공격',
       baseCost: 85,
       color: '#fb7185',
       range: 90,
@@ -549,17 +549,17 @@
       damage: 28,
       aoe: 55,
       upgrades: [
-        { cost: 55, dmg: 1.35, range: 1.05, rate: 0.95, aoe: 1.15, label: 'Ripe Burst' },
-        { cost: 90, dmg: 1.45, range: 1.1, rate: 0.9, aoe: 1.25, label: 'Cluster Seeds' },
+        { cost: 55, dmg: 1.35, range: 1.05, rate: 0.95, aoe: 1.15, label: '익은 폭발' },
+        { cost: 90, dmg: 1.45, range: 1.1, rate: 0.9, aoe: 1.25, label: '군집 씨앗' },
         { cost: 140, dmg: 1.55, range: 1.15, rate: 0.85, aoe: 1.35, label: 'Overripe' },
-        { cost: 200, dmg: 1.7, range: 1.2, rate: 0.75, aoe: 1.5, label: 'Cataclysm Berry' }
+        { cost: 200, dmg: 1.7, range: 1.2, rate: 0.75, aoe: 1.5, label: '대재앙 베리' }
       ]
     },
     {
       id: 'chillwisp',
       name: 'Chillwisp',
       icon: '❄️',
-      desc: 'Slows enemies in aura',
+      desc: '오라 안의 적을 둔화',
       baseCost: 70,
       color: '#67e8f9',
       range: 100,
@@ -567,9 +567,9 @@
       damage: 6,
       slow: 0.55,
       upgrades: [
-        { cost: 45, dmg: 1.3, range: 1.1, rate: 0.9, slow: 0.9, label: 'Deeper Frost' },
-        { cost: 75, dmg: 1.4, range: 1.15, rate: 0.85, slow: 0.85, label: 'Ice Halo' },
-        { cost: 120, dmg: 1.5, range: 1.25, rate: 0.8, slow: 0.75, label: 'Glacial Grip' },
+        { cost: 45, dmg: 1.3, range: 1.1, rate: 0.9, slow: 0.9, label: '더 깊은 서리' },
+        { cost: 75, dmg: 1.4, range: 1.15, rate: 0.85, slow: 0.85, label: '얼음 후광' },
+        { cost: 120, dmg: 1.5, range: 1.25, rate: 0.8, slow: 0.75, label: '빙하의 손아귀' },
         { cost: 180, dmg: 1.65, range: 1.3, rate: 0.7, slow: 0.65, label: '절대 영도' }
       ]
     },
@@ -577,24 +577,24 @@
       id: 'thornling',
       name: 'Thornling',
       icon: '🌹',
-      desc: 'High damage, slow fire',
+      desc: '높은 피해, 느린 발사',
       baseCost: 95,
       color: '#a78bfa',
       range: 150,
       fireRate: 1.8,
       damage: 55,
       upgrades: [
-        { cost: 60, dmg: 1.4, range: 1.1, rate: 0.95, label: 'Barbed Tips' },
-        { cost: 100, dmg: 1.55, range: 1.15, rate: 0.9, label: 'Venom Thorns' },
-        { cost: 155, dmg: 1.7, range: 1.2, rate: 0.85, label: 'Night Rose' },
-        { cost: 230, dmg: 2.0, range: 1.3, rate: 0.75, label: 'Blackthorn Sovereign' }
+        { cost: 60, dmg: 1.4, range: 1.1, rate: 0.95, label: '가시 돋은 끝' },
+        { cost: 100, dmg: 1.55, range: 1.15, rate: 0.9, label: '독 가시' },
+        { cost: 155, dmg: 1.7, range: 1.2, rate: 0.85, label: '밤장미' },
+        { cost: 230, dmg: 2.0, range: 1.3, rate: 0.75, label: '검은가시 군주' }
       ]
     },
     {
       id: 'gloomlet',
       name: 'Gloomlet',
       icon: '🕸️',
-      desc: 'Rapid multi-shots + poison',
+      desc: '빠른 다중 사격 + 독',
       baseCost: 75,
       color: '#c084fc',
       range: 95,
@@ -602,10 +602,10 @@
       damage: 7,
       poison: 3,
       upgrades: [
-        { cost: 50, dmg: 1.3, range: 1.05, rate: 0.9, poison: 1.4, label: 'Sticky Webs' },
-        { cost: 85, dmg: 1.4, range: 1.1, rate: 0.85, poison: 1.6, label: 'Toxin Spray' },
-        { cost: 130, dmg: 1.5, range: 1.15, rate: 0.75, poison: 1.9, label: 'Shadow Swarm' },
-        { cost: 190, dmg: 1.7, range: 1.2, rate: 0.65, poison: 2.3, label: 'Nightmare Nest' }
+        { cost: 50, dmg: 1.3, range: 1.05, rate: 0.9, poison: 1.4, label: '끈적한 거미줄' },
+        { cost: 85, dmg: 1.4, range: 1.1, rate: 0.85, poison: 1.6, label: '독소 분사' },
+        { cost: 130, dmg: 1.5, range: 1.15, rate: 0.75, poison: 1.9, label: '그림자 떼' },
+        { cost: 190, dmg: 1.7, range: 1.2, rate: 0.65, poison: 2.3, label: '악몽 둥지' }
       ]
     }
   ];
@@ -813,7 +813,7 @@
       gamePhase = 'intermission';
       document.getElementById('btn-next').disabled = false;
       document.getElementById('btn-next').textContent = `Start Wave ${waveIndex + 1}`;
-      setMessage(`Wave cleared. The shadows deepen. Upgrade or place more before the next cheer arrives.`, true);
+      setMessage(`웨이브 클리어. 그림자가 깊어집니다. 다음 환호가 오기 전에 업그레이드하거나 더 배치하세요.`, true);
       // subtle dark reward
       gold += 15 + waveIndex * 2;
       updateUI();
@@ -940,7 +940,7 @@
         ${stats.slow ? `<div class="stat-row"><span>Slow</span><span>${Math.round((1-stats.slow)*100)}%</span></div>` : ''}
         ${stats.poison ? `<div class="stat-row"><span>Poison</span><span>${stats.poison.toFixed(1)}/s</span></div>` : ''}
         <button class="btn btn-upgrade" id="btn-up" ${(!canUp || gold < upCost || gamePhase !== 'intermission') ? 'disabled' : ''}>
-          ${canUp ? `Upgrade: ${upLabel} (💰${upCost})` : 'Maximum Darkness'}
+          ${canUp ? `Upgrade: ${upLabel} (💰${upCost})` : '최대 어둠'}
         </button>
         <button class="btn btn-sell" id="btn-sell">Sell for 💰${sellValue(selectedTower)}</button>
       `;
@@ -1025,7 +1025,7 @@
     for (let i = 1; i < path.length; i++) ctx.lineTo(path[i].x, path[i].y);
     ctx.stroke();
 
-    // center dashed "story thread"
+    // center dashed "이야기 가닥"
     ctx.setLineDash([8, 10]);
     ctx.strokeStyle = 'rgba(196, 181, 253, 0.35)';
     ctx.lineWidth = 2;
@@ -1445,7 +1445,7 @@
   function showEnd(won) {
     const ov = document.getElementById('end-overlay');
     ov.classList.remove('hidden');
-    document.getElementById('end-title').textContent = won ? 'The Gloom Prevails' : 'Cheer Has Broken Through';
+    document.getElementById('end-title').textContent = won ? '어둠이 이겼다' : '환호가 뚫고 들어왔다';
     document.getElementById('end-msg').innerHTML = won
       ? `You protected the dreamscape through 22 waves.<br>The Shadowpuffs rest… for now.<br><br>Score: <strong>${score}</strong>`
       : `The happy invaders reached the heart of the dream.<br>Perhaps next time the shadows will be thicker.<br><br>Score: <strong>${score}</strong>`;
@@ -1472,7 +1472,7 @@
     document.getElementById('btn-next').textContent = '웨이브 1 시작';
     document.getElementById('end-overlay').classList.add('hidden');
     document.getElementById('start-overlay').classList.add('hidden');
-    setMessage('Place Shadowpuffs on the dark grass, then begin the first wave.', true);
+    setMessage('어두운 잔디에 그림자 퍼프를 배치한 뒤 첫 웨이브를 시작하세요.', true);
     updateUI();
     renderSelectedInfo();
   }
@@ -1495,7 +1495,7 @@
   requestAnimationFrame(loop);
 
   // initial message while menu
-  setMessage('A fresh random path awaits. Ready when you are.');
+  setMessage('새 무작위 길이 기다립니다. 준비되면 시작하세요.');
 })();
 </script>
 </body>

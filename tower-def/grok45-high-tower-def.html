@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
-<title>Stitchlight Defense — The Quilted Sky</title>
+<title>스티치라이트 디펜스 — 누빔 하늘</title>
 <style>
   :root {
     --sky-top: #c9e4ff;
@@ -528,7 +528,7 @@
 </style>
 </head>
 <body>
-<a class="back-link" href="./index.html">← Arcade</a>
+<a class="back-link" href="./index.html">← 아케이드</a>
 <div id="toast" class="toast" role="status"></div>
 
 <div id="app">
@@ -537,12 +537,12 @@
       <div class="brand-mark" aria-hidden="true">🧵</div>
       <div>
         <h1>스티치라이트 디펜스</h1>
-        <p>The Quilted Sky</p>
+        <p>누빔 하늘</p>
       </div>
     </div>
     <div class="stats">
       <div class="stat hearts" title="Lives"><span class="ico">❤️</span><span id="lives">20</span></div>
-      <div class="stat coins" title="Thread coins"><span class="ico">🪙</span><span id="coins">120</span></div>
+      <div class="stat coins" title="실 코인"><span class="ico">🪙</span><span id="coins">120</span></div>
       <div class="stat wave" title="웨이브"><span class="ico">🌊</span><span id="waveLabel">0 / 24</span></div>
       <div class="stat score" title="점수"><span class="ico">⭐</span><span id="score">0</span></div>
     </div>
@@ -551,17 +551,17 @@
   <div class="main">
     <div class="stage-wrap">
       <canvas id="game" width="900" height="560"></canvas>
-      <div id="stageHint" class="stage-hint">Select a tower, then tap a soft patch beside the seam</div>
+      <div id="stageHint" class="stage-hint">타워를 고른 뒤 솔기 옆 부드러운 천 조각을 탭하세요</div>
     </div>
 
     <aside class="sidebar">
       <section class="panel towers-panel">
-        <h2>Sewing Kit</h2>
+        <h2>바느질 키트</h2>
         <div class="tower-grid" id="towerGrid"></div>
       </section>
 
       <section class="panel detail" id="detailPanel">
-        <div class="empty">Pick a tower type or tap a placed tower to upgrade between waves.</div>
+        <div class="empty">타워 종류를 고르거나 설치된 타워를 탭해 웨이브 사이에 업그레이드하세요.</div>
       </section>
 
       <section class="panel">
@@ -576,7 +576,7 @@
   </div>
 
   <footer class="bottombar">
-    <div class="wave-msg" id="waveMsg"><strong>막간</strong> — place towers, then start the first wave.</div>
+    <div class="wave-msg" id="waveMsg"><strong>막간</strong> — 타워를 배치한 뒤 첫 웨이브를 시작하세요.</div>
     <div class="bottom-actions">
       <button class="btn btn-ghost" id="btnSpeed" title="게임 속도">1×</button>
       <button class="btn btn-primary" id="btnWave">웨이브 1 시작</button>
@@ -589,14 +589,14 @@
   <div class="modal">
     <div class="hero">🧵✨</div>
     <h2>스티치라이트 디펜스</h2>
-    <p>A living quilt drifts through the pastel sky. Unravelers march the golden seam — keep the Heart Patch whole!</p>
+    <p>살아 있는 누비이불이 파스텔 하늘을 떠다닙니다. 풀어헤치는 자들이 황금 솔기를 따라 행진합니다. 하트 패치를 온전히 지키세요!</p>
     <ul class="features">
-      <li><span>🪡</span> Five cozy towers, four upgrades each</li>
-      <li><span>🗺️</span> Brand-new random seam-path every run</li>
-      <li><span>🌊</span> 24 waves of thread-beasts &amp; bosses</li>
-      <li><span>⏸️</span> Upgrade freely between waves</li>
+      <li><span>🪡</span> 포근한 타워 5종, 각각 업그레이드 4개</li>
+      <li><span>🗺️</span> 매 판 완전히 새로운 무작위 솔기 길</li>
+      <li><span>🌊</span> 실 짐승과 보스 24웨이브</li>
+      <li><span>⏸️</span> 웨이브 사이에 자유롭게 업그레이드</li>
     </ul>
-    <button class="btn btn-primary" id="btnStart">Begin Sewing</button>
+    <button class="btn btn-primary" id="btnStart">바느질 시작</button>
   </div>
 </div>
 
@@ -605,9 +605,9 @@
   <div class="modal">
     <div class="hero" id="endHero">🎉</div>
     <h2 id="endTitle">승리!</h2>
-    <p id="endText">The quilt holds firm against the night.</p>
-    <div class="scoreline" id="endScore">Score: 0</div>
-    <button class="btn btn-primary" id="btnRestart">New Quilt</button>
+    <p id="endText">누비이불이 밤을 굳건히 버팁니다.</p>
+    <div class="scoreline" id="endScore">점수: 0</div>
+    <button class="btn btn-primary" id="btnRestart">새 누비이불</button>
   </div>
 </div>
 
@@ -690,12 +690,12 @@
   const TOWERS = {
     button: {
       id: "button",
-      name: "Button Barrage",
+      name: "단추 연발",
       emoji: "🔘",
       tag: "Rapid",
       color: "#5bb8ff",
       color2: "#2f8fd6",
-      desc: "Fires shiny buttons at the nearest Unraveler. Fast, precise, and cheap.",
+      desc: "가장 가까운 풀어헤치는 자에게 반짝이는 단추를 쏩니다. 빠르고 정확하며 저렴합니다.",
       baseCost: 50,
       upgrades: [
         { dmg: 8,  range: 120, rate: 2.6, cost: 0  },
@@ -706,12 +706,12 @@
     },
     pompom: {
       id: "pompom",
-      name: "Pom-Pom Mortar",
+      name: "폼폼 박격포",
       emoji: "🧶",
       tag: "Splash",
       color: "#ff7a59",
       color2: "#e85a3a",
-      desc: "Lobs fluffy pom-poms that burst into a cloud of yarn. Great for packs.",
+      desc: "폭신한 폼폼을 던져 털실 구름으로 터뜨립니다. 무리에 좋습니다.",
       baseCost: 85,
       upgrades: [
         { dmg: 14, range: 115, rate: 1.0, splash: 48, cost: 0  },
@@ -722,12 +722,12 @@
     },
     silk: {
       id: "silk",
-      name: "Silk Snare",
+      name: "실크 올가미",
       emoji: "🕸️",
       tag: "Slow",
       color: "#b48ef0",
       color2: "#8f6ad0",
-      desc: "Spins sticky silk that slows foes and nibbles with gentle DoT.",
+      desc: "끈적한 실크를 자아 적을 둔화시키고 약한 지속 피해를 줍니다.",
       baseCost: 70,
       upgrades: [
         { dmg: 3,  range: 110, rate: 1.8, slow: 0.45, slowT: 1.6, dot: 2, cost: 0  },
@@ -738,12 +738,12 @@
     },
     spindle: {
       id: "spindle",
-      name: "Static Spindle",
+      name: "정전기 방추",
       emoji: "⚡",
       tag: "Chain",
       color: "#f0b429",
       color2: "#d49610",
-      desc: "Crackles with static that leaps between Unravelers along the seam.",
+      desc: "솔기를 따라 풀어헤치는 자들 사이를 정전기가 튀어 지직거립니다.",
       baseCost: 110,
       upgrades: [
         { dmg: 16, range: 130, rate: 1.15, chain: 2, chainFall: 0.7, cost: 0  },
@@ -754,12 +754,12 @@
     },
     loom: {
       id: "loom",
-      name: "Warmth Loom",
+      name: "온기 베틀",
       emoji: "🌸",
       tag: "Aura",
       color: "#ff6b9d",
       color2: "#e84d82",
-      desc: "Weaves cozy auras that empower nearby towers and gently toast enemies.",
+      desc: "포근한 오라를 짜서 근처 타워를 강화하고 적을 살짝 그을립니다.",
       baseCost: 120,
       upgrades: [
         { dmg: 2,  range: 100, rate: 1.5, buff: 0.15, aura: 95,  cost: 0  },
@@ -780,13 +780,13 @@
       color: "#e8e0f0", color2: "#c8bdd8",
     },
     spool: {
-      name: "Spool Sprite",
+      name: "실패 요정",
       emoji: "🧵",
       hp: 55, speed: 52, reward: 14, armor: 1, radius: 13,
       color: "#ffb4c8", color2: "#e88aa8",
     },
     buttonbeast: {
-      name: "Button Beast",
+      name: "단추 야수",
       emoji: "🟤",
       hp: 140, speed: 32, reward: 22, armor: 4, radius: 16,
       color: "#c4a882", color2: "#9a7a55",
@@ -805,14 +805,14 @@
       resistSlow: 0.45,
     },
     tangle: {
-      name: "Tangle Titan",
+      name: "엉킴 타이탄",
       emoji: "🪢",
       hp: 520, speed: 26, reward: 60, armor: 6, radius: 22,
       color: "#7c6cff", color2: "#5548c0",
       boss: true,
     },
     unraveler: {
-      name: "Grand Unraveler",
+      name: "위대한 풀어헤치는 자",
       emoji: "👾",
       hp: 1100, speed: 22, reward: 120, armor: 8, radius: 26,
       color: "#3d2c4a", color2: "#6b4d7a",
@@ -827,42 +827,42 @@
     const g = (type, count, gap = 0.55) => ({ type, count, gap });
 
     waves.push({ // 1
-      name: "First Frays",
+      name: "첫 올 풀림",
       groups: [g("lintling", 8, 0.7)],
       bonus: 30,
     });
     waves.push({ // 2
-      name: "Lint Parade",
+      name: "보풀 퍼레이드",
       groups: [g("lintling", 12, 0.55)],
       bonus: 35,
     });
     waves.push({ // 3
-      name: "Spools Arrive",
+      name: "실패 도착",
       groups: [g("lintling", 6, 0.5), g("spool", 5, 0.75)],
       bonus: 40,
     });
     waves.push({ // 4
-      name: "Quick Snips",
+      name: "빠른 가위질",
       groups: [g("snipper", 6, 0.45), g("lintling", 8, 0.4)],
       bonus: 45,
     });
     waves.push({ // 5 — mini boss mix
-      name: "Button March",
+      name: "단추 행진",
       groups: [g("buttonbeast", 3, 1.4), g("spool", 6, 0.6)],
       bonus: 55,
     });
     waves.push({ // 6
-      name: "Mixed Threads",
+      name: "뒤섞인 실",
       groups: [g("lintling", 10, 0.4), g("spool", 6, 0.55), g("snipper", 4, 0.5)],
       bonus: 50,
     });
     waves.push({ // 7
-      name: "Mothkin Flutter",
+      name: "나방이 펄럭",
       groups: [g("mothkin", 7, 0.6), g("lintling", 8, 0.4)],
       bonus: 55,
     });
     waves.push({ // 8
-      name: "Heavy Stitch",
+      name: "묵직한 스티치",
       groups: [g("buttonbeast", 5, 1.1), g("spool", 8, 0.5)],
       bonus: 60,
     });
@@ -872,7 +872,7 @@
       bonus: 65,
     });
     waves.push({ // 10 — boss
-      name: "Tangle Titan!",
+      name: "엉킴 타이탄!",
       groups: [g("spool", 8, 0.45), g("tangle", 1, 0), g("lintling", 12, 0.35)],
       bonus: 100,
     });
@@ -882,62 +882,62 @@
       bonus: 70,
     });
     waves.push({ // 12
-      name: "Seam Splitters",
+      name: "솔기 가르개",
       groups: [g("snipper", 10, 0.35), g("spool", 10, 0.45), g("lintling", 10, 0.3)],
       bonus: 75,
     });
     waves.push({ // 13
-      name: "Armored Spools",
+      name: "무장한 실패",
       groups: [g("buttonbeast", 8, 0.9), g("mothkin", 8, 0.5)],
       bonus: 80,
     });
     waves.push({ // 14
-      name: "Double Dash",
+      name: "이중 돌진",
       groups: [g("snipper", 18, 0.28), g("mothkin", 8, 0.4)],
       bonus: 85,
     });
     waves.push({ // 15 — boss
-      name: "Twin Tanglers",
+      name: "쌍둥이 엉킴이",
       groups: [g("tangle", 2, 2.5), g("spool", 12, 0.4)],
       bonus: 130,
     });
     waves.push({ // 16
-      name: "Needle Storm",
+      name: "바늘 폭풍",
       groups: [g("lintling", 20, 0.25), g("snipper", 12, 0.3), g("mothkin", 6, 0.45)],
       bonus: 90,
     });
     waves.push({ // 17
-      name: "Quilt Crushers",
+      name: "누비 분쇄자",
       groups: [g("buttonbeast", 10, 0.75), g("mothkin", 10, 0.4)],
       bonus: 95,
     });
     waves.push({ // 18
-      name: "Chaos Spool",
+      name: "혼돈 실패",
       groups: [g("spool", 16, 0.35), g("snipper", 10, 0.3), g("buttonbeast", 5, 0.85)],
       bonus: 100,
     });
     waves.push({ // 19
-      name: "Night Moths",
+      name: "밤나방",
       groups: [g("mothkin", 18, 0.35), g("tangle", 1, 1.5)],
       bonus: 110,
     });
     waves.push({ // 20 — boss
-      name: "Grand Unraveler!",
+      name: "위대한 풀어헤치는 자!",
       groups: [g("buttonbeast", 6, 0.7), g("unraveler", 1, 0), g("snipper", 14, 0.28)],
       bonus: 180,
     });
     waves.push({ // 21
-      name: "Frayed Nerves",
+      name: "곤두선 신경",
       groups: [g("lintling", 25, 0.22), g("mothkin", 12, 0.35), g("spool", 12, 0.35)],
       bonus: 120,
     });
     waves.push({ // 22
-      name: "All Hands",
+      name: "총동원",
       groups: [g("snipper", 16, 0.28), g("buttonbeast", 8, 0.65), g("mothkin", 10, 0.35), g("tangle", 1, 2)],
       bonus: 140,
     });
     waves.push({ // 23
-      name: "Last Fray",
+      name: "마지막 올 풀림",
       groups: [g("tangle", 2, 2), g("mothkin", 14, 0.32), g("buttonbeast", 8, 0.6), g("snipper", 14, 0.25)],
       bonus: 160,
     });
@@ -1225,11 +1225,11 @@
   function placeTower(type, x, y) {
     const def = TOWERS[type];
     if (state.coins < def.baseCost) {
-      toast("Not enough thread coins!");
+      toast("실 코인이 부족합니다!");
       return false;
     }
     if (!canPlace(x, y)) {
-      toast("Can't stitch there!");
+      toast("거기엔 박을 수 없어요!");
       return false;
     }
     state.coins -= def.baseCost;
@@ -1577,7 +1577,7 @@
       endGame(true);
     } else {
       updateUI();
-      hint("Intermission — upgrade towers, then start the next wave");
+      hint("휴식 — 타워를 업그레이드한 뒤 다음 웨이브를 시작하세요");
     }
   }
 
@@ -1585,10 +1585,10 @@
     state.phase = won ? "won" : "lost";
     state.running = false;
     el.endHero.textContent = won ? "🏆✨" : "💔🧵";
-    el.endTitle.textContent = won ? "Quilt Preserved!" : "Unraveled…";
+    el.endTitle.textContent = won ? "누비이불 보존!" : "풀려버렸다…";
     el.endText.textContent = won
-      ? "The Heart Patch shines. The Seamstress of the Skies tips her thimble to you."
-      : "The Unravelers snipped the last stitch. Try a new quilt path!";
+      ? "하트 패치가 빛납니다. 하늘의 재봉사가 당신에게 골무를 기울여 인사합니다."
+      : "풀어헤치는 자들이 마지막 땀을 끊었습니다. 새 누비 길로 다시 도전하세요!";
     el.endScore.textContent = `Score: ${state.score.toLocaleString()}  ·  Waves: ${state.wave}/${TOTAL_WAVES}`;
     el.endOverlay.classList.remove("hidden");
     updateUI();
@@ -2298,7 +2298,7 @@
       ctx.font = "bold 13px system-ui,sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText("✂️ Intermission", W / 2, 26);
+      ctx.fillText("✂️ 휴식", W / 2, 26);
       ctx.restore();
     }
   }
@@ -2482,8 +2482,8 @@
     el.detail.classList.add("empty");
     el.detail.innerHTML = `<div class="empty">${
       state.phase === "intermission"
-        ? "Pick a tower type or tap a placed tower to upgrade between waves."
-        : "Combat is on! Select towers to inspect. Upgrades unlock between waves."
+        ? "타워 종류를 고르거나 설치된 타워를 탭해 웨이브 사이에 업그레이드하세요."
+        : "전투 중! 타워를 선택해 확인하세요. 업그레이드는 웨이브 사이에 열립니다."
     }</div>`;
     el.btnUpgrade.disabled = true;
     el.btnUpgrade.textContent = "Upgrade";
@@ -2510,7 +2510,7 @@
       el.btnWave.textContent = state.wave === 0 ? "웨이브 1 시작" : `Start Wave ${state.wave + 1}`;
       const next = state.waves[state.wave];
       el.waveMsg.innerHTML = state.wave === 0
-        ? `<strong>Intermission</strong> — stitch your defenses, then start Wave 1.`
+        ? `<strong>휴식</strong> — 방어를 꿰매고 웨이브 1을 시작하세요.`
         : `<strong>Wave ${state.wave} cleared!</strong> Next: ${next.name}. Upgrade freely.`;
     } else if (state.phase === "combat") {
       el.btnWave.disabled = true;
@@ -2611,7 +2611,7 @@
     const cost = upgradeCost(t);
     if (cost == null) return;
     if (state.coins < cost) {
-      toast("Not enough thread coins!");
+      toast("실 코인이 부족합니다!");
       return;
     }
     state.coins -= cost;
@@ -2713,7 +2713,7 @@
     state.phase = "intermission";
     buildTowerButtons();
     updateUI();
-    hint("Select a tower from the Sewing Kit, then place it on the quilt");
+    hint("바느질 키트에서 타워를 고른 뒤 누비이불 위에 배치하세요");
     fitCanvas();
     render();
   }

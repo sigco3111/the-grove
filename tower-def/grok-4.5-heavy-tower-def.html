@@ -166,7 +166,7 @@ canvas {
 
   <div id="main">
     <aside id="sidebar">
-      <div class="section-label">Dream Constructs</div>
+      <div class="section-label">꿈 구조물</div>
       <div id="tower-shop"></div>
     </aside>
     <div id="canvas-wrap">
@@ -174,14 +174,14 @@ canvas {
     </div>
     <aside id="info-panel">
       <div id="info-content">
-        <p style="color:var(--dim);font-size:0.88rem;line-height:1.45;">Select a construct from the left to place, or click an existing one to upgrade.</p>
-        <p style="color:var(--dim);font-size:0.8rem;margin-top:12px;opacity:0.75;">Between waves you may freely place and upgrade. Survive 25 waves of increasingly twisted nightmares.</p>
+        <p style="color:var(--dim);font-size:0.88rem;line-height:1.45;">왼쪽에서 구조물을 골라 배치하거나, 기존 구조물을 클릭해 업그레이드하세요.</p>
+        <p style="color:var(--dim);font-size:0.8rem;margin-top:12px;opacity:0.75;">웨이브 사이에는 자유롭게 배치하고 업그레이드할 수 있습니다. 점점 뒤틀리는 악몽 25웨이브를 버텨내세요.</p>
       </div>
     </aside>
   </div>
 
   <div id="bottom">
-    <div id="status-text">The dream is quiet... prepare your wards.</div>
+    <div id="status-text">꿈이 고요합니다... 수호물을 준비하세요.</div>
     <button id="start-wave-btn">웨이브 1 시작</button>
   </div>
 
@@ -189,19 +189,19 @@ canvas {
   <div id="start-modal" class="modal">
     <div class="modal-card">
       <h1>악몽 육아실</h1>
-      <p>You are the guardian of a sleeping child's dreams. Adorable nightmares are slipping in — pastel faces, too-wide smiles, soft shapes with sharp intentions.</p>
-      <p style="font-size:0.86rem;opacity:0.85;">Place dream constructs along the shifting path. Banishing them releases dream dust. Fail, and the child wakes screaming.</p>
-      <p style="font-size:0.8rem;color:var(--pink);margin-bottom:20px;">Cute. Cartoony. Dark underneath.</p>
-      <button class="btn-primary" id="play-btn">Enter the Dream</button>
+      <p>당신은 잠든 아이의 꿈을 지키는 수호자입니다. 사랑스러운 악몽이 스며들고 있습니다. 파스텔빛 얼굴, 지나치게 큰 미소, 날카로운 속셈을 품은 말랑한 형체들.</p>
+      <p style="font-size:0.86rem;opacity:0.85;">흔들리는 길을 따라 꿈 구조물을 배치하세요. 쫓아내면 꿈 가루가 나옵니다. 실패하면 아이가 비명을 지르며 깹니다.</p>
+      <p style="font-size:0.8rem;color:var(--pink);margin-bottom:20px;">귀엽고, 만화 같고, 속은 어둡습니다.</p>
+      <button class="btn-primary" id="play-btn">꿈속으로</button>
     </div>
   </div>
 
   <!-- Game Over -->
   <div id="gameover-modal" class="modal hidden">
     <div class="modal-card">
-      <h1>Dreams Shattered</h1>
-      <p id="go-text">The nightmares reached the child. The void smiles.</p>
-      <p style="font-size:0.85rem;color:var(--dim);">Waves survived: <span id="go-waves">0</span></p>
+      <h1>꿈이 산산조각 났다</h1>
+      <p id="go-text">악몽이 아이에게 닿았습니다. 공허가 웃습니다.</p>
+      <p style="font-size:0.85rem;color:var(--dim);">버텨낸 웨이브: <span id="go-waves">0</span></p>
       <button class="btn-primary" id="retry-btn" style="margin-top:12px;">다시 도전</button>
     </div>
   </div>
@@ -209,11 +209,11 @@ canvas {
   <!-- Victory -->
   <div id="victory-modal" class="modal hidden">
     <div class="modal-card">
-      <h1>Peaceful Slumber</h1>
-      <p>The child sleeps safely... for now. The void still watches from the edges of the dream.</p>
-      <button class="btn-primary" id="endless-btn">Endless Nightmares</button>
+      <h1>평화로운 잠</h1>
+      <p>아이는 안전하게 잠들어 있습니다... 지금은요. 공허는 꿈의 가장자리에서 여전히 지켜봅니다.</p>
+      <button class="btn-primary" id="endless-btn">끝없는 악몽</button>
       <br>
-      <button class="btn-secondary" id="newdream-btn">New Dream</button>
+      <button class="btn-secondary" id="newdream-btn">새 꿈</button>
     </div>
   </div>
 </div>
@@ -223,8 +223,8 @@ canvas {
   // ========== DATA ==========
   const TOWER_DATA = {
     pillowPuff: {
-      name: "Pillow Puff",
-      desc: "Fluffy cloud that pelts nightmares with soft pillows.",
+      name: "베개 퍼프",
+      desc: "푹신한 구름이 부드러운 베개로 악몽을 두드립니다.",
       baseCost: 50,
       color: "#f9a8d4",
       emoji: "☁️",
@@ -237,8 +237,8 @@ canvas {
       ]
     },
     lullabyBell: {
-      name: "Lullaby Bell",
-      desc: "Rings soft notes that slow and unsettle nightmares.",
+      name: "자장가 종",
+      desc: "부드러운 음을 울려 악몽을 둔화시키고 불안하게 만듭니다.",
       baseCost: 65,
       color: "#a78bfa",
       emoji: "🔔",
@@ -246,13 +246,13 @@ canvas {
         { dmg: 5, rate: 0.65, range: 135, special: "slow", slow: 0.28, duration: 1.9 },
         { cost: 45, dmg: 8, rate: 0.75, range: 150, special: "slow", slow: 0.38, duration: 2.2 },
         { cost: 70, dmg: 12, rate: 0.85, range: 165, special: "slow", slow: 0.48, duration: 2.5 },
-        { cost: 100, dmg: 16, rate: 0.95, range: 180, special: "slow+stun", slow: 0.55, duration: 2.8 },
-        { cost: 145, dmg: 22, rate: 1.05, range: 195, special: "slow+sleep", slow: 0.65, duration: 3.2 }
+        { cost: 100, dmg: 16, rate: 0.95, range: 180, special: "둔화+기절", slow: 0.55, duration: 2.8 },
+        { cost: 145, dmg: 22, rate: 1.05, range: 195, special: "둔화+수면", slow: 0.65, duration: 3.2 }
       ]
     },
     stuffedSniper: {
-      name: "Stuffed Sniper",
-      desc: "A teddy with a piercing dream-gaze. Long range, high damage.",
+      name: "봉제 저격수",
+      desc: "꿰뚫는 꿈의 시선을 가진 곰 인형. 장거리, 고피해.",
       baseCost: 100,
       color: "#fcd34d",
       emoji: "🧸",
@@ -260,47 +260,47 @@ canvas {
         { dmg: 55, rate: 0.42, range: 280, special: null },
         { cost: 70, dmg: 80, rate: 0.48, range: 300, special: null },
         { cost: 105, dmg: 115, rate: 0.52, range: 320, special: "crit25" },
-        { cost: 150, dmg: 160, rate: 0.58, range: 340, special: "crit40+pierce" },
-        { cost: 200, dmg: 220, rate: 0.62, range: 360, special: "crit55+pierce2" }
+        { cost: 150, dmg: 160, rate: 0.58, range: 340, special: "치명 40+관통" },
+        { cost: 200, dmg: 220, rate: 0.62, range: 360, special: "치명 55+관통2" }
       ]
     },
     inkBloom: {
       name: "잉크 꽃",
-      desc: "Cute flower that sprays corrosive dream-ink. Splash + poison.",
+      desc: "부식성 꿈 잉크를 뿌리는 귀여운 꽃. 범위 + 독.",
       baseCost: 80,
       color: "#34d399",
       emoji: "🌸",
       levels: [
-        { dmg: 11, rate: 0.7, range: 150, special: "splash+poison", splash: 55, poisonDps: 6, poisonDur: 3.2 },
-        { cost: 55, dmg: 16, rate: 0.8, range: 160, special: "splash+poison", splash: 65, poisonDps: 9, poisonDur: 3.6 },
-        { cost: 85, dmg: 23, rate: 0.9, range: 175, special: "splash+poison", splash: 80, poisonDps: 13, poisonDur: 4.0 },
-        { cost: 120, dmg: 32, rate: 1.0, range: 190, special: "splash+poison+slow", splash: 95, poisonDps: 17, poisonDur: 4.5 },
-        { cost: 165, dmg: 42, rate: 1.1, range: 205, special: "splash+spore", splash: 115, poisonDps: 24, poisonDur: 5.0 }
+        { dmg: 11, rate: 0.7, range: 150, special: "범위+독", splash: 55, poisonDps: 6, poisonDur: 3.2 },
+        { cost: 55, dmg: 16, rate: 0.8, range: 160, special: "범위+독", splash: 65, poisonDps: 9, poisonDur: 3.6 },
+        { cost: 85, dmg: 23, rate: 0.9, range: 175, special: "범위+독", splash: 80, poisonDps: 13, poisonDur: 4.0 },
+        { cost: 120, dmg: 32, rate: 1.0, range: 190, special: "범위+독+둔화", splash: 95, poisonDps: 17, poisonDur: 4.5 },
+        { cost: 165, dmg: 42, rate: 1.1, range: 205, special: "범위+포자", splash: 115, poisonDps: 24, poisonDur: 5.0 }
       ]
     },
     shadowHug: {
-      name: "Shadow Hug",
-      desc: "Embraces nightmares... permanently. Aura damage + dark gifts.",
+      name: "그림자 포옹",
+      desc: "악몽을 영원히 끌어안습니다. 오라 피해 + 어둠의 선물.",
       baseCost: 120,
       color: "#c084fc",
       emoji: "🌑",
       levels: [
         { dmg: 0, rate: 0, range: 100, special: "aura", auraDps: 9 },
         { cost: 80, dmg: 0, rate: 0, range: 115, special: "aura", auraDps: 14 },
-        { cost: 115, dmg: 0, rate: 0, range: 130, special: "aura+pull", auraDps: 21 },
-        { cost: 160, dmg: 0, rate: 0, range: 145, special: "aura+convert", auraDps: 30 },
-        { cost: 215, dmg: 0, rate: 0, range: 165, special: "aura+strong", auraDps: 42 }
+        { cost: 115, dmg: 0, rate: 0, range: 130, special: "오라+끌어당김", auraDps: 21 },
+        { cost: 160, dmg: 0, rate: 0, range: 145, special: "오라+전향", auraDps: 30 },
+        { cost: 215, dmg: 0, rate: 0, range: 165, special: "오라+강화", auraDps: 42 }
       ]
     }
   };
 
   const ENEMY_DATA = {
     dreamlet:  { name: "Dreamlet",        hp: 48,  speed: 1.05, reward: 8,  r: 12, color: "#a5b4fc" },
-    sprite:    { name: "Speedy Sprite",   hp: 32,  speed: 1.95, reward: 10, r: 9,  color: "#6ee7b7" },
-    huggy:     { name: "Heavy Huggy",     hp: 175, speed: 0.52, reward: 18, r: 18, color: "#fcd34d" },
+    sprite:    { name: "날쌘 요정",   hp: 32,  speed: 1.95, reward: 10, r: 9,  color: "#6ee7b7" },
+    huggy:     { name: "묵직한 허기",     hp: 175, speed: 0.52, reward: 18, r: 18, color: "#fcd34d" },
     critter:   { name: "Critter",         hp: 22,  speed: 1.45, reward: 5,  r: 8,  color: "#f9a8d4" },
-    possessed: { name: "Possessed Plush", hp: 110, speed: 0.88, reward: 20, r: 14, color: "#e879f9", armor: 0.22 },
-    boss:      { name: "Nightmare Lord",  hp: 950, speed: 0.65, reward: 120,r: 24, color: "#9f1239", isBoss: true }
+    possessed: { name: "빙의된 봉제인형", hp: 110, speed: 0.88, reward: 20, r: 14, color: "#e879f9", armor: 0.22 },
+    boss:      { name: "악몽 군주",  hp: 950, speed: 0.65, reward: 120,r: 24, color: "#9f1239", isBoss: true }
   };
 
   // 25 waves – groups of {type, count, interval, delay?}
@@ -911,7 +911,7 @@ canvas {
     document.getElementById('victory-modal').classList.add('hidden');
     document.getElementById('start-wave-btn').disabled = false;
     document.getElementById('start-wave-btn').textContent = '웨이브 1 시작';
-    document.getElementById('status-text').textContent = 'The dream is quiet... prepare your wards.';
+    document.getElementById('status-text').textContent = '꿈이 고요합니다... 수호물을 준비하세요.';
     buildShop();
     updateHUD();
     updateInfoPanel();
@@ -1130,11 +1130,11 @@ canvas {
     state = 'prepare';
     document.getElementById('start-wave-btn').disabled = false;
     document.getElementById('start-wave-btn').textContent = `Start Wave ${wave + 1}`;
-    document.getElementById('status-text').textContent = 'Endless mode – how long can the dream hold?';
+    document.getElementById('status-text').textContent = '끝없는 모드 – 꿈이 얼마나 버틸까요?';
   });
   document.getElementById('newdream-btn').addEventListener('click', () => startNewGame(false));
   document.getElementById('menu-btn').addEventListener('click', () => {
-    if (confirm('Return to title? Progress will be lost.')) {
+    if (confirm('타이틀로 돌아갈까요? 진행 상황이 사라집니다.')) {
       state = 'title';
       document.getElementById('start-modal').classList.remove('hidden');
       document.getElementById('gameover-modal').classList.add('hidden');

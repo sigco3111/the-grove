@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Stormglass — The Last Sealed Reading</title>
+<title>스톰글라스 — 마지막 봉인된 판독</title>
 <style>
   :root {
     --ink: #0b1614;
@@ -223,19 +223,19 @@
 </style>
 </head>
 <body>
-  <a class="back" href="./index.html">← Missions</a>
+  <a class="back" href="./index.html">← 미션</a>
 
   <div id="title" class="overlay" role="dialog" aria-labelledby="ttl">
     <div class="plate">
-      <div class="eyebrow">Cape Disappointment · After the evacuation</div>
+      <div class="eyebrow">케이프 디서포인트먼트 · 대피 이후</div>
       <h1 id="ttl">스톰글래스</h1>
       <div class="lore">
-        <p>They poured the camphor, the nitre, the chloride. They sealed it in brass and wax. The Admiralty had already called the glasses a thermometer with delusions of grandeur. The keepers corked this one anyway.</p>
-        <p>The <em>Unweather</em> is every forecast that never arrived — hail that was promised and never fell, a red sky that meant nothing. Denied the real sky, it learned to live in the last instrument that still claimed to tell the truth.</p>
+        <p>그들은 장뇌와 질산염, 염화물을 부었다. 놋쇠와 밀랍으로 봉했다. 해군성은 이미 이 유리병을 과대망상에 빠진 온도계라 불렀다. 그래도 관리인들은 이것에 코르크를 박았다.</p>
+        <p>The <em>Unweather</em> 은 오지 않은 모든 예보다. 약속만 되고 내리지 않은 우박, 아무 의미 없던 붉은 하늘. 진짜 하늘을 빼앗기자, 아직 진실을 말한다고 주장하는 마지막 도구 속에서 살아가는 법을 배웠다.</p>
       </div>
-      <div class="label-note">If the crystals climb, a storm is coming. If they reach the cork, weather becomes a rumor.</div>
+      <div class="label-note">결정이 올라오면 폭풍이 오는 것이다. 코르크에 닿으면 날씨는 소문이 된다.</div>
       <div class="actions">
-        <button class="btn primary" id="begin">Take the watch</button>
+        <button class="btn primary" id="begin">당직 서기</button>
       </div>
     </div>
   </div>
@@ -243,7 +243,7 @@
   <div id="app" class="hidden">
     <header class="top">
       <div class="brand">
-        <div class="eyebrow">Ampoule <span id="ampouleNo">—</span> · density current randomized</div>
+        <div class="eyebrow">Ampoule <span id="ampouleNo">—</span> · 밀도 흐름 무작위</div>
         <h1>스톰글래스</h1>
       </div>
       <div class="meters">
@@ -260,34 +260,34 @@
     <div class="stage">
       <aside class="tray" id="tray" aria-label="Instruments"></aside>
       <div class="play">
-        <div class="well"><canvas id="c" width="420" height="700" aria-label="Storm glass playfield"></canvas></div>
+        <div class="well"><canvas id="c" width="420" height="700" aria-label="스톰글라스 게임판"></canvas></div>
       </div>
       <aside class="dossier">
         <div id="inspect">
           <h2>Dossier</h2>
-          <p>Bolt an instrument to a brass fitting beside the current. The Unweather climbs toward the cork. Retune between watches.</p>
+          <p>흐름 옆 놋쇠 부속에 기구를 고정하세요. 비날씨가 코르크를 향해 올라옵니다. 당직 사이에 재조정하세요.</p>
         </div>
         <div id="log" aria-live="polite"></div>
       </aside>
     </div>
     <footer class="watchbar">
       <div>
-        <div id="waveName">The fluid is still.</div>
-        <div class="hint" id="hint">Place instruments, then call the first watch.</div>
+        <div id="waveName">액체는 고요합니다.</div>
+        <div class="hint" id="hint">기구를 배치한 뒤 첫 당직을 호출하세요.</div>
       </div>
-      <button class="btn primary" id="go" type="button">Call the first watch</button>
+      <button class="btn primary" id="go" type="button">첫 당직 호출</button>
     </footer>
   </div>
 
   <div id="intermission" class="overlay hidden" role="dialog" aria-labelledby="inttl">
     <div class="plate">
-      <div class="eyebrow">The fluid stills</div>
+      <div class="eyebrow">액체가 잠잠해진다</div>
       <h1 id="inttl" class="display" style="font-size:1.4rem;margin-bottom:0.6rem;">Retune</h1>
       <p class="lore" id="inblurb"></p>
       <div class="upgrade-list" id="uplist"></div>
       <div class="actions">
-        <button class="btn" id="backToGlass" type="button">Return to the glass</button>
-        <button class="btn primary" id="nextWatch" type="button">Call the next watch</button>
+        <button class="btn" id="backToGlass" type="button">유리병으로 돌아가기</button>
+        <button class="btn primary" id="nextWatch" type="button">다음 당직 호출</button>
       </div>
     </div>
   </div>
@@ -298,7 +298,7 @@
       <h1 id="endttl" style="font-size:1.5rem;margin-bottom:0.7rem;"></h1>
       <p class="lore" id="endblurb"></p>
       <div class="actions">
-        <button class="btn primary" id="again" type="button">Seal another ampoule</button>
+        <button class="btn primary" id="again" type="button">앰플 하나 더 봉인</button>
         <a class="btn" href="./index.html" style="text-decoration:none;display:inline-flex;align-items:center;">Missions</a>
       </div>
     </div>
@@ -317,105 +317,105 @@
   const TOWERS = {
     anemometer: {
       id: "anemometer", name: "Anemometer",
-      blurb: "Spinning cups. Cheap wind. Shreds armor at the last retune.",
+      blurb: "회전하는 컵. 값싼 바람. 마지막 재조정에서 방어구를 찢습니다.",
       buy: 50, color: "#9ec9c2",
       levels: [
-        { name: "Cup Spin", dmg: 7, range: 88, rate: 0.40, extra: 0, shred: 0, knock: 0 },
+        { name: "컵 회전", dmg: 7, range: 88, rate: 0.40, extra: 0, shred: 0, knock: 0 },
         { name: "Crosswind", cost: 40, dmg: 10, range: 96, rate: 0.32, extra: 0, shred: 0, knock: 0 },
-        { name: "Gale Bearings", cost: 75, dmg: 13, range: 106, rate: 0.26, extra: 1, shred: 0, knock: 0 },
-        { name: "Cyclone Nest", cost: 120, dmg: 16, range: 114, rate: 0.22, extra: 2, shred: 0, knock: 10 },
-        { name: "Beaufort Twelve", cost: 185, dmg: 22, range: 126, rate: 0.18, extra: 2, shred: 1, knock: 14 }
+        { name: "돌풍 베어링", cost: 75, dmg: 13, range: 106, rate: 0.26, extra: 1, shred: 0, knock: 0 },
+        { name: "사이클론 둥지", cost: 120, dmg: 16, range: 114, rate: 0.22, extra: 2, shred: 0, knock: 10 },
+        { name: "보퍼트 12", cost: 185, dmg: 22, range: 126, rate: 0.18, extra: 2, shred: 1, knock: 14 }
       ]
     },
     splinter: {
-      id: "splinter", name: "Storm Splinter",
-      blurb: "Grows camphor needles. Slows the current and wets targets for the cage.",
+      id: "splinter", name: "폭풍 파편",
+      blurb: "장뇌 바늘을 키웁니다. 흐름을 둔화시키고 대상을 적셔 케이지가 노리게 합니다.",
       buy: 70, color: "#e8def4",
       levels: [
-        { name: "Needle Frost", dmg: 3, range: 78, rate: 0.95, aoe: 36, slow: 0.32, dot: 0, freeze: 0, patch: 0 },
-        { name: "Fern Frost", cost: 50, dmg: 4, range: 86, rate: 0.85, aoe: 44, slow: 0.40, dot: 0, freeze: 0, patch: 0 },
-        { name: "Cathedral Crystal", cost: 90, dmg: 6, range: 94, rate: 0.75, aoe: 52, slow: 0.48, dot: 2.2, freeze: 0, patch: 0 },
+        { name: "바늘 서리", dmg: 3, range: 78, rate: 0.95, aoe: 36, slow: 0.32, dot: 0, freeze: 0, patch: 0 },
+        { name: "고사리 서리", cost: 50, dmg: 4, range: 86, rate: 0.85, aoe: 44, slow: 0.40, dot: 0, freeze: 0, patch: 0 },
+        { name: "대성당 결정", cost: 90, dmg: 6, range: 94, rate: 0.75, aoe: 52, slow: 0.48, dot: 2.2, freeze: 0, patch: 0 },
         { name: "Lattice", cost: 140, dmg: 8, range: 102, rate: 0.66, aoe: 60, slow: 0.54, dot: 3, freeze: 0, patch: 2.2 },
-        { name: "Total Precipitate", cost: 205, dmg: 11, range: 112, rate: 0.56, aoe: 70, slow: 0.62, dot: 4, freeze: 0.45, patch: 2.8 }
+        { name: "완전 침전", cost: 205, dmg: 11, range: 112, rate: 0.56, aoe: 70, slow: 0.62, dot: 4, freeze: 0.45, patch: 2.8 }
       ]
     },
     franklin: {
-      id: "franklin", name: "Franklin Cage",
-      blurb: "A wet lightning ladder. Jumps farther along crystal-coated Unweather.",
+      id: "franklin", name: "프랭클린 케이지",
+      blurb: "젖은 번개 사다리. 결정이 덮인 비날씨를 따라 더 멀리 뛰어 넘어갑니다.",
       buy: 85, color: "#f0e27a",
       levels: [
         { name: "Spark", dmg: 12, range: 100, rate: 1.15, jumps: 1, jmpR: 58, ret: 0 },
         { name: "Fork", cost: 55, dmg: 16, range: 108, rate: 1.05, jumps: 2, jmpR: 64, ret: 0 },
         { name: "Cage", cost: 95, dmg: 20, range: 116, rate: 0.95, jumps: 3, jmpR: 70, ret: 0 },
-        { name: "Sheet Lightning", cost: 150, dmg: 25, range: 126, rate: 0.85, jumps: 4, jmpR: 78, ret: 0 },
-        { name: "Return Stroke", cost: 225, dmg: 32, range: 136, rate: 0.74, jumps: 5, jmpR: 86, ret: 0.28 }
+        { name: "면상 번개", cost: 150, dmg: 25, range: 126, rate: 0.85, jumps: 4, jmpR: 78, ret: 0 },
+        { name: "귀환 뇌격", cost: 225, dmg: 32, range: 136, rate: 0.74, jumps: 5, jmpR: 86, ret: 0.28 }
       ]
     },
     barometer: {
-      id: "barometer", name: "Mercury Barometer",
-      blurb: "Pressure slam. Hits harder when the glass is crowded (falling pressure).",
+      id: "barometer", name: "수은 기압계",
+      blurb: "기압 강타. 유리병이 붐빌수록(기압 하강) 더 세게 때립니다.",
       buy: 80, color: "#cfd8da",
       levels: [
         { name: "Tick", dmg: 15, range: 82, rate: 1.42, aoe: 48, stun: 0 },
-        { name: "Falling Glass", cost: 50, dmg: 21, range: 90, rate: 1.28, aoe: 56, stun: 0 },
-        { name: "Isobar Burst", cost: 90, dmg: 27, range: 98, rate: 1.14, aoe: 64, stun: 0 },
-        { name: "Occluded Front", cost: 145, dmg: 34, range: 108, rate: 1.02, aoe: 72, stun: 0.32 },
+        { name: "떨어지는 유리", cost: 50, dmg: 21, range: 90, rate: 1.28, aoe: 56, stun: 0 },
+        { name: "등압선 폭발", cost: 90, dmg: 27, range: 98, rate: 1.14, aoe: 64, stun: 0 },
+        { name: "폐색 전선", cost: 145, dmg: 34, range: 108, rate: 1.02, aoe: 72, stun: 0.32 },
         { name: "Bombogenesis", cost: 215, dmg: 44, range: 118, rate: 0.88, aoe: 84, stun: 0.48 }
       ]
     },
     stokes: {
-      id: "stokes", name: "Campbell–Stokes",
+      id: "stokes", name: "캠벨–스토크스",
       blurb: "Burning-glass sunshine recorder. Hungrier in a clear ampoule; cruel to fog.",
       buy: 95, color: "#e07a3a",
       levels: [
         { name: "Focus", dmg: 30, range: 128, rate: 1.85, pierce: 0 },
-        { name: "Scorch Trail", cost: 60, dmg: 40, range: 138, rate: 1.70, pierce: 0 },
-        { name: "Burning Glass", cost: 100, dmg: 52, range: 148, rate: 1.55, pierce: 0 },
+        { name: "그을음 자국", cost: 60, dmg: 40, range: 138, rate: 1.70, pierce: 0 },
+        { name: "불타는 유리", cost: 100, dmg: 52, range: 148, rate: 1.55, pierce: 0 },
         { name: "Solarimeter", cost: 160, dmg: 66, range: 160, rate: 1.38, pierce: 1 },
-        { name: "White Noon", cost: 240, dmg: 86, range: 174, rate: 1.18, pierce: 2 }
+        { name: "하얀 정오", cost: 240, dmg: 86, range: 174, rate: 1.18, pierce: 2 }
       ]
     }
   };
   const ORDER = ["anemometer", "splinter", "franklin", "barometer", "stokes"];
 
   const ENEMIES = {
-    mite:  { name: "Isobar Mite",  hp: 16,  spd: 62, armor: 0, r: 7,  reward: 4,  color: "#b7d8c9" },
-    tick:  { name: "Hail Tick",    hp: 58,  spd: 28, armor: 3, r: 11, reward: 10, color: "#d9e6ee" },
-    moth:  { name: "Fog Moth",     hp: 24,  spd: 54, armor: 0, r: 9,  reward: 7,  color: "#c9c4d8", dodge: 0.22, fog: true },
-    worm:  { name: "Drought Worm", hp: 44,  spd: 34, armor: 1, r: 10, reward: 9,  color: "#c4a882", damp: 78 },
+    mite:  { name: "등압선 진드기",  hp: 16,  spd: 62, armor: 0, r: 7,  reward: 4,  color: "#b7d8c9" },
+    tick:  { name: "우박 틱",    hp: 58,  spd: 28, armor: 3, r: 11, reward: 10, color: "#d9e6ee" },
+    moth:  { name: "안개 나방",     hp: 24,  spd: 54, armor: 0, r: 9,  reward: 7,  color: "#c9c4d8", dodge: 0.22, fog: true },
+    worm:  { name: "가뭄 벌레", hp: 44,  spd: 34, armor: 1, r: 10, reward: 9,  color: "#c4a882", damp: 78 },
     spark: { name: "Thunderling",  hp: 10,  spd: 108,armor: 0, r: 6,  reward: 5,  color: "#f3e27a" },
     head:  { name: "Thunderhead",  hp: 150, spd: 24, armor: 2, r: 16, reward: 26, color: "#8aa0b8", split: 3 },
     spout: { name: "Waterspout",   hp: 36,  spd: 78, armor: 0, r: 10, reward: 12, color: "#7ec3c8" },
-    omen:  { name: "Red Sky",      hp: 52,  spd: 38, armor: 1, r: 12, reward: 15, color: "#c45a58", heal: 7 },
-    dawn:  { name: "False Dawn",   hp: 280, spd: 26, armor: 2, r: 18, reward: 42, color: "#f0d8b0", blind: 1 },
+    omen:  { name: "붉은 하늘",      hp: 52,  spd: 38, armor: 1, r: 12, reward: 15, color: "#c45a58", heal: 7 },
+    dawn:  { name: "거짓 새벽",   hp: 280, spd: 26, armor: 2, r: 18, reward: 42, color: "#f0d8b0", blind: 1 },
     unwx:  { name: "Unweather",    hp: 920, spd: 20, armor: 4, r: 22, reward: 110,color: "#e8def4", boss: true }
   };
 
   const WAVES = [
-    { name: "Fair Indications", log: "The fluid is clear. Almost.", groups: [["mite", 8, 0.72]] },
-    { name: "Threads of Camphor", log: "Needle crystals form and forget to fall.", groups: [["mite", 12, 0.58]] },
-    { name: "Falling Glass", log: "The mercury flinches. Something heavy has entered the tube.", groups: [["mite", 8, 0.55], ["tick", 3, 0.9]] },
-    { name: "A Rising Needle", log: "Keepers used to tap the glass. Do not tap the glass.", groups: [["mite", 10, 0.5], ["tick", 4, 0.85]] },
-    { name: "Small Hail", log: "Armored grains, climbing.", groups: [["tick", 7, 0.7], ["mite", 6, 0.4]] },
-    { name: "The First Moth", log: "Fog that never arrived on the cape arrives here.", groups: [["moth", 8, 0.62], ["mite", 6, 0.45]] },
-    { name: "Drought in Miniature", log: "A dryness that slows the cups.", groups: [["worm", 5, 0.9], ["mite", 8, 0.5]] },
-    { name: "Crossed Winds", log: "The anemometers argue.", groups: [["moth", 6, 0.5], ["tick", 4, 0.8], ["mite", 8, 0.4]] },
-    { name: "Red at Morning", log: "Sailor take warning — even inside a bottle.", groups: [["omen", 2, 1.4], ["mite", 10, 0.42], ["moth", 4, 0.7]] },
-    { name: "Occluded Front", log: "Two weathers trying to occupy one reading.", groups: [["tick", 6, 0.65], ["worm", 4, 0.8], ["moth", 6, 0.55]] },
-    { name: "Thunderlings", log: "Sparks with somewhere to be.", groups: [["spark", 14, 0.28], ["tick", 3, 1.0]] },
-    { name: "Waterspout Alley", log: "The current learns to corkscrew.", groups: [["spout", 8, 0.55], ["mite", 8, 0.35]] },
-    { name: "The Glass Climbs", log: "FitzRoy's label was not a metaphor.", groups: [["head", 1, 0], ["mite", 12, 0.38], ["spark", 6, 0.4]] },
-    { name: "False Clearing", log: "Sunshine recorders lie as fluently as barometers.", groups: [["moth", 10, 0.45], ["omen", 3, 1.1], ["worm", 3, 0.9]] },
-    { name: "Bombogenesis", log: "Pressure has somewhere lower to go.", groups: [["head", 2, 1.6], ["spout", 6, 0.5], ["tick", 5, 0.7]] },
-    { name: "A Sky That Wasn't", log: "Forecasts stacking until they bruise.", groups: [["omen", 4, 0.9], ["moth", 8, 0.4], ["spark", 8, 0.32]] },
-    { name: "Hail Cathedral", log: "Ticks in vestments of ice.", groups: [["tick", 14, 0.48], ["head", 1, 2]] },
-    { name: "The Moths Remember Fog", log: "They eat range. They eat noon.", groups: [["moth", 16, 0.36], ["worm", 4, 0.8]] },
-    { name: "Drought Choir", log: "Cups stall. The cork dries from the inside.", groups: [["worm", 8, 0.7], ["tick", 6, 0.6], ["omen", 3, 1]] },
-    { name: "FitzRoy's Error", log: "He was wrong about the mechanism and right about the consequence.", groups: [["dawn", 1, 0], ["mite", 12, 0.32], ["spout", 5, 0.55]] },
-    { name: "Seal-Strain", log: "Wax remembers being liquid.", groups: [["dawn", 2, 2.2], ["tick", 8, 0.5], ["spark", 10, 0.28]] },
-    { name: "Unweather, First Body", log: "Not a storm. A correction.", groups: [["unwx", 1, 0], ["mite", 14, 0.3], ["moth", 6, 0.5]] },
-    { name: "The Cork Dreams of Rain", log: "If it cracks, every climate becomes optional.", groups: [["unwx", 1, 0], ["head", 2, 1.8], ["spout", 6, 0.45]] },
-    { name: "Venting", log: "Hold the reading. Hold the cork. Hold.", groups: [["unwx", 1, 0], ["dawn", 1, 3], ["tick", 8, 0.45], ["spark", 12, 0.22], ["moth", 8, 0.4]] }
+    { name: "맑음 징후", log: "액체가 맑습니다. 거의.", groups: [["mite", 8, 0.72]] },
+    { name: "장뇌의 실", log: "바늘 결정이 생겨나 떨어지는 것을 잊는다.", groups: [["mite", 12, 0.58]] },
+    { name: "떨어지는 유리", log: "수은이 움찔한다. 무거운 무언가가 관에 들어왔다.", groups: [["mite", 8, 0.55], ["tick", 3, 0.9]] },
+    { name: "떠오르는 바늘", log: "관리인들은 유리를 톡톡 치곤 했다. 유리를 치지 마라.", groups: [["mite", 10, 0.5], ["tick", 4, 0.85]] },
+    { name: "작은 우박", log: "갑옷 입은 알갱이들, 올라온다.", groups: [["tick", 7, 0.7], ["mite", 6, 0.4]] },
+    { name: "첫 나방", log: "곶에 오지 않던 안개가 여기로 온다.", groups: [["moth", 8, 0.62], ["mite", 6, 0.45]] },
+    { name: "축소판 가뭄", log: "컵을 느리게 하는 건조함.", groups: [["worm", 5, 0.9], ["mite", 8, 0.5]] },
+    { name: "엇갈린 바람", log: "풍속계들이 다툰다.", groups: [["moth", 6, 0.5], ["tick", 4, 0.8], ["mite", 8, 0.4]] },
+    { name: "아침의 붉은빛", log: "선원은 경고를 새겨라. 병 속에서도.", groups: [["omen", 2, 1.4], ["mite", 10, 0.42], ["moth", 4, 0.7]] },
+    { name: "폐색 전선", log: "두 날씨가 하나의 관측값을 차지하려 한다.", groups: [["tick", 6, 0.65], ["worm", 4, 0.8], ["moth", 6, 0.55]] },
+    { name: "Thunderlings", log: "갈 곳이 있는 불꽃.", groups: [["spark", 14, 0.28], ["tick", 3, 1.0]] },
+    { name: "용오름 골목", log: "흐름이 나선형으로 꼬이는 법을 배운다.", groups: [["spout", 8, 0.55], ["mite", 8, 0.35]] },
+    { name: "유리가 올라온다", log: "피츠로이의 라벨은 은유가 아니었다.", groups: [["head", 1, 0], ["mite", 12, 0.38], ["spark", 6, 0.4]] },
+    { name: "거짓 갬", log: "일조 기록계는 기압계만큼 능숙하게 거짓말한다.", groups: [["moth", 10, 0.45], ["omen", 3, 1.1], ["worm", 3, 0.9]] },
+    { name: "Bombogenesis", log: "기압이 내려갈 곳이 더 있다.", groups: [["head", 2, 1.6], ["spout", 6, 0.5], ["tick", 5, 0.7]] },
+    { name: "있지도 않던 하늘", log: "멍들 때까지 쌓이는 예보.", groups: [["omen", 4, 0.9], ["moth", 8, 0.4], ["spark", 8, 0.32]] },
+    { name: "우박 대성당", log: "얼음 제의를 입은 틱들.", groups: [["tick", 14, 0.48], ["head", 1, 2]] },
+    { name: "나방은 안개를 기억한다", log: "사거리를 먹는다. 정오를 먹는다.", groups: [["moth", 16, 0.36], ["worm", 4, 0.8]] },
+    { name: "가뭄 합창", log: "컵이 멈춘다. 코르크가 안에서부터 마른다.", groups: [["worm", 8, 0.7], ["tick", 6, 0.6], ["omen", 3, 1]] },
+    { name: "피츠로이의 오류", log: "그는 원리는 틀렸지만 결과는 옳았다.", groups: [["dawn", 1, 0], ["mite", 12, 0.32], ["spout", 5, 0.55]] },
+    { name: "Seal-Strain", log: "밀랍은 액체였던 때를 기억한다.", groups: [["dawn", 2, 2.2], ["tick", 8, 0.5], ["spark", 10, 0.28]] },
+    { name: "비날씨, 첫 번째 몸", log: "폭풍이 아니다. 교정이다.", groups: [["unwx", 1, 0], ["mite", 14, 0.3], ["moth", 6, 0.5]] },
+    { name: "코르크는 비를 꿈꾼다", log: "금이 가면 모든 기후가 선택 사항이 된다.", groups: [["unwx", 1, 0], ["head", 2, 1.8], ["spout", 6, 0.45]] },
+    { name: "Venting", log: "판독을 지켜라. 코르크를 지켜라. 버텨라.", groups: [["unwx", 1, 0], ["dawn", 1, 3], ["tick", 8, 0.45], ["spark", 12, 0.22], ["moth", 8, 0.4]] }
   ];
 
   function mulberry(a) {
@@ -1007,7 +1007,7 @@
     document.getElementById("waveName").textContent = "Watch " + S.wave + " · " + w.name;
     document.getElementById("hint").textContent = "The current is live. Bolt new instruments if you must; retune when it stills.";
     document.getElementById("go").disabled = true;
-    document.getElementById("go").textContent = "Watch in progress";
+    document.getElementById("go").textContent = "당직 진행 중";
     tone(180, 0.2, "sine", 0.04);
     hud();
   }
@@ -1015,9 +1015,9 @@
   function openIntermission() {
     S.mode = "intermission";
     document.getElementById("go").disabled = false;
-    document.getElementById("go").textContent = S.wave >= WAVES.length ? "—" : "Call the next watch";
+    document.getElementById("go").textContent = S.wave >= WAVES.length ? "—" : "다음 당직 호출";
     document.getElementById("waveName").textContent = "Watch " + S.wave + " complete";
-    document.getElementById("hint").textContent = "The fluid stills. Retune instruments, bolt new ones, then call the next watch.";
+    document.getElementById("hint").textContent = "액체가 잠잠해집니다. 기구를 재조정하고 새로 고정한 뒤 다음 당직을 호출하세요.";
     const box = document.getElementById("intermission");
     document.getElementById("inblurb").textContent = "Grains " + S.grains + " · Seal " + S.seal + " · Next: " + (WAVES[S.wave] ? WAVES[S.wave].name : "—");
     const list = document.getElementById("uplist");
@@ -1052,10 +1052,10 @@
     S.mode = win ? "win" : "lose";
     document.getElementById("intermission").classList.add("hidden");
     const el = document.getElementById("end");
-    document.getElementById("endeye").textContent = win ? "The crystals fall" : "The cork vents";
-    document.getElementById("endttl").textContent = win ? "The reading holds." : "Weather becomes a rumor.";
+    document.getElementById("endeye").textContent = win ? "결정이 떨어진다" : "코르크가 열린다";
+    document.getElementById("endttl").textContent = win ? "판독이 유지된다." : "날씨가 소문이 된다.";
     document.getElementById("endblurb").textContent = win
-      ? "Twenty-four watches. The Unweather is still inside the glass, but it is a precipitate again — a forecast, not a body. You may leave the cape. Someone should stay."
+      ? "스물네 번의 당직. 비날씨는 아직 유리 속에 있지만 다시 침전물이 되었다. 몸이 아니라 예보일 뿐이다. 곶을 떠나도 좋다. 누군가는 남아야 한다."
       : "Wax splits. Alcohol, camphor, and a century of denied weather sigh into the room. Outside, the sky cannot decide what to be. Ampoule " + S.seed + " is a dry bottle.";
     el.classList.remove("hidden");
     tone(win ? 330 : 90, 0.4, win ? "sine" : "triangle", 0.05);
@@ -1457,9 +1457,9 @@
     document.getElementById("intermission").classList.add("hidden");
     document.getElementById("app").classList.remove("hidden");
     document.getElementById("go").disabled = false;
-    document.getElementById("go").textContent = "Call the first watch";
-    document.getElementById("waveName").textContent = "The fluid is still.";
-    document.getElementById("hint").textContent = "Place instruments, then call the first watch.";
+    document.getElementById("go").textContent = "첫 당직 호출";
+    document.getElementById("waveName").textContent = "액체는 고요합니다.";
+    document.getElementById("hint").textContent = "기구를 배치한 뒤 첫 당직을 호출하세요.";
     document.getElementById("spd").textContent = "1×";
     document.getElementById("pause").textContent = "일시정지";
     logLine("Ampoule " + S.seed + " sealed. Density current charted.");

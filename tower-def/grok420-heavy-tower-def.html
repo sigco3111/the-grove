@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🌼 Cutey Defense 🌼</title>
+    <title>🌼 큐티 디펜스 🌼</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
         :root { --grass: #7ed957; --accent: #ff8ec4; }
@@ -28,13 +28,13 @@
 </head>
 <body>
     <header>
-        <div class="logo">🌼 Cutey Defense 🌼</div>
+        <div class="logo">🌼 큐티 디펜스 🌼</div>
         <div class="stats">
             <div>💰 <span id="money">250</span></div>
             <div>❤️ <span id="lives">20</span></div>
             <div>🌊 웨이브 <span id="wave">1</span>/20</div>
         </div>
-        <button id="start-wave-btn" class="btn-primary">▶️ Start Wave</button>
+        <button id="start-wave-btn" class="btn-primary">▶️ 웨이브 시작</button>
     </header>
 
     <main>
@@ -42,8 +42,8 @@
             <canvas id="canvas" width="800" height="600"></canvas>
             <div id="wave-complete-overlay" class="overlay">
                 <div class="modal" style="background:white;border-radius:24px;padding:30px 40px;text-align:center;">
-                    <h2>🌟 Wave Cleared! 🌟</h2>
-                    <button onclick="startNextWave()" class="btn-primary" style="font-size:24px;padding:14px 40px;">Next Wave →</button>
+                    <h2>🌟 웨이브 클리어! 🌟</h2>
+                    <button onclick="startNextWave()" class="btn-primary" style="font-size:24px;padding:14px 40px;">다음 웨이브 →</button>
                 </div>
             </div>
         </div>
@@ -64,17 +64,17 @@
         let waveEnemiesQueue = [], enemiesSpawned = 0, totalEnemiesThisWave = 0;
 
         const towerTypes = [
-            {name:"Daisy Shooter",emoji:"🌼",color:"#7ed957",baseCost:60,baseRange:160,baseDamage:18,baseFireRate:420,baseProjSpeed:380,description:"Fast seeds!"},
-            {name:"Cactus Blaster",emoji:"🌵",color:"#3b8e3b",baseCost:95,baseRange:135,baseDamage:42,baseFireRate:1100,baseProjSpeed:220,description:"Heavy needles"},
-            {name:"Ice Cream Freezer",emoji:"🍦",color:"#67e8f9",baseCost:110,baseRange:145,baseDamage:12,baseFireRate:680,baseProjSpeed:260,description:"Chills enemies!"},
-            {name:"Owl Sniper",emoji:"🦉",color:"#a78bfa",baseCost:130,baseRange:240,baseDamage:55,baseFireRate:1350,baseProjSpeed:520,description:"Long range!"},
-            {name:"Sparkle Wizard",emoji:"✨",color:"#facc15",baseCost:150,baseRange:170,baseDamage:28,baseFireRate:820,baseProjSpeed:310,description:"Magic bolts"}
+            {name:"데이지 슈터",emoji:"🌼",color:"#7ed957",baseCost:60,baseRange:160,baseDamage:18,baseFireRate:420,baseProjSpeed:380,description:"빠른 씨앗!"},
+            {name:"선인장 블래스터",emoji:"🌵",color:"#3b8e3b",baseCost:95,baseRange:135,baseDamage:42,baseFireRate:1100,baseProjSpeed:220,description:"묵직한 바늘"},
+            {name:"아이스크림 냉동기",emoji:"🍦",color:"#67e8f9",baseCost:110,baseRange:145,baseDamage:12,baseFireRate:680,baseProjSpeed:260,description:"적을 얼립니다!"},
+            {name:"올빼미 저격수",emoji:"🦉",color:"#a78bfa",baseCost:130,baseRange:240,baseDamage:55,baseFireRate:1350,baseProjSpeed:520,description:"장거리!"},
+            {name:"반짝 마법사",emoji:"✨",color:"#facc15",baseCost:150,baseRange:170,baseDamage:28,baseFireRate:820,baseProjSpeed:310,description:"마법 화살"}
         ];
 
         const enemyTypes = [
             {id:0,name:"Bug",hp:55,speed:105,color:"#3b8e3b",reward:12,size:19},
-            {id:1,name:"Speedy Bee",hp:28,speed:185,color:"#ffeb3b",reward:18,size:16},
-            {id:2,name:"Tank Turtle",hp:210,speed:52,color:"#4a90e2",reward:28,size:24},
+            {id:1,name:"날쌘 벌",hp:28,speed:185,color:"#ffeb3b",reward:18,size:16},
+            {id:2,name:"탱크 거북",hp:210,speed:52,color:"#4a90e2",reward:28,size:24},
             {id:3,name:"Golem",hp:145,speed:78,color:"#8d5524",reward:22,size:22}
         ];
 
@@ -117,7 +117,7 @@
 
         function renderSidebar() {
             const sidebar = document.getElementById('sidebar');
-            sidebar.innerHTML = `<div class="panel-title">🛒 Tower Shop</div>`;
+            sidebar.innerHTML = `<div class="panel-title">🛒 타워 상점</div>`;
             towerTypes.forEach((t,i)=>{
                 const el = document.createElement('div');
                 el.className = `tower-card ${selectedTowerType===i?'selected':''}`;

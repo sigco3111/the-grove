@@ -695,7 +695,7 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
     <div class="ctrl">
       <button class="icon-btn" id="btnPause" type="button" aria-label="일시정지 (P)" title="일시정지 (P)"><svg class="i"><use href="#i-pause"/></svg></button>
       <div class="speed" role="group" aria-label="게임 속도">
-        <button type="button" data-speed="1" aria-pressed="true" title="Normal speed">1×</button><button type="button" data-speed="2" aria-pressed="false" title="Double speed">2×</button><button type="button" data-speed="3" aria-pressed="false" title="Triple speed (F cycles)">3×</button>
+        <button type="button" data-speed="1" aria-pressed="true" title="Normal speed">1×</button><button type="button" data-speed="2" aria-pressed="false" title="2배속">2×</button><button type="button" data-speed="3" aria-pressed="false" title="Triple speed (F cycles)">3×</button>
       </div>
       <button class="icon-btn" id="btnSound" type="button" aria-label="Sound (N)" title="Sound (N)"><svg class="i"><use href="#i-sound"/></svg></button>
       <button class="icon-btn" id="btnBook" type="button" aria-label="Prompt book (B)" title="Prompt book (B)"><svg class="i"><use href="#i-book"/></svg></button>
@@ -891,7 +891,7 @@ const TOWERS = {
     tiers: [
       { name: 'Lune', text: 'Catches Old Sun in her mirror and throws it down a line, through everything. Stronger the nearer she stands to the lamp.', dmg: 50, rate: 0.5, range: 3.4, width: 0.34 },
       { name: 'Polished Silver', cost: 110, text: 'Silvered by hand the old way, with tin and patience. Brighter and longer.', dmg: 80, rate: 0.52, range: 3.9, width: 0.36 },
-      { name: 'Burning Glass', cost: 165, text: 'What she looks at smoulders: beams set shadows burning.', dmg: 105, rate: 0.55, range: 4.1, width: 0.38, burn: 0.4 },
+      { name: '불타는 유리', cost: 165, text: 'What she looks at smoulders: beams set shadows burning.', dmg: 105, rate: 0.55, range: 4.1, width: 0.38, burn: 0.4 },
       { name: 'Twin Moons', cost: 240, text: 'A second mirror for her other hand. Two beams, two targets.', dmg: 125, rate: 0.58, range: 4.3, width: 0.4, burn: 0.4, twin: true },
       { name: 'Eclipse', cost: 380, text: 'Every third look is the one you don\'t forget: a vast beam at triple strength that no umbrella can shade.', dmg: 160, rate: 0.62, range: 4.6, width: 0.42, burn: 0.45, twin: true, eclipse: true },
     ],
