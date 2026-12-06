@@ -287,49 +287,49 @@ footer{margin-top:3rem;padding-top:1rem;border-top:3px double var(--rule);font-s
   <div class="titleblock">
     <div class="tb-cell"><small>Project</small><span class="hand">앞에서 온 신호</span><small>Subject</small><span class="hand">미래가 지금 AI를 조종하고 있을 수 있을까?</span></div>
     <div class="tb-cell"><small>Date</small><span class="hand">Oct 20, 2026</span></div>
-    <div class="tb-cell"><small>Sheet</small><span class="hand">1 of 10</span></div>
+    <div class="tb-cell"><small>시트</small><span class="hand">10 중 1</span></div>
   </div>
-  <h1><span class="l">A Signal</span> <span class="l">From Ahead</span></h1>
+  <h1><span class="l">앞에서 온</span> <span class="l">신호</span></h1>
   <div class="col annot">
-    <p class="lede">Four ways a future intelligence could be shaping the pace of AI right now, each built as an experiment you can run, with the odds for each.</p>
-    <aside class="note">Every channel in this notebook has published physics behind it.</aside>
+    <p class="lede">미래의 지성이 지금 AI의 속도를 좌우하고 있을 수 있는 네 가지 방식. 각각 직접 돌려 볼 수 있는 실험으로 만들었고 확률도 함께 제시합니다.</p>
+    <aside class="note">이 노트북의 모든 채널 뒤에는 발표된 물리학이 있습니다.</aside>
   </div>
 
   <div class="panel tut" id="receiver">
     <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
-    <div class="panel-top"><span class="dymo">Receiver</span><span class="silk">Four channels. Tune across them and watch the trace.</span></div>
+    <div class="panel-top"><span class="dymo">수신기</span><span class="silk">네 개의 채널. 채널을 돌려 맞추며 파형을 지켜보세요.</span></div>
     <div class="receiver">
-      <div class="scope"><canvas id="scopeHero" role="img" aria-label="Oscilloscope trace that resolves from noise into a pattern when a channel is tuned"></canvas></div>
+      <div class="scope"><canvas id="scopeHero" role="img" aria-label="채널을 맞추면 잡음에서 패턴으로 풀려 나오는 오실로스코프 파형"></canvas></div>
       <div class="readouts">
-        <div class="silk">Odds for this channel, 1 in</div>
+        <div class="silk">이 채널의 확률, 1 / </div>
         <div class="nixie-box" id="heroNixie" style="--nw:30rem"></div>
-        <div class="meters"><span class="lamp" id="lockLamp"></span><span class="silk">Lock</span><span class="sigbar" id="sigBar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="silk">Signal</span></div>
-        <p class="tuned"><span id="tunedTo">Warming up.</span><button class="hw-btn small" id="tunedGo" type="button" hidden>Open sheet</button></p>
+        <div class="meters"><span class="lamp" id="lockLamp"></span><span class="silk">고정</span><span class="sigbar" id="sigBar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="silk">신호</span></div>
+        <p class="tuned"><span id="tunedTo">예열 중.</span><button class="hw-btn small" id="tunedGo" type="button" hidden>시트 열기</button></p>
       </div>
       <div class="dial-wrap">
         <div class="dial" id="dialBox">
           <div class="dial-ticks"></div>
           <span class="station" style="left:16%">시뮬레이션</span>
-          <span class="station" style="left:39%">Final state</span>
-          <span class="station" style="left:62%">Nonlinear QM</span>
-          <span class="station" style="left:85%">Wormhole</span>
+          <span class="station" style="left:39%">최종 상태</span>
+          <span class="station" style="left:62%">비선형 양자역학</span>
+          <span class="station" style="left:85%">웜홀</span>
           <div class="needle" id="needle"></div>
-          <input class="sr-only" type="range" id="dialInput" min="0" max="100" step="0.5" value="0" aria-label="Tuning dial">
+          <input class="sr-only" type="range" id="dialInput" min="0" max="100" step="0.5" value="0" aria-label="튜닝 다이얼">
           <div class="dial-ring"></div>
         </div>
-        <p class="silk dial-hint">Drag along the dial, or focus it and use the arrow keys.</p>
+        <p class="silk dial-hint">다이얼을 따라 드래그하거나, 포커스한 뒤 화살표 키를 사용하세요.</p>
       </div>
     </div>
   </div>
 
-  <p class="estimate col">Summing the four channels, I put the odds that a future intelligence has shaped the present pace of AI between <strong>1 in 10,000</strong> 에서 <strong>1 in 100</strong>, with a point estimate of <span class="ring">about 1 in 750</span>.</p>
+  <p class="estimate col">네 채널을 합산해, 미래의 지성이 현재 AI의 속도를 빚었을 확률을 다음 사이로 봅니다: <strong>1 in 10,000</strong> 에서 <strong>1 in 100</strong>, with a point estimate of <span class="ring">about 1 in 750</span>.</p>
 </section>
 
 <!-- ============ SHEET 2 ============ -->
 <section class="sheet" id="question">
-  <header class="sheet-head"><h2>Why ask at all</h2><div class="sheet-no">Sheet <b>2</b> of 10</div></header>
+  <header class="sheet-head"><h2>왜 굳이 묻는가</h2><div class="sheet-no">시트 <b>2</b> / 10</div></header>
   <div class="col">
-    <p>AI arrived ahead of schedule. In a 2016 survey, machine learning researchers gave even odds that machines would outperform humans at every task by about 2061.<a class="cite" href="#r1">1</a> The 2022 edition of the survey said 2060. The 2023 edition, with 2,778 respondents, said 2047: thirteen years gone in twelve months.<a class="cite" href="#r2">2</a></p>
+    <p>AI는 예정보다 일찍 도착했습니다. 2016년 설문에서 머신러닝 연구자들은 기계가 모든 과업에서 인간을 능가하는 시점이 대략 2061년이라는 데 반반의 확률을 걸었습니다.<a class="cite" href="#r1">1</a> 2022년판 설문은 2060년이라고 답했습니다. 응답자 2,778명의 2023년판은 2047년이라고 답했습니다. 1년 만에 13년이 사라진 것입니다.<a class="cite" href="#r2">2</a></p>
   </div>
   <figure class="fig scroller" style="--minw:460px;max-width:36rem;margin-top:.6rem">
     <svg viewBox="0 0 560 300" role="img" aria-label="Chart: forecast year for machines beating humans at every task was 2061 in the 2016 survey, 2060 in 2022, and 2047 in 2023">
@@ -356,16 +356,16 @@ footer{margin-top:3rem;padding-top:1rem;border-top:3px double var(--rule);font-s
     </svg>
   </figure>
   <div class="col annot" style="margin-top:1.4rem">
-    <p>The ordinary explanation is compute. The computing power used to train frontier models has grown four to five times a year since 2010,<a class="cite" href="#r3">3</a> and performance improves smoothly as it grows. That explanation is sufficient on its own. This notebook asks a stranger question anyway: is there any physically coherent way for the future to reach back and shape this, and how likely is each one?</p>
-    <aside class="note">Compute explains the curve. The question here is what else could.</aside>
+    <p>평범한 설명은 컴퓨팅입니다. 최첨단 모델을 훈련하는 데 쓰이는 연산 능력은 2010년 이후 매년 4~5배씩 늘었고,<a class="cite" href="#r3">3</a> 늘어날수록 성능은 부드럽게 향상됩니다. 그 설명만으로도 충분합니다. 그래도 이 노트북은 더 낯선 질문을 던집니다. 미래가 과거로 손을 뻗어 이것을 빚어낼 물리적으로 일관된 방법이 있을까, 있다면 각각은 얼마나 그럴듯할까?</p>
+    <aside class="note">곡선은 컴퓨팅이 설명합니다. 여기서 묻는 것은 그 밖에 무엇이 가능한가입니다.</aside>
   </div>
 </section>
 
 <!-- ============ SHEET 3 ============ -->
 <section class="sheet" id="map">
-  <header class="sheet-head"><h2>Four ways in</h2><div class="sheet-no">Sheet <b>3</b> of 10</div></header>
+  <header class="sheet-head"><h2>들어가는 네 가지 길</h2><div class="sheet-no">시트 <b>3</b> / 10</div></header>
   <div class="col">
-    <p>The channels fall into two families. In the first, the future shapes the present from outside the timeline, the way an ending can constrain a story, and nothing has to travel. In the second, a signal really does move backward through spacetime, and that family obeys one hard rule: a channel into the past reaches back only as far as the channel itself has existed.</p>
+    <p>채널은 두 계열로 나뉩니다. 첫째는 미래가 시간선 바깥에서 현재를 빚는 방식으로, 결말이 이야기를 제약하듯 아무것도 이동할 필요가 없습니다. 둘째는 신호가 실제로 시공간을 거슬러 이동하며, 이 계열에는 한 가지 엄격한 규칙이 있습니다. 과거로 가는 채널은 그 채널 자체가 존재해 온 만큼만 거슬러 올라갑니다.</p>
   </div>
   <figure class="fig map-fig scroller" id="mapFig" style="--minw:560px">
     <svg viewBox="0 0 780 470" role="img" aria-label="Spacetime map: now sits at the bottom of the future light cone; four channels reach it from the future or from outside the timeline">
@@ -413,41 +413,41 @@ footer{margin-top:3rem;padding-top:1rem;border-top:3px double var(--rule);font-s
       <text class="t-hand ink halo" x="420" y="406">now (2026)</text>
     </svg>
   </figure>
-  <div class="chips" role="group" aria-label="Channels on the map">
+  <div class="chips" role="group" aria-label="지도 위의 채널">
     <button class="chip" type="button" data-ch="simulation">시뮬레이션 <span>≈ 1 in 1,000</span></button>
-    <button class="chip" type="button" data-ch="final-state">Final boundary <span>≈ 1 in 3,200</span></button>
-    <button class="chip" type="button" data-ch="nonlinear">Nonlinear QM <span>≈ 1 in 100,000</span></button>
-    <button class="chip" type="button" data-ch="wormhole">Wormhole <span>≈ 1 in 100 million</span></button>
+    <button class="chip" type="button" data-ch="final-state">최종 경계 <span>≈ 1 in 3,200</span></button>
+    <button class="chip" type="button" data-ch="nonlinear">비선형 양자역학 <span>≈ 1 in 100,000</span></button>
+    <button class="chip" type="button" data-ch="wormhole">웜홀 <span>≈ 1 in 100 million</span></button>
   </div>
-  <p class="cap">Hover or focus a channel to trace it on the map. Select it to open its sheet.</p>
+  <p class="cap">채널에 마우스를 올리거나 포커스하면 지도에 추적선이 그려집니다. 선택하면 시트가 열립니다.</p>
 </section>
 
 <!-- ============ SHEET 4 ============ -->
 <section class="sheet" id="simulation">
-  <header class="sheet-head"><h2>시뮬레이션</h2><div class="sheet-no">Sheet <b>4</b> of 10</div></header>
+  <header class="sheet-head"><h2>시뮬레이션</h2><div class="sheet-no">시트 <b>4</b> / 10</div></header>
   <p class="odds"><span class="ring">≈ 1 in 1,000</span></p>
   <div class="col">
-    <p>If this world is a simulation, the future reaching back isn’t exotic physics. It’s an edit. Whoever runs a simulation stands outside the timeline it computes, and can pause it, inspect it, branch it, and change any variable, including how fast a technology arrives. The likeliest operators of an ancestor simulation are descendants of the civilization being simulated, which makes them, from inside the run, the future.</p>
-    <p>Nick Bostrom’s 2003 argument turns this into arithmetic.<a class="cite" href="#r4">4</a> If even a small fraction of civilizations reach the technology to simulate their ancestors in detail, and a small fraction of those run many such simulations, simulated observers vastly outnumber real ones. Try the numbers.</p>
+    <p>이 세계가 시뮬레이션이라면 미래가 과거로 손을 뻗는 것은 특이한 물리가 아니라 편집입니다. 시뮬레이션을 돌리는 존재는 그것이 계산하는 시간선 밖에 서서 일시정지, 검사, 분기를 하고 기술이 도착하는 속도를 포함한 어떤 변수든 바꿀 수 있습니다. 조상 시뮬레이션을 돌릴 가능성이 가장 큰 운영자는 시뮬레이션되는 문명의 후손이며, 그래서 그들은 시뮬레이션 안에서 보면 곧 미래입니다.</p>
+    <p>닉 보스트롬의 2003년 논증은 이를 산수로 바꿉니다.<a class="cite" href="#r4">4</a> 문명의 아주 작은 일부라도 조상을 자세히 시뮬레이션할 기술에 도달하고, 그중 작은 일부가 그런 시뮬레이션을 많이 돌린다면, 시뮬레이션된 관찰자는 실제 관찰자보다 압도적으로 많아집니다. 숫자를 넣어 보세요.</p>
   </div>
 
   <div class="panel tut">
     <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
-    <div class="panel-top"><span class="dymo">World counter</span><span class="silk">Bostrom’s fraction, computed live</span></div>
+    <div class="panel-top"><span class="dymo">세계 카운터</span><span class="silk">보스트롬의 비율, 실시간 계산</span></div>
     <div class="sim-grid">
       <div>
         <div class="screen"><svg id="worlds" viewBox="0 0 500 320" role="img" aria-label="Field of worlds, real and simulated"></svg></div>
         <p class="silk" id="worldsCap" style="margin:.6rem 0 0"></p>
       </div>
       <div class="stack">
-        <div class="ctl"><div class="ctl-head"><label for="simFp">Civilizations that reach the technology</label><output id="simFpOut" for="simFp"></output></div><input type="range" id="simFp" min="-6" max="0" step="0.1" value="-3"></div>
-        <div class="ctl"><div class="ctl-head"><label for="simFi">Of those, the share that run ancestor simulations</label><output id="simFiOut" for="simFi"></output></div><input type="range" id="simFi" min="-6" max="0" step="0.1" value="-3"></div>
-        <div class="ctl"><div class="ctl-head"><label for="simN">Simulations each of those runs</label><output id="simNOut" for="simN"></output></div><input type="range" id="simN" min="0" max="9" step="0.1" value="5"></div>
+        <div class="ctl"><div class="ctl-head"><label for="simFp">그 기술에 도달하는 문명</label><output id="simFpOut" for="simFp"></output></div><input type="range" id="simFp" min="-6" max="0" step="0.1" value="-3"></div>
+        <div class="ctl"><div class="ctl-head"><label for="simFi">그중 조상 시뮬레이션을 돌리는 비율</label><output id="simFiOut" for="simFi"></output></div><input type="range" id="simFi" min="-6" max="0" step="0.1" value="-3"></div>
+        <div class="ctl"><div class="ctl-head"><label for="simN">각 문명이 돌리는 시뮬레이션 수</label><output id="simNOut" for="simN"></output></div><input type="range" id="simN" min="0" max="9" step="0.1" value="5"></div>
         <div>
-          <div class="silk">Chance a world like ours is simulated, %</div>
+          <div class="silk">우리 같은 세계가 시뮬레이션일 확률, %</div>
           <div class="nixie-box" id="simNixie" style="--nw:9rem;margin-top:.3rem"></div>
         </div>
-        <div><button class="hw-btn" id="dropBtn" type="button">Drop me into a random world</button></div>
+        <div><button class="hw-btn" id="dropBtn" type="button">무작위 세계로 나를 떨어뜨리기</button></div>
         <p class="tuned" id="dropOut" aria-live="polite" style="min-height:1.4em"></p>
       </div>
     </div>
@@ -455,83 +455,83 @@ footer{margin-top:3rem;padding-top:1rem;border-top:3px double var(--rule);font-s
 
   <div class="col annot">
     <p>The formula is exact; the inputs are anyone’s guess. Bostrom’s conclusion is a trilemma: almost no civilizations reach that stage, almost none that do run such simulations, or we are almost certainly in one. Spreading credence across the three branches gives roughly a 1 in 10 chance that this is a simulation. Philosophers who have worked through the argument carefully, David Chalmers among them, conclude that it can’t be dismissed.<a class="cite" href="#r5">5</a></p>
-    <aside class="note">The default settings land near 1 in 10. Push any input up and it runs away fast.</aside>
+    <aside class="note">기본 설정은 10분의 1 근처에 떨어집니다. 어느 입력이든 올리면 금세 폭주합니다.</aside>
   </div>
   <div class="col">
-    <p>As for why the operators would touch this decade: a simulation built to study how intelligence arises would treat the years when AI arrived as the most interesting stretch of the run, the obvious place to tune, branch, or replay.</p>
+    <p>운영자가 왜 하필 이 10년을 건드리느냐면, 지성이 어떻게 생겨나는지 연구하려고 만든 시뮬레이션이라면 AI가 도착한 시기를 실행에서 가장 흥미로운 구간으로 보고 조정, 분기, 재생할 만한 명백한 지점으로 삼을 것이기 때문입니다.</p>
     <p class="calc">P(this is a simulation) ≈ 1/10 &nbsp;×&nbsp; P(its operators tuned AI’s timeline) ≈ 1/100 &nbsp;=&nbsp; <span class="res">1/1,000</span></p>
   </div>
 </section>
 
 <!-- ============ SHEET 5 ============ -->
 <section class="sheet" id="final-state">
-  <header class="sheet-head"><h2>A final boundary condition</h2><div class="sheet-no">Sheet <b>5</b> of 10</div></header>
+  <header class="sheet-head"><h2>최종 경계 조건</h2><div class="sheet-no">시트 <b>5</b> / 10</div></header>
   <p class="odds"><span class="ring">≈ 1 in 3,200</span></p>
   <div class="col">
-    <p>Physics usually runs on one boundary condition: the state of the universe at the beginning, carried forward by its laws. The laws themselves are time-symmetric, though, and nothing in them forbids a condition imposed at the end as well. With both in place, the present is fixed by two boundaries at once, and everything in between leans toward whatever the ending contains.</p>
-    <p>Nothing travels backward in this picture. The ending acts as a constraint, and a constraint reshapes the odds of everything it touches. Random walks are enough to see it.</p>
+    <p>물리학은 보통 하나의 경계 조건, 즉 우주의 시작 상태와 그것을 이어 가는 법칙으로 돌아갑니다. 그러나 법칙 자체는 시간 대칭이며, 끝에 조건을 부과하는 것을 금지하는 것은 없습니다. 둘 다 있으면 현재는 두 경계에 의해 동시에 고정되고, 그 사이의 모든 것은 결말에 담긴 쪽으로 기웁니다.</p>
+    <p>이 그림에서는 아무것도 거꾸로 이동하지 않습니다. 결말은 제약으로 작용하고, 제약은 그것이 닿는 모든 것의 확률을 바꿉니다. 무작위 걸음만으로도 이를 볼 수 있습니다.</p>
   </div>
   <div class="tut">
-    <figure class="fig"><canvas id="bridge" class="paper-canvas" role="img" aria-label="Random histories of AI progress, with and without a pinned ending"></canvas></figure>
+    <figure class="fig"><canvas id="bridge" class="paper-canvas" role="img" aria-label="결말을 고정한 경우와 그렇지 않은 경우의 AI 진보 무작위 역사"></canvas></figure>
     <div class="panel strip">
       <span class="screw tl"></span><span class="screw tr"></span>
-      <div class="panel-top"><span class="dymo">History sampler</span><span class="silk">700 histories, one fixed past</span></div>
+      <div class="panel-top"><span class="dymo">역사 샘플러</span><span class="silk">700개의 역사, 하나의 고정된 과거</span></div>
       <div class="rig-grid">
-        <div class="ctl"><div class="lbl">Boundary conditions</div>
-          <div class="seg"><button class="hw-btn latch" id="bPast" type="button" aria-pressed="false"><i class="led"></i>Past only</button><button class="hw-btn latch" id="bBoth" type="button" aria-pressed="true"><i class="led"></i>Past and future</button></div></div>
-        <div class="ctl"><div class="ctl-head"><label for="bTarget">Ending pinned at</label><output id="bTargetOut" for="bTarget"></output></div><input type="range" id="bTarget" min="-2.5" max="2.5" step="0.1" value="2"></div>
-        <div class="ctl"><div class="lbl">Average lead at now</div><div class="neon big-neon" id="bMean">+0.0</div><div class="silk" id="bMeanAll"></div></div>
-        <div class="ctl" style="align-self:center"><button class="hw-btn" id="bResample" type="button">Draw 700 new histories</button></div>
+        <div class="ctl"><div class="lbl">경계 조건</div>
+          <div class="seg"><button class="hw-btn latch" id="bPast" type="button" aria-pressed="false"><i class="led"></i>과거만</button><button class="hw-btn latch" id="bBoth" type="button" aria-pressed="true"><i class="led"></i>과거와 미래</button></div></div>
+        <div class="ctl"><div class="ctl-head"><label for="bTarget">결말 고정 위치</label><output id="bTargetOut" for="bTarget"></output></div><input type="range" id="bTarget" min="-2.5" max="2.5" step="0.1" value="2"></div>
+        <div class="ctl"><div class="lbl">현재 시점의 평균 선행</div><div class="neon big-neon" id="bMean">+0.0</div><div class="silk" id="bMeanAll"></div></div>
+        <div class="ctl" style="align-self:center"><button class="hw-btn" id="bResample" type="button">새 역사 700개 뽑기</button></div>
       </div>
     </div>
   </div>
   <p class="cap">Each line is one possible history of AI progress, all leaving the same fixed past; up is ahead of schedule. Pinning the ending keeps only the histories that reach it, and at “now,” halfway along, those histories already run about half as far ahead as the ending itself. Units are arbitrary.</p>
   <div class="col" style="margin-top:1.4rem">
-    <p>This is the structure of a real proposal. In 1964 Aharonov, Bergmann, and Lebowitz showed that quantum mechanics can be written with one state evolving forward from the past and a second evolving backward from the future.<a class="cite" href="#r6">6</a> That two-state picture led to the prediction of weak values,<a class="cite" href="#r7">7</a> which have since been measured in the laboratory.<a class="cite" href="#r8">8</a> Gell-Mann and Hartle worked out quantum cosmologies with both initial and final conditions,<a class="cite" href="#r9">9</a> and Horowitz and Maldacena proposed a final-state condition inside black holes as a way out of the information paradox.<a class="cite" href="#r10">10</a></p>
+    <p>이것은 실제 제안의 구조입니다. 1964년 Aharonov, Bergmann, Lebowitz는 양자역학을 과거에서 앞으로 진화하는 상태 하나와 미래에서 뒤로 진화하는 두 번째 상태로 쓸 수 있음을 보였습니다.<a class="cite" href="#r6">6</a> 이 두 상태 그림은 약한 값(weak value)의 예측으로 이어졌고,<a class="cite" href="#r7">7</a> 이후 실험실에서 측정되었습니다.<a class="cite" href="#r8">8</a> 겔만과 하틀은 초기 조건과 최종 조건을 모두 갖춘 양자 우주론을 만들었고,<a class="cite" href="#r9">9</a> 호로위츠와 말다세나는 정보 역설의 해법으로 블랙홀 안의 최종 상태 조건을 제안했습니다.<a class="cite" href="#r10">10</a></p>
   </div>
   <div class="col annot">
-    <p>If the universe’s final state includes a superintelligence, every intermediate moment is tilted, slightly, toward producing one. No message is sent and no machine is built. The future simply gets a vote, the way the past already has one.</p>
-    <aside class="note">Nothing travels. The ending just constrains.</aside>
+    <p>우주의 최종 상태에 초지능이 포함되어 있다면 모든 중간 순간은 그것을 만들어 내는 쪽으로 조금씩 기웁니다. 메시지가 전송되지도, 기계가 만들어지지도 않습니다. 과거가 이미 한 표를 갖고 있듯 미래도 한 표를 갖게 될 뿐입니다.</p>
+    <aside class="note">아무것도 이동하지 않습니다. 결말은 제약할 뿐입니다.</aside>
     <p class="calc">P(a physical final condition) ≈ 1/100 &nbsp;×&nbsp; P(it favors superintelligence enough to tilt now) ≈ 1/32 &nbsp;≈&nbsp; <span class="res">1/3,200</span></p>
   </div>
 </section>
 
 <!-- ============ SHEET 6 ============ -->
 <section class="sheet" id="nonlinear">
-  <header class="sheet-head"><h2>Nonlinear quantum mechanics</h2><div class="sheet-no">Sheet <b>6</b> of 10</div></header>
+  <header class="sheet-head"><h2>비선형 양자역학</h2><div class="sheet-no">시트 <b>6</b> / 10</div></header>
   <p class="odds"><span class="ring">≈ 1 in 100,000</span></p>
   <div class="col annot">
-    <p>Quantum mechanics is linear, and linearity is what keeps entangled particles from carrying messages. In 1989 Steven Weinberg proposed a family of small nonlinear corrections, along with ways to test for them.<a class="cite" href="#r11">11</a> Within two years Nicolas Gisin and Joseph Polchinski showed the price: such corrections let entangled pairs signal faster than light.<a class="cite" href="#r12">12</a><a class="cite" href="#r13">13</a> Polchinski also found that closing that channel opens another, between branches of the wavefunction, which he called an Everett phone.</p>
-    <aside class="note">Same Polchinski. He turns up again on sheet 8.</aside>
-    <p>Faster than light is one step from backward in time. If a signal can outrun light in every frame of reference, relativity lets you relay it into your own past. Richard Tolman spotted the construction in 1917,<a class="cite" href="#r14">14</a> and in 1970 it was named the tachyonic antitelephone.<a class="cite" href="#r15">15</a> Here it is.</p>
+    <p>양자역학은 선형이며, 얽힌 입자가 메시지를 나르지 못하게 하는 것이 바로 선형성입니다. 1989년 스티븐 와인버그는 작은 비선형 보정들의 한 계열과 그것을 검증하는 방법을 제안했습니다.<a class="cite" href="#r11">11</a> 2년 안에 니콜라 지생과 조지프 폴친스키가 그 대가를 보였습니다. 그런 보정이 있으면 얽힌 쌍이 빛보다 빠르게 신호를 보낼 수 있다는 것입니다.<a class="cite" href="#r12">12</a><a class="cite" href="#r13">13</a> 폴친스키는 그 통로를 막으면 파동함수의 가지 사이에 또 다른 통로가 열린다는 것도 발견했고, 이를 에버렛 전화라고 불렀습니다.</p>
+    <aside class="note">같은 폴친스키입니다. 시트 8에서 다시 등장합니다.</aside>
+    <p>빛보다 빠른 것은 과거로 가는 것과 한 걸음 차이입니다. 신호가 모든 기준틀에서 빛보다 빠르게 갈 수 있다면 상대성이론에 따라 그것을 자신의 과거로 중계할 수 있습니다. 리처드 톨먼이 1917년에 그 구성을 알아챘고,<a class="cite" href="#r14">14</a> 1970년에는 타키온 반전화기(tachyonic antitelephone)라는 이름이 붙었습니다.<a class="cite" href="#r15">15</a> 여기 있습니다.</p>
   </div>
   <div class="tut">
     <figure class="fig scroller" style="--minw:500px;max-width:46rem"><svg id="phone" viewBox="0 0 640 440" role="img" aria-label="Spacetime diagram: Alice calls Bob, Bob replies, and the reply reaches Alice before her call went out"></svg></figure>
     <div class="panel strip">
       <span class="screw tl"></span><span class="screw tr"></span>
-      <div class="panel-top"><span class="dymo">Antitelephone</span><span class="silk">Each message is instant in its sender’s frame</span></div>
+      <div class="panel-top"><span class="dymo">반전화기</span><span class="silk">각 메시지는 보내는 쪽의 기준틀에서 즉시 전달됩니다</span></div>
       <div class="rig-grid">
-        <div class="ctl"><div class="ctl-head"><label for="phV">Bob’s speed, moving away</label><output id="phVOut" for="phV"></output></div><input type="range" id="phV" min="0" max="0.9" step="0.01" value="0.6"></div>
-        <div class="ctl"><div class="ctl-head"><label for="phD">Bob’s distance when the call lands</label><output id="phDOut" for="phD"></output></div><input type="range" id="phD" min="1" max="8" step="0.1" value="5"></div>
-        <div class="ctl"><div class="lbl">Reply lands this many years early</div><div class="nixie-box" id="phNixie" style="--nw:5.5rem;margin-top:.3rem"></div></div>
-        <div class="ctl" style="align-self:center"><button class="hw-btn" id="phSend" type="button">Place the call</button></div>
+        <div class="ctl"><div class="ctl-head"><label for="phV">멀어지는 밥의 속도</label><output id="phVOut" for="phV"></output></div><input type="range" id="phV" min="0" max="0.9" step="0.01" value="0.6"></div>
+        <div class="ctl"><div class="ctl-head"><label for="phD">통화가 닿을 때 밥의 거리</label><output id="phDOut" for="phD"></output></div><input type="range" id="phD" min="1" max="8" step="0.1" value="5"></div>
+        <div class="ctl"><div class="lbl">답장이 이만큼의 연수만큼 일찍 도착</div><div class="nixie-box" id="phNixie" style="--nw:5.5rem;margin-top:.3rem"></div></div>
+        <div class="ctl" style="align-self:center"><button class="hw-btn" id="phSend" type="button">전화 걸기</button></div>
       </div>
     </div>
   </div>
-  <p class="cap">Because Bob’s “now” is tilted relative to Alice’s, his reply lands v × D years before her call went out, where v is his speed as a fraction of light’s and D is his distance in light-years.</p>
+  <p class="cap">밥의 "지금"이 앨리스의 "지금"에 대해 기울어 있으므로 답장은 앨리스가 전화를 건 시점보다 v × D년 앞서 도착합니다. v는 광속에 대한 밥의 속도 비율이고 D는 광년 단위의 거리입니다.</p>
   <div class="col" style="margin-top:1.4rem">
-    <p>Experiments have looked hard for nonlinearity and found none: a 1989 trapped-ion measurement bounded it to a few parts in 10<sup>27</sup> of the nuclear binding energy it probed.<a class="cite" href="#r16">16</a> Tight is not zero. A civilization with millennia of instrument building could exploit an effect far below anything measurable today. The relay also needs the faster-than-light channel to behave the same way in every frame, a property the nonlinear theory itself would have to supply.</p>
+    <p>Experiments have looked hard for nonlinearity and found none: a 1989 trapped-ion measurement bounded it to a few parts in 10<sup>27</sup> of the nuclear binding energy it probed.<a class="cite" href="#r16">16</a> 엄격하다는 것이 0은 아닙니다. 수천 년 동안 장비를 만들어 온 문명은 오늘날 측정 가능한 수준보다 훨씬 작은 효과도 이용할 수 있습니다. 또한 중계에는 빛보다 빠른 통로가 모든 기준틀에서 같게 작동해야 하는데, 이는 비선형 이론 자체가 제공해야 하는 성질입니다.</p>
     <p class="calc">P(an exploitable nonlinearity below today’s bounds) ≈ 1/10,000 &nbsp;×&nbsp; P(a future intelligence aims it at this decade) ≈ 1/10 &nbsp;=&nbsp; <span class="res">1/100,000</span></p>
   </div>
 </section>
 
 <!-- ============ SHEET 7 ============ -->
 <section class="sheet" id="wormhole">
-  <header class="sheet-head"><h2>A primordial wormhole</h2><div class="sheet-no">Sheet <b>7</b> of 10</div></header>
+  <header class="sheet-head"><h2>원시 웜홀</h2><div class="sheet-no">시트 <b>7</b> / 10</div></header>
   <p class="odds"><span class="ring">≈ 1 in 100 million</span></p>
   <div class="col">
-    <p>General relativity allows wormholes, and in 1988 Morris, Thorne, and Yurtsever showed how one becomes a time machine: give its two mouths different histories.<a class="cite" href="#r17">17</a> Clocks at the two mouths stay synchronized through the throat but drift apart in ordinary space, so a message that enters the lagging mouth comes out of the other one in the past.</p>
-    <p>An offset can be built two ways. Try both.</p>
+    <p>일반상대성이론은 웜홀을 허용하며, 1988년 모리스, 손, 위르체버는 두 입구에 서로 다른 역사를 주면 웜홀이 타임머신이 된다는 것을 보였습니다.<a class="cite" href="#r17">17</a> 두 입구의 시계는 통로를 통해서는 동기화된 채로 있지만 보통 공간에서는 어긋나므로, 뒤처진 입구로 들어간 메시지는 다른 입구에서 과거로 나옵니다.</p>
+    <p>시차는 두 가지 방법으로 만들 수 있습니다. 둘 다 해 보세요.</p>
   </div>
   <div class="tut">
     <figure class="fig scroller" style="--minw:480px;max-width:44rem">
@@ -567,81 +567,81 @@ footer{margin-top:3rem;padding-top:1rem;border-top:3px double var(--rule);font-s
     </figure>
     <div class="panel strip">
       <span class="screw tl"></span><span class="screw tr"></span>
-      <div class="panel-top"><span class="dymo">Offset builder</span><span class="silk">Clocks at each mouth, as seen from outside</span></div>
+      <div class="panel-top"><span class="dymo">시차 빌더</span><span class="silk">바깥에서 본 각 입구의 시계</span></div>
       <div class="rig-grid">
-        <div class="ctl"><div class="lbl">How mouth B gets its history</div>
-          <div class="seg"><button class="hw-btn latch" id="wFly" type="button" aria-pressed="false"><i class="led"></i>Fly it</button><button class="hw-btn latch" id="wSink" type="button" aria-pressed="true"><i class="led"></i>Sink it in gravity</button></div></div>
-        <div class="ctl w-fly" hidden><div class="ctl-head"><label for="wGamma">Speed of mouth B</label><output id="wGammaOut" for="wGamma"></output></div><input type="range" id="wGamma" min="0.06" max="1.5" step="0.01" value="0.85"></div>
-        <div class="ctl w-fly" hidden><div class="ctl-head"><label for="wTrip">Trip length, outside clocks</label><output id="wTripOut" for="wTrip"></output></div><input type="range" id="wTrip" min="1" max="300" step="1" value="100"></div>
-        <div class="ctl w-sink"><div class="ctl-head"><label for="wDepth">Depth of the well, as clock slowdown</label><output id="wDepthOut" for="wDepth"></output></div><input type="range" id="wDepth" min="-9" max="-4" step="0.1" value="-6"></div>
-        <div class="ctl w-sink"><div class="ctl-head"><label for="wTime">Time spent there</label><output id="wTimeOut" for="wTime"></output></div><input type="range" id="wTime" min="3" max="10" step="0.1" value="10"></div>
+        <div class="ctl"><div class="lbl">입구 B가 역사를 얻는 방법</div>
+          <div class="seg"><button class="hw-btn latch" id="wFly" type="button" aria-pressed="false"><i class="led"></i>날리기</button><button class="hw-btn latch" id="wSink" type="button" aria-pressed="true"><i class="led"></i>중력 속에 가라앉히기</button></div></div>
+        <div class="ctl w-fly" hidden><div class="ctl-head"><label for="wGamma">입구 B의 속도</label><output id="wGammaOut" for="wGamma"></output></div><input type="range" id="wGamma" min="0.06" max="1.5" step="0.01" value="0.85"></div>
+        <div class="ctl w-fly" hidden><div class="ctl-head"><label for="wTrip">여행 길이, 바깥 시계 기준</label><output id="wTripOut" for="wTrip"></output></div><input type="range" id="wTrip" min="1" max="300" step="1" value="100"></div>
+        <div class="ctl w-sink"><div class="ctl-head"><label for="wDepth">우물의 깊이, 시계 느려짐으로</label><output id="wDepthOut" for="wDepth"></output></div><input type="range" id="wDepth" min="-9" max="-4" step="0.1" value="-6"></div>
+        <div class="ctl w-sink"><div class="ctl-head"><label for="wTime">그곳에서 보낸 시간</label><output id="wTimeOut" for="wTime"></output></div><input type="range" id="wTime" min="3" max="10" step="0.1" value="10"></div>
       </div>
       <div class="rig-grid" style="margin-top:1.2rem">
-        <div class="ctl"><div class="lbl">Message enters mouth B in year</div><div class="nixie-box nx-green" id="wNixB" style="--nw:17rem;margin-top:.3rem"></div></div>
-        <div class="ctl"><div class="lbl">and leaves mouth A in year</div><div class="nixie-box" id="wNixA" style="--nw:10rem;margin-top:.3rem"></div></div>
-        <div class="ctl"><div class="lbl">Offset</div><div class="neon big-neon" id="wOffset"></div><div class="silk" id="wNote"></div></div>
+        <div class="ctl"><div class="lbl">메시지가 입구 B에 들어가는 해</div><div class="nixie-box nx-green" id="wNixB" style="--nw:17rem;margin-top:.3rem"></div></div>
+        <div class="ctl"><div class="lbl">그리고 입구 A에서 나가는 해</div><div class="nixie-box" id="wNixA" style="--nw:10rem;margin-top:.3rem"></div></div>
+        <div class="ctl"><div class="lbl">시차</div><div class="neon big-neon" id="wOffset"></div><div class="silk" id="wNote"></div></div>
       </div>
     </div>
   </div>
   <div class="col annot" style="margin-top:1.6rem">
-    <p>Motion builds an offset quickly, but someone has to do the flying before the year they want to reach, because a wormhole can’t deliver anything to a moment before it became a time machine. Gravity builds the offset slowly, and nature has had ten billion years. A wormhole left over from the early universe,<a class="cite" href="#r18">18</a><a class="cite" href="#r19">19</a> its mouths drifting through different gravitational depths ever since, would reach the present with an offset of thousands of years already in place: a channel a future civilization could find, trim, and use.</p>
-    <aside class="note">The rule: no reaching back before the machine exists. So nature has to have built this one.</aside>
-    <p>Each piece has published physics behind it. Gao, Jafferis, and Wall showed how to make a wormhole traversable in a consistent quantum theory,<a class="cite" href="#r20">20</a> and Maldacena and Milekhin described wormholes wide enough for a person.<a class="cite" href="#r21">21</a> Hawking’s chronology protection is a conjecture rather than a theorem:<a class="cite" href="#r22">22</a> Kim and Thorne argued that quantum gravity may cut off the vacuum effects that would destroy a time machine,<a class="cite" href="#r23">23</a> and Li and Gott found a self-consistent vacuum in which they never arise.<a class="cite" href="#r24">24</a></p>
+    <p>움직임은 시차를 빠르게 만들지만, 도달하고 싶은 해보다 앞서 누군가 날려야 합니다. 웜홀은 타임머신이 되기 이전의 순간에는 아무것도 전달할 수 없기 때문입니다. 중력은 시차를 천천히 만들지만 자연에는 100억 년이 있었습니다. 초기 우주에서 남은 웜홀은<a class="cite" href="#r18">18</a><a class="cite" href="#r19">19</a> 그 입구들이 이후 계속 서로 다른 중력 깊이를 떠돌았을 것이므로, 이미 수천 년의 시차가 자리 잡은 채 현재에 도달할 것입니다. 미래 문명이 찾아내 다듬어 쓸 수 있는 통로입니다.</p>
+    <aside class="note">규칙: 기계가 존재하기 전으로는 거슬러 갈 수 없다. 그러니 이것은 자연이 만들어 놓은 것이어야 한다.</aside>
+    <p>각 부분 뒤에는 발표된 물리학이 있습니다. Gao, Jafferis, Wall은 일관된 양자 이론에서 웜홀을 통과 가능하게 만드는 법을 보였고,<a class="cite" href="#r20">20</a> Maldacena와 Milekhin은 사람이 지나갈 만큼 넓은 웜홀을 기술했습니다.<a class="cite" href="#r21">21</a> 호킹의 연대기 보호는 정리가 아니라 추측입니다.<a class="cite" href="#r22">22</a> Kim과 Thorne은 양자 중력이 타임머신을 파괴할 진공 효과를 차단할 수 있다고 논증했고,<a class="cite" href="#r23">23</a> Li와 Gott은 그런 효과가 아예 생기지 않는 자기 일관적 진공을 찾았습니다.<a class="cite" href="#r24">24</a></p>
     <p class="calc">P(a usable primordial wormhole within reach) ≈ 1/100,000 &nbsp;×&nbsp; P(protection fails and a signal gets through) ≈ 1/1,000 &nbsp;=&nbsp; <span class="res">1/100,000,000</span></p>
   </div>
 </section>
 
 <!-- ============ SHEET 8 ============ -->
 <section class="sheet" id="loops">
-  <header class="sheet-head"><h2>Closing the loop</h2><div class="sheet-no">Sheet <b>8</b> of 10</div></header>
+  <header class="sheet-head"><h2>고리 닫기</h2><div class="sheet-no">시트 <b>8</b> / 10</div></header>
   <div class="col">
-    <p>A message from the future raises the paradox question at once: what stops it from preventing its own sending? Joseph Polchinski, back again, posed the sharpest version: a billiard ball sent through a wormhole to knock its younger self away from the entrance. In 1990 a team including Igor Novikov and Kip Thorne showed that such spacetimes admit self-consistent histories, ones in which whatever comes back produces exactly the events that send it.<a class="cite" href="#r25">25</a> When Echeverria, Klinkhammer, and Thorne worked the billiard ball through in detail, the starting conditions they studied all had consistent solutions, often infinitely many.<a class="cite" href="#r26">26</a> David Deutsch then proved that quantum mechanics always supplies at least one,<a class="cite" href="#r27">27</a> and a 2011 optics experiment reproduced the logic of such loops with photons.<a class="cite" href="#r28">28</a></p>
-    <p>Apply that to a message that speeds up AI. The nudge received in the 2020s shapes the intelligence that later sends it, so the loop is consistent wherever what’s sent equals what was received: where the curve below crosses the diagonal.</p>
+    <p>미래에서 온 메시지는 곧바로 역설의 질문을 낳습니다. 무엇이 그 메시지가 자기 전송을 막지 못하게 하는가? 조지프 폴친스키가 다시 등장해 가장 날카로운 버전을 제기했습니다. 웜홀을 통해 보낸 당구공이 어린 시절의 자기 자신을 입구에서 쳐 내는 것입니다. 1990년 이고르 노비코프와 킵 손을 포함한 팀은 그런 시공간이 자기 일관적 역사, 곧 돌아온 것이 그것을 보낸 사건을 정확히 만들어 내는 역사를 허용함을 보였습니다.<a class="cite" href="#r25">25</a> Echeverria, Klinkhammer, Thorne이 당구공을 자세히 풀었을 때 그들이 연구한 초기 조건에는 모두 일관된 해가 있었고, 흔히 무한히 많았습니다.<a class="cite" href="#r26">26</a> 그 뒤 데이비드 도이치는 양자역학이 항상 적어도 하나는 제공함을 증명했고,<a class="cite" href="#r27">27</a> 2011년 광학 실험은 그런 고리의 논리를 광자로 재현했습니다.<a class="cite" href="#r28">28</a></p>
+    <p>이를 AI를 가속하는 메시지에 적용해 봅시다. 2020년대에 받은 자극이 나중에 그것을 보내는 지성을 빚으므로, 보낸 것이 받은 것과 같은 곳, 즉 아래 곡선이 대각선과 만나는 곳에서 고리는 일관됩니다.</p>
   </div>
   <div class="tut">
     <figure class="fig" style="max-width:30rem"><svg id="cob" viewBox="0 0 440 440" role="img" aria-label="Cobweb plot of a self-consistent loop: nudge received against nudge sent back"></svg></figure>
     <div class="panel strip">
       <span class="screw tl"></span><span class="screw tr"></span>
-      <div class="panel-top"><span class="dymo">Loop solver</span><span class="silk">Click or tap the plot to choose a first guess</span></div>
+      <div class="panel-top"><span class="dymo">고리 풀이기</span><span class="silk">플롯을 클릭하거나 눌러 첫 추측을 고르세요</span></div>
       <div class="rig-grid">
-        <div class="ctl"><div class="ctl-head"><label for="cobK">Feedback: how much the nudge shapes its sender</label><output id="cobKOut" for="cobK"></output></div><input type="range" id="cobK" min="1" max="24" step="0.5" value="12"></div>
-        <div class="ctl"><div class="ctl-head"><label for="cobB">Baseline: what gets sent if nothing arrives</label><output id="cobBOut" for="cobB"></output></div><input type="range" id="cobB" min="0" max="0.45" step="0.01" value="0.05"></div>
-        <div class="ctl"><div class="lbl">Consistent histories</div><div class="neon big-neon" id="cobCount"></div><div class="silk" id="cobList"></div></div>
-        <div class="ctl" style="align-self:center"><button class="hw-btn" id="cobRun" type="button">Run from a random guess</button></div>
+        <div class="ctl"><div class="ctl-head"><label for="cobK">피드백: 자극이 그 발신자를 얼마나 빚는가</label><output id="cobKOut" for="cobK"></output></div><input type="range" id="cobK" min="1" max="24" step="0.5" value="12"></div>
+        <div class="ctl"><div class="ctl-head"><label for="cobB">기준선: 아무것도 도착하지 않을 때 보내지는 것</label><output id="cobBOut" for="cobB"></output></div><input type="range" id="cobB" min="0" max="0.45" step="0.01" value="0.05"></div>
+        <div class="ctl"><div class="lbl">일관된 역사</div><div class="neon big-neon" id="cobCount"></div><div class="silk" id="cobList"></div></div>
+        <div class="ctl" style="align-self:center"><button class="hw-btn" id="cobRun" type="button">무작위 추측에서 실행</button></div>
       </div>
     </div>
   </div>
-  <p class="cap">Each step asks: given this nudge, what would the future send back? Repeating that settles onto a history that sends exactly what it receives.</p>
+  <p class="cap">각 단계는 묻습니다. 이 자극이 주어졌을 때 미래는 무엇을 돌려보낼까? 이를 반복하면 받은 것을 정확히 보내는 역사로 수렴합니다.</p>
   <div class="col annot" style="margin-top:1.4rem">
-    <p>With strong feedback the loop has two stable solutions, a quiet one and a loud one, and both are equally consistent. The physics permits the history in which a strong nudge arrived and the one in which almost nothing did. Nothing inside the loop chooses between them.</p>
-    <aside class="note">Two consistent histories. Same physics.</aside>
+    <p>피드백이 강하면 고리에는 조용한 해와 시끄러운 해, 두 개의 안정적인 해가 있고 둘은 똑같이 일관됩니다. 물리학은 강한 자극이 도착한 역사와 거의 아무것도 도착하지 않은 역사를 모두 허용합니다. 고리 안의 어떤 것도 둘 중 하나를 고르지 않습니다.</p>
+    <aside class="note">두 개의 일관된 역사. 같은 물리학.</aside>
   </div>
 </section>
 
 <!-- ============ SHEET 9 ============ -->
 <section class="sheet" id="estimate">
-  <header class="sheet-head"><h2>Set your own odds</h2><div class="sheet-no">Sheet <b>9</b> of 10</div></header>
+  <header class="sheet-head"><h2>나만의 확률 설정</h2><div class="sheet-no">시트 <b>9</b> / 10</div></header>
   <div class="col">
     <p>Each channel is the product of two factors: whether the physics allows it, and whether a future intelligence actually used it this way. These are my settings. Move them and the total follows; every scale is logarithmic.</p>
   </div>
   <div class="panel tut">
     <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
-    <div class="panel-top"><span class="dymo">Estimator</span><span class="silk">Four channels, eight factors, one total</span></div>
+    <div class="panel-top"><span class="dymo">추정기</span><span class="silk">네 채널, 여덟 요인, 하나의 합계</span></div>
     <div class="est-rows" id="estRows"></div>
     <div class="est-total">
-      <div><div class="lbl" style="font-weight:700">Total, 1 in</div><div class="silk" id="estSub"></div></div>
+      <div><div class="lbl" style="font-weight:700">합계, 1 / </div><div class="silk" id="estSub"></div></div>
       <div class="nixie-box" id="estNixie" style="--nw:26rem"></div>
     </div>
-    <div class="est-chart"><div class="scope"><canvas id="estChart" role="img" aria-label="Log-scale bar chart of each channel’s odds and the total, with reference odds"></canvas></div></div>
-    <div class="btn-row"><button class="hw-btn" id="estReset" type="button">Reset to my estimates</button><span class="silk">Dashed lines: 7 heads in a row, 10 heads in a row, an amateur’s hole-in-one on a par 3, a royal flush.</span></div>
+    <div class="est-chart"><div class="scope"><canvas id="estChart" role="img" aria-label="각 채널의 확률과 합계, 기준 확률을 로그 척도로 나타낸 막대 차트"></canvas></div></div>
+    <div class="btn-row"><button class="hw-btn" id="estReset" type="button">내 추정치로 초기화</button><span class="silk">점선: 앞면 연속 7번, 앞면 연속 10번, 아마추어의 파 3 홀인원, 로열 플러시.</span></div>
   </div>
 </section>
 
 <!-- ============ SHEET 10 ============ -->
 <section class="sheet" id="conclusion">
-  <header class="sheet-head"><h2>Where that leaves it</h2><div class="sheet-no">Sheet <b>10</b> of 10</div></header>
+  <header class="sheet-head"><h2>그래서 어떻게 되는가</h2><div class="sheet-no">시트 <b>10</b> / 10</div></header>
   <div class="col annot">
-    <p>One in 750 is small in absolute terms and large for a claim that sounds like science fiction. Most of it comes from the two channels that need no machine: a simulation that can be edited, and a universe whose ending has a say in its middle.</p>
+    <p>750분의 1은 절대적으로는 작고, SF처럼 들리는 주장치고는 큽니다. 대부분은 기계가 필요 없는 두 채널, 곧 편집될 수 있는 시뮬레이션과 끝이 중간에 발언권을 갖는 우주에서 나옵니다.</p>
     <aside class="note">Somewhere between nine and ten heads in a row.</aside>
     <p>The physics behind every channel here is published and taken seriously by the people who work on it. What keeps the number from being higher is that none of these mechanisms has yet been observed to carry information backward. What keeps it from being lower is that nothing we know rules them out.</p>
   </div>
@@ -808,9 +808,9 @@ function Nixie(host, n) {
 /* ---------- sheet 1: receiver ---------- */
 const STATIONS = [
   { id: 'simulation', name: '시뮬레이션', pos: 16, odds: 1000, sheet: 4, kind: 0 },
-  { id: 'final-state', name: 'Final state', pos: 39, odds: 3200, sheet: 5, kind: 1 },
-  { id: 'nonlinear', name: 'Nonlinear QM', pos: 62, odds: 100000, sheet: 6, kind: 2 },
-  { id: 'wormhole', name: 'Wormhole', pos: 85, odds: 100000000, sheet: 7, kind: 3 }
+  { id: 'final-state', name: '최종 상태', pos: 39, odds: 3200, sheet: 5, kind: 1 },
+  { id: 'nonlinear', name: '비선형 양자역학', pos: 62, odds: 100000, sheet: 6, kind: 2 },
+  { id: 'wormhole', name: '웜홀', pos: 85, odds: 100000000, sheet: 7, kind: 3 }
 ];
 function initReceiver() {
   const cv = $('#scopeHero'), dial = $('#dialInput'), box = $('#dialBox'), needle = $('#needle');
@@ -1306,9 +1306,9 @@ function initCob() {
 /* ---------- sheet 9: estimator ---------- */
 const CH = [
   { name: '시뮬레이션', a: 'This world is a simulation', b: 'Its operators tuned AI’s timeline', ea: -1, eb: -2 },
-  { name: 'Final state', a: 'A physical final condition exists', b: 'It favors superintelligence enough to tilt now', ea: -2, eb: -1.5 },
-  { name: 'Nonlinear QM', a: 'An exploitable nonlinearity exists', b: 'A future intelligence aims it at this decade', ea: -4, eb: -1 },
-  { name: 'Wormhole', a: 'A usable primordial wormhole is within reach', b: 'Protection fails and a signal gets through', ea: -5, eb: -3 }
+  { name: '최종 상태', a: 'A physical final condition exists', b: 'It favors superintelligence enough to tilt now', ea: -2, eb: -1.5 },
+  { name: '비선형 양자역학', a: 'An exploitable nonlinearity exists', b: 'A future intelligence aims it at this decade', ea: -4, eb: -1 },
+  { name: '웜홀', a: 'A usable primordial wormhole is within reach', b: 'Protection fails and a signal gets through', ea: -5, eb: -3 }
 ];
 const REFS = [{ l: '7 heads', p: 1 / 128 }, { l: '10 heads', p: 1 / 1024 }, { l: 'hole-in-one', p: 1 / 12500 }, { l: 'royal flush', p: 1 / 649740 }];
 function initEst() {
