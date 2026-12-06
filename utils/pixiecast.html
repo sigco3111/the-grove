@@ -329,7 +329,7 @@ body.embed { background: transparent; min-height: 0; }
       <h1>픽시캐스트</h1>
     </div>
     <form class="finder" id="finder" role="search" autocomplete="off">
-      <label class="sr-only" for="q">Find a place</label>
+      <label class="sr-only" for="q">장소 찾기</label>
       <div class="field">
         <input id="q" type="search" placeholder="동네, 도시, 마을 검색…" spellcheck="false" aria-autocomplete="list" aria-controls="suggest" aria-expanded="false">
         <button type="button" id="locate" title="내 위치 사용" aria-label="내 위치 사용">
@@ -348,12 +348,12 @@ body.embed { background: transparent; min-height: 0; }
   <main class="card" id="card">
     <section class="scene-wrap">
       <div class="scene" id="scene"></div>
-      <div class="caption" id="caption"><span>PIXIECAST</span><span>GETTING DRESSED</span></div>
-      <div class="pixies" id="pixies" role="radiogroup" aria-label="Choose a pixie"></div>
+      <div class="caption" id="caption"><span>PIXIECAST</span><span>옷 입는 중</span></div>
+      <div class="pixies" id="pixies" role="radiogroup" aria-label="픽시 고르기"></div>
       <p class="pixie-blurb" id="pixieBlurb"></p>
       <a class="embed-link" id="embedLink" href="./pixiecast.html" target="_top" rel="noopener">dressed by <b>픽시캐스트</b></a>
       <details class="share" id="share">
-        <summary>Share &amp; embed</summary>
+        <summary>공유 및 삽입</summary>
         <div class="share-body">
           <div class="share-row">
             <span class="share-label">Link</span>
@@ -369,7 +369,7 @@ body.embed { background: transparent; min-height: 0; }
               <select id="embedSize" aria-label="위젯 크기"><option value="220">Badge &middot; 220px</option><option value="280" selected>Card &middot; 280px</option><option value="360">Large &middot; 360px</option></select>
               <label class="check"><input type="checkbox" id="embedVisitor"> dress for the visitor&rsquo;s weather instead</label>
             </div>
-            <textarea id="embedCode" readonly rows="4" aria-label="Embed code" spellcheck="false"></textarea>
+            <textarea id="embedCode" readonly rows="4" aria-label="삽입 코드" spellcheck="false"></textarea>
             <div class="share-btns"><button type="button" id="copyEmbed">임베드 코드 복사</button><span class="share-msg" id="embedMsg" aria-live="polite"></span></div>
             <div class="embed-preview" id="embedPreview"></div>
           </div>
@@ -1682,19 +1682,19 @@ function render() {
     '<div><h2>' + esc(longPlace(place)) + '</h2><div class="when">' + weekday(c.iso) + ' · ' + clock(c.iso) + ' local' + (state.demo ? ' · <b>dress-up mode</b>, not live weather' : '') + '</div></div>' +
     '<div class="now"><div class="temp">' + fmtT(c.tempC) + '</div><div class="cond"><div class="label">' + esc(c.label) + '</div><div class="feels">feels like ' + fmtT(c.feelsC) + ' · high ' + fmtT(c.hi) + ' / low ' + fmtT(c.lo) + '</div></div></div>' +
     '<p class="note">' + esc(note(c, o)) + '</p>' +
-    '<div><h3>Next twelve hours</h3><div class="strip">' + hours.join('') + '</div>' +
-      '<p class="upcoming">' + (next ? 'Around <b>' + next.when + '</b> ' + esc(PX.name) + ' ' + esc(next.text) + '.' : 'No outfit changes expected for the next twelve hours. ' + esc(PX.name) + ' approves.') + '</p></div>' +
+    '<div><h3>앞으로 열두 시간</h3><div class="strip">' + hours.join('') + '</div>' +
+      '<p class="upcoming">' + (next ? '<b>' + next.when + '</b>쯤 ' + esc(PX.name) + ': ' + esc(next.text) + '.' : '앞으로 열두 시간 동안 옷을 갈아입을 일은 없습니다. ' + esc(PX.name) + '도 만족해합니다.') + '</p></div>' +
     '<dl class="facts">' +
-      '<div><dt>Wind</dt><dd>' + fmtWind(c.windKmh) + ' <small>' + compass(c.windDir) + '</small>' + gust + '</dd></div>' +
-      '<div><dt>Humidity</dt><dd>' + Math.round(c.humidity) + '%</dd></div>' +
-      '<div><dt>Rain chance</dt><dd>' + probSoon + '% <small>next 12h</small></dd></div>' +
-      '<div><dt>UV</dt><dd>' + Math.round(c.uv) + ' <small>max ' + Math.round(c.uvMax ?? 0) + '</small></dd></div>' +
-      '<div><dt>Cloud cover</dt><dd>' + Math.round(c.cloud) + '%</dd></div>' +
-      '<div><dt>Precip this hour</dt><dd>' + fmtMm(c.precipMm) + '</dd></div>' +
-      '<div><dt>Sunrise</dt><dd>' + clock(c.sunrise) + '</dd></div>' +
-      '<div><dt>Sunset</dt><dd>' + clock(c.sunset) + '</dd></div>' +
+      '<div><dt>바람</dt><dd>' + fmtWind(c.windKmh) + ' <small>' + compass(c.windDir) + '</small>' + gust + '</dd></div>' +
+      '<div><dt>습도</dt><dd>' + Math.round(c.humidity) + '%</dd></div>' +
+      '<div><dt>강수 확률</dt><dd>' + probSoon + '% <small>향후 12시간</small></dd></div>' +
+      '<div><dt>UV</dt><dd>' + Math.round(c.uv) + ' <small>최대 ' + Math.round(c.uvMax ?? 0) + '</small></dd></div>' +
+      '<div><dt>구름량</dt><dd>' + Math.round(c.cloud) + '%</dd></div>' +
+      '<div><dt>이번 시간 강수</dt><dd>' + fmtMm(c.precipMm) + '</dd></div>' +
+      '<div><dt>일출</dt><dd>' + clock(c.sunrise) + '</dd></div>' +
+      '<div><dt>일몰</dt><dd>' + clock(c.sunset) + '</dd></div>' +
     '</dl>' +
-    '<div><h3>' + esc(PX.name) + ' is wearing</h3><ul class="chips">' + o.items.map(i => '<li><button type="button" data-part="' + esc(i.id) + '" style="--swatch:' + esc(i.color || '#999') + '"><b>' + esc(i.label) + '</b><span>' + esc(i.why) + '</span></button></li>').join('') + '</ul><p class="hint">Tap a garment to find it on the pixie.</p></div>';
+    '<div><h3>' + esc(PX.name) + '의 오늘 옷차림</h3><ul class="chips">' + o.items.map(i => '<li><button type="button" data-part="' + esc(i.id) + '" style="--swatch:' + esc(i.color || '#999') + '"><b>' + esc(i.label) + '</b><span>' + esc(i.why) + '</span></button></li>').join('') + '</ul><p class="hint">옷을 누르면 픽시의 어느 부분인지 찾아 줍니다.</p></div>';
 }
 
 function renderLoading(msg, worried) {
@@ -1706,7 +1706,7 @@ function renderLoading(msg, worried) {
   $('#scene').innerHTML = svg;
   applyMood(c, P);
   renderPicker(); updateShare();
-  $('#caption').innerHTML = '<span>PIXIECAST</span><span>' + esc(worried ? 'STANDING BY' : 'GETTING DRESSED') + '</span>';
+  $('#caption').innerHTML = '<span>PIXIECAST</span><span>' + esc(worried ? '대기 중' : '옷 입는 중') + '</span>';
   $('#report').innerHTML = '<div class="empty"><h2>' + esc(msg.title) + '</h2><p class="note">' + esc(msg.body) + '</p>' +
     (msg.actions ? '<div class="actions">' + msg.actions + '</div>' : '') + '</div>';
 }
@@ -1755,7 +1755,7 @@ let inflight = 0;
 async function load(place) {
   const id = ++inflight;
   state.place = state.realPlace = place; state.demo = null; state.data = null;
-  renderLoading({ title: 'Checking the sky over ' + place.name + '…', body: 'One moment. ' + PX.name + ' is getting dressed.' });
+  renderLoading({ title: place.name + ' 하늘을 살피는 중…', body: '잠시만요. ' + PX.name + '가 옷을 입고 있어요.' });
   try {
     const data = await forecast(place.lat, place.lon);
     if (id !== inflight) return;
@@ -1763,7 +1763,7 @@ async function load(place) {
     clearTimeout(state.timer); state.timer = setTimeout(() => { if (document.visibilityState === 'visible' && !state.demo) load(state.place); }, 15 * 60 * 1000);
   } catch (e) {
     if (id !== inflight) return;
-    renderLoading({ title: 'The weather did not answer.', body: (e && e.message ? e.message + '. ' : '') + PX.name + ' is standing by in a towel.', actions: '<button class="btn" id="retry">Try again</button>' }, true);
+    renderLoading({ title: '날씨가 응답하지 않았어요.', body: (e && e.message ? e.message + '. ' : '') + PX.name + '는 수건을 두른 채 기다리는 중이에요.', actions: '<button class="btn" id="retry">다시 시도</button>' }, true);
     $('#retry').onclick = () => load(place);
   }
 }
@@ -1778,16 +1778,16 @@ function setUnit(u) {
 //  DRESS-UP MODE: synthetic forecasts for trying the wardrobe
 // ============================================================
 const DEMOS = {
-  heat: { label: 'Heatwave', town: 'Scorchmere', temp: 36, feels: 39, code: 0, cloud: 4, wind: 8, hum: 42, uv: 10, hour: 14, drift: -1.2 },
+  heat: { label: '폭염', town: 'Scorchmere', temp: 36, feels: 39, code: 0, cloud: 4, wind: 8, hum: 42, uv: 10, hour: 14, drift: -1.2 },
   golden: { label: '황금 시간', town: 'Amberly', temp: 24, feels: 24, code: 2, cloud: 30, wind: 9, hum: 52, uv: 2, hour: 19, ss: '19:40', drift: -1.5 },
-  drizzle: { label: 'Drizzle', town: 'Mizzleford', temp: 15, feels: 14, code: 51, cloud: 96, wind: 10, hum: 92, uv: 1, hour: 9, prob: 70, precip: .3 },
-  rain: { label: 'Rain', town: 'Puddleton', temp: 12, feels: 10, code: 63, cloud: 98, wind: 14, hum: 90, uv: 1, hour: 11, prob: 90, precip: 2.6, drift: -.5 },
-  storm: { label: 'Thunderstorm', town: 'Thunderby', temp: 24, feels: 26, code: 95, cloud: 100, wind: 22, hum: 88, uv: 1, hour: 17, prob: 95, precip: 6 },
+  drizzle: { label: '이슬비', town: 'Mizzleford', temp: 15, feels: 14, code: 51, cloud: 96, wind: 10, hum: 92, uv: 1, hour: 9, prob: 70, precip: .3 },
+  rain: { label: '비', town: 'Puddleton', temp: 12, feels: 10, code: 63, cloud: 98, wind: 14, hum: 90, uv: 1, hour: 11, prob: 90, precip: 2.6, drift: -.5 },
+  storm: { label: '뇌우', town: 'Thunderby', temp: 24, feels: 26, code: 95, cloud: 100, wind: 22, hum: 88, uv: 1, hour: 17, prob: 95, precip: 6 },
   gale: { label: '돌풍', town: 'Gustwick', temp: 11, feels: 6, code: 61, cloud: 90, wind: 52, gust: 80, hum: 80, uv: 0, hour: 16, prob: 70, precip: 1 },
-  fog: { label: 'Fog', town: 'Murkhaven', temp: 8, feels: 7, code: 45, cloud: 100, wind: 4, hum: 98, uv: 0, hour: 7, sr: '06:50' },
-  snow: { label: 'Snow day', town: 'Flakebury', temp: -3, feels: -6, code: 73, cloud: 100, wind: 10, hum: 85, uv: 0, hour: 15, prob: 80, precip: 1.2 },
-  night: { label: 'Cold clear night', town: 'Starling Hollow', temp: -1, feels: -4, code: 0, cloud: 5, wind: 6, hum: 60, uv: 0, hour: 23 },
-  arctic: { label: 'Arctic', town: 'Frostmoor', temp: -20, feels: -28, code: 1, cloud: 10, wind: 15, hum: 70, uv: 1, hour: 12 },
+  fog: { label: '안개', town: 'Murkhaven', temp: 8, feels: 7, code: 45, cloud: 100, wind: 4, hum: 98, uv: 0, hour: 7, sr: '06:50' },
+  snow: { label: '눈 오는 날', town: 'Flakebury', temp: -3, feels: -6, code: 73, cloud: 100, wind: 10, hum: 85, uv: 0, hour: 15, prob: 80, precip: 1.2 },
+  night: { label: '춥고 맑은 밤', town: 'Starling Hollow', temp: -1, feels: -4, code: 0, cloud: 5, wind: 6, hum: 60, uv: 0, hour: 23 },
+  arctic: { label: '극한의 추위', town: 'Frostmoor', temp: -20, feels: -28, code: 1, cloud: 10, wind: 15, hum: 70, uv: 1, hour: 12 },
 };
 function synth(d) {
   const day = new Date().toISOString().slice(0, 10), sr = d.sr || '06:40', ss = d.ss || '19:30';
@@ -1884,12 +1884,12 @@ function updateShare() {
   const e = embedSnippet(); $('#embedCode').value = e.code;
   if (box.open) {
     const key = e.url + '|' + e.w;
-    if (key !== previewKey) { previewKey = key; $('#embedPreview').innerHTML = '<iframe src="' + esc(e.url) + '" width="' + e.w + '" height="' + e.h + '" title="Widget preview" loading="lazy"></iframe>'; }
+    if (key !== previewKey) { previewKey = key; $('#embedPreview').innerHTML = '<iframe src="' + esc(e.url) + '" width="' + e.w + '" height="' + e.h + '" title="위젯 미리보기" loading="lazy"></iframe>'; }
   }
 }
 async function copyText(text, btn) {
   try { await navigator.clipboard.writeText(text); flash(btn, '복사됨'); }
-  catch (err) { flash(btn, 'Select and copy'); }
+  catch (err) { flash(btn, '선택해서 복사하세요'); }
 }
 function flash(btn, label) { const old = btn.textContent; btn.textContent = label; btn.classList.add('done'); setTimeout(() => { btn.textContent = old; btn.classList.remove('done'); }, 1600); }
 
@@ -1958,19 +1958,19 @@ sug.addEventListener('mousedown', e => { const li = e.target.closest('li'); if (
 document.addEventListener('click', e => { if (!e.target.closest('.finder')) hideSuggest(); });
 
 function locate(auto) {
-  if (!navigator.geolocation) { status.textContent = 'This browser has no location service; search instead.'; return; }
+  if (!navigator.geolocation) { status.textContent = '이 브라우저는 위치 서비스를 지원하지 않아요. 장소를 검색해 주세요.'; return; }
   const btn = $('#locate'); btn.classList.add('busy'); status.textContent = '어디 계신지 묻는 중…';
   navigator.geolocation.getCurrentPosition(async pos => {
     btn.classList.remove('busy'); status.textContent = '';
     document.querySelectorAll('#dressup button').forEach(b => b.classList.remove('on'));
     const { latitude: lat, longitude: lon } = pos.coords;
     inflight++;
-    renderLoading({ title: '찾았어요. 장소 이름을 확인하는 중…', body: 'One moment. ' + PX.name + ' is getting dressed.' });
+    renderLoading({ title: '찾았어요. 장소 이름을 확인하는 중…', body: '잠시만요. ' + PX.name + '가 옷을 입고 있어요.' });
     load(await reverse(lat, lon));
   }, err => {
     btn.classList.remove('busy');
-    status.textContent = err.code === 1 ? 'Location was declined; search for a place instead.' : 'Could not get a location; search for a place instead.';
-    if (auto && !state.data) renderLoading({ title: '어디 계세요?', body: 'Search for a town above, or allow location access, and ' + PX.name + ' will get dressed for it.', actions: '<button class="btn" id="tryloc">Use my location</button><button class="btn ghost" id="tryrain">Or just try the rain</button>' });
+    status.textContent = err.code === 1 ? '위치 권한이 거부되었어요. 장소를 검색해 주세요.' : '위치를 가져오지 못했어요. 장소를 검색해 주세요.';
+    if (auto && !state.data) renderLoading({ title: '어디 계세요?', body: '위에서 동네를 검색하거나 위치 접근을 허용하면 ' + PX.name + '가 그 날씨에 맞춰 옷을 입어요.', actions: '<button class="btn" id="tryloc">내 위치 사용</button><button class="btn ghost" id="tryrain">아니면 비 오는 날로 해 보기</button>' });
     const t = $('#tryloc'); if (t) t.onclick = () => locate(false);
     const r = $('#tryrain'); if (r) r.onclick = () => runDemo('rain');
   }, { timeout: 12000, maximumAge: 600000 });
@@ -2002,10 +2002,10 @@ $('#dlPng').addEventListener('click', async e => {
 $('#copyPng').addEventListener('click', async e => {
   const msg = $('#pngMsg'); msg.textContent = 'Drawing…';
   try {
-    if (!navigator.clipboard || !window.ClipboardItem) throw new Error('This browser cannot copy images; download instead.');
+    if (!navigator.clipboard || !window.ClipboardItem) throw new Error('이 브라우저는 이미지를 복사할 수 없어요. 내려받아 주세요.');
     await navigator.clipboard.write([new ClipboardItem({ 'image/png': snapshotPNG() })]);
     msg.textContent = ''; flash(e.currentTarget, '복사됨');
-  } catch (err) { msg.textContent = err.name === 'NotAllowedError' ? 'Clipboard blocked here; download instead.' : err.message; }
+  } catch (err) { msg.textContent = err.name === 'NotAllowedError' ? '여기서는 클립보드가 막혀 있어요. 내려받아 주세요.' : err.message; }
 });
 window.__pixiecast = { conditions, dress, note, upcoming, synth, DEMOS, PIXIES, portrait, setPixie, runDemo, load, snapshotPNG, embedSnippet, shareURL, state };
 
@@ -2030,7 +2030,7 @@ window.__pixiecast = { conditions, dress, note, upcoming, synth, DEMOS, PIXIES, 
     return load(known || { name: name.split(',')[0] || lat.toFixed(2) + ', ' + lon.toFixed(2), admin: name.split(',').slice(1).join(',').trim(), country: '', cc: '', short: name || null, lat, lon });
   }
   if (state.place) return load(state.place);
-  renderLoading({ title: '찾는 중…', body: (PIXIES[state.pixie] || PIXIES.wisp).name + ' needs to know where you are before choosing socks.' });
+  renderLoading({ title: '찾는 중…', body: (PIXIES[state.pixie] || PIXIES.wisp).name + '가 양말을 고르기 전에 당신이 어디 있는지 알아야 해요.' });
   locate(true);
 })();
 })();
