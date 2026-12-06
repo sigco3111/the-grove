@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Organist's Ledger</title>
+<title>오르가니스트의 장부</title>
 <!--
 ================================================================================
 THE ORGANIST'S LEDGER — Creative Brief & Design Document
@@ -396,23 +396,23 @@ THE ORGANIST'S LEDGER — Creative Brief & Design Document
   <!-- Header / Diegetic Metronome UI -->
   <div class="header-bar">
     <div class="header-title-box">
-      <h1 id="level-title-display">The Organist's Ledger</h1>
-      <p id="level-sub-display">Measure I — The Morning Vespers</p>
+      <h1 id="level-title-display">오르가니스트의 장부</h1>
+      <p id="level-sub-display">1악장 · 아침 저녁기도</p>
     </div>
 
     <div class="metronome-display">
-      <div class="metronome-label">Metronome Register</div>
+      <div class="metronome-label">메트로놈 기록부</div>
       <div class="beat-bar-container">
         <div class="beat-bar-fill" id="beat-bar-fill"></div>
       </div>
-      <div class="beat-text" id="beat-text-display">Beat 0 / 40 • Verse 1</div>
+      <div class="beat-text" id="beat-text-display">박 0 / 40 • 절 1</div>
     </div>
 
     <div class="control-btn-group">
-      <button class="game-btn" id="undo-btn" title="Undo last beat (Z)">Undo (Z)</button>
-      <button class="game-btn" id="reset-btn" title="Restart current measure (R)">Reset (R)</button>
-      <button class="game-btn" id="audio-toggle-btn">Audio: Off</button>
-      <button class="game-btn" id="test-btn" title="Run Headless Self-Test (T)">Self-Test (T)</button>
+      <button class="game-btn" id="undo-btn" title="마지막 박 되돌리기 (Z)">되돌리기 (Z)</button>
+      <button class="game-btn" id="reset-btn" title="현재 악장 다시 시작 (R)">초기화 (R)</button>
+      <button class="game-btn" id="audio-toggle-btn">오디오: 꺼짐</button>
+      <button class="game-btn" id="test-btn" title="헤드리스 자체 테스트 실행 (T)">자체 테스트 (T)</button>
     </div>
   </div>
 
@@ -423,19 +423,19 @@ THE ORGANIST'S LEDGER — Creative Brief & Design Document
     <!-- Title Screen Overlay -->
     <div class="modal-overlay active" id="title-modal">
       <div class="modal-card">
-        <div class="modal-title">The Organist's Ledger</div>
+        <div class="modal-title">오르가니스트의 장부</div>
         <div class="modal-quote">
-          "The High Mass requires an unbroken cadence of air. Step carefully upon the pedal valves, for history tolerates no dissonance."
+          "대미사는 끊기지 않는 공기의 박자를 요구합니다. 페달 밸브를 조심히 밟으세요. 역사는 불협화음을 용납하지 않습니다."
         </div>
         <div class="modal-body">
-          You are the Bellowshand of Saint Jude's Cathedral. Below the nave lies the air reservoir—a labyrinth of lead counterweights, brass valve stops, and heavy windgates.
+          당신은 성 유다 대성당의 풀무지기입니다. 신랑 아래에는 납 추, 황동 밸브 마개, 묵직한 바람문이 얽힌 미로, 공기 저장고가 있습니다.
           <br><br>
-          Using the <strong>Metronome Register</strong>, you rewind your physical vessel back to the threshold every 40 beats. Your former exertions persist as <strong>Prior Verses</strong>—spectres replaying your exact past actions.
+          이것을 쓰면 <strong>메트로놈 기록부</strong>, 40박마다 당신의 몸이 문턱으로 되감깁니다. 이전의 수고는 <strong>이전 절</strong>로 남습니다. 당신의 지난 행동을 그대로 되풀이하는 유령들입니다.
           <br><br>
-          <strong>Warning:</strong> If a Prior Verse is obstructed, if a gate it used is closed, or if history diverges, a <em>Dissonant Rupture</em> occurs, halting time.
+          <strong>경고:</strong> 이전 절이 막히거나, 그 절이 쓴 문이 닫히거나, 역사가 어긋나면 <em>불협 파열</em> 이 일어나 시간이 멈춥니다.
         </div>
         <div class="modal-actions">
-          <button class="primary-btn" id="start-game-btn">Begin Liturgy</button>
+          <button class="primary-btn" id="start-game-btn">예배 시작</button>
         </div>
       </div>
     </div>
@@ -443,13 +443,13 @@ THE ORGANIST'S LEDGER — Creative Brief & Design Document
     <!-- Catastrophe Overlay -->
     <div class="modal-overlay" id="catastrophe-modal">
       <div class="modal-card crimson-border">
-        <div class="modal-title" id="rupture-title">Dissonant Rupture Detected</div>
+        <div class="modal-title" id="rupture-title">불협 파열 감지</div>
         <div class="modal-body" id="rupture-desc">
-          History has fractured into discord.
+          역사가 불협화음으로 갈라졌습니다.
         </div>
         <div class="modal-actions">
-          <button class="primary-btn" id="rupture-undo-btn">Undo Beat (Z)</button>
-          <button class="game-btn" id="rupture-reset-btn">Restart Measure (R)</button>
+          <button class="primary-btn" id="rupture-undo-btn">박 되돌리기 (Z)</button>
+          <button class="game-btn" id="rupture-reset-btn">악장 다시 시작 (R)</button>
         </div>
       </div>
     </div>
@@ -457,15 +457,15 @@ THE ORGANIST'S LEDGER — Creative Brief & Design Document
     <!-- Victory Overlay -->
     <div class="modal-overlay" id="victory-modal">
       <div class="modal-card">
-        <div class="modal-title" id="victory-title">Measure Completed</div>
+        <div class="modal-title" id="victory-title">악장 완료</div>
         <div class="modal-quote" id="victory-quote">
-          "The wind channels hold true. Sacred air fills the organ pipes."
+          "바람길이 곧게 버텼습니다. 성스러운 공기가 오르간 파이프를 채웁니다."
         </div>
         <div class="modal-body" id="victory-desc">
-          You have successfully sustained the air cadence without disrupting past verses.
+          지난 절을 방해하지 않고 공기의 박자를 이어 냈습니다.
         </div>
         <div class="modal-actions">
-          <button class="primary-btn" id="next-level-btn">Next Measure</button>
+          <button class="primary-btn" id="next-level-btn">다음 악장</button>
         </div>
       </div>
     </div>
@@ -473,17 +473,17 @@ THE ORGANIST'S LEDGER — Creative Brief & Design Document
     <!-- Final Narrative Ending Modal -->
     <div class="modal-overlay" id="ending-modal">
       <div class="modal-card">
-        <div class="modal-title">The Master's Praise</div>
+        <div class="modal-title">스승의 찬사</div>
         <div class="modal-quote">
-          "Every measure stood true; every past verse answered its sacred cue without flaw."
+          "모든 악장이 곧게 섰고, 모든 지난 절이 흠 없이 성스러운 신호에 답했습니다."
         </div>
         <div class="modal-body">
-          The final notes of the Requiem echo through the cathedral vault. The Great Organ breathes in solemn triumph, supported by the seamless orchestration of your past selves.
+          레퀴엠의 마지막 음이 성당 둥근 천장에 울려 퍼집니다. 대오르간이 엄숙한 승리 속에 숨을 쉬고, 과거의 당신들이 매끄럽게 합주로 받쳐 줍니다.
           <br><br>
-          Your duty is complete. Your name is inscribed with honor in the Bellows Ledger of Saint Jude's.
+          임무가 끝났습니다. 당신의 이름이 성 유다의 풀무 장부에 영예롭게 새겨집니다.
         </div>
         <div class="modal-actions">
-          <button class="primary-btn" id="replay-btn">Replay Liturgy</button>
+          <button class="primary-btn" id="replay-btn">예배 다시 하기</button>
         </div>
       </div>
     </div>
@@ -492,8 +492,8 @@ THE ORGANIST'S LEDGER — Creative Brief & Design Document
   <!-- Bottom Ledger Timeline -->
   <div class="ledger-bar">
     <div class="ledger-header">
-      <span>Metronome Input Ledger</span>
-      <span>Arrows / WASD to move • Space / Enter to End Measure Early</span>
+      <span>메트로놈 입력 기록</span>
+      <span>방향키 / WASD로 이동 • Space / Enter로 악장 조기 종료</span>
     </div>
     <div class="ledger-rows" id="ledger-rows-container">
       <!-- Dynamic input rows per iteration -->
@@ -501,8 +501,8 @@ THE ORGANIST'S LEDGER — Creative Brief & Design Document
   </div>
 
   <div class="controls-footer">
-    <span>Controls: Move (WASD / Arrows) | End Measure (Space/Enter) | Undo (Z) | Reset (R) | Self-Test (T)</span>
-    <span id="status-indicator">Status: Metronome Steady</span>
+    <span>조작: 이동 (WASD / 방향키) | 악장 종료 (Space/Enter) | 되돌리기 (Z) | 초기화 (R) | 자체 테스트 (T)</span>
+    <span id="status-indicator">상태: 메트로놈 안정</span>
   </div>
 </div>
 
@@ -643,8 +643,8 @@ const audio = new AudioEngine();
 const LEVELS = [
   {
     id: 1,
-    title: "Measure I — The Morning Vespers",
-    subtitle: "One pedal valve and one windgate. Send your first verse to hold Valve 1 at (3,4).",
+    title: "1악장 · 아침 저녁기도",
+    subtitle: "페달 밸브 하나와 바람문 하나. 첫 절을 보내 (3,4)의 밸브 1을 누르고 있게 하세요.",
     startPos: { x: 2, y: 2 },
     goalPos: { x: 2, y: 9 },
     pegPos: { x: 9, y: 8 },
@@ -669,7 +669,7 @@ const LEVELS = [
   },
   {
     id: 2,
-    title: "Measure II — The Midday Chaconne",
+    title: "2악장 · 한낮의 샤콘",
     subtitle: "Two brass windgates and a lead weight. Verse 0 locks Gate 1; Verse 1 holds Gate 2.",
     startPos: { x: 2, y: 2 },
     goalPos: { x: 2, y: 9 },
@@ -702,7 +702,7 @@ const LEVELS = [
   },
   {
     id: 3,
-    title: "Measure III — The Final Requiem",
+    title: "3악장 · 마지막 레퀴엠",
     subtitle: "Protect history! Verse 0 locks Gate 1 with weight; Verse 1 holds Gate 2.",
     startPos: { x: 1, y: 1 },
     goalPos: { x: 1, y: 10 },
@@ -1473,7 +1473,7 @@ class GameApp {
 
     document.getElementById('audio-toggle-btn').onclick = (e) => {
       const enabled = audio.toggle();
-      e.target.innerText = `Audio: ${enabled ? 'On' : 'Off'}`;
+      e.target.innerText = `Audio: ${enabled ? 'On' : '꺼짐'}`;
     };
 
     document.getElementById('test-btn').onclick = () => this.runSelfTest();
@@ -1576,7 +1576,7 @@ class GameApp {
 
       const tag = document.createElement('div');
       tag.className = 'ledger-tag';
-      tag.innerText = i === this.engine.currentIter ? `► Live Player` : `Verse ${i + 1}`;
+      tag.innerText = i === this.engine.currentIter ? `► 실시간 플레이어` : `Verse ${i + 1}`;
       row.appendChild(tag);
 
       const track = document.createElement('div');

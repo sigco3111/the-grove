@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Paradox Vault</title>
+<title>패러독스 금고</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -225,19 +225,19 @@
 <body>
 <div class="wrap">
   <header>
-    <a href="index.html" class="back-link">&larr; back to time loop</a>
-    <h1>Paradox Vault</h1>
-    <p class="sub">Rob the vault by cooperating with your past selves. Do not contradict them.</p>
+    <a href="index.html" class="back-link">← 타임 루프로 돌아가기</a>
+    <h1>패러독스 금고</h1>
+    <p class="sub">과거의 자신과 협력해서 금고를 터세요. 그들과 모순되면 안 됩니다.</p>
 
     <div class="toolbar">
-      <span style="color:var(--dim);font-size:0.72rem;letter-spacing:0.12em;">LEVEL</span>
+      <span style="color:var(--dim);font-size:0.72rem;letter-spacing:0.12em;">레벨</span>
       <span id="levelBtns" style="display:flex;gap:0.35rem;"></span>
       <span class="spacer"></span>
-      <button id="btnPreview">SPACE · forecast</button>
-      <button id="btnUndo">Z · undo tick</button>
-      <button id="btnLoop">R · end loop</button>
-      <button id="btnRestart" class="danger">restart level</button>
-      <button id="btnVerify">verify solutions</button>
+      <button id="btnPreview">SPACE · 예측</button>
+      <button id="btnUndo">Z · 틱 되돌리기</button>
+      <button id="btnLoop">R · 루프 종료</button>
+      <button id="btnRestart" class="danger">레벨 다시 시작</button>
+      <button id="btnVerify">해법 검증</button>
     </div>
   </header>
 
@@ -248,78 +248,78 @@
 
         <div class="overlay dock" id="paradoxOv">
           <div class="card" id="paradoxCard">
-            <h3>⚠ Paradox</h3>
+            <h3>⚠ 역설</h3>
             <p id="pdxWhere"></p>
             <div class="why" id="pdxWhy"></div>
             <div class="btns">
-              <button id="pdxUndoLoop" class="primary">undo last loop</button>
-              <button id="pdxUndoTick">undo one tick (Z)</button>
-              <button id="pdxRestart" class="danger">restart level</button>
+              <button id="pdxUndoLoop" class="primary">마지막 루프 되돌리기</button>
+              <button id="pdxUndoTick">한 틱 되돌리기 (Z)</button>
+              <button id="pdxRestart" class="danger">레벨 다시 시작</button>
             </div>
           </div>
         </div>
 
         <div class="overlay" id="winOv">
           <div class="card" id="winCard">
-            <h3>✓ Vault Cracked</h3>
+            <h3>✓ 금고 해제</h3>
             <p id="winStats"></p>
             <div class="why" id="winFlavor"></div>
             <div class="btns">
-              <button id="winNext" class="primary">next level</button>
-              <button id="winReplay">replay level</button>
+              <button id="winNext" class="primary">다음 레벨</button>
+              <button id="winReplay">레벨 다시 하기</button>
             </div>
           </div>
         </div>
       </div>
 
       <div class="panel" style="margin-top:0.8rem;">
-        <h2>Legend</h2>
+        <h2>범례</h2>
         <div class="legend">
-          <div><i class="swatch" style="background:#47d7ff"></i>you (live)</div>
-          <div><i class="swatch" style="background:#ff7ab6"></i>echo of a past loop</div>
-          <div><i class="swatch" style="background:#a8763e"></i>box (pushable)</div>
-          <div><i class="swatch" style="background:#f0b429"></i>plate — holds its door</div>
-          <div><i class="swatch" style="background:#ff5a72"></i>door (closed)</div>
-          <div><i class="swatch" style="background:#4de0a0"></i>door (open) / vault</div>
-          <div><i class="swatch" style="background:#ffd76a"></i>key</div>
-          <div><i class="swatch" style="background:#2a3150"></i>wall</div>
+          <div><i class="swatch" style="background:#47d7ff"></i>나 (실시간)</div>
+          <div><i class="swatch" style="background:#ff7ab6"></i>지난 루프의 메아리</div>
+          <div><i class="swatch" style="background:#a8763e"></i>상자 (밀 수 있음)</div>
+          <div><i class="swatch" style="background:#f0b429"></i>발판: 문을 열어 둡니다</div>
+          <div><i class="swatch" style="background:#ff5a72"></i>문 (닫힘)</div>
+          <div><i class="swatch" style="background:#4de0a0"></i>문 (열림) / 금고</div>
+          <div><i class="swatch" style="background:#ffd76a"></i>열쇠</div>
+          <div><i class="swatch" style="background:#2a3150"></i>벽</div>
         </div>
       </div>
     </div>
 
     <div>
       <div class="panel">
-        <h2 id="lvlName">Level</h2>
+        <h2 id="lvlName">레벨</h2>
         <p class="hint" id="lvlHint"></p>
         <div class="stats" style="margin-top:0.7rem;">
-          <div class="stat"><span class="lbl">tick</span><b id="sTick">0 / 40</b></div>
-          <div class="stat"><span class="lbl">loop</span><b id="sLoop">1</b></div>
-          <div class="stat"><span class="lbl">echoes</span><b id="sGhosts">0</b></div>
-          <div class="stat"><span class="lbl">key</span><b id="sKey">—</b></div>
+          <div class="stat"><span class="lbl">틱</span><b id="sTick">0 / 40</b></div>
+          <div class="stat"><span class="lbl">루프</span><b id="sLoop">1</b></div>
+          <div class="stat"><span class="lbl">메아리</span><b id="sGhosts">0</b></div>
+          <div class="stat"><span class="lbl">열쇠</span><b id="sKey">—</b></div>
         </div>
         <div class="tickbar"><i id="tickFill" style="width:0%"></i></div>
       </div>
 
       <div class="panel">
-        <h2>Timeline</h2>
+        <h2>타임라인</h2>
         <div id="timeline"></div>
-        <div class="tl-legend">▲▼◀▶ = step · · = wait · ✱ = bump/no-op · bar shows all 40 ticks</div>
+        <div class="tl-legend">▲▼◀▶ = 이동 · · = 대기 · ✱ = 부딪힘/무동작 · 막대는 40틱 전체를 보여 줍니다</div>
       </div>
 
       <div class="panel">
-        <h2>Doors</h2>
+        <h2>문</h2>
         <div id="doorList" class="hint">—</div>
       </div>
 
       <div class="panel">
-        <h2>Controls</h2>
+        <h2>조작</h2>
         <div class="keys">
-          <kbd>↑↓←→</kbd><span>/ <b style="color:var(--ink)">WASD</b> — step one tick</span>
-          <kbd>. / Enter</kbd><span>wait one tick</span>
-          <kbd>R</kbd><span>end loop early (your echo freezes in place)</span>
-          <kbd>Z</kbd><span>undo one tick — crosses loop boundaries</span>
-          <kbd>Space</kbd><span>forecast: next 5 ticks of every echo</span>
-          <kbd>1 2 3</kbd><span>level select</span>
+          <kbd>↑↓←→</kbd><span>/ <b style="color:var(--ink)">WASD</b> 한 틱 이동</span>
+          <kbd>. / Enter</kbd><span>한 틱 대기</span>
+          <kbd>R</kbd><span>루프 조기 종료 (메아리가 제자리에서 멈춥니다)</span>
+          <kbd>Z</kbd><span>한 틱 되돌리기: 루프 경계도 넘어서 되돌립니다</span>
+          <kbd>Space</kbd><span>예측: 모든 메아리의 다음 5틱</span>
+          <kbd>1 2 3</kbd><span>레벨 선택</span>
         </div>
       </div>
 
@@ -327,7 +327,7 @@
     </div>
   </div>
 
-  <footer>Part of <a href="../">Fun with AI</a> · everything runs locally, no network calls</footer>
+  <footer>소속: <a href="../">AI와 함께 놀기</a> · 모두 로컬에서 실행되며 네트워크 호출이 없습니다</footer>
 </div>
 
 <script>
@@ -451,8 +451,8 @@ const GLYPH = { U: '▲', D: '▼', L: '◀', R: '▶', '.': '·' };
 
 const LEVEL_SRC = [
   {
-    name: 'I · Understudy',
-    hint: 'Door <b>A</b> and the vault are both held by plate <b>a</b>. You cannot be in two places at once — but you can be in one place twice. Walk to the plate, press <b>R</b> to end the loop early so your echo freezes there, then rob the place.',
+    name: 'I · 대역',
+    hint: '문 <b>A</b>와 금고는 모두 발판 <b>a</b>가 열어 둡니다. 한 사람이 두 곳에 있을 수는 없지만, 한 곳에 두 번 있을 수는 있습니다. 발판으로 걸어가 <b>R</b>',
     vaultDoor: 'A',
     rows: [
       '############',
@@ -474,8 +474,8 @@ const LEVEL_SRC = [
     solution: 'DDDDDRRUU*' + 'RRRRDDDDDRRRRUUDDDDD',
   },
   {
-    name: 'II · Relay',
-    hint: 'Plate <b>a</b> opens door <b>A</b>; plate <b>b</b> (behind A) opens door <b>B</b>. Two echoes hold the doors, and the vault needs plate <b>c</b> — with all three of you busy, only a <b>box</b> can hold that one down.',
+    name: 'II · 릴레이',
+    hint: '발판 <b>a</b>는 문 <b>A</b>를 열고, 발판 <b>b</b>(A 뒤)는 문 <b>B</b>를 엽니다. 메아리 둘이 문을 지키고, 금고는 발판 <b>c</b>가 필요합니다. 셋 모두',
     vaultDoor: 'C',
     rows: [
       '############',
@@ -501,8 +501,8 @@ const LEVEL_SRC = [
             + '..RRDRRRRDDDDDDRRRUUUUULDDDDDRDD',
   },
   {
-    name: 'III · Inheritance',
-    hint: 'Nothing here holds itself open: door <b>A</b> and the vault depend on a <b>box</b> that your first echo shoves onto plate <b>a</b> — every single loop, from the same starting tile. The short way to the key runs straight through that box. Take the long way.',
+    name: 'III · 상속',
+    hint: '여기에는 스스로 열려 있는 것이 없습니다. 문 <b>A</b>와 금고는 첫 메아리가 매 루프, 같은 출발 칸에서 발판 <b>a</b> 위로 밀어 넣는 <b>상자</b>에 달려 있습니다. 열쇠로 가는 지름길은 그 상자를 곧장 가로지릅니다. 먼 길로 돌아가세요.',
     vaultDoor: 'A',
     rows: [
       '############',
@@ -532,9 +532,9 @@ const LEVEL_SRC = [
     //  b) stand on plate a so the box has nowhere to land.
     probes: [
       { tokens: 'DDDDRRRRUUU*' + '.DDRRRRRRR', loop: 0, tick: 9,  match: /no box/i,
-        label: 'shove the inherited box away before your echo needs it' },
+        label: '메아리가 필요로 하기 전에 물려받은 상자를 밀어내세요' },
       { tokens: 'DDDDRRRRUUU*' + 'RRRR..........', loop: 0, tick: 10, match: /cannot move/i,
-        label: 'squat on plate a so the box has nowhere to land' },
+        label: '상자가 놓일 곳이 없도록 발판 a 위에 웅크리고 있으세요' },
     ],
   },
 ];
@@ -833,7 +833,7 @@ function hashState(S) {
 }
 
 /* ==========================================================================
-   SELF-TEST — the "verify solutions" button
+   SELF-TEST — the "해법 검증" button
    ========================================================================== */
 
 function verifyAll() {

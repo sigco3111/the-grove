@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>The Standing Salt</title>
+<title>서 있는 소금</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!--
 ================================================================================
@@ -152,8 +152,8 @@ var NETHERWICH = (function () {
   var LEVELS = [
     {
       id: 1,
-      name: 'The First Walling',
-      leaf: 'day one, the low pan',
+      name: '첫 번째 축벽',
+      leaf: '첫째 날, 낮은 염전',
       map: [
         '#############',
         '#.....#.....#',
@@ -1214,7 +1214,7 @@ if (typeof module !== 'undefined') module.exports = NETHERWICH;
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
 
     ctx.fillStyle = PAL.ink;
-    ctx.font = '600 15px ' + S; ctx.fillText('The Netherwich Day-Book', x + 20, y + 40);
+    ctx.font = '600 15px ' + S; ctx.fillText('네더위치 일지', x + 20, y + 40);
     ctx.strokeStyle = 'rgba(59,36,23,.4)'; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(x + 20, y + 47); ctx.lineTo(x + w - 20, y + 45); ctx.stroke();
     ctx.font = 'italic 12.5px ' + S; ctx.fillStyle = 'rgba(59,36,23,.72)';
@@ -1325,7 +1325,7 @@ if (typeof module !== 'undefined') module.exports = NETHERWICH;
     ctx.font = 'italic 14px ' + S; ctx.fillStyle = 'rgba(230,214,176,.72)';
     ctx.fillText('shift ' + G.ROMAN[Math.min(st.recs.length, G.MAX_SALT)] + ' · paddle ' + (st.paddle | 0) + ' of ' + G.PADDLES, cx, cy + R + 38);
     ctx.font = 'italic 11.5px ' + S; ctx.fillStyle = 'rgba(230,214,176,.34)';
-    ctx.fillText(st.recs.length >= G.MAX_SALT ? 'the pan will bear no more salt'
+    ctx.fillText(st.recs.length >= G.MAX_SALT ? '염전이 더는 소금을 받지 못합니다'
       : (G.MAX_SALT - st.recs.length) + ' shifts of salt still to give', cx, cy + R + 56);
     ctx.textAlign = 'left';
   }
@@ -1341,7 +1341,7 @@ if (typeof module !== 'undefined') module.exports = NETHERWICH;
     for (var i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(x + 4, y + 8 + i * 18); ctx.lineTo(x + w - 4, y + 9 + i * 18); ctx.stroke(); }
     nail(x + 10, y + 10); nail(x + w - 10, y + 11);
     ctx.font = 'italic 11.5px ' + S; ctx.fillStyle = 'rgba(230,214,176,.5)';
-    ctx.textAlign = 'left'; ctx.fillText('the chains', x + 12, y + 26);
+    ctx.textAlign = 'left'; ctx.fillText('사슬', x + 12, y + 26);
 
     var n = p.hatches.length;
     p.hatches.forEach(function (hh, i) {
@@ -1365,7 +1365,7 @@ if (typeof module !== 'undefined') module.exports = NETHERWICH;
       ctx.strokeStyle = 'rgba(12,9,6,.6)'; ctx.lineWidth = 1; ctx.stroke();
       ctx.font = 'italic 11px ' + S;
       ctx.fillStyle = open ? 'rgba(217,162,78,.9)' : 'rgba(230,214,176,.34)';
-      ctx.fillText(open ? 'drawn up' : 'seated', hx, py2 + 26);
+      ctx.fillText(open ? '끌어올림' : 'seated', hx, py2 + 26);
       ctx.textAlign = 'left';
     });
   }
@@ -1575,13 +1575,13 @@ if (typeof module !== 'undefined') module.exports = NETHERWICH;
   /* -------------------------------------------------------------- the clerk */
   function clerkLine() {
     var me = st.actors[st.actors.length - 1];
-    if (st.spoiled) return 'The fire is out and the pan is cold. Draw it again.';
-    if (st.won) return 'The mother is in the crib. The bloom is taking.';
-    if (me.carry) return 'You have the mother in your arm. Mind the boards and mind yourself.';
-    if (st.recs.length === 0 && st.paddle === 0) return 'Shift I. Nothing has happened yet, which is the only clean part of the day.';
-    if (st.paddle > G.PADDLES - 8) return 'The wheel is running out. Call it, or it calls itself.';
-    if (st.recs.length >= G.MAX_SALT) return 'Four shifts of salt already standing. There is no fifth.';
-    return 'Walk. The pan is writing you down.';
+    if (st.spoiled) return '불이 꺼지고 염전이 식었습니다. 다시 끓이세요.';
+    if (st.won) return '어미 결정이 틀에 있습니다. 꽃이 피고 있습니다.';
+    if (me.carry) return '어미 결정을 팔에 안고 있습니다. 판자와 당신 자신을 조심하세요.';
+    if (st.recs.length === 0 && st.paddle === 0) return '교대 I. 아직 아무 일도 일어나지 않았습니다. 하루 중 유일하게 깨끗한 부분입니다.';
+    if (st.paddle > G.PADDLES - 8) return '바퀴가 다 돌아 갑니다. 당신이 부르거나, 스스로 부릅니다.';
+    if (st.recs.length >= G.MAX_SALT) return '이미 서 있는 소금 교대가 네 번입니다. 다섯 번째는 없습니다.';
+    return '걸으세요. 염전이 당신을 기록하고 있습니다.';
   }
 
   function keysScrap() {
@@ -1590,16 +1590,16 @@ if (typeof module !== 'undefined') module.exports = NETHERWICH;
     F.nail(x + 12, y + 12); F.nail(x + w - 12, y + 13);
     ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(59,36,23,.8)';
     ctx.font = 'italic 12px ' + S;
-    ctx.fillText('pinned by the door, in a worse hand:', x + 16, y + 30);
+    ctx.fillText('문에 더 나쁜 필체로 붙은 쪽지:', x + 16, y + 30);
     var rows = [
-      ['arrows / wasd', 'walk a paddle'],
-      ['space', 'stand fast'],
-      ['x', 'set the mother down'],
-      ['return', 'call the wheel over'],
-      ['z', 'unpick one paddle'],
-      ['u', 'unpick this whole shift'],
-      ['r', 'draw the pan again'],
-      ['t  ·  m', 'audit the book · lamp-oil']
+      ['방향키 / wasd', '한 걸음 걷기'],
+      ['space', '버티기'],
+      ['x', '어미 결정 내려놓기'],
+      ['return', '바퀴 넘기기'],
+      ['z', '한 걸음 풀기'],
+      ['u', '이 교대 전체 풀기'],
+      ['r', '염전 다시 끓이기'],
+      ['t  ·  m', '장부 점검 · 등유']
     ];
     ctx.font = '12.5px ' + S;
     rows.forEach(function (r, i) {
@@ -1710,23 +1710,23 @@ if (typeof module !== 'undefined') module.exports = NETHERWICH;
     ctx.textAlign = 'left';
     ctx.fillStyle = PAL.parch;
     ctx.font = '600 74px ' + S;
-    ctx.fillText('The Standing Salt', 96, 214);
+    ctx.fillText('서 있는 소금', 96, 214);
     ctx.strokeStyle = 'rgba(20,14,10,.5)'; ctx.lineWidth = 1;
-    ctx.strokeText('The Standing Salt', 96, 214);
+    ctx.strokeText('서 있는 소금', 96, 214);
     ctx.font = 'italic 20px ' + S; ctx.fillStyle = 'rgba(217,162,78,.9)';
-    ctx.fillText('a walling at the Netherwich brine house', 100, 250);
+    ctx.fillText('네더위치 소금집의 축벽 작업', 100, 250);
 
     var y = 320;
-    y = wrap('The brine here is quick. It takes an impression of whatever walks the floor at bloom, and when the wheel comes round it stands that impression up and walks it again.',
+    y = wrap('이곳의 소금물은 빠릅니다. 꽃이 필 때 바닥을 걷는 무엇이든 그 인상을 따 두었다가, 바퀴가 돌아오면 그 인상을 세워 다시 걷게 합니다.',
       100, y, 560, 27, '17px ' + S, 'rgba(230,214,176,.82)');
-    y = wrap('You are Aldis Wray, and there is no second waller. There is only the four of you the pan can remember.',
+    y = wrap('당신은 올디스 레이이고, 두 번째 축벽공은 없습니다. 염전이 기억할 수 있는 건 당신 넷뿐입니다.',
       100, y + 12, 560, 27, '17px ' + S, 'rgba(230,214,176,.82)');
-    y = wrap('Do the work. Do not argue with what you already did.',
+    y = wrap('일을 하세요. 이미 한 일과 다투지 마세요.',
       100, y + 12, 560, 27, 'italic 17px ' + S, 'rgba(217,162,78,.92)');
 
     ctx.font = '15px ' + S;
     ctx.fillStyle = 'rgba(230,214,176,' + (.35 + .35 * Math.abs(Math.sin(H.now() * 1.7))) + ')';
-    ctx.fillText('press any key to sign the book', 100, 508);
+    ctx.fillText('아무 키나 눌러 장부에 서명하기', 100, 508);
     vignette();
   }
 
@@ -1739,7 +1739,7 @@ if (typeof module !== 'undefined') module.exports = NETHERWICH;
     F.nail(x + 22, y + 16); F.nail(x + w - 22, y + 18);
     ctx.textAlign = 'left';
     ctx.font = '600 15px ' + S; ctx.fillStyle = 'rgba(59,36,23,.7)';
-    ctx.fillText('THE CLERK OF THE FIRE, TO A. WRAY, WALLER'.toLowerCase(), x + 34, y + 44);
+    ctx.fillText('불의 서기가 축벽공 A. 레이에게'.toLowerCase(), x + 34, y + 44);
     ctx.font = '600 30px ' + S; ctx.fillStyle = PAL.inkRed;
     ctx.fillText(L().name, x + 34, y + 84);
     ctx.font = 'italic 13px ' + S; ctx.fillStyle = 'rgba(59,36,23,.66)';
@@ -1750,7 +1750,7 @@ if (typeof module !== 'undefined') module.exports = NETHERWICH;
     });
     ctx.font = 'italic 14px ' + S;
     ctx.fillStyle = 'rgba(142,58,32,' + (.5 + .4 * Math.abs(Math.sin(H.now() * 1.7))) + ')';
-    ctx.fillText('press return to go in', x + 34, yy + 14);
+    ctx.fillText('엔터를 눌러 들어가기', x + 34, yy + 14);
     vignette();
   }
 
@@ -1775,14 +1775,14 @@ if (typeof module !== 'undefined') module.exports = NETHERWICH;
     F.nail(x + 20, y + 15); F.nail(x + w - 20, y + 16);
     ctx.textAlign = 'left';
     ctx.font = '600 13px ' + S; ctx.fillStyle = 'rgba(59,36,23,.6)';
-    ctx.fillText('entered in the day-book, and docked against you', x + 30, y + 34);
+    ctx.fillText('일지에 기록되고 당신 앞으로 공제됨', x + 30, y + 34);
     ctx.font = '600 25px ' + S; ctx.fillStyle = PAL.inkRed;
-    var yy = wrap('A slake.', x + 30, y + 66, w - 60, 30, '600 25px ' + S, PAL.inkRed);
+    var yy = wrap('녹아내림.', x + 30, y + 66, w - 60, 30, '600 25px ' + S, PAL.inkRed);
     yy = wrap(s.head, x + 30, yy - 2, w - 60, 26, '600 19px ' + S, 'rgba(45,28,18,.92)');
     yy = wrap('Shift ' + s.roman + ', paddle ' + s.paddle + ', at ' + s.tile.x + ',' + s.tile.y + ' — ' + s.said + '; ' + s.now + '.',
       x + 30, yy + 8, w - 60, 22, '15px ' + S, 'rgba(45,28,18,.85)');
-    yy = wrap('It went to water where it stood, and the pan is fouled.', x + 30, yy + 6, w - 60, 22, 'italic 15px ' + S, 'rgba(59,36,23,.7)');
-    options([['U', 'unpick this shift'], ['Z', 'unpick a paddle'], ['R', 'draw again']], x + 30, y + 212, 152);
+    yy = wrap('선 자리에서 물이 되었고 염전이 더럽혀졌습니다.', x + 30, yy + 6, w - 60, 22, 'italic 15px ' + S, 'rgba(59,36,23,.7)');
+    options([['U', '이 교대 풀기'], ['Z', '한 걸음 풀기'], ['R', '다시 끓이기']], x + 30, y + 212, 152);
     vignette();
   }
 
@@ -1794,11 +1794,11 @@ if (typeof module !== 'undefined') module.exports = NETHERWICH;
     F.parchment(x, y, w, 216, 44);
     F.nail(x + 20, y + 15); F.nail(x + w - 20, y + 16);
     ctx.textAlign = 'left';
-    var yy = wrap('The fire is out.', x + 28, y + 58, w - 56, 30, '600 25px ' + S, PAL.inkRed);
+    var yy = wrap('불이 꺼졌습니다.', x + 28, y + 58, w - 56, 30, '600 25px ' + S, PAL.inkRed);
     yy = wrap('Five shifts and no mother in the crib. The pan bears four shifts of salt and not one more; the fifth has slumped into the clods, and the brine has gone flat and grey.',
       x + 28, yy + 4, w - 56, 23, '15.5px ' + S, 'rgba(45,28,18,.88)');
-    yy = wrap('Coals cost money.', x + 28, yy + 8, w - 56, 23, 'italic 15.5px ' + S, 'rgba(59,36,23,.75)');
-    options([['U', 'unpick last shift'], ['Z', 'unpick a paddle'], ['R', 'draw again']], x + 28, yy + 16, 152);
+    yy = wrap('석탄에는 돈이 듭니다.', x + 28, yy + 8, w - 56, 23, 'italic 15.5px ' + S, 'rgba(59,36,23,.75)');
+    options([['U', '지난 교대 풀기'], ['Z', '한 걸음 풀기'], ['R', '다시 끓이기']], x + 28, yy + 16, 152);
     vignette();
   }
 
@@ -1810,17 +1810,17 @@ if (typeof module !== 'undefined') module.exports = NETHERWICH;
     F.nail(x + 20, y + 15); F.nail(x + w - 20, y + 16);
     ctx.textAlign = 'left';
     var closing = [
-      'The mother sits in the crib and the liquor is already going cloudy round it. One pan drawn, one waller, two shifts of salt standing in it like posts. The steward will not ask how.',
-      'Nine days on and you barely watch your own salt any more. That is the part the old wallers warn you about, and the part nobody quits over.',
-      'Drawn. Set. Signed.'
+      '어미 결정이 틀에 앉았고 소금물은 벌써 그 주위로 뿌옇게 흐려집니다. 염전 하나, 축벽공 하나, 말뚝처럼 서 있는 소금 교대 둘. 감독관은 어떻게 했는지 묻지 않을 것입니다.',
+      '아흐레가 지나자 이제는 자기 소금을 거의 쳐다보지도 않습니다. 늙은 축벽공들이 경고하는 부분이자, 아무도 그만두지 않는 부분입니다.',
+      '끓임. 굳음. 서명.'
     ][li];
-    var yy = wrap('The bloom takes.', x + 28, y + 58, w - 56, 30, '600 25px ' + S, PAL.inkRed);
+    var yy = wrap('꽃이 핍니다.', x + 28, y + 58, w - 56, 30, '600 25px ' + S, PAL.inkRed);
     yy = wrap(closing, x + 28, yy + 4, w - 56, 23, '15.5px ' + S, 'rgba(45,28,18,.88)');
     yy = wrap('Shifts walked: ' + (st.recs.length + 1) + '. Paddles spent: ' + st.paddle + '. Salt slaked: none.',
       x + 28, yy + 10, w - 56, 22, 'italic 14.5px ' + S, 'rgba(59,36,23,.72)');
     ctx.font = 'italic 14px ' + S;
     ctx.fillStyle = 'rgba(142,58,32,' + (.5 + .4 * Math.abs(Math.sin(H.now() * 1.7))) + ')';
-    ctx.fillText(li < G.LEVELS.length - 1 ? 'press return for the next pan' : 'press return to be paid', x + 28, y + 186);
+    ctx.fillText(li < G.LEVELS.length - 1 ? '엔터를 눌러 다음 염전으로' : '엔터를 눌러 품삯 받기', x + 28, y + 186);
     vignette();
   }
 
@@ -1856,27 +1856,27 @@ if (typeof module !== 'undefined') module.exports = NETHERWICH;
     F.nail(x + 24, y + 16); F.nail(x + w - 24, y + 17);
     ctx.textAlign = 'left';
     ctx.font = 'italic 13px ' + S; ctx.fillStyle = 'rgba(59,36,23,.6)';
-    ctx.fillText('the last leaf of the Netherwich day-book', x + 40, y + 40);
+    ctx.fillText('네더위치 일지의 마지막 장', x + 40, y + 40);
     ctx.font = '600 30px ' + S; ctx.fillStyle = PAL.inkRed;
-    ctx.fillText('What the Spring Was Worth', x + 40, y + 82);
+    ctx.fillText('샘의 값어치', x + 40, y + 82);
     var yy = y + 116;
     [
-      'The high pan drew clean. The mother sat, the liquor clouded, and by the first bell there was a crust on it you could stand a rake in. Nineteen days and the spring gave out three days after, exactly as the assayer said it would, so the house is to be pulled down for its timber.',
-      'A. Wray is paid to the day and docked one loaf, which the steward insists was hers to account for.',
-      'Note, for whoever keeps this book next. When the boards came up at last and nothing needed holding, the four shifts of standing salt let go together. They did not fall over. They went down the way a person sits when they have finished — knees first, then the shoulders — and then they were only salt on a floor, and we swept them into the clods with the rest and sold them at eightpence the bushel.',
-      'Wray watched the whole of it from the doorway with her coat already on, and what she said was: they never once got in my way.',
-      'I have written that down because it is the only kind thing anybody said in this house all season, and because it is not true. They got in her way constantly. She simply went round.'
+      '높은 염전이 깨끗하게 끓었습니다. 어미 결정이 앉았고 소금물이 뿌옇게 흐려져, 첫 종소리 즈음에는 갈퀴를 꽂아 세울 만한 껍질이 생겼습니다. 열아흐레째에 샘이 말랐고 사흘 뒤 완전히 끊겼습니다. 감정사가 말한 그대로여서, 이 집은 목재로 쓰려고 헐리게 되었습니다.',
+      'A. 레이는 일한 날수대로 품삯을 받았고 빵 한 덩이가 공제되었습니다. 감독관은 그것이 그녀가 책임질 몫이었다고 우깁니다.',
+      '다음에 이 장부를 쓸 사람을 위한 메모. 마침내 판자가 올라가고 더는 붙잡을 것이 없어지자, 서 있던 소금 교대 넷이 한꺼번에 손을 놓았습니다. 쓰러지지 않았습니다. 일을 마친 사람이 앉듯이 주저앉았습니다. 무릎이 먼저, 그다음 어깨가. 그러고는 바닥 위의 소금일 뿐이었고, 우리는 나머지와 함께 덩어리로 쓸어 담아 한 부셸에 8펜스에 팔았습니다.',
+      '레이는 외투를 이미 입은 채 문간에서 그 모든 것을 지켜보았고, 이렇게 말했습니다. "그들은 한 번도 내 길을 막지 않았어요."',
+      '이 말을 적어 두는 이유는 이 집에서 올 한 해 누군가 한 말 가운데 유일하게 다정한 말이기 때문이고, 사실이 아니기 때문입니다. 그들은 계속 그녀의 길을 막았습니다. 그녀는 그저 돌아서 갔을 뿐입니다.'
     ].forEach(function (line, i) {
       yy = wrap(line, x + 40, yy, w - 80, 21.5, (i === 3 ? 'italic ' : '') + '14.5px ' + S, 'rgba(45,28,18,.9)') + 9;
     });
     ctx.font = 'italic 14px ' + S; ctx.fillStyle = 'rgba(59,36,23,.72)';
     ctx.textAlign = 'right';
-    ctx.fillText('— clerk of the fire, Netherwich', x + w - 44, yy + 22);
+    ctx.fillText('네더위치 불의 서기', x + w - 44, yy + 22);
     ctx.textAlign = 'left';
     ctx.font = '13.5px ' + S;
     ctx.fillStyle = 'rgba(230,214,176,' + (.3 + .3 * Math.abs(Math.sin(H.now() * 1.5))) + ')';
     ctx.textAlign = 'center';
-    ctx.fillText('press return to walk it again', 600, 600);
+    ctx.fillText('엔터를 눌러 다시 걷기', 600, 600);
     ctx.textAlign = 'left';
     vignette();
   }
@@ -1889,13 +1889,13 @@ if (typeof module !== 'undefined') module.exports = NETHERWICH;
     F.nail(x + 24, y + 16); F.nail(x + w - 24, y + 17);
     ctx.textAlign = 'left';
     ctx.font = '600 22px ' + S; ctx.fillStyle = PAL.inkRed;
-    ctx.fillText('The clerk audits the book', x + 40, y + 52);
+    ctx.fillText('서기가 장부를 감사합니다', x + 40, y + 52);
     var yy = wrap('Every pan walked from its written solution; every shift unpicked to the doorway and walked again, paddle by paddle, to see whether it lands where it landed before; and four deliberate contradictions, each checked for the right slake at the right paddle.',
       x + 40, y + 74, w - 80, 18, 'italic 13px ' + S, 'rgba(59,36,23,.66)') + 14;
     audit.lines.forEach(function (l) {
       ctx.font = '600 12.5px ' + S;
       ctx.fillStyle = l[0] === 'ok' ? '#3f5c33' : PAL.inkRed;
-      ctx.fillText(l[0] === 'ok' ? 'drawn clean' : 'FOULED', x + 40, yy);
+      ctx.fillText(l[0] === 'ok' ? '깨끗이 끓임' : 'FOULED', x + 40, yy);
       ctx.font = '13.5px ' + S; ctx.fillStyle = 'rgba(45,28,18,.9)';
       ctx.fillText(l[1], x + 146, yy);
       yy += 22;
@@ -1904,7 +1904,7 @@ if (typeof module !== 'undefined') module.exports = NETHERWICH;
     ctx.fillStyle = audit.fail ? PAL.inkRed : '#3f5c33';
     ctx.fillText(audit.pass + ' clean, ' + audit.fail + ' fouled', x + 40, yy + 20);
     ctx.font = 'italic 13.5px ' + S; ctx.fillStyle = 'rgba(59,36,23,.7)';
-    ctx.fillText('press t to close the book', x + 40, yy + 44);
+    ctx.fillText('t를 눌러 장부 닫기', x + 40, yy + 44);
   }
 
   function playScreen() {

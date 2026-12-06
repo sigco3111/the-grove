@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jack in the Green</title>
+<title>잭 인 더 그린</title>
 <!--
 =======================================================================
  JACK IN THE GREEN
@@ -181,7 +181,7 @@
 </style>
 </head>
 <body>
-<canvas id="stage" width="1000" height="780" aria-label="Jack in the Green"></canvas>
+<canvas id="stage" width="1000" height="780" aria-label="잭 인 더 그린"></canvas>
 <script>
 "use strict";
 /* =====================================================================
@@ -221,10 +221,10 @@ var PAL = {
   tangleWash: "#4A2B33", nightfall: "#1A2415"
 };
 var KITS = [
-  { phrase: "the straw hat",     sash: "#B33A2B", hat: "straw" },
-  { phrase: "the feathered cap", sash: "#3E5D7E", hat: "cap" },
-  { phrase: "the leaf hood",     sash: "#6E4668", hat: "hood" },
-  { phrase: "the flowered hat",  sash: "#D9A036", hat: "flowered" }
+  { phrase: "밀짚모자",     sash: "#B33A2B", hat: "straw" },
+  { phrase: "깃털 모자", sash: "#3E5D7E", hat: "cap" },
+  { phrase: "잎사귀 두건",     sash: "#6E4668", hat: "hood" },
+  { phrase: "꽃 모자",  sash: "#D9A036", hat: "flowered" }
 ];
 var FONT = function (px, style) {
   return (style ? style + " " : "") + px + "px Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif";
@@ -270,7 +270,7 @@ function mkScene(def) {
 
 var SCENES = [
   mkScene({
-    id: "I", name: "The Garland", N: 30,
+    id: "I", name: "화환", N: 30,
     grid: [
       "############",
       "#S.........#",
@@ -287,19 +287,19 @@ var SCENES = [
     ],
     wires: [{ marks: [[6, 3]], gates: [[4, 5]] }],
     intro: [
-      "First rehearsal, then.",
+      "그럼 먼저 리허설이다.",
       "The garland sits by the bench; the pole stands past the ribbons; the flowered mark is up the green. You cannot hold the mark and carry the garland both — not alone.",
-      "But tonight you are never alone. What you dance, the green dances again."
+      "하지만 오늘 밤 너는 혼자가 아니란다. 네가 춘 춤을 초록이 다시 춘단다."
     ],
-    hint: "Ribbons lift while a body holds the flowered mark. Feet can be yours that were.",
-    outro: "Crowned. Awkward as a foal, but crowned.",
+    hint: "몸이 꽃 표시를 누르고 있는 동안 리본이 올라갑니다. 예전에 네 것이던 발이 지금도 네 것이 될 수 있습니다.",
+    outro: "관을 썼구나. 망아지처럼 서툴지만, 관을 썼구나.",
     solution: [
       "RRRRRDD" + "W".repeat(23),
       "WWWW" + "RRR" + "DDDDDD" + "L" + "RRRRR"
     ]
   }),
   mkScene({
-    id: "II", name: "The Wain", N: 40,
+    id: "II", name: "수레", N: 40,
     grid: [
       "############",
       "#S...#..#..#",
@@ -319,18 +319,18 @@ var SCENES = [
       { marks: [[3, 10]], gates: [[8, 3]] }
     ],
     intro: [
-      "The wain, now.",
-      "It rolls where it is pushed and stays where it stops — and a wreath does not care if it is feet or wheel that holds it. Two marks tonight, and two of you dancing."
+      "이제 수레다.",
+      "밀면 구르고 멈추면 그 자리에 섭니다. 화환은 그것을 붙드는 게 발인지 바퀴인지 개의치 않습니다. 오늘 밤 표시는 둘, 춤추는 사람도 둘입니다."
     ],
-    hint: "Roll the wain onto a flowered mark and your hands are free for other work.",
-    outro: "Crowned again, and the wain exactly where it should be. You are getting the hang of being everywhere.",
+    hint: "수레를 꽃 표시 위로 굴리면 두 손이 다른 일을 할 수 있습니다.",
+    outro: "다시 관을 썼고, 수레는 있어야 할 곳에 정확히 있구나. 어디에나 있는 법을 익혀 가는구나.",
     solution: [
       "RRD" + "DDDDDDD" + "UUU" + "L" + "W".repeat(26),
       "W" + "RRR" + "DDDD" + "W".repeat(6) + "RR" + "UUU" + "R" + "D" + "RR" + "DDDDDDD"
     ]
   }),
   mkScene({
-    id: "III", name: "Midsummer Eve", N: 52,
+    id: "III", name: "한여름 전야", N: 52,
     grid: [
       "############",
       "#S..T...T.f#",
@@ -347,11 +347,11 @@ var SCENES = [
     ],
     wires: [{ marks: [[10, 1], [10, 6], [5, 8]], gates: [[9, 10]] }],
     intro: [
-      "Midsummer Eve. The rite itself.",
-      "Everything you have danced tonight will dance again, all at once, while you carry the garland down. The pole wants three marks held together.",
-      "The straight road through the middle of the green is worn with your own going. Cross it carelessly and the ribbons knot."
+      "한여름 전야. 본 의식이란다.",
+      "오늘 밤 네가 춘 모든 춤이 한꺼번에 다시 춰진단다. 그동안 너는 화환을 들고 내려가야 한단다. 기둥은 표시 셋을 함께 눌러 두기를 원한단다.",
+      "초원 한가운데로 곧게 난 길은 네 걸음으로 닳은 것이란다. 무심코 건너면 리본이 엉킨단다."
     ],
-    hint: "Every rehearsal dances again at once. Protect what you have worn.",
+    hint: "모든 리허설이 한꺼번에 다시 춰집니다. 닳은 것을 지키세요.",
     solution: [
       "D" + "RRRRRRRRR" + "U" + "W".repeat(41),
       "W" + "DD" + "RRRRR" + "DD" + "LLL" + "UL" + "DDD" + "LD" + "RRR" + "UU" + "RRRRR" + "R" +
@@ -403,7 +403,7 @@ function bodyAt(st, x, y) {
   return null;
 }
 function bodyName(b) {
-  return b.isFool ? "the Fool" : "Rehearsal " + ROMAN[b.ff] + " (" + KITS[b.ff % 4].phrase + ")";
+  return b.isFool ? "광대" : "Rehearsal " + ROMAN[b.ff] + " (" + KITS[b.ff % 4].phrase + ")";
 }
 
 /* one body acts one input; returns {code, desc, ...detail}
@@ -473,7 +473,7 @@ function simulate(sc, runs, live) {
   runs = runs || []; live = live || [];
   // expectations for each finished run = the outcomes its live Fool got,
   // replayed in its own original company (this is the definition of
-  // "what the turf kept")
+  // "잔디가 기억한 것")
   var exps = [];
   for (var i = 0; i < runs.length; i++) {
     exps.push(simulate(sc, runs.slice(0, i), runs[i]).liveOutcomes);
@@ -692,8 +692,8 @@ function runMuster() {
 
   SCENES.forEach(function (sc) {
     check(
-      "Scene " + sc.id + " — " + sc.name + ": the intended dance crowns the pole",
-      "solution verified step by step",
+      "Scene " + sc.id + " — " + sc.name + "의도한 춤이 기둥에 관을 씌웁니다",
+      "해법을 한 걸음씩 검증했습니다",
       function () {
         var r = playSolution(sc);
         if (!r.ok) throw new Error(r.why);
@@ -1528,7 +1528,7 @@ function drawSideBoard(sc, runs, t) {
   ctx.fillStyle = PAL.parchment;
   ctx.font = FONT(11);
   ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
-  ctx.fillText("Tonight's Side", bx + bw / 2, by + 16);
+  ctx.fillText("오늘 밤의 편", bx + bw / 2, by + 16);
   ctx.strokeStyle = "rgba(241,230,196,0.35)";
   ctx.beginPath(); ctx.moveTo(bx + 14, by + 21); ctx.lineTo(bx + bw - 14, by + 21); ctx.stroke();
   ctx.font = FONT(10.5, "italic");
@@ -1544,7 +1544,7 @@ function drawSideBoard(sc, runs, t) {
   ctx.fillStyle = PAL.gold;
   ctx.fillRect(bx + 12, fy - 7, 8, 3);
   ctx.fillStyle = PAL.gold; ctx.textAlign = "left";
-  ctx.fillText("the Fool — dancing now", bx + 28, fy - 2);
+  ctx.fillText("바보, 지금 춤추는 중", bx + 28, fy - 2);
 }
 
 /* the fiddler, down in the left corner, sawing away */
@@ -1727,7 +1727,7 @@ function startScene(i) {
 }
 function pushLive(a) {
   var sc = G.sc;
-  if (!pushInput(sc, G.log, a)) { toast("Your shoulder is empty, Fool."); return; }
+  if (!pushInput(sc, G.log, a)) { toast("어깨가 비었어, 바보야."); return; }
   resim();
   if (G.sim.divergence) {
     G.mode = "tangle";
@@ -1746,7 +1746,7 @@ function pushLive(a) {
     resim();
     G.dip = 1;
     Sound.play("bow");
-    toast(hadFour ? "The green keeps four — the oldest has worn away." : "The green keeps that one.");
+    toast(hadFour ? "풀밭은 넷만 간직합니다. 가장 오래된 것은 닳아 없어졌습니다." : "풀밭은 그것을 간직합니다.");
   }
 }
 function doUndo() {
@@ -1758,7 +1758,7 @@ function doUndo() {
     fiddler.lean = 1;
     G.dip = Math.max(G.dip, 0.5);
   } else {
-    toast("There is naught behind the first step.");
+    toast("첫 걸음 뒤에는 아무것도 없습니다.");
   }
 }
 function doRestart() {
@@ -1766,37 +1766,37 @@ function doRestart() {
   G.anim.bodies = {}; G.anim.wains = {}; G.anim.gates = {}; G.anim.garland = null;
   resim();
   G.mode = "play";
-  toast("Fresh turf. From the top.");
+  toast("새 잔디. 처음부터.");
 }
 
 /* ---- title / intro / ending text ----------------------------------- */
 var TITLE_LINES = [
-  "Evenin'. Sit on the bench — mind the hornets.",
-  "I'm the fiddler. Ninety-one years I've played this green, and the green is older than the church bell.",
-  "Midsummer Eve. The rite wants the garland crowned on the pole before dawn, or summer doesn't come. The old sides are bones in France now — but a green keeps every dance ever stepped on it, worn in like a path to a door.",
-  "So you'll rehearse. Each rehearsal you dance, the turf keeps — and when I play, it steps out beside you, wearing your kit. Cross what you've worn, and the ribbons knot.",
-  "Crown the pole, Fool. Bring the summer."
+  "좋은 저녁이오. 벤치에 앉으시게. 말벌 조심하고.",
+  "나는 바이올린 켜는 사람이오. 구십일 년 동안 이 풀밭에서 연주했소. 이 풀밭은 교회 종보다 오래됐지.",
+  "하지 전야. 의식은 동이 트기 전에 기둥에 화환을 씌우라고 하오. 안 그러면 여름이 오지 않지. 옛 편들은 이제 프랑스의 뼈가 되었지만, 풀밭은 그 위에서 춘 모든 춤을 간직한다오. 문으로 난 길처럼 닳아서.",
+  "그러니 연습을 하게 될 거요. 연습에서 춤출 때마다 잔디가 그것을 간직했다가, 내가 연주하면 자네 옷차림 그대로 옆에서 걸어 나오지. 자네가 밟아 닳은 곳을 가로지르면 리본이 매듭지어진다오.",
+  "기둥에 관을 씌우게, 바보야. 여름을 데려오게."
 ];
 var ENDING_LINES = [
   [
-    "Crowned on the very last step.",
-    "The ribbons took the wind like they used to."
+    "바로 마지막 걸음에 관을 씌웠습니다.",
+    "리본이 예전처럼 바람을 탔습니다."
   ],
   [
-    "Every rehearsal you kept true steps out of the turf and takes a bow.",
-    "Good side, this one. Small, but good."
+    "바르게 마친 연습마다 잔디에서 걸어 나와 인사합니다.",
+    "좋은 편이었소. 작지만 좋았지."
   ],
   [
-    "Jack in the Green rises out of the hedge — old as the parish,",
-    "green as the week before haymaking — and the summer comes on schedule."
+    "초록 잭이 산울타리에서 일어납니다. 교구만큼 늙고",
+    "건초 베기 전 주처럼 푸르게, 그리고 여름이 제때 옵니다."
   ],
   [
-    "The Footfalls go back into the ground,",
-    "where they have been since the war took the sides that wore them first."
+    "발걸음들은 땅속으로 돌아갑니다.",
+    "전쟁이 그것들을 처음 신었던 편들을 데려간 뒤로 줄곧 있던 그곳으로."
   ],
   [
-    "I'll be off, then. You were a Fool, but you kept the figures.",
-    "Bring the summer back next year."
+    "그럼 가보겠소. 자네는 바보였지만 춤 모양은 지켰소.",
+    "내년에도 여름을 데려오게."
   ]
 ];
 
@@ -1813,12 +1813,12 @@ function tangleLines(d) {
   else if (exp === "B" && act === "V") lyric = "The turf kept that way blocked, and the wain has gone from it.";
   else lyric = "What the turf kept and what the green gives no longer agree.";
   return [
-    { text: "The ribbons knot.", size: 26, gap: 30 },
+    { text: "리본이 매듭지어집니다.", size: 26, gap: 30 },
     { text: "Rehearsal " + ROMAN[d.run - 1] + ", step " + d.step + ".", size: 16, style: "italic", col: "#6B4A2C", gap: 22 },
     { text: lyric, size: 15, style: "italic", gap: 22 },
     { text: "The turf keeps: " + d.expected.desc + ".   The green gives: " + d.actual.desc + ".", size: 12.5, col: "#5A4632", gap: 30 },
-    { text: "U — untread the last rehearsal", size: 14, chip: true, gap: 24 },
-    { text: "R — fresh turf, from the top", size: 14, chip: true }
+    { text: "U — 마지막 연습 되돌리기", size: 14, chip: true, gap: 24 },
+    { text: "R — 새 잔디, 처음부터", size: 14, chip: true }
   ];
 }
 
@@ -1836,7 +1836,7 @@ window.addEventListener("keydown", function (e) {
   Sound.ensure();
   if (k === "m" || k === "M") {
     Sound.on = !Sound.on;
-    toast(Sound.on ? "The fiddle plays on." : "Quiet, then.");
+    toast(Sound.on ? "바이올린이 계속 울립니다." : "그럼 조용히.");
     return;
   }
   if (k === "t" || k === "T") {
@@ -1859,7 +1859,7 @@ window.addEventListener("keydown", function (e) {
       if (k === "r" || k === "R") {
         var now = performance.now();
         if (now - G.rPress < 650) { doRestart(); G.rPress = 0; }
-        else { G.rPress = now; toast("Again to clear the boards — fresh turf."); }
+        else { G.rPress = now; toast("판을 비우려면 다시 한 번 — 새 잔디."); }
         return;
       }
       var a = KEYMAP[k];
@@ -2041,8 +2041,8 @@ function drawPlayFrame(now, dt) {
   ctx.font = FONT(10, "italic");
   ctx.fillStyle = "rgba(241,230,196,0.42)";
   ctx.textAlign = "right";
-  ctx.fillText("walk — arrows / WASD · hold — space · garland down — X · bow out — C", W - 34, H - 46);
-  ctx.fillText("back a step — U · fresh turf — R R · quiet — M · the muster — T", W - 34, H - 32);
+  ctx.fillText("걷기 — 방향키 / WASD · 붙들기 — space · 화환 내리기 — X · 물러나기 — C", W - 34, H - 46);
+  ctx.fillText("한 걸음 뒤로 — U · 새 잔디 — R R · 조용히 — M · 점호 — T", W - 34, H - 32);
   ctx.textAlign = "left";
 
   // hint (first rehearsal of a scene)
@@ -2118,11 +2118,11 @@ function drawTitle(now, dt) {
   ctx.fillStyle = PAL.cream;
   ctx.font = FONT(64);
   ctx.shadowColor = "rgba(20,29,16,0.8)"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 3;
-  ctx.fillText("Jack in the Green", W / 2, 148);
+  ctx.fillText("잭 인 더 그린", W / 2, 148);
   ctx.shadowColor = "transparent";
   ctx.font = FONT(16, "italic");
   ctx.fillStyle = "rgba(242,217,139,0.9)";
-  ctx.fillText("a Midsummer Eve in three rehearsals", W / 2, 180);
+  ctx.fillText("세 번의 연습으로 보내는 하지 전야", W / 2, 180);
 
   // premise lines, one at a time, in the fiddler's voice
   G.titleT += dt;
@@ -2141,7 +2141,7 @@ function drawTitle(now, dt) {
   if (G.titleT > TITLE_LINES.length * 2.4 + 0.5) {
     ctx.font = FONT(14, "italic");
     ctx.fillStyle = "rgba(255,244,214," + (0.55 + 0.3 * Math.sin(ambient.t * 2.5)) + ")";
-    ctx.fillText("any key — the fiddler counts us in", W / 2, H - 60);
+    ctx.fillText("아무 키나 — 바이올린이 박자를 셉니다", W / 2, H - 60);
   }
   // the fiddler waits on his bench at the left
   drawFiddler(ambient.t);
@@ -2149,7 +2149,7 @@ function drawTitle(now, dt) {
   ctx.font = FONT(10, "italic");
   ctx.fillStyle = "rgba(241,230,196,0.35)";
   ctx.textAlign = "right";
-  ctx.fillText("arrows / WASD walk · space hold · X garland down · C bow out · U back a step · R R fresh turf · M quiet · T the muster", W - 30, H - 24);
+  ctx.fillText("방향키 / WASD 걷기 · space 붙들기 · X 화환 내리기 · C 물러나기 · U 한 걸음 뒤로 · R R 새 잔디 · M 조용히 · T 점호", W - 30, H - 24);
   ctx.textAlign = "left";
 }
 
@@ -2159,7 +2159,7 @@ function drawIntro() {
   ambient.draw(0.5);
   var lines = [{ text: "Scene " + sc.id + " — " + sc.name, size: 30, gap: 30 }];
   sc.intro.forEach(function (l) { lines.push({ text: l, size: 16, style: "italic", gap: 26 }); });
-  lines.push({ text: "any key — play", size: 12.5, style: "italic", col: "#6B4A2C", chip: true });
+  lines.push({ text: "아무 키나 — 연주", size: 12.5, style: "italic", col: "#6B4A2C", chip: true });
   var h = 60 + sc.intro.length * 46 + 80;
   drawCard(lines, { w: 640, h: h, y: (H - h) / 2 - 10 });
 }
@@ -2189,8 +2189,8 @@ function drawCrowned() {
   var h = 190;
   drawCard([
     { text: sc.outro, size: 20, gap: 26 },
-    { text: "one rehearsal more kept true", size: 13, style: "italic", col: "#6B4A2C", gap: 28 },
-    { text: "any key — onwards", size: 13, style: "italic", chip: true }
+    { text: "연습 하나를 더 바르게 마쳤습니다", size: 13, style: "italic", col: "#6B4A2C", gap: 28 },
+    { text: "아무 키나 — 계속", size: 13, style: "italic", chip: true }
   ], { w: 520, h: h, y: (H - h) / 2 - 10 });
 }
 
@@ -2231,13 +2231,13 @@ function drawEnding(now, dt) {
     ctx.textAlign = "center";
     ctx.fillStyle = PAL.cream;
     ctx.font = FONT(44);
-    ctx.fillText("Jack in the Green", W / 2, H / 2 - 40);
+    ctx.fillText("잭 인 더 그린", W / 2, H / 2 - 40);
     ctx.font = FONT(16, "italic");
     ctx.fillStyle = "rgba(242,217,139,0.9)";
-    ctx.fillText("the green rests — summer's come", W / 2, H / 2);
+    ctx.fillText("풀밭이 쉽니다 — 여름이 왔습니다", W / 2, H / 2);
     ctx.font = FONT(12.5, "italic");
     ctx.fillStyle = "rgba(241,230,196,0.55)";
-    ctx.fillText("any key — back to the bench", W / 2, H / 2 + 44);
+    ctx.fillText("아무 키나 — 벤치로 돌아가기", W / 2, H / 2 + 44);
     // one lamp of blossom light left on the green
     var lg = ctx.createRadialGradient(W / 2, 620, 2, W / 2, 620, 90);
     lg.addColorStop(0, "rgba(255,244,214,0.8)"); lg.addColorStop(1, "rgba(255,244,214,0)");
@@ -2257,15 +2257,15 @@ function drawEnding(now, dt) {
   ctx.globalAlpha = 1;
   ctx.font = FONT(11.5, "italic");
   ctx.fillStyle = "rgba(241,230,196,0.4)";
-  ctx.fillText("any key — on", W / 2, H - 30);
+  ctx.fillText("아무 키나 — 계속", W / 2, H - 30);
 }
 
 function drawMuster() {
   ctx.fillStyle = "#1B2617"; ctx.fillRect(0, 0, W, H);
   var r = G.musterResult || runMuster();
   var lines = [
-    { text: "The Muster", size: 30, gap: 26 },
-    { text: r.allPass ? "every rehearsal proved — the side is whole" : "the side is short; something failed to prove", size: 14, style: "italic", col: r.allPass ? "#4F7A34" : PAL.madder, gap: 26 }
+    { text: "점호", size: 30, gap: 26 },
+    { text: r.allPass ? "모든 연습이 입증되었습니다 — 편이 온전합니다" : "the side is short; something failed to prove", size: 14, style: "italic", col: r.allPass ? "#4F7A34" : PAL.madder, gap: 26 }
   ];
   r.checks.forEach(function (c) {
     lines.push({
@@ -2273,7 +2273,7 @@ function drawMuster() {
       size: 12.5, align: "left", gap: 21, col: c.pass ? "#2E2417" : "#8A2A1E"
     });
   });
-  lines.push({ text: "T — put the list away", size: 12.5, style: "italic", col: "#6B4A2C", chip: true });
+  lines.push({ text: "T — 목록 치우기", size: 12.5, style: "italic", col: "#6B4A2C", chip: true });
   var h = 96 + r.checks.length * 21 + 66;
   drawCard(lines, { w: 780, h: h, y: Math.max(14, (H - h) / 2) });
 }

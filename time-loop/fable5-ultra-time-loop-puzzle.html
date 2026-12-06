@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1410,7 +1410,7 @@ window.addEventListener('keydown', e => {
   initAudio();
   const k = e.key;
   // Modifier and function keys are nobody's cue — they advance nothing.
-  if (['Shift', 'Control', 'Alt', 'Meta', 'CapsLock', 'Tab', 'Escape', 'Dead'].includes(k) ||
+  if (['교대', 'Control', 'Alt', 'Meta', 'CapsLock', 'Tab', 'Escape', 'Dead'].includes(k) ||
       /^F\d+$/.test(k)) return;
   if (game.selftest) { game.selftest = null; return; }
   if (game.screen === 'title') {

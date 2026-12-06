@@ -147,11 +147,11 @@
   station's own written record of a night it keeps re-covering.
 ================================================================================
 -->
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Weight and the Wick &mdash; Cailleach Rock</title>
+<title>무게와 심지: 케일리크 록</title>
 <style>
 :root{
   --ink:#221b12; --ink-2:#14110c;
@@ -259,11 +259,11 @@ body{
 <div id="app"><canvas id="stage"></canvas></div>
 <div class="touch" id="touch" aria-hidden="true">
   <div class="pad">
-    <button class="u" data-k="u" aria-label="up">&#9650;</button>
-    <button class="l" data-k="l" aria-label="left">&#9664;</button>
-    <button class="h" data-k="hold" aria-label="hold">&#9679;</button>
-    <button class="r" data-k="r" aria-label="right">&#9654;</button>
-    <button class="d" data-k="d" aria-label="down">&#9660;</button>
+    <button class="u" data-k="u" aria-label="위">&#9650;</button>
+    <button class="l" data-k="l" aria-label="왼쪽">&#9664;</button>
+    <button class="h" data-k="hold" aria-label="정지">&#9679;</button>
+    <button class="r" data-k="r" aria-label="오른쪽">&#9654;</button>
+    <button class="d" data-k="d" aria-label="아래">&#9660;</button>
   </div>
 </div>
 <div class="veil" id="veil" hidden><div class="sheet" id="sheet"></div></div>
@@ -366,92 +366,92 @@ const C = {
 const V = {
   /* title card, in the Log's voice.  This is the premise, in character. */
   premise: [
-    'You are the assistant keeper at Cailleach Rock and you have been on the rock eleven days without sleep, which is not a thing a man can do, and yet here you are.',
-    'The light turns because a weight falls down the shaft beneath the lamp room, and when the weight is spent the night has to be wound again. You wound it. The shaft was full when you came off the boat and full again when you climbed, and you remember the weight coming down.',
+    '당신은 케일리크 록의 보조 등대지기이고, 잠도 없이 이 바위에서 열하루를 보냈습니다. 사람이 할 수 있는 일이 아닌데도 당신은 여기 있습니다.',
+    '등불이 도는 것은 등불 방 아래 수직갱으로 추가 떨어지기 때문이고, 추가 다 떨어지면 밤은 다시 감겨야 합니다. 당신이 감았습니다. 배에서 내렸을 때 갱은 가득 차 있었고 올라갈 때 다시 가득 찼으며, 추가 내려오던 것을 당신은 기억합니다.',
     'This book is the station log. It is kept by a hand that is not yours and it does not stop writing when you sleep. Every watch you keep, the rock sets going again from the stair foot, and it sets the earlier watch going alongside you, so that it can do the work you cannot spare a body for. They will not step aside. They will not hear you. They are the book&rsquo;s own memory, worn into the shape of a man. The drum holds four watches at a time; when the fifth comes, the oldest is rubbed out, and whatever it was holding is held by nobody.',
-    'If the book says a watch stood here at this beat, and he did not, the trace tears, and the night is void.'
+    '책에 이 박에 한 감시자가 여기 서 있었다고 적혀 있는데 그가 서 있지 않았다면, 흔적이 찢어지고 그 밤은 무효가 됩니다.'
   ],
   levels: [
     {
-      name:'The Oil Store',
+      name:'기름 저장고',
       sub:'Cailleach Rock &mdash; the store, under the lamp room',
       log:[
-        'First watch of your keeping here, and the lamp is out. The oil is in the store, the door is on the latch-treadle, and there is one of you.',
-        'Walk to the treadle and you will find the door will not follow you through. That is not a fault. That is how the rock is built. The way out is to keep this watch twice.'
+        '이곳에서 맡는 첫 번째 당직인데 등이 꺼져 있습니다. 기름은 저장고에 있고, 문은 걸쇠 발판에 걸려 있으며, 당신은 한 명뿐입니다.',
+        '발판으로 걸어가 보면 문이 당신을 따라 지나가지 않는다는 걸 알게 됩니다. 결함이 아닙니다. 이 바위는 그렇게 지어졌습니다. 나가는 길은 이 당직을 두 번 서는 것입니다.'
       ]
     },
     {
-      name:'The Feed Run',
+      name:'급유 운행',
       sub:'Cailleach Rock &mdash; the store and the lamp-room floor',
       log:[
-        'The pipe is capped. The feed truck stands where it was left, and the lamp will not take a drop until the truck is under its stand.',
+        '파이프가 막혀 있습니다. 급유 트럭은 놓아둔 자리에 서 있고, 트럭이 받침대 아래로 들어가기 전까지 등은 한 방울도 받지 않습니다.',
         'The truck goes where it is pushed and no further, and the treadle will not answer to it &mdash; a truck is two hundredweight of iron and oil, and a door can tell a man from a truck at a glance. It wants a man on the rope, which is a thing you have one of.'
       ]
     },
     {
-      name:'The Hour of the Light',
+      name:'등대 빛의 시간',
       sub:'Cailleach Rock &mdash; the lamp room, and the chamber behind it',
       log:[
         'The last watch of the night, and the book has it that the light never once went out. A master saw it burning at every hour of this watch; the book has it so, and the book does not carry a lie.',
-        'The drum will take four watches. It is nearly full. If the oldest is rubbed out, the door it was holding is held by nobody, and the wheel is on your own side of the room.'
+        '드럼은 당직 넷을 받을 수 있습니다. 거의 찼습니다. 가장 오래된 것이 지워지면 그것이 잡고 있던 문은 아무도 잡지 않게 되고, 바퀴는 방의 당신 쪽에 있습니다.'
       ]
     }
   ],
   /* reactive entries, each spoken at most once, on the plate's last line */
   once:{
-    treadle:'A treadle. The door of the same letter hangs on it, and swings with your weight.',
-    shut:'The door is on its treadle. It will not lie open for a body that is somewhere else.',
-    echo:'That is your own hand off an earlier watch. It will not hear you and it will not step aside.',
-    push:'The truck goes where it is pushed. That is the whole of its character.',
-    carry:'Five gallons of paraffin, and a spout long enough to reach down where you cannot see.',
-    drop:'You set the can down. It stays where you leave it, which is not the same as where you meant it.',
-    horn:'Somebody is on the whistle rope. The horn wants a man to hold it down.',
-    heavy:'The truck is on the treadle and the door is shut. The lever cannot tell two hundredweight of iron from a man, and it does not care to try.',
-    turn:'The weight is at the bottom. Ring the change and the night begins again at the stair foot, with the earlier watch set going beside you.',
-    full:'The drum is full. One more watch and the oldest is rubbed out, and whatever it held is held by nobody.',
-    rubbed:'The oldest watch is rubbed out. There is a door on this rock that nobody is holding now.',
-    lit:'Dressed. The wick is taking oil and the lamp will burn to the end of the turn.',
+    treadle:'발판. 같은 글자의 문이 여기에 걸려 있고, 당신의 무게로 흔들립니다.',
+    shut:'문은 발판에 걸려 있습니다. 다른 곳에 있는 몸을 위해서는 열려 있지 않습니다.',
+    echo:'그것은 이전 당직의 당신 자신의 손입니다. 당신의 말을 듣지도, 비켜서지도 않습니다.',
+    push:'트럭은 밀리는 곳으로 갑니다. 그것이 트럭의 성격 전부입니다.',
+    carry:'파라핀 5갤런, 그리고 보이지 않는 곳까지 닿는 긴 주둥이.',
+    drop:'통을 내려놓았습니다. 통은 당신이 놓으려던 곳이 아니라 놓은 곳에 있습니다.',
+    horn:'누군가 호루라기 줄을 잡고 있습니다. 경적은 누군가 눌러 주기를 원합니다.',
+    heavy:'트럭이 발판 위에 있고 문은 닫혀 있습니다. 지렛대는 200헌드레드웨이트의 쇠와 사람을 구별하지 못하고, 구별하려 들지도 않습니다.',
+    turn:'추가 바닥에 닿았습니다. 교대를 울리면 밤이 계단 아래에서 다시 시작되고, 이전 당직이 곁에서 움직입니다.',
+    full:'드럼이 찼습니다. 당직 하나가 더 들어오면 가장 오래된 것이 지워지고, 그것이 잡고 있던 것은 아무도 잡지 않게 됩니다.',
+    rubbed:'가장 오래된 당직이 지워졌습니다. 이제 이 바위에는 아무도 붙잡지 않는 문이 있습니다.',
+    lit:'손질 완료. 심지가 기름을 빨아들이고 등은 이번 회전이 끝날 때까지 탑니다.',
     wore:'The light is out again. The rock does not keep what you lit; it keeps what you wrote.'
   },
   /* turn-change line, by how many watches are on the drum */
   turnLine:[
-    'Second turn. The first watch is set going beside you now. Where he stands, the door will hang.',
-    'Third turn. Two watches on the drum, and both of them are yours.',
-    'Fourth turn. Three watches walking the room, and none of them will look at you.',
-    'Fifth turn. Four watches, which is all the drum will take.',
-    'Sixth turn. The oldest is rubbed out. The rest carry on.'
+    '두 번째 회전. 첫 번째 당직이 이제 곁에서 움직입니다. 그가 선 곳에서 문이 걸립니다.',
+    '세 번째 회전. 드럼에는 당직 둘이 있고, 둘 다 당신입니다.',
+    '네 번째 회전. 당직 셋이 방을 걷고, 누구도 당신을 보지 않습니다.',
+    '다섯 번째 회전. 당직 넷, 드럼이 받을 수 있는 전부입니다.',
+    '여섯 번째 회전. 가장 오래된 것이 지워집니다. 나머지는 계속됩니다.'
   ],
   tear:{
-    head:'The trace is torn.',
+    head:'흔적이 찢어졌습니다.',
     pos:'The book has him on {{tile}}. He is on {{tile2}}.',
-    whyWall:'The stone ahead of him is iron where the book has flagstone.',
-    whyEdge:'The book walks him off the edge of the room.',
-    whyDoor:'The way in stood shut. He had it open when he wrote that beat.',
-    whyCrate:'The truck is not where he left it, so the truck is not under his hand.',
-    whyCrateTile:'The truck is standing on the stone he meant to shove it from.',
+    whyWall:'책에는 포석이라 적혀 있는데, 그의 앞의 돌은 쇠입니다.',
+    whyEdge:'책은 그를 방 가장자리 밖으로 걷게 합니다.',
+    whyDoor:'들어오는 길이 닫혀 있었습니다. 그 박을 쓸 때 그는 그것을 열어 두었습니다.',
+    whyCrate:'트럭은 그가 둔 자리에 없으므로 그의 손 아래에 있지 않습니다.',
+    whyCrateTile:'트럭이 그가 밀려던 돌 위에 서 있습니다.',
     whoBody:'But {{who}} is standing in the stone he needs.',
     pushMiss:'The book has him shoving the truck from {{tile}}. There is no truck there.',
     pushExtra:'He shoved the truck from {{tile}}. The book has that stone open.',
     canMiss:'The book has him lifting the can off {{tile}}. The can is not on it.',
     canExtra:'He lifted the can off {{tile}}. The book has that stone empty.',
-    dropMiss:'The book has him setting the can down here. He has not got it.',
-    dropExtra:'He set the can down. The book has him carrying it.',
+    dropMiss:'책에는 그가 여기서 통을 내려놓는다고 되어 있습니다. 그는 통을 들고 있지 않습니다.',
+    dropExtra:'그는 통을 내려놓았습니다. 책에는 그가 통을 들고 간다고 되어 있습니다.',
     tail:'The night is void from this beat forward. The book will not be amended; it will be begun again.',
-    undo:'Set the watch back one beat and the book closes over the tear.',
-    again:'Break the tally and the rock is as you found it.'
+    undo:'당직을 한 박 되돌리면 책이 찢김을 덮습니다.',
+    again:'장부를 깨면 바위는 당신이 처음 본 모습으로 돌아갑니다.'
   },
   win:{
-    one:'The weight is at the bottom, the wick is dressed, and the book has the light burning at the hour it says it was burning. That watch will stand.',
-    full:'The light has come round with the wick dressed and the feed capped and the trace whole. A full watch. The book will not argue with a full watch.',
-    refuse:'The light is burning, but that watch is short, and the book has it that the light never went out. Ring the change early and the hour is a lie. Let it come round.'
+    one:'추는 바닥에 있고 심지는 손질되었으며, 책에는 그 시각에 등이 타고 있었다고 적혀 있습니다. 그 당직은 인정됩니다.',
+    full:'심지가 손질되고, 급유가 막히고, 흔적이 온전한 채 빛이 한 바퀴 돌았습니다. 온전한 당직입니다. 책은 온전한 당직과 다투지 않습니다.',
+    refuse:'등은 타고 있지만 그 당직은 짧고, 책에는 등이 한 번도 꺼진 적이 없다고 되어 있습니다. 교대를 일찍 울리면 그 시각은 거짓이 됩니다. 한 바퀴 돌게 두세요.'
   },
   ending:{
-    head:'The tally, signed',
+    head:'서명된 장부',
     body:[
       'The light came round with the wick dressed, the feed capped, the door shut behind you, and the trace held to the last beat &mdash; and the book has it so.',
-      'Ninety-six years this book has been kept on this rock, and for ninety-six of them the night has been wound, and wound, and wound, and never once let go. You are the second man it has let go.',
-      'The weight is at the top of the shaft. In the morning you will wind it, and at noon you will wind it again, and the light will turn. The men who kept this night with you will go back into the paper, and there will be one watch on the drum, and it will be yours, and it will be the only one on this rock that is permitted to end.',
-      'I have written these lines in one hand for ninety-six years, keeper, and I have not written them twice. I will not write them again. I will let you.'
+      '이 책이 이 바위에서 쓰인 지 구십육 년, 그 구십육 년 동안 밤은 감기고, 감기고, 또 감겼으며 한 번도 풀리지 않았습니다. 당신은 그것이 놓아준 두 번째 사람입니다.',
+      '추는 수직갱 꼭대기에 있습니다. 아침에 감고, 정오에 다시 감으면 빛이 돕니다. 이 밤을 지킨 사람들',
+      '나는 구십육 년 동안 이 줄들을 한 필체로 써 왔소, 등대지기. 두 번 쓴 적은 없소. 다시 쓰지도 않을 것이오. 당신에게 맡기겠소.'
     ],
     sig:'J. Halloran, Principal &mdash; signed in the hand of the keeper, and the ink is his own'
   }
@@ -497,7 +497,7 @@ const LEVELS = [
   ],
   breakExpect:{watch:1, kind:'pos', why:'body'},
   counsel:[
-    'The can is five gallons and the spout is long. Carry it to the burner and the wick will take oil.'
+    '통은 5갤런이고 주둥이는 깁니다. 버너까지 옮기면 심지가 기름을 빨아들입니다.'
   ]
 },
 {
@@ -543,7 +543,7 @@ const LEVELS = [
   ],
   breakExpect:{watch:1, kind:'pos', why:'body'},
   counsel:[
-    'The pipe is capped until the truck stands on the mark. A lamp with a capped pipe is a lamp with no light in it.'
+    '트럭이 표시 위에 설 때까지 파이프는 막혀 있습니다. 파이프가 막힌 등은 빛이 없는 등입니다.'
   ]
 },
 {
@@ -593,14 +593,14 @@ const LEVELS = [
   /* the can is lifted out from under a watch that was told it would be there */
   breakExpect:{watch:1, kind:'canGone'},
   counsel:[
-    'Two doors between you and the wick, and a treadle under each. A man can only stand on one treadle at a time, and the book will not help you with the other.'
+    '당신과 심지 사이에는 문이 둘 있고, 각각 발판이 있습니다. 한 사람은 한 번에 발판 하나만 밟을 수 있고, 나머지는 책이 도와주지 않습니다.'
   ]
 }
 ];
 
 /* the book's own trial floor -- used only by the self-test, never played */
 const TRIAL = {
-  id:'trial', name:'The trial floor', sub:'not a room', beats:60,
+  id:'trial', name:'시험장', sub:'방이 아님', beats:60,
   win:{ wayIn:['a'], needFeed:false, requireFullTurn:false },
   grid:[
     '############',
@@ -801,7 +801,7 @@ function runTurn(L, watchLogs, liveLog){
     /* R6: only what the recording actually touched. */
     if (b.x!==e.x || b.y!==e.y){
       return { kind:'pos', beat:beat, exp:[e.x,e.y], act:[b.x,b.y],
-               why:b.stay, who:b.stayWho ? (b.stayWho.rec ? 'watch '+b.stayWho.label : 'the keeper') : null,
+               why:b.stay, who:b.stayWho ? (b.stayWho.rec ? 'watch '+b.stayWho.label : '등대지기') : null,
                push:e.push };
     }
     const p = b.push;
@@ -1721,7 +1721,7 @@ function drawPlate(d, L, T, X, Y, turn, b, lit, t){
   const dropped = turn ? (turn.index >= MAXWATCH ? 1 : 0) : 0;
   cx.font = '11px ' + SERIF; cx.textAlign = 'left'; cx.textBaseline = 'alphabetic';
   cx.fillStyle = 'rgba(207,199,170,0.5)';
-  cx.fillText('the drum', X + 44, Y + 22);
+  cx.fillText('드럼', X + 44, Y + 22);
   for (let i=0;i<MAXWATCH;i++){
     const px = X + 46 + i*24, py = Y + 30;
     const filled = i < alive;
@@ -1735,7 +1735,7 @@ function drawPlate(d, L, T, X, Y, turn, b, lit, t){
   }
   /* the lamp */
   cx.fillStyle = 'rgba(207,199,170,0.5)'; cx.font = '11px ' + SERIF;
-  cx.fillText('the wick', X + 44, Y + 62);
+  cx.fillText('심지', X + 44, Y + 62);
   cx.save();
   cx.translate(X + 54, Y + 72);
   cx.strokeStyle = 'rgba(201,162,39,0.5)'; cx.lineWidth = 1;
@@ -1825,7 +1825,7 @@ function drawStrip(d, L, T, X, Y, turn, b, bandW){
   /* the sheet's own caption */
   cx.font = '10px ' + SERIF; cx.textAlign = 'right';
   cx.fillStyle = 'rgba(34,27,18,0.34)';
-  cx.fillText('the trace', sx+sw-6, Y+H-7);
+  cx.fillText('흔적', sx+sw-6, Y+H-7);
   cx.restore();
 }
 

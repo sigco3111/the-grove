@@ -104,18 +104,18 @@
   the engine below. The intended solutions are written beside each court.
 ================================================================================
 -->
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Untold Hour</title>
+<title>말해지지 않은 시간</title>
 <style>
   html, body { margin: 0; height: 100%; background: #EBDDBD; overflow: hidden; overscroll-behavior: none; }
   canvas { position: fixed; left: 0; top: 0; display: block; touch-action: none; background: #EBDDBD; -webkit-user-select: none; user-select: none; }
 </style>
 </head>
 <body>
-<canvas id="court" aria-label="The Untold Hour: a court of an observatory, a marble hour scale, and the Astronomer's daybook."></canvas>
+<canvas id="court" aria-label="말해지지 않은 시간: 천문대의 안뜰, 대리석 시간 눈금, 천문학자의 일지."></canvas>
 <script>
 (function () {
 'use strict';
@@ -371,7 +371,7 @@ var COURTS = [
   //               RRR DDD        (the shade is on the eye from mark 5), take the style at K8,
   //               UUUUU          and carry it up to the Seat at K3.
   {
-    id: 'small', numeral: 'I', name: 'The Apprentices’ Dial',
+    id: 'small', numeral: 'I', name: '견습생들의 해시계',
     map: [
       '##############',
       '#......#.....#',
@@ -396,7 +396,7 @@ var COURTS = [
   //               UUU L UUU      twice into the copper pocket at I10; through the copper bars
   //               DDD RRRR UUU   for the style at H3, back out, and through the lapis bars to L3.
   {
-    id: 'drums', numeral: 'II', name: 'The Court of Globes',
+    id: 'drums', numeral: 'II', name: '구체의 안뜰',
     map: [
       '##############',
       '#....#...#...#',
@@ -423,7 +423,7 @@ var COURTS = [
   //               .... LL RRR    copper bars, step in for the style at I8 and out again,
   //               UUUUU LLLLLLLL then north and west to the Seat at D3.
   {
-    id: 'meridian', numeral: 'III', name: 'The Meridian Lane',
+    id: 'meridian', numeral: 'III', name: '자오선 길',
     map: [
       '##############',
       '#............#',
@@ -460,7 +460,7 @@ var COURTS = [
   //    (Two castings will also do it: one shade can hold copper until mark 17 and
   //    reach the jade eye after mark 22.)
   {
-    id: 'great', numeral: 'IV', name: 'The Great Dial',
+    id: 'great', numeral: 'IV', name: '대(大) 해시계',
     map: [
       '##############',
       '#......^.....#',
@@ -495,93 +495,93 @@ function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 function flagName(x, y) { return 'ABCDEFGHIJKLMN'.charAt(x) + (y + 1); }
 
 var TEXT = {
-  title: 'The Untold Hour',
-  titleUnder: 'from the daybook of the Observatory',
+  title: '말해지지 않은 시간',
+  titleUnder: '천문대 일지에서',
   premise: [
-    'The tremor this morning shook the styles from the dials.',
-    'A dial without its style throws no shadow.',
-    'An hour that throws no shadow cannot be told,',
-    'and an hour that cannot be told does not pass.',
-    'So it is the same hour again, apprentice, and will be',
-    'until you have carried each style back to its Seat.'
+    '오늘 아침 지진이 해시계들의 바늘을 흔들어 떨어뜨렸다.',
+    '바늘 없는 해시계는 그림자를 드리우지 않는다.',
+    '그림자를 드리우지 않는 시간은 알릴 수 없고,',
+    '알릴 수 없는 시간은 흘러가지 않는다.',
+    '그래서 같은 시간이 다시 오는 것이다, 견습생. 그리고',
+    '바늘을 하나하나 제 자리로 돌려놓을 때까지 계속될 것이다.'
   ],
-  begin: 'Press any key, and step onto the Threshold.',
-  beginTouch: 'Touch the page, and step onto the Threshold.',
+  begin: '아무 키나 누르고 문턱에 서세요.',
+  beginTouch: '페이지를 터치하고 문턱에 서세요.',
   resume: 'The daybook lies open at court ',
-  pickCourt: 'A numeral opens another.',
-  pickCourtTouch: 'Touch a numeral for another.',
-  turnPage: 'Any key turns the page.',
-  turnPageTouch: 'Touch the page to turn it.',
-  legendHead: 'For the apprentice',
-  legend: 'Arrows or W A S D: a step, and a mark spent. Space: stand a mark. X: take up the style, or set it down. Enter: sit out the hour. Z: unsay what you last did. B, twice: unsay the casting. R, twice: begin the court again. M: bells. Esc: shut the book.',
-  legendTouch: 'Stroke the court to step. The brass does the rest.',
-  plaque: { stand: 'stand', take: 'take · set down', sit: 'sit out the hour', unsay: 'unsay', strike: 'unsay the casting', again: 'begin again', sure: 'once more, to be sure', shut: 'shut the book', bellsOn: 'still the bells', bellsOff: 'ring the bells' },
-  shadesWord: 'shades in the court',
-  again: 'Press R once more and the court begins again, every casting unsaid.',
-  againTouch: 'Touch it once more and the court begins again, every casting unsaid.',
-  strikeAsk: 'Press B once more and the whole casting is unsaid.',
-  strikeAskTouch: 'Touch it once more and the whole casting is unsaid.',
-  secondPlain: 'That is your shade. It does what you did, mark for mark, and nothing you did not.',
-  begun: 'The court is as it was before your first casting.',
-  nothingToUnsay: 'There is nothing yet to unsay.',
-  belled: 'The bells are rung.', unbelled: 'The bells are stilled.',
+  pickCourt: '숫자를 누르면 다른 안뜰이 열립니다.',
+  pickCourtTouch: '숫자를 터치하면 다른 안뜰로 갑니다.',
+  turnPage: '아무 키나 누르면 페이지가 넘어갑니다.',
+  turnPageTouch: '페이지를 터치해 넘기세요.',
+  legendHead: '견습생에게',
+  legend: '방향키 또는 W A S D: 한 걸음, 표 하나 소모. Space: 버티기(표 하나). X: 바늘 집기/내려놓기. Enter: 이번 시간 건너뛰기. Z: 방금 한 일 취소. B 두 번: 주조 취소. R 두 번: 안뜰 처음부터. M: 종소리. Esc: 일지 덮기.',
+  legendTouch: '안뜰을 쓸어 걸으세요. 나머지는 놋쇠가 합니다.',
+  plaque: { stand: 'stand', take: '집기 · 내려놓기', sit: '이번 시간 건너뛰기', unsay: 'unsay', strike: '주조 취소', again: '다시 시작', sure: '확실히 하려면 한 번 더', shut: '일지 덮기', bellsOn: '종소리 끄기', bellsOff: '종소리 켜기' },
+  shadesWord: '안뜰의 그림자들',
+  again: 'R을 한 번 더 누르면 안뜰이 처음부터 시작되고, 모든 주조가 취소됩니다.',
+  againTouch: '한 번 더 터치하면 안뜰이 처음부터 시작되고, 모든 주조가 취소됩니다.',
+  strikeAsk: 'B를 한 번 더 누르면 주조 전체가 취소됩니다.',
+  strikeAskTouch: '한 번 더 터치하면 주조 전체가 취소됩니다.',
+  secondPlain: '그것이 당신의 그림자입니다. 당신이 한 일을 표 하나하나 그대로 하고, 하지 않은 일은 하지 않습니다.',
+  begun: '안뜰이 첫 주조 이전으로 돌아갔습니다.',
+  nothingToUnsay: '아직 취소할 것이 없습니다.',
+  belled: '종이 울립니다.', unbelled: '종이 멈춥니다.',
   courts: {
     small: {
       intro: [
-        'We begin small. The style of the apprentices’ dial lies past the copper bars, and the bars are kept by a sun-eye. While the eye can see the sun, they stand. Shade it, and they sink.',
-        'You cannot shade an eye and walk through its bars. You have one body. But this hour is being held, and a held hour comes round again, and the sun does not cast the same hour two ways: whatever shadow you threw the last time, it still owes the ground.',
-        'Stand on the eye. Then sit the hour out, and see what gets up from the Threshold beside you.'
+        '작게 시작합니다. 견습생 해시계의 바늘은 구리 창살 너머에 있고, 창살은 태양의 눈이 지킵니다. 눈이 해를 볼 수 있는 동안 창살은 서 있습니다. 눈을 가리면 창살이 가라앉습니다.',
+        '눈을 가리면서 그 창살을 지나갈 수는 없습니다. 몸이 하나니까요. 하지만 이 시간은 붙들려 있고, 붙들린 시간은 다시 돌아오며, 태양은 같은 시간을 두 가지로 드리우지 않습니다. 지난번에 드리운 그림자는 아직 땅에 빚으로 남아 있습니다.',
+        '눈 위에 서세요. 그다음 이 시간을 건너뛰고, 문턱에서 옆에 무엇이 일어나는지 보세요.'
       ],
-      first: 'The copper eye is at D6. Stand on it, then sit out the hour.',
-      second: 'That is your shade. It will do what you did, mark for mark. If it shades the eye, the bars are yours to walk through.',
-      won: ['Observed: a shadow on the apprentices’ dial. Its hour is told, and passes.', 'Your shade is let go. You will have noticed that it did not thank you.']
+      first: '구리 눈은 D6에 있습니다. 그 위에 서고, 이번 시간을 건너뛰세요.',
+      second: '그것이 당신의 그림자입니다. 당신이 한 일을 표 하나하나 그대로 합니다. 그림자가 눈을 가리면 창살은 당신이 지나갈 수 있습니다.',
+      won: ['관측: 견습생 해시계에 그림자. 시간이 알려졌고 지나갑니다.', '당신의 그림자를 놓아주었습니다. 그것이 고마워하지 않았다는 걸 눈치채셨을 겁니다.']
     },
     drums: {
       intro: [
-        'A shade does not remember where you went. It remembers what you did: this step, that shove, mark for mark. Each time the hour comes round the stone globes are back where they lay, and your shade puts its shoulder to them again.',
-        'A globe on a sun-eye shades it as well as you would, and does not get bored. Here there are two eyes and one globe.',
-        'One thing more. Your shade steps first. If you both want one flag, it has it, and you have spent a mark wanting.'
+        '그림자는 당신이 어디로 갔는지 기억하지 못합니다. 당신이 한 일을 기억합니다. 이 걸음, 저 밀기를 표 하나하나. 시간이 돌아올 때마다 돌 구체들은 있던 자리로 돌아와 있고, 그림자가 다시 어깨를 댑니다.',
+        '태양의 눈 위의 구체는 당신만큼 잘 그늘을 드리우고, 지루해하지도 않습니다. 여기에는 눈이 둘, 구체가 하나 있습니다.',
+        '한 가지 더. 그림자가 먼저 움직입니다. 둘이 같은 칸을 원하면 그림자가 차지하고, 당신은 표 하나를 헛되이 씁니다.'
       ],
-      first: 'Two eyes: copper keeps the style, lapis keeps the Seat. One globe. One of you.',
-      second: 'Your shade rolls the globe where you rolled it, when you rolled it. Build on that. Do not get under its feet.', secondNeeds: 'P',
-      won: ['Observed: a shadow on the dial of the globe court. That hour is told.', 'Two of you did that. I counted.']
+      first: '눈이 둘: 구리는 바늘을, 청금석은 자리를 지킵니다. 구체는 하나. 당신도 하나.',
+      second: '그림자는 당신이 굴렸던 때에 당신이 굴렸던 대로 구체를 굴립니다. 그것을 바탕으로 하세요. 그 발밑에 서지는 마세요.', secondNeeds: 'P',
+      won: ['관측: 구체 안뜰의 해시계에 그림자. 그 시간이 알려졌습니다.', '둘이서 해냈군요. 세어 보았습니다.']
     },
     meridian: {
       intro: [
         'Some eyes are walled in where nobody can stand. The lapis eye is one. Only the gnomon’s shadow reaches it, at the start of the hour; then the shadow moves on, the eye opens, and the lapis bars come up. The inlay on the scale under the court shows how long you have. Do not dawdle.',
-        'The style lies in the lane, and whoever walks the lane takes it up. Remember what I said: what you do, your shade does. What you carry, it carries. If a later you is to have the style, set it down where a later you can come.',
-        'And a shade is as solid as whoever cast it. You will not walk through one.'
+        '바늘은 길 위에 있고, 그 길을 걷는 사람이 집어 듭니다. 내가 한 말을 기억하세요. 당신이 한 일은 그림자가 하고, 당신이 든 것은 그림자가 듭니다. 나중의 당신이 바늘을 가져야 한다면, 나중의 당신이 올 수 있는 곳에 내려놓으세요.',
+        '그리고 그림자는 그것을 드리운 사람만큼 단단합니다. 통과해서 걸을 수 없습니다.'
       ],
-      first: 'The lapis bars at C8 stand open only while the gnomon’s shadow lies on the lapis eye. Run.',
-      second: 'Your shade is in the lane with the style. You are not. Go round to the copper bars.', secondNeeds: 'M+',
-      won: ['Observed: a shadow on the meridian dial.', 'You handed yourself the style across a quarter of an hour. I have seen worse done between two people.']
+      first: 'C8의 청금석 창살은 해시계 바늘의 그림자가 청금석 눈 위에 드리워진 동안에만 열려 있습니다. 달리세요.',
+      second: '그림자는 바늘과 함께 길에 있고, 당신은 없습니다. 구리 창살 쪽으로 돌아가세요.', secondNeeds: 'M+',
+      won: ['관측: 자오선 해시계에 그림자.', '당신은 십오 분을 사이에 두고 자신에게 바늘을 건넸습니다. 두 사람 사이에서 이보다 못한 일도 보았습니다.']
     },
     great: {
       intro: [
-        'I have not told you everything. The style of the Great Dial did not fall this morning. It fell forty years ago, in the last tremor, when I was the apprentice.',
-        'I cast my four shades and the hour ran out on me. The Master seated a style of painted wood so that the day could go on, and the Great Dial has told the country a slightly wrong noon ever since. This morning the wood split.',
-        'Three of my shades have worn through. The fourth still gets up when the hour is held. She is on the Threshold now, beside you.',
-        'Do not correct her. What she walks through must be open. What she rolls must lie where she found it. What she takes up must be there to take. Where my other shades stood for her, somebody must stand. And where she was refused, she must be refused again.'
+        '모든 걸 말하지는 않았습니다. 대 해시계의 바늘은 오늘 아침 떨어진 게 아닙니다. 사십 년 전 마지막 지진 때 떨어졌고, 그때 내가 견습생이었습니다.',
+        '나는 그림자 넷을 드리웠고 시간이 내게서 다 흘러갔습니다. 스승이 날이 계속 가도록 칠한 나무 바늘을 꽂았고, 그 뒤로 대 해시계는 나라에 조금 틀린 정오를 알려 왔습니다. 오늘 아침 그 나무가 갈라졌습니다.',
+        '내 그림자 셋은 닳아 없어졌습니다. 넷째는 시간이 붙들리면 아직 일어납니다. 지금 문턱에서 당신 옆에 있습니다.',
+        '그녀를 바로잡으려 하지 마세요. 그녀가 지나가는 곳은 열려 있어야 합니다. 그녀가 굴리는 것은 찾은 자리에 놓여 있어야 합니다. 그녀가 집는 것은 거기 있어야 합니다. 내 다른 그림자들이 그녀를 위해 서 있던 곳에는 누군가 서야 합니다. 그리고 그녀가 거부당한 곳에서는 다시 거부당해야 합니다.'
       ],
-      first: 'That one is mine. Watch what she does before you do anything clever. Sit the hour out, if you like, and read what the sky says.',
-      second: 'She is kept, this hour and every hour after it. Now think what you need for yourself.',
-      last: 'Four shades. The court will bear no more. This casting is the last you have.',
+      first: '그것은 내 그림자입니다. 영리한 짓을 하기 전에 그녀가 하는 일을 지켜보세요. 원하면 이 시간을 건너뛰고 하늘이 하는 말을 읽어 보세요.',
+      second: '그녀는 이 시간과 이후의 모든 시간 동안 간직됩니다. 이제 당신 자신에게 무엇이 필요한지 생각하세요.',
+      last: '그림자 넷. 안뜰은 더는 감당하지 못합니다. 이번 주조가 마지막입니다.',
       won: []
     }
   },
   ending: [
-    'Observed: a shadow on the Great Dial. It is moving.',
-    'My shade held the jet bars for you. She has held them for forty years. I had only never sent anyone through.',
-    'Your shades lie down where they stand, and so does mine. They are shadows again, and getting longer.',
-    'Observed: evening. The first in this court since I was your age.',
-    'The hour is told. Go and eat something.'
+    '관측: 대 해시계에 그림자. 움직이고 있습니다.',
+    '내 그림자가 당신을 위해 흑옥 창살을 붙들었습니다. 사십 년 동안 붙들어 왔습니다. 다만 한 번도 누구를 통과시킨 적이 없었을 뿐입니다.',
+    '당신의 그림자들은 선 자리에 눕고, 내 그림자도 그렇습니다. 다시 그림자가 되어 점점 길어집니다.',
+    '관측: 저녁. 내가 당신 나이였을 때 이후 이 안뜰에서는 처음입니다.',
+    '시간이 알려졌습니다. 가서 뭐라도 드세요.'
   ],
-  endingClose: 'Here the daybook is closed.',
-  endingAgain: 'Any key opens it again at the first page.',
-  endingAgainTouch: 'Touch the page to open it again at the first.'
+  endingClose: '일지가 여기서 덮입니다.',
+  endingAgain: '아무 키나 누르면 첫 페이지부터 다시 펼쳐집니다.',
+  endingAgainTouch: '페이지를 터치하면 첫 페이지부터 다시 펼쳐집니다.'
 };
 
-function shadeName(L, i) { return i < L.given.length ? 'my shade' : 'your ' + ORD[i - L.given.length] + ' shade'; }
+function shadeName(L, i) { return i < L.given.length ? '내 그림자' : 'your ' + ORD[i - L.given.length] + ' shade'; }
 function shadeTag(L, i) { return i < L.given.length ? '*' : ROMAN[i - L.given.length]; }
 
 // The lines the daybook gains when a key is spent.
@@ -1709,7 +1709,7 @@ var KEYMAP = { ArrowUp: 'U', ArrowDown: 'D', ArrowLeft: 'L', ArrowRight: 'R', w:
 function onKey(e) {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   var k = e.key, a;
-  if (k === 'Shift' || k === 'Tab' || k === 'CapsLock') return;
+  if (k === '교대' || k === 'Tab' || k === 'CapsLock') return;
   if (k.indexOf('Arrow') === 0 || k === ' ' || k === 'Backspace' || k === 'Enter') e.preventDefault();
   game.touch = false;                       // somebody has a keyboard: speak of keys
   if (k === 'm' || k === 'M') { toggleBells(); return; }
