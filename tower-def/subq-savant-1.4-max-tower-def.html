@@ -1676,10 +1676,10 @@ function renderInspect() {
 function renderPanel() { renderShop(); renderInspect(); updateHint(); }
 
 function updateHint() {
-  if (G.sel.tower) el.hint.textContent = 'Deepen this light, or snuff it for wax.';
+  if (G.sel.tower) el.hint.textContent = '등불을 강화하거나, 불을 꺼서 밀랍으로 바꾸세요.';
   else if (G.sel.type) el.hint.textContent = 'Tap a dark hex pane to set the ' + TOWER_TYPES[G.sel.type].name + '.';
-  else if (G.phase === 'prep') el.hint.textContent = 'Buy light from the shelf, then begin the tide.';
-  else if (G.phase === 'wave') el.hint.textContent = 'The tide is running.';
+  else if (G.phase === 'prep') el.hint.textContent = '선반에서 등불을 사고 밀물을 시작하세요.';
+  else if (G.phase === 'wave') el.hint.textContent = '밀물이 밀려오는 중입니다.';
   else el.hint.textContent = '';
 }
 
@@ -1693,11 +1693,11 @@ function syncHud() {
     el.prog.hidden = true;
   } else if (G.phase === 'wave') {
     el.waveBtn.disabled = true;
-    el.waveBtn.textContent = 'Tide running…';
+    el.waveBtn.textContent = '밀물 진행 중…';
     el.prog.hidden = false;
   } else {
     el.waveBtn.disabled = true;
-    el.waveBtn.textContent = G.phase === 'won' ? 'Night survived' : 'Lamp out';
+    el.waveBtn.textContent = G.phase === 'won' ? '밤을 넘겼습니다' : '램프가 꺼졌습니다';
     el.prog.hidden = true;
   }
 }
@@ -1733,12 +1733,12 @@ function showSheet(kind) {
   if (kind === 'intro') {
     el.sheet.innerHTML =
       '<h1>Wick <em>&amp;</em> Wing</h1>' +
-      '<p class="sub">The Glasshouse of Vesper Hollow</p>' +
+      '<p class="sub">베스퍼 할로우의 온실</p>' +
       LORE_INTRO.map(([h, p]) => '<p class="lede">' + h + (h.endsWith('Keeper') || h.endsWith('do') ? '' : '.') + '</p><p>' + p + '</p>').join('') +
       '<div class="rule"></div>' +
-      '<div class="keys"><b>tap</b><span>place · select · upgrade</span><b>space</b><span>begin tide · pause</span><b>1–5</b><span>pick a light</span><b>esc</b><span>deselect</span></div>' +
-      '<p class="small">Nothing is loaded. This page is the whole game, and every night the roof is laid differently.</p>' +
-      '<div class="btnrow"><button class="primary" id="sheetGo" type="button">Light the lamp</button></div>';
+      '<div class="keys"><b>탭</b><span>배치 · 선택 · 업그레이드</span><b>space</b><span>밀물 시작 · 일시정지</span><b>1–5</b><span>등불 고르기</span><b>esc</b><span>선택 해제</span></div>' +
+      '<p class="small">불러올 것은 없습니다. 이 페이지가 게임 전부이고, 밤마다 지붕이 다르게 짜입니다.</p>' +
+      '<div class="btnrow"><button class="primary" id="sheetGo" type="button">램프 켜기</button></div>';
     el.overlay.hidden = false;
     $('sheetGo').addEventListener('click', () => { el.overlay.hidden = true; sfx('chime'); });
   } else if (kind === 'over' || kind === 'won') {
@@ -1746,18 +1746,18 @@ function showSheet(kind) {
     const survived = kind === 'won' ? n : Math.max(0, n - 1);
     if (kind === 'won') {
       el.sheet.innerHTML =
-        '<h1>The lamp <em>holds</em></h1><p class="sub">Twenty-four tides</p>' +
-        '<p class="lede">You kept it lit.</p>' +
-        '<p>By dawn the glasshouse roof is a map of everything that tried and failed to reach the flame. The ledger closes with a full column and an empty page, which is the only ending it ever wanted.</p>' +
+        '<h1>램프는 <em>버텼습니다</em></h1><p class="sub">밀물 스물네 번' +
+        '<p class="lede">당신이 불을 지켜냈습니다.</p>' +
+        '<p>새벽이 되면 온실 지붕은 불꽃에 닿으려다 실패한 모든 것의 지도가 됩니다. 장부는 가득 찬 칸과 빈 페이지로 닫힙니다. 그것이 장부가 바란 유일한 결말입니다.</p>' +
         '<p class="small">Tides survived: ' + survived + ' · Moths lit: ' + G.kills + ' · Wax spent: ' + Math.round(G.spent) + ' · Light left: ' + G.light + '</p>' +
-        '<div class="btnrow"><button class="primary" id="sheetGo" type="button">Another night</button></div>';
+        '<div class="btnrow"><button class="primary" id="sheetGo" type="button">다시 한 밤</button></div>';
     } else {
       el.sheet.innerHTML =
         '<h1>The lamp <em>goes</em> out</h1><p class="sub">Tide ' + n + ' of 24</p>' +
-        '<p class="lede">The moths got to the flame.</p>' +
-        '<p>For a moment the glasshouse is only a dark room with a lot of wings in it. Then the salt door opens again, politely, and the next night starts with a fresh scratch of the ledger.</p>' +
+        '<p class="lede">나방이 불꽃에 닿았습니다.</p>' +
+        '<p>잠시 온실은 날개로 가득한 어두운 방일 뿐입니다. 그러다 소금 문이 정중하게 다시 열리고, 다음 밤이 장부의 새 긁적임과 함께 시작됩니다.</p>' +
         '<p class="small">Tides survived: ' + survived + ' · Moths lit: ' + G.kills + ' · Wax spent: ' + Math.round(G.spent) + '</p>' +
-        '<div class="btnrow"><button class="primary" id="sheetGo" type="button">Try again</button><button class="ghost" id="sheetNew" type="button">New roof</button></div>';
+        '<div class="btnrow"><button class="primary" id="sheetGo" type="button">다시 도전</button><button class="ghost" id="sheetNew" type="button">새 지붕</button></div>';
     }
     el.overlay.hidden = false;
     $('sheetGo').addEventListener('click', () => restart(false));
@@ -1777,11 +1777,11 @@ function offerFavors() {
   el.sheet.innerHTML =
     '<h1>Tide <em>' + n + '</em> stayed</h1>' +
     '<p class="sub">' + (G.waves[n - 1] ? G.waves[n - 1].name : '') + '</p>' +
-    '<p>The lamp is still lit and the shelf has been restocked. Someone has left a few kindnesses on the step.</p>' +
+    '<p>램프는 여전히 켜져 있고 선반이 다시 채워졌습니다. 누군가 계단에 작은 친절을 몇 개 두고 갔습니다.</p>' +
     '<div class="rule"></div>' +
-    '<p class="lede">Favors — one of each, while the wax lasts.</p>' +
-    '<div class="favors">' + (favorCards || '<p class="small">Nothing left on the step tonight.</p>') + '</div>' +
-    '<div class="btnrow"><button class="primary" id="sheetGo" type="button">Back to the glass</button></div>';
+    '<p class="lede">호의 — 밀랍이 남는 동안 하나씩.</p>' +
+    '<div class="favors">' + (favorCards || '<p class="small">오늘 밤 계단에 남은 것이 없습니다.</p>') + '</div>' +
+    '<div class="btnrow"><button class="primary" id="sheetGo" type="button">유리판으로 돌아가기</button></div>';
   el.overlay.hidden = false;
   el.sheet.querySelectorAll('[data-favor]').forEach(b => b.addEventListener('click', () => {
     if (buyFavor(b.dataset.favor)) { b.remove(); syncHud(); renderPanel(); }
