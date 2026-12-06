@@ -719,13 +719,13 @@
 <body>
   <div class="app">
     <header class="topbar">
-      <section class="brand" aria-label="Game title">
-        <div class="eyebrow">A tiny dream laundromat defense</div>
+      <section class="brand" aria-label="게임 제목">
+        <div class="eyebrow">작은 꿈 빨래방 방어</div>
         <h1>스핀 사이클 스카이즈</h1>
-        <p class="subtitle">Keep the night sky soft and clean. Place whimsical laundry towers beside the stitched track, survive twenty-four wash cycles, and unleash the emergency Spin Cycle when the stains pile up.</p>
+        <p class="subtitle">밤하늘을 보송하고 깨끗하게 지키세요. 기발한 빨래 타워를 꿰맨 트랙 옆에 배치하고, 24번의 세탁 사이클을 버티고, 얼룩이 쌓이면 비상 탈수 사이클을 터뜨리세요.</p>
       </section>
 
-      <section class="stats-strip" aria-label="Game stats">
+      <section class="stats-strip" aria-label="게임 통계">
         <div class="stat"><span class="label">Buttons</span><span class="value" id="coinsValue">180</span></div>
         <div class="stat"><span class="label">Moon</span><span class="value" id="livesValue">20</span></div>
         <div class="stat"><span class="label">웨이브</span><span class="value" id="waveValue">1/24</span></div>
@@ -741,7 +741,7 @@
           <div class="toast" id="toast" role="status" aria-live="polite"></div>
         </div>
         <div class="status-row">
-          <div class="status-pill" id="phaseText">Planning: pick a tower, then tap the field.</div>
+          <div class="status-pill" id="phaseText">계획: 타워를 고른 뒤 필드를 탭하세요.</div>
           <button class="btn primary" id="startWaveBtn" type="button">웨이브 1 시작</button>
           <button class="btn" id="pauseBtn" type="button">일시정지</button>
           <button class="btn" id="speedBtn" type="button">1x</button>
@@ -751,8 +751,8 @@
       <aside class="control-panel" aria-label="조작">
         <section class="panel-section wide">
           <div class="panel-head">
-            <span class="panel-title">Tower Wardrobe</span>
-            <span class="panel-note">Tap a card, then place it</span>
+            <span class="panel-title">타워 옷장</span>
+            <span class="panel-note">카드를 탭한 뒤 배치하세요</span>
           </div>
           <div class="shop-list" id="shopList"></div>
         </section>
@@ -760,7 +760,7 @@
         <section class="panel-section">
           <div class="panel-head">
             <span class="panel-title">Selected</span>
-            <span class="panel-note" id="upgradeLockNote">Upgrades during planning</span>
+            <span class="panel-note" id="upgradeLockNote">계획 중 업그레이드</span>
           </div>
           <div class="inspector" id="inspector"></div>
           <div class="actions">
@@ -771,23 +771,23 @@
 
         <section class="panel-section">
           <div class="panel-head">
-            <span class="panel-title">Next Cycle</span>
-            <span class="panel-note" id="waveBonus">Bonus 0</span>
+            <span class="panel-title">다음 사이클</span>
+            <span class="panel-note" id="waveBonus">보너스 0</span>
           </div>
           <div class="wave-body" id="wavePreview"></div>
         </section>
 
         <section class="panel-section">
           <div class="panel-head">
-            <span class="panel-title">Spin Cycle</span>
-            <span class="panel-note">Field ability</span>
+            <span class="panel-title">탈수 사이클</span>
+            <span class="panel-note">필드 능력</span>
           </div>
           <div class="inspector">
             <div class="meter" aria-hidden="true"><span id="spinMeter"></span></div>
-            <p class="empty-state" id="spinText">Charge it by cleaning enemies. When full, scrub the entire track with one bright swirl.</p>
+            <p class="empty-state" id="spinText">적을 청소해 충전하세요. 가득 차면 밝은 소용돌이 한 번으로 트랙 전체를 문지릅니다.</p>
           </div>
           <div class="actions">
-            <button class="btn plum" id="spinBtn" type="button">Spin Cycle</button>
+            <button class="btn plum" id="spinBtn" type="button">탈수 사이클</button>
             <button class="btn" id="newRunBtn" type="button">새 길</button>
           </div>
         </section>
@@ -797,9 +797,9 @@
 
   <div class="modal" id="endModal" role="dialog" aria-modal="true" aria-labelledby="endTitle">
     <div class="modal-card">
-      <h2 id="endTitle">Cycle Complete</h2>
-      <p id="endText">The sky is fresh, folded, and bright.</p>
-      <button class="btn primary" id="modalRestartBtn" type="button">Start a New Track</button>
+      <h2 id="endTitle">사이클 완료</h2>
+      <p id="endText">하늘이 산뜻하고, 개켜지고, 밝습니다.</p>
+      <button class="btn primary" id="modalRestartBtn" type="button">새 트랙 시작</button>
     </div>
   </div>
 
@@ -814,119 +814,119 @@
       bubble: {
         key: "bubble",
         code: "BP",
-        name: "Bubble Press",
-        role: "Rapid bubbles",
+        name: "거품 프레스",
+        role: "빠른 거품",
         cost: 58,
         color: "#54c5df",
         accent: "#e7fbff",
         base: { damage: 10, range: 142, fire: 0.42, splash: 0, shots: 1, speed: 480, pierce: 0 },
         upgrades: [
-          { name: "Double Rinse", cost: 42, desc: "More foam pressure and a wider nozzle.", mod: { damage: 1.30, range: 12 } },
-          { name: "Pearl Bearings", cost: 72, desc: "Fires faster and makes cleaner bubbles.", mod: { fire: 0.78, damage: 1.18 } },
-          { name: "Warm Suds", cost: 112, desc: "Adds a small pop around each hit.", mod: { splash: 34, damage: 1.20 } },
-          { name: "Foam Parade", cost: 170, desc: "Launches an extra bubble every shot.", mod: { shots: 1, range: 18, damage: 1.22 } }
+          { name: "이중 헹굼", cost: 42, desc: "더 센 거품 압력과 더 넓은 노즐.", mod: { damage: 1.30, range: 12 } },
+          { name: "진주 베어링", cost: 72, desc: "더 빨리 쏘고 더 깨끗한 거품을 만듭니다.", mod: { fire: 0.78, damage: 1.18 } },
+          { name: "따뜻한 비누거품", cost: 112, desc: "적중마다 작은 터짐을 더합니다.", mod: { splash: 34, damage: 1.20 } },
+          { name: "거품 퍼레이드", cost: 170, desc: "사격마다 거품 하나를 더 쏩니다.", mod: { shots: 1, range: 18, damage: 1.22 } }
         ]
       },
       iron: {
         key: "iron",
         code: "SI",
-        name: "Steam Iron",
-        role: "Armor breaker",
+        name: "증기 다리미",
+        role: "방어구 파괴",
         cost: 86,
         color: "#ff7d6e",
         accent: "#fff0df",
         base: { damage: 28, range: 132, fire: 1.12, splash: 38, shots: 1, speed: 360, pierce: 4, slow: 0.08, slowTime: 0.8 },
         upgrades: [
-          { name: "Crease Crusher", cost: 58, desc: "Heavier press with better armor piercing.", mod: { damage: 1.28, pierce: 2 } },
-          { name: "Copper Sole", cost: 94, desc: "Hotter steam and a larger press cloud.", mod: { splash: 18, range: 10 } },
-          { name: "Boiler Bloom", cost: 142, desc: "Faster warm-up and stronger steam slow.", mod: { fire: 0.82, slow: 0.10, slowTime: 0.5 } },
-          { name: "Press Parade", cost: 215, desc: "Steam lands hard enough to briefly stun.", mod: { damage: 1.38, stun: 0.26 } }
+          { name: "주름 분쇄기", cost: 58, desc: "더 무거운 프레스와 더 나은 방어구 관통.", mod: { damage: 1.28, pierce: 2 } },
+          { name: "구리 바닥판", cost: 94, desc: "더 뜨거운 증기와 더 큰 프레스 구름.", mod: { splash: 18, range: 10 } },
+          { name: "보일러 꽃", cost: 142, desc: "더 빠른 예열과 더 강한 증기 둔화.", mod: { fire: 0.82, slow: 0.10, slowTime: 0.5 } },
+          { name: "프레스 퍼레이드", cost: 215, desc: "증기가 잠깐 기절시킬 만큼 세게 내려앉습니다.", mod: { damage: 1.38, stun: 0.26 } }
         ]
       },
       sticker: {
         key: "sticker",
         code: "SL",
-        name: "Sticker Loom",
-        role: "Slow and dot",
+        name: "스티커 베틀",
+        role: "둔화와 점",
         cost: 72,
         color: "#f7bd44",
         accent: "#fff8ce",
         base: { damage: 7, range: 160, fire: 0.76, splash: 0, shots: 1, speed: 520, pierce: 0, slow: 0.34, slowTime: 1.65, dot: 7 },
         upgrades: [
-          { name: "Gold Foil", cost: 48, desc: "Stickier labels linger longer.", mod: { slowTime: 0.65, dot: 3 } },
-          { name: "Sweet Glue", cost: 86, desc: "Stronger tack and faster label feed.", mod: { slow: 0.09, fire: 0.84 } },
-          { name: "Pocket Roll", cost: 128, desc: "Improves range and sticker damage.", mod: { range: 24, damage: 1.45 } },
-          { name: "Scrapbook Storm", cost: 190, desc: "Labels splash to nearby stains.", mod: { splash: 42, dot: 7 } }
+          { name: "금박", cost: 48, desc: "더 끈적한 라벨이 더 오래 남습니다.", mod: { slowTime: 0.65, dot: 3 } },
+          { name: "달콤한 풀", cost: 86, desc: "더 강한 점착과 더 빠른 라벨 공급.", mod: { slow: 0.09, fire: 0.84 } },
+          { name: "포켓 롤", cost: 128, desc: "사거리와 스티커 피해가 늘어납니다.", mod: { range: 24, damage: 1.45 } },
+          { name: "스크랩북 폭풍", cost: 190, desc: "라벨이 근처 얼룩으로 튑니다.", mod: { splash: 42, dot: 7 } }
         ]
       },
       prism: {
         key: "prism",
         code: "MP",
-        name: "Moonfold Prism",
-        role: "Chain beams",
+        name: "문폴드 프리즘",
+        role: "연쇄 빔",
         cost: 104,
         color: "#7963d2",
         accent: "#ece8ff",
         base: { damage: 18, range: 172, fire: 0.96, splash: 0, shots: 1, speed: 0, pierce: 1, chain: 2, chainRange: 128 },
         upgrades: [
-          { name: "Crisp Fold", cost: 74, desc: "Sharper folds cut harder.", mod: { damage: 1.30, pierce: 1 } },
-          { name: "Lunar Lens", cost: 116, desc: "Longer reach and cleaner chain jumps.", mod: { range: 22, chainRange: 18 } },
-          { name: "Mirror Tabs", cost: 168, desc: "Adds another beam bounce.", mod: { chain: 1, fire: 0.88 } },
-          { name: "Kaleidoscope", cost: 255, desc: "The beam blooms into a bright cascade.", mod: { chain: 2, damage: 1.34 } }
+          { name: "선명한 접기", cost: 74, desc: "더 날카로운 접힘이 더 세게 벱니다.", mod: { damage: 1.30, pierce: 1 } },
+          { name: "달 렌즈", cost: 116, desc: "더 긴 사거리와 더 깨끗한 연쇄 도약.", mod: { range: 22, chainRange: 18 } },
+          { name: "거울 탭", cost: 168, desc: "빔 반사를 한 번 더합니다.", mod: { chain: 1, fire: 0.88 } },
+          { name: "만화경", cost: 255, desc: "빔이 밝은 폭포로 피어납니다.", mod: { chain: 2, damage: 1.34 } }
         ]
       },
       jam: {
         key: "jam",
         code: "JJ",
-        name: "Jam Jar Mortar",
-        role: "Big splash",
+        name: "잼병 박격포",
+        role: "큰 범위",
         cost: 128,
         color: "#50c9a7",
         accent: "#e4fff3",
         base: { damage: 45, range: 216, fire: 1.78, splash: 68, shots: 1, speed: 250, pierce: 1, slow: 0.12, slowTime: 0.7 },
         upgrades: [
-          { name: "Berry Core", cost: 86, desc: "A richer middle hit.", mod: { damage: 1.32 } },
-          { name: "Wide Lid", cost: 132, desc: "Larger splashes and longer spoon arcs.", mod: { splash: 24, range: 18 } },
-          { name: "Sugar Arc", cost: 196, desc: "Faster reload with a sticky landing.", mod: { fire: 0.82, slow: 0.08 } },
-          { name: "Festival Spoon", cost: 288, desc: "Huge celebratory jar burst.", mod: { damage: 1.38, splash: 32 } }
+          { name: "베리 심", cost: 86, desc: "더 진한 한가운데 타격.", mod: { damage: 1.32 } },
+          { name: "넓은 뚜껑", cost: 132, desc: "더 큰 튀김과 더 긴 숟가락 궤적.", mod: { splash: 24, range: 18 } },
+          { name: "설탕 호", cost: 196, desc: "더 빠른 재장전과 끈적한 착지.", mod: { fire: 0.82, slow: 0.08 } },
+          { name: "축제 숟가락", cost: 288, desc: "거대한 축하 잼병 폭발.", mod: { damage: 1.38, splash: 32 } }
         ]
       }
     };
 
     const ENEMY_TYPES = {
-      ink: { key: "ink", name: "Ink Drop", hp: 46, speed: 62, armor: 0, reward: 8, damage: 1, radius: 15, color: "#6250c8", trait: "Balanced" },
-      static: { key: "static", name: "Static Spark", hp: 30, speed: 102, armor: 0, reward: 7, damage: 1, radius: 12, color: "#ffd15c", trait: "매우 빠름" },
-      wrinkle: { key: "wrinkle", name: "Wrinkle Roll", hp: 118, speed: 38, armor: 5, reward: 13, damage: 2, radius: 18, color: "#9c8179", trait: "장갑" },
-      grease: { key: "grease", name: "Grease Star", hp: 94, speed: 54, armor: 2, reward: 12, damage: 1, radius: 17, color: "#55b879", trait: "Regenerates", regen: 3.2 },
-      alarm: { key: "alarm", name: "Alarm Clock", hp: 88, speed: 74, armor: 1, reward: 14, damage: 2, radius: 16, color: "#ef6d64", trait: "Tough fast" },
-      boss: { key: "boss", name: "Midnight Hamper", hp: 520, speed: 34, armor: 7, reward: 85, damage: 5, radius: 27, color: "#3f365e", trait: "보스" }
+      ink: { key: "ink", name: "잉크 방울", hp: 46, speed: 62, armor: 0, reward: 8, damage: 1, radius: 15, color: "#6250c8", trait: "균형" },
+      static: { key: "static", name: "정전기 불꽃", hp: 30, speed: 102, armor: 0, reward: 7, damage: 1, radius: 12, color: "#ffd15c", trait: "매우 빠름" },
+      wrinkle: { key: "wrinkle", name: "주름 롤", hp: 118, speed: 38, armor: 5, reward: 13, damage: 2, radius: 18, color: "#9c8179", trait: "장갑" },
+      grease: { key: "grease", name: "기름 별", hp: 94, speed: 54, armor: 2, reward: 12, damage: 1, radius: 17, color: "#55b879", trait: "재생", regen: 3.2 },
+      alarm: { key: "alarm", name: "알람 시계", hp: 88, speed: 74, armor: 1, reward: 14, damage: 2, radius: 16, color: "#ef6d64", trait: "튼튼하고 빠름" },
+      boss: { key: "boss", name: "한밤의 빨래통", hp: 520, speed: 34, armor: 7, reward: 85, damage: 5, radius: 27, color: "#3f365e", trait: "보스" }
     };
 
     const WAVES = [
-      { name: "Loose Ink", bonus: 16, desc: "A gentle opening rinse of basic stains.", groups: [{ type: "ink", count: 9, gap: 0.82 }] },
-      { name: "Static in the Sheets", bonus: 18, desc: "Quick sparks test your early coverage.", groups: [{ type: "static", count: 12, gap: 0.58 }] },
-      { name: "Folded Trouble", bonus: 20, desc: "Wrinkles arrive behind a stain screen.", groups: [{ type: "ink", count: 8, gap: 0.62 }, { type: "wrinkle", count: 4, gap: 1.25, delay: 1.2 }] },
-      { name: "Gold Sock Rush", bonus: 22, desc: "Fast and slow targets alternate.", groups: [{ type: "static", count: 8, gap: 0.42 }, { type: "ink", count: 9, gap: 0.66, delay: 0.8 }] },
-      { name: "Grease Constellation", bonus: 24, desc: "Regenerating grease needs focused fire.", groups: [{ type: "grease", count: 7, gap: 0.96 }, { type: "ink", count: 8, gap: 0.52, delay: 0.7 }] },
-      { name: "Alarm Buttons", bonus: 26, desc: "Alarm clocks carry extra leak damage.", groups: [{ type: "alarm", count: 6, gap: 0.92 }, { type: "static", count: 10, gap: 0.48, delay: 1.5 }] },
-      { name: "Wrinkle Wall", bonus: 28, desc: "Armor shows up in a heavy batch.", groups: [{ type: "wrinkle", count: 9, gap: 0.92 }] },
-      { name: "Night Shift Mix", bonus: 30, desc: "Every early enemy type appears together.", groups: [{ type: "ink", count: 8, gap: 0.38 }, { type: "static", count: 10, gap: 0.36, delay: 1.1 }, { type: "grease", count: 5, gap: 0.84, delay: 2.0 }] },
-      { name: "Button Jam", bonus: 32, desc: "Dense clumps reward splash damage.", groups: [{ type: "ink", count: 16, gap: 0.24 }, { type: "wrinkle", count: 5, gap: 0.72, delay: 1.8 }] },
-      { name: "First Hamper", bonus: 40, desc: "A small boss escorts fast sparks.", groups: [{ type: "boss", count: 1, gap: 1.0, elite: true }, { type: "static", count: 15, gap: 0.34, delay: 2.4 }] },
-      { name: "Sticky Static", bonus: 36, desc: "Fast waves with regenerating cleanup problems.", groups: [{ type: "static", count: 18, gap: 0.32 }, { type: "grease", count: 8, gap: 0.7, delay: 1.4 }] },
-      { name: "Clockwork Creases", bonus: 38, desc: "Armored rolls and alarms press together.", groups: [{ type: "wrinkle", count: 8, gap: 0.72 }, { type: "alarm", count: 8, gap: 0.7, delay: 0.9 }] },
-      { name: "Tiny Midnight Parade", bonus: 42, desc: "A long mixed parade with no obvious weak point.", groups: [{ type: "ink", count: 12, gap: 0.36 }, { type: "static", count: 12, gap: 0.34, delay: 0.8 }, { type: "grease", count: 8, gap: 0.64, delay: 1.8 }] },
-      { name: "The Lint Eclipse", bonus: 44, desc: "Lots of health, lower speed, high rewards.", groups: [{ type: "wrinkle", count: 13, gap: 0.68 }, { type: "grease", count: 9, gap: 0.62, delay: 1.4 }] },
-      { name: "Siren Rinse", bonus: 46, desc: "Alarm clocks arrive in waves of three.", groups: [{ type: "alarm", count: 15, gap: 0.44 }, { type: "static", count: 12, gap: 0.26, delay: 2.0 }] },
-      { name: "Bubble Test", bonus: 48, desc: "Small fast stains overwhelm narrow coverage.", groups: [{ type: "ink", count: 24, gap: 0.22 }, { type: "static", count: 18, gap: 0.24, delay: 1.5 }] },
-      { name: "Second Hamper", bonus: 58, desc: "Two heavy hampers with armor support.", groups: [{ type: "boss", count: 2, gap: 3.6 }, { type: "wrinkle", count: 10, gap: 0.6, delay: 1.0 }] },
-      { name: "Grease Aurora", bonus: 54, desc: "Regeneration and speed arrive together.", groups: [{ type: "grease", count: 18, gap: 0.44 }, { type: "static", count: 14, gap: 0.3, delay: 1.0 }] },
-      { name: "The Overstuffed Sleeve", bonus: 58, desc: "High armor, high health, and alarms.", groups: [{ type: "wrinkle", count: 14, gap: 0.56 }, { type: "alarm", count: 10, gap: 0.44, delay: 1.6 }, { type: "grease", count: 8, gap: 0.5, delay: 3.0 }] },
-      { name: "Spin Cycle Exam", bonus: 70, desc: "A boss wave tuned for your field ability.", groups: [{ type: "boss", count: 3, gap: 2.8 }, { type: "static", count: 20, gap: 0.22, delay: 1.4 }] },
-      { name: "Starlight Suds", bonus: 64, desc: "Everything comes faster than before.", groups: [{ type: "ink", count: 18, gap: 0.22 }, { type: "alarm", count: 14, gap: 0.34, delay: 0.7 }, { type: "grease", count: 12, gap: 0.42, delay: 1.6 }] },
-      { name: "Wardrobe Meteor", bonus: 70, desc: "Armored enemies clump into splash lanes.", groups: [{ type: "wrinkle", count: 18, gap: 0.46 }, { type: "boss", count: 2, gap: 3.2, delay: 2.0 }] },
-      { name: "Almost Morning", bonus: 76, desc: "A final dense mix before the dawn load.", groups: [{ type: "static", count: 24, gap: 0.18 }, { type: "alarm", count: 18, gap: 0.28, delay: 1.2 }, { type: "grease", count: 14, gap: 0.36, delay: 2.2 }, { type: "wrinkle", count: 10, gap: 0.42, delay: 3.2 }] },
-      { name: "The Grand Unfolding", bonus: 100, desc: "The last hamper rolls through with a full midnight convoy.", groups: [{ type: "boss", count: 1, gap: 1.0, final: true }, { type: "boss", count: 3, gap: 2.6, delay: 1.8 }, { type: "alarm", count: 22, gap: 0.24, delay: 2.4 }, { type: "wrinkle", count: 18, gap: 0.34, delay: 3.6 }, { type: "static", count: 26, gap: 0.16, delay: 4.0 }] }
+      { name: "번진 잉크", bonus: 16, desc: "기본 얼룩을 가볍게 헹구는 시작.", groups: [{ type: "ink", count: 9, gap: 0.82 }] },
+      { name: "시트 속 정전기", bonus: 18, desc: "빠른 불꽃이 초반 방어 범위를 시험합니다.", groups: [{ type: "static", count: 12, gap: 0.58 }] },
+      { name: "접힌 말썽", bonus: 20, desc: "얼룩 장막 뒤로 주름이 도착합니다.", groups: [{ type: "ink", count: 8, gap: 0.62 }, { type: "wrinkle", count: 4, gap: 1.25, delay: 1.2 }] },
+      { name: "금양말 쇄도", bonus: 22, desc: "빠른 대상과 느린 대상이 번갈아 옵니다.", groups: [{ type: "static", count: 8, gap: 0.42 }, { type: "ink", count: 9, gap: 0.66, delay: 0.8 }] },
+      { name: "기름 별자리", bonus: 24, desc: "재생하는 기름은 집중 사격이 필요합니다.", groups: [{ type: "grease", count: 7, gap: 0.96 }, { type: "ink", count: 8, gap: 0.52, delay: 0.7 }] },
+      { name: "알람 단추", bonus: 26, desc: "알람 시계는 누수 피해가 더 큽니다.", groups: [{ type: "alarm", count: 6, gap: 0.92 }, { type: "static", count: 10, gap: 0.48, delay: 1.5 }] },
+      { name: "주름 벽", bonus: 28, desc: "방어구가 묵직한 무리로 나타납니다.", groups: [{ type: "wrinkle", count: 9, gap: 0.92 }] },
+      { name: "야간 근무 혼성", bonus: 30, desc: "초반 적 유형이 모두 함께 나타납니다.", groups: [{ type: "ink", count: 8, gap: 0.38 }, { type: "static", count: 10, gap: 0.36, delay: 1.1 }, { type: "grease", count: 5, gap: 0.84, delay: 2.0 }] },
+      { name: "단추 정체", bonus: 32, desc: "빽빽한 덩어리는 범위 피해에 보답합니다.", groups: [{ type: "ink", count: 16, gap: 0.24 }, { type: "wrinkle", count: 5, gap: 0.72, delay: 1.8 }] },
+      { name: "첫 빨래통", bonus: 40, desc: "작은 보스가 빠른 불꽃을 호위합니다.", groups: [{ type: "boss", count: 1, gap: 1.0, elite: true }, { type: "static", count: 15, gap: 0.34, delay: 2.4 }] },
+      { name: "끈적한 정전기", bonus: 36, desc: "재생하는 정리 문제가 있는 빠른 웨이브.", groups: [{ type: "static", count: 18, gap: 0.32 }, { type: "grease", count: 8, gap: 0.7, delay: 1.4 }] },
+      { name: "태엽 주름", bonus: 38, desc: "방어구 롤과 알람이 함께 밀려옵니다.", groups: [{ type: "wrinkle", count: 8, gap: 0.72 }, { type: "alarm", count: 8, gap: 0.7, delay: 0.9 }] },
+      { name: "작은 한밤 퍼레이드", bonus: 42, desc: "뚜렷한 약점이 없는 긴 혼성 퍼레이드.", groups: [{ type: "ink", count: 12, gap: 0.36 }, { type: "static", count: 12, gap: 0.34, delay: 0.8 }, { type: "grease", count: 8, gap: 0.64, delay: 1.8 }] },
+      { name: "보풀 일식", bonus: 44, desc: "높은 체력, 낮은 속도, 큰 보상.", groups: [{ type: "wrinkle", count: 13, gap: 0.68 }, { type: "grease", count: 9, gap: 0.62, delay: 1.4 }] },
+      { name: "사이렌 헹굼", bonus: 46, desc: "알람 시계가 세 개씩 웨이브로 도착합니다.", groups: [{ type: "alarm", count: 15, gap: 0.44 }, { type: "static", count: 12, gap: 0.26, delay: 2.0 }] },
+      { name: "거품 시험", bonus: 48, desc: "작고 빠른 얼룩이 좁은 방어 범위를 압도합니다.", groups: [{ type: "ink", count: 24, gap: 0.22 }, { type: "static", count: 18, gap: 0.24, delay: 1.5 }] },
+      { name: "두 번째 빨래통", bonus: 58, desc: "방어구 지원을 받는 묵직한 빨래통 둘.", groups: [{ type: "boss", count: 2, gap: 3.6 }, { type: "wrinkle", count: 10, gap: 0.6, delay: 1.0 }] },
+      { name: "기름 오로라", bonus: 54, desc: "재생과 속도가 함께 옵니다.", groups: [{ type: "grease", count: 18, gap: 0.44 }, { type: "static", count: 14, gap: 0.3, delay: 1.0 }] },
+      { name: "터질 듯한 소매", bonus: 58, desc: "높은 방어구, 높은 체력, 그리고 알람.", groups: [{ type: "wrinkle", count: 14, gap: 0.56 }, { type: "alarm", count: 10, gap: 0.44, delay: 1.6 }, { type: "grease", count: 8, gap: 0.5, delay: 3.0 }] },
+      { name: "탈수 사이클 시험", bonus: 70, desc: "당신의 필드 능력에 맞춘 보스 웨이브.", groups: [{ type: "boss", count: 3, gap: 2.8 }, { type: "static", count: 20, gap: 0.22, delay: 1.4 }] },
+      { name: "별빛 비누거품", bonus: 64, desc: "모든 것이 전보다 빨리 옵니다.", groups: [{ type: "ink", count: 18, gap: 0.22 }, { type: "alarm", count: 14, gap: 0.34, delay: 0.7 }, { type: "grease", count: 12, gap: 0.42, delay: 1.6 }] },
+      { name: "옷장 유성", bonus: 70, desc: "방어구 적이 범위 레인에 뭉칩니다.", groups: [{ type: "wrinkle", count: 18, gap: 0.46 }, { type: "boss", count: 2, gap: 3.2, delay: 2.0 }] },
+      { name: "거의 아침", bonus: 76, desc: "새벽 빨래 전 마지막 빽빽한 혼성.", groups: [{ type: "static", count: 24, gap: 0.18 }, { type: "alarm", count: 18, gap: 0.28, delay: 1.2 }, { type: "grease", count: 14, gap: 0.36, delay: 2.2 }, { type: "wrinkle", count: 10, gap: 0.42, delay: 3.2 }] },
+      { name: "대펼침", bonus: 100, desc: "마지막 빨래통이 한밤의 호송대와 함께 굴러옵니다.", groups: [{ type: "boss", count: 1, gap: 1.0, final: true }, { type: "boss", count: 3, gap: 2.6, delay: 1.8 }, { type: "alarm", count: 22, gap: 0.24, delay: 2.4 }, { type: "wrinkle", count: 18, gap: 0.34, delay: 3.6 }, { type: "static", count: 26, gap: 0.16, delay: 4.0 }] }
     ];
 
     const canvas = document.getElementById("gameCanvas");
@@ -1151,7 +1151,7 @@
       endModal.classList.remove("show");
       buildShop();
       updateUI();
-      showToast("New stitched track generated. Place towers away from the glowing laundry line.");
+      showToast("새 꿰맨 트랙이 생성되었습니다. 빛나는 빨랫줄에서 떨어진 곳에 타워를 배치하세요.");
     }
 
     function buildShop() {
@@ -1247,14 +1247,14 @@
 
     function validPlacement(x, y) {
       if (x < 36 || x > BOARD.w - 36 || y < 36 || y > BOARD.h - 36) {
-        return { ok: false, reason: "Too close to the edge" };
+        return { ok: false, reason: "가장자리에 너무 가깝습니다" };
       }
       if (distanceToPath(x, y) < BOARD.pathWidth / 2 + 30) {
-        return { ok: false, reason: "Keep towers off the stitched track" };
+        return { ok: false, reason: "꿰맨 트랙 위에는 타워를 두지 마세요" };
       }
       for (const tower of state.towers) {
         if (dist(x, y, tower.x, tower.y) < 58) {
-          return { ok: false, reason: "Towers need a little elbow room" };
+          return { ok: false, reason: "타워에는 약간의 여유 공간이 필요합니다" };
         }
       }
       return { ok: true, reason: "" };
@@ -1313,7 +1313,7 @@
       const tower = getSelectedTower();
       if (!tower) return;
       if (state.phase !== "planning") {
-        showToast("Upgrades are available between waves.");
+        showToast("업그레이드는 웨이브 사이에 가능합니다.");
         return;
       }
       const type = TOWER_TYPES[tower.type];
@@ -1336,7 +1336,7 @@
       const tower = getSelectedTower();
       if (!tower) return;
       if (state.phase !== "planning") {
-        showToast("Recycle towers between waves.");
+        showToast("타워는 웨이브 사이에 재활용하세요.");
         return;
       }
       const refund = Math.floor(tower.spent * 0.68);
@@ -1367,7 +1367,7 @@
         const p = pointAt(state.track, rng() * state.track.length);
         addParticle(p.x, p.y, "#ffffff", 4 + rng() * 5, (rng() - 0.5) * 180, (rng() - 0.5) * 180, 0.7 + rng() * 0.5);
       }
-      showToast("Spin Cycle scrubbed the whole track.");
+      showToast("탈수 사이클이 트랙 전체를 문질렀습니다.");
       updateUI();
     }
 
@@ -1647,7 +1647,7 @@
       if (state.nextWave >= WAVES.length) {
         winGame();
       } else {
-        showToast("Cycle complete. Bonus +" + wave.bonus + ". Upgrade window open.");
+        showToast("사이클 완료. 보너스 +" + wave.bonus + ". Upgrade window open.");
       }
       updateUI();
     }
@@ -1655,7 +1655,7 @@
     function loseGame() {
       state.phase = "lost";
       state.paused = false;
-      showEndModal("Moonlight Spilled", "The last stains reached the sleeping sky on wave " + Math.max(1, state.nextWave) + ". Score: " + formatNumber(state.score) + ".");
+      showEndModal("쏟아진 달빛", "The last stains reached the sleeping sky on wave " + Math.max(1, state.nextWave) + ". Score: " + formatNumber(state.score) + ".");
       updateUI();
     }
 
@@ -1663,7 +1663,7 @@
       state.phase = "won";
       state.paused = false;
       state.score += state.lives * 500;
-      showEndModal("Sky Folded Fresh", "All " + MAX_WAVES + " cycles survived with " + state.lives + " moonlight left. Score: " + formatNumber(state.score) + ".");
+      showEndModal("산뜻하게 개킨 하늘", "All " + MAX_WAVES + " cycles survived with " + state.lives + " moonlight left. Score: " + formatNumber(state.score) + ".");
       updateUI();
     }
 
@@ -1727,9 +1727,9 @@
       } else if (state.phase === "running") {
         phaseText.textContent = "Wave " + (state.activeWave + 1) + " running: " + state.enemies.length + " active, " + state.spawnQueue.length + " waiting.";
       } else if (state.phase === "lost") {
-        phaseText.textContent = "Run ended. Generate a new track to try again.";
+        phaseText.textContent = "게임 종료. 새 트랙을 생성해 다시 도전하세요.";
       } else {
-        phaseText.textContent = "Victory. The dream laundry is spotless.";
+        phaseText.textContent = "승리. 꿈의 빨래가 티끌 하나 없습니다.";
       }
 
       startWaveBtn.disabled = state.phase !== "planning" || state.nextWave >= WAVES.length;
@@ -1740,7 +1740,7 @@
 
       spinMeter.style.width = state.spinCharge + "%";
       spinBtn.disabled = state.spinCharge < 100 || state.phase === "lost" || state.phase === "won";
-      spinText.textContent = state.spinCharge >= 100 ? "Charged. Fire the whole-field scrub whenever the track gets crowded." : "Charge " + Math.floor(state.spinCharge) + "%. Clean enemies to fill the drum.";
+      spinText.textContent = state.spinCharge >= 100 ? "충전 완료. 트랙이 붐비면 언제든 전체 필드 문지르기를 쏘세요." : "Charge " + Math.floor(state.spinCharge) + "%. 적을 청소해 드럼을 채우세요.";
 
       for (const card of shopList.querySelectorAll(".tower-card")) {
         const type = TOWER_TYPES[card.dataset.type];
@@ -1757,7 +1757,7 @@
       if (!tower) {
         const type = state.selectedBuild ? TOWER_TYPES[state.selectedBuild] : null;
         if (!type) {
-          inspector.innerHTML = '<p class="empty-state">Select a tower card or tap an existing tower.</p>';
+          inspector.innerHTML = '<p class="empty-state">타워 카드를 고르거나 설치된 타워를 탭하세요.</p>';
         } else {
           const preview = getTowerStats({ type: type.key, level: 0 });
           inspector.innerHTML = [
@@ -1778,7 +1778,7 @@
       const maxed = tower.level >= type.upgrades.length;
       const canUpgrade = !locked && !maxed && state.coins >= next.cost;
       const upgradeHtml = maxed
-        ? '<div class="upgrade-card"><strong>Fully upgraded</strong><p>All four upgrades are installed.</p></div>'
+        ? '<div class="upgrade-card"><strong>완전 업그레이드</strong><p>업그레이드 네 가지가 모두 설치되었습니다.</p></div>'
         : '<div class="upgrade-card"><strong>Next: ' + next.name + ' <span class="cost">' + next.cost + '</span></strong><p>' + next.desc + '</p></div>';
 
       inspector.innerHTML = [
@@ -1788,7 +1788,7 @@
       ].join("");
       upgradeBtn.disabled = !canUpgrade;
       sellBtn.disabled = locked;
-      upgradeBtn.textContent = maxed ? "Maxed" : locked ? "Between Waves" : "Upgrade";
+      upgradeBtn.textContent = maxed ? "Maxed" : locked ? "웨이브 사이" : "Upgrade";
     }
 
     function statGrid(stats) {

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#202720">
-  <title>The Margin Holds — A Pocket Survey Defense</title>
+  <title>여백이 버틴다 — 포켓 측량 방어</title>
   <style>
     :root {
       --ink: #242822;
@@ -730,18 +730,18 @@
       <div class="brand">
         <div class="brand-seal" aria-hidden="true">OQ<br>24</div>
         <div>
-          <p class="eyebrow">Pockethold emergency survey folio / 24</p>
+          <p class="eyebrow">포켓홀드 긴급 측량 폴리오 / 24</p>
           <h1>여백은 지켜진다</h1>
-          <p class="brand-subtitle">A cadastral defense for one unmeasured quarter</p>
+          <p class="brand-subtitle">측량되지 않은 한 구역을 위한 지적 방어</p>
         </div>
       </div>
-      <div class="hud" aria-label="Survey status">
+      <div class="hud" aria-label="측량 상태">
         <div class="metric">
-          <span class="metric-label">Survey marks</span>
+          <span class="metric-label">측량 표지</span>
           <strong class="metric-value" id="marksValue">240</strong>
         </div>
         <div class="metric">
-          <span class="metric-label">Datum seals</span>
+          <span class="metric-label">기준점 인장</span>
           <strong class="metric-value" id="sealsValue">20 / 20</strong>
         </div>
         <div class="metric">
@@ -749,24 +749,24 @@
           <strong class="metric-value" id="waveValue">01 / 24</strong>
         </div>
       </div>
-      <div class="header-actions" aria-label="Game actions">
-        <button class="tool-button" id="loreButton" type="button" aria-label="Open archive and backstory" aria-haspopup="dialog"><span aria-hidden="true">§</span> <span class="button-text">Archive</span></button>
+      <div class="header-actions" aria-label="게임 동작">
+        <button class="tool-button" id="loreButton" type="button" aria-label="기록 보관소와 배경 이야기 열기" aria-haspopup="dialog"><span aria-hidden="true">§</span> <span class="button-text">Archive</span></button>
         <button class="tool-button" id="soundButton" type="button" aria-pressed="true" aria-label="소리 끄기"><span aria-hidden="true">♪</span> <span class="button-text">소리</span></button>
-        <button class="tool-button" id="newButton" type="button" aria-label="Start a new survey"><span aria-hidden="true">↻</span> <span class="button-text">New survey</span></button>
+        <button class="tool-button" id="newButton" type="button" aria-label="새 측량 시작"><span aria-hidden="true">↻</span> <span class="button-text">새 측량</span></button>
       </div>
     </header>
 
     <main class="folio">
-      <section class="map-column" aria-label="Survey map">
+      <section class="map-column" aria-label="측량 지도">
         <div class="map-toolbar">
           <div class="route-meta">
             <span class="status-dot" id="statusDot" aria-hidden="true"></span>
             <span id="phaseLabel">Fieldwork</span>
-            <span id="routeInfo">Route accepted · 000 parcels</span>
+            <span id="routeInfo">경로 승인 · 필지 000</span>
           </div>
           <label class="targeting-control" for="targetingSelect">
-            <span>Instrument sight</span>
-            <select id="targetingSelect" aria-label="Tower targeting priority">
+            <span>기구 조준</span>
+            <select id="targetingSelect" aria-label="타워 조준 우선순위">
               <option value="first">First</option>
               <option value="last">Last</option>
               <option value="strong">Strongest</option>
@@ -777,49 +777,49 @@
         </div>
 
         <div class="canvas-wrap" id="canvasWrap">
-          <canvas id="gameCanvas" width="960" height="600" tabindex="0" role="img" aria-label="Interactive cadastral survey map. Select an instrument, then tap an empty parcel to place it. Tap a placed instrument to inspect it. Keyboard users can focus the map, use arrow keys to choose a parcel, and press Enter to place or inspect."></canvas>
-          <div class="phase-banner" id="phaseBanner">Fieldwork — place instruments, then open the entry</div>
+          <canvas id="gameCanvas" width="960" height="600" tabindex="0" role="img" aria-label="대화형 지적 측량 지도. 기구를 고른 뒤 빈 필지를 탭해 배치하세요. 설치된 기구를 탭하면 점검합니다. 키보드 사용자는 지도에 초점을 맞추고 방향키로 필지를 고른 뒤 Enter로 배치하거나 점검할 수 있습니다."></canvas>
+          <div class="phase-banner" id="phaseBanner">현장 작업 — 기구를 배치한 뒤 기입을 여세요</div>
           <div class="registration-marks" aria-hidden="true"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span></div>
         </div>
 
         <div class="command-bar">
           <div class="field-peek">
-            <span class="micro-label">Margin note</span>
-            <p id="fieldPeekText">First stake. Keep the margin open.</p>
+            <span class="micro-label">여백 메모</span>
+            <p id="fieldPeekText">첫 말뚝. 여백을 열어 두어라.</p>
           </div>
-          <div class="command-controls" aria-label="Wave controls">
-            <button class="command-button primary" id="startButton" type="button"><span id="startLabel">Open entry 01</span><kbd>N</kbd></button>
-            <button class="command-button" id="pauseButton" type="button" aria-label="Pause entry" disabled>Ⅱ</button>
-            <button class="command-button" id="speedButton" type="button" aria-label="Set game speed">1×</button>
-            <button class="command-button" id="helpButton" type="button" aria-label="Show controls">?</button>
+          <div class="command-controls" aria-label="웨이브 조작">
+            <button class="command-button primary" id="startButton" type="button"><span id="startLabel">기입 01 열기</span><kbd>N</kbd></button>
+            <button class="command-button" id="pauseButton" type="button" aria-label="기입 일시정지" disabled>Ⅱ</button>
+            <button class="command-button" id="speedButton" type="button" aria-label="게임 속도 설정">1×</button>
+            <button class="command-button" id="helpButton" type="button" aria-label="조작 표시">?</button>
           </div>
         </div>
       </section>
 
-      <aside class="case" aria-label="Survey instruments and field notes">
+      <aside class="case" aria-label="측량 기구와 현장 메모">
         <section class="case-section field-panel">
           <div class="section-head">
-            <span class="section-kicker">Field note</span>
-            <span class="section-counter" id="waveCounter">Entry 01 / 24</span>
+            <span class="section-kicker">현장 메모</span>
+            <span class="section-counter" id="waveCounter">기입 01 / 24</span>
           </div>
-          <h2 id="waveTitle">First Stake</h2>
-          <p id="waveNote">Keep the margin open. The first bearing is always the least dangerous one.</p>
-          <div class="tag-row" id="waveTags" aria-label="Wave traits"></div>
-          <div class="enemy-list" id="enemyList" aria-label="Expected instruments"></div>
+          <h2 id="waveTitle">첫 말뚝</h2>
+          <p id="waveNote">여백을 열어 두어라. 첫 방위각은 늘 가장 덜 위험하다.</p>
+          <div class="tag-row" id="waveTags" aria-label="웨이브 특성"></div>
+          <div class="enemy-list" id="enemyList" aria-label="예상 기구"></div>
         </section>
 
         <section class="case-section shop-section">
           <div class="section-head">
-            <span class="section-kicker">Instrument case</span>
-            <span class="section-counter">Select · Place</span>
+            <span class="section-kicker">기구 상자</span>
+            <span class="section-counter">선택 · 배치</span>
           </div>
           <div class="shop-grid" id="towerShop"></div>
         </section>
 
         <section class="case-section inspector-panel" id="inspectorPanel" aria-live="polite">
           <div class="section-head">
-            <span class="section-kicker">Instrument record</span>
-            <span class="section-counter" id="inspectorCounter">No. 00</span>
+            <span class="section-kicker">기구 기록</span>
+            <span class="section-counter" id="inspectorCounter">번호 00</span>
           </div>
           <div id="inspectorContent"></div>
         </section>
@@ -827,55 +827,55 @@
     </main>
 
     <footer class="folio-footer">
-      <span id="seedLabel">Traverse seed · —</span>
-      <span>Pointer + touch ready · <button id="footerHelpButton" type="button">controls and status key</button></span>
+      <span id="seedLabel">트래버스 시드 · —</span>
+      <span>포인터 + 터치 준비됨 · <button id="footerHelpButton" type="button">조작 및 상태 키</button></span>
     </footer>
   </div>
 
   <dialog id="briefDialog" aria-labelledby="briefTitle">
     <div class="dialog-sheet">
-      <p class="section-kicker dialog-mark">Marrowfen municipal survey / emergency night order</p>
-      <h2 id="briefTitle">The north line has moved overnight.</h2>
-      <p class="dialog-lede">Stake the datum. Morning will not wait. A forgotten quarter is walking toward the last pin that gives it a place in the world.</p>
+      <p class="section-kicker dialog-mark">마로펜 시 측량 / 긴급 야간 명령</p>
+      <h2 id="briefTitle">북쪽 선이 밤새 움직였다.</h2>
+      <p class="dialog-lede">기준점에 말뚝을 박아라. 아침은 기다려 주지 않는다. 잊힌 한 구역이 세상에서 자신의 자리를 주는 마지막 핀을 향해 걸어오고 있다.</p>
       <div class="dialog-rule"></div>
       <div class="dialog-grid">
-        <div class="dialog-step"><strong>도구를 고르세요</strong><span>Five old field tools are available from the first stake.</span></div>
-        <div class="dialog-step"><strong>Work between entries</strong><span>Fieldwork has no timer. Place, upgrade, or sell before opening the next entry.</span></div>
-        <div class="dialog-step"><strong>Hold twenty seals</strong><span>Each breach erases a seal. Survive all 24 entries until the corrected map binds.</span></div>
+        <div class="dialog-step"><strong>도구를 고르세요</strong><span>첫 말뚝부터 오래된 현장 도구 다섯 가지를 쓸 수 있습니다.</span></div>
+        <div class="dialog-step"><strong>기입 사이의 작업</strong><span>현장 작업에는 타이머가 없습니다. 다음 기입을 열기 전에 배치, 업그레이드, 판매하세요.</span></div>
+        <div class="dialog-step"><strong>인장 스무 개를 지켜라</strong><span>돌파당할 때마다 인장 하나가 지워집니다. 정정된 지도가 확정될 때까지 24개 기입을 모두 버티세요.</span></div>
       </div>
       <div class="dialog-actions">
-        <span class="dialog-fine">Keyboard: 1–5 choose · U upgrade · N open entry · Space pause</span>
-        <button class="dialog-button primary" id="beginButton" type="button">Take the survey →</button>
+        <span class="dialog-fine">키보드: 1–5 선택 · U 업그레이드 · N 기입 열기 · Space 일시정지</span>
+        <button class="dialog-button primary" id="beginButton" type="button">측량 시작 →</button>
       </div>
     </div>
   </dialog>
 
   <dialog id="loreDialog" aria-labelledby="loreTitle">
     <div class="dialog-sheet">
-      <p class="section-kicker dialog-mark">Archive folio / accepted history</p>
-      <h2 id="loreTitle">Marrowfen, where a map can make a place real.</h2>
+      <p class="section-kicker dialog-mark">보관소 폴리오 / 인정된 역사</p>
+      <h2 id="loreTitle">마로펜, 지도가 장소를 실재하게 만드는 곳.</h2>
       <div class="lore-copy">
-        <p><strong>For six hundred years,</strong> Marrowfen was surveyed after every fire, flood, and rebuilding. The city did not merely appear on the map. Roads, property lines, gates, and even household doorsteps became real because the accepted record said they were there.</p>
-        <p>Last winter, Deputy Clerk Ilyan Venn redrew the north line after a chimney spark. In the small hours, his ink skipped a quarter. No alarm sounded. The district simply stopped appearing in official editions—and, over the following weeks, stopped appearing everywhere.</p>
-        <p>The missing quarter now travels. Its folded roads, boundary stones, paper wings, and half-remembered houses follow old bearings toward the <strong>Datum Stone</strong>. Surveyors call them the Unpinned. They do not hate the city. They are only trying to return to it.</p>
-        <p>You are the final night surveyor. Your five instrument families were designed to amend mistakes, not wage war. Place them along the traverse, keep twenty seals in the datum, and survive until the clerk accepts a corrected edition at sunrise.</p>
-        <p>At the end of every survey, one sentence is entered in the margin: <em>Leave room for the city.</em></p>
+        <p><strong>육백 년 동안,</strong> 마로펜은 화재, 홍수, 재건이 있을 때마다 측량되었다. 도시는 단지 지도에 나타난 것이 아니었다. 인정된 기록에 있다고 적혀 있었기에 길, 지적선, 대문, 심지어 가정집 문간까지 실재가 되었다.</p>
+        <p>지난겨울, 부서기 일리안 벤이 굴뚝 불똥 뒤에 북쪽 선을 다시 그렸다. 새벽녘, 그의 잉크가 한 구역을 건너뛰었다. 경보는 울리지 않았다. 그 지구는 공식 판본에서 조용히 사라졌고, 그 뒤 몇 주에 걸쳐 모든 곳에서 사라졌다.</p>
+        <p>사라진 구역은 이제 떠돈다. 접힌 길, 경계석, 종이 날개, 반쯤 기억나는 집들이 옛 방위를 따라  <strong>기준석</strong>을 향해 나아간다. 측량사들은 그들을 미고정자라 부른다. 그들은 도시를 미워하지 않는다. 다만 돌아가려는 것뿐이다.</p>
+        <p>당신은 마지막 야간 측량사다. 다섯 기구 계열은 전쟁이 아니라 실수를 바로잡기 위해 설계되었다. 트래버스를 따라 배치하고, 기준점에 인장 스무 개를 지키며, 서기가 해돋이에 정정판을 승인할 때까지 버텨라.</p>
+        <p>모든 측량이 끝날 때마다 여백에 한 문장이 기입된다: <em>도시를 위한 자리를 남겨라.</em></p>
       </div>
       <div class="dialog-actions" style="margin-top:24px">
-        <span class="dialog-fine">The field notes carry the rest.</span>
-        <button class="dialog-button" id="closeLoreButton" type="button">Return to survey</button>
+        <span class="dialog-fine">나머지는 현장 메모가 전한다.</span>
+        <button class="dialog-button" id="closeLoreButton" type="button">측량으로 돌아가기</button>
       </div>
     </div>
   </dialog>
 
   <dialog id="restartDialog" aria-labelledby="restartTitle">
     <div class="dialog-sheet">
-      <p class="section-kicker dialog-mark">Abandon current traverse</p>
-      <h2 id="restartTitle">Draw a new line?</h2>
-      <p class="restart-copy">The present route, marks, instruments, and field record will be discarded. A new random traverse will be accepted.</p>
+      <p class="section-kicker dialog-mark">현재 트래버스 포기</p>
+      <h2 id="restartTitle">새 선을 그릴까요?</h2>
+      <p class="restart-copy">현재 경로, 표지, 기구, 현장 기록이 폐기됩니다. 새 무작위 트래버스가 승인됩니다.</p>
       <div class="dialog-actions">
-        <button class="dialog-button" id="cancelRestartButton" type="button">Keep this line</button>
-        <button class="dialog-button primary" id="confirmRestartButton" type="button">Accept new route</button>
+        <button class="dialog-button" id="cancelRestartButton" type="button">이 선 유지</button>
+        <button class="dialog-button primary" id="confirmRestartButton" type="button">새 경로 수락</button>
       </div>
     </div>
   </dialog>
@@ -893,13 +893,13 @@
     const TOWER_ORDER = ['wheel', 'plumb', 'punch', 'press', 'transit'];
     const TOWER_TYPES = Object.freeze({
       wheel: {
-        code: 'TW-01', name: 'Tangent Wheel', role: 'Area correction', cost: 90, accent: '#a54836', glyph: '◎',
-        description: 'A weighted surveying wheel strikes a measured area, pinning dust to the sheet.',
+        code: 'TW-01', name: '접선 바퀴', role: '범위 정정', cost: 90, accent: '#a54836', glyph: '◎',
+        description: '무게 달린 측량 바퀴가 재어 둔 범위를 내리쳐 먼지를 종이에 고정합니다.',
         upgrades: [
-          { name: 'Long Radius', cost: 55, description: '+12 range and a wider impact circle.' },
-          { name: 'Paired Tangent', cost: 80, description: 'A second wheel lands after 0.28s for 55% damage.' },
-          { name: 'Fixed Pin', cost: 110, description: 'Every fourth impact pins ordinary targets for 0.65s.' },
-          { name: 'Section Line', cost: 155, description: 'Wheel kills emit a 35% correction ring and 45% slow.' }
+          { name: '긴 반경', cost: 55, description: '+12 사거리와 더 넓은 충격 원.' },
+          { name: '짝 접선', cost: 80, description: '두 번째 바퀴가 0.28초 뒤 55% 피해로 떨어집니다.' },
+          { name: '고정 핀', cost: 110, description: '네 번째 충격마다 일반 대상을 0.65초 고정합니다.' },
+          { name: '구획선', cost: 155, description: '바퀴로 처치하면 35% 정정 고리와 45% 둔화를 냅니다.' }
         ],
         levels: [
           { damage: 38, range: 150, interval: 2.4, radius: 40, secondDelay: 0, secondFactor: 0 },
@@ -910,13 +910,13 @@
         ]
       },
       plumb: {
-        code: 'PL-02', name: 'Plumb Line', role: 'Fast-control', cost: 80, accent: '#536d86', glyph: '⌖',
-        description: 'A waxed line drops from an A-frame to slow the quickest thing in view.',
+        code: 'PL-02', name: '다림줄', role: '빠른 제어', cost: 80, accent: '#536d86', glyph: '⌖',
+        description: '밀랍 먹인 줄이 A자 틀에서 떨어져 시야에서 가장 빠른 것을 늦춥니다.',
         upgrades: [
-          { name: 'Weighted Bob', cost: 50, description: '+10 range and a longer snare.' },
-          { name: 'Twin Plumbs', cost: 75, description: 'Snares two targets; the second receives 65% damage.' },
-          { name: 'Zenith Sight', cost: 100, description: 'Can snare airborne Kite Sheets at 70% slow strength.' },
-          { name: 'Datum Snap', cost: 140, description: 'Every fifth snare roots its target in place.' }
+          { name: '추', cost: 50, description: '+10 사거리와 더 긴 올가미.' },
+          { name: '쌍둥이 다림추', cost: 75, description: 'Snares two targets; the second receives 65% damage.' },
+          { name: '천정 조준', cost: 100, description: '공중의 연 시트를 70% 둔화 강도로 올가미에 걸 수 있습니다.' },
+          { name: '기준 스냅', cost: 140, description: '다섯 번째 올가미마다 대상을 제자리에 뿌리 고정합니다.' }
         ],
         levels: [
           { damage: 16, range: 135, interval: 2, slow: .35, slowDuration: 1.6, targets: 1, air: false },
@@ -927,13 +927,13 @@
         ]
       },
       punch: {
-        code: 'BP-03', name: 'Boundary Punch', role: 'Mark / suppress', cost: 115, accent: '#3e716a', glyph: '▣',
-        description: 'A record punch leaves an authority mark whose pressure grows every second.',
+        code: 'BP-03', name: '경계 펀치', role: '표식 / 억제', cost: 115, accent: '#3e716a', glyph: '▣',
+        description: '기록 펀치가 권위 표식을 남기고, 그 압력이 매초 커집니다.',
         upgrades: [
-          { name: 'Deep Impression', cost: 65, description: '+1s mark duration and faster pressure buildup.' },
-          { name: 'Correction', cost: 90, description: 'Marked enemies cannot use healing, charge, split, or pulse abilities.' },
-          { name: '마지널리아', cost: 125, description: 'A marked target transfers its remaining mark on death.' },
-          { name: 'Errata', cost: 170, description: 'With 3+ unique marks, every instrument works 8% faster.' }
+          { name: '깊은 자국', cost: 65, description: '표식 지속 +1초, 압력 축적 가속.' },
+          { name: 'Correction', cost: 90, description: '표식이 찍힌 적은 치유, 충전, 분열, 펄스 능력을 쓸 수 없습니다.' },
+          { name: '마지널리아', cost: 125, description: '표식 대상이 죽으면 남은 표식을 넘깁니다.' },
+          { name: 'Errata', cost: 170, description: '고유 표식이 3개 이상이면 모든 기구가 8% 빨리 작동합니다.' }
         ],
         levels: [
           { damage: 18, ramp: 9, range: 150, interval: 1.8, duration: 3, slow: .2, pierce: 0, blockSpecial: false, transfer: false },
@@ -944,13 +944,13 @@
         ]
       },
       press: {
-        code: 'HP-04', name: 'Herbarium Press', role: 'Persistent zone', cost: 125, accent: '#74804b', glyph: '❧',
-        description: 'Pressed leaves mark ground with a tannic stain that keeps working after impact.',
+        code: 'HP-04', name: '압화기', role: '지속 영역', cost: 125, accent: '#74804b', glyph: '❧',
+        description: '눌린 잎이 땅에 타닌 얼룩을 남겨 충돌 뒤에도 계속 작용합니다.',
         upgrades: [
-          { name: 'Pressing Weight', cost: 70, description: 'Damage over time rises to 10/s and lasts 4s.' },
-          { name: 'Tannin Rot', cost: 95, description: 'Pressed targets slow 18% and repair 40% less effectively.' },
-          { name: 'Mounted Specimen', cost: 135, description: 'Every fifth impact leaves a 3s stain patch.' },
-          { name: 'Late Collection', cost: 180, description: 'Pressed ground deaths leave a 2.5s patch; cap rises to six.' }
+          { name: '압착 추', cost: 70, description: '지속 피해가 초당 10으로 오르고 4초 지속됩니다.' },
+          { name: '타닌 부패', cost: 95, description: '눌린 대상은 18% 느려지고 치유 효율이 40% 줄어듭니다.' },
+          { name: '표본 거치', cost: 135, description: '다섯 번째 충격마다 3초간 얼룩 자국을 남깁니다.' },
+          { name: '늦은 수집', cost: 180, description: 'Pressed ground deaths leave a 2.5s patch; cap rises to six.' }
         ],
         levels: [
           { damage: 12, range: 155, interval: 1.9, dot: 7, dotDuration: 3, slow: 0, healMult: 1, stainEvery: 0, stainDamage: 0, stainDuration: 0, stainRadius: 0, patchOnDeath: false, maxPatches: 3 },
@@ -961,13 +961,13 @@
         ]
       },
       transit: {
-        code: 'LT-05', name: 'Level Transit', role: 'Long precision', cost: 150, accent: '#b4883e', glyph: '⊢',
-        description: 'A brass telescope measures distance—and makes every sighting count a little more.',
+        code: 'LT-05', name: '수준기 트랜싯', role: '장거리 정밀', cost: 150, accent: '#b4883e', glyph: '⊢',
+        description: '놋쇠 망원경이 거리를 재고, 모든 조준이 조금씩 더 값지게 만든다.',
         upgrades: [
-          { name: 'Brass Collimator', cost: 80, description: '+12% sighting rate and +10 range.' },
-          { name: 'Off-Plumb Chain', cost: 115, description: 'Each sighting jumps to two nearby targets for 60% damage.' },
-          { name: 'Long Rod', cost: 155, description: 'Sightings begin with 3 Bearing and the cap rises to 72%.' },
-          { name: 'Reciprocal Sight', cost: 210, description: 'Every eighth shot draws a 150-unit line across the route.' }
+          { name: '놋쇠 시준기', cost: 80, description: '+12% 조준 속도, +10 사거리.' },
+          { name: '수직 어긋난 사슬', cost: 115, description: '조준마다 근처 대상 둘에게 60% 피해로 건너뜁니다.' },
+          { name: '긴 표척', cost: 155, description: '조준은 방위 3으로 시작하며 상한이 72%로 오릅니다.' },
+          { name: '상호 조준', cost: 210, description: '여덟 번째 사격마다 경로를 가로질러 150 단위 선을 긋습니다.' }
         ],
         levels: [
           { damage: 58, range: 230, interval: 1.6, stackDamage: .03, stackCap: .36, initialBearing: 0, chains: 0, chainFactor: 0, lineEvery: 0, lineDamage: 0, lineRange: 0 },
@@ -980,44 +980,44 @@
     });
 
     const ENEMY_TYPES = Object.freeze({
-      rodman: { name: 'Rodman', hp: 100, speed: 58, armor: 0, bounty: 8, leak: 1, radius: 12, glyph: '♙', tags: ['GROUND'] },
-      stone: { name: 'Boundary Stone', hp: 480, speed: 31, armor: 3, bounty: 28, leak: 2, radius: 16, glyph: '▣', slowResist: .5, tags: ['ARMOR'] },
-      kite: { name: 'Kite Sheet', hp: 65, speed: 112, armor: 0, bounty: 9, leak: 1, radius: 12, flying: true, glyph: '◇', tags: ['AIR', 'FAST'] },
-      errata: { name: 'Errata Beetle', hp: 140, speed: 60, armor: 0, bounty: 14, leak: 1, radius: 13, glyph: '●', split: 'mote', tags: ['SPLIT'] },
-      false: { name: 'False Milestone', hp: 190, speed: 46, armor: 2, bounty: 17, leak: 1, radius: 15, glyph: '▰', revealRange: 130, tags: ['REVEAL'] },
-      mender: { name: 'Chain Mender', hp: 180, speed: 66, armor: 0, bounty: 24, leak: 1, radius: 13, heal: 5, tags: ['REPAIR'] },
-      jack: { name: 'Transit Jack', hp: 400, speed: 54, armor: 2, bounty: 32, leak: 2, radius: 17, charge: true, tags: ['ARMOR', 'CHARGE'] },
-      mote: { name: 'Pin Mote', hp: 18, speed: 96, armor: 0, bounty: 2, leak: 1, radius: 7, glyph: '·', tags: ['SWARM'] },
-      datum: { name: 'Datum Engine', hp: 1900, speed: 22, armor: 6, bounty: 220, leak: 5, radius: 25, boss: true, silence: true, glyph: '⊗', thresholds: [{ at: .75, kind: 'spawn', type: 'mote', count: 3 }, { at: .5, kind: 'spawn', type: 'mote', count: 3 }, { at: .25, kind: 'spawn', type: 'mote', count: 3 }], tags: ['BOSS', 'BLANK'] },
-      backsight: { name: 'Backsight Engine', hp: 4200, speed: 24, armor: 10, bounty: 520, leak: 8, radius: 29, boss: true, thresholds: [{ at: .5, kind: 'spawn', type: 'kite', count: 6 }, { at: .25, kind: 'spawn', type: 'kite', count: 6 }], tags: ['BOSS', 'AIR'] },
-      erasure: { name: 'Erasure Engine', hp: 3600, speed: 21, armor: 16, bounty: 1200, leak: 20, radius: 34, boss: true, thresholds: [{ at: .55, kind: 'reverse', duration: 1.2 }], tags: ['BOSS', 'ROUTE'] }
+      rodman: { name: '표척수', hp: 100, speed: 58, armor: 0, bounty: 8, leak: 1, radius: 12, glyph: '♙', tags: ['GROUND'] },
+      stone: { name: '경계석', hp: 480, speed: 31, armor: 3, bounty: 28, leak: 2, radius: 16, glyph: '▣', slowResist: .5, tags: ['ARMOR'] },
+      kite: { name: '연 시트', hp: 65, speed: 112, armor: 0, bounty: 9, leak: 1, radius: 12, flying: true, glyph: '◇', tags: ['AIR', 'FAST'] },
+      errata: { name: '정오표 딱정벌레', hp: 140, speed: 60, armor: 0, bounty: 14, leak: 1, radius: 13, glyph: '●', split: 'mote', tags: ['SPLIT'] },
+      false: { name: '가짜 이정표', hp: 190, speed: 46, armor: 2, bounty: 17, leak: 1, radius: 15, glyph: '▰', revealRange: 130, tags: ['REVEAL'] },
+      mender: { name: '사슬 수선공', hp: 180, speed: 66, armor: 0, bounty: 24, leak: 1, radius: 13, heal: 5, tags: ['REPAIR'] },
+      jack: { name: '트랜싯 잭', hp: 400, speed: 54, armor: 2, bounty: 32, leak: 2, radius: 17, charge: true, tags: ['ARMOR', 'CHARGE'] },
+      mote: { name: '핀 티끌', hp: 18, speed: 96, armor: 0, bounty: 2, leak: 1, radius: 7, glyph: '·', tags: ['SWARM'] },
+      datum: { name: '기준점 엔진', hp: 1900, speed: 22, armor: 6, bounty: 220, leak: 5, radius: 25, boss: true, silence: true, glyph: '⊗', thresholds: [{ at: .75, kind: 'spawn', type: 'mote', count: 3 }, { at: .5, kind: 'spawn', type: 'mote', count: 3 }, { at: .25, kind: 'spawn', type: 'mote', count: 3 }], tags: ['BOSS', 'BLANK'] },
+      backsight: { name: '후시 엔진', hp: 4200, speed: 24, armor: 10, bounty: 520, leak: 8, radius: 29, boss: true, thresholds: [{ at: .5, kind: 'spawn', type: 'kite', count: 6 }, { at: .25, kind: 'spawn', type: 'kite', count: 6 }], tags: ['BOSS', 'AIR'] },
+      erasure: { name: '지움 엔진', hp: 3600, speed: 21, armor: 16, bounty: 1200, leak: 20, radius: 34, boss: true, thresholds: [{ at: .55, kind: 'reverse', duration: 1.2 }], tags: ['BOSS', 'ROUTE'] }
     });
 
     const WAVES = Object.freeze([
-      { title: 'First Stake', note: 'Keep the margin open. The first bearing is always the least dangerous one.', tags: ['BASIC', 'MEASURED'], bonus: 38, groups: [{ type: 'rodman', count: 12, interval: .72 }] },
-      { title: 'A Boundary Walks', note: 'A milestone left its coordinates behind and learned to walk.', tags: ['ARMOR', 'SLOW RESIST'], bonus: 44, mod: { armor: 1 }, groups: [{ type: 'rodman', count: 10, interval: .75, delay: 0 }, { type: 'stone', count: 4, interval: 1.25, delay: 2 }] },
-      { title: 'The Line Above Paper', note: 'The courier found a route that would not stay flat.', tags: ['AIR', 'FAST'], bonus: 50, groups: [{ type: 'rodman', count: 12, interval: .65 }, { type: 'kite', count: 8, interval: .48, delay: 3 }] },
-      { title: 'Two Bearings, One Margin', note: 'Ground and air agree, for once, on where the datum is.', tags: ['MIXED', 'AIR'], bonus: 56, groups: [{ type: 'rodman', count: 12, interval: .62 }, { type: 'stone', count: 4, interval: 1.1, delay: 2.2 }, { type: 'kite', count: 8, interval: .44, delay: 6 }] },
-      { title: 'Loose Notation', note: 'Delete one line and two smaller mistakes crawl through the gap.', tags: ['SPLIT', 'SWARM'], bonus: 62, groups: [{ type: 'rodman', count: 10, interval: .7 }, { type: 'errata', count: 6, interval: 1.15, delay: 3 }] },
-      { title: 'Heavy Station, Light Tail', note: 'The station stones came first. Their escort hurried behind.', tags: ['ARMOR', 'TANK'], bonus: 66, groups: [{ type: 'stone', count: 8, interval: 1.15 }, { type: 'rodman', count: 12, interval: .42, delay: 5 }] },
-      { title: 'Repair Crew', note: 'Someone is keeping the broken bearings useful.', tags: ['REPAIR', 'ESCORT'], bonus: 72, mod: { healPower: 1.15 }, groups: [{ type: 'rodman', count: 12, interval: .58 }, { type: 'stone', count: 4, interval: 1, delay: 2.4 }, { type: 'mender', count: 3, interval: 2, delay: 7 }] },
-      { title: 'Not Every Stone Belongs', note: 'One milestone is a rumor wearing a municipal uniform.', tags: ['REVEAL', 'TRICK'], bonus: 76, groups: [{ type: 'rodman', count: 10, interval: .62 }, { type: 'false', count: 10, interval: .8, delay: 3 }] },
-      { title: 'Quiet Chain, Loud Entry', note: 'No heavy seals. Only a chain of menders asking for more time.', tags: ['REPAIR', 'SUSTAINED'], bonus: 80, mod: { swift: 1.08 }, groups: [{ type: 'mender', count: 3, interval: 1.5 }, { type: 'rodman', count: 18, interval: .48, delay: 3.5 }, { type: 'mender', count: 3, interval: 1.5, delay: 13 }] },
-      { title: 'The Jack Has a Bearing', note: 'Transit Jacks have sighted one point: straight through you.', tags: ['CHARGE', 'ARMOR'], bonus: 88, groups: [{ type: 'jack', count: 2, interval: 4, delay: 1 }, { type: 'rodman', count: 8, interval: .65, delay: 2.5 }, { type: 'kite', count: 4, interval: .55, delay: 12 }] },
-      { title: 'Small Refusals', note: 'Three short corrections. None should be confused with the next.', tags: ['PULSE', 'TEMPO'], bonus: 92, mod: { bounty: 1.15 }, groups: [{ type: 'rodman', count: 7, interval: .48 }, { type: 'kite', count: 6, interval: .42, delay: 5 }, { type: 'errata', count: 6, interval: .9, delay: 10 }] },
-      { title: 'Zero Point Has Opened', note: 'The ledger calls this machine a datum. The dust calls it weather.', tags: ['BOSS', 'BLANK'], bonus: 112, groups: [{ type: 'datum', count: 1, interval: 1, delay: 2 }, { type: 'rodman', count: 8, interval: .8, delay: 5 }] },
-      { title: 'Fast Transit Between Points', note: 'The straight route is a suggestion when the charge is visible.', tags: ['CHARGE', 'SWIFT'], bonus: 116, mod: { swift: 1.1 }, groups: [{ type: 'jack', count: 4, interval: 2.1 }, { type: 'stone', count: 8, interval: .82, delay: 2 }] },
-      { title: 'Mend the Chain Before the Break', note: 'Every wound they close becomes another road inward.', tags: ['REPAIR', 'PRESSURE'], bonus: 122, mod: { healPower: 1.25 }, groups: [{ type: 'mender', count: 4, interval: 1.7 }, { type: 'rodman', count: 16, interval: .42 }, { type: 'kite', count: 6, interval: .48, delay: 8 }] },
-      { title: 'Every Copy Carries a Wrong Line', note: 'The beetles multiply the error. The milestones hide it.', tags: ['SPLIT', 'REVEAL', 'ARMOR'], bonus: 130, mod: { armor: 1 }, groups: [{ type: 'errata', count: 10, interval: .68 }, { type: 'false', count: 10, interval: .7, delay: 2.5 }, { type: 'rodman', count: 4, interval: .7, delay: 13 }] },
-      { title: 'A Wall Below, a Roof Above', note: 'Stone blocks the line. Paper sails over the instruments.', tags: ['GROUND', 'AIR'], bonus: 136, mod: { swift: 1.06 }, groups: [{ type: 'stone', count: 10, interval: .88 }, { type: 'kite', count: 14, interval: .36, delay: 3 }] },
-      { title: 'All Bearings Are Fast', note: 'The surveyors stopped walking. The measurements did not.', tags: ['SWIFT', 'MIXED'], bonus: 144, mod: { swift: 1.18 }, groups: [{ type: 'jack', count: 6, interval: 1.45 }, { type: 'kite', count: 10, interval: .38, delay: 2 }, { type: 'errata', count: 8, interval: .7, delay: 7 }] },
-      { title: 'The Chain Divides the Beetles', note: 'Mend what is whole. Erase what multiplies.', tags: ['REPAIR', 'SPLIT'], bonus: 152, mod: { healPower: 1.35 }, groups: [{ type: 'mender', count: 6, interval: 1.25 }, { type: 'rodman', count: 16, interval: .38 }, { type: 'errata', count: 8, interval: .65, delay: 5 }] },
-      { title: 'False Stone, Fixed Point', note: 'Disguises fall near instruments. The point remains unforgiving.', tags: ['REVEAL', 'ARMOR', 'CHARGE'], bonus: 160, mod: { armor: 2 }, groups: [{ type: 'false', count: 12, interval: .55 }, { type: 'stone', count: 6, interval: 1, delay: 2 }, { type: 'jack', count: 4, interval: 2, delay: 8 }] },
-      { title: 'Backsight from the Wrong Side', note: 'The engine is looking backward. It has found the missing quarter.', tags: ['BOSS', 'AIR', 'BLANK'], bonus: 178, groups: [{ type: 'backsight', count: 1, interval: 1, delay: 2 }, { type: 'rodman', count: 6, interval: .8, delay: 6 }] },
-      { title: 'The City Reduced to Inventory', note: 'Every object in the quarter has been counted. None can agree on the total.', tags: ['ALL KINDS', 'TEMPO'], bonus: 186, mod: { swift: 1.06 }, groups: [{ type: 'rodman', count: 6, interval: .42 }, { type: 'kite', count: 5, interval: .38, delay: 3 }, { type: 'false', count: 5, interval: .7, delay: 6 }, { type: 'errata', count: 6, interval: .58, delay: 9 }, { type: 'mender', count: 3, interval: 1.4, delay: 13 }, { type: 'jack', count: 3, interval: 1.7, delay: 17 }] },
-      { title: 'The Ledger Refuses a Blank', note: 'The clerk has crossed out the word safe. The margins object.', tags: ['ARMOR', 'REPAIR', 'REVEAL'], bonus: 196, mod: { armor: 3, swift: 1.08 }, groups: [{ type: 'errata', count: 12, interval: .52 }, { type: 'mender', count: 6, interval: 1.1, delay: 2 }, { type: 'false', count: 6, interval: .7, delay: 7 }, { type: 'stone', count: 6, interval: .9, delay: 12 }] },
-      { title: 'No Correction Until Morning', note: 'The north line has stopped moving. That is not reassurance.', tags: ['SWIFT', 'ALL KINDS'], bonus: 210, mod: { swift: 1.12, armor: 2 }, groups: [{ type: 'jack', count: 10, interval: 1.1 }, { type: 'kite', count: 12, interval: .3, delay: 2 }, { type: 'errata', count: 8, interval: .55, delay: 7 }, { type: 'rodman', count: 8, interval: .5, delay: 12 }] },
-      { title: 'Leave Room for the City', note: 'The last engine is erasing the line. Make the line earn its place.', tags: ['FINAL', 'BOSS', 'ROUTE'], bonus: 280, groups: [{ type: 'erasure', count: 1, interval: 1, delay: 2 }, { type: 'rodman', count: 8, interval: .7, delay: 6 }, { type: 'kite', count: 6, interval: .45, delay: 15 }, { type: 'stone', count: 4, interval: 1, delay: 26 }, { type: 'errata', count: 4, interval: .8, delay: 35 }] }
+      { title: '첫 말뚝', note: '여백을 열어 두어라. 첫 방위각은 늘 가장 덜 위험하다.', tags: ['BASIC', 'MEASURED'], bonus: 38, groups: [{ type: 'rodman', count: 12, interval: .72 }] },
+      { title: '경계가 걷는다', note: '이정표 하나가 좌표를 두고 걷는 법을 배웠다.', tags: ['ARMOR', '둔화 저항'], bonus: 44, mod: { armor: 1 }, groups: [{ type: 'rodman', count: 10, interval: .75, delay: 0 }, { type: 'stone', count: 4, interval: 1.25, delay: 2 }] },
+      { title: '종이 위의 선', note: '급사가 평평하게 머물지 않는 경로를 찾았다.', tags: ['AIR', 'FAST'], bonus: 50, groups: [{ type: 'rodman', count: 12, interval: .65 }, { type: 'kite', count: 8, interval: .48, delay: 3 }] },
+      { title: '두 방위, 하나의 여백', note: '지상과 공중이 모처럼 기준점의 위치에 동의한다.', tags: ['MIXED', 'AIR'], bonus: 56, groups: [{ type: 'rodman', count: 12, interval: .62 }, { type: 'stone', count: 4, interval: 1.1, delay: 2.2 }, { type: 'kite', count: 8, interval: .44, delay: 6 }] },
+      { title: '느슨한 표기', note: '줄 하나를 지우면 더 작은 실수 둘이 틈으로 기어든다.', tags: ['SPLIT', 'SWARM'], bonus: 62, groups: [{ type: 'rodman', count: 10, interval: .7 }, { type: 'errata', count: 6, interval: 1.15, delay: 3 }] },
+      { title: '무거운 측점, 가벼운 꼬리', note: '측점석이 먼저 왔다. 호위가 서둘러 뒤따른다.', tags: ['ARMOR', 'TANK'], bonus: 66, groups: [{ type: 'stone', count: 8, interval: 1.15 }, { type: 'rodman', count: 12, interval: .42, delay: 5 }] },
+      { title: '수리반', note: '누군가 부서진 방위각이 쓸모를 잃지 않게 하고 있다.', tags: ['REPAIR', 'ESCORT'], bonus: 72, mod: { healPower: 1.15 }, groups: [{ type: 'rodman', count: 12, interval: .58 }, { type: 'stone', count: 4, interval: 1, delay: 2.4 }, { type: 'mender', count: 3, interval: 2, delay: 7 }] },
+      { title: '모든 돌이 제자리는 아니다', note: 'One milestone is a rumor wearing a municipal uniform.', tags: ['REVEAL', 'TRICK'], bonus: 76, groups: [{ type: 'rodman', count: 10, interval: .62 }, { type: 'false', count: 10, interval: .8, delay: 3 }] },
+      { title: '조용한 사슬, 시끄러운 기입', note: '무거운 인장은 없다. 시간을 더 달라는 수선공의 사슬뿐.', tags: ['REPAIR', 'SUSTAINED'], bonus: 80, mod: { swift: 1.08 }, groups: [{ type: 'mender', count: 3, interval: 1.5 }, { type: 'rodman', count: 18, interval: .48, delay: 3.5 }, { type: 'mender', count: 3, interval: 1.5, delay: 13 }] },
+      { title: '잭에게 방위가 있다', note: '트랜싯 잭이 한 점을 조준했다. 당신을 곧장 관통하는 점.', tags: ['CHARGE', 'ARMOR'], bonus: 88, groups: [{ type: 'jack', count: 2, interval: 4, delay: 1 }, { type: 'rodman', count: 8, interval: .65, delay: 2.5 }, { type: 'kite', count: 4, interval: .55, delay: 12 }] },
+      { title: '작은 거절들', note: '짧은 정정 셋. 어느 것도 다음 것과 혼동해선 안 된다.', tags: ['PULSE', 'TEMPO'], bonus: 92, mod: { bounty: 1.15 }, groups: [{ type: 'rodman', count: 7, interval: .48 }, { type: 'kite', count: 6, interval: .42, delay: 5 }, { type: 'errata', count: 6, interval: .9, delay: 10 }] },
+      { title: '영점이 열렸다', note: '장부는 이 기계를 기준점이라 부른다. 먼지는 날씨라 부른다.', tags: ['BOSS', 'BLANK'], bonus: 112, groups: [{ type: 'datum', count: 1, interval: 1, delay: 2 }, { type: 'rodman', count: 8, interval: .8, delay: 5 }] },
+      { title: '점 사이의 빠른 횡단', note: '충전이 보이면 직선 경로는 제안일 뿐이다.', tags: ['CHARGE', 'SWIFT'], bonus: 116, mod: { swift: 1.1 }, groups: [{ type: 'jack', count: 4, interval: 2.1 }, { type: 'stone', count: 8, interval: .82, delay: 2 }] },
+      { title: '끊어지기 전에 사슬을 수선하라', note: '그들이 아문 상처마다 또 하나의 안쪽 길이 된다.', tags: ['REPAIR', 'PRESSURE'], bonus: 122, mod: { healPower: 1.25 }, groups: [{ type: 'mender', count: 4, interval: 1.7 }, { type: 'rodman', count: 16, interval: .42 }, { type: 'kite', count: 6, interval: .48, delay: 8 }] },
+      { title: '모든 사본에 틀린 선이 있다', note: '딱정벌레는 오류를 늘린다. 이정표는 그것을 숨긴다.', tags: ['SPLIT', 'REVEAL', 'ARMOR'], bonus: 130, mod: { armor: 1 }, groups: [{ type: 'errata', count: 10, interval: .68 }, { type: 'false', count: 10, interval: .7, delay: 2.5 }, { type: 'rodman', count: 4, interval: .7, delay: 13 }] },
+      { title: '아래엔 벽, 위엔 지붕', note: '돌이 선을 막는다. 종이는 기구들 위를 날아 넘는다.', tags: ['GROUND', 'AIR'], bonus: 136, mod: { swift: 1.06 }, groups: [{ type: 'stone', count: 10, interval: .88 }, { type: 'kite', count: 14, interval: .36, delay: 3 }] },
+      { title: '모든 방위가 빠르다', note: '측량사들은 걷기를 멈췄다. 측정은 멈추지 않았다.', tags: ['SWIFT', 'MIXED'], bonus: 144, mod: { swift: 1.18 }, groups: [{ type: 'jack', count: 6, interval: 1.45 }, { type: 'kite', count: 10, interval: .38, delay: 2 }, { type: 'errata', count: 8, interval: .7, delay: 7 }] },
+      { title: '사슬이 딱정벌레를 가른다', note: '온전한 것은 수선하고, 늘어나는 것은 지워라.', tags: ['REPAIR', 'SPLIT'], bonus: 152, mod: { healPower: 1.35 }, groups: [{ type: 'mender', count: 6, interval: 1.25 }, { type: 'rodman', count: 16, interval: .38 }, { type: 'errata', count: 8, interval: .65, delay: 5 }] },
+      { title: '가짜 돌, 고정점', note: '변장은 기구 근처에서 벗겨진다. 점은 가차 없이 남는다.', tags: ['REVEAL', 'ARMOR', 'CHARGE'], bonus: 160, mod: { armor: 2 }, groups: [{ type: 'false', count: 12, interval: .55 }, { type: 'stone', count: 6, interval: 1, delay: 2 }, { type: 'jack', count: 4, interval: 2, delay: 8 }] },
+      { title: '반대편에서의 후시', note: '엔진은 뒤를 보고 있다. 사라진 구역을 찾았다.', tags: ['BOSS', 'AIR', 'BLANK'], bonus: 178, groups: [{ type: 'backsight', count: 1, interval: 1, delay: 2 }, { type: 'rodman', count: 6, interval: .8, delay: 6 }] },
+      { title: '목록으로 줄어든 도시', note: '구역의 모든 사물이 세어졌다. 합계에는 누구도 동의하지 못한다.', tags: ['모든 종류', 'TEMPO'], bonus: 186, mod: { swift: 1.06 }, groups: [{ type: 'rodman', count: 6, interval: .42 }, { type: 'kite', count: 5, interval: .38, delay: 3 }, { type: 'false', count: 5, interval: .7, delay: 6 }, { type: 'errata', count: 6, interval: .58, delay: 9 }, { type: 'mender', count: 3, interval: 1.4, delay: 13 }, { type: 'jack', count: 3, interval: 1.7, delay: 17 }] },
+      { title: '장부는 공백을 거부한다', note: '서기가 ‘안전’이라는 단어를 지웠다. 여백이 항의한다.', tags: ['ARMOR', 'REPAIR', 'REVEAL'], bonus: 196, mod: { armor: 3, swift: 1.08 }, groups: [{ type: 'errata', count: 12, interval: .52 }, { type: 'mender', count: 6, interval: 1.1, delay: 2 }, { type: 'false', count: 6, interval: .7, delay: 7 }, { type: 'stone', count: 6, interval: .9, delay: 12 }] },
+      { title: '아침까지 정정은 없다', note: '북쪽 선이 움직임을 멈췄다. 안심할 일이 아니다.', tags: ['SWIFT', '모든 종류'], bonus: 210, mod: { swift: 1.12, armor: 2 }, groups: [{ type: 'jack', count: 10, interval: 1.1 }, { type: 'kite', count: 12, interval: .3, delay: 2 }, { type: 'errata', count: 8, interval: .55, delay: 7 }, { type: 'rodman', count: 8, interval: .5, delay: 12 }] },
+      { title: '도시를 위한 자리를 남겨라', note: '마지막 엔진이 선을 지우고 있다. 선이 제 자리를 얻게 하라.', tags: ['FINAL', 'BOSS', 'ROUTE'], bonus: 280, groups: [{ type: 'erasure', count: 1, interval: 1, delay: 2 }, { type: 'rodman', count: 8, interval: .7, delay: 6 }, { type: 'kite', count: 6, interval: .45, delay: 15 }, { type: 'stone', count: 4, interval: 1, delay: 26 }, { type: 'errata', count: 4, interval: .8, delay: 35 }] }
     ]);
 
     const DIRS = [{ x: 1, y: 0 }, { x: 0, y: 1 }, { x: -1, y: 0 }, { x: 0, y: -1 }];
@@ -1365,7 +1365,7 @@
       renderShopAffordability();
     }
     function selectBuild(type) {
-      if (!canEditFieldwork()) { toast('Instruments can be changed during Fieldwork, before the next entry.'); return; }
+      if (!canEditFieldwork()) { toast('기구는 현장 작업 중, 다음 기입 전에 바꿀 수 있습니다.'); return; }
       selectedTower = null;
       selectedBuild = selectedBuild === type ? null : type;
       if (selectedBuild) {
@@ -1385,10 +1385,10 @@
     }
     function towerAtCell(cell) { return game.towers.find(tower => tower.cell.x === cell.x && tower.cell.y === cell.y) || null; }
     function placeTower(type, cell) {
-      if (!canEditFieldwork()) { toast('Fieldwork is closed while an entry is moving.'); return false; }
-      if (!cellIsBuildable(cell) || towerAtCell(cell)) { toast('That parcel cannot accept an instrument.'); return false; }
+      if (!canEditFieldwork()) { toast('기입이 움직이는 동안은 현장 작업이 닫힙니다.'); return false; }
+      if (!cellIsBuildable(cell) || towerAtCell(cell)) { toast('그 필지에는 기구를 둘 수 없습니다.'); return false; }
       const data = TOWER_TYPES[type];
-      if (game.marks < data.cost) { toast('Not enough survey marks for that instrument.'); return false; }
+      if (game.marks < data.cost) { toast('그 기구에 필요한 측량 표지가 부족합니다.'); return false; }
       const center = cellCenter(cell);
       game.marks -= data.cost;
       const tower = {
@@ -1414,9 +1414,9 @@
       const tower = selectedTower;
       if (!tower || !canEditFieldwork()) return false;
       const data = TOWER_TYPES[tower.type];
-      if (tower.level >= data.upgrades.length) { toast('This instrument is fully upgraded.'); return false; }
+      if (tower.level >= data.upgrades.length) { toast('이 기구는 완전히 업그레이드되었습니다.'); return false; }
       const upgrade = data.upgrades[tower.level];
-      if (game.marks < upgrade.cost) { toast('Not enough marks for that upgrade.'); return false; }
+      if (game.marks < upgrade.cost) { toast('그 업그레이드에 필요한 표지가 부족합니다.'); return false; }
       game.marks -= upgrade.cost;
       tower.spent += upgrade.cost;
       tower.level += 1;
@@ -1460,7 +1460,7 @@
       const panel = inspectorContent;
       if (!selectedTower || !game.towers.includes(selectedTower)) {
         document.getElementById('inspectorCounter').textContent = 'No. 00';
-        panel.innerHTML = `<h3 class="inspector-title">Choose a record</h3><p class="inspector-copy">Select an instrument from the case, then an empty parcel. Tap a placed instrument to read its level and upgrades.</p><div class="inspector-hint">Fieldwork is untimed. Open the next entry only when the route is ready.</div>`;
+        panel.innerHTML = `<h3 class="inspector-title">기록 선택</h3><p class="inspector-copy">상자에서 기구를 고른 뒤 빈 필지를 선택하세요. 설치된 기구를 탭하면 레벨과 업그레이드를 읽을 수 있습니다.</p><div class="inspector-hint">현장 작업에는 시간제한이 없습니다. 경로가 준비되었을 때만 다음 기입을 여세요.</div>`;
         return;
       }
       const data = TOWER_TYPES[selectedTower.type];
@@ -1470,7 +1470,7 @@
       document.getElementById('inspectorCounter').textContent = `No. ${String(selectedTower.id).padStart(2, '0')} · L${selectedTower.level + 1}`;
       panel.innerHTML = `<p class="inspector-code section-kicker">${data.code} / ${data.role}</p><h3 class="inspector-title">${data.name}</h3><p class="inspector-copy">${data.description}</p>
         <div class="stat-line">${statSummary(selectedTower).map(([label, value]) => `<div class="stat-cell"><span>${label}</span><strong>${value}</strong></div>`).join('')}</div>
-        <div class="upgrade-preview">${upgrade ? `<span class="upgrade-name">Next · ${upgrade.name}</span><span class="upgrade-description">${upgrade.description}</span>` : '<span class="upgrade-name">Survey complete</span><span class="upgrade-description">All four field upgrades are fitted.</span>'}</div>
+        <div class="upgrade-preview">${upgrade ? `<span class="upgrade-name">Next · ${upgrade.name}</span><span class="upgrade-description">${upgrade.description}</span>` : '<span class="upgrade-name">측량 완료</span><span class="upgrade-description">현장 업그레이드 네 가지가 모두 장착되었습니다.</span>'}</div>
         <div class="inspector-actions"><button class="inspector-button upgrade" id="upgradeButton" type="button" ${!upgrade || !affordable ? 'disabled' : ''}>${upgrade ? `Upgrade · ${cost}` : '완전 업그레이드'}</button><button class="inspector-button sell" id="sellButton" type="button" ${canEditFieldwork() ? '' : 'disabled'}>Sell · ${Math.floor(selectedTower.spent * .65)}</button></div>
         ${canEditFieldwork() ? '' : '<div class="inspector-hint" style="margin-top:8px">Field record locked until the entry ends.</div>'}`;
       const upgradeButton = document.getElementById('upgradeButton');
@@ -1512,9 +1512,9 @@
       game.earned += wave.bonus;
       if (game.activeWave === WAVES.length) {
         game.phase = 'won';
-        game.result = 'The last pin holds. The clerk accepts the new bound. At sunrise, Marrowfen gains a road where the blank had been.';
+        game.result = '마지막 핀이 버틴다. 서기가 새 경계를 승인한다. 해돋이에 마로펜은 공백이 있던 자리에 길을 얻는다.';
         sound('clear');
-        toast('Survey accepted. Morning has found the margin.');
+        toast('측량이 승인되었습니다. 아침이 여백을 찾았습니다.');
       } else {
         game.waveIndex += 1;
         game.phase = 'fieldwork';
@@ -1539,7 +1539,7 @@
       if (game.phase === 'lost') return;
       game.phase = 'lost';
       game.paused = false;
-      game.result = 'No boundary is struck. The next edition records only the blank.';
+      game.result = '경계가 긋지 않았습니다. 다음 판은 공백만 기록합니다.';
       selectedTower = null;
       selectedBuild = null;
       renderShop();
@@ -1662,7 +1662,7 @@
         } else if (event.kind === 'reverse') {
           game.routeReverseUntil = game.time + (event.data.duration || 1.2);
           addEffect({ kind: 'reverse', x: boss.x, y: boss.y, radius: 180, color: '#7d2e2b', life: 1.2, maxLife: 1.2 });
-          toast('ERASURE — the near line reverses for 1.2 seconds.');
+          toast('지움 — 가까운 선이 1.2초간 뒤집힙니다.');
         }
         game.pendingBossEvents.splice(i, 1);
       }
@@ -2076,7 +2076,7 @@
       seals.classList.toggle('danger', game.seals <= 7);
       document.getElementById('waveValue').textContent = `${formatEntry(currentWaveNumber())} / ${WAVES.length}`;
       document.getElementById('seedLabel').textContent = `Traverse seed · ${game.label} · ${game.route.buildable} parcels`;
-      document.getElementById('phaseLabel').textContent = game.phase === 'entry' ? (game.paused ? 'Entry paused' : 'Entry moving') : game.phase === 'fieldwork' ? 'Fieldwork' : game.phase === 'won' ? 'Survey accepted' : 'Boundary failed';
+      document.getElementById('phaseLabel').textContent = game.phase === 'entry' ? (game.paused ? '기입 일시정지' : '기입 이동 중') : game.phase === 'fieldwork' ? 'Fieldwork' : game.phase === 'won' ? '측량 승인됨' : '경계 실패';
       document.getElementById('statusDot').classList.toggle('live', game.phase === 'entry');
       document.getElementById('routeInfo').textContent = `${game.route.cells.length} stations · ${game.route.buildable} buildable parcels · seed ${game.label}`;
       const wave = currentWaveDefinition();
@@ -2091,18 +2091,18 @@
       const start = document.getElementById('startButton');
       const startLabel = document.getElementById('startLabel');
       if (game.phase === 'fieldwork') { start.disabled = false; startLabel.textContent = `Open entry ${formatEntry(shownEntry)}`; }
-      else if (game.phase === 'entry') { start.disabled = true; startLabel.textContent = 'Entry in progress'; }
-      else { start.disabled = false; startLabel.textContent = game.phase === 'won' ? 'New survey' : 'Retry survey'; }
+      else if (game.phase === 'entry') { start.disabled = true; startLabel.textContent = '기입 진행 중'; }
+      else { start.disabled = false; startLabel.textContent = game.phase === 'won' ? '새 측량' : '측량 재시도'; }
       const pause = document.getElementById('pauseButton');
       pause.disabled = game.phase !== 'entry';
       pause.textContent = game.paused ? '▶' : 'Ⅱ';
-      pause.setAttribute('aria-label', game.paused ? 'Resume entry' : 'Pause entry');
+      pause.setAttribute('aria-label', game.paused ? '기입 재개' : '기입 일시정지');
       const speed = document.getElementById('speedButton');
       speed.textContent = `${game.speed}×`;
       speed.disabled = game.phase !== 'entry';
       phaseBanner.classList.toggle('hidden', game.phase === 'won' && !game.result);
-      if (game.phase === 'fieldwork') { phaseBanner.textContent = 'Fieldwork — place, upgrade, then open the next entry'; phaseBanner.classList.remove('urgent'); }
-      if (game.phase === 'entry') { phaseBanner.textContent = game.paused ? 'Entry paused' : `Entry ${formatEntry(game.activeWave)} in motion`; phaseBanner.classList.toggle('urgent', game.time < game.routeReverseUntil); }
+      if (game.phase === 'fieldwork') { phaseBanner.textContent = '현장 작업 — 배치하고 업그레이드한 뒤 다음 기입을 여세요'; phaseBanner.classList.remove('urgent'); }
+      if (game.phase === 'entry') { phaseBanner.textContent = game.paused ? '기입 일시정지' : `Entry ${formatEntry(game.activeWave)} in motion`; phaseBanner.classList.toggle('urgent', game.time < game.routeReverseUntil); }
       if (game.phase === 'won') { phaseBanner.textContent = game.result; phaseBanner.classList.remove('urgent'); }
       if (game.phase === 'lost') { phaseBanner.textContent = game.result; phaseBanner.classList.add('urgent'); }
       renderShopAffordability();
@@ -2148,7 +2148,7 @@
     function announceCell(cell) {
       const existing = towerAtCell(cell);
       const route = game.route.routeCells.has(cellKey(cell.x, cell.y));
-      const status = existing ? `Instrument ${TOWER_TYPES[existing.type].name}, level ${existing.level + 1}.` : route ? 'Traverse parcel; no instrument may be placed here.' : selectedBuild ? `Empty parcel; ${TOWER_TYPES[selectedBuild].name} selected.` : 'Empty parcel.';
+      const status = existing ? `Instrument ${TOWER_TYPES[existing.type].name}, level ${existing.level + 1}.` : route ? 'Traverse parcel; no instrument may be placed here.' : selectedBuild ? `Empty parcel; ${TOWER_TYPES[selectedBuild].name} selected.` : '빈 필지.';
       announcer.textContent = `Parcel ${cell.x + 1}, ${cell.y + 1}. ${status}`;
     }
     function activateCell(cell, fromKeyboard = false) {
@@ -2354,8 +2354,8 @@
       sctx.fillStyle = 'rgba(36,40,34,.58)';
       sctx.font = '700 9px monospace';
       sctx.textAlign = 'left'; sctx.textBaseline = 'alphabetic';
-      sctx.fillText('UNPAINTED MARGIN', 22, 28);
-      sctx.save(); sctx.translate(WORLD.width - 20, game.route.points[game.route.points.length - 1].y); sctx.rotate(-Math.PI / 2); sctx.textAlign = 'right'; sctx.fillText('DATUM BEARING', 0, 0); sctx.restore();
+      sctx.fillText('칠하지 않은 여백', 22, 28);
+      sctx.save(); sctx.translate(WORLD.width - 20, game.route.points[game.route.points.length - 1].y); sctx.rotate(-Math.PI / 2); sctx.textAlign = 'right'; sctx.fillText('기준점 방위', 0, 0); sctx.restore();
     }
     function resizeCanvas() {
       const rect = canvas.getBoundingClientRect();
@@ -2582,7 +2582,7 @@
       drawProjectiles();
       drawEffects();
       if (game.phase === 'fieldwork' && !selectedBuild) {
-        ctx.save(); ctx.fillStyle = 'rgba(36,40,34,.52)'; ctx.font = '700 9px monospace'; ctx.textAlign = 'right'; ctx.fillText('SELECT AN INSTRUMENT · EMPTY PARCELS ACCEPT PLACEMENT', WORLD.width - 18, WORLD.height - 16); ctx.restore();
+        ctx.save(); ctx.fillStyle = 'rgba(36,40,34,.52)'; ctx.font = '700 9px monospace'; ctx.textAlign = 'right'; ctx.fillText('기구를 선택하세요 · 빈 필지에 배치할 수 있습니다', WORLD.width - 18, WORLD.height - 16); ctx.restore();
       }
     }
 

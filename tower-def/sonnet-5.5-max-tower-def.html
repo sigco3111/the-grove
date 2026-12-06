@@ -674,11 +674,11 @@ const TOWERS = {
     base: { range: 2.6, rate: .18, dmgBuff: 0, rangeBuff: 0, income: 10, bounty: 0 },
     up: [
       { name: 'Ornament', cost: 80, text: '이웃이 26% 더 빨리 쏩니다. 장마다 잉크 +16.', f(s) { s.rate = .26; s.income = 16; } },
-      { name: 'Rule', cost: 130, text: 'Neighbours also hit 12% harder.', f(s) { s.dmgBuff = .12; } },
-      { name: 'Patronage', cost: 190, text: '+30 ink per chapter. Enemies dying near it pay 30% more.', f(s) { s.income = 30; s.bounty = .3; } },
-      { name: 'Title Page', cost: 300, text: 'Neighbours fire 40% faster, hit 20% harder, reach 20% further. +48 ink per chapter. +0.4 reach.', f(s) { s.rate = .4; s.dmgBuff = .2; s.rangeBuff = .2; s.income = 48; s.range += .4; } },
+      { name: 'Rule', cost: 130, text: '이웃도 12% 더 세게 때립니다.', f(s) { s.dmgBuff = .12; } },
+      { name: '후원', cost: 190, text: '장마다 잉크 +30. 근처에서 죽는 적이 30% 더 지급합니다.', f(s) { s.income = 30; s.bounty = .3; } },
+      { name: '표제지', cost: 300, text: '이웃이 40% 더 빨리 쏘고, 20% 더 세게 때리며, 사거리 20% 늘어납니다. 장마다 잉크 +48. 사거리 +0.4.', f(s) { s.rate = .4; s.dmgBuff = .2; s.rangeBuff = .2; s.income = 48; s.range += .4; } },
     ],
-    stats: s => [['발사 속도', '+' + Math.round(s.rate * 100) + '%'], ['도달', s.range.toFixed(1)], ['Ink / chapter', '+' + s.income], s.dmgBuff ? ['Damage', '+' + Math.round(s.dmgBuff * 100) + '%'] : null, s.rangeBuff ? ['Range', '+' + Math.round(s.rangeBuff * 100) + '%'] : null, s.bounty ? ['Bounty', '+' + Math.round(s.bounty * 100) + '%'] : null],
+    stats: s => [['발사 속도', '+' + Math.round(s.rate * 100) + '%'], ['도달', s.range.toFixed(1)], ['잉크 / 장', '+' + s.income], s.dmgBuff ? ['Damage', '+' + Math.round(s.dmgBuff * 100) + '%'] : null, s.rangeBuff ? ['Range', '+' + Math.round(s.rangeBuff * 100) + '%'] : null, s.bounty ? ['Bounty', '+' + Math.round(s.bounty * 100) + '%'] : null],
   },
 };
 
@@ -692,50 +692,50 @@ function towerStats(type, tier) {
 
 /* ---- enemies (what the Blank makes out of words) ------------------------------------------- */
 const ENEMIES = {
-  typo:       { name: 'Typo', hp: 15, spd: 1.75, armor: 0, leak: 1, bounty: 2, r: .2, tags: ['Swift', 'Swarm'],
-    does: 'Fast and fragile. Arrives in swarms.',
-    lore: 'A letter in the wrong place. The Blank makes them by the thousand: cheap, quick, and never quite what you meant.' },
+  typo:       { name: '오타', hp: 15, spd: 1.75, armor: 0, leak: 1, bounty: 2, r: .2, tags: ['Swift', 'Swarm'],
+    does: '빠르고 연약하다. 떼로 도착한다.',
+    lore: '엉뚱한 자리의 글자. 공백이 수천 개씩 만든다. 값싸고 빠르며 의도한 것과는 영 다르다.' },
   smudge:     { name: '얼룩', hp: 44, spd: 1.0, armor: 0, leak: 1, bounty: 3, r: .3, tags: [],
-    does: 'Plain, steady, everywhere.',
-    lore: 'Wet ink touched too soon. Where a Smudge passes, whatever was crisp becomes a rumour.' },
-  orphan:     { name: 'Orphan', hp: 26, spd: 1.4, armor: 0, leak: 1, bounty: 2, r: .22, tags: ['Swift'],
-    does: 'Small and quick. Comes alone, in droves, and whenever a Widow falls.',
-    lore: 'The first line of a paragraph, stranded at the foot of a page: a first name with no surname to follow. They run for the Colophon because it is the only place that ever kept them.' },
-  widow:      { name: 'Widow', hp: 250, spd: .62, armor: 2, leak: 4, bounty: 15, r: .4, elite: true, tags: ['Sturdy', 'Splits'],
-    does: 'Slow and sturdy. Releases two Orphans when she falls.',
-    lore: 'The last line of a paragraph, stranded at the head of the next page: a surname with no one left to carry it. Grief is slow. She keeps her children close.' },
+    does: '평범하고 꾸준하며 어디에나 있다.',
+    lore: '너무 일찍 만진 젖은 잉크. 번짐이 지나간 곳은 선명하던 것이 소문이 된다.' },
+  orphan:     { name: '고아 줄', hp: 26, spd: 1.4, armor: 0, leak: 1, bounty: 2, r: .22, tags: ['Swift'],
+    does: '작고 빠르다. 혼자서, 떼로, 과부 줄이 쓰러질 때마다 온다.',
+    lore: '문단의 첫 줄이 페이지 맨 아래에 홀로 남은 것: 따라올 성이 없는 이름. 그들은 콜로폰으로 달린다. 그들을 간직해 준 유일한 곳이기 때문이다.' },
+  widow:      { name: '과부 줄', hp: 250, spd: .62, armor: 2, leak: 4, bounty: 15, r: .4, elite: true, tags: ['Sturdy', 'Splits'],
+    does: '느리고 튼튼하다. 쓰러지면 고아 줄 둘을 풀어놓는다.',
+    lore: '문단의 마지막 줄이 다음 페이지 맨 위에 홀로 남은 것: 이어 갈 사람이 없는 성. 슬픔은 느리다. 그녀는 아이들을 가까이 둔다.' },
   hyphen:     { name: 'Hyphen', hp: 105, spd: 1.1, armor: 0, leak: 2, bounty: 6, r: .3, tags: ['Splits'],
     does: 'Breaks in two at half health; the halves run faster.',
-    lore: 'Breaks a word where it does not want to break. Hy- and -phen are both afraid of the gap.' },
-  half:       { name: 'Half-word', hp: 40, spd: 1.35, armor: 0, leak: 1, bounty: 3, r: .2, tags: ['Swift'], hidden: true,
-    does: 'What is left of a Hyphen.', lore: '' },
+    lore: '원치 않는 곳에서 단어를 끊는다. 하이- 와 -픈 모두 그 틈을 두려워한다.' },
+  half:       { name: '반쪽 단어', hp: 40, spd: 1.35, armor: 0, leak: 1, bounty: 3, r: .2, tags: ['Swift'], hidden: true,
+    does: '하이픈에서 남은 것.', lore: '' },
   ghost:      { name: 'Ghost', hp: 82, spd: 1.15, armor: 0, leak: 2, bounty: 7, r: .28, tags: ['Fades'],
-    does: 'Fades out for a moment every few seconds. Nothing can touch it then.',
-    lore: 'Show-through: the faint impression of a word printed on the other side of the page. It is there, and then it isn’t.' },
+    does: '몇 초마다 잠깐 흐려집니다. 그때는 아무것도 닿지 않습니다.',
+    lore: '비침: 종이 반대편에 인쇄된 단어의 희미한 흔적. 있다가, 없다.' },
   redaction:  { name: 'Redaction', hp: 330, spd: .58, armor: 7, leak: 5, bounty: 20, r: .38, elite: true, markImmune: true, tags: ['Armoured', 'Sturdy'],
-    does: 'Heavy armour: weak hits barely scratch it. Cannot be marked.',
-    lore: 'A black bar over a line. The Blank’s clerks are not angry. They are thorough.' },
+    does: '무거운 방어구: 약한 타격은 흠집도 못 냅니다. 표식을 찍을 수 없습니다.',
+    lore: '줄 위의 검은 막대. 공백의 서기들은 화나지 않았다. 철저할 뿐이다.' },
   strike:     { name: '취소선', hp: 150, spd: .95, armor: 1, leak: 3, bounty: 11, r: .28, tags: ['Strikes'],
-    does: 'Strikes out the nearest tower for a few seconds, again and again.',
-    lore: 'A line through a word. It doesn’t delete anything. It just makes everyone unsure.' },
+    does: '몇 초 동안 가장 가까운 타워를 거듭 지워 버립니다.',
+    lore: '단어를 가로지르는 줄. 아무것도 삭제하지 않는다. 모두가 확신하지 못하게 만들 뿐이다.' },
   corrector:  { name: 'Corrector', hp: 125, spd: .85, armor: 0, leak: 3, bounty: 11, r: .3, tags: ['Heals'],
-    does: 'Heals every enemy near it. Kill it first.',
-    lore: 'The Blank likes things to match. A Corrector’s pencil fixes whatever it finds, where fixing means making it like the rest.' },
-  moire:      { name: 'Moiré', hp: 105, spd: 1.05, armor: 0, leak: 2, bounty: 7, r: .3, tags: ['Pair'],
+    does: '근처 모든 적을 치유합니다. 먼저 처치하세요.',
+    lore: '공백은 모든 것이 똑같기를 좋아한다. 교정자의 연필은 찾아낸 것을 고친다. 여기서 고친다는 건 나머지와 똑같이 만든다는 뜻이다.' },
+  moire:      { name: '모아레', hp: 105, spd: 1.05, armor: 0, leak: 2, bounty: 7, r: .3, tags: ['Pair'],
     does: 'Arrives as a pair. Each shields the other by 40%; lose one and the other runs.',
-    lore: 'Two screens laid at the wrong angle make a pattern that was in neither. Do not look at both at once.' },
+    lore: '잘못된 각도로 겹친 두 망점이 둘 다에 없던 무늬를 만든다. 둘을 한꺼번에 보지 마라.' },
   redactor:   { name: '삭제자', hp: 2000, spd: .5, armor: 6, leak: 25, bounty: 160, r: .8, boss: true, markImmune: true, slowRes: .5, tags: ['보스', 'Armoured'],
     does: 'Sends Redactions down the Gutter as he walks. Armoured; shrugs off half of any slow.',
-    lore: 'Chief clerk of the Blank. Twelve feet of good manners. Every page is a draft to him.' },
+    lore: '공백의 수석 서기. 3.6미터의 훌륭한 예절. 그에게 모든 페이지는 초안이다.' },
   errata:     { name: 'Errata', hp: 4200, spd: .52, armor: 4, leak: 30, bounty: 220, r: .75, boss: true, slowRes: .3, tags: ['보스'],
-    does: 'Drips Typos as it walks, without pause.',
-    lore: 'The list of what was found wrong after printing. It has never been short, and it is never finished.' },
-  palimpsest: { name: 'The Palimpsest', hp: 7200, spd: .52, armor: 0, leak: 35, bounty: 300, r: .8, boss: true, slowRes: 1, tags: ['보스', 'Layers'],
-    does: 'Three layers, three tempers: unshakeable, then armoured, then frantic.',
-    lore: 'A page scraped and written over until nothing on it is original. Three layers of things people once meant.' },
-  blank:      { name: 'The Blank', hp: 7000, spd: .45, armor: 6, leak: 100, bounty: 0, r: 1.05, boss: true, markImmune: true, slowRes: .6, tags: ['보스', 'Hush'],
-    does: 'Its Hush silences every tower near it. Outrange it.',
-    lore: 'No face, because it has never been described. Describe it and it becomes smaller.' },
+    does: '걸으며 쉴 새 없이 오타를 떨어뜨립니다.',
+    lore: '인쇄 후 잘못된 것으로 밝혀진 목록. 짧았던 적이 없고 끝난 적도 없다.' },
+  palimpsest: { name: '팰림프세스트', hp: 7200, spd: .52, armor: 0, leak: 35, bounty: 300, r: .8, boss: true, slowRes: 1, tags: ['보스', 'Layers'],
+    does: '세 겹, 세 기질: 흔들리지 않음, 무장함, 광란함.',
+    lore: '원본이 하나도 남지 않을 때까지 긁어내고 덧쓴 페이지. 사람들이 한때 뜻했던 것들의 세 겹.' },
+  blank:      { name: '공백', hp: 7000, spd: .45, armor: 6, leak: 100, bounty: 0, r: 1.05, boss: true, markImmune: true, slowRes: .6, tags: ['보스', 'Hush'],
+    does: '그것의 고요가 근처 모든 타워를 침묵시킵니다. 사거리 밖에서 공격하세요.',
+    lore: '얼굴이 없다. 한 번도 묘사된 적이 없어서. 묘사하면 더 작아진다.' },
 };
 const ENEMY_ORDER = ['typo', 'smudge', 'orphan', 'widow', 'hyphen', 'ghost', 'redaction', 'strike', 'corrector', 'moire', 'redactor', 'errata', 'palimpsest', 'blank'];
 
@@ -743,55 +743,55 @@ const ENEMY_ORDER = ['typo', 'smudge', 'orphan', 'widow', 'hyphen', 'ghost', 're
 const CH = [
   { L: 'A', title: '초교', hm: 1, groups: [['smudge', 8, 1.7, 0]],
     note: `Clean on the first pull, which never happens. =Thea= would have said the ~ink was too wet~. It is.` },
-  { L: 'B', title: 'The Margin', groups: [['smudge', 10, 1.3, 0], ['typo', 6, .6, 9]],
-    note: `They say the white comes in from the margins. I keep my notes in the margins. ~I have started writing smaller.~` },
-  { L: 'C', title: 'Cheap Type', groups: [['typo', 26, .42, 0], ['smudge', 4, 1.6, 5]],
+  { L: 'B', title: '여백', groups: [['smudge', 10, 1.3, 0], ['typo', 6, .6, 9]],
+    note: `흰색은 여백에서 들어온다고들 한다. 나는 메모를 여백에 적는다. ~나는 더 작게 쓰기 시작했다.~` },
+  { L: 'C', title: '싼 활자', groups: [['typo', 26, .42, 0], ['smudge', 4, 1.6, 5]],
     note: `Typos, by the hundred. None dangerous alone; nothing is, alone. ~That is the whole trouble with a Roll: one name is a line and a thousand is a city.~` },
-  { L: 'D', title: 'Split Names', groups: [['orphan', 12, .7, 0], ['smudge', 8, 1.2, 4]],
-    note: `The little ones are first names, running. ~Somewhere a surname stands very still, waiting to be called.~` },
+  { L: 'D', title: '갈라진 이름', groups: [['orphan', 12, .7, 0], ['smudge', 8, 1.2, 4]],
+    note: `작은 것들은 달리는 이름들이다. ~어딘가에서 성 하나가 호명되기를 기다리며 꼼짝 않고 서 있다.~` },
   { L: 'E', title: '과부', groups: [['widow', 2, 7, 0], ['typo', 12, .5, 2], ['smudge', 6, 1.4, 4]],
-    note: `Her first name went first, and then her children’s. ~She kept the surname and carried it like a lantern.~ I am sorry. I have to.` },
+    note: `그녀의 이름이 먼저 갔고, 아이들의 이름이 뒤따랐다. ~그녀는 성을 지키며 등불처럼 들고 다녔다.~ 미안하다. 해야만 한다.` },
   { L: 'F', title: 'Hyphenation', groups: [['hyphen', 7, 1.6, 0], ['typo', 10, .5, 3]],
-    note: `A word broken at the line’s end doesn’t feel it. ~A name broken in half feels like the long oh before bad news.~` },
+    note: `줄 끝에서 끊긴 단어는 아무것도 느끼지 못한다. ~반으로 끊긴 이름은 나쁜 소식 앞의 긴 ‘오’ 소리처럼 느껴진다.~` },
   { L: 'G', title: 'Show-Through', groups: [['ghost', 7, 1.4, 0], ['smudge', 10, .9, 2], ['typo', 8, .5, 8]],
-    note: `Ghosts are only the other side of the page pressing through. ~Everything I have ever printed is still on the back of something.~` },
-  { L: 'H', title: 'Black Bars', groups: [['redaction', 3, 4.5, 0], ['smudge', 12, .9, 2]],
-    note: `Clerks, now. Whole lines under black. ~Very polite. Very thorough.~ I would like to be thorough about them.` },
+    note: `유령은 종이 반대편이 비쳐 나오는 것일 뿐이다. ~내가 인쇄한 모든 것은 아직 어딘가의 뒷면에 있다.~` },
+  { L: 'H', title: '검은 막대', groups: [['redaction', 3, 4.5, 0], ['smudge', 12, .9, 2]],
+    note: `이제 서기들이다. 줄 전체가 검게 덮였다. ~매우 공손하다. 매우 철저하다.~ 나도 그들에게 철저해지고 싶다.` },
   { L: 'I', title: '삭제자', boss: true, groups: [['redactor', 1, 0, 0], ['typo', 16, .7, 3], ['smudge', 8, 1.5, 6]],
     note: `Chief clerk. Twelve feet of good manners. Every page is a draft to him. ~I had a line for this and it is gone.~ =Stet.=` },
   { L: 'J', title: 'Strike-Through', groups: [['strike', 4, 3, 0], ['orphan', 14, .6, 2]],
-    note: `It doesn’t remove the word. It only makes everyone ~unsure it was ever there~. Cheaper, and worse.` },
-  { L: 'K', title: 'The Correctors', groups: [['corrector', 3, 3.5, 0], ['smudge', 16, .8, .5], ['hyphen', 4, 2, 6]],
-    note: `The Blank likes things to match. ~Their pencils are red, like mine.~ I have thought about that more than I would like.` },
+    note: `단어를 지우지 않는다. 모두가 ~그게 있었는지조차 확신하지 못하게~ 만들 뿐이다. 더 싸고 더 나쁘다.` },
+  { L: 'K', title: '교정자들', groups: [['corrector', 3, 3.5, 0], ['smudge', 16, .8, .5], ['hyphen', 4, 2, 6]],
+    note: `공백은 모든 것이 똑같기를 좋아한다. ~그들의 연필은 내 것처럼 붉다.~ 그 생각을 원하는 것보다 더 많이 했다.` },
   { L: 'L', title: 'Leading', groups: [['hyphen', 10, 1.0, 0], ['ghost', 8, 1.1, 3], ['typo', 20, .35, 6]],
     note: `The space between lines is called leading, from the strips of lead we set there. ~I keep one folded under~ =Thea=\u2019s ~stool, which wobbles.~` },
-  { L: 'M', title: 'Moiré', groups: [['moire', 6, 2.2, 0], ['smudge', 10, 1, 3]],
-    note: `Two screens at the wrong angle make a pattern that was in neither. ~I set this line an hour ago.~ It keeps coming out different.` },
+  { L: 'M', title: '모아레', groups: [['moire', 6, 2.2, 0], ['smudge', 10, 1, 3]],
+    note: `잘못된 각도의 두 망점이 둘 다에 없던 무늬를 만든다. ~이 줄을 한 시간 전에 조판했다.~ 자꾸 다르게 나온다.` },
   { L: 'N', title: 'Nameless', groups: [['widow', 4, 4.5, 0], ['redaction', 4, 3.5, 3], ['orphan', 10, .7, 5]],
-    note: `Someone in the N’s laughs the way my mother did. ~I can’t set that.~ I set the name.` },
+    note: `N 어딘가의 누군가가 우리 어머니처럼 웃는다. ~그건 조판할 수 없다.~ 이름을 조판한다.` },
   { L: 'O', title: 'Errata', boss: true, groups: [['errata', 1, 0, 0], ['ghost', 6, 1.5, 5], ['corrector', 3, 4, 8]],
     note: `The list of what was found wrong after printing. ~Very long. I read it like a poem.~ =Thea= liked the one that says: for hoping, read hopping.` },
   { L: 'P', title: 'Pilcrow', groups: [['strike', 4, 2.4, 0], ['corrector', 2, 3.5, 3], ['hyphen', 12, .8, 4]],
-    note: `The pilcrow was painted red so nobody could skim past it. ~I skimmed my own life for years.~ Stopping now.` },
+    note: `필크로는 아무도 훑고 지나가지 못하게 붉게 칠했다. ~나는 내 삶을 몇 년간 훑고 지나갔다.~ 이제 멈춘다.` },
   { L: 'Q', title: 'Queries', groups: [['typo', 50, .22, 0], ['orphan', 20, .5, 6], ['widow', 3, 5, 8]],
     note: `Q, for the proofreader’s query in the margin. Did you mean this? ~Yes.~ Did you mean it? =Yes.=` },
   { L: 'R', title: 'Rubrics', groups: [['redaction', 7, 2.8, 0], ['moire', 4, 2.5, 3], ['ghost', 8, 1.2, 6]],
     note: `Rubric is red, and red is for the parts you must not skip. ~I have begun marking the parts of myself I mustn’t.~ =Thea.= =Tea.= The stool.` },
   { L: 'S', title: 'Stet', groups: [['smudge', 30, .55, 0], ['corrector', 4, 2.8, 3], ['strike', 4, 3, 6]],
-    note: `Stet: Latin, let it stand. You dot beneath the word you want kept and the correction is void. ~I never knew you could do that to a mark.~ You can.` },
+    note: `스텟(Stet): 라틴어, ‘그대로 두라’. 남기고 싶은 단어 밑에 점을 찍으면 교정은 무효가 된다. ~부호에 그럴 수 있는 줄은 몰랐다.~ 할 수 있다.` },
   { L: 'T', title: 'Thea', groups: [['widow', 7, 3, 0], ['hyphen', 14, .8, 3], ['ghost', 10, 1, 8]],
     note: `T. I set it early on purpose, then had to set it again. =Thea.= ~Every time, three seconds where I can’t see her face.~ Then =Thea.=` },
-  { L: 'U', title: 'The Under-Page', boss: true, groups: [['palimpsest', 1, 0, 0], ['redaction', 4, 4, 4], ['typo', 30, .4, 8]],
-    note: `A page scraped and written over. ~Under the top layer, a grocery list. Under that, a letter to someone called Ottie. Under that, the first thing anybody ever wrote down.~` },
+  { L: 'U', title: '페이지 밑', boss: true, groups: [['palimpsest', 1, 0, 0], ['redaction', 4, 4, 4], ['typo', 30, .4, 8]],
+    note: `긁어내고 덧쓴 페이지. ~맨 위층 밑에 장보기 목록. 그 밑에 오티라는 이에게 보낸 편지. 그 밑에 누군가 처음 적어 둔 것.~` },
   { L: 'V', title: 'Vane', groups: [['moire', 8, 1.8, 0], ['redaction', 8, 2.2, 2], ['strike', 4, 3, 5]],
     note: `V. Two lines wear a little red hand. One is =Thea=. ~The other I can’t quite read.~ I put that hand there myself, years ago.` },
   { L: 'W', title: 'White', groups: [['ghost', 16, .9, 0], ['corrector', 6, 2, 3], ['widow', 5, 3.5, 6], ['typo', 40, .3, 10]],
-    note: `The white isn’t cold. That surprised me. ~It is the temperature of a room where someone has just stopped talking.~` },
+    note: `흰색은 차갑지 않다. 놀랐다. ~누군가 막 말을 멈춘 방의 온도다.~` },
   { L: 'X', title: 'Cross', groups: [['redaction', 10, 1.9, 0], ['hyphen', 18, .7, 3], ['strike', 5, 2.6, 6]],
     note: `X marks the place. It is also what you sign when you can’t write. ~I can write.~ =I can write.=` },
   { L: 'Y', title: 'Yes', groups: [['widow', 7, 2.6, 0], ['moire', 8, 1.7, 2], ['corrector', 6, 2.2, 5], ['orphan', 28, .42, 8]],
     note: `Nearly there. ~They are quieter now.~ =Yes=, I tell the press, and it answers the only way it can. Ka-chunk.` },
-  { L: 'Z', title: 'The Last Letter', groups: [['redaction', 9, 2.0, 0], ['ghost', 14, .85, 2], ['corrector', 5, 2.4, 4], ['widow', 6, 2.8, 7], ['typo', 50, .22, 10]],
+  { L: 'Z', title: '마지막 글자', groups: [['redaction', 9, 2.0, 0], ['ghost', 14, .85, 2], ['corrector', 5, 2.4, 4], ['widow', 6, 2.8, 7], ['typo', 50, .22, 10]],
     note: `Z: the end. Almost. Old primers ran one more after it: &, and per se and. ~A last letter that means there is more.~ =There is.=` },
   { L: '&', title: 'And', boss: true, groups: [['blank', 1, 0, 0], ['ghost', 8, 2.2, 6], ['redaction', 5, 4.5, 10], ['typo', 30, .6, 14]],
     note: `After the last letter there is only the white. ~I have the type for it.~ Set it, then. My name, in the Colophon, in my own hand. =Stet.=` },
@@ -857,8 +857,8 @@ function buildRoll(rng, k) {
   for (let c = 0; c < 26; c++) {
     const L = String.fromCharCode(65 + c);
     const sur = shuffled(rng, SURNAMES[L].split(' ')).slice(0, Math.max(1, k)).sort();
-    const list = sur.map(s => ({ L, t: (s === 'OBrien' ? 'O\u2019Brien' : s) + ', ' + GIVEN[hash32(L + s) % GIVEN.length] }));
-    if (L === 'V') list.unshift({ L, t: 'Vane, Ottilie', hand: true }, { L, t: 'Vane, Thea', hand: true });
+    const list = sur.map(s => ({ L, t: (s === 'OBrien' ? '오브라이언' : s) + ', ' + GIVEN[hash32(L + s) % GIVEN.length] }));
+    if (L === 'V') list.unshift({ L, t: '베인, 오틸리', hand: true }, { L, t: '베인, 테아', hand: true });
     roll.push(...list);
   }
   return roll;
@@ -866,9 +866,9 @@ function buildRoll(rng, k) {
 
 /* ---- prose ------------------------------------------------------------------------------- */
 const PROLOGUE = [
-  `The city of Quire wrote everything down: births, debts, the names of streets, and most of all the Roll, every soul it held, alphabetical, reprinted each spring. <em>A name set in type is a name kept</em>, the founders said, and for a long time it was true.`,
+  `콰이어 시는 모든 것을 기록했다. 출생, 빚, 거리의 이름, 그리고 무엇보다 명부, 즉 품고 있는 모든 영혼을 알파벳순으로 해마다 봄에 다시 인쇄했다. <em>활자로 짠 이름은 지켜진 이름이다</em>, 창립자들은 말했고, 오랫동안 그것은 사실이었다.`,
   `Then the margins began to go white. Not fog; not ash. Just the place where something ought to have been written and wasn’t. It walks the Gutter toward the Press House, and it takes the Roll one name at a time.`,
-  `You are the last compositor on Gutter Road: a case of worn type, a press with a bad tympan, and twenty-seven letters to set before morning.`,
+  `당신은 거터 로드의 마지막 조판공이다. 닳은 활자 한 상자, 틀어진 타임판이 달린 인쇄기, 아침 전에 조판해야 할 스물일곱 글자.`,
 ];
 const ENDINGS = {
   a: `Dawn on Gutter Road. The Roll is set, all of it. I carry the last forme to the Colophon and set the line I never set: =Vane, Ottilie.= Beneath it, smaller: ~Set by hand in the last hour by O. Vane, compositor of Quire, who was here.~ Somewhere down the Gutter a door opens, and a voice complains that the ink is too wet.`,
@@ -878,13 +878,13 @@ const ENDINGS = {
 const EPITAPHS = [
   `The white reaches the Colophon at the letter {L}. The Roll ends mid-line. Somewhere a page is turned, and there is nothing on it.`,
   `{L}. The last name I set is still wet. It will be the last thing anyone reads, and nobody will.`,
-  `The press goes quiet. In the margin, in a very small hand: stet. It was not enough this time.`,
+  `인쇄기가 조용해진다. 여백에, 아주 작은 글씨로: stet. 이번엔 충분하지 않았다.`,
 ];
 const HOWTO = [
-  ['Set a sort', 'Pick one from the Type Case (or press 1–5) and tap the page beside the river. On a touch screen, tap once to preview and again to set.'],
-  ['Print the chapter', 'Each chapter is one letter, and the Blank comes for that letter’s names. Hold the line and the press rolls them solid.'],
-  ['Retune on the Bench', 'A running press has a locked forme. Upgrades are only possible between chapters, so spend your ink there.'],
-  ['Names are lives', 'Every enemy that reaches the Colophon erases names. STET restores a few; DELE deletes one enemy outright.'],
+  ['활자 놓기', '활자 상자에서 하나를 고르고(또는 1–5 누름) 강 옆 페이지를 탭하세요. 터치 화면에서는 한 번 탭해 미리 보고 다시 탭해 놓습니다.'],
+  ['장 인쇄', '각 장은 한 글자이며, 공백은 그 글자의 이름들을 노립니다. 선을 지키면 인쇄기가 그것들을 단단히 굳힙니다.'],
+  ['작업대에서 재조율', '돌아가는 인쇄기는 판이 잠겨 있다. 업그레이드는 장 사이에만 가능하니 거기서 잉크를 쓰세요.'],
+  ['이름은 삶이다', 'Every enemy that reaches the Colophon erases names. STET restores a few; DELE deletes one enemy outright.'],
   ['Keys', '1–5 sorts · Space print / pause · U retune · X melt down · F speed · D dele · T stet · Esc cancel'],
 ];
 
@@ -2336,8 +2336,8 @@ R.buildPaper = function () {
   for (let i = 0; i < 14; i++) { g.fillStyle = 'rgba(21,18,29,.7)'; g.beginPath(); g.arc((r() - .5) * cs * 2.2, (r() - .5) * cs * 2.2, cs * (.02 + r() * .05), 0, TAU); g.fill(); }
   g.restore();
   g.save(); g.fillStyle = 'rgba(28,26,38,.55)'; g.font = `italic ${Math.round(cs * .24)}px ${F.serif}`;
-  if (m.axisH) { g.textAlign = e0[0] === 0 ? 'left' : 'right'; g.fillText('the Margin', e0[0] === 0 ? cs * .12 : bw - cs * .12, ey - cs * .62); }
-  else { g.textAlign = 'left'; g.fillText('the Margin', ex + cs * .62, e0[1] === 0 ? cs * .32 : bh - cs * .18); }
+  if (m.axisH) { g.textAlign = e0[0] === 0 ? 'left' : 'right'; g.fillText('여백', e0[0] === 0 ? cs * .12 : bw - cs * .12, ey - cs * .62); }
+  else { g.textAlign = 'left'; g.fillText('여백', ex + cs * .62, e0[1] === 0 ? cs * .32 : bh - cs * .18); }
   g.restore();
 
   // crop marks
@@ -2877,7 +2877,7 @@ UI.syncHud = function () {
 
   const ch = UI.chapterFor(G), n = Math.min(G.wi + 1, CHAPTER_COUNT), inWave = G.phase === 'wave';
   setText($('#chL'), ch.L); setText($('#chT'), ch.title);
-  setText($('#chS'), G.phase === 'won' ? 'The Roll is set' : G.phase === 'lost' ? 'The white reached the Colophon' : G.wi >= CHAPTER_COUNT ? 'Second printing' : `Chapter ${n} of ${CHAPTER_COUNT} · ${inWave ? 'on the press' : '작업대 열림'}`);
+  setText($('#chS'), G.phase === 'won' ? '명부가 완성되었다' : G.phase === 'lost' ? '흰색이 콜로폰에 닿았다' : G.wi >= CHAPTER_COUNT ? '두 번째 인쇄' : `Chapter ${n} of ${CHAPTER_COUNT} · ${inWave ? '인쇄기 위' : '작업대 열림'}`);
   const pips = $('#chP').children;
   for (let i = 0; i < pips.length; i++) { const c = pips[i], cls = (CH[i].boss ? 'b ' : '') + (i < G.wi ? 'd' : i === G.wi ? 'n' : ''); if (c.className !== cls) c.className = cls; }
 
@@ -2887,11 +2887,11 @@ UI.syncHud = function () {
   let label, dis = false, busy = false;
   if (G.phase === 'prep') label = `Print Chapter ${ch.L === '&' && G.wi >= CHAPTER_COUNT ? '&' : ch.L}`;
   else if (inWave) { label = UI.layout === 'wide' ? `${left} left on the press` : `${left} left`; dis = true; busy = true; }
-  else { label = G.phase === 'won' ? 'The Roll is set' : 'Press stopped'; dis = true; busy = true; }
+  else { label = G.phase === 'won' ? '명부가 완성되었다' : '인쇄기 정지'; dis = true; busy = true; }
   if (setText($('#bStartT'), label)) { /* */ }
   bs.disabled = dis || UI.modals.length > 0 || UI.phase !== 'play'; bs.classList.toggle('busy', busy);
   bs.querySelector('kbd').style.display = busy ? 'none' : '';
-  const tagT = G.phase === 'prep' ? '작업대 열림' : inWave ? 'Press running' : G.phase === 'won' ? 'Set' : 'Stopped';
+  const tagT = G.phase === 'prep' ? '작업대 열림' : inWave ? '인쇄기 작동 중' : G.phase === 'won' ? 'Set' : 'Stopped';
   if (setText(tg, tagT)) tg.className = 'tag' + (inWave ? ' live' : G.phase === 'lost' ? ' locked' : '');
 
   // wave panel body
@@ -2911,7 +2911,7 @@ UI.syncHud = function () {
     b.classList.toggle('poor', poor); b.classList.toggle('sel', UI.place === b.dataset.type);
     b.setAttribute('aria-pressed', String(UI.place === b.dataset.type));
   }
-  setText($('#caseTag'), UI.place ? 'tap the page' : '활자를 고르세요');
+  setText($('#caseTag'), UI.place ? '페이지를 탭하세요' : '활자를 고르세요');
 
   // speed
   setText($('#bSpeed'), UI.speed + '×'); $('#bSpeed').classList.toggle('on', UI.speed > 1);
@@ -2921,7 +2921,7 @@ UI.syncHud = function () {
   const bb = $('#bossBar');
   if (boss) {
     bb.hidden = false;
-    setText($('#bossName'), boss.B.name); setText($('#bossSub'), boss.type === 'blank' ? 'Hush: towers within 3 tiles fall silent' : boss.type === 'palimpsest' ? `Layer ${boss.layer + 1} of 3` : boss.B.does.split('.')[0]);
+    setText($('#bossName'), boss.B.name); setText($('#bossSub'), boss.type === 'blank' ? '고요: 3칸 이내 타워가 침묵합니다' : boss.type === 'palimpsest' ? `Layer ${boss.layer + 1} of 3` : boss.B.does.split('.')[0]);
     $('#bossFill').style.width = clamp(boss.hp / boss.maxHp * 100, 0, 100) + '%';
     bb.querySelector('.bt').classList.toggle('layers', boss.type === 'palimpsest');
   } else if (!bb.hidden) bb.hidden = true;
@@ -2946,9 +2946,9 @@ UI.contextHint = function () {
   if (UI.phase !== 'play' || !G || UI.modals.length) return '';
   const tap = UI.coarse ? 'Tap' : '클릭';
   if (UI.deleArmed) return tap + ' an enemy to delete it. Esc cancels.';
-  if (UI.place) return R.pending ? 'Tap the same spot again to set it.' : tap + ' the page beside the river to set the ' + TOWERS[UI.place].name + '. Esc cancels.';
-  if (G.wi === 0 && G.phase === 'prep') return G.towers.length === 0 ? 'Choose a sort from the Type Case, then set it on the page beside the river.' : G.towers.length < 3 ? 'Good. Set a few more, then print Chapter A.' : 'Ready? Print Chapter A.';
-  if (G.wi === 1 && G.phase === 'prep' && !UI.benchSeen) return 'The Bench is open: select a tower to retune it. The forme is locked while the press runs.';
+  if (UI.place) return R.pending ? '같은 자리를 다시 탭해 놓으세요.' : tap + ' the page beside the river to set the ' + TOWERS[UI.place].name + '. Esc cancels.';
+  if (G.wi === 0 && G.phase === 'prep') return G.towers.length === 0 ? '활자 상자에서 활자를 고른 뒤 강 옆 페이지에 놓으세요.' : G.towers.length < 3 ? '좋아요. 몇 개 더 놓은 뒤 A장을 인쇄하세요.' : '준비됐나요? A장을 인쇄하세요.';
+  if (G.wi === 1 && G.phase === 'prep' && !UI.benchSeen) return '작업대가 열렸습니다: 타워를 선택해 재조율하세요. 인쇄기가 도는 동안 판은 잠깁니다.';
   return '';
 };
 
@@ -2956,7 +2956,7 @@ UI.contextHint = function () {
 UI.renderWave = function () {
   const G = UI.G, i = G.phase === 'won' ? CHAPTER_COUNT - 1 : G.wi, info = G.waveInfo(i), def = info.def;
   $('#wvL').textContent = def.L; $('#wvT').textContent = def.title;
-  $('#wvS').textContent = G.phase === 'won' ? 'The Roll is set.' : G.phase === 'lost' ? 'The white got through.' : G.phase === 'prep' ? (def.boss ? 'A boss walks this chapter.' : 'Next on the press') : 'On the press now';
+  $('#wvS').textContent = G.phase === 'won' ? '명부가 완성되었습니다.' : G.phase === 'lost' ? '흰색이 뚫고 들어왔습니다.' : G.phase === 'prep' ? (def.boss ? '이 장에 보스가 걷습니다.' : '다음 인쇄') : '지금 인쇄 중';
   const chips = $('#wvChips'); chips.innerHTML = '';
   const order = ENEMY_ORDER.filter(t => info.counts[t]);
   const first = t => { for (let k = 0; k < i; k++) if (G.chapter(k).groups.some(g => g[0] === t)) return false; return true; };
@@ -2970,7 +2970,7 @@ UI.renderWave = function () {
 };
 
 /* ---- inspector -------------------------------------------------------------------------- */
-const TIER_NAMES = ['Set', 'Retuned I', 'Retuned II', 'Retuned III', 'Foil-stamped'];
+const TIER_NAMES = ['Set', '재조율 I', '재조율 II', '재조율 III', '박 찍힘'];
 UI.renderInsp = function () {
   const G = UI.G, el = $('#insp'), pn = $('#pInsp');
   const t = UI.sel && G.towers.indexOf(UI.sel) >= 0 ? UI.sel : (UI.sel = null);
@@ -2986,16 +2986,16 @@ UI.renderInsp = function () {
     html += `<button class="x closeX" data-act="close" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>`;
     html += `<div class="insp-head" style="--tc:${T.ink}"><canvas data-icon="${t.type}" data-tier="${t.tier}" aria-hidden="true"></canvas><div><h3>${T.name}</h3><small>${T.title} · ${TIER_NAMES[t.tier]}</small>${pips(t.tier, T)}</div></div>`;
     if (next) {
-      const lbl = block === 'ink' ? 'Not enough ink' : block === 'locked' ? 'Forme locked' : 'Retune';
+      const lbl = block === 'ink' ? '잉크가 부족합니다' : block === 'locked' ? '판 잠김' : 'Retune';
       html += `<div class="upnext"><h4>${esc(next.name)}<span>${INK_ICON.replace('<svg', '<svg style="width:12px;height:12px;color:var(--gold);vertical-align:-1px"')} ${next.cost}</span></h4><p>${esc(next.text)}</p><div class="row"><button class="btn primary" data-act="up" ${block ? 'disabled' : ''}>${block === 'locked' ? '<svg style="width:15px;height:15px" aria-hidden="true"><use href="#i-lock"/></svg>' : ''}${lbl}</button></div>`;
-      if (block === 'locked') html += `<div class="locknote"><span>The forme is locked while the press runs. Retune between chapters.</span></div>`;
+      if (block === 'locked') html += `<div class="locknote"><span>인쇄기가 도는 동안 판은 잠깁니다. 장 사이에 재조율하세요.</span></div>`;
       html += `</div>`;
-    } else html += `<div class="upnext"><h4>Fully set</h4><p>Foil-stamped and finished. Nothing left to retune.</p></div>`;
+    } else html += `<div class="upnext"><h4>완전히 조판됨</h4><p>박을 찍어 마무리했습니다. 더 재조율할 것이 없습니다.</p></div>`;
     html += kv(T.stats(s));
     if (t.buff.rate > 0) html += `<div class="kills" style="color:var(--teal);font-style:normal;font-weight:700">Ornamented: fires ${Math.round(t.buff.rate * 100)}% faster${t.buff.dmg ? ', hits ' + Math.round(t.buff.dmg * 100) + '% harder' : ''}</div>`;
     if (attacker) html += `<div class="seg" role="group" aria-label="타겟 우선순위">${[['first', 'First'], ['last', 'Last'], ['strong', 'Strongest'], ['fast', 'Swiftest']].map(([k, l]) => `<button type="button" data-prio="${k}" class="${t.prio === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
     const armed = UI.sellArmed > 0;
-    html += `<div class="row" style="margin-top:9px;display:flex"><button class="btn small ${armed ? 'danger' : ''}" data-act="sell" style="flex:1">${armed ? 'Really melt down?' : 'Melt down'} \u00B7 +${sellV} ink</button></div>`;
+    html += `<div class="row" style="margin-top:9px;display:flex"><button class="btn small ${armed ? 'danger' : ''}" data-act="sell" style="flex:1">${armed ? '정말 녹일까요?' : '녹이기'} \u00B7 +${sellV} ink</button></div>`;
     html += upl(T, t.tier);
     html += `<div class="kills">Struck for ${fmt(t.dealt)} \u00B7 ${t.kills} felled</div>`;
     pn.classList.toggle('open', stackMode);
@@ -3006,7 +3006,7 @@ UI.renderInsp = function () {
     html += `<p class="lore">${esc(T.lore)}</p>` + kv(T.stats(s)) + `<div class="segl">Four retunings</div>` + upl(T, 0);
     pn.classList.remove('open');
   } else {
-    html += `<div class="empty"><b>Nothing chosen.</b> Pick a sort from the Type Case and set it on the page, or select one you have already set.<br><em>Between chapters the Bench opens and every sort can be retuned, four times each.</em></div>`;
+    html += `<div class="empty"><b>선택된 것 없음.</b> 활자 상자에서 활자를 골라 페이지에 놓거나, 이미 놓은 것을 선택하세요.<br><em>장 사이에 작업대가 열리며 모든 활자를 각각 네 번 재조율할 수 있습니다.</em></div>`;
     pn.classList.remove('open');
   }
   el.innerHTML = html; paintIcons(el);
@@ -3093,7 +3093,7 @@ UI.errataTab = function (tab) {
     const G = UI.G, upto = G ? Math.min(G.wi + 1, CHAPTER_COUNT) : 0;
     const items = [];
     for (let i = 0; i < CHAPTER_COUNT; i++) items.push(`<div class="note ${i < upto || (G && G.phase === 'won') ? '' : 'future'}"><span class="drop">${CH[i].L}</span><div><b>${esc(CH[i].title)}</b><p>${i < upto || (G && G.phase === 'won') ? noteHTML(CH[i].note, i) : '▮▮▮▮▮▮▮▮'}</p></div></div>`);
-    h = '<div class="notes">' + items.slice(0, Math.max(upto, 1)).join('') + (upto < CHAPTER_COUNT ? '<div class="emptynote">Further notes are written as chapters are printed.</div>' : '') + '</div>';
+    h = '<div class="notes">' + items.slice(0, Math.max(upto, 1)).join('') + (upto < CHAPTER_COUNT ? '<div class="emptynote">장이 인쇄될수록 추가 메모가 적힙니다.</div>' : '') + '</div>';
   }
   body.innerHTML = h; paintIcons(body); applyRedaction(body);
 };
@@ -3114,7 +3114,7 @@ UI.showEnd = function (won) {
     $('#endText').innerHTML = noteHTML(ENDINGS[tier], 99);
     $('#eMore').hidden = false;
   } else {
-    $('#endT').textContent = 'The Roll ends here';
+    $('#endT').textContent = '명부는 여기서 끝난다';
     const L = CH[Math.min(G.wi, CHAPTER_COUNT - 1)].L;
     $('#endText').innerHTML = esc(EPITAPHS[G.seed % EPITAPHS.length].replace('{L}', L));
     $('#eMore').hidden = true;
@@ -3132,7 +3132,7 @@ UI.onEvent = function (ev) {
     case 'waveClear': {
       UI.sig.wave = null; UI.sig.insp = null;
       if (G.wi < CHAPTER_COUNT || G.endless) setTimeout(() => { if (UI.G === G && G.phase === 'prep') showToast(G.wi); }, 900);
-      if (ev.gotDele || ev.gotStet) R.floater(R.bw / R.cs / 2, R.bh / R.cs * .3, ev.gotStet ? '+ 1 stet' : '+ 1 dele', ev.gotStet ? C.teal : C.red, .5, 'italic');
+      if (ev.gotDele || ev.gotStet) R.floater(R.bw / R.cs / 2, R.bh / R.cs * .3, ev.gotStet ? '+ 스텟 1' : '+ 삭제 1', ev.gotStet ? C.teal : C.red, .5, 'italic');
       break;
     }
     case 'won': R.printAll(); UI.endT = setTimeout(() => UI.showEnd(true), 3200); break;
@@ -3240,8 +3240,8 @@ UI.tapCell = function (c, touch) {
 UI.kbDescribe = function (cx, cy) {
   const G = UI.G, t = G.towerAt(cx, cy), pos = 'Row ' + (cy + 1) + ', column ' + (cx + 1) + '. ';
   if (t) return pos + TOWERS[t.type].name + ', ' + TIER_NAMES[t.tier] + '. Enter selects it.';
-  if (G.map.cell[G.idx(cx, cy)] === 1) return pos + 'The river. Nothing can be set here.';
-  return pos + (UI.place ? 'Free. Enter sets the ' + TOWERS[UI.place].name + ' here.' : 'Free page.');
+  if (G.map.cell[G.idx(cx, cy)] === 1) return pos + '강. 여기엔 놓을 수 없습니다.';
+  return pos + (UI.place ? 'Free. Enter sets the ' + TOWERS[UI.place].name + ' here.' : '빈 페이지.');
 };
 UI.kbMove = function (dx, dy) {
   const G = UI.G; if (!G) return;

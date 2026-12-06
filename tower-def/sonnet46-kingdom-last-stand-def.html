@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kingdom's Last Stand 🏰</title>
+<title>왕국의 마지막 저항 🏰</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -234,16 +234,16 @@ body{background:#1a1a2e;font-family:'Nunito',sans-serif;overflow:auto;user-selec
 <div id="app">
   <div id="sidebar">
     <div class="logo">
-      <div class="logo-title">🏰 Last Stand</div>
-      <div class="logo-sub">Kingdom Tower Defense</div>
+      <div class="logo-title">🏰 마지막 저항</div>
+      <div class="logo-sub">왕국 타워 디펜스</div>
     </div>
 
-    <div class="sec-title">🗼 Build Towers</div>
+    <div class="sec-title">🗼 타워 건설</div>
     <div id="towerList"></div>
 
-    <div class="sec-title">ℹ️ Selected Tower</div>
+    <div class="sec-title">ℹ️ 선택한 타워</div>
     <div id="infoPanel">
-      <div id="infoTitle" style="color:#8b949e">Click a cell to place a tower</div>
+      <div id="infoTitle" style="color:#8b949e">칸을 클릭해 타워를 배치하세요</div>
       <div id="infoStats"></div>
       <div id="upgradeArea"></div>
     </div>
@@ -272,7 +272,7 @@ body{background:#1a1a2e;font-family:'Nunito',sans-serif;overflow:auto;user-selec
           <div class="hud-val" id="killVal">0</div>
         </div>
       </div>
-      <div id="waveInfo">Wave 0 / 25</div>
+      <div id="waveInfo">웨이브 0 / 25</div>
       <div class="speed-group">
         <button class="spd-btn active" id="spd1" onclick="setSpeed(1)">1×</button>
         <button class="spd-btn" id="spd2" onclick="setSpeed(2)">2×</button>
@@ -290,11 +290,11 @@ body{background:#1a1a2e;font-family:'Nunito',sans-serif;overflow:auto;user-selec
     <div class="ov-emoji">🏰</div>
     <div class="ov-title">왕국의 마지막 저항</div>
     <div class="ov-msg">
-      Defend your kingdom with <strong>5 unique towers</strong>, each with 4 upgrades.<br>
-      생존 <strong>25 waves</strong> of increasingly fierce enemies.<br><br>
-      <em style="color:#58a6ff">🖱 Click the grid to place towers · Click towers to upgrade or sell</em>
+      Defend your kingdom with <strong>고유 타워 5종</strong>, 각각 업그레이드 4개.<br>
+      생존 <strong>25웨이브</strong> 점점 사나워지는 적.<br><br>
+      <em style="color:#58a6ff">🖱 격자를 클릭해 타워 배치 · 타워를 클릭해 업그레이드 또는 판매</em>
     </div>
-    <button class="ov-btn" onclick="closeStartScreen()">⚔️ Begin Campaign</button>
+    <button class="ov-btn" onclick="closeStartScreen()">⚔️ 원정 시작</button>
   </div>
 </div>
 
@@ -304,11 +304,11 @@ body{background:#1a1a2e;font-family:'Nunito',sans-serif;overflow:auto;user-selec
     <div class="ov-emoji" id="ovEmoji">💀</div>
     <div class="ov-title" id="ovTitle">게임 오버</div>
     <div class="ov-msg" id="ovMsg"></div>
-    <button class="ov-btn" onclick="restartGame()">🔄 Play Again</button>
+    <button class="ov-btn" onclick="restartGame()">🔄 다시 플레이</button>
   </div>
 </div>
 
-<div id="waveBanner">🎉 Wave Complete!</div>
+<div id="waveBanner">🎉 웨이브 완료!</div>
 <div id="tooltip"></div>
 
 <script>
@@ -325,25 +325,25 @@ const TDEFS = {
   archer:{
     id:'archer', name:'Archer', emoji:'🏹',
     bodyColor:'#8b5e34', roofColor:'#6b4226', accentColor:'#c4a265',
-    cost:75, desc:'Fast, single-target',
+    cost:75, desc:'빠른 단일 대상',
     levels:[
-      {name:'Archer Tower',   dmg:12,  range:3.5, rate:900,  cost:0,   desc:'Basic arrows',       special:null},
-      {name:'Hunter Post',    dmg:20,  range:4.0, rate:800,  cost:80,  desc:'+dmg, +range',        special:null},
-      {name:'Ranger Outpost', dmg:32,  range:4.5, rate:640,  cost:150, desc:'Rapid fire',          special:null},
-      {name:'Marksman Fort',  dmg:55,  range:5.0, rate:490,  cost:260, desc:'Piercing arrows',     special:{pierce:true}},
-      {name:'Legendary Keep', dmg:90,  range:5.5, rate:360,  cost:420, desc:'Max power pierce',    special:{pierce:true}},
+      {name:'궁수 타워',   dmg:12,  range:3.5, rate:900,  cost:0,   desc:'기본 화살',       special:null},
+      {name:'사냥꾼 초소',    dmg:20,  range:4.0, rate:800,  cost:80,  desc:'+피해, +사거리',        special:null},
+      {name:'레인저 전초기지', dmg:32,  range:4.5, rate:640,  cost:150, desc:'속사',          special:null},
+      {name:'명사수 요새',  dmg:55,  range:5.0, rate:490,  cost:260, desc:'관통 화살',     special:{pierce:true}},
+      {name:'전설의 성채', dmg:90,  range:5.5, rate:360,  cost:420, desc:'최대 위력 관통',    special:{pierce:true}},
     ]
   },
   cannon:{
     id:'cannon', name:'Cannon', emoji:'💣',
     bodyColor:'#5a5a5a', roofColor:'#404040', accentColor:'#999',
-    cost:125, desc:'Splash damage',
+    cost:125, desc:'범위 피해',
     levels:[
-      {name:'Cannon Tower',   dmg:40,  range:3.0, rate:2200,cost:0,   desc:'Area explosion',      special:{splash:1.2}},
-      {name:'Howitzer Post',  dmg:65,  range:3.3, rate:2000,cost:130, desc:'Bigger blast',         special:{splash:1.5}},
-      {name:'Artillery Fort', dmg:105, range:3.6, rate:1800,cost:240, desc:'Heavy ordnance',       special:{splash:1.9}},
-      {name:'Siege Bastion',  dmg:170, range:4.0, rate:1600,cost:400, desc:'Massive explosion',    special:{splash:2.4}},
-      {name:'Doomsday Cannon',dmg:280, range:4.4, rate:1400,cost:650, desc:'Devastating blast',    special:{splash:3.0}},
+      {name:'대포 타워',   dmg:40,  range:3.0, rate:2200,cost:0,   desc:'범위 폭발',      special:{splash:1.2}},
+      {name:'곡사포 초소',  dmg:65,  range:3.3, rate:2000,cost:130, desc:'더 큰 폭발',         special:{splash:1.5}},
+      {name:'포병 요새', dmg:105, range:3.6, rate:1800,cost:240, desc:'중화기',       special:{splash:1.9}},
+      {name:'공성 보루',  dmg:170, range:4.0, rate:1600,cost:400, desc:'거대한 폭발',    special:{splash:2.4}},
+      {name:'종말의 대포',dmg:280, range:4.4, rate:1400,cost:650, desc:'파괴적 폭발',    special:{splash:3.0}},
     ]
   },
   frost:{
@@ -351,35 +351,35 @@ const TDEFS = {
     bodyColor:'#1d6ae5', roofColor:'#1a5cbf', accentColor:'#7eb8ff',
     cost:100, desc:'적 둔화',
     levels:[
-      {name:'Frost Tower',    dmg:8,   range:3.2, rate:1400,cost:0,   desc:'Chills enemies',      special:{slow:0.40}},
-      {name:'Ice Spire',      dmg:14,  range:3.5, rate:1250,cost:110, desc:'Deeper chill',        special:{slow:0.55}},
-      {name:'Blizzard Post',  dmg:22,  range:4.0, rate:1100,cost:200, desc:'Wide freezing aura',  special:{slow:0.66}},
-      {name:'Permafrost Fort',dmg:34,  range:4.5, rate:960, cost:330, desc:'Near-frozen enemies', special:{slow:0.78}},
-      {name:'절대 영도',  dmg:52,  range:5.0, rate:850, cost:520, desc:'Enemies barely move', special:{slow:0.90}},
+      {name:'서리 타워',    dmg:8,   range:3.2, rate:1400,cost:0,   desc:'적을 얼립니다',      special:{slow:0.40}},
+      {name:'얼음 첨탑',      dmg:14,  range:3.5, rate:1250,cost:110, desc:'더 깊은 냉기',        special:{slow:0.55}},
+      {name:'눈보라 초소',  dmg:22,  range:4.0, rate:1100,cost:200, desc:'넓은 동결 오라',  special:{slow:0.66}},
+      {name:'영구동토 요새',dmg:34,  range:4.5, rate:960, cost:330, desc:'거의 얼어붙은 적', special:{slow:0.78}},
+      {name:'절대 영도',  dmg:52,  range:5.0, rate:850, cost:520, desc:'적이 거의 움직이지 못함', special:{slow:0.90}},
     ]
   },
   tesla:{
-    id:'tesla', name:'Tesla', emoji:'⚡',
+    id:'tesla', name:'테슬라', emoji:'⚡',
     bodyColor:'#5b21b6', roofColor:'#4c1d95', accentColor:'#a78bfa',
     cost:150, desc:'연쇄 번개',
     levels:[
-      {name:'테슬라 코일',     dmg:25,  range:3.0, rate:1600,cost:0,   desc:'Hits 2 enemies',      special:{chain:2}},
-      {name:'Storm Coil',     dmg:40,  range:3.4, rate:1450,cost:150, desc:'Hits 3 enemies',      special:{chain:3}},
-      {name:'Thunder Tower',  dmg:62,  range:3.8, rate:1250,cost:280, desc:'Hits 4 enemies',      special:{chain:4}},
-      {name:'Lightning Spire',dmg:98,  range:4.3, rate:1050,cost:460, desc:'Hits 5 enemies',      special:{chain:5}},
-      {name:'Zeus Throne',    dmg:155, range:4.9, rate:850, cost:720, desc:'Hits 7 enemies',      special:{chain:7}},
+      {name:'테슬라 코일',     dmg:25,  range:3.0, rate:1600,cost:0,   desc:'적 2명 타격',      special:{chain:2}},
+      {name:'폭풍 코일',     dmg:40,  range:3.4, rate:1450,cost:150, desc:'적 3명 타격',      special:{chain:3}},
+      {name:'천둥 타워',  dmg:62,  range:3.8, rate:1250,cost:280, desc:'적 4명 타격',      special:{chain:4}},
+      {name:'번개 첨탑',dmg:98,  range:4.3, rate:1050,cost:460, desc:'적 5명 타격',      special:{chain:5}},
+      {name:'제우스의 왕좌',    dmg:155, range:4.9, rate:850, cost:720, desc:'적 7명 타격',      special:{chain:7}},
     ]
   },
   inferno:{
-    id:'inferno', name:'Inferno', emoji:'🔥',
+    id:'inferno', name:'인페르노', emoji:'🔥',
     bodyColor:'#b91c1c', roofColor:'#991b1b', accentColor:'#f97316',
-    cost:175, desc:'Burns over time',
+    cost:175, desc:'지속 화상',
     levels:[
-      {name:'Torch Tower',    dmg:15,  range:2.8, rate:1800,cost:0,   desc:'Ignites enemies',     special:{burn:4,bdmg:3}},
-      {name:'Blaze Post',     dmg:24,  range:3.1, rate:1600,cost:160, desc:'Hotter flames',        special:{burn:5,bdmg:5}},
-      {name:'Inferno Keep',   dmg:38,  range:3.4, rate:1400,cost:300, desc:'Intense heat',         special:{burn:6,bdmg:8}},
-      {name:'Hellfire Fort',  dmg:60,  range:3.8, rate:1200,cost:480, desc:'Devastating burns',    special:{burn:7,bdmg:13}},
-      {name:'Solar Furnace',  dmg:95,  range:4.3, rate:1000,cost:750, desc:'Star-hot inferno',     special:{burn:9,bdmg:20}},
+      {name:'횃불 타워',    dmg:15,  range:2.8, rate:1800,cost:0,   desc:'적에게 불을 붙입니다',     special:{burn:4,bdmg:3}},
+      {name:'불꽃 초소',     dmg:24,  range:3.1, rate:1600,cost:160, desc:'더 뜨거운 불꽃',        special:{burn:5,bdmg:5}},
+      {name:'지옥불 성채',   dmg:38,  range:3.4, rate:1400,cost:300, desc:'강렬한 열기',         special:{burn:6,bdmg:8}},
+      {name:'지옥불 요새',  dmg:60,  range:3.8, rate:1200,cost:480, desc:'파괴적 화상',    special:{burn:7,bdmg:13}},
+      {name:'태양 용광로',  dmg:95,  range:4.3, rate:1000,cost:750, desc:'별처럼 뜨거운 업화',     special:{burn:9,bdmg:20}},
     ]
   }
 };
@@ -391,18 +391,18 @@ const TOWER_ORDER = ['archer','cannon','frost','tesla','inferno'];
 // ═══════════════════════════════════════════════════════════════
 const EDEFS = {
   goblin:     {name:'Goblin',      hp:60,   spd:85,  reward:5,  sz:10, col:'#4ade80', armor:0,  boss:false, eyes:'#1a1a1a'},
-  runner:     {name:'Runner',      hp:45,   spd:155, reward:7,  sz:9,  col:'#facc15', armor:0,  boss:false, eyes:'#1a1a1a'},
+  runner:     {name:'달리기꾼',      hp:45,   spd:155, reward:7,  sz:9,  col:'#facc15', armor:0,  boss:false, eyes:'#1a1a1a'},
   orc:        {name:'Orc',         hp:180,  spd:60,  reward:10, sz:13, col:'#818cf8', armor:0,  boss:false, eyes:'#ff2222'},
-  skeleton:   {name:'Skeleton',    hp:70,   spd:105, reward:8,  sz:10, col:'#e2e8f0', armor:0,  boss:false, eyes:'#666'},
+  skeleton:   {name:'해골',    hp:70,   spd:105, reward:8,  sz:10, col:'#e2e8f0', armor:0,  boss:false, eyes:'#666'},
   troll:      {name:'Troll',       hp:420,  spd:42,  reward:18, sz:15, col:'#34d399', armor:8,  boss:false, eyes:'#dc2626'},
-  darkelf:    {name:'Dark Elf',    hp:130,  spd:125, reward:12, sz:11, col:'#c084fc', armor:0,  boss:false, eyes:'#fbbf24'},
+  darkelf:    {name:'다크 엘프',    hp:130,  spd:125, reward:12, sz:11, col:'#c084fc', armor:0,  boss:false, eyes:'#fbbf24'},
   bat:        {name:'Bat',         hp:55,   spd:170, reward:9,  sz:9,  col:'#475569', armor:0,  boss:false, eyes:'#ff0000'},
-  witch:      {name:'Witch',       hp:260,  spd:72,  reward:22, sz:12, col:'#ec4899', armor:12, boss:false, eyes:'#7c3aed'},
-  golem:      {name:'Stone Golem', hp:950,  spd:28,  reward:38, sz:17, col:'#94a3b8', armor:18, boss:false, eyes:'#f97316'},
-  ogre:       {name:'Ogre',        hp:640,  spd:38,  reward:28, sz:16, col:'#a16207', armor:10, boss:false, eyes:'#fbbf24'},
-  dragon:     {name:'Dragon',      hp:1250, spd:55,  reward:65, sz:18, col:'#f97316', armor:22, boss:false, eyes:'#fef08a'},
-  boss_orc:   {name:'War Chief',   hp:2200, spd:48,  reward:120,sz:22, col:'#1e293b', armor:35, boss:true,  eyes:'#ef4444'},
-  boss_troll: {name:'Titan Troll', hp:5500, spd:30,  reward:250,sz:26, col:'#0f766e', armor:55, boss:true,  eyes:'#facc15'},
+  witch:      {name:'마녀',       hp:260,  spd:72,  reward:22, sz:12, col:'#ec4899', armor:12, boss:false, eyes:'#7c3aed'},
+  golem:      {name:'돌 골렘', hp:950,  spd:28,  reward:38, sz:17, col:'#94a3b8', armor:18, boss:false, eyes:'#f97316'},
+  ogre:       {name:'오우거',        hp:640,  spd:38,  reward:28, sz:16, col:'#a16207', armor:10, boss:false, eyes:'#fbbf24'},
+  dragon:     {name:'드래곤',      hp:1250, spd:55,  reward:65, sz:18, col:'#f97316', armor:22, boss:false, eyes:'#fef08a'},
+  boss_orc:   {name:'전쟁 족장',   hp:2200, spd:48,  reward:120,sz:22, col:'#1e293b', armor:35, boss:true,  eyes:'#ef4444'},
+  boss_troll: {name:'타이탄 트롤', hp:5500, spd:30,  reward:250,sz:26, col:'#0f766e', armor:55, boss:true,  eyes:'#facc15'},
 };
 
 // ═══════════════════════════════════════════════════════════════
@@ -578,7 +578,7 @@ function restartGame() {
   document.getElementById('gameOverlay').classList.remove('show');
   document.getElementById('waveBtn').textContent = '▶ 웨이브 1 시작';
   document.getElementById('waveBtn').disabled = false;
-  document.getElementById('waveInfo').textContent = 'Wave 0 / 25';
+  document.getElementById('waveInfo').textContent = '웨이브 0 / 25';
   setSpeed(1);
 }
 
@@ -936,7 +936,7 @@ function triggerGameOver(won) {
   gameOver = true; waveActive = false;
   const ov = document.getElementById('gameOverlay');
   document.getElementById('ovEmoji').textContent = won ? '🏆' : '💀';
-  document.getElementById('ovTitle').textContent = won ? '승리!' : 'Kingdom Fallen';
+  document.getElementById('ovTitle').textContent = won ? '승리!' : '왕국 함락';
   document.getElementById('ovMsg').innerHTML = won
     ? `You defended the kingdom through all 25 waves!<br>
        <div style="margin-top:12px">
@@ -1520,7 +1520,7 @@ function buildInfoPanel(tower) {
     btn.onclick = () => { upgradeTower(tower.col, tower.row); buildInfoPanel(grid[tower.row][tower.col]); };
     upgArea.appendChild(btn);
   } else {
-    upgArea.innerHTML = '<div class="max-badge">★ MAX LEVEL</div>';
+    upgArea.innerHTML = '<div class="max-badge">★ 최대 레벨</div>';
   }
 
   const sell = document.createElement('button');

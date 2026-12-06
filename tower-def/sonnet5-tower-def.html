@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Abyssal Bloom — Bioluminescent Reef Defense</title>
+<title>어비설 블룸 — 생물발광 산호초 방어</title>
 <style>
 :root{
   --abyss:#050b1a;
@@ -199,8 +199,8 @@ canvas{display:block;width:100%;height:auto;border-radius:14px;cursor:crosshair;
     <div id="brand">
       <span class="logo">🫧</span>
       <div>
-        <div class="title">ABYSSAL BLOOM</div>
-        <div class="subtitle">Bioluminescent Reef Defense</div>
+        <div class="title">어비설 블룸</div>
+        <div class="subtitle">생물발광 산호초 방어</div>
       </div>
     </div>
     <div class="pill gold"><span class="ic">💰</span><span class="hud-num" id="goldDisplay">0</span></div>
@@ -221,13 +221,13 @@ canvas{display:block;width:100%;height:auto;border-radius:14px;cursor:crosshair;
         <div class="overlay" id="startOverlay">
           <div class="card">
             <h1>심연의 꽃</h1>
-            <div class="tag">Bioluminescent Reef Defense</div>
-            <p>Deep in a lightless trench, a living reef still glows — its <strong>Heart</strong> pulses faint and warm at the tunnel's end. Things have noticed. Things are coming.</p>
-            <p>Grow your reef guardians along the current, hold the line across <strong>20 waves</strong>, and keep the Heart beating. Upgrade between waves. Spend wisely — the deep does not.</p>
-            <div class="statrow"><span>Starting gold</span><span class="hud-num" style="color:var(--gold)">250</span></div>
-            <div class="statrow"><span>Starting lives</span><span class="hud-num" style="color:var(--coral)">20</span></div>
-            <button class="bigbtn" id="startBtn">Dive In ▶</button>
-            <button class="bigbtn secondary" id="rerollBtn" style="margin-top:8px;">🔀 New Trench Layout</button>
+            <div class="tag">생물발광 산호초 방어</div>
+            <p>빛 없는 해구 깊은 곳에서 살아 있는 산호초가 여전히 빛난다. 그  <strong>Heart</strong> 가 터널 끝에서 희미하고 따뜻하게 맥동한다. 무언가가 눈치챘다. 무언가가 오고 있다.</p>
+            <p>해류를 따라 산호초 수호자를 키우고,  <strong>20웨이브</strong>동안 방어선을 지켜 심장이 계속 뛰게 하세요. 웨이브 사이에 업그레이드하세요. 현명하게 쓰세요. 심해는 그렇지 않습니다.</p>
+            <div class="statrow"><span>시작 골드</span><span class="hud-num" style="color:var(--gold)">250</span></div>
+            <div class="statrow"><span>시작 생명</span><span class="hud-num" style="color:var(--coral)">20</span></div>
+            <button class="bigbtn" id="startBtn">뛰어들기 ▶</button>
+            <button class="bigbtn secondary" id="rerollBtn" style="margin-top:8px;">🔀 새 해구 배치</button>
           </div>
         </div>
 
@@ -236,10 +236,10 @@ canvas{display:block;width:100%;height:auto;border-radius:14px;cursor:crosshair;
             <h1 id="endTitle">—</h1>
             <div class="tag" id="endTag">—</div>
             <p id="endText"></p>
-            <div class="statrow"><span>Waves survived</span><span class="hud-num" id="endWaves">0</span></div>
-            <div class="statrow"><span>Towers built</span><span class="hud-num" id="endTowers">0</span></div>
-            <div class="statrow"><span>Gold earned</span><span class="hud-num" id="endGold">0</span></div>
-            <button class="bigbtn" id="restartBtn">Try Again ▶</button>
+            <div class="statrow"><span>버틴 웨이브</span><span class="hud-num" id="endWaves">0</span></div>
+            <div class="statrow"><span>지은 타워</span><span class="hud-num" id="endTowers">0</span></div>
+            <div class="statrow"><span>번 골드</span><span class="hud-num" id="endGold">0</span></div>
+            <button class="bigbtn" id="restartBtn">다시 도전 ▶</button>
           </div>
         </div>
       </div>
@@ -247,26 +247,26 @@ canvas{display:block;width:100%;height:auto;border-radius:14px;cursor:crosshair;
 
     <aside id="sidebar">
       <section class="panel" id="buildPanel">
-        <h3>건설 <span class="sm" id="buildHint">tap a creature, then a reef tile</span></h3>
+        <h3>건설 <span class="sm" id="buildHint">생물을 탭한 뒤 산호 타일을 탭하세요</span></h3>
         <div class="towerGrid" id="towerGrid"></div>
       </section>
 
       <section class="panel hidden" id="infoPanel"></section>
 
       <section class="panel" id="wavePanel">
-        <h3>Current Status</h3>
+        <h3>현재 상태</h3>
         <div class="prepWrap" id="prepWrap">
           <div id="prepTimerBig">--</div>
-          <button class="bigbtn" id="startWaveBtn" style="margin-top:8px;">Start Wave Now ▶</button>
+          <button class="bigbtn" id="startWaveBtn" style="margin-top:8px;">지금 웨이브 시작 ▶</button>
           <div class="upnext" id="upNext"></div>
         </div>
         <div class="prepWrap hidden" id="duringWrap" style="text-align:center;color:var(--foam-dim);font-size:12px;">
-          Wave in progress — defend the Heart!
+          웨이브 진행 중 — 심장을 지키세요!
         </div>
       </section>
 
       <section class="panel" id="logPanel">
-        <h3>Depth Log</h3>
+        <h3>심도 기록</h3>
         <div id="log"></div>
       </section>
     </aside>
@@ -416,63 +416,63 @@ function posAtDistance(meta, d){
    ========================================================================= */
 const TOWER_TYPES={
   lantern:{
-    name:'Lantern Angler', icon:'🏮', cost:100, singleTarget:true,
-    desc:'Lures and shocks one foe. Slows on hit.',
-    flavor:'A patient hunter. Its lure glows brighter the angrier it gets.',
+    name:'랜턴 아귀', icon:'🏮', cost:100, singleTarget:true,
+    desc:'적 하나를 유인하고 감전시킵니다. 적중 시 둔화.',
+    flavor:'참을성 있는 사냥꾼. 화낼수록 미끼가 더 밝게 빛난다.',
     levels:[
       {dmg:16, range:130, rate:1.0, slowPct:0.30, slowDur:0.8, chain:0, splashR:0},
-      {dmg:24, range:140, rate:1.0, slowPct:0.35, slowDur:1.0, chain:0, cost:70, label:'Brighter Lure'},
-      {dmg:34, range:150, rate:1.1, slowPct:0.40, slowDur:1.1, chain:1, cost:130, label:'Shock Bite'},
-      {dmg:48, range:165, rate:1.15,slowPct:0.50, slowDur:1.3, chain:1, cost:200, label:'Hypnotic Glow'},
-      {dmg:80, range:180, rate:1.2, slowPct:0.65, slowDur:1.6, chain:2, cost:320, label:'Abyssal Lure', ultimate:true}
+      {dmg:24, range:140, rate:1.0, slowPct:0.35, slowDur:1.0, chain:0, cost:70, label:'더 밝은 미끼'},
+      {dmg:34, range:150, rate:1.1, slowPct:0.40, slowDur:1.1, chain:1, cost:130, label:'전기 물기'},
+      {dmg:48, range:165, rate:1.15,slowPct:0.50, slowDur:1.3, chain:1, cost:200, label:'최면 불빛'},
+      {dmg:80, range:180, rate:1.2, slowPct:0.65, slowDur:1.6, chain:2, cost:320, label:'심연의 미끼', ultimate:true}
     ]
   },
   ray:{
-    name:'Voltaic Ray', icon:'⚡', cost:130, singleTarget:false,
-    desc:'Chains lightning across nearby foes.',
-    flavor:'Coiled and crackling. Never fires just once if it can help it.',
+    name:'전압 가오리', icon:'⚡', cost:130, singleTarget:false,
+    desc:'근처 적들에게 번개를 연쇄합니다.',
+    flavor:'똬리를 틀고 지직거린다. 가능하면 한 번만 쏘는 법이 없다.',
     levels:[
       {dmg:14, range:115, rate:1.6, chain:2, chainRange:70},
-      {dmg:18, range:120, rate:1.7, chain:3, chainRange:75, cost:85, label:'Extra Coil'},
+      {dmg:18, range:120, rate:1.7, chain:3, chainRange:75, cost:85, label:'추가 코일'},
       {dmg:24, range:125, rate:1.8, chain:4, chainRange:80, cost:150, label:'Overcharge'},
-      {dmg:30, range:135, rate:1.9, chain:5, chainRange:90, stun:0.15, cost:230, label:'Stormcell'},
-      {dmg:42, range:150, rate:2.0, chain:8, chainRange:110,stun:0.25, cost:360, label:'Tempest Ray', ultimate:true}
+      {dmg:30, range:135, rate:1.9, chain:5, chainRange:90, stun:0.15, cost:230, label:'폭풍 셀'},
+      {dmg:42, range:150, rate:2.0, chain:8, chainRange:110,stun:0.25, cost:360, label:'폭풍 가오리', ultimate:true}
     ]
   },
   ink:{
-    name:'Inkcloud Squid', icon:'🦑', cost:115, singleTarget:false,
-    desc:'Lobs a lingering poison cloud that slows.',
-    flavor:'Shy until provoked. Then the whole current turns black.',
+    name:'먹물구름 오징어', icon:'🦑', cost:115, singleTarget:false,
+    desc:'둔화시키는 오래가는 독구름을 던집니다.',
+    flavor:'건드리기 전엔 수줍다. 그러면 해류 전체가 검어진다.',
     levels:[
       {dmg:6, range:120, rate:0.8, radius:55, dur:2.5, slowPct:0.15, mark:0},
-      {dmg:9, range:125, rate:0.8, radius:62, dur:3.0, slowPct:0.18, mark:0, cost:75, label:'Thicker Ink'},
-      {dmg:13,range:130, rate:0.8, radius:68, dur:3.5, slowPct:0.22, mark:0, cost:140, label:'Caustic Brew'},
-      {dmg:17,range:140, rate:0.85,radius:75, dur:4.0, slowPct:0.25, mark:0.15, cost:215, label:'Blinding Ink'},
-      {dmg:26,range:150, rate:0.9, radius:85, dur:4.5, slowPct:0.30, mark:0.25, pulse:true, cost:340, label:"Kraken's Cloud", ultimate:true}
+      {dmg:9, range:125, rate:0.8, radius:62, dur:3.0, slowPct:0.18, mark:0, cost:75, label:'더 짙은 먹물'},
+      {dmg:13,range:130, rate:0.8, radius:68, dur:3.5, slowPct:0.22, mark:0, cost:140, label:'부식성 양조'},
+      {dmg:17,range:140, rate:0.85,radius:75, dur:4.0, slowPct:0.25, mark:0.15, cost:215, label:'눈멀게 하는 먹물'},
+      {dmg:26,range:150, rate:0.9, radius:85, dur:4.5, slowPct:0.30, mark:0.25, pulse:true, cost:340, label:"크라켄의 구름", ultimate:true}
     ]
   },
   puffer:{
-    name:'Pufferspike Cannon', icon:'🐡', cost:95, singleTarget:false,
-    desc:'Splash damage that slows groups of foes.',
-    flavor:'Calm right up until it really, really is not.',
+    name:'복어가시 대포', icon:'🐡', cost:95, singleTarget:false,
+    desc:'적 무리를 둔화시키는 범위 피해.',
+    flavor:'정말, 정말 아닐 때까지는 고요하다.',
     levels:[
       {dmg:20, range:110, rate:0.9, splashR:45, slowPct:0.20, slowDur:0.6, shots:1},
-      {dmg:28, range:115, rate:0.9, splashR:50, slowPct:0.25, slowDur:0.7, shots:1, cost:65, label:'Bigger Bang'},
-      {dmg:38, range:125, rate:0.95,splashR:55, slowPct:0.30, slowDur:0.8, shots:1, cost:120, label:'Sharper Spines'},
+      {dmg:28, range:115, rate:0.9, splashR:50, slowPct:0.25, slowDur:0.7, shots:1, cost:65, label:'더 큰 펑'},
+      {dmg:38, range:125, rate:0.95,splashR:55, slowPct:0.30, slowDur:0.8, shots:1, cost:120, label:'더 날카로운 가시'},
       {dmg:50, range:130, rate:1.0, splashR:60, slowPct:0.35, slowDur:0.9, shots:3, cost:185, label:'Barrage'},
-      {dmg:65, range:140, rate:1.0, splashR:70, slowPct:0.40, slowDur:1.0, shots:3, shrapnel:true, cost:290, label:'Detonating Spines', ultimate:true}
+      {dmg:65, range:140, rate:1.0, splashR:70, slowPct:0.40, slowDur:1.0, shots:3, shrapnel:true, cost:290, label:'폭발하는 가시', ultimate:true}
     ]
   },
   coral:{
-    name:'Coral Sentinel', icon:'🪸', cost:160, singleTarget:true,
-    desc:'Slow, devastating bite. Can clamp foes still.',
-    flavor:'Ancient, patient, and built like a vault door.',
+    name:'산호 파수꾼', icon:'🪸', cost:160, singleTarget:true,
+    desc:'느리고 파괴적인 물기. 적을 집어 멈출 수 있습니다.',
+    flavor:'고대의, 참을성 있는, 금고 문처럼 지어진.',
     levels:[
       {dmg:70, range:100, rate:0.45, clamp:0.15, clampDur:0.8, bossPct:0, exec:0},
-      {dmg:100,range:105, rate:0.45, clamp:0.18, clampDur:1.0, bossPct:0, exec:0, cost:100, label:'Iron Jaw'},
-      {dmg:140,range:110, rate:0.48, clamp:0.22, clampDur:1.2, bossPct:0, exec:0, cost:175, label:'Reinforced Shell'},
-      {dmg:190,range:120, rate:0.5,  clamp:0.28, clampDur:1.5, bossPct:0.08, exec:0, cost:260, label:'Crushing Jaws'},
-      {dmg:260,range:135, rate:0.52, clamp:0.35, clampDur:2.0, bossPct:0.12, exec:0.15, cost:400, label:"Leviathan's Maw", ultimate:true}
+      {dmg:100,range:105, rate:0.45, clamp:0.18, clampDur:1.0, bossPct:0, exec:0, cost:100, label:'철 턱'},
+      {dmg:140,range:110, rate:0.48, clamp:0.22, clampDur:1.2, bossPct:0, exec:0, cost:175, label:'강화 껍질'},
+      {dmg:190,range:120, rate:0.5,  clamp:0.28, clampDur:1.5, bossPct:0.08, exec:0, cost:260, label:'으스러뜨리는 턱'},
+      {dmg:260,range:135, rate:0.52, clamp:0.35, clampDur:2.0, bossPct:0.12, exec:0.15, cost:400, label:"리바이어던의 아가리", ultimate:true}
     ]
   }
 };
@@ -482,17 +482,17 @@ const TOWER_ORDER=['lantern','ray','ink','puffer','coral'];
    ENEMY DEFINITIONS
    ========================================================================= */
 const ENEMY_TYPES={
-  krill:    {label:'Krill Swarm',       icon:'krill',    hp:16,  speed:100, armor:0,  bounty:2,  r:9,  color:'#8CFFE0'},
-  crab:     {label:'Hermit Crab',       icon:'crab',     hp:42,  speed:38,  armor:4,  bounty:4,  r:13, color:'#FF9A5C'},
-  jelly:    {label:'Drifting Jelly',    icon:'jelly',    hp:55,  speed:52,  armor:0,  bounty:5,  r:13, color:'#C9A6FF', regen:3},
-  eel:      {label:'Eel Dasher',        icon:'eel',      hp:48,  speed:65,  armor:1,  bounty:6,  r:11, color:'#5CD0FF', dashSpeed:135, dashEvery:2.6, dashLen:0.6},
-  anemone:  {label:'Spore Anemone',     icon:'anemone',  hp:65,  speed:33,  armor:2,  bounty:6,  r:14, color:'#FF6FA5', splitInto:'anemone_mini', splitCount:2},
-  anemone_mini:{label:'Anemone Spore',  icon:'anemone',  hp:14,  speed:46,  armor:0,  bounty:1,  r:8,  color:'#FF9FC2'},
-  shellback:{label:'Shellback Brute',   icon:'shellback',hp:150, speed:28,  armor:8,  bounty:12, r:17, color:'#C2B280'},
-  outlaw:   {label:'Anglerfish Outlaw', icon:'outlaw',   hp:210, speed:48,  armor:2,  bounty:25, r:15, color:'#FFD23F', evasive:0.25, boss:'mini'},
-  gulper:   {label:'Gulper Shark',      icon:'gulper',   hp:850, speed:24,  armor:10, bounty:80, r:25, color:'#7A4DFF', boss:true},
-  phantom:  {label:'Phantom Ray',       icon:'phantom',  hp:85,  speed:80,  armor:0,  bounty:15, r:12, color:'#9DF0FF', phaseEvery:4, phaseLen:1},
-  leviathan:{label:'Bioluminescent Leviathan', icon:'leviathan', hp:4500, speed:20, armor:12, bounty:500, r:36, color:'#FF2EC4', boss:true, enrageAtPct:0.5, enrageMult:1.35, spawnEvery:4}
+  krill:    {label:'크릴 떼',       icon:'krill',    hp:16,  speed:100, armor:0,  bounty:2,  r:9,  color:'#8CFFE0'},
+  crab:     {label:'소라게',       icon:'crab',     hp:42,  speed:38,  armor:4,  bounty:4,  r:13, color:'#FF9A5C'},
+  jelly:    {label:'떠도는 해파리',    icon:'jelly',    hp:55,  speed:52,  armor:0,  bounty:5,  r:13, color:'#C9A6FF', regen:3},
+  eel:      {label:'장어 대시',        icon:'eel',      hp:48,  speed:65,  armor:1,  bounty:6,  r:11, color:'#5CD0FF', dashSpeed:135, dashEvery:2.6, dashLen:0.6},
+  anemone:  {label:'포자 말미잘',     icon:'anemone',  hp:65,  speed:33,  armor:2,  bounty:6,  r:14, color:'#FF6FA5', splitInto:'anemone_mini', splitCount:2},
+  anemone_mini:{label:'말미잘 포자',  icon:'anemone',  hp:14,  speed:46,  armor:0,  bounty:1,  r:8,  color:'#FF9FC2'},
+  shellback:{label:'등딱지 깡패',   icon:'shellback',hp:150, speed:28,  armor:8,  bounty:12, r:17, color:'#C2B280'},
+  outlaw:   {label:'아귀 무법자', icon:'outlaw',   hp:210, speed:48,  armor:2,  bounty:25, r:15, color:'#FFD23F', evasive:0.25, boss:'mini'},
+  gulper:   {label:'대식 상어',      icon:'gulper',   hp:850, speed:24,  armor:10, bounty:80, r:25, color:'#7A4DFF', boss:true},
+  phantom:  {label:'유령 가오리',       icon:'phantom',  hp:85,  speed:80,  armor:0,  bounty:15, r:12, color:'#9DF0FF', phaseEvery:4, phaseLen:1},
+  leviathan:{label:'생물발광 리바이어던', icon:'leviathan', hp:4500, speed:20, armor:12, bounty:500, r:36, color:'#FF2EC4', boss:true, enrageAtPct:0.5, enrageMult:1.35, spawnEvery:4}
 };
 
 /* =========================================================================
@@ -599,7 +599,7 @@ function placeTowerAt(kind,c,r){
   S.placingType=null;
   S.selectedTowerId=tower.id;
   SFX.place();
-  spawnFloatingText(tower.x,tower.y-30,'Placed!','#9dffd0');
+  spawnFloatingText(tower.x,tower.y-30,'배치 완료!','#9dffd0');
   refreshAll();
   return true;
 }
@@ -613,7 +613,7 @@ function upgradeTower(tower){
   tower.totalSpent+=next.cost;
   tower.level++;
   SFX.upgrade();
-  spawnFloatingText(tower.x,tower.y-30,'Upgraded!','#ffe28a');
+  spawnFloatingText(tower.x,tower.y-30,'업그레이드 완료!','#ffe28a');
   refreshAll();
 }
 function sellTower(tower){
@@ -693,7 +693,7 @@ function applyDamage(enemy, rawDmg, opts){
   if(enemy.dead) return false;
   if(enemy.phasing && !opts.ignorePhase) return false;
   if(opts.singleTarget && enemy.evasive && Math.random()<enemy.evasive){
-    spawnFloatingText(enemy.x,enemy.y-18,'Dodge!','#ffffff');
+    spawnFloatingText(enemy.x,enemy.y-18,'회피!','#ffffff');
     return false;
   }
   let dmg=rawDmg;
@@ -979,7 +979,7 @@ function updateEnemies(dt){
     // leviathan enrage / spawn
     if(def.enrageAtPct && !e.enraged && e.hp<=e.maxHp*def.enrageAtPct){
       e.enraged=true; e.baseSpeed*=def.enrageMult;
-      log('⚠️ The Leviathan enrages!');
+      log('⚠️ 리바이어던이 격노한다!');
       spawnFloatingText(e.x,e.y-40,'격노!','#ff2ec4');
     }
     if(def.spawnEvery){
@@ -1042,13 +1042,13 @@ function updatePrep(dt){
 
 function endGame(won){
   S.phase=won?'victory':'gameover';
-  if(won){ SFX.victory(); log('🏆 The Heart endures. Victory!'); }
-  else { SFX.gameOver(); log('💀 The reef has fallen.'); }
-  document.getElementById('endTitle').textContent= won? 'The Heart Endures' : 'The Reef Has Fallen';
+  if(won){ SFX.victory(); log('🏆 심장이 버텼다. 승리!'); }
+  else { SFX.gameOver(); log('💀 산호초가 무너졌다.'); }
+  document.getElementById('endTitle').textContent= won? '심장이 버틴다' : '산호초가 무너졌다';
   document.getElementById('endTag').textContent = won? '승리' : 'Defeat';
   document.getElementById('endText').textContent = won
-    ? 'All twenty waves have broken against your reef. The deep retreats — for now.'
-    : 'The trench grows dark. The Heart flickers out as the current sweeps in.';
+    ? '스무 웨이브 모두 당신의 산호초에 부서졌습니다. 심해가 물러납니다. 지금은.'
+    : '해구가 어두워집니다. 해류가 밀려들며 심장이 꺼집니다.';
   document.getElementById('endWaves').textContent = S.wave;
   document.getElementById('endTowers').textContent = S.towersBuilt;
   document.getElementById('endGold').textContent = fmt(S.totalGoldEarned);
@@ -1516,7 +1516,7 @@ function refreshBuildPanel(){
     div.addEventListener('click',()=>{ SFX.click(); armPlacement(kind); });
     grid.appendChild(div);
   }
-  document.getElementById('buildHint').textContent = S.placingType ? 'tap a reef tile to place' : 'tap a creature, then a reef tile';
+  document.getElementById('buildHint').textContent = S.placingType ? '산호 타일을 탭해 배치' : '생물을 탭한 뒤 산호 타일을 탭하세요';
 }
 function refreshInfoPanel(){
   const panel=document.getElementById('infoPanel');
@@ -1530,7 +1530,7 @@ function refreshInfoPanel(){
 
   let html='<h3>Selected <span class="sm">Lv '+(tower.level+1)+'/5</span></h3>';
   html+='<div class="infoHead"><div class="icon">'+def.icon+'</div><div class="meta"><div class="nm">'+def.name+'</div>'+
-        '<div class="lvl">'+(lvl.label?lvl.label:'Base Form')+'</div></div></div>';
+        '<div class="lvl">'+(lvl.label?lvl.label:'기본 형태')+'</div></div></div>';
   html+='<div class="flavor">'+def.flavor+'</div>';
   html+='<div class="statlist">'+
         '<div><span>Damage</span><span class="v">'+lvl.dmg+'</span></div>'+
@@ -1541,7 +1541,7 @@ function refreshInfoPanel(){
   if(next){
     html+='<button class="actbtn upgrade" id="upBtn" '+(S.gold<next.cost?'disabled':'')+'>Upgrade<small>💰 '+next.cost+' · '+(next.label||'')+'</small></button>';
   } else {
-    html+='<button class="actbtn" disabled>Max Level</button>';
+    html+='<button class="actbtn" disabled>최대 레벨</button>';
   }
   html+='<button class="actbtn sell" id="sellBtn">Sell<small>+'+refund+'g</small></button>';
   html+='</div>';
@@ -1559,7 +1559,7 @@ function refreshWavePanel(){
     document.getElementById('prepTimerBig').textContent=Math.max(0,Math.ceil(S.prepTimer))+'s';
     const upcoming=S.wave<MAX_WAVE ? WAVES[S.wave] : [];
     document.getElementById('upNext').innerHTML = (S.wave<MAX_WAVE?
-      ('Wave '+(S.wave+1)+' incoming: '+upcoming.map(g=>g.n+'× '+ENEMY_TYPES[g.t].label).join(', ')) : 'Final wave complete!');
+      ('Wave '+(S.wave+1)+' incoming: '+upcoming.map(g=>g.n+'× '+ENEMY_TYPES[g.t].label).join(', ')) : '마지막 웨이브 완료!');
   } else if(S.phase==='wave'){
     prepWrap.classList.add('hidden'); duringWrap.classList.remove('hidden');
   } else {
@@ -1606,7 +1606,7 @@ document.getElementById('startBtn').addEventListener('click',()=>{
   ensureAudio();
   document.getElementById('startOverlay').classList.add('hidden');
   S.phase='prep'; S.prepTimer=PREP_TIME;
-  log('🫧 You arrive at the trench. Gather your reef.');
+  log('🫧 해구에 도착했습니다. 산호초를 모으세요.');
   refreshAll();
 });
 document.getElementById('rerollBtn').addEventListener('click',()=>{
