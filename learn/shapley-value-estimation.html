@@ -570,90 +570,90 @@ footer.page-foot a { color: var(--ink-2); }
 
     <section class="sec" id="kernel" data-mode="kernel">
       <div class="sec-num">08 · 추정기 둘</div>
-      <h2>KernelSHAP: Shapley as a weighted regression</h2>
-      <p>Lundberg &amp; Lee (2017) noticed that the Shapley values are also the coefficients of a very particular linear explanation. Pretend the price of a coalition is a sum of per-feature credits:</p>
+      <h2>KernelSHAP: 가중 회귀로서의 섀플리</h2>
+      <p>Lundberg &amp; Lee(2017)는 섀플리 값이 매우 특별한 선형 설명의 계수이기도 하다는 것을 알아챘습니다. 연합의 가격이 특성별 공로의 합이라고 가정해 봅시다:</p>
       <div class="formula">
         g(S) = v(∅) + Σᵢ φᵢ · 1<sub>i ∈ S</sub>
       </div>
-      <p>That formula is the SHAP waterfall in algebra: start at the baseline, add a credit for each feature that is present. It cannot match <code>v(S)</code> on every team unless the model is already additive. So we fit it. The loss is weighted least squares, and the weights — the <strong>Shapley kernel</strong> — are chosen so that the best-fit <code>φ</code> is <em>exactly</em> the Shapley value when every coalition is included:</p>
+      <p>이 식이 대수로 쓴 SHAP 폭포 차트입니다. 기준선에서 시작해 존재하는 특성마다 공로를 더합니다. 모델이 이미 가법적이지 않다면 모든 팀에서 일치할 수는 없습니다. 그래서 적합시킵니다. 손실은 가중 최소제곱이며, 가중치( <code>v(S)</code> on every team unless the model is already additive. So we fit it. The loss is weighted least squares, and the weights — the <strong>섀플리 커널</strong> — are chosen so that the best-fit <code>φ</code> is <em>exactly</em> the Shapley value when every coalition is included:</p>
       <div class="formula">
         π(S) = (n−1) / [ C(n, |S|) · |S| · (n−|S|) ] &nbsp;&nbsp; for 0 &lt; |S| &lt; n
       </div>
       <p>The kernel is U-shaped: almost-empty and almost-full teams get huge weight; middling teams get little. Empty and full are pinned by the efficiency constraint rather than given infinite weight in the sum. When <code>n</code> is large we <em>sample</em> coalitions with probability proportional to <code>π(S)</code> and fit on the sample. That sample-and-fit step is KernelSHAP.</p>
 
       <div class="panel">
-        <div class="panel-title">Kernel weights by team size · and a fit on a subsample</div>
+        <div class="panel-title">팀 크기별 커널 가중치 · 그리고 부분 표본에 대한 적합</div>
         <canvas class="chart short" id="kernel-weights" width="800" height="150"></canvas>
         <div class="controls">
           <div class="ctl">
-            <label>Coalitions in the fit (of 6 interior) <span id="ks-m-val">6</span></label>
+            <label>적합에 쓰이는 연합 (내부 6개 중) <span id="ks-m-val">6</span></label>
             <input type="range" id="ks-m" min="2" max="6" step="1" value="6">
           </div>
         </div>
         <div class="btn-row">
-          <button class="btn primary" id="ks-refit" type="button">Resample &amp; refit</button>
+          <button class="btn primary" id="ks-refit" type="button">다시 표본 추출 후 재적합</button>
         </div>
         <canvas class="chart" id="ks-chart" width="800" height="220"></canvas>
-        <p class="cap" id="ks-cap">With all 6 interior coalitions the fit recovers exact Shapley (up to solver noise). Drop the sample size and refit: the bars wander. Unlike permutation sampling, a small KernelSHAP sample is generally biased — it is a regression on an incomplete design — but the kernel’s emphasis on the extremes often gives lower error for the same evaluation budget on larger <code>n</code>.</p>
+        <p class="cap" id="ks-cap">내부 연합 6개를 모두 쓰면 적합은 정확한 섀플리를 복원합니다(풀이기 잡음 제외). 표본 크기를 줄이고 다시 적합하면 막대가 흔들립니다. 순열 샘플링과 달리 작은 KernelSHAP 표본은 일반적으로 편향됩니다. 불완전한 설계에 대한 회귀이기 때문입니다. 하지만 극단을 강조하는 커널 덕분에 더 큰 모델에서는 같은 평가 예산으로 오차가 더 낮은 경우가 많습니다. <code>n</code>.</p>
       </div>
     </section>
 
     <section class="sec" id="global" data-mode="idle">
-      <div class="sec-num">09 · many houses</div>
-      <h2>Local credit, then a global picture</h2>
-      <p>Everything so far is <strong>local</strong>: one house, one leftover, three shares. That is what you want when a person asks “why did <em>이 데이터</em> appraisal come out high?” A <strong>global</strong> summary is a statistic of many local explanations. The usual one is mean absolute Shapley value — how large a feature’s credit tends to be, ignoring sign. A beeswarm keeps the signs and the house-to-house scatter, so you can see that Age usually subtracts, Size usually adds, and Location’s credit depends on Size because of the interaction.</p>
+      <div class="sec-num">09 · 많은 집</div>
+      <h2>지역 공로, 그다음 전역 그림</h2>
+      <p>Everything so far is <strong>local</strong>: one house, one leftover, three shares. That is what you want when a person asks “why did <em>이 데이터</em> appraisal come out high?” A <strong>global</strong> 지금까지는 모두 지역적인 이야기였습니다. 집 하나, 잔여분 하나, 몫 세 개. 누군가 "왜 감정가가 높게 나왔나요?"라고 물을 때 필요한 것입니다. 전역 요약은 많은 지역 설명의 통계량입니다. 보통은 평균 절대 섀플리 값, 즉 부호를 무시한 특성 공로의 크기입니다. 비스웜(beeswarm)은 부호와 집마다의 흩어짐을 유지하므로 Age는 대체로 빼고, Size는 대체로 더하며, Location의 공로는 상호작용 때문에 Size에 따라 달라진다는 것을 볼 수 있습니다.</p>
       <div class="panel">
-        <div class="panel-title">40 random houses · each dot is one local φᵢ</div>
+        <div class="panel-title">무작위 집 40채 · 점 하나가 지역 φᵢ 하나</div>
         <canvas class="chart tall" id="bee-chart" width="800" height="280"></canvas>
         <div class="legend">
-          <span><i class="swatch" style="background:var(--size)"></i> low feature value</span>
-          <span><i class="swatch" style="background:#f4f1ea"></i> high feature value</span>
+          <span><i class="swatch" style="background:var(--size)"></i> 낮은 특성 값</span>
+          <span><i class="swatch" style="background:#f4f1ea"></i> 높은 특성 값</span>
         </div>
-        <p class="cap">Color is the feature’s own value on that house. Size’s cloud sits to the right and goes from dark (small house, small or negative credit) to light (large house, large credit). That slope is the local explanation agreeing with the model’s main effect, house after house.</p>
+        <p class="cap">색은 그 집에서 특성 자체의 값입니다. Size의 구름은 오른쪽에 있고 어두운 쪽(작은 집, 작거나 음수인 공로)에서 밝은 쪽(큰 집, 큰 공로)으로 이어집니다. 그 기울기는 집마다 지역 설명이 모델의 주효과와 일치한다는 뜻입니다.</p>
       </div>
       <div class="callout note">
-        <b>TreeSHAP, in one paragraph.</b> If the model is a tree (or a forest, by additivity), you do not have to mask features and call <code>predict</code> 2<sup>n</sup> times. A tree already partitions the input space. TreeSHAP walks the tree with a dynamic program and accumulates each feature’s weighted marginals in polynomial time in the number of leaves and depth. It computes the same Shapley values this page defines, not a different notion of importance — it just uses the tree as an index over coalitions. Path-dependent TreeSHAP is a different, faster variant that does <em>not</em> match interventional Shapley; the distinction is one of the catches below.
+        <b>TreeSHAP, 한 문단으로.</b> If the model is a tree (or a forest, by additivity), you do not have to mask features and call <code>predict</code> 2<sup>n</sup> times. A tree already partitions the input space. TreeSHAP walks the tree with a dynamic program and accumulates each feature’s weighted marginals in polynomial time in the number of leaves and depth. It computes the same Shapley values this page defines, not a different notion of importance — it just uses the tree as an index over coalitions. Path-dependent TreeSHAP is a different, faster variant that does <em>not</em> match interventional Shapley; the distinction is one of the catches below.
       </div>
     </section>
 
     <section class="sec" id="catch" data-mode="idle">
       <div class="sec-num">10 · the catches</div>
-      <h2>Fair for the model is not the same as true of the world</h2>
+      <h2>모델에 공정한 것과 세상에 참인 것은 다르다</h2>
       <p>Shapley values are a theorem about cooperative games. Mapping a model onto a game — features as players, <code>v(S)</code> as payout — smuggles in choices that the theorem cannot audit.</p>
-      <h3>What “missing” means</h3>
+      <h3>"없음"이 의미하는 것</h3>
       <p>This page replaces absent features with the mean. That is an <strong>interventional</strong> (or baseline) value function: it breaks whatever dependence Size and Location had in the training data. You will invent houses that never occur — a mansion in a terrible location, a shack on the park. <strong>Observational</strong> SHAP instead asks the data “among houses with this Size, what Location is typical?” and conditions. The two procedures answer different questions and can rank features differently when inputs are correlated. Neither is causal. Causal attribution needs a causal model, not a cooperative game on input coordinates.</p>
-      <h3>Correlated features split credit, even if one is a proxy</h3>
+      <h3>상관된 특성은, 하나가 대리 변수여도 공로를 나눈다</h3>
       <p>If Location is a noisy copy of Size, Shapley will still pay both, because both change <code>v(S)</code> when they arrive. That is correct for the game and misleading if you planned to drop “redundant” sensors. Dummy only fires when the coefficient is literally zero, not when the feature is a correlate.</p>
-      <h3>Estimation error is real</h3>
+      <h3>추정 오차는 실제로 있다</h3>
       <p>On a 50-feature model, published SHAP values are estimates. Permutation sampling is unbiased but noisy. KernelSHAP with a small coalition sample is typically biased. Always treat close bars as a tie. The efficiency identity (<code>Σ φᵢ = leftover</code>) still holds for KernelSHAP by construction of the constraint; it is not evidence that the split among features has converged.</p>
-      <h3>The leftover is the model’s leftover</h3>
-      <p>If the model is wrong, you will fairly attribute a wrong number. Shapley will not tell you that Age is a stand-in for an unmeasured renovation flag. It tells you how this function used these inputs.</p>
+      <h3>잔여분은 모델의 잔여분이다</h3>
+      <p>모델이 틀렸다면 틀린 숫자를 공정하게 배분하게 됩니다. 섀플리는 Age가 측정되지 않은 리모델링 여부를 대신한다는 것을 알려 주지 않습니다. 이 함수가 이 입력을 어떻게 썼는지만 알려 줍니다.</p>
     </section>
 
     <section class="sec" id="recap" data-mode="idle">
-      <div class="sec-num">11 · check</div>
-      <h2>If you remember four sentences</h2>
+      <div class="sec-num">11 · 확인</div>
+      <h2>네 문장만 기억한다면</h2>
       <ol>
-        <li>A Shapley value is the average amount a feature adds to the model’s output when it joins a team, averaging over every team (equivalently: every join-order).</li>
-        <li>The shares add up to prediction minus baseline. That leftover is the only pie being cut.</li>
+        <li>섀플리 값은 특성이 팀에 합류할 때 모델 출력에 더하는 양의 평균이며, 모든 팀(같은 말로 모든 합류 순서)에 대해 평균한 것입니다.</li>
+        <li>몫의 합은 예측 빼기 기준선입니다. 그 잔여분이 나누어지는 유일한 파이입니다.</li>
         <li>We estimate because 2<sup>n</sup> is impossible. Permutation sampling averages random walks; KernelSHAP fits a weighted linear explanation on sampled teams; TreeSHAP computes the same object by walking a tree.</li>
-        <li>The mapping from “feature absent” to a number is a choice (mean baseline vs. conditional), and a fair split of a model is not a causal claim about the world.</li>
+        <li>"특성 없음"을 숫자로 옮기는 방식은 선택이며(평균 기준선 대 조건부), 모델의 공정한 분배가 세상에 대한 인과적 주장은 아닙니다.</li>
       </ol>
       <div class="panel">
-        <div class="panel-title">Four questions · tap an answer</div>
+        <div class="panel-title">네 가지 질문 · 답을 누르세요</div>
         <div class="quiz" id="quiz"></div>
       </div>
-      <p class="cap">Further reading: Shapley, “A value for n-person games” (1953); Štrumbelj &amp; Kononenko, “Explaining prediction models and individual predictions with feature contributions” (2014); Lundberg &amp; Lee, “A unified approach to interpreting model predictions” (NeurIPS 2017); Janzing, Minorics &amp; Blöbaum on interventional vs. observational attributions; Molnar, <em>Interpretable Machine Learning</em>, the SHAP chapter. The Key Driver Analysis lesson in this same Learn folder uses Shapley to split R² across survey drivers — a sibling of this construction, with a different payout <code>v(S)</code>.</p>
+      <p class="cap">Further reading: Shapley, “A value for n-person games” (1953); Štrumbelj &amp; Kononenko, “Explaining prediction models and individual predictions with feature contributions” (2014); Lundberg &amp; Lee, “A unified approach to interpreting model predictions” (NeurIPS 2017); Janzing, Minorics &amp; Blöbaum on interventional vs. observational attributions; Molnar, <em>해석 가능한 머신러닝</em>, the SHAP chapter. The Key Driver Analysis lesson in this same Learn folder uses Shapley to split R² across survey drivers — a sibling of this construction, with a different payout <code>v(S)</code>.</p>
     </section>
   </article>
 
   <aside class="stage-col">
     <div class="stage" id="stage">
-      <canvas id="stage-gl" aria-label="3D coalition lattice"></canvas>
-      <canvas id="stage-fallback" hidden aria-label="2D coalition lattice"></canvas>
-      <div class="stage-hint" id="stage-hint">drag to orbit · click a vertex</div>
+      <canvas id="stage-gl" aria-label="3D 연합 격자"></canvas>
+      <canvas id="stage-fallback" hidden aria-label="2D 연합 격자"></canvas>
+      <div class="stage-hint" id="stage-hint">드래그해 궤도 회전 · 꼭짓점 클릭</div>
       <div class="stage-hud">
-        <div class="stage-mode" id="stage-mode">Coalition lattice</div>
+        <div class="stage-mode" id="stage-mode">연합 격자</div>
         <div class="stage-readout" id="stage-readout">Eight teams. Empty corner is the baseline; opposite corner is this house.</div>
         <div class="stage-chips" id="stage-chips" role="group" aria-label="Highlight a feature’s arrival edges"></div>
       </div>
