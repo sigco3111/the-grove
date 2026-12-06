@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Histogram Gradient Boosting — Visual Explainer</title>
+  <title>히스토그램 그래디언트 부스팅 — 시각 해설</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@500;700&display=swap');
 
@@ -292,95 +292,94 @@
   <div class="gradient-bg"></div>
 
   <div class="content">
-    <a href="index.html" class="back-link">&larr; back to utils</a>
+    <a href="index.html" class="back-link">← utils로 돌아가기</a>
 
-    <h1>Histogram Gradient Boosting</h1>
-    <p class="tagline">How LightGBM &amp; sklearn's HistGradientBoosting actually work</p>
+    <h1>히스토그램 그래디언트 부스팅</h1>
+    <p class="tagline">LightGBM과 sklearn의 HistGradientBoosting이 실제로 동작하는 방식</p>
 
     <div class="pipeline">
-      <div class="pipe-step"><div class="pipe-chip c1"><b>1 · Bin</b>bucket features into ≤255 bins</div><span class="pipe-arrow">→</span></div>
-      <div class="pipe-step"><div class="pipe-chip c2"><b>2 · Gradients</b>residuals of current model</div><span class="pipe-arrow">→</span></div>
-      <div class="pipe-step"><div class="pipe-chip c3"><b>3 · Histogram split</b>scan bins, pick best gain</div><span class="pipe-arrow">→</span></div>
-      <div class="pipe-step"><div class="pipe-chip c4"><b>4 · Boost</b>add tree × learning rate, repeat</div></div>
+      <div class="pipe-step"><div class="pipe-chip c1"><b>1 · 구간화</b>특성을 최대 255개 구간으로 나눔</div><span class="pipe-arrow">→</span></div>
+      <div class="pipe-step"><div class="pipe-chip c2"><b>2 · 그래디언트</b>현재 모델의 잔차</div><span class="pipe-arrow">→</span></div>
+      <div class="pipe-step"><div class="pipe-chip c3"><b>3 · 히스토그램 분할</b>구간을 훑어 이득이 가장 큰 분할을 선택</div><span class="pipe-arrow">→</span></div>
+      <div class="pipe-step"><div class="pipe-chip c4"><b>4 · 부스팅</b>트리 × 학습률을 더하고 반복</div></div>
     </div>
 
     <div class="controls">
       <div class="ctl">
-        <label>Dataset</label>
+        <label>데이터셋</label>
         <select id="dataset">
-          <option value="wave">Sine wave</option>
-          <option value="steps">Step function</option>
-          <option value="spike">Bump &amp; dip</option>
+          <option value="wave">사인 곡선</option>
+          <option value="steps">계단 함수</option>
+          <option value="spike">볼록 &amp; 오목</option>
         </select>
       </div>
       <div class="ctl">
-        <label>Bins: <span id="binsVal">16</span></label>
+        <label>구간 수: <span id="binsVal">16</span></label>
         <input type="range" id="bins" min="4" max="64" step="4" value="16">
       </div>
       <div class="ctl">
-        <label>Learning rate: <span id="lrVal">0.30</span></label>
+        <label>학습률: <span id="lrVal">0.30</span></label>
         <input type="range" id="lr" min="0.05" max="1" step="0.05" value="0.3">
       </div>
       <div class="ctl">
-        <label>Max depth: <span id="depthVal">3</span></label>
+        <label>최대 깊이: <span id="depthVal">3</span></label>
         <input type="range" id="depth" min="1" max="5" step="1" value="3">
       </div>
       <div class="btn-row">
         <button class="btn" id="stepBtn">+1 Tree</button>
-        <button class="btn secondary" id="playBtn">▶ Auto-boost</button>
+        <button class="btn secondary" id="playBtn">▶ 자동 부스팅</button>
         <button class="btn ghost" id="resetBtn">↺ 초기화</button>
       </div>
     </div>
 
     <p class="status">
-      Trees: <b id="treeCount">0</b> &nbsp;·&nbsp;
-      MSE: <span class="loss" id="mse">–</span> &nbsp;·&nbsp;
-      <span id="hint">prediction starts at the mean — add a tree to fit the residuals</span>
+      트리: <b id="treeCount">0</b> · MSE: <span class="loss" id="mse">–</span> &nbsp;·&nbsp;
+      <span id="hint">예측은 평균에서 시작합니다. 트리를 추가해 잔차를 맞춰 보세요</span>
     </p>
 
     <div class="panels">
       <div class="panel p-data">
-        <h2>① Data · Binning · Ensemble Prediction</h2>
-        <p class="sub">Raw points (blue), bin edges (faint columns), and the boosted model's prediction (violet staircase). The model only ever splits at bin edges.</p>
+        <h2>① 데이터 · 구간화 · 앙상블 예측</h2>
+        <p class="sub">원본 점수(파랑), 구간 경계(옅은 열), 부스팅 모델의 예측(보라색 계단). 모델은 항상 구간 경계에서만 분할합니다.</p>
         <canvas id="cvData"></canvas>
       </div>
       <div class="panel p-resid">
-        <h2>② Residuals = Negative Gradients</h2>
-        <p class="sub">What the current ensemble gets wrong. For squared loss, the gradient of each point is just its residual — the next tree is fit to these.</p>
+        <h2>② 잔차 = 음의 그래디언트</h2>
+        <p class="sub">현재 앙상블이 틀리는 부분입니다. 제곱 손실에서는 각 점의 그래디언트가 곧 그 점의 잔차이며, 다음 트리는 이를 맞추도록 학습됩니다.</p>
         <canvas id="cvResid"></canvas>
       </div>
       <div class="panel p-hist">
-        <h2>③ Gradient Histogram &amp; Split Scan</h2>
+        <h2>③ 그래디언트 히스토그램과 분할 탐색</h2>
         <p class="sub">Per-bin gradient sums (bars) for the next tree's root. The gain curve (pink) is computed with one cheap left-to-right scan; the dashed line marks the winning split.</p>
         <canvas id="cvHist"></canvas>
       </div>
       <div class="panel p-loss">
-        <h2>④ Training Loss</h2>
+        <h2>④ 학습 손실</h2>
         <p class="sub">Mean squared error after each boosting round. Small learning rates descend slowly but smoothly; large ones move fast and can overfit the noise.</p>
         <canvas id="cvLoss"></canvas>
       </div>
     </div>
 
-    <h2 class="explain-title">Why histograms?</h2>
+    <h2 class="explain-title">왜 히스토그램일까?</h2>
     <div class="cards">
       <div class="card k1">
-        <h3>1 · Bin once, split forever</h3>
+        <h3>1 · 한 번만 구간화하고 계속 분할</h3>
         Classic gradient boosting must <em>sort</em> every feature at every node to try every possible threshold — <code>O(n log n)</code> per feature, per node. Histogram GBMs discretize each feature into at most 255 buckets <em>once, up front</em> (sklearn uses quantiles, so each bin holds roughly equal data). After that a feature value is just a small integer, and only bin edges are candidate splits. Memory drops too: a <code>uint8</code> per value instead of a <code>float64</code>.
       </div>
       <div class="card k2">
-        <h3>2 · Trees fit gradients, not targets</h3>
-        Boosting builds the model in rounds: <code>F₀</code> is a constant (the mean), then each round fits a small tree <code>hₘ</code> to the <em>negative gradient</em> of the loss at the current predictions. For squared error that gradient is simply the residual <code>y − F(x)</code>.
+        <h3>2 · 트리는 타깃이 아니라 그래디언트를 맞춥니다</h3>
+        부스팅은 라운드마다 모델을 만듭니다: <code>F₀</code> is a constant (the mean), then each round fits a small tree <code>hₘ</code> to the <em>negative gradient</em> of the loss at the current predictions. For squared error that gradient is simply the residual <code>y − F(x)</code>.
         <span class="formula">F<sub>m</sub>(x) = F<sub>m−1</sub>(x) + η · h<sub>m</sub>(x)</span>
-        The learning rate <code>η</code> shrinks each step so no single tree dominates — many weak learners, gently stacked.
+        학습률은 <code>η</code> 각 단계를 줄여 어떤 한 트리도 지배하지 못하게 합니다. 약한 학습기를 많이, 부드럽게 쌓는 것입니다.
       </div>
       <div class="card k3">
-        <h3>3 · Split finding is a histogram scan</h3>
-        At each node, accumulate two arrays over its samples: <code>ΣGᵢ</code> (gradient sum) and <code>count</code> per bin — one <code>O(n)</code> pass. Then a single sweep across the ≤255 bins evaluates every candidate split:
+        <h3>3 · 분할 찾기는 히스토그램 스캔입니다</h3>
+        각 노드에서 그 노드의 샘플에 대해 두 배열을 누적합니다: <code>ΣGᵢ</code> (gradient sum) and <code>count</code> per bin — one <code>O(n)</code> pass. Then a single sweep across the ≤255 bins evaluates every candidate split:
         <span class="formula">gain = G²<sub>L</sub>/n<sub>L</sub> + G²<sub>R</sub>/n<sub>R</sub> − G²/n</span>
-        That's panel ③ above. Bonus — the <em>subtraction trick</em>: a child's histogram equals its parent's minus its sibling's, so only the smaller child needs to be built from data.
+        위의 ③번 패널이 그것입니다. 덤 — <em>subtraction trick</em>: a child's histogram equals its parent's minus its sibling's, so only the smaller child needs to be built from data.
       </div>
       <div class="card k4">
-        <h3>4 · Why it wins in practice</h3>
+        <h3>4 · 실전에서 이기는 이유</h3>
         Binning caps the split search at 255 candidates regardless of dataset size, histograms are cache-friendly contiguous arrays, and everything parallelizes cleanly. That's why <code>HistGradientBoosting</code>, LightGBM, and XGBoost's <code>hist</code> mode train orders of magnitude faster than exact GBMs on large data — while giving up almost nothing in accuracy, since super-fine thresholds mostly fit noise anyway. Native missing-value and categorical support fall out of the same design: they're just extra bins.
       </div>
     </div>
@@ -628,7 +627,7 @@
       ctx.shadowBlur = 0;
       ctx.fillStyle = 'rgba(244,143,177,0.8)';
       ctx.font = '10px "Share Tech Mono"';
-      ctx.fillText('← tree just added (before shrinkage)', 8, 14);
+      ctx.fillText('← 방금 추가된 트리 (축소 전)', 8, 14);
     }
   }
 
@@ -686,9 +685,9 @@
 
     ctx.fillStyle = 'rgba(196,212,232,0.5)';
     ctx.font = '10px "Share Tech Mono"';
-    ctx.fillText('ΣG per bin', 8, midY - h * 0.34 - 4 < 12 ? 24 : midY - h * 0.34 - 4);
+    ctx.fillText('구간별 ΣG', 8, midY - h * 0.34 - 4 < 12 ? 24 : midY - h * 0.34 - 4);
     ctx.fillStyle = 'rgba(244,143,177,0.7)';
-    ctx.fillText('split gain →', 8, h - 12);
+    ctx.fillText('분할 이득 →', 8, h - 12);
   }
 
   function drawLoss() {
@@ -706,7 +705,7 @@
     ctx.font = '10px "Share Tech Mono"';
     ctx.fillText(maxL.toFixed(2), 2, 16);
     ctx.fillText('0', 16, h - 24);
-    ctx.fillText('boosting rounds →', w / 2 - 45, h - 6);
+    ctx.fillText('부스팅 라운드 →', w / 2 - 45, h - 6);
 
     // curve
     ctx.strokeStyle = '#4caf82';
@@ -731,10 +730,10 @@
     $('treeCount').textContent = trees;
     $('mse').textContent = mse().toFixed(4);
     $('hint').textContent = trees === 0
-      ? 'prediction starts at the mean — add a tree to fit the residuals'
+      ? '예측은 평균에서 시작합니다. 트리를 추가해 잔차를 맞춰 보세요'
       : trees < 5
-        ? 'each tree fits what the last ones missed'
-        : 'residuals flatten toward noise as the ensemble converges';
+        ? '각 트리는 앞선 트리들이 놓친 부분을 맞춥니다'
+        : '앙상블이 수렴하면 잔차는 노이즈 쪽으로 평평해집니다';
   }
 
   // ---------- controls ----------
@@ -746,7 +745,7 @@
   function stopPlay() {
     playing = false;
     if (playTimer) { clearInterval(playTimer); playTimer = null; }
-    $('playBtn').textContent = '▶ Auto-boost';
+    $('playBtn').textContent = '▶ 자동 부스팅';
   }
 
   $('stepBtn').addEventListener('click', () => { stopPlay(); addTree(); });

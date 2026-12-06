@@ -355,7 +355,7 @@ document.getElementById('resetModel').addEventListener('click',()=>{
 });
 const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
 let motionPaused=motionPreference.matches;
-function updateMotion(){document.body.classList.toggle('motion-paused',motionPaused);const button=document.getElementById('motionToggle');button.textContent=motionPreference.matches?'Reduced motion':motionPaused?'Resume motion':'모션 멈춤';button.setAttribute('aria-pressed',String(motionPaused));button.disabled=motionPreference.matches;}
+function updateMotion(){document.body.classList.toggle('motion-paused',motionPaused);const button=document.getElementById('motionToggle');button.textContent=motionPreference.matches?'Reduced motion':motionPaused?'모션 재개':'모션 멈춤';button.setAttribute('aria-pressed',String(motionPaused));button.disabled=motionPreference.matches;}
 document.getElementById('motionToggle').addEventListener('click',()=>{motionPaused=!motionPaused;updateMotion();});
 motionPreference.addEventListener('change',()=>{motionPaused=motionPreference.matches;updateMotion();});
 updateMotion();renderBuildout();

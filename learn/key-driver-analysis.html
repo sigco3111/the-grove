@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Key Driver Analysis — A Field Guide</title>
+<title>핵심 동인 분석 — 현장 가이드</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
@@ -376,100 +376,100 @@ footer {
 
 <div class="shell">
 <main class="content">
-  <a href="index.html" class="back-link">&larr; back to learn</a>
+  <a href="index.html" class="back-link">← 배우기로 돌아가기</a>
 
   <!-- ================= 1. HERO ================= -->
   <section class="sec" id="s1" style="padding-top:0">
-    <div class="kicker">Analyst's field guide &middot; no regression required</div>
-    <h1>Key Driver<br>Analysis</h1>
-    <p class="definition">Key driver analysis finds <em>which inputs matter most</em> for an outcome you care about &mdash; so you can spend your one budget on the one thing that moves it.</p>
+    <div class="kicker">분석가의 현장 가이드 · 회귀 지식 불필요</div>
+    <h1>핵심 동인<br>분석</h1>
+    <p class="definition">핵심 동인 분석은 신경 쓰는 결과에 대해 <em>어떤 입력이 가장 중요한지</em> 를 찾아냅니다. 그래서 하나뿐인 예산을 결과를 움직이는 한 가지에 쓸 수 있습니다.</p>
     <div class="hairline thick"></div>
 
-    <p class="lede">You run a small coffee-shop chain. Last month you surveyed 240 customers. Each one rated <strong>overall satisfaction</strong> from 0 to 10, and then rated five things about the visit &mdash; also 0 to 10:</p>
+    <p class="lede">작은 커피숍 체인을 운영한다고 해 봅시다. 지난달 고객 240명에게 설문을 했습니다. 각 고객은 <strong>전반적 만족도</strong> 를 0에서 10까지로 평가한 뒤, 방문에 대한 다섯 가지 항목도 0에서 10으로 평가했습니다:</p>
     <ul class="bullets">
-      <li><strong>Taste</strong> of the coffee</li>
-      <li><strong>Price fairness</strong></li>
-      <li><strong>Speed of service</strong></li>
-      <li><strong>Staff friendliness</strong></li>
-      <li><strong>Cleanliness</strong></li>
+      <li><strong>맛</strong> 커피의</li>
+      <li><strong>가격의 공정성</strong></li>
+      <li><strong>서비스 속도</strong></li>
+      <li><strong>직원의 친절함</strong></li>
+      <li><strong>청결도</strong></li>
     </ul>
-    <p>Your budget covers improving <strong>exactly one</strong> of them this year. Better beans, or a second espresso machine, or a price cut, or barista training, or a cleaning contract. Pick wrong and you have spent the year politely.</p>
-    <p class="lede"><strong>Which lever moves overall satisfaction the most?</strong> That question is key driver analysis. Everything below is how you answer it without fooling yourself.</p>
+    <p>올해 예산으로 개선할 수 있는 것은 <strong>딱 하나</strong> 뿐입니다. 더 좋은 원두, 두 번째 에스프레소 머신, 가격 인하, 바리스타 교육, 청소 계약 중 하나입니다. 잘못 고르면 한 해를 점잖게 날리게 됩니다.</p>
+    <p class="lede"><strong>어떤 레버가 전반적 만족도를 가장 크게 움직일까요?</strong> 그 질문이 핵심 동인 분석입니다. 아래는 자신을 속이지 않고 그 답을 구하는 방법입니다.</p>
 
     <div class="panel">
-      <div class="panel-title">The raw survey &middot; first 8 of 240 respondents</div>
+      <div class="panel-title">원본 설문 · 응답자 240명 중 처음 8명</div>
       <div class="table-wrap" id="raw-table"></div>
-      <p class="cap">Simulated data, generated from a fixed seed so every number on this page is reproducible. Ratings are whole numbers, 0&ndash;10. Every statistic on this page is computed from this exact table.</p>
+      <p class="cap">고정된 시드로 만든 모의 데이터이므로 이 페이지의 모든 수치는 재현 가능합니다. 평가는 0~10의 정수입니다. 이 페이지의 모든 통계는 바로 이 표에서 계산됩니다.</p>
     </div>
 
     <div class="callout note sm">
-      <b>What you need to already know:</b> what an average is, and roughly what a scatterplot and a correlation are. That is genuinely it. No matrix algebra appears anywhere on this page.
+      <b>이미 알아야 할 것:</b> 평균이 무엇인지, 산점도와 상관관계가 대략 무엇인지만 알면 됩니다. 정말 그게 전부입니다. 이 페이지에는 행렬 대수가 전혀 나오지 않습니다.
     </div>
   </section>
 
   <!-- ================= 2. CORRELATION ================= -->
   <section class="sec" id="s2">
     <div class="sec-head">
-      <div class="sec-num">02 &middot; the anchor</div>
-      <h2>A two-minute correlation refresher</h2>
+      <div class="sec-num">02 · 기준점</div>
+      <h2>2분 만에 보는 상관관계 복습</h2>
     </div>
-    <p>Correlation, written <code>r</code>, is one number summarising how two measurements move together. It runs from &minus;1 to +1. Drag the slider to set the <em>true</em> relationship and watch the cloud respond.</p>
+    <p>상관관계, 글로 풀면 <code>r</code>, is one number summarising how two measurements move together. It runs from &minus;1 to +1. Drag the slider to set the <em>true</em> 관계를 바꿔 보며 점 구름이 어떻게 반응하는지 지켜보세요.</p>
 
     <div class="panel">
       <div class="chart-host" id="corr-scatter"></div>
       <div class="ctl" style="margin-top:0.7rem">
-        <label for="corr-r"><span>True correlation <code>r</code> between the two measurements</span><span class="val" id="corr-r-val">0.70</span></label>
+        <label for="corr-r"><span>실제 상관관계 <code>r</code> 두 측정값 사이의</span><span class="val" id="corr-r-val">0.70</span></label>
         <input type="range" id="corr-r" min="-0.95" max="0.95" step="0.01" value="0.7" aria-describedby="corr-readout">
       </div>
       <div class="btn-row">
-        <button class="btn ghost" id="corr-curve" type="button" aria-pressed="false">Show a curve that r misses</button>
+        <button class="btn ghost" id="corr-curve" type="button" aria-pressed="false">r이 놓치는 곡선 보기</button>
       </div>
       <div class="readout" id="corr-readout" aria-live="polite"></div>
     </div>
 
     <div class="two-col">
       <div>
-        <h4>Direction</h4>
-        <p class="sm">Positive <code>r</code>: they rise together. Negative: one rises as the other falls. The sign is the arrow.</p>
+        <h4>방향</h4>
+        <p class="sm">양(+) <code>r</code>: 함께 오릅니다. 음(−)은 하나가 오를 때 다른 하나가 내려갑니다. 부호가 화살표입니다.</p>
       </div>
       <div>
-        <h4>Strength</h4>
-        <p class="sm">Near &plusmn;1 the cloud is a tight line. Near 0 it is a blob. Strength is tightness, not steepness.</p>
+        <h4>강도</h4>
+        <p class="sm">±1에 가까우면 점 구름이 팽팽한 직선이 되고, 0에 가까우면 덩어리가 됩니다. 강도는 기울기가 아니라 팽팽함입니다.</p>
       </div>
     </div>
     <div class="callout">
-      <b>Correlation only sees straight lines.</b> Press the button above. That U-shaped cloud has an obvious, strong pattern and a correlation of about zero. <code>r</code> answers &ldquo;how well does a straight line describe this?&rdquo; &mdash; not &ldquo;is there a relationship?&rdquo;
+      <b>상관관계는 직선만 봅니다.</b> 위 버튼을 눌러 보세요. U자 모양의 점 구름은 뚜렷하고 강한 패턴이 있는데도 상관관계는 거의 0입니다. <code>r</code> 는 "직선이 이것을 얼마나 잘 설명하는가?"에 답하는 것이지, "관계가 있는가?"에 답하는 것이 아닙니다.
     </div>
-    <p class="nudge">park the slider at 0.30 and then 0.70. Survey drivers usually land in that range &mdash; strong enough to be real, loose enough that ranking them by eye is hopeless.</p>
+    <p class="nudge">슬라이더를 0.30과 0.70에 놓아 보세요. 설문의 동인은 보통 이 범위에 들어옵니다. 실제라고 할 만큼 강하지만, 눈으로 순위를 매기기는 불가능할 만큼 느슨합니다.</p>
   </section>
 
   <!-- ================= 3. NAIVE ================= -->
   <section class="sec" id="s3">
     <div class="sec-head">
-      <div class="sec-num">03 &middot; the trap</div>
-      <h2>The obvious answer, and why it is wrong</h2>
+      <div class="sec-num">03 · 함정</div>
+      <h2>뻔한 답, 그리고 그것이 틀린 이유</h2>
     </div>
-    <p>Here is the first thing anyone does: correlate each of the five drivers with overall satisfaction, then rank them. Five correlations, computed from the table in section 1.</p>
+    <p>누구나 가장 먼저 하는 일은 다섯 동인 각각을 전반적 만족도와 상관시켜 순위를 매기는 것입니다. 1절의 표에서 계산한 다섯 개의 상관계수입니다.</p>
 
     <div class="panel">
-      <div class="panel-title">Correlation of each driver with overall satisfaction</div>
+      <div class="panel-title">각 동인과 전반적 만족도의 상관관계</div>
       <div class="chart-host" id="naive-bars"></div>
     </div>
 
-    <p>That certainly <em>looks</em> like an answer. Price fairness leads, cleanliness trails, ship it. Except every one of those five numbers was computed as if the other four did not exist &mdash; and in survey data, they very much do.</p>
+    <p>분명히 그것은 답처럼 <em>보입니다</em> . 가격 공정성이 1위, 청결도가 꼴찌이니 그대로 실행하면 될까요. 하지만 그 다섯 수치는 모두 나머지 넷이 존재하지 않는 것처럼 계산됐고, 설문 데이터에서는 나머지 넷이 아주 많이 존재합니다.</p>
 
-    <h3>The drivers are correlated with each other</h3>
-    <p>Hover any cell. This is the same five drivers correlated against <em>themselves</em>.</p>
+    <h3>동인들은 서로 상관되어 있습니다</h3>
+    <p>아무 칸이나 가리켜 보세요. 같은 다섯 동인을 다음과 상관시킨 것입니다: <em>자기들끼리</em>.</p>
 
     <div class="panel">
-      <div class="panel-title">Intercorrelations &middot; driver &times; driver</div>
+      <div class="panel-title">상호 상관 · 동인 × 동인</div>
       <div class="chart-host" id="heatmap"></div>
       <div class="readout" id="heat-readout" aria-live="polite"></div>
     </div>
 
-    <p>Two things are happening in that grid, and both are normal.</p>
-    <p><strong>The halo effect.</strong> A customer who had a great visit rates <em>everything</em> a bit high, and a customer whose order was wrong rates everything a bit low. Their general mood leaks into every answer. That shared mood puts a floor of roughly 0.3 under every pair in the grid &mdash; it is a property of the respondent, not of your coffee.</p>
-    <p><strong>Genuine overlap.</strong> Staff friendliness and cleanliness sit at <span class="num" id="sc-corr">0.71</span>. A shop that feels well-run feels well-run on both counts, and customers can barely separate them.</p>
+    <p>이 격자에서 두 가지 일이 일어나고 있으며 둘 다 정상입니다.</p>
+    <p><strong>후광 효과.</strong> 방문이 아주 좋았던 고객은 <em>모든 것을</em> 조금씩 높게 평가하고, 주문이 틀렸던 고객은 모든 것을 조금씩 낮게 평가합니다. 전반적인 기분이 모든 답에 스며듭니다. 그 공통된 기분이 격자의 모든 쌍에 대략 0.3의 바닥을 깝니다. 이는 커피가 아니라 응답자의 특성입니다.</p>
+    <p><strong>실제 겹침.</strong> 직원의 친절함과 청결도는 다음 수준에 있습니다: <span class="num" id="sc-corr">0.71</span>. 잘 운영되는 가게는 두 면에서 모두 잘 운영되는 것처럼 느껴지고, 고객은 둘을 거의 구분하지 못합니다.</p>
 
     <div class="callout">
       <b>Why this breaks the ranking.</b> Suppose cleanliness has no independent effect at all &mdash; customers only notice it as part of &ldquo;this place is well-run&rdquo;, which they also express as staff friendliness. Cleanliness will still correlate handsomely with overall satisfaction, because it is riding along with something that does matter. Ranking by raw correlations hands out the same credit five separate times. Add up those five numbers and you get more explanation than the outcome contains.
@@ -480,35 +480,35 @@ footer {
   <section class="sec" id="s4">
     <div class="sec-head">
       <div class="sec-num">04 &middot; the fix, part one</div>
-      <h2>Multiple regression: one formula, five weights</h2>
+      <h2>다중 회귀: 하나의 식, 다섯 개의 가중치</h2>
     </div>
-    <p class="lede">Forget the word &ldquo;regression&rdquo; for a moment. What we are about to build is a <strong>guessing formula</strong>: you tell it a customer's five ratings, it guesses their overall satisfaction. Nothing more mysterious than that.</p>
-    <p>The formula is just a starting number plus one weight per driver:</p>
+    <p class="lede">"회귀"라는 말은 잠시 잊으세요. 우리가 만들려는 것은 <strong>추측 공식</strong>입니다. 고객의 다섯 평가를 넣으면 전반적 만족도를 추측합니다. 그 이상으로 신비로운 것은 없습니다.</p>
+    <p>식은 시작 숫자 하나에 동인마다 가중치 하나를 더한 것입니다:</p>
     <div class="panel tight">
-      <div class="formula-line"><span class="ft">predicted overall =</span> <span class="ft">b<sub>0</sub></span> + <span class="ft">b<sub>1</sub>&thinsp;&times;&thinsp;Taste</span> + <span class="ft">b<sub>2</sub>&thinsp;&times;&thinsp;Price</span> + <span class="ft">b<sub>3</sub>&thinsp;&times;&thinsp;Speed</span> + <span class="ft">b<sub>4</sub>&thinsp;&times;&thinsp;Staff</span> + <span class="ft">b<sub>5</sub>&thinsp;&times;&thinsp;Clean</span></div>
+      <div class="formula-line"><span class="ft">예측 전반 만족도 =</span> <span class="ft">b<sub>0</sub></span> + <span class="ft">b<sub>1</sub>× 맛</span> + <span class="ft">b<sub>2</sub>× 가격</span> + <span class="ft">b<sub>3</sub>× 속도</span> + <span class="ft">b<sub>4</sub>× 직원</span> + <span class="ft">b<sub>5</sub>× 청결</span></div>
     </div>
-    <p>Each weight <code>b</code> says: <em>if this rating goes up by one point, how many points does my guess of overall satisfaction go up?</em> That is the whole idea. The only question is what numbers to use for the six <code>b</code>s &mdash; and the computer picks those by trying to make the guesses miss as little as possible.</p>
+    <p>각 가중치는 <code>b</code> 이렇게 말합니다: <em>이 평가가 1점 오르면 내가 추측하는 전반적 만족도는 몇 점 오르는가?</em> 이게 아이디어의 전부입니다. 남은 질문은 여섯 개의 숫자를 무엇으로 할지인데, 컴퓨터가 추측이 최대한 덜 빗나가도록 그 값을 고릅니다. <code>b</code>s &mdash; and the computer picks those by trying to make the guesses miss as little as possible.</p>
 
-    <h3>The formula, running on one real customer</h3>
-    <p>Here are the fitted weights for our 240 respondents, applied to one customer at a time. Step through a few and watch the guess land near &mdash; but rarely on &mdash; their actual answer.</p>
+    <h3>실제 고객 한 명에게 적용한 공식</h3>
+    <p>240명의 응답자에 맞춘 가중치를 한 명씩 적용한 것입니다. 몇 명을 넘겨 보면서, 추측이 실제 답 근처에는 가도 정확히 맞는 경우는 드물다는 것을 확인하세요.</p>
 
     <div class="panel">
-      <div class="panel-title">The fitted formula, in plain survey points</div>
+      <div class="panel-title">맞춘 공식, 설문 점수 단위로</div>
       <div class="btn-row" style="margin-top:0;margin-bottom:0.7rem">
-        <button class="btn ghost" id="resp-prev" type="button">&#9666; prev</button>
-        <span class="chip" id="resp-label" style="font-size:0.78rem;padding:0.35em 0.6em">respondent #1 of 240</span>
-        <button class="btn ghost" id="resp-next" type="button">next &#9656;</button>
-        <button class="btn ghost" id="resp-rand" type="button">random</button>
+        <button class="btn ghost" id="resp-prev" type="button">◂ 이전</button>
+        <span class="chip" id="resp-label" style="font-size:0.78rem;padding:0.35em 0.6em">응답자 #1 / 240</span>
+        <button class="btn ghost" id="resp-next" type="button">다음 ▸</button>
+        <button class="btn ghost" id="resp-rand" type="button">무작위</button>
       </div>
       <div class="table-wrap" id="reg-terms"></div>
-      <p class="cap">Every column is rounded to two decimals for display, so adding the rows by hand can land a hundredth away from the predicted total, which is computed from the full-precision weights.</p>
+      <p class="cap">표시를 위해 모든 열을 소수점 둘째 자리로 반올림하므로, 행을 손으로 더하면 예측 합계와 0.01 차이가 날 수 있습니다. 예측 합계는 전체 정밀도의 가중치로 계산됩니다.</p>
       <div class="chart-host" id="reg-miss" style="margin-top:0.8rem"></div>
       <div class="readout" id="reg-readout" aria-live="polite"></div>
       <p class="cap" id="reg-cap"></p>
-      <p class="nudge">jump to respondent <span class="num" id="worst-resp">#100</span> with the button below. That is the formula's worst customer &mdash; it misses by <span class="num" id="worst-miss">2.4</span> points. A regression is a decent guesser, never an oracle. <button class="btn ghost" id="resp-worst" type="button" style="font-size:0.72rem;padding:0.2em 0.5em;margin-left:0.3rem">show the worst miss</button></p>
+      <p class="nudge">응답자로 이동 <span class="num" id="worst-resp">#100</span> 아래 버튼으로. 이 공식에서 가장 많이 빗나간 고객이며, 다음 점수만큼 틀립니다: <span class="num" id="worst-miss">2.4</span> 점. 회귀는 괜찮은 추측기일 뿐, 신탁이 아닙니다. <button class="btn ghost" id="resp-worst" type="button" style="font-size:0.72rem;padding:0.2em 0.5em;margin-left:0.3rem">최대 오차 보기</button></p>
     </div>
 
-    <h3>Where the weights come from: the bottom of a bowl</h3>
+    <h3>가중치는 어디서 오나: 그릇의 바닥</h3>
     <p>Nobody chose those weights by hand. Add up how badly the formula misses across all 240 customers and you get a single score for any set of weights. Change a weight and the score changes. The computer simply hunts for the weights with the lowest score &mdash; that is what &ldquo;fitting&rdquo; means, and it is called <strong>least squares</strong> because the misses get squared before they are added up (so a big miss hurts more than two small ones).</p>
     <p>Take the price fairness weight off its fitted value and watch the score climb in both directions:</p>
 
@@ -1000,11 +1000,11 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
      3 · the coffee-shop simulator
      ========================================================= */
   var DRIVERS = [
-    { key: 'taste', name: 'Taste',              short: 'Taste',  code: 'Tst', letter: 'T', color: '#1d6f8b', mean: 8.2, sd: 1.20, halo: 0.68, warm: 0.00, w: 0.44 },
-    { key: 'price', name: 'Price fairness',     short: 'Price',  code: 'Prc', letter: 'P', color: '#c2410c', mean: 5.8, sd: 1.75, halo: 0.64, warm: 0.00, w: 0.46 },
-    { key: 'speed', name: 'Speed of service',   short: '속도',  code: 'Spd', letter: 'S', color: '#a16207', mean: 6.6, sd: 1.60, halo: 0.58, warm: 0.30, w: 0.24 },
-    { key: 'staff', name: 'Staff friendliness', short: 'Staff',  code: 'Stf', letter: 'F', color: '#0f766e', mean: 7.8, sd: 1.40, halo: 0.50, warm: 0.68, w: 0.42 },
-    { key: 'clean', name: 'Cleanliness',        short: 'Clean',  code: 'Cln', letter: 'C', color: '#5b4bb7', mean: 8.2, sd: 1.25, halo: 0.44, warm: 0.78, w: 0.00 }
+    { key: 'taste', name: '맛',              short: '맛',  code: 'Tst', letter: 'T', color: '#1d6f8b', mean: 8.2, sd: 1.20, halo: 0.68, warm: 0.00, w: 0.44 },
+    { key: 'price', name: '가격의 공정성',     short: 'Price',  code: 'Prc', letter: 'P', color: '#c2410c', mean: 5.8, sd: 1.75, halo: 0.64, warm: 0.00, w: 0.46 },
+    { key: 'speed', name: '서비스 속도',   short: '속도',  code: 'Spd', letter: 'S', color: '#a16207', mean: 6.6, sd: 1.60, halo: 0.58, warm: 0.30, w: 0.24 },
+    { key: 'staff', name: '직원의 친절함', short: 'Staff',  code: 'Stf', letter: 'F', color: '#0f766e', mean: 7.8, sd: 1.40, halo: 0.50, warm: 0.68, w: 0.42 },
+    { key: 'clean', name: '청결도',        short: 'Clean',  code: 'Cln', letter: 'C', color: '#5b4bb7', mean: 8.2, sd: 1.25, halo: 0.44, warm: 0.78, w: 0.00 }
   ];
   var K = DRIVERS.length;
   var DEMO_SEED = 20260804, DEMO_N = 240, DEMO_NOISE = 0.62;
@@ -1217,13 +1217,13 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
 
     slider.addEventListener('input', function () {
       valEl.textContent = f2(parseFloat(slider.value));
-      if (curveMode) { curveMode = false; curveBtn.setAttribute('aria-pressed', 'false'); curveBtn.textContent = 'Show a curve that r misses'; }
+      if (curveMode) { curveMode = false; curveBtn.setAttribute('aria-pressed', 'false'); curveBtn.textContent = 'r이 놓치는 곡선 보기'; }
       draw();
     });
     curveBtn.addEventListener('click', function () {
       curveMode = !curveMode;
       curveBtn.setAttribute('aria-pressed', curveMode ? 'true' : 'false');
-      curveBtn.textContent = curveMode ? 'Back to the straight-line cloud' : 'Show a curve that r misses';
+      curveBtn.textContent = curveMode ? 'Back to the straight-line cloud' : 'r이 놓치는 곡선 보기';
       draw();
     });
     valEl.textContent = f2(parseFloat(slider.value));
@@ -1639,7 +1639,7 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
         svg.appendChild(axisText(pad.l - 7, sy(t) + 3.5, t, { anchor: 'end', size: 9 }));
       }
       svg.appendChild(axisText(pad.l + (w - pad.l - pad.r) / 2, h - 6, 'cleanliness rating', { size: 9.5 }));
-      var yl = axisText(0, 0, 'overall satisfaction', { size: 9.5 });
+      var yl = axisText(0, 0, '전반적 만족도', { size: 9.5 });
       yl.setAttribute('transform', 'translate(12,' + ((h - pad.b + pad.t) / 2) + ') rotate(-90)');
       svg.appendChild(yl);
 
@@ -2587,7 +2587,7 @@ w(S) = |S|! &middot; (k &minus; |S| &minus; 1)! / k!       the weight each subse
     trio: function () {
       var subsets = {};
       for (var m = 0; m < 8; m++) subsets[m] = trio.r2of(m);
-      return { drivers: ['Taste', 'Price fairness', 'Speed of service'], interCorr: trio.R, correlations: trio.rxy, r2: trio.r2, shapley: trio.phi, subsetR2: subsets };
+      return { drivers: ['맛', '가격의 공정성', '서비스 속도'], interCorr: trio.R, correlations: trio.rxy, r2: trio.r2, shapley: trio.phi, subsetR2: subsets };
     },
     sandbox: function () {
       if (!sandboxState) return null;
