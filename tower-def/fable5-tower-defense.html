@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Picnic Panic! — Tower Defense</title>
+<title>피크닉 패닉! — 타워 디펜스</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧺</text></svg>">
 <style>
   :root{
@@ -163,14 +163,14 @@
 <body>
 <header>
   <h1><span class="basket">🧺</span> 피크닉 패닉!</h1>
-  <div class="stat" title="Coins — earn by squishing bugs and finishing waves">💰 <span id="uiCoins">0</span></div>
-  <div class="stat" title="Snacks left — bugs that reach the basket steal them!">🍪 <span id="uiLives">0</span></div>
-  <div class="stat" title="Wave progress">🌊 <span id="uiWave">1/20</span></div>
+  <div class="stat" title="코인 — 벌레를 으깨고 웨이브를 끝내면 얻습니다">💰 <span id="uiCoins">0</span></div>
+  <div class="stat" title="남은 간식 — 바구니에 닿은 벌레가 훔쳐 갑니다!">🍪 <span id="uiLives">0</span></div>
+  <div class="stat" title="웨이브 진행도">🌊 <span id="uiWave">1/20</span></div>
   <div class="spacer"></div>
-  <button id="speedBtn" class="btn-icon" title="Toggle game speed">▶ 1×</button>
+  <button id="speedBtn" class="btn-icon" title="게임 속도 전환">▶ 1×</button>
   <button id="pauseBtn" class="btn-icon" title="일시정지 / 재개">⏸</button>
-  <button id="muteBtn" class="btn-icon" title="Sound on/off">🔊</button>
-  <button id="newBtn" title="New random map, fresh start">🔁 New Map</button>
+  <button id="muteBtn" class="btn-icon" title="소리 켜기/끄기">🔊</button>
+  <button id="newBtn" title="새 무작위 지도, 처음부터 다시">🔁 새 지도</button>
 </header>
 
 <main>
@@ -183,8 +183,8 @@
         <h3 id="ovTitle"></h3>
         <p id="ovBody"></p>
         <div class="rowBtns">
-          <button id="ovContinue" style="display:none;">🐝 Keep going (endless!)</button>
-          <button id="ovNew">🔁 New picnic</button>
+          <button id="ovContinue" style="display:none;">🐝 계속하기 (무한!)</button>
+          <button id="ovNew">🔁 새 피크닉</button>
         </div>
       </div>
     </div>
@@ -192,12 +192,12 @@
 
   <aside>
     <div class="panel">
-      <button id="startBtn">▶ Start Wave 1</button>
+      <button id="startBtn">▶ 웨이브 1 시작</button>
       <div id="wavePreview"></div>
     </div>
 
     <div class="panel">
-      <h2>🛒 Snack Shop <span style="font-size:.7rem;opacity:.55;font-weight:normal;">(tap, then place)</span></h2>
+      <h2>🛒 간식 가게 <span style="font-size:.7rem;opacity:.55;font-weight:normal;">(누른 뒤 배치하세요)</span></h2>
       <div id="shop"></div>
     </div>
 
@@ -214,20 +214,20 @@
 
     <div class="panel">
       <details>
-        <summary>📖 How to play</summary>
+        <summary>📖 플레이 방법</summary>
         <ul>
-          <li>Bugs march from the log to your picnic basket. Don't let them steal your 🍪 snacks!</li>
-          <li>Buy towers in the shop, then tap a grassy spot to place them.</li>
-          <li>Tap a tower any time to upgrade (4 upgrades each) or sell it (70% back).</li>
-          <li>🐌 Snail shells block 3 damage per hit — but light beams melt right through.</li>
-          <li>🕷️ Spiders split into speedy mites. 🍯 Honeypots pay coins after each wave.</li>
-          <li>Keys: <kbd>1</kbd>–<kbd>5</kbd> pick towers, <kbd>Space</kbd> starts the wave, <kbd>Esc</kbd> cancels.</li>
+          <li>벌레들이 통나무에서 피크닉 바구니를 향해 행군합니다. 🍪 간식을 훔쳐 가게 두지 마세요!</li>
+          <li>가게에서 탑을 산 뒤 풀밭 자리를 눌러 배치하세요.</li>
+          <li>탑을 언제든 눌러 강화(탑마다 4단계)하거나 판매(70% 환급)하세요.</li>
+          <li>🐌 달팽이 껍질은 한 방당 피해 3을 막지만, 빛줄기는 그대로 녹여 버립니다.</li>
+          <li>🕷️ 거미는 빠른 진드기로 갈라집니다. 🍯 꿀단지는 웨이브마다 코인을 줍니다.</li>
+          <li>키: <kbd>1</kbd>–<kbd>5</kbd> 탑 선택, <kbd>Space</kbd> 웨이브 시작, <kbd>Esc</kbd> cancels.</li>
         </ul>
       </details>
     </div>
   </aside>
 </main>
-<footer>Every map is randomly generated — hit “New Map” for a fresh trail. 🐜🐝🪲🐌🕷️</footer>
+<footer>모든 지도는 무작위로 생성됩니다. “새 지도”를 눌러 새 길을 만나세요. 🐜🐝🪲🐌🕷️</footer>
 
 <script>
 "use strict";
@@ -292,65 +292,65 @@ const ETYPES = {
   snail:  {hp:150, spd:24,  reward:14, dmg:2,  r:13, armor:3, emoji:'🐌', name:'Snail'},
   spider: {hp:55,  spd:62,  reward:10, dmg:2,  r:13, emoji:'🕷️', name:'Spider', split:'mite'},
   mite:   {hp:9,   spd:115, reward:2,  dmg:1,  r:7,  emoji:'🐞', name:'Mite'},
-  boss:   {hp:850, spd:27,  reward:90, dmg:6,  r:24, emoji:'👑🪲', name:'Bruno the Beetle', boss:true},
-  queen:  {hp:5200,spd:30,  reward:400,dmg:25, r:26, emoji:'👑🐝', name:'The Wasp Queen', boss:true},
+  boss:   {hp:850, spd:27,  reward:90, dmg:6,  r:24, emoji:'👑🪲', name:'딱정벌레 브루노', boss:true},
+  queen:  {hp:5200,spd:30,  reward:400,dmg:25, r:26, emoji:'👑🐝', name:'말벌 여왕', boss:true},
 };
 
 /* ---------- tower types ---------- */
 const TTYPES = {
   salt:{
-    name:'Salt Shaker', icon:'🧂', cost:50,
-    desc:'Flings salty pellets, fast. Cheap & cheerful.',
+    name:'소금통', icon:'🧂', cost:50,
+    desc:'소금 알갱이를 빠르게 던진다. 싸고 즐겁다.',
     levels:[
       {dmg:6, rate:2.5, range:105},
-      {cost:60,  name:'Coarse Grain',   blurb:'Bigger crystals, bigger ouch.', dmg:10},
-      {cost:90,  name:'Rapid Shake',    blurb:'Shake it like you mean it.', rate:4},
-      {cost:140, name:'Sea Salt Surge', blurb:'Artisanal. Devastating.', dmg:16, range:115},
-      {cost:220, name:'Sodium Storm',   blurb:'A blizzard of seasoning.', dmg:22, rate:5.5, range:130},
+      {cost:60,  name:'굵은 알갱이',   blurb:'더 큰 결정, 더 큰 아픔.', dmg:10},
+      {cost:90,  name:'빠른 흔들기',    blurb:'진심으로 흔들어라.', rate:4},
+      {cost:140, name:'바닷소금 급증', blurb:'장인표. 치명적.', dmg:16, range:115},
+      {cost:220, name:'소듐 폭풍',   blurb:'양념의 눈보라.', dmg:22, rate:5.5, range:130},
     ]
   },
   lemon:{
-    name:'Lemon Squirt', icon:'🍋', cost:75,
-    desc:'Sour splashes that slow bugs to a crawl.',
+    name:'레몬 즙', icon:'🍋', cost:75,
+    desc:'신 즙이 벌레를 기어가게 만든다.',
     levels:[
       {dmg:5, rate:1.0, range:95, splash:32, slow:0.70, slowDur:1.2},
-      {cost:80,  name:'Extra Pulp',     blurb:'Pulp is power.', dmg:9, slow:0.62, slowDur:1.5},
-      {cost:120, name:'Citrus Splash',  blurb:'Wider puddles of pucker.', dmg:13, splash:46, rate:1.15},
-      {cost:170, name:'Lime Twist',     blurb:'Now with extra zing.', dmg:16, slow:0.50, slowDur:2.0},
-      {cost:260, name:'Super Sour',     blurb:'Bugs question their life choices.', dmg:24, splash:60, slow:0.40, slowDur:2.6, range:110},
+      {cost:80,  name:'과육 추가',     blurb:'과육이 힘이다.', dmg:9, slow:0.62, slowDur:1.5},
+      {cost:120, name:'시트러스 스플래시',  blurb:'더 넓은 시큼한 웅덩이.', dmg:13, splash:46, rate:1.15},
+      {cost:170, name:'라임 트위스트',     blurb:'이제 상큼함 추가.', dmg:16, slow:0.50, slowDur:2.0},
+      {cost:260, name:'슈퍼 사워',     blurb:'벌레들이 인생 선택을 의심한다.', dmg:24, splash:60, slow:0.40, slowDur:2.6, range:110},
     ]
   },
   pepper:{
-    name:'Pepper Popper', icon:'🌶️', cost:110,
-    desc:'Lobs sneezy bombs with big splash damage.',
+    name:'후추 폭탄', icon:'🌶️', cost:110,
+    desc:'재채기 폭탄을 던져 큰 광역 피해를 준다.',
     levels:[
       {dmg:18, rate:0.55, range:120, aoe:45},
-      {cost:100, name:'Fresh Crack',  blurb:'Freshly ground fury.', dmg:28},
-      {cost:150, name:'Wide Grind',   blurb:'Coats the whole trail.', aoe:62, rate:0.7},
-      {cost:230, name:'Cayenne Kick', blurb:'It kicks. Hard.', dmg:46, range:130},
-      {cost:340, name:'Ghost Pepper', blurb:'Bugs burn long after the boom.', dmg:70, aoe:78, burnDps:14, burnDur:2.5},
+      {cost:100, name:'갓 간 후추',  blurb:'갓 간 분노.', dmg:28},
+      {cost:150, name:'넓게 갈기',   blurb:'길 전체를 뒤덮는다.', aoe:62, rate:0.7},
+      {cost:230, name:'카이옌 킥', blurb:'찬다. 세게.', dmg:46, range:130},
+      {cost:340, name:'고스트 페퍼', blurb:'폭발 뒤에도 벌레들이 오래 탄다.', dmg:70, aoe:78, burnDps:14, burnDur:2.5},
     ]
   },
   magnifier:{
-    name:'Magnifying Glass', icon:'🔍', cost:140,
-    desc:'Focuses sunshine into a beam that ramps up — and melts snail shells.',
+    name:'돋보기', icon:'🔍', cost:140,
+    desc:'햇빛을 점점 세지는 빔으로 모으고 달팽이 껍질도 녹인다.',
     levels:[
       {dps:12, rampMax:3, rampTime:2.5, range:170},
-      {cost:120, name:'Polished Lens',  blurb:'Squeaky clean, extra mean.', dps:20},
-      {cost:180, name:'Laser Focus',    blurb:'Locks on faster, burns hotter.', rampMax:4, rampTime:1.8},
-      {cost:260, name:'Crystal Optics', blurb:'Practically a sunbeam cannon.', dps:34, range:185},
-      {cost:400, name:'Solar Death Ray',blurb:'The sun, but personal.', dps:50, rampMax:5, rampTime:1.5, range:205},
+      {cost:120, name:'윤 낸 렌즈',  blurb:'깨끗하고 더 무섭다.', dps:20},
+      {cost:180, name:'레이저 초점',    blurb:'더 빨리 조준하고 더 뜨겁게 태운다.', rampMax:4, rampTime:1.8},
+      {cost:260, name:'크리스털 광학', blurb:'사실상 햇빛 대포.', dps:34, range:185},
+      {cost:400, name:'태양 죽음 광선',blurb:'태양, 그런데 개인적인.', dps:50, rampMax:5, rampTime:1.5, range:205},
     ]
   },
   honeypot:{
     name:'Honeypot', icon:'🍯', cost:100,
-    desc:'Attracts coins! Pays out after every wave.',
+    desc:'코인을 끌어온다! 웨이브마다 지급.',
     levels:[
       {income:40},
-      {cost:90,  name:'Bigger Jar',   blurb:'More jar, more nectar.', income:75},
-      {cost:140, name:'Clover Blend', blurb:'The bees approve.', income:115},
-      {cost:200, name:'Royal Nectar', blurb:'Fit for a queen (don\u2019t tell her).', income:165},
-      {cost:280, name:'Liquid Gold',  blurb:'Basically a tiny bank.', income:240},
+      {cost:90,  name:'더 큰 병',   blurb:'더 큰 병, 더 많은 꿀.', income:75},
+      {cost:140, name:'클로버 블렌드', blurb:'벌들이 인정한다.', income:115},
+      {cost:200, name:'로열 넥타', blurb:'여왕에게 어울린다 (말하지 마세요).', income:165},
+      {cost:280, name:'액체 금',  blurb:'사실상 작은 은행.', income:240},
     ]
   },
 };
@@ -414,7 +414,7 @@ function newGame(){
   placing=null; selected=null;
   document.getElementById('bigOverlay').classList.remove('show');
   updateUI(); refreshPreview(); refreshSelPanel();
-  toast('A fresh trail appears! Place some towers. 🌼');
+  toast('새 길이 나타났다! 탑을 배치하세요. 🌼');
 }
 
 /* ---------- random map generation ---------- */
@@ -477,7 +477,7 @@ function startWave(){
   S.queue.sort((a,b)=>a.at-b.at);
   S.phase='wave';
   banner(def.boss?'👑 BOSS WAVE '+S.wave+'!':'🌊 Wave '+S.wave,
-         def.boss?'Something BIG is coming…':'Here they come!');
+         def.boss?'아주 큰 것이 온다…':'온다!');
   def.boss?SFX.boss():SFX.fanfare();
   updateUI();
 }
@@ -500,12 +500,12 @@ function endWave(){
   }
   const bonus=50+5*S.wave;
   S.coins+=honey+bonus;
-  addFloat(W/2,H*0.18,'Wave clear! +'+bonus+' 💰','#67b53e');
+  addFloat(W/2,H*0.18,'웨이브 클리어! +'+bonus+' 💰','#67b53e');
   SFX.coin();
   if(S.wave>=WIN_WAVE && !S.endless){ victory(); return; }
   S.wave++; S.phase='build';
   updateUI(); refreshPreview();
-  toast('Wave cleared! Upgrade time. 🔧');
+  toast('웨이브 클리어! 강화할 시간. 🔧');
 }
 function leak(e){
   S.lives-=e.dmg; S.shake=Math.min(10, 4+e.dmg); SFX.leak();
@@ -515,14 +515,14 @@ function leak(e){
 }
 function gameOver(){
   S.phase='over'; SFX.sad();
-  showOverlay('😭 The bugs ate everything!',
+  showOverlay('😭 벌레들이 전부 먹어 치웠어요!',
     'You held out to wave <b>'+S.wave+'</b> and squished <b>'+S.kills+'</b> bugs.<br>The ants send their compliments to the chef.', false);
 }
 function victory(){
   S.phase='win'; SFX.fanfare(); setTimeout(()=>SFX.fanfare(),500);
   for(let i=0;i<140;i++) S.parts.push({x:rnd(0,W),y:rnd(-200,0),vx:rnd(-30,30),vy:rnd(40,140),
     life:rnd(2,4),max:4,size:rnd(3,7),color:['#e8584f','#f4b942','#67b53e','#6ec6e8','#c79bff'][ri(0,4)],kind:'confetti',rot:rnd(0,TAU),vr:rnd(-4,4)});
-  showOverlay('🎉 Picnic saved!',
+  showOverlay('🎉 피크닉을 지켰다!',
     'All <b>'+WIN_WAVE+'</b> waves defeated and <b>'+S.kills+'</b> bugs squished!<br>The Wasp Queen has filed a formal complaint.', true);
 }
 function showOverlay(title,body,canContinue){
@@ -540,7 +540,7 @@ function buildStats(type,lvl){ // merge levels 0..lvl
 }
 function placeTower(cx,cy){
   const def=TTYPES[placing];
-  if(S.coins<def.cost){ toast('Not enough coins! 💸'); return; }
+  if(S.coins<def.cost){ toast('코인이 부족해요! 💸'); return; }
   S.coins-=def.cost;
   const t={type:placing,cx,cy,x:cx*CELL+CELL/2,y:cy*CELL+CELL/2,lvl:0,
     stats:buildStats(placing,0), spent:def.cost, cd:0, anim:0, ramp:1, target:null, aim:0, crank:0, beePhase:rnd(0,TAU)};
@@ -555,7 +555,7 @@ function upgradeTower(t){
   const L=TTYPES[t.type].levels;
   if(t.lvl>=L.length-1)return;
   const nxt=L[t.lvl+1];
-  if(S.coins<nxt.cost){ toast('Not enough coins! 💸'); return; }
+  if(S.coins<nxt.cost){ toast('코인이 부족해요! 💸'); return; }
   S.coins-=nxt.cost; t.spent+=nxt.cost; t.lvl++; t.stats=buildStats(t.type,t.lvl);
   SFX.upgrade();
   for(let i=0;i<10;i++)S.parts.push({x:t.x+rnd(-14,14),y:t.y+rnd(-14,14),vx:rnd(-15,15),vy:rnd(-70,-30),life:rnd(.5,.9),max:.9,size:rnd(2,4),color:'#f4b942',kind:'star',rot:rnd(0,TAU),vr:3});
@@ -1163,7 +1163,7 @@ function buildShop(){
     b.innerHTML='<span class="ico">'+d.icon+'</span><span class="nm">'+d.name+'</span><span class="cost">💰'+d.cost+'</span>';
     b.onclick=()=>{ SFX.ensure();
       if(placing===k){placing=null;}
-      else{placing=k;selected=null; toast('Tap a grassy spot to place your '+d.name+'! (Esc to cancel)');}
+      else{placing=k;selected=null; toast('Tap a grassy spot to place your '+d.name+'! (Esc로 취소)');}
       updateUI();
     };
     shop.appendChild(b);
@@ -1193,8 +1193,8 @@ function refreshSelPanel(){
     up.style.display='';up.disabled=S.coins<n.cost;
     up.textContent='⬆ '+n.name+' — '+n.cost+'💰';
     $('upBlurb').textContent='“'+n.blurb+'”';
-  }else{up.style.display='';up.disabled=true;up.textContent='⭐ Fully upgraded!';$('upBlurb').textContent='';}
-  $('sellBtn').textContent='Sell +'+Math.round(t.spent*0.7)+'💰';
+  }else{up.style.display='';up.disabled=true;up.textContent='⭐ 완전 강화!';$('upBlurb').textContent='';}
+  $('sellBtn').textContent='판매 +'+Math.round(t.spent*0.7)+'💰';
 }
 let toastTimer=null;
 function toast(msg){
@@ -1223,7 +1223,7 @@ canvas.addEventListener('pointerdown',ev=>{
   hover.cx=cx;hover.cy=cy;
   if(placing){
     if(isBuildable(cx,cy))placeTower(cx,cy);
-    else toast(S.pathSet.has(cx+','+cy)?'Can\u2019t build on the trail! 🚧':'That spot is taken!');
+    else toast(S.pathSet.has(cx+','+cy)?'길 위에는 지을 수 없어요! 🚧':'그 자리는 이미 찼어요!');
     return;
   }
   const t=towerAt(p.x,p.y);
@@ -1243,14 +1243,14 @@ $('startBtn').onclick=startWave;
 $('upBtn').onclick=()=>selected&&upgradeTower(selected);
 $('sellBtn').onclick=()=>selected&&sellTower(selected);
 $('speedBtn').onclick=()=>{timeScale=timeScale===1?2:(timeScale===2?3:1);$('speedBtn').textContent='▶ '+timeScale+'×';};
-$('pauseBtn').onclick=()=>{paused=!paused;$('pauseBtn').textContent=paused?'▶':'⏸';toast(paused?'Paused ⏸ (snack break)':'Back to it!');};
+$('pauseBtn').onclick=()=>{paused=!paused;$('pauseBtn').textContent=paused?'▶':'⏸';toast(paused?'일시정지 ⏸ (간식 시간)':'다시 시작!');};
 $('muteBtn').onclick=()=>{SFX.muted=!SFX.muted;$('muteBtn').textContent=SFX.muted?'🔇':'🔊';};
 $('newBtn').onclick=()=>newGame();
 $('ovNew').onclick=()=>newGame();
 $('ovContinue').onclick=()=>{
   S.endless=true;S.phase='build';S.wave=WIN_WAVE+1;
   document.getElementById('bigOverlay').classList.remove('show');
-  updateUI();refreshPreview();toast('Endless mode! How long can the picnic last? 🐝');
+  updateUI();refreshPreview();toast('무한 모드! 피크닉이 얼마나 오래 갈까? 🐝');
 };
 
 /* ---------- canvas sizing ---------- */

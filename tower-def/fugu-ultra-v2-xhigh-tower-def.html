@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>Needleward &mdash; Hold the Hole Until Help Comes</title>
+<title>니들워드 — 구원이 올 때까지 구멍을 지켜라</title>
 <meta name="description" content="A tower defense of the Great Coat. Five stitched notions, twenty-four courses of the Unpicking, and a new snag every game. No dependencies.">
 <style>
 /* ============================================================
@@ -610,7 +610,7 @@ canvas#cv{
       </svg>
       <div>
         <h1>니들워드</h1>
-        <p>Hold the hole until help comes</p>
+        <p>구원이 올 때까지 구멍을 지켜라</p>
       </div>
     </div>
 
@@ -651,8 +651,8 @@ canvas#cv{
     </div>
 
     <div class="tools">
-      <button class="tbtn" id="btnSpeed" title="Cycle game speed (F)"><span id="spdTxt">1&times;</span><span class="kbd">F</span></button>
-      <button class="tbtn" id="btnPause" title="Pause / resume (Space or P)">
+      <button class="tbtn" id="btnSpeed" title="게임 속도 순환 (F)"><span id="spdTxt">1&times;</span><span class="kbd">F</span></button>
+      <button class="tbtn" id="btnPause" title="일시정지 / 재개 (Space 또는 P)">
         <svg viewBox="0 0 24 24" aria-hidden="true" id="pauseIco"><g fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></g></svg>
         <span class="lbl">일시정지</span>
       </button>
@@ -660,23 +660,23 @@ canvas#cv{
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path id="sndWaves" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
         <span class="lbl">소리</span>
       </button>
-      <button class="tbtn" id="btnLedger" title="Open the Ledger (L)">
+      <button class="tbtn" id="btnLedger" title="장부 열기 (L)">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 9h8M8 12.5h8M8 16h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
         <span class="lbl">장부</span><span class="kbd">L</span>
       </button>
-      <a class="tbtn" href="./index.html" title="Back to the tower defense index">&larr;<span class="lbl">&nbsp;Back</span></a>
+      <a class="tbtn" href="./index.html" title="타워 디펜스 목록으로 돌아가기">&larr;<span class="lbl">&nbsp;Back</span></a>
     </div>
   </header>
 
   <main class="stage">
     <section class="board">
       <div class="board-inner">
-        <canvas id="cv" aria-label="Needleward play field"></canvas>
+        <canvas id="cv" aria-label="니들워드 플레이 화면"></canvas>
 
         <div class="boardHud" aria-hidden="true">
           <div class="courseTag">
-            <span class="n" id="ctN">Course 00</span>
-            <span class="t" id="ctT">Awaiting the first flutter</span>
+            <span class="n" id="ctN">코스 00</span>
+            <span class="t" id="ctT">첫 날갯짓을 기다리는 중</span>
           </div>
           <div class="bossBar" id="bossBar">
             <div class="nm" id="bossNm">&nbsp;</div>
@@ -695,7 +695,7 @@ canvas#cv{
     <aside class="panel">
       <div class="panelScroll">
         <div class="sect">
-          <div class="sectHead">The Workbasket <span class="hint" id="basketHint">keys 1&ndash;5</span></div>
+          <div class="sectHead">바느질 바구니 <span class="hint" id="basketHint">키 1–5</span></div>
           <div class="basket" id="basket"></div>
         </div>
 
@@ -705,7 +705,7 @@ canvas#cv{
         </div>
 
         <div class="sect">
-          <div class="sectHead">Next Course</div>
+          <div class="sectHead">다음 코스</div>
           <div class="nextBox" id="nextBox"></div>
         </div>
       </div>
@@ -713,7 +713,7 @@ canvas#cv{
       <div class="panelFoot">
         <button class="mendBtn" id="btnMend">
           <span id="mendTxt">Mend</span>
-          <span class="sub" id="mendSub">Begin Course 1</span>
+          <span class="sub" id="mendSub">코스 1 시작</span>
           <span class="fuse" id="mendFuse"></span>
         </button>
       </div>
@@ -721,11 +721,11 @@ canvas#cv{
   </main>
 </div>
 
-<div class="modal" id="ledgerModal" role="dialog" aria-modal="true" aria-label="The Ledger">
+<div class="modal" id="ledgerModal" role="dialog" aria-modal="true" aria-label="장부">
   <div class="modalCard">
     <div class="modalHead">
-      <h3>The Ledger</h3>
-      <span class="sub" id="ledgerCount">0 / 8 recovered</span>
+      <h3>장부</h3>
+      <span class="sub" id="ledgerCount">0 / 8 회수</span>
       <button class="xBtn" id="ledgerClose" aria-label="닫기">&times;</button>
     </div>
     <div class="modalBody" id="ledgerBody"></div>
@@ -797,68 +797,68 @@ const C = {
 
 const TOWERS = {
   knot: {
-    key:'knot', name:'French Knot', role:'Quickstitch',
+    key:'knot', name:'프렌치 매듭', role:'Quickstitch',
     color:C.saffron, cost:70, air:true, dmgType:'pierce',
-    flavour:'A knot is the smallest promise the cloth can keep.',
-    blurb:'Cheap, fast, single target. Hits fliers. Wants company.',
+    flavour:'매듭은 천이 지킬 수 있는 가장 작은 약속이다.',
+    blurb:'싸고 빠른 단일 대상. 날아다니는 것도 맞힌다. 동료가 필요하다.',
     tiers:[
-      { n:'Seed Knot',      cost:0,   dmg:7,  rate:0.42, range:118, crit:0,    critX:1,   burst:1, note:'A single wrap of the floss.' },
-      { n:'Colonial Knot',  cost:60,  dmg:11, rate:0.36, range:128, crit:0,    critX:1,   burst:1, note:'Figure-eight wrap. Sits prouder.' },
-      { n:'Bullion Knot',   cost:110, dmg:17, rate:0.30, range:138, crit:0.12, critX:2.0, burst:1, note:'Coiled seven times. Occasionally spiteful.' },
-      { n:'Pistil Knot',    cost:190, dmg:26, rate:0.25, range:150, crit:0.18, critX:2.2, burst:1, note:'A knot on a stalk. Reaches.' },
-      { n:'Thousand Knots', cost:340, dmg:34, rate:0.50, range:165, crit:0.22, critX:2.5, burst:3, note:'The Handwork signed its work this way.' }
+      { n:'씨앗 매듭',      cost:0,   dmg:7,  rate:0.42, range:118, crit:0,    critX:1,   burst:1, note:'실을 한 번 감는다.' },
+      { n:'콜로니얼 매듭',  cost:60,  dmg:11, rate:0.36, range:128, crit:0,    critX:1,   burst:1, note:'8자 감기. 더 당당하게 앉는다.' },
+      { n:'불리온 매듭',   cost:110, dmg:17, rate:0.30, range:138, crit:0.12, critX:2.0, burst:1, note:'일곱 번 감았다. 가끔 심술궂다.' },
+      { n:'암술 매듭',    cost:190, dmg:26, rate:0.25, range:150, crit:0.18, critX:2.2, burst:1, note:'줄기 위의 매듭. 닿는다.' },
+      { n:'천 개의 매듭', cost:340, dmg:34, rate:0.50, range:165, crit:0.22, critX:2.5, burst:3, note:'수공예가는 이렇게 자기 작품에 서명했다.' }
     ]
   },
   chain: {
-    key:'chain', name:'Chain Stitch', role:'Arcweaver',
+    key:'chain', name:'사슬뜨기', role:'Arcweaver',
     color:C.indigo, cost:135, air:true, dmgType:'sever',
-    flavour:'Every loop holds the next one. That is the whole trick.',
-    blurb:'Damage leaps between nearby vermin. Later tiers snarl them.',
+    flavour:'모든 고리가 다음 고리를 붙든다. 그게 요령의 전부다.',
+    blurb:'피해가 근처 해충 사이를 튄다. 상위 단계는 그들을 엉키게 한다.',
     tiers:[
-      { n:'Chain Stitch', cost:0,   dmg:12, rate:0.95, range:132, bounce:2, fall:0.72, slow:0,    slowT:0,   note:'One loop pulled through the last.' },
-      { n:'Lazy Daisy',   cost:110, dmg:17, rate:0.95, range:142, bounce:3, fall:0.74, slow:0,    slowT:0,   note:'Detached loops. Prettier, meaner.' },
-      { n:'Cable Chain',  cost:185, dmg:24, rate:0.85, range:152, bounce:4, fall:0.76, slow:0.18, slowT:1.2, note:'A link between every link.' },
-      { n:'Heavy Chain',  cost:300, dmg:34, rate:0.85, range:165, bounce:5, fall:0.78, slow:0.28, slowT:1.5, note:'Worked in six strands. Audible.' },
-      { n:'Endless Chain',cost:520, dmg:46, rate:0.70, range:180, bounce:7, fall:0.80, slow:0.38, slowT:1.8, note:'No one has found where it starts.' }
+      { n:'사슬뜨기', cost:0,   dmg:12, rate:0.95, range:132, bounce:2, fall:0.72, slow:0,    slowT:0,   note:'마지막 고리를 통해 당겨 낸 고리 하나.' },
+      { n:'레이지 데이지',   cost:110, dmg:17, rate:0.95, range:142, bounce:3, fall:0.74, slow:0,    slowT:0,   note:'떨어진 고리들. 더 예쁘고 더 못됐다.' },
+      { n:'케이블 체인',  cost:185, dmg:24, rate:0.85, range:152, bounce:4, fall:0.76, slow:0.18, slowT:1.2, note:'모든 고리 사이의 연결 고리.' },
+      { n:'굵은 사슬',  cost:300, dmg:34, rate:0.85, range:165, bounce:5, fall:0.78, slow:0.28, slowT:1.5, note:'여섯 가닥으로 짰다. 소리가 난다.' },
+      { n:'끝없는 사슬',cost:520, dmg:46, rate:0.70, range:180, bounce:7, fall:0.80, slow:0.38, slowT:1.8, note:'어디서 시작하는지 아무도 모른다.' }
     ]
   },
   pin: {
-    key:'pin', name:'Couching Pin', role:'Longsight',
+    key:'pin', name:'고정 바늘 꽂이', role:'Longsight',
     color:C.steel, cost:190, air:true, dmgType:'pierce',
-    flavour:'Couching is holding a thread down while somebody else decides.',
-    blurb:'Slow, enormous range, punches armour and pins things in place.',
+    flavour:'고정은 다른 누군가가 결정하는 동안 실을 눌러 두는 일이다.',
+    blurb:'느리고, 사거리가 엄청나며, 방어구를 뚫고 대상을 제자리에 박는다.',
     tiers:[
-      { n:'Couching Pin',    cost:0,   dmg:46,  rate:1.75, range:265, pierce:1, apen:0.50, root:0,    boss:1.0, note:'Held in the mouth between passes.' },
-      { n:'Long Pin',        cost:150, dmg:68,  rate:1.60, range:295, pierce:1, apen:0.60, root:0,    boss:1.0, note:'Two inches of unkind opinion.' },
-      { n:'Glass Head',      cost:250, dmg:98,  rate:1.55, range:325, pierce:2, apen:0.75, root:0.35, boss:1.15,note:'You can see the wardrobe in the bead.' },
-      { n:'Bodkin',          cost:420, dmg:150, rate:1.45, range:360, pierce:3, apen:1.00, root:0.60, boss:1.35,note:'Blunt on purpose. Parts the weave.' },
-      { n:'The Bodkin Prime',cost:720, dmg:235, rate:1.25, range:420, pierce:5, apen:1.00, root:0.90, boss:1.80,note:'Left in the seam allowance, point out.' }
+      { n:'고정 바늘 꽂이',    cost:0,   dmg:46,  rate:1.75, range:265, pierce:1, apen:0.50, root:0,    boss:1.0, note:'바느질 사이에 입에 물고 있다.' },
+      { n:'긴 핀',        cost:150, dmg:68,  rate:1.60, range:295, pierce:1, apen:0.60, root:0,    boss:1.0, note:'5센티미터의 불친절한 의견.' },
+      { n:'유리 머리',      cost:250, dmg:98,  rate:1.55, range:325, pierce:2, apen:0.75, root:0.35, boss:1.15,note:'구슬 속에서 옷장이 보인다.' },
+      { n:'Bodkin',          cost:420, dmg:150, rate:1.45, range:360, pierce:3, apen:1.00, root:0.60, boss:1.35,note:'일부러 뭉툭하게. 직물을 가른다.' },
+      { n:'으뜸 송곳',cost:720, dmg:235, rate:1.25, range:420, pierce:5, apen:1.00, root:0.90, boss:1.80,note:'솔기 여유분에 끝을 밖으로 향해 두었다.' }
     ]
   },
   blanket: {
-    key:'blanket', name:'Blanket Stitch', role:'Hemguard',
+    key:'blanket', name:'블랭킷 스티치', role:'Hemguard',
     color:C.madder, cost:160, air:false, dmgType:'sever',
-    flavour:'An edge that is finished cannot fray. That is not a metaphor here.',
-    blurb:'Pulses a stitched ring outward. Ground only, but it clears swarms.',
+    flavour:'마감된 가장자리는 풀리지 않는다. 여기서는 은유가 아니다.',
+    blurb:'꿰맨 고리를 바깥으로 퍼뜨린다. 지상만, 하지만 무리를 쓸어 낸다.',
     tiers:[
-      { n:'Blanket Stitch', cost:0,   dmg:14, rate:1.50, range:96,  fray:0,  frayT:0, slowBonus:0,   note:'The stitch you learn second.' },
-      { n:'Buttonhole',     cost:130, dmg:21, rate:1.50, range:108, fray:0,  frayT:0, slowBonus:0,   note:'Packed tight enough to carry weight.' },
-      { n:'Overcast',       cost:215, dmg:31, rate:1.35, range:122, fray:0,  frayT:0, slowBonus:0,   note:'Whipped over the raw edge, fast.' },
-      { n:'Whipped Edge',   cost:360, dmg:46, rate:1.35, range:138, fray:9,  frayT:3, slowBonus:0,   note:'Leaves the vermin coming apart.' },
-      { n:'Sawtooth Hem',   cost:610, dmg:66, rate:1.10, range:158, fray:18, frayT:4, slowBonus:0.30,note:'Cut like pinking shears, sewn like a promise.' }
+      { n:'블랭킷 스티치', cost:0,   dmg:14, rate:1.50, range:96,  fray:0,  frayT:0, slowBonus:0,   note:'두 번째로 배우는 바늘땀.' },
+      { n:'Buttonhole',     cost:130, dmg:21, rate:1.50, range:108, fray:0,  frayT:0, slowBonus:0,   note:'무게를 감당할 만큼 촘촘하다.' },
+      { n:'Overcast',       cost:215, dmg:31, rate:1.35, range:122, fray:0,  frayT:0, slowBonus:0,   note:'거친 가장자리 위로 빠르게 감침질.' },
+      { n:'감침질 가장자리',   cost:360, dmg:46, rate:1.35, range:138, fray:9,  frayT:3, slowBonus:0,   note:'해충이 뜯겨 나가게 만든다.' },
+      { n:'톱니 단',   cost:610, dmg:66, rate:1.10, range:158, fray:18, frayT:4, slowBonus:0.30,note:'핑킹가위처럼 자르고 약속처럼 꿰맨다.' }
     ]
   },
   wax: {
-    key:'wax', name:'Beeswax Font', role:'Conditioner',
+    key:'wax', name:'밀랍 통', role:'Conditioner',
     color:'#d99b2c', cost:150, air:false, dmgType:'none', support:true,
-    flavour:'Run the thread through wax and it stops arguing with the needle.',
-    blurb:'No damage. Slows everything near it, sharpens every notion in reach, and later pays.',
+    flavour:'실을 밀랍에 통과시키면 바늘과 다투기를 멈춘다.',
+    blurb:'피해 없음. 근처 모두를 느리게 하고 닿는 모든 관념을 벼리며 나중에 보상한다.',
     tiers:[
-      { n:'Beeswax Font',   cost:0,   slow:0.20, range:120, buffD:0.06, buffR:0.00, income:0,  freeze:0,    note:'A pale block, thumbprinted.' },
-      { n:'Resin Blend',    cost:120, slow:0.28, range:134, buffD:0.12, buffR:0.00, income:0,  freeze:0,    note:'Pine sap cut into the wax.' },
-      { n:'Amber Wax',      cost:200, slow:0.36, range:150, buffD:0.20, buffR:0.08, income:0,  freeze:0,    note:'Something small is caught inside it.' },
-      { n:'Honeycomb Font', cost:330, slow:0.44, range:168, buffD:0.30, buffR:0.15, income:12, freeze:0,    note:'Still warm. Nobody asks from what.' },
-      { n:'The Golden Cell',cost:560, slow:0.55, range:190, buffD:0.45, buffR:0.25, income:30, freeze:0.12, note:'The Handwork kept its spare hours in here.' }
+      { n:'밀랍 통',   cost:0,   slow:0.20, range:120, buffD:0.06, buffR:0.00, income:0,  freeze:0,    note:'엄지 자국이 찍힌 창백한 덩어리.' },
+      { n:'송진 블렌드',    cost:120, slow:0.28, range:134, buffD:0.12, buffR:0.00, income:0,  freeze:0,    note:'밀랍에 섞은 소나무 수액.' },
+      { n:'호박빛 밀랍',      cost:200, slow:0.36, range:150, buffD:0.20, buffR:0.08, income:0,  freeze:0,    note:'안에 작은 무언가가 갇혀 있다.' },
+      { n:'벌집 통', cost:330, slow:0.44, range:168, buffD:0.30, buffR:0.15, income:12, freeze:0,    note:'아직 따뜻하다. 무엇에서 나왔는지는 아무도 묻지 않는다.' },
+      { n:'황금 방',cost:560, slow:0.55, range:190, buffD:0.45, buffR:0.25, income:30, freeze:0.12, note:'수공예가는 남는 시간을 여기에 보관했다.' }
     ]
   }
 };
@@ -871,42 +871,42 @@ const TOWER_ORDER = ['knot','chain','pin','blanket','wax'];
 
 const ENEMIES = {
   nib:        { id:'nib',        name:'Nib',            hp:32,  spd:44,  armor:0,  bounty:6,  leak:1, r:11, col:'#e0d3ae', col2:'#9a875c',
-                desc:'A moth grub. Eats in a straight line and never looks up.' },
+                desc:'나방 애벌레. 일직선으로 먹고 한 번도 올려다보지 않는다.' },
   flit:       { id:'flit',       name:'Flit',           hp:24,  spd:92,  armor:0,  bounty:8,  leak:1, r:12, col:'#b8a68a', col2:'#6d5f4a', fly:true,
-                desc:'Adult moth. Ignores the snag entirely and cuts across the weave.' },
+                desc:'성충 나방. 걸림을 완전히 무시하고 직물을 가로질러 자른다.' },
   silver:     { id:'silver',     name:'Silverfish',     hp:26,  spd:132, armor:0,  bounty:9,  leak:1, r:10, col:'#c8ced6', col2:'#7e8894', slowRes:0.65,
-                desc:'Wet-fast. Wax slides off it.' },
-  weevil:     { id:'weevil',     name:'Rust Weevil',    hp:120, spd:32,  armor:8,  bounty:16, leak:2, r:15, col:'#b06a34', col2:'#5d3418',
-                desc:'Oxidation with legs. Small hits barely mark it.' },
+                desc:'물에 강함. 밀랍이 미끄러져 내린다.' },
+  weevil:     { id:'weevil',     name:'녹 바구미',    hp:120, spd:32,  armor:8,  bounty:16, leak:2, r:15, col:'#b06a34', col2:'#5d3418',
+                desc:'다리가 달린 산화. 작은 타격에는 거의 흠도 나지 않는다.' },
   casebearer: { id:'casebearer', name:'Casebearer',     hp:70,  spd:52,  armor:2,  bounty:12, leak:1, r:13, col:'#cdbb92', col2:'#7a6743', split:['nib','nib'],
-                desc:'Carries its own house. Two Nibs come out when it stops.' },
-  bloom:      { id:'bloom',      name:'Mildew Bloom',   hp:96,  spd:30,  armor:0,  bounty:15, leak:2, r:16, col:'#7f9d6d', col2:'#3f5433', heal:7, healR:92,
-                desc:'Damp. Knits its neighbours back together while it walks.' },
+                desc:'자기 집을 지고 다닌다. 멈추면 닙 둘이 나온다.' },
+  bloom:      { id:'bloom',      name:'곰팡이 꽃',   hp:96,  spd:30,  armor:0,  bounty:15, leak:2, r:16, col:'#7f9d6d', col2:'#3f5433', heal:7, healR:92,
+                desc:'축축하다. 걸으면서 이웃을 다시 이어 붙인다.' },
   snarl:      { id:'snarl',      name:'Snarl',          hp:150, spd:40,  armor:4,  bounty:18, leak:2, r:16, col:'#8e7ea8', col2:'#493b60', rootImm:true, slowRes:0.40,
                 desc:'A tangle with intent. Cannot be pinned; barely notices wax.' },
-  mote:       { id:'mote',       name:'Static Mote',    hp:54,  spd:70,  armor:0,  bounty:11, leak:1, r:11, col:'#e9e2c8', col2:'#a89a63', erratic:true, chainVuln:1.35,
-                desc:'Charge trapped in the nap. Chain stitch loves it.' },
+  mote:       { id:'mote',       name:'정전기 입자',    hp:54,  spd:70,  armor:0,  bounty:11, leak:1, r:11, col:'#e9e2c8', col2:'#a89a63', erratic:true, chainVuln:1.35,
+                desc:'보풀에 갇힌 전하. 사슬뜨기가 좋아한다.' },
   frayling:   { id:'frayling',   name:'Frayling',       hp:44,  spd:52,  armor:0,  bounty:10, leak:1, r:11, col:'#d9c6a2', col2:'#8b7346', accel:0.09, accelMax:2.4,
-                desc:'Starts as a loose end. Gets faster the longer it runs.' },
-  wraith:     { id:'wraith',     name:'Weft Wraith',    hp:130, spd:60,  armor:0,  bounty:20, leak:2, r:14, col:'#a9b7c4', col2:'#4a5866', phase:[3.4,0.9],
-                desc:'Slips behind the warp. Untargetable while it is under.' },
-  bobbin:     { id:'bobbin',     name:'Bobbin Beetle',  hp:210, spd:36,  armor:12, bounty:26, leak:3, r:17, col:'#9b8f7a', col2:'#4e463a', shield:60, shieldDelay:3,
-                desc:'Armoured, and winds a fresh shield if you leave it alone.' },
+                desc:'풀린 실끝으로 시작한다. 달릴수록 빨라진다.' },
+  wraith:     { id:'wraith',     name:'씨실 유령',    hp:130, spd:60,  armor:0,  bounty:20, leak:2, r:14, col:'#a9b7c4', col2:'#4a5866', phase:[3.4,0.9],
+                desc:'날실 뒤로 미끄러진다. 아래에 있는 동안은 표적이 될 수 없다.' },
+  bobbin:     { id:'bobbin',     name:'보빈 딱정벌레',  hp:210, spd:36,  armor:12, bounty:26, leak:3, r:17, col:'#9b8f7a', col2:'#4e463a', shield:60, shieldDelay:3,
+                desc:'방어구를 두르고, 내버려 두면 새 보호막을 감는다.' },
   lint:       { id:'lint',       name:'Lintling',       hp:16,  spd:110, armor:0,  bounty:4,  leak:1, r:8,  col:'#efe7d3', col2:'#b3a888',
-                desc:'Shed matter. Harmless alone. Never alone.' },
+                desc:'떨어져 나온 것. 혼자서는 무해하다. 결코 혼자가 아니다.' },
 
-  shears:     { id:'shears',     name:'The Pinking Shears', hp:1150, spd:46, armor:10, bounty:170, leak:5, r:28, col:'#d3d8dd', col2:'#5a636c',
+  shears:     { id:'shears',     name:'핑킹가위', hp:1150, spd:46, armor:10, bounty:170, leak:5, r:28, col:'#d3d8dd', col2:'#5a636c',
                 boss:true, rootImm:true, split:['snarl','snarl'], noScale:true,
-                desc:'Cuts a zigzag so the edge cannot fray. It does not ask which edge.' },
-  ripper:     { id:'ripper',     name:'The Seam Ripper',    hp:2600, spd:31, armor:16, bounty:280, leak:8, r:32, col:'#c9ccd1', col2:'#4a4f56',
+                desc:'가장자리가 풀리지 않도록 지그재그로 자른다. 어느 가장자리인지는 묻지 않는다.' },
+  ripper:     { id:'ripper',     name:'실뜯개',    hp:2600, spd:31, armor:16, bounty:280, leak:8, r:32, col:'#c9ccd1', col2:'#4a4f56',
                 boss:true, rootImm:true, spawn:{ of:'lint', every:2.2, n:2 }, noScale:true,
-                desc:'The Handwork owned two tools. This is the other one.' },
-  queen:      { id:'queen',      name:'Tineola Rex',        hp:3400, spd:54, armor:6,  bounty:360, leak:8, r:34, col:'#c0ab86', col2:'#6a5940',
+                desc:'수공예가는 도구가 둘 있었다. 이것이 다른 하나다.' },
+  queen:      { id:'queen',      name:'티네올라 렉스',        hp:3400, spd:54, armor:6,  bounty:360, leak:8, r:34, col:'#c0ab86', col2:'#6a5940',
                 boss:true, fly:true, spawn:{ of:'flit', every:2.4, n:2 }, noScale:true,
-                desc:'Mother of every hole in the coat. Flies the short way.' },
-  dark:       { id:'dark',       name:'The Wardrobe Dark',  hp:13000, spd:23, armor:20, bounty:900, leak:20, r:44, col:'#0e0b09', col2:'#000000',
+                desc:'코트의 모든 구멍의 어머니. 지름길로 난다.' },
+  dark:       { id:'dark',       name:'옷장의 어둠',  hp:13000, spd:23, armor:20, bounty:900, leak:20, r:44, col:'#0e0b09', col2:'#000000',
                 boss:true, rootImm:true, slowRes:0.55, spawn:{ of:'nib', every:1.7, n:3 }, smother:true, noScale:true,
-                desc:'Not a creature. The absence the moths were making room for.' }
+                desc:'생물이 아니다. 나방들이 자리를 만들던 부재.' }
 };
 
 /* =========================================================================
@@ -916,30 +916,30 @@ const ENEMIES = {
 const g = (t, n, gap, delay) => ({ t, n, gap: gap || 0.8, delay: delay || 0 });
 
 const COURSES = [
-  { n:'First Flutter',        g:[g('nib',8,1.0)] },
-  { n:'Under the Hem',        g:[g('nib',12,0.8)] },
+  { n:'첫 날갯짓',        g:[g('nib',8,1.0)] },
+  { n:'단 아래',        g:[g('nib',12,0.8)] },
   { n:'Wingbeat',             g:[g('nib',9,0.85), g('flit',5,1.1,3)] },
   { n:'Quicksilver',          g:[g('silver',9,0.7), g('nib',7,0.8,2)] },
   { n:'Oxidation',            g:[g('weevil',4,2.0), g('nib',11,0.6,1)] },
-  { n:'The Casebearers',      g:[g('casebearer',6,1.3), g('flit',6,0.9,4)] },
-  { n:'Damp Corner',          g:[g('bloom',3,2.6), g('nib',14,0.55,2), g('silver',6,0.7,7)] },
-  { n:'The Pinking Shears',   boss:true, g:[g('shears',1,1,0), g('casebearer',5,1.2,4), g('silver',9,0.6,10)] },
+  { n:'집 짓는 나방들',      g:[g('casebearer',6,1.3), g('flit',6,0.9,4)] },
+  { n:'축축한 모퉁이',          g:[g('bloom',3,2.6), g('nib',14,0.55,2), g('silver',6,0.7,7)] },
+  { n:'핑킹가위',   boss:true, g:[g('shears',1,1,0), g('casebearer',5,1.2,4), g('silver',9,0.6,10)] },
   { n:'Tangleweft',           g:[g('snarl',6,1.7), g('weevil',5,1.6,3)] },
-  { n:'Static in the Nap',    g:[g('mote',13,0.6), g('flit',8,0.75,5)] },
-  { n:'The Fraying',          g:[g('frayling',17,0.45), g('silver',9,0.6,7)] },
+  { n:'보풀 속의 정전기',    g:[g('mote',13,0.6), g('flit',8,0.75,5)] },
+  { n:'올 풀림',          g:[g('frayling',17,0.45), g('silver',9,0.6,7)] },
   { n:'좀나방 철',          g:[g('flit',22,0.42), g('mote',9,0.7,6)] },
-  { n:'The Seam Ripper',      boss:true, g:[g('ripper',1,1,2), g('weevil',7,1.2,0), g('snarl',5,1.5,8)] },
-  { n:'Wraiths of the Weft',  g:[g('wraith',9,1.0), g('bloom',4,2.2,4)] },
-  { n:'Bobbin Rot',           g:[g('bobbin',6,1.8), g('weevil',9,0.9,3)] },
-  { n:'The Long Chew',        g:[g('nib',32,0.28), g('casebearer',11,0.75,4)] },
-  { n:'Silver Tide',          g:[g('silver',30,0.3), g('frayling',15,0.45,6)] },
-  { n:'Tineola Rex',          boss:true, g:[g('queen',1,1,3), g('flit',20,0.45,0), g('mote',10,0.6,10)] },
-  { n:'Rust and Ruin',        g:[g('weevil',15,0.7), g('bobbin',7,1.5,4), g('snarl',9,1.0,9)] },
-  { n:'The Unpicking',        g:[g('wraith',11,0.8), g('mote',15,0.5,3), g('frayling',18,0.4,8)] },
-  { n:'Everything in the Dark',g:[g('bloom',6,1.6), g('bobbin',8,1.2), g('silver',22,0.35,5), g('flit',18,0.4,8)] },
-  { n:'Twin Rippers',         boss:true, g:[g('ripper',2,7,2), g('lint',26,0.22,0), g('snarl',10,0.9,10)] },
-  { n:'The Last Threads',     g:[g('weevil',18,0.5), g('wraith',13,0.6), g('casebearer',14,0.5,5), g('queen',1,1,16)] },
-  { n:'The Wardrobe Dark',    boss:true, g:[g('dark',1,1,4), g('bobbin',10,1.1,0), g('wraith',12,0.7,8), g('flit',24,0.35,14)] }
+  { n:'실뜯개',      boss:true, g:[g('ripper',1,1,2), g('weevil',7,1.2,0), g('snarl',5,1.5,8)] },
+  { n:'씨실의 유령들',  g:[g('wraith',9,1.0), g('bloom',4,2.2,4)] },
+  { n:'보빈 썩음',           g:[g('bobbin',6,1.8), g('weevil',9,0.9,3)] },
+  { n:'긴 갉아먹기',        g:[g('nib',32,0.28), g('casebearer',11,0.75,4)] },
+  { n:'은빛 물결',          g:[g('silver',30,0.3), g('frayling',15,0.45,6)] },
+  { n:'티네올라 렉스',          boss:true, g:[g('queen',1,1,3), g('flit',20,0.45,0), g('mote',10,0.6,10)] },
+  { n:'녹과 파멸',        g:[g('weevil',15,0.7), g('bobbin',7,1.5,4), g('snarl',9,1.0,9)] },
+  { n:'뜯어냄',        g:[g('wraith',11,0.8), g('mote',15,0.5,3), g('frayling',18,0.4,8)] },
+  { n:'어둠 속의 모든 것',g:[g('bloom',6,1.6), g('bobbin',8,1.2), g('silver',22,0.35,5), g('flit',18,0.4,8)] },
+  { n:'쌍둥이 뜯개',         boss:true, g:[g('ripper',2,7,2), g('lint',26,0.22,0), g('snarl',10,0.9,10)] },
+  { n:'마지막 실',     g:[g('weevil',18,0.5), g('wraith',13,0.6), g('casebearer',14,0.5,5), g('queen',1,1,16)] },
+  { n:'옷장의 어둠',    boss:true, g:[g('dark',1,1,4), g('bobbin',10,1.1,0), g('wraith',12,0.7,8), g('flit',24,0.35,14)] }
 ];
 
 /* =========================================================================
@@ -947,49 +947,49 @@ const COURSES = [
    ========================================================================= */
 
 const LEDGER_LINES = [
-  'Snag runs north-northeast. Nine warp threads exposed. Frame set. We hold.',
-  'Grubs came back for the same inch. They always come back for the same inch.',
-  'First adults on the wing. They do not follow the snag. Nothing that can fly does.',
-  'Silverfish in the fold. Damp somewhere above us, or damp a long time ago.',
-  'Rust on the eastern warp. Rust means water, and water means the wardrobe leaked.',
-  'Counted the casebearers. Each one carrying a house made of us.',
-  'Bloom in the corner. Where it walks, the dying get up again. Cut the bloom first.',
-  'Shears in the frame. It was not eating. It was measuring.',
-  'The tangles are older than the moths. They were here when the coat was new.',
-  'Static in the nap all night. The cloth remembers being worn.',
-  'Every loose end in the province started running at once. Something upstream let go.',
-  'Full season. Sky thick with them. Below, the province did not look up.',
-  'The Ripper came down the snag point-first. It knew the way. It has been here before.',
-  'Wraiths under the warp. You cannot pin what is on the other side of the cloth.',
-  'Bobbins winding themselves shields out of our own province. Efficient. Rude.',
-  'Light through the weave today. Somebody has opened the wardrobe.',
-  'Movement above the frame, very large, very slow. The whole coat lifted.',
-  'The Queen came down out of a fold that has not existed for forty years.',
-  'Rust and ruin, and beneath them, a smell of cedar and a woman crying.',
-  'This is not an invasion. This is the damage finally being looked at.',
-  'Everything in the dark came out at once, because the dark is being taken away.',
-  'Two Rippers. Not attacking each other. Working.',
-  'Hold. Hold. There is a light at the edge of the frame and it is shaped like a thumb.',
-  'The needle came through from outside.'
+  '걸림은 북북동으로 번진다. 날실 아홉 가닥이 드러났다. 틀을 세웠다. 버틴다.',
+  '애벌레들이 같은 한 치로 돌아왔다. 늘 같은 한 치로 돌아온다.',
+  '성충이 처음 날아올랐다. 그들은 걸림을 따라가지 않는다. 날 수 있는 것은 아무것도 그러지 않는다.',
+  '주름 속의 좀. 위 어딘가가 축축하거나, 아주 오래전에 축축했다.',
+  '동쪽 날실에 녹. 녹은 물이고, 물은 옷장이 샜다는 뜻이다.',
+  '집 짓는 나방을 세어 보았다. 하나하나가 우리로 만든 집을 지고 있다.',
+  '모퉁이의 꽃. 그것이 걷는 곳에서 죽어 가던 것들이 다시 일어선다. 꽃부터 잘라라.',
+  '틀 안의 가위. 먹는 게 아니었다. 재고 있었다.',
+  '엉킴은 나방보다 오래되었다. 코트가 새것이었을 때부터 여기 있었다.',
+  '밤새 보풀 속에 정전기. 천은 입혔던 때를 기억한다.',
+  '지방의 모든 풀린 실끝이 한꺼번에 달리기 시작했다. 위쪽에서 무언가가 놓았다.',
+  '한 철 내내. 하늘이 그들로 두껍다. 아래에서 지방은 올려다보지 않았다.',
+  '뜯개가 걸림을 따라 끝부터 내려왔다. 길을 알고 있었다. 전에 와 본 적이 있다.',
+  '날실 아래의 유령들. 천 반대편에 있는 것은 고정할 수 없다.',
+  '보빈들이 우리 지방으로 스스로 보호막을 감고 있다. 효율적이다. 무례하다.',
+  '오늘 올 사이로 빛이 들었다. 누군가 옷장을 열었다.',
+  '틀 위에서 아주 크고 아주 느린 움직임. 코트 전체가 들렸다.',
+  '여왕은 사십 년 동안 존재하지 않던 주름에서 내려왔다.',
+  '녹과 파멸, 그 밑에서 삼나무 냄새와 우는 여자.',
+  '이것은 침략이 아니다. 피해가 마침내 살펴지고 있을 뿐이다.',
+  '어둠 속의 모든 것이 한꺼번에 나왔다. 어둠이 걷히고 있기 때문이다.',
+  '뜯개 둘. 서로 공격하지 않는다. 일하고 있다.',
+  '버텨라. 버텨라. 틀 가장자리에 빛이 있고, 엄지 모양이다.',
+  '바늘이 바깥에서 들어왔다.'
 ];
 
 const LEDGER_ENTRIES = [
-  { at:1,  t:'I — What the province is',
-    p:'Nobody here calls it cloth. You call it ground, and the sky above it is a herringbone you have never been able to reach. The river is a basting thread the Handwork forgot to pull. Your neighbours are motifs. So are you. Everything holds for exactly as long as its thread does.' },
-  { at:3,  t:'II — The frame',
+  { at:1,  t:'I — 지방이란',
+    p:'여기서는 아무도 그것을 천이라 부르지 않는다. 당신들은 땅이라 부르고, 그 위의 하늘은 한 번도 닿아 본 적 없는 헤링본이다. 강은 수공예가가 뽑는 것을 잊은 시침실이다. 이웃은 모티프다. 당신도 그렇다. 모든 것은 자기 실이 이어지는 만큼만 이어진다.' },
+  { at:3,  t:'II — 틀',
     p:'A Needleward is issued one slate frame, four laces, and a Heart Knot. The Heart Knot is the single stitch tying this province to the rest of the coat. Notions may be placed anywhere the weave is sound. Nothing may be placed on the snag; the snag is already spoken for.' },
-  { at:6,  t:'III — On the Unpicking',
-    p:'It is a misconception that they are killing us. They are eating thread. When enough thread is gone, the thing it depicted stops having existed — not dies, stops having existed, which is worse, because no one is left who remembers to grieve it. Twenty warp threads is what the frame can lose. Then the province goes back to never.' },
-  { at:9,  t:'IV — The wardrobe',
-    p:'Older Needlewards taught that beyond the selvedge lies the Wardrobe Dark. Not a place. A condition. The coat was hung there in the black for a long stretch of what we have no word for, and everything that has ever come up the snag came out of that stretch. The damage is old. Only the noticing is new.' },
-  { at:12, t:'V — Weight and warmth',
-    p:'Three times in recorded courses the whole province has tilted, and the sky has gone from cold to something like blood-warm, and the old motifs in the western seam have wept without being able to say why. The ledger records these as Wearings. There have been none for forty-one years. The last one lasted a funeral.' },
-  { at:16, t:'VI — Hands',
-    p:'Light today, through the weave, in the shape of five fingers. Every child in the province ran to the high dart to look. It is the first time most of them have seen a shadow that came from outside the coat. It was a small hand. Younger than the ones in the old records. Somebody new has picked us up.' },
-  { at:20, t:'VII — What a Needleward is',
-    p:'The recruitment records do not exist, because nobody is recruited. When a province tears, the Heart Knot is worked into a shape that can hold a needle and given a post and a ledger. That is the whole ceremony. It is why you have no name, why you cannot leave the frame, and why, if you fail, there will be no body: you are the stitch, defending itself.' },
-  { at:24, t:'VIII — The mending',
-    p:'She is nine and she is doing it badly, and it does not matter, because a bad darn holds. Her grandmother is telling her to keep the tension loose. Neither of them knows the province is here. Neither of them will ever know. That is the whole shape of it: to be saved carefully by someone who does not know you exist, and to have no way at all to say thank you.' }
+  { at:6,  t:'III — 뜯어냄에 대하여',
+    p:'그들이 우리를 죽이고 있다는 것은 오해다. 그들은 실을 먹는다. 실이 충분히 사라지면 그 실이 그려 낸 것은 존재한 적이 없게 된다. 죽는 것이 아니라 존재한 적이 없게 되는 것이고, 그것은 더 나쁘다. 애도할 기억을 가진 이가 아무도 남지 않기 때문이다. 틀이 잃을 수 있는 날실은 스무 가닥이다. 그다음에는 지방이 ‘결코 없던 것’으로 돌아간다.' },
+  { at:9,  t:'IV — 옷장',
+    p:'옛 니들워드들은 가장자리 너머에 옷장의 어둠이 있다고 가르쳤다. 장소가 아니라 상태다. 코트는 우리에게 말이 없는 오랜 시간 동안 그 어둠 속에 걸려 있었고, 걸림을 타고 올라온 모든 것은 그 시간에서 나왔다. 피해는 오래되었다. 알아차림만 새로울 뿐이다.' },
+  { at:12, t:'V — 무게와 온기',
+    p:'기록된 코스 중 세 번, 지방 전체가 기울었고, 하늘이 차가움에서 피처럼 따뜻한 무언가로 변했으며, 서쪽 솔기의 오래된 모티프들이 이유도 말하지 못한 채 울었다. 장부는 이를 ‘착용’이라 기록한다. 사십일 년 동안 없었다. 마지막은 한 번의 장례 동안 이어졌다.' },
+  { at:16, t:'VI — 손',
+    p:'오늘 올 사이로 다섯 손가락 모양의 빛이 들었다. 지방의 모든 아이가 높은 다트로 달려가 올려다보았다. 대부분이 코트 바깥에서 온 그림자를 처음 본 것이다. 작은 손이었다. 옛 기록 속 손들보다 어렸다. 누군가 새로운 이가 우리를 집어 들었다.' },
+  { at:20, t:'VII — 니들워드란',
+    p:'모집 기록은 없다. 아무도 모집되지 않기 때문이다. 지방이 찢어지면 심장 매듭이 바늘을 쥘 수 있는 모양으로 짜여 초소와 장부를 받는다. 의식은 그게 전부다. 그래서 당신에게는 이름이 없고, 틀을 떠날 수 없으며, 실패하면 시신도 남지 않는다. 당신은 스스로를 지키는 바늘땀이다.' },
+  { at:24, t:'VIII — 수선',
+    p:'그녀는 아홉 살이고 서툴게 하고 있지만 상관없다. 서툰 짜깁기도 버티기 때문이다. 할머니가 실을 느슨하게 하라고 말해 준다. 둘 다 지방이 여기 있다는 걸 모른다. 앞으로도 영영 모를 것이다. 그것이 전부의 모양이다. 당신이 존재하는 줄도 모르는 사람에게 조심스럽게 구원받는 것, 그리고 고맙다고 말할 방법이 전혀 없는 것.' }
 ];
 
 /* =========================================================================
@@ -1160,9 +1160,9 @@ function posAt(map, d) {
    ========================================================================= */
 
 const DIFFS = {
-  apprentice:  { k:'apprentice',  name:'Apprentice',  floss:360, warp:25, hp:0.85, d:'Loose tension. Forgiving.' },
-  journeyman:  { k:'journeyman',  name:'Journeyman',  floss:280, warp:20, hp:1.00, d:'The posting as written.' },
-  master:      { k:'master',      name:'Master Hand', floss:220, warp:14, hp:1.22, d:'One frame. No slack.' }
+  apprentice:  { k:'apprentice',  name:'Apprentice',  floss:360, warp:25, hp:0.85, d:'느슨한 장력. 너그럽게.' },
+  journeyman:  { k:'journeyman',  name:'Journeyman',  floss:280, warp:20, hp:1.00, d:'쓰여진 그대로의 초소.' },
+  master:      { k:'master',      name:'명장의 손', floss:220, warp:14, hp:1.22, d:'틀 하나. 여유 없음.' }
 };
 
 const S = {
@@ -2047,7 +2047,7 @@ function unlockEntries() {
   for (const e of LEDGER_ENTRIES) if (S.course >= e.at) n++;
   if (n > S.unlocked) {
     S.unlocked = n;
-    toast('Ledger entry recovered', 'good');
+    toast('장부 항목 회수됨', 'good');
     renderLedger();
   }
 }
@@ -2937,7 +2937,7 @@ function draw() {
     c.fillStyle = '#e6c65b';
     c.font = '600 ' + Math.round(clamp(view.w * 0.035, 14, 30)) + 'px ui-serif, Georgia, serif';
     c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.fillText('THE FRAME IS STILL', view.w / 2, view.h / 2);
+    c.fillText('틀은 아직 고요하다', view.w / 2, view.h / 2);
   }
 }
 
@@ -3082,17 +3082,17 @@ function renderInspector() {
   if (t.key === 'wax') {
     cmp('Slow', tier.slow, nx && nx.slow, v => Math.round(v * 100) + '%');
     cmp('도달', tier.range, nx && nx.range);
-    cmp('Notion dmg', tier.buffD, nx && nx.buffD, v => '+' + Math.round(v * 100) + '%');
-    cmp('Notion rate', tier.buffR, nx && nx.buffR, v => '+' + Math.round(v * 100) + '%');
-    cmp('Per course', tier.income, nx && nx.income, v => v ? '+' + v + ' floss' : '&mdash;');
-    cmp('Sets solid', tier.freeze, nx && nx.freeze, v => v ? Math.round(v * 100) + '%' : '&mdash;');
+    cmp('개념 피해', tier.buffD, nx && nx.buffD, v => '+' + Math.round(v * 100) + '%');
+    cmp('개념 속도', tier.buffR, nx && nx.buffR, v => '+' + Math.round(v * 100) + '%');
+    cmp('코스당', tier.income, nx && nx.income, v => v ? '+' + v + ' floss' : '&mdash;');
+    cmp('단단히 굳음', tier.freeze, nx && nx.freeze, v => v ? Math.round(v * 100) + '%' : '&mdash;');
   } else if (t.key === 'blanket') {
     cmp('펄스', tier.dmg, nx && nx.dmg);
     cmp('Interval', tier.rate, nx && nx.rate, v => v.toFixed(2) + 's', 'lower');
     cmp('Radius', tier.range, nx && nx.range);
     cmp('Fray', tier.fray, nx && nx.fray, v => v ? v + '/s' : '&mdash;');
-    cmp('DPS (area)', Math.round(st.dmg / st.rate), null);
-    cmp('Vs slowed', tier.slowBonus, nx && nx.slowBonus, v => v ? '+' + Math.round(v * 100) + '%' : '&mdash;');
+    cmp('DPS (범위)', Math.round(st.dmg / st.rate), null);
+    cmp('느려진 대상 상대', tier.slowBonus, nx && nx.slowBonus, v => v ? '+' + Math.round(v * 100) + '%' : '&mdash;');
   } else if (t.key === 'chain') {
     cmp('Damage', tier.dmg, nx && nx.dmg);
     cmp('Interval', tier.rate, nx && nx.rate, v => v.toFixed(2) + 's', 'lower');
@@ -3105,8 +3105,8 @@ function renderInspector() {
     cmp('Interval', tier.rate, nx && nx.rate, v => v.toFixed(2) + 's', 'lower');
     cmp('도달', tier.range, nx && nx.range);
     cmp('Pierces', tier.pierce, nx && nx.pierce);
-    cmp('Pins for', tier.root, nx && nx.root, v => v ? v.toFixed(2) + 's' : '&mdash;');
-    cmp('Vs bosses', tier.boss, nx && nx.boss, v => '\u00d7' + v.toFixed(2));
+    cmp('고정 대상', tier.root, nx && nx.root, v => v ? v.toFixed(2) + 's' : '&mdash;');
+    cmp('보스 상대', tier.boss, nx && nx.boss, v => '\u00d7' + v.toFixed(2));
   } else {
     cmp('Damage', tier.dmg, nx && nx.dmg);
     cmp('Interval', tier.rate, nx && nx.rate, v => v.toFixed(2) + 's', 'lower');
@@ -3139,7 +3139,7 @@ function renderInspector() {
     modes +
     '<div class="acts">' +
       '<button class="bigBtn bUp" id="btnUp"' + (nx && afford ? '' : ' disabled') + '>' +
-        (nx ? 'Work up' : 'Fully worked') +
+        (nx ? '강화하기' : '완전 강화됨') +
         '<span class="sub">' + (nx ? nx.n + ' \u00b7 ' + cost + ' floss' : 'tier 5 of 5') + '</span></button>' +
       '<button class="bigBtn bSell" id="btnSell">Unpick<span class="sub">+' + sellValue(t) + '</span></button>' +
     '</div>' +
@@ -3157,7 +3157,7 @@ function renderInspector() {
 function doUpgrade() {
   const t = S.selected; if (!t || t.lvl >= 4) return;
   const cost = upgradeCost(t);
-  if (S.floss < cost) { toast('Not enough floss', 'bad'); return; }
+  if (S.floss < cost) { toast('실이 부족합니다', 'bad'); return; }
   S.floss -= cost; S.stats.spent += cost;
   t.invested += cost; t.lvl++;
   t.sew = 0.35;
@@ -3201,14 +3201,14 @@ function renderNext() {
   elNext.querySelectorAll('.threat').forEach(sp => {
     const D = ENEMIES[sp.dataset.vermin];
     const traits = [];
-    if (D.fly) traits.push('flies the short way');
+    if (D.fly) traits.push('지름길로 난다');
     if (D.armor >= 8) traits.push('armoured ' + D.armor);
-    if (D.slowRes) traits.push('resists wax');
-    if (D.rootImm) traits.push('cannot be pinned');
-    if (D.split) traits.push('splits when killed');
-    if (D.heal) traits.push('heals its neighbours');
-    if (D.shield) traits.push('regrows a shield');
-    if (D.phase) traits.push('phases out of reach');
+    if (D.slowRes) traits.push('밀랍에 강함');
+    if (D.rootImm) traits.push('고정할 수 없음');
+    if (D.split) traits.push('죽으면 갈라진다');
+    if (D.heal) traits.push('이웃을 치유한다');
+    if (D.shield) traits.push('보호막이 다시 자란다');
+    if (D.phase) traits.push('닿지 못하는 곳으로 위상 이동');
     if (D.accel) traits.push('accelerates');
     if (D.spawn) traits.push('spawns ' + ENEMIES[D.spawn.of].name);
     const body = '<div class="tt">' + D.name + '</div>' +
@@ -3303,7 +3303,7 @@ function syncUI() {
   elCtN.textContent = 'Course ' + String(S.phase === 'course' ? S.course : S.course).padStart(2, '0');
   elCtT.textContent = S.phase === 'course'
     ? (COURSES[S.course - 1].boss ? '\u2694 ' : '') + COURSES[S.course - 1].n
-    : (S.course === 0 ? 'The frame is set' : 'Held \u00b7 next: ' + cdef.n);
+    : (S.course === 0 ? '틀을 세웠다' : 'Held \u00b7 next: ' + cdef.n);
 
   lastSync.floss = -1;
   syncLive();
@@ -3315,7 +3315,7 @@ function renderLedger() {
   const body = $('ledgerBody');
   body.innerHTML = LEDGER_ENTRIES.map((e, i) => {
     const open = i < S.unlocked;
-    return '<div class="entry' + (open ? '' : ' locked') + '"><h4>' + (open ? e.t : e.t.split('\u2014')[0] + '\u2014 sealed') + '</h4>' +
+    return '<div class="entry' + (open ? '' : ' locked') + '"><h4>' + (open ? e.t : e.t.split('\u2014')[0] + '— 봉인됨') + '</h4>' +
       '<p>' + (open ? e.p : 'Recovered after course ' + e.at + '.') + '</p></div>';
   }).join('');
   $('ledgerCount').textContent = S.unlocked + ' / ' + LEDGER_ENTRIES.length + ' recovered';
@@ -3362,7 +3362,7 @@ function showTitle() {
     elOvl.classList.remove('on');
     S.phase = 'prep';
     S.prepT = 0;
-    showLedgerLine('Frame set. Laces tight. The snag runs where it runs.');
+    showLedgerLine('틀을 세웠다. 끈은 단단하다. 걸림은 가는 대로 간다.');
     syncUI();
   });
   $('btnResnag').addEventListener('click', () => { Snd.resume(); newMap(); });
@@ -3372,14 +3372,14 @@ function showEnd(won) {
   elOvl.classList.add('on');
   const st = S.stats;
   elOvlCard.innerHTML =
-    '<div class="kicker">' + (won ? 'The posting is closed' : 'The province is unmade') + '</div>' +
+    '<div class="kicker">' + (won ? '초소가 폐쇄되었다' : '지방이 해체되었다') + '</div>' +
     '<h2>' + (won ? 'Mended' : 'Unpicked') + '</h2>' +
-    '<div class="tag">' + (won ? 'Course 24 held. The needle came through from outside.' : 'Course ' + S.course + '. The Heart Knot let go.') + '</div>' +
+    '<div class="tag">' + (won ? '코스 24를 지켰다. 바늘이 바깥에서 들어왔다.' : 'Course ' + S.course + '. The Heart Knot let go.') + '</div>' +
     '<div class="prose">' + (won
       ? '<p>She is nine, and she is doing it badly, and it does not matter, because a bad darn holds. Her grandmother is telling her to keep the tension loose.</p>' +
         '<p>Neither of them knows the province is here. Neither of them ever will. That is the whole shape of it: to be saved carefully by someone who does not know you exist, and to have <em>no way at all to say thank you.</em></p>'
       : '<p>The knot let go at ' + (S.diff.warp - S.warp) + ' warp threads lost. The frame slackened. The snag ran the rest of the way on its own.</p>' +
-        '<p>Nobody grieved, because there was nobody left who had ever had a neighbour here. Somewhere outside, a hand smoothed the cloth flat and felt <em>nothing missing.</em></p>') +
+        '<p>애도한 이는 없었다. 여기에 이웃을 둔 적 있는 이가 아무도 남지 않았기 때문이다. 바깥 어딘가에서 손이 천을 평평하게 펴며 <em>빠진 것이 없음</em>을 느꼈다.</p>') +
     '</div>' +
     '<div class="tally">' +
       '<div><div class="k">Courses held</div><div class="v">' + S.course + (won ? '' : '') + '</div></div>' +
@@ -3422,8 +3422,8 @@ cv.addEventListener('pointerdown', ev => {
   const existing = towerAt(p.c, p.r);
   if (S.selectedType) {
     const T = TOWERS[S.selectedType];
-    if (!canBuild(p.c, p.r)) { toast(existing ? 'Already worked' : 'The weave will not take it', 'bad'); return; }
-    if (S.floss < T.cost) { toast('Not enough floss', 'bad'); return; }
+    if (!canBuild(p.c, p.r)) { toast(existing ? '이미 강화됨' : '직물이 받아들이지 않는다', 'bad'); return; }
+    if (S.floss < T.cost) { toast('실이 부족합니다', 'bad'); return; }
     S.floss -= T.cost; S.stats.spent += T.cost;
     const t = makeTower(S.selectedType, p.c, p.r);
     S.towers.push(t);

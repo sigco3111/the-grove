@@ -82,30 +82,28 @@
     <div id="crosshair"></div>
 
     <div id="stats-hud" class="hud-panel">
-        Wave: <span id="ui-wave" class="stat-val">1</span> |
-        Lives: <span id="ui-lives" class="stat-danger">20</span> |
-        Money: <span id="ui-money" class="stat-val">$150</span>
+        웨이브: <span id="ui-wave" class="stat-val">1</span> | 생명: <span id="ui-lives" class="stat-danger">20</span> | 돈: <span id="ui-money" class="stat-val">$150</span>
         <div style="font-size: 13px; color: #aaa; margin-top: 8px; font-weight: normal;">
-            <b>[WASD]</b> Walk | <b>[Mouse]</b> Look | <b>[Space]</b> 다음 웨이브<br>
-            <b>[Left Click]</b> Build | <b>[Q]</b> Upgrade | <b>[F]</b> Sell
+            <b>[WASD]</b> 걷기 | <b>[Mouse]</b> 둘러보기 | <b>[Space]</b> 다음 웨이브<br>
+            <b>[Left Click]</b> 건설 | <b>[Q]</b> 강화 | <b>[F]</b> Sell
         </div>
     </div>
 
     <div id="target-hud"></div>
 
     <div id="tool-hud">
-        <div class="tool-btn active" id="tool-1">[1] Pea Cannon<span class="tool-cost" style="color:#fab1a0">$50</span></div>
-        <div class="tool-btn" id="tool-2">[2] Sniper<span class="tool-cost" style="color:#00b894">$120</span></div>
-        <div class="tool-btn" id="tool-3">[3] Blaster<span class="tool-cost" style="color:#fdcb6e">$200</span></div>
-        <div class="tool-btn" id="tool-4">[4] Frost<span class="tool-cost" style="color:#74b9ff">$150</span></div>
-        <div class="tool-btn" id="tool-5">[5] Bomb<span class="tool-cost" style="color:#ff7675">$250</span></div>
+        <div class="tool-btn active" id="tool-1">[1] 완두 대포<span class="tool-cost" style="color:#fab1a0">$50</span></div>
+        <div class="tool-btn" id="tool-2">[2] 저격<span class="tool-cost" style="color:#00b894">$120</span></div>
+        <div class="tool-btn" id="tool-3">[3] 블래스터<span class="tool-cost" style="color:#fdcb6e">$200</span></div>
+        <div class="tool-btn" id="tool-4">[4] 서리<span class="tool-cost" style="color:#74b9ff">$150</span></div>
+        <div class="tool-btn" id="tool-5">[5] 폭탄<span class="tool-cost" style="color:#ff7675">$250</span></div>
     </div>
 </div>
 
 <div id="start-screen">
-    <h1 style="color: #55efc4; font-size: 54px; margin-bottom: 10px;">3D FPS Defense</h1>
-    <p style="font-size: 20px; margin-bottom: 40px;">Look around, build mazes, and survive.</p>
-    <button class="start-btn" id="btn-start">Click to Play</button>
+    <h1 style="color: #55efc4; font-size: 54px; margin-bottom: 10px;">3D FPS 디펜스</h1>
+    <p style="font-size: 20px; margin-bottom: 40px;">둘러보고, 미로를 짓고, 살아남으세요.</p>
+    <button class="start-btn" id="btn-start">클릭하여 플레이</button>
 </div>
 
 <script>
@@ -120,11 +118,11 @@ let cw, ch;
 // Game Configuration
 const COLS = 16, ROWS = 16;
 const TOWER_TYPES = {
-    1: { name: "Pea Cannon", color: '#fab1a0', cost: 50,  range: 3.5, dmg: 10, rate: 30, type: 'norm', pSpd: 0.3 },
+    1: { name: "완두 대포", color: '#fab1a0', cost: 50,  range: 3.5, dmg: 10, rate: 30, type: 'norm', pSpd: 0.3 },
     2: { name: "Sniper",     color: '#00b894', cost: 120, range: 7.0, dmg: 50, rate: 90, type: 'norm', pSpd: 0.6 },
     3: { name: "Blaster",    color: '#fdcb6e', cost: 200, range: 3.0, dmg: 4,  rate: 5,  type: 'norm', pSpd: 0.4 },
-    4: { name: "Frost Gem",  color: '#74b9ff', cost: 150, range: 3.0, dmg: 2,  rate: 40, type: 'slow', pSpd: 0.3 },
-    5: { name: "Bomb Tower", color: '#ff7675', cost: 250, range: 4.0, dmg: 30, rate: 80, type: 'aoe',  pSpd: 0.2 }
+    4: { name: "서리 보석",  color: '#74b9ff', cost: 150, range: 3.0, dmg: 2,  rate: 40, type: 'slow', pSpd: 0.3 },
+    5: { name: "폭탄 탑", color: '#ff7675', cost: 250, range: 4.0, dmg: 30, rate: 80, type: 'aoe',  pSpd: 0.2 }
 };
 
 // Player & Engine State
@@ -500,7 +498,7 @@ function setupInputs() {
     document.addEventListener('pointerlockchange', () => {
         isLocked = document.pointerLockElement === canvas;
         document.getElementById('start-screen').style.display = isLocked ? 'none' : 'flex';
-        if (!isLocked) document.getElementById('btn-start').innerText = "Click to Resume";
+        if (!isLocked) document.getElementById('btn-start').innerText = "클릭하여 재개";
     });
 
     document.addEventListener('mousemove', e => {

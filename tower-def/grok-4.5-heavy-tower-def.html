@@ -182,7 +182,7 @@ canvas {
 
   <div id="bottom">
     <div id="status-text">The dream is quiet... prepare your wards.</div>
-    <button id="start-wave-btn">Start Wave 1</button>
+    <button id="start-wave-btn">웨이브 1 시작</button>
   </div>
 
   <!-- Start -->
@@ -202,7 +202,7 @@ canvas {
       <h1>Dreams Shattered</h1>
       <p id="go-text">The nightmares reached the child. The void smiles.</p>
       <p style="font-size:0.85rem;color:var(--dim);">Waves survived: <span id="go-waves">0</span></p>
-      <button class="btn-primary" id="retry-btn" style="margin-top:12px;">Try Again</button>
+      <button class="btn-primary" id="retry-btn" style="margin-top:12px;">다시 도전</button>
     </div>
   </div>
 
@@ -910,7 +910,7 @@ canvas {
     document.getElementById('gameover-modal').classList.add('hidden');
     document.getElementById('victory-modal').classList.add('hidden');
     document.getElementById('start-wave-btn').disabled = false;
-    document.getElementById('start-wave-btn').textContent = 'Start Wave 1';
+    document.getElementById('start-wave-btn').textContent = '웨이브 1 시작';
     document.getElementById('status-text').textContent = 'The dream is quiet... prepare your wards.';
     buildShop();
     updateHUD();

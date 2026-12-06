@@ -767,7 +767,7 @@ const COMPACT_HP = 1.0;       // small (phone) boards: shorter rope, so the tide
 const STORY = {
   intro: [
     '뱃사람이 지닌 모든 부적은 외상으로 산 것이다.',
-    'The swallow that swore he would come home. The pig and the rooster that would not let him drown. For forty-one years Ned Curnow paid a needle to argue with the sea, port after port, and for forty-one years the sea let him win, and wrote it down.',
+    '집에 돌아오겠다고 맹세한 제비. 그를 빠져 죽지 않게 한 돼지와 수탉. 사십일 년 동안 네드 커나우는 항구마다 바늘을 바다와 다투게 했고, 사십일 년 동안 바다는 그가 이기게 두며 그것을 기록했다.',
     '이제 그는 영영 육지에 올라 팰머스의 선구점 위층에서 잠들어 있고, 계산을 치르러 조수가 계단을 올라왔다. 그의 몸에 새겨진 밧줄을 따라 걸어 들어와 심장을 향한다.',
     '당신은 잉크다. 아침까지 꼭 붙들어라.',
   ],
@@ -3224,7 +3224,7 @@ function ghostAt(clientX, clientY, touch) {
   const r = cv.getBoundingClientRect(), w = toWorld(clientX - r.left, clientY - r.top - (touch ? 58 : 0)), G = S.game, T = TOWERS[S.placing];
   const x = clamp(w.x, R_TOWER, G.W - R_TOWER), y = clamp(w.y, R_TOWER, G.H - R_TOWER), c = G.canPlace(S.placing, x, y);
   const poor = G.luck < T.cost;
-  S.ghost = { x, y, ok: c.ok && !poor, why: c.ok ? (poor ? 'Not enough luck' : '') : c.why, near: c.near };
+  S.ghost = { x, y, ok: c.ok && !poor, why: c.ok ? (poor ? '행운이 부족합니다' : '') : c.why, near: c.near };
 }
 function tryPlace(keep) {
   const G = S.game, gh = S.ghost, type = S.placing;
@@ -3311,9 +3311,9 @@ function drain() {
       case 'payout': ring(ev.e.x, ev.e.y, 20, 70, 0.5, C.ink, 3); burst(ev.e.x, ev.e.y - 10, 12, 90, 0.5, 2.2, C.seaLt); AUDIO.clank(); break;
       case 'unitDown': burst(ev.u.x, ev.u.y, 9, 70, 0.5, 2.2, ev.u.kind === 'pig' ? C.pink : C.gold, 0, 120); AUDIO.poof(); break;
       case 'unitUp': if (ev.u.kind === 'pig') AUDIO.oink(); break;
-      case 'save': ring(G.hx, G.hy, 20, 90, 0.7, C.red, 4); ring(ev.e.x, ev.e.y, 6, 44, 0.5, C.red, 3); floatText(G.hx, G.hy - 50, 'CARRIED ASHORE', C.cream, 9); AUDIO.save(); break;
+      case 'save': ring(G.hx, G.hy, 20, 90, 0.7, C.red, 4); ring(ev.e.x, ev.e.y, 6, 44, 0.5, C.red, 3); floatText(G.hx, G.hy - 50, '해안으로 실려 옴', C.cream, 9); AUDIO.save(); break;
       case 'soul': floatText(ev.x + 9, ev.y - 16, '+' + ev.n, C.goldLt, 6.5); break;
-      case 'holdfast': FX.stamp = { str: 'HOLD FAST', life: 1.25, max: 1.25 }; FX.shake = 0.9; FX.flash = 1; AUDIO.grip(); for (const e of G.enemies) ring(e.x, e.y, e.E.r + 10, e.E.r, 0.4, C.ink, 2.4); break;
+      case 'holdfast': FX.stamp = { str: '꼭 붙들어라', life: 1.25, max: 1.25 }; FX.shake = 0.9; FX.flash = 1; AUDIO.grip(); for (const e of G.enemies) ring(e.x, e.y, e.E.r + 10, e.E.r, 0.4, C.ink, 2.4); break;
       case 'met':
         if (!save.met[ev.kind]) { save.met[ev.kind] = 1; persist(); if (!ENEMIES[ev.kind].minor && !ENEMIES[ev.kind].boss) foeToast(ev.kind); }
         if (UI.lastInfo) renderInfo();
@@ -3345,7 +3345,7 @@ function onEnd(won) {
   if (won) { b.won = (b.won || 0) + 1; b.bells = WAVES.length; }
   save.runs++; persist();
   setPlacing(null); S.sel = null;
-  if (won) { AUDIO.bells(8); setTimeout(() => AUDIO.crow(), 4300); announce('8점종', 'And all’s well.', 5000); }
+  if (won) { AUDIO.bells(8); setTimeout(() => AUDIO.crow(), 4300); announce('8점종', '그리고 모두 무사하다.', 5000); }
   else { AUDIO.toll(); FX.shake = 1; }
   AUDIO.music(false);
   renderBell(); renderInfo();
@@ -3366,17 +3366,17 @@ function showTitle() {
   const G = S.game;
   const tiers = Object.keys(TIERS).map(k => {
     const T = TIERS[k], b = save.best[k];
-    return `<button class="tier" type="button" role="radio" aria-checked="${k === save.tier}" data-tier="${k}"><b>${T.name}</b><span>${T.note}</span>${b && b.bells ? `<small>${b.won ? 'Seen through to morning' + (b.won > 1 ? ' ×' + b.won : '') : 'Best: ' + b.bells + ' bells'}</small>` : ''}</button>`;
+    return `<button class="tier" type="button" role="radio" aria-checked="${k === save.tier}" data-tier="${k}"><b>${T.name}</b><span>${T.note}</span>${b && b.bells ? `<small>${b.won ? '아침까지 지켜냄' + (b.won > 1 ? ' ×' + b.won : '') : 'Best: ' + b.bells + ' bells'}</small>` : ''}</button>`;
   }).join('');
   openCard(`<h1 class="logo" aria-label="단단히 붙들기">${fistsSVG(8)}</h1><p class="tag">Twenty-four bells till morning</p>
     <div class="story">${STORY.intro.map(p => '<p>' + p + '</p>').join('')}</div>
-    <div class="tiers" role="radiogroup" aria-label="How hard the sea leans">${tiers}</div>
+    <div class="tiers" role="radiogroup" aria-label="바다가 얼마나 세게 기대는가">${tiers}</div>
     <p class="fine">Night No. ${G.seed}. The rope lies differently every night. There is a bell, a needle and a concertina in here: the pause card quiets them. <a href="index.html">More tower defenses</a></p>
     <div class="acts stick"><button class="btn red big" type="button" data-act="go" data-focus>Light the lamp</button><button class="btn big" type="button" data-act="book">How it works</button></div>`, 'title');
 }
 function bookHTML(tab) {
   const G = S.game;
-  const tabs = [['how', 'How it works'], ['flash', 'The flash'], ['ledger', 'The ledger']].map(([k, n]) => `<button class="tab" type="button" role="tab" aria-selected="${k === tab}" data-tab="${k}">${n}</button>`).join('');
+  const tabs = [['how', '사용법'], ['flash', '도안'], ['ledger', '장부']].map(([k, n]) => `<button class="tab" type="button" role="tab" aria-selected="${k === tab}" data-tab="${k}">${n}</button>`).join('');
   let body = '';
   if (tab === 'how') {
     body = `<div class="how">
@@ -3398,10 +3398,10 @@ function bookHTML(tab) {
   } else {
     body = '<p class="lede">What the sea has written down.</p><div class="grid2">' + LEDGER_ORDER.map(k => {
       const E = ENEMIES[k], met = save.met[k] || (G && G.seen[k]);
-      return `<div class="entry${met ? '' : ' unmet'}"><img src="${foeIcon(k)}" alt=""><div><b>${met ? E.name : 'Not yet met'}</b>${met ? `<span class="tr">${E.trait}</span><div class="db">${E.debt}</div>` : '<span class="tr">It will come up the stairs in its own time.</span>'}</div></div>`;
+      return `<div class="entry${met ? '' : ' unmet'}"><img src="${foeIcon(k)}" alt=""><div><b>${met ? E.name : '아직 만나지 못함'}</b>${met ? `<span class="tr">${E.trait}</span><div class="db">${E.debt}</div>` : '<span class="tr">It will come up the stairs in its own time.</span>'}</div></div>`;
     }).join('') + '</div>';
   }
-  return `<button class="x" type="button" data-act="close" aria-label="닫기">×</button><h2>${ltr('The Book', 22, C.red, { outline: C.ink, shadow: 0.4 })}</h2><div class="tabs" role="tablist">${tabs}</div>${body}`;
+  return `<button class="x" type="button" data-act="close" aria-label="닫기">×</button><h2>${ltr('책', 22, C.red, { outline: C.ink, shadow: 0.4 })}</h2><div class="tabs" role="tablist">${tabs}</div>${body}`;
 }
 function showBook(tab) {
   UI.bookFrom = UI.modal === 'book' ? UI.bookFrom : UI.modal;
@@ -3415,7 +3415,7 @@ function showBook(tab) {
 }
 function showPause() {
   const G = S.game;
-  openCard(`<h2>${ltr('The glass is stopped', 20, C.red, { outline: C.ink, shadow: 0.4 })}</h2>
+  openCard(`<h2>${ltr('기압계가 멈췄다', 20, C.red, { outline: C.ink, shadow: 0.4 })}</h2>
     <p class="lede">${watchOf(Math.min(G.wave, 23)).name}, ${G.wave} of 24 bells behind you.</p>
     <div class="acts"><button class="btn red big" type="button" data-act="close" data-focus>Carry on</button><button class="btn big" type="button" data-act="book">The book</button></div>
     <div class="acts"><button class="btn" type="button" data-act="snd">${SOUND_WORDS[save.snd]}</button><button class="btn" type="button" data-act="spd">Speed ${S.speed}×</button></div>
@@ -3424,8 +3424,8 @@ function showPause() {
 }
 function showEnd(won) {
   const G = S.game, st = G.stats, w = Math.min(G.wave, 23);
-  const head = won ? '8점종' : 'Slipped his cable';
-  const sub = won ? 'And all’s well.' : `He slipped his cable at ${bellName(w).toLowerCase()} of the ${watchOf(w).name.toLowerCase()}.`;
+  const head = won ? '8점종' : '닻줄을 풀고 떠남';
+  const sub = won ? '그리고 모두 무사하다.' : `He slipped his cable at ${bellName(w).toLowerCase()} of the ${watchOf(w).name.toLowerCase()}.`;
   const body = won ? STORY.won.map(p => '<p>' + p + '</p>').join('') : '<p>' + STORY.lost + '</p>';
   openCard(`<h2>${ltr(head, 24, C.red, { outline: C.ink, shadow: 0.4 })}</h2><p class="lede">${sub}</p><div class="${won ? 'story' : 'story plain'}">${body}</div>
     <div class="tally"><div><b>${G.wave}</b><span>bells survived</span></div><div><b>${G.heart}</b><span>beats of heart left</span></div><div><b>${st.kills}</b><span>collectors turned back</span></div><div><b>${st.earned}</b><span>luck taken back</span></div></div>

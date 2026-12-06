@@ -516,7 +516,7 @@ function showDlg(t){
     const u=type.upgrades[t.level];
     ub.disabled=G.gold<u.cost;
     ub.textContent=`⬆ ${u.name} (¢${u.cost})`;
-  }else{ub.disabled=true;ub.textContent='MAX LEVEL';}
+  }else{ub.disabled=true;ub.textContent='최대 레벨';}
   document.getElementById('dlg-sell').textContent=`🗑 Delete (refund ¢${Math.floor(t.totalCost*0.6)})`;
   document.getElementById('dialog-overlay').classList.add('show');
   updateFormula();

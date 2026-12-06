@@ -579,7 +579,7 @@
     <div class="wave-msg" id="waveMsg"><strong>막간</strong> — place towers, then start the first wave.</div>
     <div class="bottom-actions">
       <button class="btn btn-ghost" id="btnSpeed" title="게임 속도">1×</button>
-      <button class="btn btn-primary" id="btnWave">Start Wave 1</button>
+      <button class="btn btn-primary" id="btnWave">웨이브 1 시작</button>
     </div>
   </footer>
 </div>
@@ -604,7 +604,7 @@
 <div id="endOverlay" class="overlay hidden">
   <div class="modal">
     <div class="hero" id="endHero">🎉</div>
-    <h2 id="endTitle">Victory!</h2>
+    <h2 id="endTitle">승리!</h2>
     <p id="endText">The quilt holds firm against the night.</p>
     <div class="scoreline" id="endScore">Score: 0</div>
     <button class="btn btn-primary" id="btnRestart">New Quilt</button>
@@ -2451,7 +2451,7 @@
         </div>
       `;
       el.btnUpgrade.disabled = upCost == null || state.coins < upCost || state.phase === "won" || state.phase === "lost";
-      el.btnUpgrade.textContent = upCost != null ? `Upgrade 🪙 ${upCost}` : "Max Level";
+      el.btnUpgrade.textContent = upCost != null ? `Upgrade 🪙 ${upCost}` : "최대 레벨";
       el.btnSell.disabled = state.phase === "won" || state.phase === "lost";
       return;
     }
@@ -2507,14 +2507,14 @@
     // wave button
     if (state.phase === "intermission" && state.wave < TOTAL_WAVES) {
       el.btnWave.disabled = false;
-      el.btnWave.textContent = state.wave === 0 ? "Start Wave 1" : `Start Wave ${state.wave + 1}`;
+      el.btnWave.textContent = state.wave === 0 ? "웨이브 1 시작" : `Start Wave ${state.wave + 1}`;
       const next = state.waves[state.wave];
       el.waveMsg.innerHTML = state.wave === 0
         ? `<strong>Intermission</strong> — stitch your defenses, then start Wave 1.`
         : `<strong>Wave ${state.wave} cleared!</strong> Next: ${next.name}. Upgrade freely.`;
     } else if (state.phase === "combat") {
       el.btnWave.disabled = true;
-      el.btnWave.textContent = "Wave in progress…";
+      el.btnWave.textContent = "웨이브 진행 중…";
       const w = state.waves[state.wave - 1];
       const left = state.enemies.filter((e) => !e.dead).length + state.spawnQueue.length;
       el.waveMsg.innerHTML = `<strong>Wave ${state.wave}: ${w.name}</strong> — ${left} Unravelers remaining`;

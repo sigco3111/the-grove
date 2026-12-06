@@ -2185,21 +2185,21 @@ function updateSelectedPanel() {
   } else if (t.type === 'reframe') {
     rows.push(rowHTML('Damage', stats.damage));
     rows.push(rowHTML('Chain depth', stats.chains));
-    rows.push(rowHTML('Fire rate', `${stats.fireRate.toFixed(1)}/s`));
+    rows.push(rowHTML('발사 속도', `${stats.fireRate.toFixed(1)}/s`));
     rows.push(rowHTML('Range', Math.round(stats.range)));
   } else if (t.type === 'melatonin') {
     rows.push(rowHTML('Damage', stats.damage));
     rows.push(rowHTML('Splash radius', Math.round(stats.splash)));
-    rows.push(rowHTML('Fire rate', `${stats.fireRate.toFixed(2)}/s`));
+    rows.push(rowHTML('발사 속도', `${stats.fireRate.toFixed(2)}/s`));
     rows.push(rowHTML('Range', Math.round(stats.range)));
   } else if (t.type === 'whitenoise') {
     rows.push(rowHTML('Damage', stats.damage));
     rows.push(rowHTML('Pierce', stats.pierce));
-    rows.push(rowHTML('Fire rate', `${stats.fireRate.toFixed(2)}/s`));
+    rows.push(rowHTML('발사 속도', `${stats.fireRate.toFixed(2)}/s`));
     rows.push(rowHTML('Range', Math.round(stats.range)));
   } else {
     rows.push(rowHTML('Damage', stats.damage));
-    rows.push(rowHTML('Fire rate', `${stats.fireRate.toFixed(1)}/s`));
+    rows.push(rowHTML('발사 속도', `${stats.fireRate.toFixed(1)}/s`));
     rows.push(rowHTML('Range', Math.round(stats.range)));
   }
   rows.push(rowHTML('Thoughts dispelled', t.kills));

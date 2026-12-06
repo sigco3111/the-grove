@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pastel Defense: 5 Towers</title>
+    <title>파스텔 디펜스: 탑 5종</title>
     <style>
         :root {
             --bg-color: #f0f4f8;
@@ -239,11 +239,11 @@
         <div id="upgrade-panel">
             <h3 id="selected-tower-name">Tower</h3>
             <div id="tower-stats"></div>
-            <button class="action-btn btn-upgrade" id="btn-upgrade">Upgrade ($50)</button>
-            <button class="action-btn btn-sell" id="btn-sell">Sell ($20)</button>
+            <button class="action-btn btn-upgrade" id="btn-upgrade">강화 ($50)</button>
+            <button class="action-btn btn-sell" id="btn-sell">판매 ($20)</button>
         </div>
 
-        <button class="action-btn btn-start" id="btn-next-wave">Start Wave 1</button>
+        <button class="action-btn btn-start" id="btn-next-wave">웨이브 1 시작</button>
     </div>
 
     <div id="toast">Notification</div>
@@ -273,14 +273,14 @@ const COLORS = {
 // Tower Definitions
 const TOWER_TYPES = {
     PEA: {
-        name: "Pea Shooter",
+        name: "완두 슈터",
         color: '#fab1a0',
         cost: 50,
         range: 3.5,
         damage: 10,
         rate: 30, // Frames per shot
         type: 'projectile',
-        desc: "Basic balanced tower."
+        desc: "기본적인 균형 탑."
     },
     SNIPER: {
         name: "Sniper",
@@ -291,7 +291,7 @@ const TOWER_TYPES = {
         rate: 90,
         type: 'projectile',
         projSpeed: 15,
-        desc: "Long range, high damage."
+        desc: "긴 사거리, 높은 피해."
     },
     MACHINE: {
         name: "Blaster",
@@ -301,7 +301,7 @@ const TOWER_TYPES = {
         damage: 4,
         rate: 5,
         type: 'projectile',
-        desc: "Rapid fire, low damage."
+        desc: "빠른 연사, 낮은 피해."
     },
     ICE: {
         name: "Frosty",
@@ -312,7 +312,7 @@ const TOWER_TYPES = {
         rate: 40,
         type: 'slow',
         slowFactor: 0.5,
-        desc: "Slows enemies down."
+        desc: "적을 느리게 한다."
     },
     BOMB: {
         name: "Cannon",
@@ -323,7 +323,7 @@ const TOWER_TYPES = {
         rate: 80,
         type: 'aoe',
         radius: 2,
-        desc: "Area of effect damage."
+        desc: "범위 피해."
     }
 };
 
@@ -468,12 +468,12 @@ class Tower {
             this.rate = Math.max(2, this.rate * 0.9);
             createExplosion(this.c * TILE_SIZE + TILE_SIZE/2, this.r * TILE_SIZE + TILE_SIZE/2, '#fff', 10);
             updateUI();
-            showToast("Tower Upgraded!");
+            showToast("탑 강화 완료!");
 
             // Visual tweak for levels
             // In render, we will add rings/badges
         } else {
-            showToast("Not enough money!");
+            showToast("돈이 부족합니다!");
         }
     }
 
@@ -683,7 +683,7 @@ function startWave() {
 
     gameState.inWave = true;
     ui.nextWaveBtn.disabled = true;
-    ui.nextWaveBtn.innerText = "Wave in Progress...";
+    ui.nextWaveBtn.innerText = "웨이브 진행 중...";
 
     // Generate Wave Composition
     const count = 5 + Math.floor(gameState.wave * 1.5);
@@ -709,7 +709,7 @@ function endWave() {
     gameState.wave++;
     ui.nextWaveBtn.disabled = false;
     ui.nextWaveBtn.innerText = `Start Wave ${gameState.wave}`;
-    showToast("Wave Complete!");
+    showToast("웨이브 완료!");
     updateUI();
 }
 
@@ -921,7 +921,7 @@ function drawGameOver() {
     ctx.fillText("게임 오버", canvas.width/2, canvas.height/2 - 20);
     ctx.font = '20px Segoe UI';
     ctx.fillText(`You reached Wave ${gameState.wave}`, canvas.width/2, canvas.height/2 + 20);
-    ctx.fillText("Refresh to play again", canvas.width/2, canvas.height/2 + 50);
+    ctx.fillText("새로고침하면 다시 플레이", canvas.width/2, canvas.height/2 + 50);
 }
 
 // --- INPUT & INTERACTION ---
@@ -1059,7 +1059,7 @@ function updateUI() {
             <div class="upgrade-stat"><span>Speed</span> <span>${(60/t.rate).toFixed(1)}/s</span></div>
         `;
 
-        ui.upgradeBtn.innerText = isMax ? "Max Level" : `Upgrade ($${upCost})`;
+        ui.upgradeBtn.innerText = isMax ? "최대 레벨" : `Upgrade ($${upCost})`;
         ui.upgradeBtn.disabled = isMax || gameState.money < upCost;
         ui.sellBtn.innerText = `Sell ($${t.getSellValue()})`;
     }

@@ -452,10 +452,10 @@
       </div>
 
       <div class="controls">
-        <button id="startWaveBtn">Start Wave</button>
+        <button id="startWaveBtn">웨이브 시작</button>
         <button id="speedBtn">Speed x1</button>
         <button id="restartBtn">Restart Run</button>
-        <button id="newTrackBtn">New Track</button>
+        <button id="newTrackBtn">새 길</button>
       </div>
     </header>
 
@@ -1820,7 +1820,7 @@
 
         ctx.fillStyle = '#ffffff';
         ctx.font = 'bold 52px Trebuchet MS';
-        ctx.fillText(state.status === 'victory' ? 'Victory!' : 'Defeat', WORLD_WIDTH / 2, WORLD_HEIGHT / 2 - 24);
+        ctx.fillText(state.status === 'victory' ? '승리!' : 'Defeat', WORLD_WIDTH / 2, WORLD_HEIGHT / 2 - 24);
 
         ctx.font = 'bold 20px Trebuchet MS';
         ctx.fillText(
@@ -1999,11 +1999,11 @@
         els.startWave.disabled = !canStart;
 
         if (state.status !== 'running') {
-          els.startWave.textContent = 'Start Wave';
+          els.startWave.textContent = '웨이브 시작';
         } else if (state.phase === 'build' && state.buildCountdown !== null) {
           els.startWave.textContent = 'Start Wave (' + Math.ceil(state.buildCountdown) + ')';
         } else {
-          els.startWave.textContent = 'Start Wave';
+          els.startWave.textContent = '웨이브 시작';
         }
 
         els.nextWaveInfo.textContent = formatWaveSummary(state.wave);
@@ -2066,7 +2066,7 @@
           extra = 'Precision single-target';
         }
 
-        let nextLine = 'MAX LEVEL';
+        let nextLine = '최대 레벨';
         let nextCost = null;
         if (tower.level < 4) {
           nextCost = def.upgradeCosts[tower.level];

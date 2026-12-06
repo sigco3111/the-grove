@@ -278,7 +278,7 @@ body{background:#1a1a2e;font-family:'Nunito',sans-serif;overflow:auto;user-selec
         <button class="spd-btn" id="spd2" onclick="setSpeed(2)">2×</button>
         <button class="spd-btn" id="spd3" onclick="setSpeed(3)">3×</button>
       </div>
-      <button id="waveBtn" onclick="startNextWave()">▶ Start Wave 1</button>
+      <button id="waveBtn" onclick="startNextWave()">▶ 웨이브 1 시작</button>
     </div>
     <canvas id="canvas"></canvas>
   </div>
@@ -355,7 +355,7 @@ const TDEFS = {
       {name:'Ice Spire',      dmg:14,  range:3.5, rate:1250,cost:110, desc:'Deeper chill',        special:{slow:0.55}},
       {name:'Blizzard Post',  dmg:22,  range:4.0, rate:1100,cost:200, desc:'Wide freezing aura',  special:{slow:0.66}},
       {name:'Permafrost Fort',dmg:34,  range:4.5, rate:960, cost:330, desc:'Near-frozen enemies', special:{slow:0.78}},
-      {name:'Absolute Zero',  dmg:52,  range:5.0, rate:850, cost:520, desc:'Enemies barely move', special:{slow:0.90}},
+      {name:'절대 영도',  dmg:52,  range:5.0, rate:850, cost:520, desc:'Enemies barely move', special:{slow:0.90}},
     ]
   },
   tesla:{
@@ -576,7 +576,7 @@ function restartGame() {
   updateHUD();
   buildInfoPanel(null);
   document.getElementById('gameOverlay').classList.remove('show');
-  document.getElementById('waveBtn').textContent = '▶ Start Wave 1';
+  document.getElementById('waveBtn').textContent = '▶ 웨이브 1 시작';
   document.getElementById('waveBtn').disabled = false;
   document.getElementById('waveInfo').textContent = 'Wave 0 / 25';
   setSpeed(1);
@@ -936,7 +936,7 @@ function triggerGameOver(won) {
   gameOver = true; waveActive = false;
   const ov = document.getElementById('gameOverlay');
   document.getElementById('ovEmoji').textContent = won ? '🏆' : '💀';
-  document.getElementById('ovTitle').textContent = won ? 'Victory!' : 'Kingdom Fallen';
+  document.getElementById('ovTitle').textContent = won ? '승리!' : 'Kingdom Fallen';
   document.getElementById('ovMsg').innerHTML = won
     ? `You defended the kingdom through all 25 waves!<br>
        <div style="margin-top:12px">

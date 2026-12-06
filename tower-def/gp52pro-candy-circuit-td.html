@@ -583,7 +583,7 @@
             <div class="smallMuted">Planning phase only</div>
           </div>
           <div id="shop" class="shop" aria-label="Tower shop"></div>
-          <div class="tinyHint">Hotkeys: <b>1–5</b> tower, <b>Esc</b> cancel, <b>Space</b> wave, <b>U</b> upgrade.</div>
+          <div class="tinyHint">단축키: <b>1–5</b> tower, <b>Esc</b> cancel, <b>Space</b> wave, <b>U</b> upgrade.</div>
         </section>
 
         <section class="panel" id="selectedPanel">
@@ -2750,7 +2750,7 @@
     function triggerVictory(){
       state.phase = "victory";
       state.paused = true;
-      setBigMessage("Victory!", `You survived all ${state.waves.length} waves. Refresh for a new random track.`);
+      setBigMessage("승리!", `You survived all ${state.waves.length} waves. Refresh for a new random track.`);
       toast("Victory! 🍭");
       updateHUD();
     }

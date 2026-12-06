@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Slime Garden Defense: Blobs vs Bugs</title>
+  <title>슬라임 가든 디펜스: 블롭 대 벌레</title>
   <!-- Import Fredoka Font for a cute, cartoony style -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -652,11 +652,11 @@
   <div class="sky-bg"></div>
   <div class="clouds"></div>
 
-  <a href="index.html" class="back-btn">&larr; back to selection</a>
+  <a href="index.html" class="back-btn">← 선택 화면으로</a>
 
   <header>
     <h1>슬라임 정원 디펜스</h1>
-    <div class="subtitle">Cute Blobs vs Insect Invaders</div>
+    <div class="subtitle">귀여운 블롭 대 곤충 침략자</div>
   </header>
 
   <div class="game-container">
@@ -664,14 +664,14 @@
     <div style="display: flex; flex-direction: column; width:100%;">
       <div class="top-controls">
         <div class="control-group">
-          <button class="btn btn-coral" id="btn-restart">New Track</button>
+          <button class="btn btn-coral" id="btn-restart">새 길</button>
           <button class="btn speed-btn active" id="speed-1x">1x</button>
           <button class="btn speed-btn" id="speed-2x">2x</button>
           <button class="btn speed-btn" id="speed-4x">4x</button>
         </div>
         <div class="control-group">
-          <button class="btn sound-toggle-btn" id="btn-mute">🔊 Sound On</button>
-          <button class="btn btn-blue" id="btn-grid-toggle">Grid Off</button>
+          <button class="btn sound-toggle-btn" id="btn-mute">🔊 소리 켜짐</button>
+          <button class="btn btn-blue" id="btn-grid-toggle">격자 끔</button>
         </div>
       </div>
 
@@ -680,25 +680,25 @@
 
         <!-- Intermission Overlay -->
         <div class="intermission-overlay" id="intermission-panel">
-          <div class="intermission-title">Wave Cleared!</div>
-          <div class="intermission-subtitle">Prepare your Garden for Wave <span id="lbl-next-wave">1</span></div>
+          <div class="intermission-title">웨이브 클리어!</div>
+          <div class="intermission-subtitle">정원을 준비하세요 — 웨이브 <span id="lbl-next-wave">1</span></div>
           
           <div class="next-enemies-list">
-            <div style="font-weight:700; font-size:0.88rem; margin-bottom:4px; color:var(--text-main);">Incoming Bugs:</div>
+            <div style="font-weight:700; font-size:0.88rem; margin-bottom:4px; color:var(--text-main);">다가오는 벌레:</div>
             <div id="next-enemies-details">
               <!-- Dynamically populated -->
             </div>
           </div>
           
           <div class="wave-tip">
-            <strong>Tip:</strong> <span id="lbl-wave-tip">Place Frost Slimes at bends to group enemies together for Cherry Slime splash attacks!</span>
+            <strong>팁:</strong> <span id="lbl-wave-tip">굽이에 서리 슬라임을 두어 적을 한데 모으고 체리 슬라임의 광역 공격을 노리세요!</span>
           </div>
 
-          <button class="btn btn-green" id="btn-start-wave" style="padding: 12px 28px; font-size: 1.05rem;">Start Wave</button>
+          <button class="btn btn-green" id="btn-start-wave" style="padding: 12px 28px; font-size: 1.05rem;">웨이브 시작</button>
           
           <div>
             <label class="checkbox-container">
-              <input type="checkbox" id="chk-auto-start"> Auto-Start Waves
+              <input type="checkbox" id="chk-auto-start"> 웨이브 자동 시작
             </label>
           </div>
         </div>
@@ -706,19 +706,19 @@
         <!-- Game Over Modal -->
         <div class="game-modal" id="modal-gameover">
           <div class="modal-emoji">🐛</div>
-          <div class="modal-title lose">Garden Overrun!</div>
-          <div class="modal-stat">The bugs ate your sprouts. You made it to Wave <span id="lbl-lose-wave">0</span>.</div>
-          <button class="btn btn-green" id="btn-retry-lose" style="padding: 12px 28px; font-size: 1.05rem;">Try Again</button>
+          <div class="modal-title lose">정원이 점령당했다!</div>
+          <div class="modal-stat">벌레들이 새싹을 먹어 치웠습니다. 도달한 웨이브: <span id="lbl-lose-wave">0</span>.</div>
+          <button class="btn btn-green" id="btn-retry-lose" style="padding: 12px 28px; font-size: 1.05rem;">다시 도전</button>
         </div>
 
         <!-- Victory Modal -->
         <div class="game-modal" id="modal-victory">
           <div class="modal-emoji">👑</div>
-          <div class="modal-title win">Garden Restored!</div>
-          <div class="modal-stat">You successfully defended the sprouts from all 20 waves! Final Score: <span id="lbl-win-score">0</span>.</div>
+          <div class="modal-title win">정원 회복!</div>
+          <div class="modal-stat">20웨이브 전부에서 새싹을 지켜냈습니다! 최종 점수: <span id="lbl-win-score">0</span>.</div>
           <div style="display:flex; gap:12px;">
-            <button class="btn btn-green" id="btn-win-replay" style="padding: 12px 28px; font-size: 1.05rem;">Play Again</button>
-            <button class="btn btn-blue" id="btn-win-endless" style="padding: 12px 28px; font-size: 1.05rem;">Endless Mode</button>
+            <button class="btn btn-green" id="btn-win-replay" style="padding: 12px 28px; font-size: 1.05rem;">다시 플레이</button>
+            <button class="btn btn-blue" id="btn-win-endless" style="padding: 12px 28px; font-size: 1.05rem;">무한 모드</button>
           </div>
         </div>
       </div>
@@ -728,18 +728,18 @@
     <div class="sidebar">
       <!-- Stats Panel -->
       <div class="card">
-        <div class="card-title">Sprout Hub</div>
+        <div class="card-title">새싹 허브</div>
         <div class="stats-grid">
           <div class="stat-box">
             <span class="stat-label">Gold</span>
             <span class="stat-val gold" id="lbl-gold">200</span>
           </div>
           <div class="stat-box">
-            <span class="stat-label">Sprouts (HP)</span>
+            <span class="stat-label">새싹 (HP)</span>
             <span class="stat-val lives" id="lbl-lives">20</span>
           </div>
           <div class="stat-box" style="grid-column: span 2;">
-            <span class="stat-label">Wave Progression</span>
+            <span class="stat-label">웨이브 진행</span>
             <span class="stat-val wave"><span id="lbl-current-wave">0</span> / 20</span>
           </div>
         </div>
@@ -747,7 +747,7 @@
 
       <!-- Towers Shop -->
       <div class="card">
-        <div class="card-title">Plant Sprouts</div>
+        <div class="card-title">새싹 심기</div>
         <div class="towers-grid" id="towers-shop">
           <!-- Tower cards generated dynamically -->
         </div>
@@ -756,27 +756,27 @@
       <!-- Selected Tower Inspector -->
       <div class="card selected-tower-panel" id="inspector-card">
         <div class="card-title">
-          <span>Sprout Details</span>
+          <span>새싹 상세</span>
           <button class="btn btn-small btn-coral" id="btn-close-inspector" style="padding: 2px 8px;">X</button>
         </div>
         <div>
           <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
             <div class="tower-avatar" id="inspect-avatar">🌱</div>
             <div>
-              <div id="inspect-name" style="font-weight:700; font-size:1rem;">Pea Slime</div>
-              <div id="inspect-level" style="font-size:0.75rem; color:var(--text-muted);">Level 1</div>
+              <div id="inspect-name" style="font-weight:700; font-size:1rem;">완두 슬라임</div>
+              <div id="inspect-level" style="font-size:0.75rem; color:var(--text-muted);">레벨 1</div>
             </div>
           </div>
 
           <div style="font-size:0.8rem; line-height:1.4; margin-bottom:10px; border-bottom:1px solid #efebe9; padding-bottom:8px;">
-            <div id="inspect-desc">Fires single peas. Good starter tower.</div>
+            <div id="inspect-desc">완두콩을 한 알씩 쏜다. 좋은 시작 탑.</div>
           </div>
 
           <div class="upgrade-row">
             <div class="upgrade-stats" id="inspect-stats">
-              Range: 150<br>
-              Damage: 10<br>
-              Speed: 1.0s
+              사거리: 150<br>
+              피해: 10<br>
+              속도: 1.0초
             </div>
           </div>
 
@@ -785,12 +785,12 @@
               Upgrade <span id="lbl-upgrade-cost">80</span>g
             </button>
             <button class="btn btn-sell" id="btn-sell-tower" style="width:100%;">
-              Recycle Sprout (+<span id="lbl-sell-val">70</span>g)
+              새싹 재활용 (+<span id="lbl-sell-val">70</span>g)
             </button>
           </div>
 
           <div style="margin-top:12px;">
-            <div style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted);">TARGET PRIORITY:</div>
+            <div style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted);">대상 우선순위:</div>
             <div class="priority-selector">
               <button class="priority-btn" data-priority="first">FIRST</button>
               <button class="priority-btn" data-priority="last">LAST</button>
@@ -803,9 +803,9 @@
 
       <!-- Quick Tips -->
       <div class="card tip-box">
-        <strong>Hotkeys:</strong> Use <span class="shortcut-tag">1</span>-<span class="shortcut-tag">5</span> to quickly select slimes. Press <span class="shortcut-tag">ESC</span> to cancel placement.
+        <strong>단축키:</strong> Use <span class="shortcut-tag">1</span>-<span class="shortcut-tag">5</span> 로 슬라임을 빠르게 선택. 누르세요 <span class="shortcut-tag">ESC</span> 배치를 취소합니다.
         <br><br>
-        <strong>Intermission:</strong> Plant, select, and upgrade your towers peacefully between waves. Auto-Start can be checked to speed up consecutive rounds.
+        <strong>휴식:</strong> 웨이브 사이에 느긋하게 탑을 심고, 고르고, 강화하세요. 자동 시작을 체크하면 연속 라운드가 빨라집니다.
       </div>
     </div>
   </div>
@@ -819,7 +819,7 @@
         try {
           this.ctx = new (window.AudioContext || window.webkitAudioContext)();
         } catch (e) {
-          console.warn("Web Audio not supported:", e);
+          console.warn("Web Audio 미지원:", e);
         }
       },
       play(type) {
@@ -1010,7 +1010,7 @@
     const TOWER_TYPES = {
       pea: {
         id: 'pea',
-        name: 'Pea Slime',
+        name: '완두 슬라임',
         baseCost: 100,
         avatarClass: 'avatar-pea',
         emoji: '🟢',
@@ -1018,18 +1018,18 @@
         baseRange: 150,
         baseDamage: 10,
         baseCooldown: 1000, // ms
-        description: 'Fires single pea seeds. Reliable starter defense.',
+        description: '완두 씨를 한 알씩 쏜다. 믿음직한 시작 방어.',
         levels: [
-          { name: 'Pea Slime', range: 150, damage: 10, cooldown: 1000, cost: 100, desc: 'Fires single pea seeds.' },
-          { name: 'Twin Sprout', range: 160, damage: 15, cooldown: 900, cost: 80, desc: 'Fires faster with double sprouts.' },
-          { name: 'Gatling Sprout', range: 170, damage: 20, cooldown: 700, cost: 150, desc: 'Fires rapid bursts of seeds!' },
-          { name: 'Mega Pea Blaster', range: 190, damage: 45, cooldown: 650, cost: 250, desc: 'Launches heavy seed pods.' },
-          { name: 'Pea Emperor', range: 220, damage: 90, cooldown: 500, cost: 400, desc: 'Royal seedling fires golden seeds.' }
+          { name: '완두 슬라임', range: 150, damage: 10, cooldown: 1000, cost: 100, desc: '완두 씨를 한 알씩 쏜다.' },
+          { name: '쌍둥이 새싹', range: 160, damage: 15, cooldown: 900, cost: 80, desc: '새싹 둘로 더 빨리 쏜다.' },
+          { name: '개틀링 새싹', range: 170, damage: 20, cooldown: 700, cost: 150, desc: '씨앗을 연달아 쏜다!' },
+          { name: '메가 완두 블래스터', range: 190, damage: 45, cooldown: 650, cost: 250, desc: '무거운 씨앗 꼬투리를 발사한다.' },
+          { name: '완두 황제', range: 220, damage: 90, cooldown: 500, cost: 400, desc: '왕실 묘목이 황금 씨앗을 쏜다.' }
         ]
       },
       cherry: {
         id: 'cherry',
-        name: 'Cherry Slime',
+        name: '체리 슬라임',
         baseCost: 150,
         avatarClass: 'avatar-cherry',
         emoji: '🍒',
@@ -1037,18 +1037,18 @@
         baseRange: 120,
         baseDamage: 30,
         baseCooldown: 2500,
-        description: 'Lobs heavy explosive cherries. Deals splash damage.',
+        description: '무거운 폭발 체리를 던진다. 광역 피해.',
         levels: [
-          { name: 'Cherry Slime', range: 120, damage: 30, cooldown: 2500, cost: 150, desc: 'Lobs explosive cherries.' },
-          { name: 'Cherry Bomber', range: 130, damage: 55, cooldown: 2200, cost: 120, desc: 'Stronger blasts with a larger splash.' },
-          { name: 'Volcano Slime', range: 140, damage: 90, cooldown: 2000, cost: 200, desc: 'Lobs hot lava boulders.' },
-          { name: 'Meteor Slime', range: 150, damage: 160, cooldown: 1800, cost: 300, desc: 'Summons cosmic meteor cherries!' },
-          { name: 'Cherry Overlord', range: 170, damage: 300, cooldown: 1500, cost: 500, desc: 'Massive explosive cataclysms.' }
+          { name: '체리 슬라임', range: 120, damage: 30, cooldown: 2500, cost: 150, desc: '폭발 체리를 던진다.' },
+          { name: '체리 폭격기', range: 130, damage: 55, cooldown: 2200, cost: 120, desc: '더 센 폭발, 더 큰 광역.' },
+          { name: '화산 슬라임', range: 140, damage: 90, cooldown: 2000, cost: 200, desc: '뜨거운 용암 바위를 던진다.' },
+          { name: '유성 슬라임', range: 150, damage: 160, cooldown: 1800, cost: 300, desc: '우주의 유성 체리를 소환한다!' },
+          { name: '체리 군주', range: 170, damage: 300, cooldown: 1500, cost: 500, desc: '거대한 폭발 대재앙.' }
         ]
       },
       frost: {
         id: 'frost',
-        name: 'Frost Slime',
+        name: '서리 슬라임',
         baseCost: 120,
         avatarClass: 'avatar-frost',
         emoji: '❄️',
@@ -1056,18 +1056,18 @@
         baseRange: 100,
         baseDamage: 5,
         baseCooldown: 1200,
-        description: 'Slows down bugs with frost. Helps splash towers hit.',
+        description: '서리로 벌레를 느리게 한다. 광역 탑이 맞히도록 돕는다.',
         levels: [
-          { name: 'Frost Slime', range: 100, damage: 5, cooldown: 1200, slowPercent: 0.30, cost: 120, desc: 'Slows bugs by 30%.' },
-          { name: 'Ice Cone Slime', range: 110, damage: 10, cooldown: 1100, slowPercent: 0.45, cost: 100, desc: 'Slows bugs by 45%.' },
-          { name: 'Blizzard Slime', range: 125, damage: 18, cooldown: 1000, slowPercent: 0.60, cost: 180, desc: 'Slows bugs by 60% with micro-blasts.' },
-          { name: 'Absolute Zero', range: 140, damage: 30, cooldown: 900, slowPercent: 0.75, cost: 280, desc: 'Chills bugs by 75%, freezing them.' },
-          { name: 'Frost Monarch', range: 160, damage: 60, cooldown: 800, slowPercent: 0.85, cost: 450, desc: 'Ultimate freezing blizzard aura.' }
+          { name: '서리 슬라임', range: 100, damage: 5, cooldown: 1200, slowPercent: 0.30, cost: 120, desc: '벌레를 30% 느리게 한다.' },
+          { name: '얼음 원뿔 슬라임', range: 110, damage: 10, cooldown: 1100, slowPercent: 0.45, cost: 100, desc: '벌레를 45% 느리게 한다.' },
+          { name: '눈보라 슬라임', range: 125, damage: 18, cooldown: 1000, slowPercent: 0.60, cost: 180, desc: '미세 폭발로 벌레를 60% 느리게 한다.' },
+          { name: '절대 영도', range: 140, damage: 30, cooldown: 900, slowPercent: 0.75, cost: 280, desc: '벌레를 75% 식혀 얼린다.' },
+          { name: '서리 군주', range: 160, damage: 60, cooldown: 800, slowPercent: 0.85, cost: 450, desc: '궁극의 얼어붙는 눈보라 오라.' }
         ]
       },
       zap: {
         id: 'zap',
-        name: 'Zap Slime',
+        name: '지직 슬라임',
         baseCost: 200,
         avatarClass: 'avatar-zap',
         emoji: '⚡',
@@ -1075,18 +1075,18 @@
         baseRange: 130,
         baseDamage: 8,
         baseCooldown: 1500,
-        description: 'Shoots lightning that chains to multiple bugs.',
+        description: '여러 벌레에게 연쇄되는 번개를 쏜다.',
         levels: [
-          { name: 'Zap Slime', range: 130, damage: 8, cooldown: 1500, chains: 2, cost: 200, desc: 'Zaps and chains to 2 bugs.' },
-          { name: 'Tesla Slime', range: 140, damage: 15, cooldown: 1300, chains: 3, cost: 150, desc: 'Electric arcs chain to 3 bugs.' },
-          { name: 'Lightning Lord', range: 150, damage: 28, cooldown: 1100, chains: 4, cost: 250, desc: 'Storm bolts strike up to 4 bugs.' },
-          { name: 'Storm Call', range: 170, damage: 50, cooldown: 900, chains: 6, cost: 380, desc: 'Supercharged forks hit 6 bugs.' },
-          { name: 'Electro Overdrive', range: 190, damage: 100, cooldown: 650, chains: 8, cost: 550, desc: 'Infinite electricity arcs 8 times!' }
+          { name: '지직 슬라임', range: 130, damage: 8, cooldown: 1500, chains: 2, cost: 200, desc: '지지직 쏴서 벌레 2마리에게 연쇄.' },
+          { name: '테슬라 슬라임', range: 140, damage: 15, cooldown: 1300, chains: 3, cost: 150, desc: '전기 아크가 벌레 3마리에게 연쇄.' },
+          { name: '번개 군주', range: 150, damage: 28, cooldown: 1100, chains: 4, cost: 250, desc: '폭풍 번개가 벌레 최대 4마리를 친다.' },
+          { name: '폭풍 소환', range: 170, damage: 50, cooldown: 900, chains: 6, cost: 380, desc: '과충전된 갈래가 벌레 6마리를 친다.' },
+          { name: '전기 과부하', range: 190, damage: 100, cooldown: 650, chains: 8, cost: 550, desc: '무한한 전기 아크가 8번 튄다!' }
         ]
       },
       booster: {
         id: 'booster',
-        name: 'Booster Slime',
+        name: '부스터 슬라임',
         baseCost: 180,
         avatarClass: 'avatar-booster',
         emoji: '🌸',
@@ -1094,13 +1094,13 @@
         baseRange: 90,
         baseDamage: 0,
         baseCooldown: 2000,
-        description: 'Increases attack speed of all nearby slimes.',
+        description: '근처 모든 슬라임의 공격 속도를 올린다.',
         levels: [
-          { name: 'Booster Slime', range: 90, speedBoost: 0.15, cost: 180, desc: 'Boosts attack rate by 15%.' },
-          { name: 'Star Slime', range: 100, speedBoost: 0.22, cost: 130, desc: 'Joyous light boosts rate by 22%.' },
-          { name: 'Melody Slime', range: 110, speedBoost: 0.30, cost: 220, desc: 'Melodic aura boosts rate by 30%.' },
-          { name: 'Prism Bloom', range: 125, speedBoost: 0.40, cost: 350, desc: 'Rainbow prism boosts rate by 40%.' },
-          { name: 'Aura Sovereign', range: 140, speedBoost: 0.50, damageBoost: 0.15, cost: 500, desc: 'Unlocks +50% rate and +15% damage!' }
+          { name: '부스터 슬라임', range: 90, speedBoost: 0.15, cost: 180, desc: '공격 속도 15% 증가.' },
+          { name: '별 슬라임', range: 100, speedBoost: 0.22, cost: 130, desc: '즐거운 빛이 속도를 22% 올린다.' },
+          { name: '멜로디 슬라임', range: 110, speedBoost: 0.30, cost: 220, desc: '선율 오라가 속도를 30% 올린다.' },
+          { name: '프리즘 블룸', range: 125, speedBoost: 0.40, cost: 350, desc: '무지개 프리즘이 속도를 40% 올린다.' },
+          { name: '오라의 군주', range: 140, speedBoost: 0.50, damageBoost: 0.15, cost: 500, desc: '속도 +50%와 피해 +15% 해금!' }
         ]
       }
     };
@@ -1108,92 +1108,92 @@
     // --- Enemy configurations ---
     const ENEMY_TYPES = {
       ladybug: {
-        name: 'Ladybug Scout',
+        name: '무당벌레 정찰병',
         speed: 1.1,
         maxHp: 35,
         gold: 15,
         radius: 12,
         color: '#ff4d4d',
-        desc: 'Standard scout bug. Quick but fragile.'
+        desc: '평범한 정찰 벌레. 빠르지만 약하다.'
       },
       caterpillar: {
-        name: 'Squishy Caterpillar',
+        name: '말랑한 애벌레',
         speed: 0.7,
         maxHp: 80,
         gold: 25,
         radius: 11,
         color: '#9ccc65',
-        desc: 'Tough worm. Segmented body.'
+        desc: '튼튼한 벌레. 마디진 몸.'
       },
       bee: {
-        name: 'Swift Bee',
+        name: '날쌘 벌',
         speed: 1.8,
         maxHp: 45,
         gold: 20,
         radius: 10,
         color: '#ffeb3b',
-        desc: 'Very fast. Flaps wings.'
+        desc: '매우 빠르다. 날개를 퍼덕인다.'
       },
       spider: {
-        name: 'Creepy Spider',
+        name: '오싹한 거미',
         speed: 1.2,
         maxHp: 160,
         gold: 40,
         radius: 13,
         color: '#ab47bc',
-        desc: 'Nimble walker. Wiggles legs.'
+        desc: '민첩한 보행자. 다리를 꿈틀거린다.'
       },
       snail: {
-        name: 'Healing Snail',
+        name: '치유 달팽이',
         speed: 0.45,
         maxHp: 500,
         gold: 75,
         radius: 14,
         color: '#d7ccc8',
-        desc: 'Very slow. Regenerates health over time.'
+        desc: '매우 느리다. 시간이 지나면 체력을 회복한다.'
       },
       beetle: {
-        name: 'Armored Beetle',
+        name: '장갑 딱정벌레',
         speed: 0.6,
         maxHp: 1000,
         gold: 120,
         radius: 16,
         color: '#00acc1',
-        desc: 'Mini boss bug. Heavy plating.'
+        desc: '미니 보스 벌레. 두꺼운 장갑.'
       },
       boss: {
-        name: 'Insect Emperor',
+        name: '곤충 황제',
         speed: 0.4,
         maxHp: 6500,
         gold: 500,
         radius: 24,
         color: '#5d4037',
-        desc: 'The Great Bug King. Spawns with a crown.'
+        desc: '위대한 벌레 왕. 왕관을 쓰고 나타난다.'
       }
     };
 
     // --- 20 waves details ---
     const WAVES = [
-      { enemies: [{type: 'ladybug', count: 6, spacing: 1200}], tip: 'Build Pea Slimes near the starting segments of the path.' },
-      { enemies: [{type: 'ladybug', count: 10, spacing: 1000}, {type: 'caterpillar', count: 4, spacing: 1400}], tip: 'Squishy Caterpillars are slower but have double the health of Ladybugs.' },
-      { enemies: [{type: 'caterpillar', count: 10, spacing: 900}, {type: 'bee', count: 5, spacing: 700}], tip: 'Swift Bees move extremely fast! Build Pea Slimes to shoot them down.' },
-      { enemies: [{type: 'ladybug', count: 12, spacing: 700}, {type: 'bee', count: 10, spacing: 600}], tip: 'Try placing a Frost Slime near curves to slow down group runners.' },
-      { enemies: [{type: 'caterpillar', count: 14, spacing: 800}, {type: 'spider', count: 5, spacing: 1100}], tip: 'Spiders are tough insect walkers. Upgrade your Pea Slimes!' },
-      { enemies: [{type: 'bee', count: 15, spacing: 500}, {type: 'spider', count: 8, spacing: 800}], tip: 'Cherry Slimes deal area splash damage. Group them with Frost Slimes!' },
-      { enemies: [{type: 'beetle', count: 1, spacing: 0}, {type: 'ladybug', count: 12, spacing: 600}], tip: 'Behold the Armored Beetle! It has heavy plating. Place high-damage towers.' },
-      { enemies: [{type: 'spider', count: 12, spacing: 700}, {type: 'beetle', count: 2, spacing: 2000}], tip: 'Zap Slimes shoot electricity that chains to multiple bugs. Great for swarms.' },
-      { enemies: [{type: 'snail', count: 2, spacing: 3000}, {type: 'bee', count: 18, spacing: 400}], tip: 'Snails are super slow but recover health. Use heavy damage towers!' },
-      { enemies: [{type: 'beetle', count: 4, spacing: 1500}, {type: 'snail', count: 3, spacing: 1800}], tip: 'Wave 10 Boss! Snails and Beetles are tanky. Build a Booster Slime.' },
-      { enemies: [{type: 'ladybug', count: 30, spacing: 350}], tip: 'Warning: Swarm Wave! Quick chain zaps or area explosions are helpful.' },
-      { enemies: [{type: 'bee', count: 24, spacing: 400}, {type: 'spider', count: 14, spacing: 600}], tip: 'Keep upgrading your towers. A Level 3 Sprout handles runners much better.' },
-      { enemies: [{type: 'beetle', count: 8, spacing: 1000}, {type: 'caterpillar', count: 20, spacing: 400}], tip: 'Make sure your slimes have overlapping ranges so they helper each other.' },
-      { enemies: [{type: 'snail', count: 6, spacing: 1200}, {type: 'spider', count: 16, spacing: 500}], tip: 'Booster Slimes increase the fire rate of all sprouts in their circle.' },
-      { enemies: [{type: 'beetle', count: 10, spacing: 900}, {type: 'snail', count: 5, spacing: 1100}], tip: 'Level 4 slimes gain significant stat leaps and unique abilities.' },
-      { enemies: [{type: 'bee', count: 35, spacing: 300}, {type: 'ladybug', count: 25, spacing: 350}], tip: 'A fast sprint wave! Zap and Frost slimes are essential.' },
-      { enemies: [{type: 'spider', count: 25, spacing: 450}, {type: 'snail', count: 8, spacing: 1000}], tip: 'Almost at the end! Maximize your setups by selling weak placements.' },
-      { enemies: [{type: 'beetle', count: 16, spacing: 700}, {type: 'bee', count: 25, spacing: 400}], tip: 'Heavily armored bugs combined with fast runners. Check target priorities.' },
-      { enemies: [{type: 'snail', count: 12, spacing: 800}, {type: 'beetle', count: 14, spacing: 700}, {type: 'spider', count: 20, spacing: 500}], tip: 'Prepare your garden for a massive insect siege. Keep upgrading.' },
-      { enemies: [{type: 'boss', count: 1, spacing: 0}, {type: 'bee', count: 20, spacing: 400}, {type: 'beetle', count: 12, spacing: 700}], tip: 'THE FINAL SHOWDOWN! Defeat the giant Insect Emperor to save the Garden!' }
+      { enemies: [{type: 'ladybug', count: 6, spacing: 1200}], tip: '경로 시작 구간 근처에 완두 슬라임을 지으세요.' },
+      { enemies: [{type: 'ladybug', count: 10, spacing: 1000}, {type: 'caterpillar', count: 4, spacing: 1400}], tip: '말랑한 애벌레는 더 느리지만 무당벌레의 두 배 체력입니다.' },
+      { enemies: [{type: 'caterpillar', count: 10, spacing: 900}, {type: 'bee', count: 5, spacing: 700}], tip: '날쌘 벌은 엄청나게 빠릅니다! 완두 슬라임으로 쏘아 떨어뜨리세요.' },
+      { enemies: [{type: 'ladybug', count: 12, spacing: 700}, {type: 'bee', count: 10, spacing: 600}], tip: '굽이 근처에 서리 슬라임을 두어 무리 주자들을 느리게 해 보세요.' },
+      { enemies: [{type: 'caterpillar', count: 14, spacing: 800}, {type: 'spider', count: 5, spacing: 1100}], tip: '거미는 튼튼한 곤충 보행자입니다. 완두 슬라임을 강화하세요!' },
+      { enemies: [{type: 'bee', count: 15, spacing: 500}, {type: 'spider', count: 8, spacing: 800}], tip: '체리 슬라임은 범위 광역 피해를 줍니다. 서리 슬라임과 함께 묶으세요!' },
+      { enemies: [{type: 'beetle', count: 1, spacing: 0}, {type: 'ladybug', count: 12, spacing: 600}], tip: '장갑 딱정벌레를 보라! 두꺼운 장갑을 입었습니다. 고피해 탑을 두세요.' },
+      { enemies: [{type: 'spider', count: 12, spacing: 700}, {type: 'beetle', count: 2, spacing: 2000}], tip: '지직 슬라임은 여러 벌레에게 연쇄되는 전기를 쏩니다. 떼에 좋습니다.' },
+      { enemies: [{type: 'snail', count: 2, spacing: 3000}, {type: 'bee', count: 18, spacing: 400}], tip: '달팽이는 아주 느리지만 체력을 회복합니다. 고피해 탑을 쓰세요!' },
+      { enemies: [{type: 'beetle', count: 4, spacing: 1500}, {type: 'snail', count: 3, spacing: 1800}], tip: '웨이브 10 보스! 달팽이와 딱정벌레는 단단합니다. 부스터 슬라임을 지으세요.' },
+      { enemies: [{type: 'ladybug', count: 30, spacing: 350}], tip: '경고: 떼 웨이브! 빠른 연쇄 전기나 광역 폭발이 도움이 됩니다.' },
+      { enemies: [{type: 'bee', count: 24, spacing: 400}, {type: 'spider', count: 14, spacing: 600}], tip: '계속 탑을 강화하세요. 레벨 3 새싹이 주자들을 훨씬 잘 처리합니다.' },
+      { enemies: [{type: 'beetle', count: 8, spacing: 1000}, {type: 'caterpillar', count: 20, spacing: 400}], tip: '슬라임들의 사거리가 겹치도록 해서 서로 돕게 하세요.' },
+      { enemies: [{type: 'snail', count: 6, spacing: 1200}, {type: 'spider', count: 16, spacing: 500}], tip: '부스터 슬라임은 원 안 모든 새싹의 발사 속도를 높입니다.' },
+      { enemies: [{type: 'beetle', count: 10, spacing: 900}, {type: 'snail', count: 5, spacing: 1100}], tip: '레벨 4 슬라임은 능력치가 크게 뛰고 고유 능력을 얻습니다.' },
+      { enemies: [{type: 'bee', count: 35, spacing: 300}, {type: 'ladybug', count: 25, spacing: 350}], tip: '빠른 질주 웨이브! 지직 슬라임과 서리 슬라임이 필수입니다.' },
+      { enemies: [{type: 'spider', count: 25, spacing: 450}, {type: 'snail', count: 8, spacing: 1000}], tip: '거의 끝입니다! 약한 배치는 팔아 구성을 극대화하세요.' },
+      { enemies: [{type: 'beetle', count: 16, spacing: 700}, {type: 'bee', count: 25, spacing: 400}], tip: '두꺼운 장갑 벌레와 빠른 주자가 함께 옵니다. 대상 우선순위를 확인하세요.' },
+      { enemies: [{type: 'snail', count: 12, spacing: 800}, {type: 'beetle', count: 14, spacing: 700}, {type: 'spider', count: 20, spacing: 500}], tip: '거대한 곤충 포위전에 정원을 대비하세요. 계속 강화하세요.' },
+      { enemies: [{type: 'boss', count: 1, spacing: 0}, {type: 'bee', count: 20, spacing: 400}, {type: 'beetle', count: 12, spacing: 700}], tip: '최종 대결! 거대한 곤충 황제를 물리치고 정원을 구하세요!' }
     ];
 
     // --- Game State variables ---
@@ -1777,10 +1777,10 @@
     btnMute.addEventListener('click', () => {
       SoundEffects.muted = !SoundEffects.muted;
       if (SoundEffects.muted) {
-        btnMute.textContent = '🔇 Muted';
+        btnMute.textContent = '🔇 음소거';
         btnMute.classList.add('muted');
       } else {
-        btnMute.textContent = '🔊 Sound On';
+        btnMute.textContent = '🔊 소리 켜짐';
         btnMute.classList.remove('muted');
         SoundEffects.play('shoot');
       }
@@ -1789,7 +1789,7 @@
     // Grid toggle
     btnGridToggle.addEventListener('click', () => {
       gameState.gridEnabled = !gameState.gridEnabled;
-      btnGridToggle.textContent = gameState.gridEnabled ? 'Grid On' : 'Grid Off';
+      btnGridToggle.textContent = gameState.gridEnabled ? '격자 켬' : '격자 끔';
       btnGridToggle.classList.toggle('btn-green', gameState.gridEnabled);
       btnGridToggle.classList.toggle('btn-blue', !gameState.gridEnabled);
       SoundEffects.play('click');
@@ -1797,7 +1797,7 @@
 
     // New Track regeneration
     btnRestart.addEventListener('click', () => {
-      if (confirm('Create a new random track? This will reset all current garden defenses.')) {
+      if (confirm('새 무작위 길을 만들까요? 현재 정원 방어가 모두 초기화됩니다.')) {
         initializeGame();
         SoundEffects.play('win');
       }
@@ -1833,8 +1833,8 @@
         // Endless scaling waves
         enemyConfigList.push({name: 'Ladybugs', count: 10 + gameState.wave * 2});
         enemyConfigList.push({name: 'Caterpillars', count: 5 + gameState.wave});
-        enemyConfigList.push({name: 'Armored Beetles', count: Math.floor(gameState.wave / 2)});
-        lblWaveTip.textContent = "Endless Mode! Bugs will get progressively faster and stronger.";
+        enemyConfigList.push({name: '장갑 딱정벌레들', count: Math.floor(gameState.wave / 2)});
+        lblWaveTip.textContent = "무한 모드! 벌레가 점점 더 빠르고 강해집니다.";
       } else {
         const nextWave = WAVES[nextWaveIdx];
         lblWaveTip.textContent = nextWave.tip;
@@ -2089,7 +2089,7 @@
           updateStatsUI();
         } else {
           SoundEffects.play('hit');
-          createFloatingText(canvasMouseX, canvasMouseY, "Blocked!", "#d84315", 1.2);
+          createFloatingText(canvasMouseX, canvasMouseY, "막힘!", "#d84315", 1.2);
         }
       } 
       // 2. Select Existing Tower Mode
@@ -2264,7 +2264,7 @@
           // Leaked! Deduct HP
           gameState.lives = Math.max(0, gameState.lives - 1);
           SoundEffects.play('hurt');
-          createFloatingText(e.x, e.y, "-1 Sprout", "#c62828", 1.5);
+          createFloatingText(e.x, e.y, "새싹 -1", "#c62828", 1.5);
           gameState.enemies.splice(i, 1);
           
           updateStatsUI();

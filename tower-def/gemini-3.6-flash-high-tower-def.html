@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sprout & Slime Defense - Tower Defense</title>
+  <title>새싹과 슬라임 디펜스 - 타워 디펜스</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap');
 
@@ -528,7 +528,7 @@
   <header class="header-bar">
     <div class="brand">
       <span class="brand-icon">🌱</span>
-      <h1 class="brand-title">Sprout & Slime</h1>
+      <h1 class="brand-title">새싹과 슬라임</h1>
     </div>
 
     <div class="stats-group">
@@ -540,7 +540,7 @@
         <span class="stat-icon">❤️</span>
         <span id="livesVal">20</span>
       </div>
-      <div class="stat-badge wave" id="waveBadge" title="Wave Progress">
+      <div class="stat-badge wave" id="waveBadge" title="웨이브 진행도">
         <span class="stat-icon">🌊</span>
         <span id="waveVal">1 / 20</span>
       </div>
@@ -551,9 +551,9 @@
     </div>
 
     <div class="controls-group">
-      <button class="btn btn-blue btn-icon-only" id="speedBtn" title="Toggle Speed (1x / 2x / 3x)">⏩ 1x</button>
+      <button class="btn btn-blue btn-icon-only" id="speedBtn" title="속도 전환 (1x / 2x / 3x)">⏩ 1x</button>
       <button class="btn btn-purple btn-icon-only" id="soundBtn" title="소리 켜기/끄기">🔊</button>
-      <button class="btn btn-yellow" id="newTrackBtn" title="Generate New Track">🎲 New Track</button>
+      <button class="btn btn-yellow" id="newTrackBtn" title="새 길 생성">🎲 새 길</button>
     </div>
   </header>
 
@@ -566,29 +566,29 @@
       <div class="intermission-banner" id="intermissionBanner" style="display: none;">
         <span style="font-size: 1.5rem">🛠️</span>
         <div class="intermission-text">
-          <div>Intermission: Upgrade or build towers!</div>
-          <small style="color: #4a5568; font-weight: 500">Take your time before launching the next wave.</small>
+          <div>휴식: 탑을 강화하거나 지으세요!</div>
+          <small style="color: #4a5568; font-weight: 500">다음 웨이브를 시작하기 전에 여유를 가지세요.</small>
         </div>
-        <button class="btn btn-green" id="startWaveBtn">Start Wave ▶</button>
+        <button class="btn btn-green" id="startWaveBtn">웨이브 시작 ▶</button>
       </div>
 
       <!-- Game Over / Victory Modal -->
       <div class="modal-overlay" id="endModal">
         <div class="modal-box">
           <div class="modal-emoji" id="modalEmoji">🏆</div>
-          <h2 class="modal-title" id="modalTitle">Victory!</h2>
-          <p class="modal-desc" id="modalDesc">You defended the kingdom from all 20 waves of slimes!</p>
+          <h2 class="modal-title" id="modalTitle">승리!</h2>
+          <p class="modal-desc" id="modalDesc">슬라임 20웨이브 전부에서 왕국을 지켜냈습니다!</p>
           <div class="modal-stats">
             <div>
-              <div class="stat-label">Waves Cleared</div>
+              <div class="stat-label">클리어한 웨이브</div>
               <div class="stat-val" id="statWaves">20 / 20</div>
             </div>
             <div>
-              <div class="stat-label">Enemies Defeated</div>
+              <div class="stat-label">처치한 적</div>
               <div class="stat-val" id="statKills">0</div>
             </div>
             <div>
-              <div class="stat-label">Gold Earned</div>
+              <div class="stat-label">획득한 골드</div>
               <div class="stat-val" id="statGold">0</div>
             </div>
             <div>
@@ -597,7 +597,7 @@
             </div>
           </div>
           <div style="display: flex; gap: 10px; width: 100%;">
-            <button class="btn btn-green" id="restartBtn" style="flex: 1">Play Again 🔄</button>
+            <button class="btn btn-green" id="restartBtn" style="flex: 1">다시 플레이 🔄</button>
           </div>
         </div>
       </div>
@@ -609,8 +609,8 @@
       <!-- BUILD TOWER PANEL -->
       <div class="panel">
         <div class="panel-title">
-          <span>Build Towers</span>
-          <span style="font-size: 0.8rem; color: var(--text-muted); font-family: sans-serif;">Select & Click Map</span>
+          <span>탑 짓기</span>
+          <span style="font-size: 0.8rem; color: var(--text-muted); font-family: sans-serif;">선택 후 지도 클릭</span>
         </div>
         <div class="tower-grid" id="towerBuildGrid">
           <!-- Dynamically filled by JS -->
@@ -620,13 +620,13 @@
       <!-- TOWER INSPECTOR & UPGRADE PANEL -->
       <div class="panel" id="inspectorPanel">
         <div class="panel-title">
-          <span>Tower Inspector</span>
-          <span id="inspectModeBadge" style="font-size: 0.75rem; color: var(--accent-blue);">Click Map</span>
+          <span>탑 정보</span>
+          <span id="inspectModeBadge" style="font-size: 0.75rem; color: var(--accent-blue);">지도 클릭</span>
         </div>
         
         <div id="inspectorContent">
           <div style="text-align: center; color: var(--text-muted); padding: 20px 0; font-size: 0.85rem;">
-            Click on any placed tower to inspect stats, purchase upgrades, or sell it.
+            설치된 탑을 클릭하면 능력치를 보고, 강화를 사고, 판매할 수 있습니다.
           </div>
         </div>
       </div>
@@ -634,11 +634,11 @@
       <!-- WAVE PREVIEW & INFO PANEL -->
       <div class="panel">
         <div class="panel-title">
-          <span>Next Wave Info</span>
-          <span style="font-size: 0.8rem; color: var(--text-muted);" id="waveNumText">Wave 1</span>
+          <span>다음 웨이브 정보</span>
+          <span style="font-size: 0.8rem; color: var(--text-muted);" id="waveNumText">웨이브 1</span>
         </div>
         <div class="wave-preview" id="wavePreviewBox">
-          <span>Enemies:</span>
+          <span>적:</span>
           <div class="wave-enemy-icons" id="waveEnemyIcons">
             <!-- Filled dynamically -->
           </div>
@@ -800,81 +800,81 @@
   const TOWERS_DATA = {
     acorn: {
       id: 'acorn',
-      name: 'Acorn Cannon',
+      name: '도토리 대포',
       icon: '🌰',
       color: '#8B5A2B',
       baseCost: 100,
-      description: 'Fires heavy acorn shells. Upgrades into mortar splash & stun.',
+      description: '무거운 도토리 포탄을 쏜다. 박격포 광역과 기절로 강화된다.',
       levels: [
-        { tier: 1, name: 'Acorn Shooter', cost: 0, range: 140, rate: 0.8, dmg: 30, splash: 0, special: 'Single Target' },
-        { tier: 2, name: 'Twin Acorn', cost: 90, range: 165, rate: 0.5, dmg: 42, splash: 0, special: 'Rapid Fire' },
-        { tier: 3, name: 'Acorn Mortar', cost: 180, range: 190, rate: 1.1, dmg: 85, splash: 70, special: 'Area Explosive' },
-        { tier: 4, name: 'Oak Catapult', cost: 340, range: 220, rate: 1.0, dmg: 160, splash: 95, special: 'Huge Splash + Stun' }
+        { tier: 1, name: '도토리 사수', cost: 0, range: 140, rate: 0.8, dmg: 30, splash: 0, special: '단일 대상' },
+        { tier: 2, name: '쌍도토리', cost: 90, range: 165, rate: 0.5, dmg: 42, splash: 0, special: '빠른 연사' },
+        { tier: 3, name: '도토리 박격포', cost: 180, range: 190, rate: 1.1, dmg: 85, splash: 70, special: '범위 폭발' },
+        { tier: 4, name: '참나무 투석기', cost: 340, range: 220, rate: 1.0, dmg: 160, splash: 95, special: '거대 광역 + 기절' }
       ]
     },
     honey: {
       id: 'honey',
-      name: 'Honey Drip',
+      name: '꿀 방울',
       icon: '🍯',
       color: '#E6A100',
       baseCost: 120,
-      description: 'Drips sticky honey to slow down fast enemies.',
+      description: '끈적한 꿀을 떨어뜨려 빠른 적을 느리게 한다.',
       levels: [
-        { tier: 1, name: 'Honey Pot', cost: 0, range: 130, rate: 1.0, dmg: 12, slow: 0.35, slowDur: 2.0, special: 'Slows 35%' },
-        { tier: 2, name: 'Sticky Puddle', cost: 110, range: 150, rate: 0.8, dmg: 22, slow: 0.50, slowDur: 2.5, special: 'Slows 50%' },
-        { tier: 3, name: 'Honey Blossom', cost: 210, range: 175, rate: 0.7, dmg: 38, slow: 0.65, slowDur: 3.0, splash: 65, special: 'Area Slow + Extra Dmg' },
-        { tier: 4, name: 'Royal Queen Hive', cost: 400, range: 200, rate: 0.6, dmg: 70, slow: 0.80, slowDur: 4.0, splash: 95, special: 'Massive Slow + Freeze' }
+        { tier: 1, name: '꿀단지', cost: 0, range: 130, rate: 1.0, dmg: 12, slow: 0.35, slowDur: 2.0, special: '35% 감속' },
+        { tier: 2, name: '끈적한 웅덩이', cost: 110, range: 150, rate: 0.8, dmg: 22, slow: 0.50, slowDur: 2.5, special: '50% 감속' },
+        { tier: 3, name: '꿀 꽃', cost: 210, range: 175, rate: 0.7, dmg: 38, slow: 0.65, slowDur: 3.0, splash: 65, special: '범위 감속 + 추가 피해' },
+        { tier: 4, name: '여왕벌 벌집', cost: 400, range: 200, rate: 0.6, dmg: 70, slow: 0.80, slowDur: 4.0, splash: 95, special: '대규모 감속 + 빙결' }
       ]
     },
     firefly: {
       id: 'firefly',
-      name: 'Zap Firefly',
+      name: '지직 반딧불이',
       icon: '⚡',
       color: '#319795',
       baseCost: 140,
-      description: 'Shoots electrical sparks that chain jump between multiple enemies.',
+      description: '여러 적 사이를 튀며 연쇄하는 전기 불꽃을 쏜다.',
       levels: [
-        { tier: 1, name: 'Spark Firefly', cost: 0, range: 135, rate: 0.45, dmg: 20, chains: 1, special: 'Single Zap' },
-        { tier: 2, name: 'Chain Bug', cost: 120, range: 160, rate: 0.38, dmg: 32, chains: 3, special: 'Chains 3 targets' },
-        { tier: 3, name: 'Tesla Hive', cost: 240, range: 185, rate: 0.30, dmg: 55, chains: 5, special: 'Chains 5 targets + Crit' },
-        { tier: 4, name: 'Storm Dynamo', cost: 450, range: 215, rate: 0.22, dmg: 95, chains: 8, special: 'Chains 8 + Armor Shred' }
+        { tier: 1, name: '불꽃 반딧불이', cost: 0, range: 135, rate: 0.45, dmg: 20, chains: 1, special: '단발 전기' },
+        { tier: 2, name: '연쇄 벌레', cost: 120, range: 160, rate: 0.38, dmg: 32, chains: 3, special: '3명 연쇄' },
+        { tier: 3, name: '테슬라 벌집', cost: 240, range: 185, rate: 0.30, dmg: 55, chains: 5, special: '5명 연쇄 + 치명타' },
+        { tier: 4, name: '폭풍 다이너모', cost: 450, range: 215, rate: 0.22, dmg: 95, chains: 8, special: '8명 연쇄 + 방어구 파쇄' }
       ]
     },
     frost: {
       id: 'frost',
-      name: 'Berry Frost Beam',
+      name: '베리 서리 빔',
       icon: '❄️',
       color: '#3182CE',
       baseCost: 160,
-      description: 'Continuous freezing laser ray that ramps up damage over time.',
+      description: '시간이 지날수록 피해가 오르는 연속 냉동 레이저 광선.',
       levels: [
-        { tier: 1, name: 'Frost Beam', cost: 0, range: 145, rate: 0.1, dmg: 5, beam: true, special: 'Continuous Beam' },
-        { tier: 2, name: 'Deep Freeze', cost: 140, range: 170, rate: 0.1, dmg: 10, beam: true, special: 'Ramping Beam Damage' },
-        { tier: 3, name: 'Blizzard Prism', cost: 280, range: 195, rate: 0.1, dmg: 18, beam: true, split: 3, special: 'Trifecta Split Beam' },
-        { tier: 4, name: 'Absolute Zero', cost: 520, range: 225, rate: 0.1, dmg: 32, beam: true, split: 3, freezeSolid: true, special: 'Freezes Enemies Solid' }
+        { tier: 1, name: '서리 빔', cost: 0, range: 145, rate: 0.1, dmg: 5, beam: true, special: '연속 빔' },
+        { tier: 2, name: '깊은 냉동', cost: 140, range: 170, rate: 0.1, dmg: 10, beam: true, special: '점증 빔 피해' },
+        { tier: 3, name: '눈보라 프리즘', cost: 280, range: 195, rate: 0.1, dmg: 18, beam: true, split: 3, special: '삼중 분열 빔' },
+        { tier: 4, name: '절대 영도', cost: 520, range: 225, rate: 0.1, dmg: 32, beam: true, split: 3, freezeSolid: true, special: '적을 단단히 얼린다' }
       ]
     },
     shroom: {
       id: 'shroom',
-      name: 'Magic Mushroom',
+      name: '마법 버섯',
       icon: '🍄',
       color: '#805AD5',
       baseCost: 190,
-      description: 'Poison spore cloud aura. Grants bonus gold and buffs nearby towers.',
+      description: '독 포자 구름 오라. 보너스 골드를 주고 근처 탑을 강화한다.',
       levels: [
-        { tier: 1, name: 'Spore Puff', cost: 0, range: 115, rate: 1.5, dmg: 40, aura: true, dot: 15, special: 'Poison Aura' },
-        { tier: 2, name: 'Toxic Spore', cost: 150, range: 135, rate: 1.2, dmg: 70, aura: true, dot: 35, special: 'Heavy Poison DoT' },
-        { tier: 3, name: 'Golden Shroom', cost: 300, range: 160, rate: 1.0, dmg: 110, aura: true, bonusGold: 3, special: '+3 Bonus Gold on Kills' },
-        { tier: 4, name: 'Mythic Monarch', cost: 580, range: 190, rate: 0.8, dmg: 180, aura: true, buffAttackSpeed: 0.35, special: 'Poison + 35% Tower Speed Buff' }
+        { tier: 1, name: '포자 퍼프', cost: 0, range: 115, rate: 1.5, dmg: 40, aura: true, dot: 15, special: '독 오라' },
+        { tier: 2, name: '독성 포자', cost: 150, range: 135, rate: 1.2, dmg: 70, aura: true, dot: 35, special: '강한 지속 독 피해' },
+        { tier: 3, name: '황금 버섯', cost: 300, range: 160, rate: 1.0, dmg: 110, aura: true, bonusGold: 3, special: '처치 시 보너스 골드 +3' },
+        { tier: 4, name: '신화의 군주', cost: 580, range: 190, rate: 0.8, dmg: 180, aura: true, buffAttackSpeed: 0.35, special: '독 + 탑 속도 35% 버프' }
       ]
     }
   };
 
   // ENEMY TYPES
   const ENEMIES_DATA = {
-    slime: { name: 'Green Slime', icon: '🟢', hp: 110, speed: 1.3, gold: 14, color: '#48bb78', size: 16 },
+    slime: { name: '초록 슬라임', icon: '🟢', hp: 110, speed: 1.3, gold: 14, color: '#48bb78', size: 16 },
     bunny: { name: 'Speedy Bunny', icon: '🐰', hp: 70, speed: 2.3, gold: 16, color: '#ed64a6', size: 14 },
-    beetle: { name: 'Armored Beetle', icon: '🪲', hp: 320, speed: 0.8, gold: 24, color: '#dd6b20', size: 18, armor: 0.4 },
+    beetle: { name: '장갑 딱정벌레', icon: '🪲', hp: 320, speed: 0.8, gold: 24, color: '#dd6b20', size: 18, armor: 0.4 },
     bat: { name: 'Shadow Bat', icon: '🦇', hp: 150, speed: 1.7, gold: 20, color: '#805ad5', size: 15, dodge: 0.2 },
     turtle: { name: 'Shielded Turtle', icon: '🐢', hp: 500, speed: 0.7, gold: 35, color: '#319795', size: 20, shield: 220 },
     boss_golem: { name: 'Ancient Crystal Golem', icon: '🗿', hp: 3000, speed: 0.5, gold: 180, color: '#4a5568', size: 26, isBoss: true }
@@ -1112,7 +1112,7 @@
         inspectBadge.innerText = 'Placement Mode';
         inspectBadge.style.color = '#d69e2e';
       } else {
-        inspectBadge.innerText = 'Click Map';
+        inspectBadge.innerText = '지도 클릭';
         inspectBadge.style.color = '#3182ce';
       }
     }
@@ -1737,7 +1737,7 @@
     onVictory() {
       this.state = 'VICTORY';
       document.getElementById('modalEmoji').innerText = '👑';
-      document.getElementById('modalTitle').innerText = 'Victory!';
+      document.getElementById('modalTitle').innerText = '승리!';
       document.getElementById('modalDesc').innerText = 'You successfully protected the realm from all 20 waves!';
       this.showEndModal();
     }

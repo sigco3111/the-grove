@@ -678,7 +678,7 @@ const TOWERS = {
       { name: 'Patronage', cost: 190, text: '+30 ink per chapter. Enemies dying near it pay 30% more.', f(s) { s.income = 30; s.bounty = .3; } },
       { name: 'Title Page', cost: 300, text: 'Neighbours fire 40% faster, hit 20% harder, reach 20% further. +48 ink per chapter. +0.4 reach.', f(s) { s.rate = .4; s.dmgBuff = .2; s.rangeBuff = .2; s.income = 48; s.range += .4; } },
     ],
-    stats: s => [['Fire rate', '+' + Math.round(s.rate * 100) + '%'], ['도달', s.range.toFixed(1)], ['Ink / chapter', '+' + s.income], s.dmgBuff ? ['Damage', '+' + Math.round(s.dmgBuff * 100) + '%'] : null, s.rangeBuff ? ['Range', '+' + Math.round(s.rangeBuff * 100) + '%'] : null, s.bounty ? ['Bounty', '+' + Math.round(s.bounty * 100) + '%'] : null],
+    stats: s => [['발사 속도', '+' + Math.round(s.rate * 100) + '%'], ['도달', s.range.toFixed(1)], ['Ink / chapter', '+' + s.income], s.dmgBuff ? ['Damage', '+' + Math.round(s.dmgBuff * 100) + '%'] : null, s.rangeBuff ? ['Range', '+' + Math.round(s.rangeBuff * 100) + '%'] : null, s.bounty ? ['Bounty', '+' + Math.round(s.bounty * 100) + '%'] : null],
   },
 };
 

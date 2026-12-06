@@ -716,7 +716,7 @@
           <div class="incoming-list" id="incomingList"></div>
           <div class="wave-reward" id="rewardLine">Clear bonus: 30 Sun Coins</div>
           <div class="action-row">
-            <button class="action primary" id="startWaveButton">Start Wave 1</button>
+            <button class="action primary" id="startWaveButton">웨이브 1 시작</button>
             <button class="action ghost" id="shuffleButton">Fresh Track</button>
           </div>
         </section>
@@ -808,7 +808,7 @@
       acorn: {
         id: "acorn",
         label: "AC",
-        name: "Acorn Cannon",
+        name: "도토리 대포",
         accent: "#ba8657",
         cost: 95,
         summary: "Slow splash damage for dense packs and tanks.",
@@ -1461,7 +1461,7 @@
 
       startWaveButton.disabled = !state.intermission || state.gameOver;
       startWaveButton.textContent = state.gameOver
-        ? "Start Wave"
+        ? "웨이브 시작"
         : state.intermission
           ? `Start Wave ${panelWave.number}`
           : "Wave Running";

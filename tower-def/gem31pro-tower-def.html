@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emoji Tower Defense 🏰</title>
+    <title>이모지 타워 디펜스 🏰</title>
     <style>
         :root {
             --grass: #a8e6cf;
@@ -156,13 +156,13 @@
 </head>
 <body>
 
-    <h1>🏰 Emoji Tower Defense 🏰</h1>
+    <h1>🏰 이모지 타워 디펜스 🏰</h1>
 
     <div id="game-wrapper">
         <div id="top-ui">
             <div class="stat">❤️ <span id="lives">20</span></div>
             <div class="stat">💰 <span id="money">300</span></div>
-            <div class="stat">🌊 Wave <span id="wave">1</span>/20</div>
+            <div class="stat">🌊 웨이브 <span id="wave">1</span>/20</div>
         </div>
 
         <canvas id="gameCanvas" width="800" height="500"></canvas>
@@ -176,19 +176,19 @@
                     <span id="sel-name" style="font-weight:bold;"></span> Lvl <span id="sel-lvl"></span>
                 </div>
                 <div>
-                    <button id="upgrade-btn" class="btn">Upgrade (💰<span id="upg-cost"></span>)</button>
-                    <button id="sell-btn" class="btn" style="background:var(--danger); box-shadow: 0 4px 0px #d63031;">Sell (💰<span id="sell-val"></span>)</button>
+                    <button id="upgrade-btn" class="btn">강화 (💰<span id="upg-cost"></span>)</button>
+                    <button id="sell-btn" class="btn" style="background:var(--danger); box-shadow: 0 4px 0px #d63031;">판매 (💰<span id="sell-val"></span>)</button>
                 </div>
             </div>
 
-            <button id="wave-btn" class="btn">Start Wave!</button>
+            <button id="wave-btn" class="btn">웨이브 시작!</button>
         </div>
     </div>
 
     <div id="game-over">
-        <h2 id="go-title" style="font-size:2.5rem; margin-top:0;">Game Over!</h2>
-        <p>You reached Wave <span id="go-wave"></span></p>
-        <button class="btn" onclick="location.reload()" style="font-size: 1.2rem;">Play Again</button>
+        <h2 id="go-title" style="font-size:2.5rem; margin-top:0;">게임 오버!</h2>
+        <p>도달한 웨이브 <span id="go-wave"></span></p>
+        <button class="btn" onclick="location.reload()" style="font-size: 1.2rem;">다시 플레이</button>
     </div>
 
 <script>
@@ -433,7 +433,7 @@
 
         const upgBtn = document.getElementById('upgrade-btn');
         if(selectedTower.level >= 4) {
-            upgBtn.innerText = "MAX LEVEL";
+            upgBtn.innerText = "최대 레벨";
             upgBtn.disabled = true;
         } else {
             let cost = Math.floor(selectedTower.baseCost * Math.pow(1.5, selectedTower.level));
@@ -457,7 +457,7 @@
             gameState = 'playing';
             enemiesToSpawn = [...waveConfig[currentWave - 1]];
             document.getElementById('wave-btn').disabled = true;
-            document.getElementById('wave-btn').innerText = "Wave in progress...";
+            document.getElementById('wave-btn').innerText = "웨이브 진행 중...";
             deselectAll();
         }
     }
@@ -743,7 +743,7 @@
         gameState = 'gameover';
         document.getElementById('game-over').style.display = 'block';
         document.getElementById('go-wave').innerText = victory ? "20 (VICTORY!)" : currentWave;
-        document.getElementById('go-title').innerText = victory ? "🏆 You Won!" : "💀 Game Over!";
+        document.getElementById('go-title').innerText = victory ? "🏆 승리!" : "💀 게임 오버!";
         document.getElementById('go-title').style.color = victory ? "#fdcb6e" : "var(--danger)";
     }
 
