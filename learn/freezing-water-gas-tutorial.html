@@ -485,39 +485,39 @@ footer p { color: #5a708a; }
         <h3>각 문자의 뜻</h3>
         <table class="tbl">
           <tr><th>기호</th><th>뜻</th><th>단위</th></tr>
-          <tr><td class="mono">P</td><td>압력 — 벽에 가해지는 단위 면적당 힘</td><td class="mono">pascals (Pa)</td></tr>
-          <tr><td class="mono">V</td><td>Volume — space the gas fills</td><td class="mono">m³</td></tr>
-          <tr><td class="mono">n</td><td>Amount — number of moles of gas</td><td class="mono">mol</td></tr>
-          <tr><td class="mono">R</td><td>Universal gas constant</td><td class="mono">8.314 J/(mol·K)</td></tr>
-          <tr><td class="mono">T</td><td>Temperature (absolute)</td><td class="mono">kelvin (K)</td></tr>
+          <tr><td class="mono">P</td><td>압력 — 벽에 가해지는 단위 면적당 힘</td><td class="mono">파스칼 (Pa)</td></tr>
+          <tr><td class="mono">V</td><td>부피 — 기체가 차지하는 공간</td><td class="mono">m³</td></tr>
+          <tr><td class="mono">n</td><td>양 — 기체의 몰 수</td><td class="mono">mol</td></tr>
+          <tr><td class="mono">R</td><td>기체 상수</td><td class="mono">8.314 J/(mol·K)</td></tr>
+          <tr><td class="mono">T</td><td>온도 (절대온도)</td><td class="mono">켈빈 (K)</td></tr>
         </table>
-        <p>The equation says: <strong>if you know any three of these, you can compute the fourth</strong>. Compress a fixed amount of gas into half its volume without changing its temperature, and the pressure doubles. Squeeze it <em>에서</em> hold pressure constant, and the temperature must drop. Every gas interaction in a refrigerator obeys this rule.</p>
+        <p>이 식이 말하는 것: <strong>이 중 세 가지만 알면 나머지 하나를 계산할 수 있습니다</strong>. Compress a fixed amount of gas into half its volume without changing its temperature, and the pressure doubles. Squeeze it <em>에서</em> hold pressure constant, and the temperature must drop. Every gas interaction in a refrigerator obeys this rule.</p>
       </div>
       <div>
-        <h3>The two special cases</h3>
+        <h3>두 가지 특수한 경우</h3>
         <p>Real refrigerators manipulate <code>P</code>, <code>V</code>, and <code>T</code> along two idealized paths:</p>
-        <p><strong class="text-hot">Isothermal</strong> — temperature held constant. Heat is allowed to flow in or out freely, so changes in <code>V</code> are balanced by changes in <code>P</code> with no temperature change. <span class="small">This is what the condenser coil approximates: hot gas dumps heat to the room while slowly condensing at roughly constant temperature.</span></p>
+        <p><strong class="text-hot">등온</strong> — temperature held constant. Heat is allowed to flow in or out freely, so changes in <code>V</code> are balanced by changes in <code>P</code> with no temperature change. <span class="small">This is what the condenser coil approximates: hot gas dumps heat to the room while slowly condensing at roughly constant temperature.</span></p>
         <p><strong class="text-cold">단열</strong> — no heat flows in or out. Changes happen too fast, or the container is too well insulated, for heat exchange. Here <code>P</code>, <code>V</code>, <em>에서</em> <code>T</code> all change together. <span class="small">This is what happens inside the compressor and the expansion valve.</span></p>
-        <p>The next section is about why adiabatic processes are the magic behind cooling.</p>
+        <p>다음 절에서는 단열 과정이 왜 냉각의 비밀인지 설명합니다.</p>
       </div>
     </div>
 
     <!-- Interactive ideal gas calculator -->
     <div class="ig-wrap">
-      <h4>Try it: solve the gas law for temperature</h4>
-      <p class="demo-hint">Adjust the sliders to see how pressure, volume, and amount together fix the temperature of an ideal gas. The locked quantity <code>T = PV / nR</code> updates live.</p>
+      <h4>직접 해보기: 기체 법칙으로 온도 구하기</h4>
+      <p class="demo-hint">슬라이더를 움직여 압력, 부피, 양이 이상기체의 온도를 어떻게 정하는지 확인하세요. 고정된 양은 실시간으로 갱신됩니다. <code>T = PV / nR</code> updates live.</p>
       <div class="ig-row">
         <div class="ig-controls">
           <div class="slider-row">
-            <label>Pressure <span><span id="igPval">101325</span> Pa</span></label>
+            <label>압력 <span><span id="igPval">101325</span> Pa</span></label>
             <input type="range" id="igP" min="10000" max="500000" step="1000" value="101325">
           </div>
           <div class="slider-row">
-            <label>Volume <span><span id="igVval">0.0245</span> m³</span></label>
+            <label>부피 <span><span id="igVval">0.0245</span> m³</span></label>
             <input type="range" id="igV" min="0.005" max="0.1" step="0.0005" value="0.0245">
           </div>
           <div class="slider-row">
-            <label>Amount of gas <span><span id="igNval">1.00</span> mol</span></label>
+            <label>기체의 양 <span><span id="igNval">1.00</span> mol</span></label>
             <input type="range" id="igN" min="0.1" max="5" step="0.05" value="1">
           </div>
         </div>
@@ -527,7 +527,7 @@ footer p { color: #5a708a; }
           <div class="unit">K · <span id="igTc">25</span> °C</div>
         </div>
       </div>
-      <p class="small" style="margin-top:14px;">Notice that if you double the pressure while keeping the volume and amount fixed, the temperature doubles too. Squeezing a gas without letting heat escape genuinely makes it hotter — which is exactly how a diesel engine ignites its fuel without a spark plug.</p>
+      <p class="small" style="margin-top:14px;">부피와 양을 고정한 채 압력을 두 배로 올리면 온도도 두 배가 됩니다. 열이 빠져나가지 못하게 기체를 압축하면 정말로 뜨거워집니다. 디젤 엔진이 점화 플러그 없이 연료에 불을 붙이는 원리가 바로 이것입니다.</p>
     </div>
   </div>
 </section>
@@ -537,38 +537,38 @@ footer p { color: #5a708a; }
 <!-- =========================== 4. ADIABATIC =========================== -->
 <section id="adiabatic">
   <div class="container">
-    <div class="section-num">04 — The key insight</div>
-    <h2>Adiabatic compression &amp; expansion</h2>
-    <p class="lead">This is the heart of the whole tutorial. In an adiabatic process — one where no heat enters or leaves — compressing a gas makes it hot, and letting it expand makes it cold. The reason is energy bookkeeping.</p>
+    <div class="section-num">04 — 핵심 통찰</div>
+    <h2>단열 압축과 팽창</h2>
+    <p class="lead">이 튜토리얼의 핵심입니다. 열이 들어오거나 나가지 않는 단열 과정에서는 기체를 압축하면 뜨거워지고, 팽창시키면 차가워집니다. 이유는 에너지 수지에 있습니다.</p>
 
     <div class="grid-2">
       <div>
-        <h3>Why compression heats</h3>
-        <p>Imagine a piston pushing inward on a gas. As the piston moves, it does mechanical work on the gas molecules: every molecule that hits the inward-moving piston bounces back slightly faster, like a tennis ball hit by an advancing racket. The piston's kinetic energy is being transferred into the gas.</p>
-        <p>If the gas were allowed to lose heat through the walls at the same time, this added energy would leak out and the temperature would stay roughly constant (isothermal). But in an <strong>adiabatic</strong> process the walls are insulating and the compression is fast — the energy has nowhere to go. It piles up as kinetic energy of the molecules. Average kinetic energy goes up. The gas gets hot.</p>
-        <p>This is why a bicycle pump gets warm when you pump up a tire, why diesel engines can ignite fuel without a spark, and why the gas coming out of a refrigerator compressor is genuinely hot to the touch.</p>
+        <h3>압축하면 왜 뜨거워질까</h3>
+        <p>피스톤이 기체를 안쪽으로 미는 모습을 떠올려 보세요. 피스톤이 움직이는 동안 기체 분자에 기계적 일을 합니다. 안쪽으로 움직이는 피스톤에 부딪힌 분자는 앞으로 나아가는 라켓에 맞은 테니스공처럼 조금 더 빠르게 튕겨 나옵니다. 피스톤의 운동 에너지가 기체로 전달되는 것입니다.</p>
+        <p>만약 기체가 동시에 벽을 통해 열을 잃을 수 있다면 이렇게 더해진 에너지는 빠져나가고 온도는 거의 일정하게 유지됩니다(등온). 하지만 <strong>단열</strong> 과정에서는 벽이 열을 막고 압축도 빠르기 때문에 에너지가 갈 곳이 없습니다. 에너지는 분자의 운동 에너지로 쌓입니다. 평균 운동 에너지가 올라가고, 기체는 뜨거워집니다.</p>
+        <p>그래서 자전거 펌프로 타이어에 바람을 넣으면 펌프가 따뜻해지고, 디젤 엔진은 점화 플러그 없이 연료에 불을 붙이며, 냉장고 압축기에서 나온 기체는 만지면 정말 뜨겁습니다.</p>
       </div>
       <div>
-        <h3>Why expansion cools</h3>
-        <p>Now run the process backwards. Pull the piston outward. The molecules bouncing off the retreating piston rebound slightly slower — like a tennis ball hit by a racket being pulled away. The piston is stealing kinetic energy from the gas to do work pushing it outward.</p>
-        <p>If the walls are insulating and the expansion is fast, no heat can flow in to make up the loss. The total kinetic energy of the gas drops. The molecules slow down. <strong>The temperature falls.</strong> This is the cooling we exploit.</p>
-        <p>The deeper way to say it: the gas is doing work on its surroundings (pushing the piston out), and that work has to come from somewhere. In an adiabatic expansion, it comes from the gas's own internal energy — which is exactly the kinetic energy of its molecules, which is exactly its temperature. Do enough work, drop the temperature enough, and you can freeze water.</p>
+        <h3>팽창하면 왜 차가워질까</h3>
+        <p>이제 과정을 거꾸로 돌려 보세요. 피스톤을 바깥으로 당깁니다. 멀어지는 피스톤에 부딪힌 분자는 라켓을 뒤로 빼며 받은 테니스공처럼 조금 더 느리게 튕겨 나옵니다. 피스톤이 기체를 바깥으로 미는 일을 하느라 기체의 운동 에너지를 빼앗는 것입니다.</p>
+        <p>벽이 열을 막고 팽창이 빠르면 손실을 채울 열이 들어올 수 없습니다. 기체의 전체 운동 에너지가 줄어들고, 분자는 느려집니다. <strong>온도가 내려갑니다.</strong> 우리가 이용하는 냉각이 바로 이것입니다.</p>
+        <p>더 깊이 말하면, 기체는 주변에 일(피스톤을 밀어내는 일)을 하고 있고 그 일은 어딘가에서 나와야 합니다. 단열 팽창에서는 기체 자신의 내부 에너지에서 나옵니다. 내부 에너지는 곧 분자의 운동 에너지이고, 그것이 곧 온도입니다. 충분한 일을 해서 온도를 충분히 낮추면 물도 얼릴 수 있습니다.</p>
       </div>
     </div>
 
     <div class="eq">
       <span class="var">P</span> <span class="var">V</span><sup>γ</sup> <span class="op">=</span> constant &nbsp;&nbsp;→&nbsp;&nbsp; <span class="var">T</span><sub>2</sub> <span class="op">=</span> <span class="var">T</span><sub>1</sub> <span class="op">·</span> ( <span class="var">V</span><sub>1</sub><span class="op">/</span><span class="var">V</span><sub>2</sub> )<sup>γ−1</sup>
     </div>
-    <p>For a monatomic ideal gas, <code>γ = 5/3</code>. For air (mostly diatomic N₂ and O₂), <code>γ ≈ 1.4</code>. The exponent means a small volume change produces a noticeable temperature change — which is exactly what we want for refrigeration.</p>
+    <p>단원자 이상기체에서는 <code>γ = 5/3</code>공기(대부분 이원자 분자인 N₂와 O₂)에서는 <code>γ ≈ 1.4</code>. The exponent means a small volume change produces a noticeable temperature change — which is exactly what we want for refrigeration.</p>
 
     <!-- Interactive piston demo -->
     <div class="demo-frame">
-      <h4>Interactive: drag the piston and feel the temperature change</h4>
-      <p class="demo-hint">Click and drag the piston handle up (expand) or down (compress). Watch how temperature, pressure, and the molecules' speed respond. Toggle between adiabatic (insulated, fast) and isothermal (heat leaks in/out, slow) modes to feel the difference.</p>
+      <h4>직접 해보기: 피스톤을 끌어 온도 변화 느껴보기</h4>
+      <p class="demo-hint">피스톤 손잡이를 위로(팽창) 또는 아래로(압축) 끌어 보세요. 온도, 압력, 분자 속도가 어떻게 반응하는지 지켜보세요. 단열(차단, 빠름) 모드와 등온(열이 드나듦, 느림) 모드를 바꿔 가며 차이를 느껴 보세요.</p>
 
       <div class="process-toggle">
-        <button class="toggle-btn active" data-mode="adiabatic" id="modeAdiabatic">Adiabatic (insulated)</button>
-        <button class="toggle-btn" data-mode="isothermal" id="modeIsothermal">Isothermal (heat leaks)</button>
+        <button class="toggle-btn active" data-mode="adiabatic" id="modeAdiabatic">단열 (차단)</button>
+        <button class="toggle-btn" data-mode="isothermal" id="modeIsothermal">등온 (열이 드나듦)</button>
         <button class="toggle-btn" id="resetPiston">초기화</button>
       </div>
 
@@ -583,22 +583,22 @@ footer p { color: #5a708a; }
             <div class="gauge-bar"><div class="gauge-bar-fill temp" id="gTempBar" style="width:50%"></div></div>
           </div>
           <div class="gauge">
-            <div class="gauge-label">Pressure</div>
+            <div class="gauge-label">압력</div>
             <div class="gauge-value pressure"><span id="gPress">101</span> kPa</div>
             <div class="gauge-bar"><div class="gauge-bar-fill pressure" id="gPressBar" style="width:25%"></div></div>
           </div>
           <div class="gauge">
-            <div class="gauge-label">Volume</div>
+            <div class="gauge-label">부피</div>
             <div class="gauge-value volume"><span id="gVol">1.00</span> × V₀</div>
             <div class="gauge-bar"><div class="gauge-bar-fill volume" id="gVolBar" style="width:50%"></div></div>
           </div>
           <div class="gauge" id="phaseGauge" style="display:none;">
-            <div class="gauge-label">Water in contact</div>
-            <div class="gauge-value" id="gPhase" style="font-size:1.05rem;">Liquid water</div>
+            <div class="gauge-label">접촉한 물</div>
+            <div class="gauge-value" id="gPhase" style="font-size:1.05rem;">액체 물</div>
           </div>
         </div>
       </div>
-      <p class="small" style="margin-top:14px;">In <strong>adiabatic</strong> mode, dragging the piston down heats the gas dramatically — a 2× compression takes a room-temperature gas up past 400 K. Drag it back up and the gas drops below freezing. In <strong>isothermal</strong> mode the temperature barely budges, because heat leaks through the walls to balance the work done. Refrigerators exploit the <em>adiabatic</em> behavior.</p>
+      <p class="small" style="margin-top:14px;">In <strong>단열</strong> mode, dragging the piston down heats the gas dramatically — a 2× compression takes a room-temperature gas up past 400 K. Drag it back up and the gas drops below freezing. In <strong>isothermal</strong> mode the temperature barely budges, because heat leaks through the walls to balance the work done. Refrigerators exploit the <em>단열</em> behavior.</p>
     </div>
   </div>
 </section>
@@ -608,35 +608,35 @@ footer p { color: #5a708a; }
 <!-- =========================== 5. JOULE-THOMSON =========================== -->
 <section id="jt">
   <div class="container">
-    <div class="section-num">05 — Real gases</div>
-    <h2>The Joule–Thomson effect</h2>
-    <p class="lead">Real refrigerators don't use a piston to expand the gas — they use a tiny throttling valve (a "capillary tube" or "expansion valve"). The cooling that happens there has a slightly different cause and a name: the Joule–Thomson effect.</p>
+    <div class="section-num">05 — 실제 기체</div>
+    <h2>줄-톰슨 효과</h2>
+    <p class="lead">실제 냉장고는 기체를 팽창시키는 데 피스톤을 쓰지 않고 작은 교축 밸브("모세관" 또는 "팽창 밸브")를 씁니다. 여기서 일어나는 냉각은 원인이 조금 다르며 이름이 있습니다. 줄-톰슨 효과입니다.</p>
 
     <div class="grid-2">
       <div>
-        <h3>Why a throttle cools real gases</h3>
-        <p>When a real gas is pushed through a constriction from high pressure to low pressure, something subtle happens. The expansion is <em>isenthalpic</em> — no heat is exchanged and no shaft work is done — yet the temperature still changes. For most gases at room temperature, the gas cools.</p>
-        <p>The cause is intermolecular forces. Real gas molecules aren't perfectly independent — they weakly attract each other. As the gas expands through the throttle, the molecules move farther apart, pulling against those attractive forces. That pulling costs energy, and the energy comes from the molecules' own kinetic energy. The gas slows down. It cools.</p>
-        <p>An ideal gas (a mathematical fiction with no intermolecular forces) shows <em>no</em> Joule–Thomson cooling at all. The effect exists purely because real gases aren't ideal.</p>
+        <h3>교축이 실제 기체를 식히는 이유</h3>
+        <p>실제 기체를 고압에서 저압으로 좁은 통로에 밀어 넣으면 미묘한 일이 일어납니다. 이 팽창은 <em>등엔탈피</em> 과정으로, 열 교환도 축 일도 없는데 온도는 변합니다. 상온의 대부분 기체는 식습니다.</p>
+        <p>원인은 분자 간 힘입니다. 실제 기체 분자는 완전히 독립적이지 않고 서로 약하게 끌어당깁니다. 기체가 교축부를 지나 팽창하면 분자들이 멀어지면서 이 인력을 거슬러야 합니다. 그 일에는 에너지가 들고, 그 에너지는 분자 자신의 운동 에너지에서 나옵니다. 기체가 느려지고, 식습니다.</p>
+        <p>이상기체(분자 간 힘이 없는 수학적 허구)는 줄-톰슨 냉각을 <em>전혀</em> 보이지 않습니다. 이 효과는 실제 기체가 이상적이지 않기 때문에 생깁니다.</p>
       </div>
       <div>
-        <h3>The inversion temperature</h3>
-        <p>Every gas has an <strong>inversion temperature</strong>. Below it, throttling cools the gas. Above it, throttling actually <em>warms</em> the gas.</p>
+        <h3>역전 온도</h3>
+        <p>모든 기체에는 <strong>역전 온도</strong>가 있습니다. 그 아래에서는 교축하면 기체가 식고, 그 위에서는 오히려 <em>데워집니다</em> the gas.</p>
         <table class="tbl">
-          <tr><th>Gas</th><th>Inversion temp</th><th>Cools at room temp?</th></tr>
-          <tr><td>Helium</td><td class="mono">~40 K</td><td>No — warms up</td></tr>
-          <tr><td>Hydrogen</td><td class="mono">~200 K</td><td>No — warms up</td></tr>
-          <tr><td>Nitrogen (air)</td><td class="mono">~620 K</td><td>Yes — cools</td></tr>
-          <tr><td>Oxygen (air)</td><td class="mono">~760 K</td><td>Yes — cools</td></tr>
-          <tr><td>Carbon dioxide</td><td class="mono">~1500 K</td><td>Yes — cools a lot</td></tr>
+          <tr><th>기체</th><th>역전 온도</th><th>상온에서 식는가?</th></tr>
+          <tr><td>헬륨</td><td class="mono">~40 K</td><td>아니오 — 데워짐</td></tr>
+          <tr><td>수소</td><td class="mono">~200 K</td><td>아니오 — 데워짐</td></tr>
+          <tr><td>질소(공기)</td><td class="mono">~620 K</td><td>예 — 식음</td></tr>
+          <tr><td>산소(공기)</td><td class="mono">~760 K</td><td>예 — 식음</td></tr>
+          <tr><td>이산화탄소</td><td class="mono">~1500 K</td><td>예 — 많이 식음</td></tr>
         </table>
-        <p>This is why you cannot simply throttle room-temperature helium to cool it — you have to pre-cool it below 40 K first, which is why liquefying helium is hard. Conversely, CO₂ at room temperature cools so aggressively on throttling that it can partially solidify into dry ice.</p>
+        <p>그래서 상온의 헬륨은 교축만으로는 식힐 수 없고, 먼저 40 K 아래로 예냉해야 합니다. 헬륨 액화가 어려운 이유입니다. 반대로 상온의 CO₂는 교축하면 매우 강하게 식어 일부가 드라이아이스로 굳기도 합니다.</p>
       </div>
     </div>
 
     <div class="callout warn">
-      <div class="callout-title">Why this matters for refrigeration</div>
-      <p>The throttling valve in a real fridge exploits both effects at once: the pressure drop cools the refrigerant through the Joule–Thomson mechanism, and the partial evaporation of the high-pressure liquid refrigerant further drops the temperature (because evaporation itself absorbs latent heat — the same physics that makes sweat cool your skin). Together they produce the freezing-cold mixture that enters the evaporator coils.</p>
+      <div class="callout-title">냉동에서 이것이 중요한 이유</div>
+      <p>실제 냉장고의 교축 밸브는 두 효과를 동시에 이용합니다. 압력 강하가 줄-톰슨 메커니즘으로 냉매를 식히고, 고압 액체 냉매가 일부 증발하며 온도를 더 떨어뜨립니다(증발 자체가 잠열을 흡수하기 때문이며, 땀이 피부를 식히는 것과 같은 물리입니다). 이 둘이 합쳐져 증발기 코일로 들어가는 얼음처럼 차가운 혼합물이 만들어집니다.</p>
     </div>
   </div>
 </section>
@@ -646,36 +646,36 @@ footer p { color: #5a708a; }
 <!-- =========================== 6. REFRIGERATION CYCLE =========================== -->
 <section id="cycle">
   <div class="container">
-    <div class="section-num">06 — Putting it together</div>
-    <h2>The four-step refrigeration cycle</h2>
-    <p class="lead">Now we have all the ingredients. A real refrigerator stitches them into a closed loop that constantly pumps heat from a cold place (inside the fridge) to a hot place (your kitchen) — apparently violating common sense, but obeying thermodynamics perfectly.</p>
+    <div class="section-num">06 — 종합하기</div>
+    <h2>4단계 냉동 사이클</h2>
+    <p class="lead">이제 재료가 모두 갖춰졌습니다. 실제 냉장고는 이를 닫힌 고리로 엮어 차가운 곳(냉장고 안)에서 뜨거운 곳(부엌)으로 열을 계속 퍼 올립니다. 상식을 거스르는 것처럼 보이지만 열역학에는 완벽히 맞습니다.</p>
 
     <div class="steps" style="margin: 30px 0;">
       <div class="step-card">
         <div class="step-num-big">1</div>
         <div class="step-content">
-          <h4>Compress <span class="tag hot">work in</span> <span class="tag">pressure ↑</span> <span class="tag hot">temp ↑</span></h4>
-          <p>An electric motor drives a piston that squeezes the cold low-pressure refrigerant vapor from the evaporator. Compression is fast and the gas is insulated from its surroundings, so it is nearly adiabatic. Both pressure and temperature shoot up. The gas leaves the compressor hot — often 60–80 °C — and at high pressure.</p>
+          <h4>압축 <span class="tag hot">일 투입</span> <span class="tag">압력 ↑</span> <span class="tag hot">온도 ↑</span></h4>
+          <p>전기 모터가 피스톤을 움직여 증발기에서 나온 차갑고 저압인 냉매 증기를 압축합니다. 압축이 빠르고 기체가 주변과 단열되어 있어 거의 단열 과정입니다. 압력과 온도가 모두 치솟습니다. 기체는 뜨겁게(흔히 60~80 °C) 그리고 고압으로 압축기를 떠납니다.</p>
         </div>
       </div>
       <div class="step-card">
         <div class="step-num-big">2</div>
         <div class="step-content">
-          <h4>Condense <span class="tag hot">heat out</span> <span class="tag">phase: gas → liquid</span></h4>
-          <p>The hot high-pressure gas flows through the condenser coils on the back of the fridge. Because it is hotter than the room, heat flows out into the kitchen air. As it loses heat the gas condenses into a high-pressure liquid — still warm, but now liquid. The condenser is essentially isothermal during the phase change: the temperature holds near the refrigerant's condensation point while the latent heat is dumped.</p>
+          <h4>응축 <span class="tag hot">열 방출</span> <span class="tag">상: 기체 → 액체</span></h4>
+          <p>뜨거운 고압 기체가 냉장고 뒷면의 응축기 코일을 지납니다. 방보다 뜨겁기 때문에 열이 부엌 공기로 빠져나갑니다. 열을 잃으면서 기체는 고압 액체로 응축됩니다. 여전히 따뜻하지만 이제는 액체입니다. 상변화 동안 응축기는 본질적으로 등온입니다. 잠열이 방출되는 동안 온도는 냉매의 응축점 부근에 머뭅니다.</p>
         </div>
       </div>
       <div class="step-card">
         <div class="step-num-big">3</div>
         <div class="step-content">
-          <h4>Expand <span class="tag cold">temp ↓↓↓</span> <span class="tag">pressure ↓↓↓</span></h4>
-          <p>The high-pressure liquid is forced through a tiny throttling valve (or a long thin capillary tube). On the other side the pressure is much lower. The liquid partially flashes into vapor. Both the Joule–Thomson cooling and the latent heat of evaporation combine to drop the temperature dramatically — by 30–50 °C in a typical fridge. This is the cold source.</p>
+          <h4>팽창 <span class="tag cold">온도 ↓↓↓</span> <span class="tag">압력 ↓↓↓</span></h4>
+          <p>고압 액체가 아주 작은 교축 밸브(또는 가늘고 긴 모세관)를 억지로 통과합니다. 반대편은 압력이 훨씬 낮아 액체의 일부가 순간적으로 증기로 변합니다. 줄-톰슨 냉각과 증발 잠열이 합쳐져 온도가 크게(보통 냉장고에서 30~50 °C) 떨어집니다. 이것이 냉기의 원천입니다.</p>
         </div>
       </div>
       <div class="step-card">
         <div class="step-num-big">4</div>
         <div class="step-content">
-          <h4>Evaporate <span class="tag cold">heat in</span> <span class="tag">phase: liquid → gas</span></h4>
+          <h4>증발 <span class="tag cold">열 흡수</span> <span class="tag">상: 액체 → 기체</span></h4>
           <p>The cold low-pressure liquid/vapor mix flows through the evaporator coils <em>inside</em> the fridge. Because it is colder than the food and water inside, heat flows from the contents into the refrigerant. The refrigerant absorbs this heat and evaporates fully into a gas. The contents get colder; the refrigerant returns to the compressor as a cool low-pressure gas, ready to start the loop again.</p>
         </div>
       </div>
@@ -683,8 +683,8 @@ footer p { color: #5a708a; }
 
     <!-- Animated cycle SVG -->
     <div class="cycle-wrap">
-      <h4>Animated cycle — watch the refrigerant flow</h4>
-      <p class="demo-hint">The colored stream shows the refrigerant. <span class="text-hot">Red = hot high-pressure gas/liquid</span>, <span class="text-cold">blue = cold low-pressure vapor</span>. Play it, or step through manually.</p>
+      <h4>애니메이션 사이클 — 냉매의 흐름을 보세요</h4>
+      <p class="demo-hint">색깔 있는 흐름이 냉매를 나타냅니다. <span class="text-hot">빨강 = 뜨거운 고압 기체/액체</span>, <span class="text-cold">파랑 = 차가운 저압 증기</span>. 재생하거나 직접 한 단계씩 넘겨 보세요.</p>
       <svg id="cycleSvg" viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg">
         <!-- background -->
         <rect x="0" y="0" width="800" height="420" fill="#020713" rx="12"/>
@@ -730,19 +730,19 @@ footer p { color: #5a708a; }
       </svg>
       <div class="cycle-controls">
         <button class="toggle-btn active" id="cyclePlayBtn">⏸ 일시정지</button>
-        <button class="toggle-btn" id="cycleStepBackBtn">◀ Step</button>
-        <button class="toggle-btn" id="cycleStepFwdBtn">Step ▶</button>
+        <button class="toggle-btn" id="cycleStepBackBtn">◀ 이전</button>
+        <button class="toggle-btn" id="cycleStepFwdBtn">다음 ▶</button>
         <div class="cycle-step-display" id="cycleStepDisplay">
-          <div class="step-num">STEP 1 OF 4</div>
-          <div class="step-name">Compressor — squeezing the gas</div>
-          <div class="step-desc">The electric motor compresses the cold refrigerant vapor. Pressure and temperature both rise sharply (adiabatic compression).</div>
+          <div class="step-num">4단계 중 1단계</div>
+          <div class="step-name">압축기 — 기체를 압축</div>
+          <div class="step-desc">전기 모터가 차가운 냉매 증기를 압축합니다. 압력과 온도가 모두 급격히 오릅니다(단열 압축).</div>
         </div>
       </div>
     </div>
 
     <div class="callout">
-      <div class="callout-title">Why this works (and doesn't violate anything)</div>
-      <p>Heat naturally flows from hot to cold. The fridge apparently forces heat from cold (inside) to hot (kitchen) — but it pays for that with the electrical work fed to the compressor. The total energy — heat moved plus electrical work — gets dumped into the kitchen as heat. The second law of thermodynamics is safe: the entropy of the universe still increases. Your fridge is a heat pump, and heat pumps always need an external energy source.</p>
+      <div class="callout-title">이것이 작동하는 이유(그리고 아무것도 어기지 않는 이유)</div>
+      <p>열은 자연스럽게 뜨거운 곳에서 차가운 곳으로 흐릅니다. 냉장고는 열을 차가운 곳(안)에서 뜨거운 곳(부엌)으로 억지로 보내는 것처럼 보이지만, 압축기에 공급되는 전기 일로 그 대가를 치릅니다. 옮긴 열과 전기 일을 합한 전체 에너지는 열로 부엌에 버려집니다. 열역학 제2법칙은 안전합니다. 우주의 엔트로피는 여전히 증가합니다. 냉장고는 열펌프이며, 열펌프에는 언제나 외부 에너지원이 필요합니다.</p>
     </div>
   </div>
 </section>
@@ -752,58 +752,58 @@ footer p { color: #5a708a; }
 <!-- =========================== 7. FREEZING WATER =========================== -->
 <section id="freezing">
   <div class="container">
-    <div class="section-num">07 — The target</div>
-    <h2>How much heat must leave the water?</h2>
-    <p class="lead">To freeze water, the cold evaporator coils must pull out a specific, calculable amount of energy. There are two phases — cooling the liquid down to its freezing point, and then freezing it solid at that point.</p>
+    <div class="section-num">07 — 목표</div>
+    <h2>물에서 얼마나 많은 열을 빼야 할까?</h2>
+    <p class="lead">물을 얼리려면 차가운 증발기 코일이 정해진, 계산 가능한 양의 에너지를 빼내야 합니다. 두 단계가 있습니다. 액체를 어는점까지 식히는 것, 그리고 그 온도에서 완전히 얼리는 것입니다.</p>
 
     <div class="grid-2">
       <div>
-        <h3>Step A: cool the liquid</h3>
-        <p>Water has a specific heat capacity of <code class="mono">4.18 kJ/(kg·K)</code> — meaning 4.18 kJ of energy must be removed to cool 1 kg of water by 1 K. Tap water at 20 °C must be cooled to 0 °C:</p>
-        <div class="eq">Q<sub>cool</sub> = 4.18 × 1 × 20 = <span class="text-cold">83.6 kJ/kg</span></div>
-        <p>That is the easy part. Note that water has an unusually high specific heat — it takes a lot of energy to change its temperature, which is why oceans stabilize climate and why sweating is so effective at cooling us.</p>
+        <h3>A단계: 액체 식히기</h3>
+        <p>물의 비열은 <code class="mono">4.18 kJ/(kg·K)</code> 입니다. 물 1 kg을 1 K 식히려면 4.18 kJ을 빼야 한다는 뜻입니다. 20 °C 수돗물을 0 °C까지 식혀야 합니다:</p>
+        <div class="eq">Q<sub>냉각</sub> = 4.18 × 1 × 20 = <span class="text-cold">83.6 kJ/kg</span></div>
+        <p>이것은 쉬운 부분입니다. 물의 비열은 유난히 높아 온도를 바꾸는 데 에너지가 많이 듭니다. 바다가 기후를 안정시키고 땀이 우리 몸을 그토록 효과적으로 식히는 이유입니다.</p>
       </div>
       <div>
-        <h3>Step B: freeze the liquid</h3>
-        <p>Once at 0 °C, the water still does not freeze. An additional, surprisingly large amount of energy — the <strong>latent heat of fusion</strong> — must be removed to convert liquid water to ice at the same temperature:</p>
-        <div class="eq">Q<sub>freeze</sub> = <span class="text-cold">334 kJ/kg</span></div>
-        <p>That energy goes into breaking loose the disordered liquid structure and locking molecules into the rigid crystal lattice of ice. The temperature stays pinned at 0 °C the entire time — phase changes are isothermal.</p>
+        <h3>B단계: 액체 얼리기</h3>
+        <p>0 °C에 이르러도 물은 아직 얼지 않습니다. 같은 온도에서 액체 물을 얼음으로 바꾸려면 놀랄 만큼 많은 추가 에너지, 즉 <strong>융해 잠열</strong> 을 빼내야 합니다:</p>
+        <div class="eq">Q<sub>결빙</sub> = <span class="text-cold">334 kJ/kg</span></div>
+        <p>이 에너지는 무질서한 액체 구조를 풀어헤치고 분자를 얼음의 단단한 결정 격자에 가두는 데 쓰입니다. 그동안 온도는 내내 0 °C에 고정됩니다. 상변화는 등온이기 때문입니다.</p>
       </div>
     </div>
 
     <div class="eq" style="font-size: 1.5rem; border-color: rgba(77,208,225,0.3); background: rgba(77,208,225,0.05);">
-      Total: <span class="text-cold">~418 kJ/kg</span> to freeze room-temperature water into ice
+      합계: <span class="text-cold">~418 kJ/kg</span> 상온의 물을 얼음으로 얼리는 데
     </div>
-    <p>That is roughly the energy in a slice of bread, all of which must be carried away by the refrigerant and dumped into your kitchen. A typical domestic freezer can move about 50–100 kJ per minute, so freezing a 1 kg ice cube tray from room temperature takes 5–10 minutes of compressor time.</p>
+    <p>이는 빵 한 조각에 든 에너지 정도이며, 전부 냉매가 실어 내어 부엌에 버려야 합니다. 일반 가정용 냉동고는 분당 약 50~100 kJ을 옮길 수 있어, 1 kg짜리 얼음 틀을 상온에서 얼리는 데 압축기가 5~10분 돌아야 합니다.</p>
 
     <div class="water-wrap">
-      <h4>Interactive: freeze the water yourself</h4>
-      <p class="demo-hint">Set the evaporator coil temperature with the slider, then watch the water cool and freeze. The colder the coil, the faster heat is removed. Click the canvas to add a "seed crystal" — just like dropping a snowflake into supercooled water.</p>
+      <h4>직접 해보기: 물을 직접 얼려 보세요</h4>
+      <p class="demo-hint">슬라이더로 증발기 코일 온도를 정한 뒤 물이 식고 어는 모습을 보세요. 코일이 차가울수록 열이 더 빨리 빠져나갑니다. 캔버스를 클릭하면 "씨앗 결정"이 추가됩니다. 과냉각된 물에 눈송이를 떨어뜨리는 것과 같습니다.</p>
       <div class="water-row">
         <canvas id="waterCanvas" width="320" height="380"></canvas>
         <div class="water-controls">
           <div class="slider-row">
-            <label>Coil temperature <span><span id="coilTemp">-20</span> °C</span></label>
+            <label>코일 온도 <span><span id="coilTemp">-20</span> °C</span></label>
             <input type="range" id="coilTempSlider" min="-40" max="5" step="1" value="-20">
           </div>
           <div class="slider-row">
-            <label>Water mass <span><span id="waterMass">1.0</span> kg</span></label>
+            <label>물의 질량 <span><span id="waterMass">1.0</span> kg</span></label>
             <input type="range" id="waterMassSlider" min="0.1" max="3" step="0.1" value="1">
           </div>
           <div class="slider-row">
             <label>시뮬레이션 속도 <span><span id="simSpeed">5</span>×</span></label>
             <input type="range" id="simSpeedSlider" min="1" max="20" step="1" value="5">
           </div>
-          <button class="toggle-btn" id="resetWater">↻ Reset water</button>
+          <button class="toggle-btn" id="resetWater">↻ 물 초기화</button>
           <div class="water-readout">
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span>Water temperature</span><span class="mono text-cold" id="wTemp">20.0 °C</span></div>
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span>Frozen fraction</span><span class="mono" id="wFrozen">0 %</span></div>
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span>Heat removed</span><span class="mono" id="wHeat">0 kJ</span></div>
-            <div style="display:flex;justify-content:space-between;"><span>Phase</span><span class="mono" id="wPhase" style="color:#80deea;">Liquid</span></div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span>물 온도</span><span class="mono text-cold" id="wTemp">20.0 °C</span></div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span>결빙 비율</span><span class="mono" id="wFrozen">0 %</span></div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span>제거된 열</span><span class="mono" id="wHeat">0 kJ</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>상</span><span class="mono" id="wPhase" style="color:#80deea;">액체</span></div>
           </div>
         </div>
       </div>
-      <p class="small" style="margin-top:14px;">The plateau at 0 °C is the latent heat of fusion in action. During that flat part, the temperature stops dropping even though heat is still being removed — that energy is going entirely into the phase change, not into temperature. The wider the mass, the longer the plateau.</p>
+      <p class="small" style="margin-top:14px;">0 °C의 평탄 구간은 융해 잠열이 작용하는 모습입니다. 이 평평한 구간에서는 열이 계속 빠져나가는데도 온도가 떨어지지 않습니다. 그 에너지가 온도가 아니라 전부 상변화에 쓰이기 때문입니다. 질량이 클수록 평탄 구간이 길어집니다.</p>
     </div>
   </div>
 </section>
@@ -813,51 +813,51 @@ footer p { color: #5a708a; }
 <!-- =========================== 8. FULL SIMULATOR =========================== -->
 <section id="sim">
   <div class="container">
-    <div class="section-num">08 — The whole picture</div>
-    <h2>Putting it all together</h2>
-    <p class="lead">Here is everything wired up. Adjust the compressor power and expansion ratio, and watch the refrigerant travel the loop. Inside the fridge, a beaker of water sits in contact with the evaporator coil and freezes whenever the cycle runs cold enough.</p>
+    <div class="section-num">08 — 전체 그림</div>
+    <h2>모두 합치기</h2>
+    <p class="lead">모든 것을 연결했습니다. 압축기 출력과 팽창비를 조절하며 냉매가 고리를 도는 모습을 보세요. 냉장고 안에는 물이 담긴 비커가 증발기 코일에 닿아 있고, 사이클이 충분히 차갑게 돌 때마다 얼어붙습니다.</p>
 
     <div class="demo-frame">
       <div class="demo-row">
         <canvas id="simCanvas" width="520" height="420" style="background:#020713;border-radius:12px;border:1px solid rgba(128,222,234,0.12);"></canvas>
         <div class="gauges" style="min-width:240px;">
           <div class="slider-row">
-            <label>Compressor power <span><span id="simPower">60</span> %</span></label>
+            <label>압축기 출력 <span><span id="simPower">60</span> %</span></label>
             <input type="range" id="simPowerSlider" min="0" max="100" step="1" value="60">
           </div>
           <div class="slider-row">
-            <label>Expansion ratio <span><span id="simRatio">8</span> : 1</span></label>
+            <label>팽창비 <span><span id="simRatio">8</span> : 1</span></label>
             <input type="range" id="simRatioSlider" min="2" max="15" step="1" value="8">
           </div>
           <div class="slider-row">
-            <label>Room temperature <span><span id="simRoom">22</span> °C</span></label>
+            <label>실온 <span><span id="simRoom">22</span> °C</span></label>
             <input type="range" id="simRoomSlider" min="10" max="40" step="1" value="22">
           </div>
           <button class="toggle-btn" id="simToggle">⏸ 일시정지</button>
           <div class="gauge">
-            <div class="gauge-label">Compressor outlet</div>
-            <div class="gauge-value temp"><span id="simT1">75</span> °C <span class="tag hot" style="margin-left:6px;">high P</span></div>
+            <div class="gauge-label">압축기 출구</div>
+            <div class="gauge-value temp"><span id="simT1">75</span> °C <span class="tag hot" style="margin-left:6px;">고압</span></div>
           </div>
           <div class="gauge">
-            <div class="gauge-label">Evaporator inlet</div>
-            <div class="gauge-value temp"><span id="simT2">-25</span> °C <span class="tag cold" style="margin-left:6px;">low P</span></div>
+            <div class="gauge-label">증발기 입구</div>
+            <div class="gauge-value temp"><span id="simT2">-25</span> °C <span class="tag cold" style="margin-left:6px;">저압</span></div>
           </div>
           <div class="gauge">
-            <div class="gauge-label">Fridge interior</div>
+            <div class="gauge-label">냉장고 내부</div>
             <div class="gauge-value" id="simFridge" style="color:#80deea;font-size:1.3rem;">+5 °C</div>
           </div>
           <div class="gauge">
-            <div class="gauge-label">Beaker of water</div>
-            <div class="gauge-value" id="simWater" style="color:#80deea;font-size:1.3rem;">Liquid · 15 °C</div>
+            <div class="gauge-label">물 비커</div>
+            <div class="gauge-value" id="simWater" style="color:#80deea;font-size:1.3rem;">액체 · 15 °C</div>
           </div>
         </div>
       </div>
-      <p class="small" style="margin-top:14px;">Crank the compressor power too low and the evaporator never gets cold enough to drop the water below 0 °C. Push the expansion ratio too high and the compressor outlet overheats — at very high ratios the cycle becomes inefficient because too much of the work goes into re-heating rather than pumping heat. A real engineer tunes these for the refrigerant being used.</p>
+      <p class="small" style="margin-top:14px;">압축기 출력을 너무 낮추면 증발기가 물을 0 °C 아래로 내릴 만큼 차가워지지 않습니다. 팽창비를 너무 높이면 압축기 출구가 과열되고, 아주 높은 비에서는 일의 너무 많은 부분이 열을 퍼 올리는 대신 다시 데우는 데 쓰여 사이클이 비효율적이 됩니다. 실제 엔지니어는 사용하는 냉매에 맞춰 이를 조정합니다.</p>
     </div>
 
     <div class="callout">
-      <div class="callout-title">What you're seeing</div>
-      <p>When the compressor runs, refrigerant gets hot in step 1, dumps that heat to the room in step 2 (condenser), then throttles down to a freezing-cold mix in step 3. That cold mix absorbs heat from the fridge interior — and from the beaker of water — in step 4. The water temperature falls, plateaus at 0 °C while the latent heat is removed, then drops further once it's solid ice. Turn the compressor off and the whole loop slowly equilibrates back to room temperature.</p>
+      <div class="callout-title">지금 보고 있는 것</div>
+      <p>압축기가 돌면 냉매는 1단계에서 뜨거워지고, 2단계(응축기)에서 그 열을 방에 버리고, 3단계에서 교축되어 얼음처럼 차가운 혼합물이 됩니다. 이 차가운 혼합물이 4단계에서 냉장고 내부와 물 비커의 열을 흡수합니다. 물 온도는 떨어지다가 잠열이 빠지는 동안 0 °C에서 평탄해지고, 완전한 얼음이 되면 다시 내려갑니다. 압축기를 끄면 고리 전체가 서서히 실온으로 돌아갑니다.</p>
     </div>
   </div>
 </section>
@@ -867,46 +867,46 @@ footer p { color: #5a708a; }
 <!-- =========================== 9. APPLICATIONS =========================== -->
 <section id="applications">
   <div class="container">
-    <div class="section-num">09 — Beyond the kitchen</div>
-    <h2>Where else this same trick shows up</h2>
-    <p class="lead">The vapor-compression cycle is one of the most successful engineering ideas in history. Once you understand it, you start seeing it everywhere.</p>
+    <div class="section-num">09 — 주방 너머</div>
+    <h2>같은 원리가 나타나는 다른 곳</h2>
+    <p class="lead">증기 압축 사이클은 역사상 가장 성공적인 공학 아이디어 중 하나입니다. 이해하고 나면 어디서나 보이기 시작합니다.</p>
 
     <div class="grid-3">
       <div class="card">
-        <span class="tag cold">cooling</span>
-        <h3>Refrigerators &amp; freezers</h3>
-        <p>The textbook case. Refrigerants like R-134a or isobutane run the four-step loop continuously, holding the interior between −18 °C (freezer) and +4 °C (fridge).</p>
+        <span class="tag cold">냉각</span>
+        <h3>냉장고와 냉동고</h3>
+        <p>교과서적인 사례입니다. R-134a나 이소부탄 같은 냉매가 4단계 고리를 계속 돌며 내부를 −18 °C(냉동실)에서 +4 °C(냉장실) 사이로 유지합니다.</p>
       </div>
       <div class="card">
-        <span class="tag cold">cooling</span>
-        <h3>Air conditioners</h3>
+        <span class="tag cold">냉각</span>
+        <h3>에어컨</h3>
         <p>Same cycle, larger scale, with the evaporator coil inside your room and the condenser outside. A fan blows room air over the cold evaporator to cool it; another fan blows outside air over the hot condenser to carry heat away.</p>
       </div>
       <div class="card">
-        <span class="tag hot">heating</span>
-        <h3>Heat pumps</h3>
-        <p>Run the cycle in reverse — evaporator outside, condenser inside — and the same machine becomes a heater that pulls heat from outdoor air (even at −10 °C) and dumps it indoors. Three units of heat delivered for every one unit of electricity spent.</p>
+        <span class="tag hot">난방</span>
+        <h3>열펌프</h3>
+        <p>사이클을 거꾸로 돌리면(증발기는 밖, 응축기는 안) 같은 기계가 실외 공기(−10 °C에서도)의 열을 끌어와 실내에 내놓는 난방기가 됩니다. 전기 1단위를 쓰면 열 3단위를 전달합니다.</p>
       </div>
       <div class="card">
-        <span class="tag cold">cryogenic</span>
-        <h3>Liquefying gases</h3>
-        <p>The Linde process: compress air, cool it, throttle it through a valve to cool further (Joule–Thomson), use the cold exhaust to pre-cool the next batch, and repeat until the temperature drops below the gas's boiling point. This is how liquid nitrogen (77 K), oxygen (90 K), and even liquid helium (4 K) are produced industrially.</p>
+        <span class="tag cold">극저온</span>
+        <h3>기체 액화</h3>
+        <p>린데 공정: 공기를 압축해 식히고, 밸브로 교축해 더 식히고(줄-톰슨), 차가운 배기로 다음 묶음을 예냉하는 과정을 기체의 끓는점 아래로 내려갈 때까지 반복합니다. 이렇게 액체 질소(77 K), 산소(90 K), 심지어 액체 헬륨(4 K)까지 산업적으로 만듭니다.</p>
       </div>
       <div class="card">
-        <span class="tag cold">cryogenic</span>
-        <h3>Dry ice &amp; CO₂</h3>
-        <p>Compress CO₂ to high pressure, cool it, then throttle-expand it. The dramatic Joule–Thomson cooling (CO₂ has a huge inversion temperature) causes some of it to freeze directly into solid dry ice at −78.5 °C — no liquid phase involved.</p>
+        <span class="tag cold">극저온</span>
+        <h3>드라이아이스와 CO₂</h3>
+        <p>CO₂를 고압으로 압축해 식힌 뒤 교축 팽창시킵니다. 극적인 줄-톰슨 냉각(CO₂는 역전 온도가 매우 높습니다)으로 일부가 액체 단계 없이 −78.5 °C의 고체 드라이아이스로 곧바로 굳습니다.</p>
       </div>
       <div class="card">
-        <span class="tag">industrial</span>
-        <h3>Distillation &amp; chemistry</h3>
-        <p>Refration loops keep chemical reactors at sub-ambient temperatures, condense vapors in distillation columns, and crystallize out products. Without controlled cooling, most of modern petrochemistry would be impossible.</p>
+        <span class="tag">산업</span>
+        <h3>증류와 화학</h3>
+        <p>냉동 고리는 화학 반응기를 상온 이하로 유지하고, 증류탑에서 증기를 응축하고, 생성물을 결정화합니다. 제어된 냉각이 없다면 현대 석유화학 대부분은 불가능할 것입니다.</p>
       </div>
     </div>
 
     <div class="callout warn">
-      <div class="callout-title">Why we don't use plain air</div>
-      <p>Air could in principle be used as a refrigerant (the "air cycle" was used on early aircraft). But air's specific heat per unit volume is low, its Joule–Thomson coefficient at typical operating conditions is modest, and it never condenses — so you lose the huge latent-heat benefit of a phase change. Real refrigerants are chosen because they boil and condense at convenient temperatures and pressures, and have large latent heats. Modern choices (hydrofluorocarbons, hydrocarbons, ammonia, CO₂) balance performance, safety, and environmental impact.</p>
+      <div class="callout-title">왜 그냥 공기를 쓰지 않을까</div>
+      <p>원칙적으로 공기도 냉매로 쓸 수 있습니다(초기 항공기에는 "공기 사이클"이 쓰였습니다). 하지만 공기는 단위 부피당 비열이 낮고, 일반적인 작동 조건에서 줄-톰슨 계수가 작으며, 응축하지 않아 상변화의 큰 잠열 이점을 잃습니다. 실제 냉매는 편리한 온도와 압력에서 끓고 응축하며 잠열이 크기 때문에 선택됩니다. 현대의 선택지(하이드로플루오로카본, 탄화수소, 암모니아, CO₂)는 성능, 안전, 환경 영향의 균형을 맞춥니다.</p>
     </div>
   </div>
 </section>
@@ -916,32 +916,32 @@ footer p { color: #5a708a; }
 <!-- =========================== 10. SUMMARY =========================== -->
 <section id="summary">
   <div class="container">
-    <div class="section-num">10 — Recap</div>
-    <h2>The whole story in one breath</h2>
+    <div class="section-num">10 — 정리</div>
+    <h2>전체 이야기를 한 호흡에</h2>
     <div class="card card-accent">
       <ol style="margin:0;padding-left:22px;color:#d4e3f4;">
-        <li><strong>Temperature is molecular motion.</strong> Hotter gas = faster molecules. Cooling gas = slowing its molecules.</li>
-        <li><strong>Pressure is molecular collisions with the walls.</strong> More molecules or faster molecules both raise pressure. Hence <code>PV = nRT</code>.</li>
-        <li><strong>Adiabatic compression heats</strong> a gas because the piston's work has nowhere else to go.</li>
-        <li><strong>Adiabatic expansion cools</strong> a gas because the gas spends its own internal energy pushing the piston outward.</li>
-        <li><strong>The Joule–Thomson effect</strong> adds extra cooling when real gases are throttled, because intermolecular attractions consume kinetic energy as the gas expands.</li>
-        <li><strong>The four-step cycle</strong> — compress, condense, expand, evaporate — uses these effects to pump heat from a cold interior to a warm room, paying for it with electrical work.</li>
-        <li><strong>Freezing water</strong> requires removing ~84 kJ/kg to cool it to 0 °C, then ~334 kJ/kg of latent heat to solidify it — about 418 kJ/kg total.</li>
-        <li><strong>The same cycle</strong> powers fridges, freezers, air conditioners, heat pumps, gas liquefiers, dry-ice makers, and countless industrial processes.</li>
+        <li><strong>온도는 분자의 움직임입니다.</strong> 뜨거운 기체 = 빠른 분자. 기체를 식힌다 = 분자를 느리게 한다.</li>
+        <li><strong>압력은 분자가 벽에 부딪히는 충돌입니다.</strong> 분자가 많거나 빠르면 압력이 오릅니다. 따라서 <code>PV = nRT</code>.</li>
+        <li><strong>단열 압축은 기체를 뜨겁게 합니다</strong> 피스톤이 한 일이 달리 갈 곳이 없기 때문입니다.</li>
+        <li><strong>단열 팽창은 기체를 차갑게 합니다</strong> 기체가 피스톤을 밀어내느라 자신의 내부 에너지를 쓰기 때문입니다.</li>
+        <li><strong>줄-톰슨 효과</strong> adds extra cooling when real gases are throttled, because intermolecular attractions consume kinetic energy as the gas expands.</li>
+        <li><strong>4단계 사이클</strong> — 압축, 응축, 팽창, 증발 — 은 이 효과들을 이용해 차가운 내부에서 따뜻한 방으로 열을 퍼 올리며, 그 대가를 전기 일로 치릅니다.</li>
+        <li><strong>물 얼리기는</strong> 0 °C까지 식히는 데 약 84 kJ/kg을 빼고, 굳히는 데 잠열 약 334 kJ/kg을 더 빼야 합니다. 합계 약 418 kJ/kg입니다.</li>
+        <li><strong>같은 사이클이</strong> 냉장고, 냉동고, 에어컨, 열펌프, 기체 액화기, 드라이아이스 제조기, 수많은 산업 공정을 움직입니다.</li>
       </ol>
     </div>
 
     <div class="callout">
-      <div class="callout-title">What to do next</div>
+      <div class="callout-title">다음에 할 일</div>
       <p>Revisit the interactive demos above. Try compressing the piston rapidly in adiabatic mode and notice how hot the gas gets. Try throttling a tiny expansion ratio in the full simulator and notice how the water never freezes. The single equation <code>PV = nRT</code> and the single insight that <em>expansion does work at the expense of internal energy</em> are enough to predict almost everything you observed.</p>
     </div>
 
-    <p style="margin-top:40px;color:#6a82a0;font-size:0.95rem;">Built as a single self-contained HTML file — no servers, no installs, no dependencies beyond a font CDN with system-font fallback. Open it anywhere, even offline once cached.</p>
+    <p style="margin-top:40px;color:#6a82a0;font-size:0.95rem;">단일 자체 완결형 HTML 파일로 만들었습니다. 서버도 설치도 필요 없고, 시스템 글꼴 대체가 있는 글꼴 CDN 외에는 의존성이 없습니다. 어디서든, 한 번 캐시되면 오프라인에서도 열 수 있습니다.</p>
   </div>
 </section>
 
 <footer>
-  <p>Interactive thermodynamics tutorial · Single-file HTML · No installation required</p>
+  <p>대화형 열역학 튜토리얼 · 단일 HTML 파일 · 설치 불필요</p>
 </footer>
 
 <script>
@@ -1086,10 +1086,10 @@ footer p { color: #5a708a; }
     const phaseEl = document.getElementById('phaseGauge');
     const phaseText = document.getElementById('gPhase');
     if(phaseEl.style.display !== 'none'){
-      if(T < 273.15) phaseText.textContent = 'Frozen solid ❄';
-      else if(T < 283) phaseText.textContent = 'Cold water';
-      else if(T > 333) phaseText.textContent = 'Hot water / steam';
-      else phaseText.textContent = 'Liquid water';
+      if(T < 273.15) phaseText.textContent = '완전히 얼음 ❄';
+      else if(T < 283) phaseText.textContent = '차가운 물';
+      else if(T > 333) phaseText.textContent = '뜨거운 물 / 증기';
+      else phaseText.textContent = '액체 물';
     }
   }
 
@@ -1307,10 +1307,10 @@ footer p { color: #5a708a; }
   let playing = true;
   let stepIdx = 0; // for manual stepping
   const stepInfo = [
-    {num:'STEP 1 OF 4', name:'Compressor — squeezing the gas', desc:'The electric motor compresses the cold refrigerant vapor. Pressure and temperature both rise sharply (adiabatic compression).'},
-    {num:'STEP 2 OF 4', name:'Condenser — dumping heat to the room', desc:'Hot high-pressure gas flows through outside coils, releases heat to the kitchen, and condenses into a warm high-pressure liquid.'},
-    {num:'STEP 3 OF 4', name:'Expansion valve — the cold source', desc:'The high-pressure liquid throttles through a tiny valve. Pressure drops sharply, and Joule–Thomson + partial evaporation cool it dramatically.'},
-    {num:'STEP 4 OF 4', name:'Evaporator — absorbing heat from food', desc:'Cold low-pressure refrigerant flows through coils inside the fridge, absorbing heat from the contents (and the water you want to freeze) until it fully evaporates.'}
+    {num:'4단계 중 1단계', name:'압축기 — 기체를 압축', desc:'전기 모터가 차가운 냉매 증기를 압축합니다. 압력과 온도가 모두 급격히 오릅니다(단열 압축).'},
+    {num:'4단계 중 2단계', name:'응축기 — 방으로 열 방출', desc:'뜨거운 고압 기체가 바깥 코일을 지나며 부엌으로 열을 내놓고, 따뜻한 고압 액체로 응축됩니다.'},
+    {num:'4단계 중 3단계', name:'팽창 밸브 — 냉기의 원천', desc:'고압 액체가 아주 작은 밸브를 지나며 교축됩니다. 압력이 급격히 떨어지고, 줄-톰슨 효과와 부분 증발로 크게 식습니다.'},
+    {num:'4단계 중 4단계', name:'증발기 — 음식의 열 흡수', desc:'차가운 저압 냉매가 냉장고 안 코일을 지나며 내용물(그리고 얼리려는 물)의 열을 완전히 증발할 때까지 흡수합니다.'}
   ];
   function setStep(i){
     stepIdx = (i + 4) % 4;
@@ -1345,7 +1345,7 @@ footer p { color: #5a708a; }
 
   document.getElementById('cyclePlayBtn').addEventListener('click', (e) => {
     playing = !playing;
-    e.target.textContent = playing ? '⏸ 일시정지' : '▶ Play';
+    e.target.textContent = playing ? '⏸ 일시정지' : '▶ 재생';
   });
   document.getElementById('cycleStepFwdBtn').addEventListener('click', () => {
     setStep(stepIdx + 1);
@@ -1580,10 +1580,10 @@ footer p { color: #5a708a; }
     document.getElementById('wTemp').textContent = waterTemp.toFixed(1) + ' °C';
     document.getElementById('wFrozen').textContent = Math.round(frozenFrac * 100) + ' %';
     document.getElementById('wHeat').textContent = Math.round(heatRemoved) + ' kJ';
-    let phase = 'Liquid';
-    if(frozenFrac >= 1) phase = 'Solid ice';
+    let phase = '액체';
+    if(frozenFrac >= 1) phase = '단단한 얼음';
     else if(frozenFrac > 0) phase = '결빙';
-    else if(waterTemp <= 0) phase = 'Supercooled';
+    else if(waterTemp <= 0) phase = '과냉각';
     document.getElementById('wPhase').textContent = phase;
   }, 100);
 
@@ -1824,8 +1824,8 @@ footer p { color: #5a708a; }
     document.getElementById('simT1').textContent = Math.round(compressorOutletT);
     document.getElementById('simT2').textContent = Math.round(evaporatorInletT);
     document.getElementById('simFridge').textContent = Math.round(fridgeT) + ' °C';
-    let phase = 'Liquid';
-    if(waterFrozen >= 1) phase = 'Frozen';
+    let phase = '액체';
+    if(waterFrozen >= 1) phase = '얼음';
     else if(waterFrozen > 0) phase = '결빙';
     document.getElementById('simWater').textContent = phase + ' · ' + Math.round(waterT) + ' °C';
     requestAnimationFrame(loop);
@@ -1850,7 +1850,7 @@ footer p { color: #5a708a; }
   });
   document.getElementById('simToggle').addEventListener('click', (e) => {
     running = !running;
-    e.target.textContent = running ? '⏸ 일시정지' : '▶ Play';
+    e.target.textContent = running ? '⏸ 일시정지' : '▶ 재생';
   });
   draw();
 })();
