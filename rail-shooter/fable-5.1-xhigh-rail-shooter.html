@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VANITAS — a candle flame's run down the painter's table</title>
+<title>바니타스: 화가의 탁자를 달려 내려가는 촛불</title>
 <meta name="description" content="A Space Harrier descendant. You are a candle flame loose on an endless Dutch still-life table at night, hunted by a mouse, a lobster, a skull, and the hand with the snuffer.">
 <style>
 :root{--gold:#c9a45c;--gold2:#8a6a2e;--gold3:#f1d891;--ivory:#e9dcc2;--parch:#d9c9a3;--umber:#1a120c;--ink:#0b0806;--red:#8a1c1c;--blue:#5a7399}
@@ -153,47 +153,47 @@ body.muted #mute-ind{opacity:1}
   <div id="frame"><div class="f1"></div><div class="f2"></div><div class="f3"></div></div>
   <div id="title" class="panel">
     <div class="title-art">
-      <h1>VANITAS</h1>
-      <div class="sub">a candle flame's run down the painter's table</div>
+      <h1>바니타스</h1>
+      <div class="sub">화가의 탁자를 달려 내려가는 촛불</div>
     </div>
     <div class="tag">
-      <p>You are a candle flame that has left its wick.</p>
-      <p>Behind you the varnish is drying. Whatever it reaches is painted still forever.</p>
-      <p>Ahead, the table runs into the dark, and everything on it wants you out.</p>
+      <p>당신은 심지를 떠난 촛불입니다.</p>
+      <p>뒤에서는 니스가 마르고 있습니다. 니스가 닿는 모든 것은 영원히 그림 속에 멈춥니다.</p>
+      <p>앞에서는 탁자가 어둠으로 이어지고, 그 위의 모든 것이 당신을 꺼 버리려 합니다.</p>
     </div>
-    <div class="prompt" id="title-prompt">click or press <kbd>space</kbd> to burn</div>
-    <div class="controls"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows / mouse</span><span><kbd>space</kbd> / click <em>embers</em></span><span><kbd>P</kbd> pause</span><span><kbd>M</kbd> mute</span></div>
+    <div class="prompt" id="title-prompt">클릭하거나 <kbd>space</kbd> 태우기</div>
+    <div class="controls"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows / mouse</span><span><kbd>space</kbd> / click <em>불씨</em></span><span><kbd>P</kbd> 일시정지</span><span><kbd>M</kbd> 음소거</span></div>
     <div class="best" id="title-best"></div>
   </div>
-  <div id="plaque"><div class="plq-title" id="plq-title">VANITAS</div><div class="plq-sub" id="plq-sub">Anonymous, Haarlem, c. 1640 · oil on panel · running</div></div>
+  <div id="plaque"><div class="plq-title" id="plq-title">바니타스</div><div class="plq-sub" id="plq-sub">작자 미상, 하를럼, 1640년경 · 패널에 유채 · 진행 중</div></div>
   <div id="banner"><div class="b-kicker" id="banner-kicker"></div><div class="b-title" id="banner-title"></div><div class="b-note" id="banner-note"></div></div>
   <div id="hint"></div>
   <div id="pause" class="panel">
-    <div class="p-title">The flame holds its breath</div>
+    <div class="p-title">불꽃이 숨을 참습니다</div>
     <div class="p-items">
-      <button class="btn" id="btn-resume">Resume <kbd>P</kbd></button>
-      <button class="btn" id="btn-mute">Sound: on <kbd>M</kbd></button>
-      <button class="btn" id="btn-restart">Burn again <kbd>R</kbd></button>
-      <button class="btn" id="btn-quit">Back to the frame</button>
+      <button class="btn" id="btn-resume">재개 <kbd>P</kbd></button>
+      <button class="btn" id="btn-mute">소리: 켜짐 <kbd>M</kbd></button>
+      <button class="btn" id="btn-restart">다시 태우기 <kbd>R</kbd></button>
+      <button class="btn" id="btn-quit">액자로 돌아가기</button>
     </div>
   </div>
   <div id="over" class="panel">
-    <div class="o-kicker">the flame is out</div>
-    <div class="o-title" id="over-title">STILL LIFE</div>
+    <div class="o-kicker">불꽃이 꺼졌습니다</div>
+    <div class="o-title" id="over-title">정물</div>
     <div class="o-stats">
-      <div><span class="k">score</span><span class="v" id="over-score">0</span></div>
-      <div><span class="k">table</span><span class="v" id="over-inches">0 in</span></div>
-      <div><span class="k">reached</span><span class="v" id="over-stage">—</span></div>
-      <div><span class="k">best</span><span class="v" id="over-best">0</span></div>
+      <div><span class="k">점수</span><span class="v" id="over-score">0</span></div>
+      <div><span class="k">탁자</span><span class="v" id="over-inches">0 in</span></div>
+      <div><span class="k">도달</span><span class="v" id="over-stage">—</span></div>
+      <div><span class="k">최고</span><span class="v" id="over-best">0</span></div>
     </div>
-    <div class="o-new" id="over-new">a new best — the painter signs it</div>
-    <div class="prompt">press <kbd>space</kbd> or click to burn again</div>
+    <div class="o-new" id="over-new">새 최고 기록, 화가가 서명합니다</div>
+    <div class="prompt">누르거나 <kbd>space</kbd> 클릭해서 다시 태우기</div>
   </div>
   <div id="nogl" class="panel">
-    <div class="p-title">VANITAS needs WebGL 2</div>
-    <p>This painting is lit on the graphics card. Please open it in a current desktop browser with hardware acceleration enabled.</p>
+    <div class="p-title">바니타스는 WebGL 2가 필요합니다</div>
+    <p>이 그림은 그래픽 카드로 빛을 냅니다. 하드웨어 가속이 켜진 최신 데스크톱 브라우저에서 열어 주세요.</p>
   </div>
-  <div id="mute-ind" title="muted">♪ off</div>
+  <div id="mute-ind" title="음소거">♪ 꺼짐</div>
 </div>
 <script>
 // ---- 00-util.js ----
@@ -2287,10 +2287,10 @@ function clearWorld() { for (const k in W) W[k].length = 0; }
 // ---- 55-director.js ----
 // ---------------- the director: stages, formations, pacing ----------------
 const STAGES = [null,
-  { name: 'ONTBIJT', kicker: 'I · the breakfast piece', note: 'bread, cheese and a glass of beer; the flies have found them first', surf: 0, speed: 30, dur: 72, boss: 'mouse', bossName: 'THE MOUSE', bossNote: 'mice eat tallow. you are tallow that got away.' },
-  { name: 'PRONK', kicker: 'II · the banquet', note: 'lobster, lemon, silver and sugar; the wasps were not invited either', surf: 1, speed: 36, dur: 82, boss: 'lobster', bossName: 'THE LOBSTER', bossNote: 'boiled red and still not finished with you' },
-  { name: 'VANITAS', kicker: 'III · memento mori', note: 'the skull, the hourglass, the snuffed candle; the painter is nearly done', surf: 2, speed: 42, dur: 92, boss: 'skull', bossName: 'THE SKULL', bossNote: 'it has watched every flame on this table go out' },
-  { name: 'THE VARNISH', kicker: 'IV · the painter’s hand', note: 'the last layer is drying. he wants his candle back.', surf: 2, speed: 46, dur: 40, boss: 'hand', bossName: 'THE HAND', bossNote: 'with the snuffer' },
+  { name: 'ONTBIJT', kicker: 'I · 아침 식탁', note: 'bread, cheese and a glass of beer; the flies have found them first', surf: 0, speed: 30, dur: 72, boss: 'mouse', bossName: '생쥐', bossNote: '생쥐는 수지를 먹습니다. 당신은 도망친 수지입니다.' },
+  { name: 'PRONK', kicker: 'II · 연회', note: 'lobster, lemon, silver and sugar; the wasps were not invited either', surf: 1, speed: 36, dur: 82, boss: 'lobster', bossName: '바닷가재', bossNote: '붉게 삶아졌지만 아직 당신과 끝나지 않았습니다' },
+  { name: 'VANITAS', kicker: 'III · 메멘토 모리', note: 'the skull, the hourglass, the snuffed candle; the painter is nearly done', surf: 2, speed: 42, dur: 92, boss: 'skull', bossName: '해골', bossNote: '이 탁자의 모든 불꽃이 꺼지는 것을 지켜보았습니다' },
+  { name: '니스', kicker: 'IV · 화가의 손', note: '마지막 층이 마르고 있습니다. 그는 자기 촛불을 되찾고 싶어 합니다.', surf: 2, speed: 46, dur: 40, boss: 'hand', bossName: '손', bossNote: '촛불 끄개와 함께' },
 ];
 const DIR = { phase: 'run', phaseT: 0, beatT: 2, obsT: 3, decorT: 2, onboarding: false, edgeDist: 1e12, intensity: 0, hinted: {}, lastForm: '' };
 
@@ -2400,12 +2400,12 @@ function directorUpdate(dt) {
       const t = G.stageT;
       const fire = (k, fn) => { if (t >= k && !DIR.hinted['s' + k]) { DIR.hinted['s' + k] = true; fn(); } };
       fire(1.4, () => { for (let k = 0; k < 3; k++) spawnEnemy('fly', (k - 1) * 1.4, 1.6, Z_SPAWN + k * 4, 'straight'); });
-      fire(3.4, () => { if (!INPUT.fired) hintOnce('fire', 'hold space, or the mouse button, to throw embers'); });
+      fire(3.4, () => { if (!INPUT.fired) hintOnce('fire', 'Space나 마우스 버튼을 누르고 있으면 불씨를 던집니다'); });
       fire(5.2, () => { spawnObstacle('roemer', 2.3, Z_SPAWN); });
-      fire(7.2, () => { if (!INPUT.moved) hintOnce('move', 'WASD, the arrows, or the mouse: slip past the glass'); });
+      fire(7.2, () => { if (!INPUT.moved) hintOnce('move', 'WASD, 방향키, 마우스: 유리 사이를 빠져나가세요'); });
       fire(8.6, () => FORMS.flyV(0));
       fire(10.8, () => { spawnObstacle('bread', -0.6, Z_SPAWN); });
-      fire(12.4, () => { if (!INPUT.rose) hintOnce('rise', 'rise over the bread'); });
+      fire(12.4, () => { if (!INPUT.rose) hintOnce('rise', '빵 위로 오르세요'); });
       fire(13.6, () => FORMS.antColumn(0));
       fire(15.5, () => { DIR.onboarding = false; DIR.beatT = 1.0; DIR.obsT = 2.5; });
     } else {
@@ -2440,7 +2440,7 @@ function directorUpdate(dt) {
   } else if (DIR.phase === 'bossDead') {
     if (DIR.phaseT > 3.2) {
       let n = G.stage + 1;
-      if (n > 4) { n = 1; G.loop++; UI.toast('the painter sits down again'); }
+      if (n > 4) { n = 1; G.loop++; UI.toast('화가가 다시 앉습니다'); }
       setStage(n, false);
     }
   }
@@ -2452,10 +2452,10 @@ function directorUpdate(dt) {
 // ---- 58-bosses.js ----
 // ---------------- the four who hunt the flame ----------------
 const BOSS_DEFS = {
-  mouse: { name: 'THE MOUSE', hp: 44, r: 1.7, y: 1.5 },
-  lobster: { name: 'THE LOBSTER', hp: 64, r: 2.2, y: 1.6 },
-  skull: { name: 'THE SKULL', hp: 86, r: 1.6, y: 1.7 },
-  hand: { name: 'THE HAND', hp: 120, r: 1.9, y: 4.6 },
+  mouse: { name: '생쥐', hp: 44, r: 1.7, y: 1.5 },
+  lobster: { name: '바닷가재', hp: 64, r: 2.2, y: 1.6 },
+  skull: { name: '해골', hp: 86, r: 1.6, y: 1.7 },
+  hand: { name: '손', hp: 120, r: 1.9, y: 4.6 },
 };
 function spawnBoss(kind) {
   const d = BOSS_DEFS[kind];
@@ -2487,7 +2487,7 @@ function bossDie(B) {
   addScore(2500 * G.stage * (G.loop + 1), B.x, B.y + 1, B.z, true);
   UI.boss(null);
   spawnPickup('wax', B.x, 1.5, Math.max(B.z, 12));
-  UI.toast(({ mouse: 'the mouse goes back to the wainscot', lobster: 'the lobster is finally still', skull: 'the skull has nothing to say', hand: 'the painter withdraws his hand' })[B.kind]);
+  UI.toast(({ mouse: '생쥐가 징두리 벽판으로 돌아갑니다', lobster: '바닷가재가 마침내 잠잠해졌습니다', skull: '해골은 할 말이 없습니다', hand: '화가가 손을 거둡니다' })[B.kind]);
   for (const e of W.enemies) if (!e.k.harmless) killEnemy(e, false);
   W.eshots.length = 0;
 }
@@ -2504,7 +2504,7 @@ function updateBoss(dt) {
     return;
   }
   BOSS_UPDATE[B.kind](B, dt);
-  if (B.phase === 1 && B.hp < B.maxHp * 0.5) { B.phase = 2; UI.toast(({ mouse: 'the mouse is hungry now', lobster: 'the lobster is boiling', skull: 'the sockets light up', hand: 'the painter leans in' })[B.kind]); SFX.roar(B.kind); }
+  if (B.phase === 1 && B.hp < B.maxHp * 0.5) { B.phase = 2; UI.toast(({ mouse: '생쥐가 이제 배고픕니다', lobster: '바닷가재가 끓고 있습니다', skull: '눈구멍에 불이 켜집니다', hand: '화가가 몸을 기울입니다' })[B.kind]); SFX.roar(B.kind); }
 }
 
 const BOSS_UPDATE = {
@@ -2820,7 +2820,7 @@ function playerHit(src) {
   burst(P.x, P.y + 0.2, 0, { n: 24, spr: 'ember', speed: 5, life: 0.6, size: 0.26, r: 1, g: 0.55, b: 0.2, add: true, grav: 1, scroll: false });
   burst(P.x, P.y + 0.2, 0, { n: 10, spr: 'smoke', speed: 1.4, life: 1.6, size: 0.7, r: 0.4, g: 0.38, b: 0.36, a: 0.6, up: 1.2, grow: 1.4, scroll: false });
   UI.wick(G.wick, true);
-  if (G.wick <= 0) onPlayerDeath(src); else UI.toast(pick(['the flame gutters', 'a breath of cold air', 'the wick shortens', 'not yet, not yet']));
+  if (G.wick <= 0) onPlayerDeath(src); else UI.toast(pick(['불꽃이 흔들립니다', '차가운 바람 한 줄기', '심지가 짧아집니다', '아직, 아직은 아니야']));
 }
 function updateCamera(dt) {
   SHAKE.t += dt;
@@ -3163,12 +3163,12 @@ const UI = {
     E.title.classList.toggle('show', show);
     document.body.classList.toggle('framed', show);
     if (show) {
-      E['plq-title'].textContent = 'VANITAS'; E['plq-sub'].textContent = 'Anonymous, Haarlem, c. 1640 · oil on panel · still running';
-      E['title-best'].textContent = best && best.score ? `longest sitting: ${fmt(best.inches)} inches of table · ${fmt(best.score)} points` : 'no one has sat for this painting yet';
+      E['plq-title'].textContent = 'VANITAS'; E['plq-sub'].textContent = '작자 미상, 하를럼, 1640년경 · 패널에 유채 · 아직 진행 중';
+      E['title-best'].textContent = best && best.score ? `longest sitting: ${fmt(best.inches)} inches of table · ${fmt(best.score)} points` : '아직 아무도 이 그림 앞에 앉지 않았습니다';
     }
   },
   pause(show) { UI.els.pause.classList.toggle('show', show); if (show) UI.els['btn-resume'].focus(); },
-  muteLabel(m) { UI.els['btn-mute'].innerHTML = (m ? 'Sound: off' : 'Sound: on') + ' <kbd>M</kbd>'; document.body.classList.toggle('muted', m); },
+  muteLabel(m) { UI.els['btn-mute'].innerHTML = (m ? '소리: 꺼짐' : '소리: 켜짐') + ' <kbd>M</kbd>'; document.body.classList.toggle('muted', m); },
   over(stats, best, isNew) {
     const E = UI.els;
     E['over-score'].textContent = fmt(stats.score);
@@ -3176,7 +3176,7 @@ const UI = {
     E['over-stage'].textContent = stats.stageName;
     E['over-best'].textContent = fmt(best.score || 0);
     E['over-new'].classList.toggle('on', !!isNew);
-    E['plq-title'].textContent = 'VANITAS WITH FLAME';
+    E['plq-title'].textContent = '불꽃이 있는 바니타스';
     E['plq-sub'].textContent = `${stats.stageName.toLowerCase()} · ${fmt(stats.inches)} inches of table · ${fmt(stats.score)} points`;
     E.over.classList.add('show');
     document.body.classList.add('framed');

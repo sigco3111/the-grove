@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>THE GAUNTLET — Ride the Light Down</title>
+<title>건틀릿: 빛을 타고 내려가라</title>
 <meta name="description" content="A rail shooter set in the Hollow Deep. Ride the dying light downward. Dodge the spires. Feed the Maw-King.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 L27 27 L16 20 L5 27 Z' fill='%233dffc0'/%3E%3C/svg%3E">
 <style>
@@ -161,43 +161,43 @@ h1.logo{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:cl
 <!-- ================= HUD ================= -->
 <div id="hud" class="hidden" aria-hidden="true">
   <div id="hud-tl" class="hud-corner">
-    <div class="label"><span>Hull Integrity</span><span id="hull-percent">100%</span></div>
+    <div class="label"><span>선체 상태</span><span id="hull-percent">100%</span></div>
     <div class="cells" id="hull-cells"><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i></div>
-    <div class="label" style="margin-top:13px"><span>Lamp Surge</span><span id="surge-state"></span></div>
+    <div class="label" style="margin-top:13px"><span>램프 서지</span><span id="surge-state"></span></div>
     <div class="stamina" id="stamina-box"><i id="stamina-fill"></i></div>
-    <div class="label" style="margin-top:13px;margin-bottom:0"><span>Sector</span><span id="sector-label" class="sector-label">01 · Twilight Gardens</span></div>
+    <div class="label" style="margin-top:13px;margin-bottom:0"><span>구역</span><span id="sector-label" class="sector-label">01 · 황혼의 정원</span></div>
   </div>
 
   <div id="hud-tr" class="hud-corner">
-    <div class="label" style="justify-content:flex-end"><span>Score</span></div>
+    <div class="label" style="justify-content:flex-end"><span>점수</span></div>
     <div id="score-value">0000000</div>
     <div id="best-line2">BEST 0000000</div>
     <div id="combo-wrap">
       <div id="combo-mult"></div>
       <div id="combo-bar"><i id="combo-fill"></i></div>
     </div>
-    <div id="depth-value">DEPTH 000 M</div>
+    <div id="depth-value">깊이 000 M</div>
   </div>
 
-  <div id="boss-progress"><div class="bp-track"><i id="bp-fill"></i></div><div id="bp-label">MAW</div></div>
+  <div id="boss-progress"><div class="bp-track"><i id="bp-fill"></i></div><div id="bp-label">아가리</div></div>
 
   <div id="boss-bar">
-    <div id="boss-name">THE DROWNED MAW-KING</div>
+    <div id="boss-name">물에 잠긴 아가리왕</div>
     <div class="boss-track"><div id="boss-fill"></div></div>
   </div>
 
   <div id="banner"><div id="banner-title"></div><div id="banner-sub"></div></div>
-  <div id="hint-bar">MOUSE / WASD — FLY &nbsp;·&nbsp; AUTO-FIRE IS ON &nbsp;·&nbsp; SHIFT — LAMP SURGE</div>
-  <div id="lowhull-warn">HULL CRITICAL — THE MURK HUNGERS</div>
+  <div id="hint-bar">마우스 / WASD: 비행 · 자동 발사 켜짐 · SHIFT: 램프 서지</div>
+  <div id="lowhull-warn">선체 위험, 어둠이 굶주려 있다</div>
   <div id="popups"></div>
 </div>
 
 <div class="hud-buttons" id="hud-buttons">
-  <button class="icon-btn" id="btn-mute-hud" title="Mute (M)" aria-label="Mute">
+  <button class="icon-btn" id="btn-mute-hud" title="음소거 (M)" aria-label="음소거">
     <svg class="ic-on" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16.5 8.6a5 5 0 010 6.8l-1.4-1.5a3.5 3.5 0 000-3.8l1.4-1.5z" opacity=".95"/><path d="M19 6a8.5 8.5 0 010 12l-1.4-1.5a6.9 6.9 0 000-9L19 6z" opacity=".7"/></svg>
     <svg class="ic-off" viewBox="0 0 24 24" style="display:none"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M17 9l5 6m0-6l-5 6" stroke="currentColor" stroke-width="2" fill="none"/></svg>
   </button>
-  <button class="icon-btn" id="btn-pause-hud" title="Pause (P)" aria-label="Pause">
+  <button class="icon-btn" id="btn-pause-hud" title="일시정지 (P)" aria-label="일시정지">
     <svg viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
   </button>
 </div>
@@ -205,101 +205,101 @@ h1.logo{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:cl
 <!-- ================= TITLE ================= -->
 <div id="title-screen" class="screen">
   <div id="title-frame"><i></i><i></i><i></i><i></i></div>
-  <div class="frame-caption tl">SECTOR // 00 — TRANSITION DEEP</div>
-  <div class="frame-caption tr">UNCLASSIFIED // OFFSHORE SURVEY</div>
-  <div class="frame-caption bl">EXPEDITION: KESTREL-HEX</div>
-  <div class="frame-caption br">ENERGY: 0.3%</div>
+  <div class="frame-caption tl">구역 // 00 · 전이 심해</div>
+  <div class="frame-caption tr">비분류 // 해상 조사</div>
+  <div class="frame-caption bl">탐사: 케스트럴-헥스</div>
+  <div class="frame-caption br">에너지: 0.3%</div>
 
-  <div class="eyebrow">A RAIL SHOOTER IN THE DROWNED DEEP</div>
-  <h1 class="logo">THE<br>GAUNTLET</h1>
-  <div class="tagline">RIDE THE LIGHT DOWN</div>
+  <div class="eyebrow">물에 잠긴 심해의 레일 슈터</div>
+  <h1 class="logo">THE<br>건틀릿</h1>
+  <div class="tagline">빛을 타고 내려가라</div>
   <div class="rule"></div>
-  <p class="story">When the sky abandoned the surface, only the <b>Hollow Deep</b> remembered light. You are <b>Kestrel Hex</b> — last lamp-lighter of the surface — burning a salvage-glider down the Rift toward the <b>Motherlight</b>. The <b>Murk</b> hungers at the edge of your lamp. Keep moving. If you stop, it will know your name.</p>
+  <p class="story">하늘이 지표를 버렸을 때, 오직 <b>텅 빈 심해만이</b> 빛을 기억했습니다. 당신은 <b>케스트럴 헥스</b> 지표의 마지막 점등자로, 구조한 글라이더를 몰고 균열을 따라 <b>어미 빛</b>을 향해 내려갑니다. <b>어둠</b> 이 램프 빛의 가장자리에서 굶주려 있습니다. 계속 움직이세요. 멈추면 그것이 당신의 이름을 알게 됩니다.</p>
 
   <div class="controls-grid">
-    <div class="ctrl"><span class="kbd">MOUSE</span> FLY THE PLANE</div>
-    <div class="ctrl"><span class="kbd">W A S D</span> FINE FLIGHT</div>
-    <div class="ctrl"><span class="kbd">SHIFT</span> LAMP SURGE</div>
-    <div class="ctrl"><span class="kbd">P</span> PAUSE</div>
-    <div class="ctrl"><span class="kbd">M</span> MUTE</div>
-    <div class="ctrl"><span class="kbd">R</span> RESTART</div>
+    <div class="ctrl"><span class="kbd">마우스</span> 기체 조종</div>
+    <div class="ctrl"><span class="kbd">W A S D</span> 미세 조종</div>
+    <div class="ctrl"><span class="kbd">SHIFT</span> 램프 서지</div>
+    <div class="ctrl"><span class="kbd">P</span> 일시정지</div>
+    <div class="ctrl"><span class="kbd">M</span> 음소거</div>
+    <div class="ctrl"><span class="kbd">R</span> 재시작</div>
   </div>
-  <div class="auto-note">AUTO-FIRE IS ALWAYS ON — THE LAMP IS EIGHT VOLTS OF ETERNAL DUTY</div>
+  <div class="auto-note">자동 발사는 항상 켜져 있습니다. 램프는 영원한 임무를 위한 8볼트입니다</div>
 
-  <button class="btn" id="btn-start">Begin Descent</button>
-  <div class="best-line" id="title-best">BEST DESCENT — 0000000</div>
-  <div class="pulse-enter">PRESS ENTER OR CLICK BEGIN</div>
+  <button class="btn" id="btn-start">하강 시작</button>
+  <div class="best-line" id="title-best">최고 하강 · 0000000</div>
+  <div class="pulse-enter">ENTER를 누르거나 시작을 클릭하세요</div>
 
-  <div class="footer-note">MOUSE / KEYBOARD · SOUND ON · THREE SECTORS · ONE MAW</div>
+  <div class="footer-note">마우스 / 키보드 · 소리 켜짐 · 구역 3개 · 아가리 1개</div>
 </div>
 
 <!-- ================= PAUSE ================= -->
 <div id="pause-screen" class="screen hidden">
   <div class="panel">
-    <div class="eyebrow">THE RIFT WAITS FOR NO ONE</div>
-    <h2 class="h-serif">PAUSED</h2>
-    <p class="panel-flavor">Your lamp does not dim. The Murk does not wait.</p>
+    <div class="eyebrow">균열은 누구도 기다리지 않습니다</div>
+    <h2 class="h-serif">일시정지</h2>
+    <p class="panel-flavor">램프는 어두워지지 않습니다. 어둠은 기다리지 않습니다.</p>
     <div class="recap">
-      <span><b>MOUSE / WASD</b> — Fly</span>
-      <span><b>SHIFT</b> — Lamp Surge</span>
-      <span><b>M</b> — Mute</span>
-      <span><b>R</b> — Restart</span>
+      <span><b>마우스 / WASD</b> 비행</span>
+      <span><b>SHIFT</b> 램프 서지</span>
+      <span><b>M</b> 음소거</span>
+      <span><b>R</b> 재시작</span>
     </div>
     <div class="stack">
-      <button class="btn wide" id="btn-resume">Resume Descent</button>
-      <button class="btn btn-ghost wide" id="btn-restart-pause">Restart From Sector 01</button>
-      <button class="btn btn-ghost wide" id="btn-mute-pause">Audio: On</button>
-      <button class="btn btn-ghost wide" id="btn-quit-pause">Abandon Run</button>
+      <button class="btn wide" id="btn-resume">하강 재개</button>
+      <button class="btn btn-ghost wide" id="btn-restart-pause">구역 01부터 다시 시작</button>
+      <button class="btn btn-ghost wide" id="btn-mute-pause">오디오: 켜짐</button>
+      <button class="btn btn-ghost wide" id="btn-quit-pause">출격 포기</button>
     </div>
   </div>
 </div>
 
 <!-- ================= GAME OVER ================= -->
 <div id="gameover-screen" class="screen hidden">
-  <div class="eyebrow red">THE DARK TAKES ITS DUE</div>
-  <h1 class="h-serif crimson" style="font-size:clamp(38px,7vw,74px)">LOST TO THE DEEP</h1>
-  <div class="new-best hidden" id="new-best">NEW BEST DESCENT RECORDED</div>
+  <div class="eyebrow red">어둠이 제 몫을 가져갑니다</div>
+  <h1 class="h-serif crimson" style="font-size:clamp(38px,7vw,74px)">심해에 잃었습니다</h1>
+  <div class="new-best hidden" id="new-best">새 최고 하강 기록</div>
   <div class="stats-grid" id="gameover-stats">
-    <div class="stat"><div class="k">Score</div><div class="v gold" data-stat="score">0</div></div>
-    <div class="stat"><div class="k">Best</div><div class="v" data-stat="best">0</div></div>
-    <div class="stat"><div class="k">Depth Reached</div><div class="v" data-stat="depth">0 m</div></div>
-    <div class="stat"><div class="k">Max Combo</div><div class="v" data-stat="combo">×1</div></div>
-    <div class="stat"><div class="k">Near Misses</div><div class="v" data-stat="near">0</div></div>
-    <div class="stat"><div class="k">Lumen Gates</div><div class="v" data-stat="gates">0</div></div>
-    <div class="stat"><div class="k">Lumen Seeds</div><div class="v" data-stat="seeds">0</div></div>
-    <div class="stat"><div class="k">Time Survived</div><div class="v" data-stat="time">0:00</div></div>
+    <div class="stat"><div class="k">점수</div><div class="v gold" data-stat="score">0</div></div>
+    <div class="stat"><div class="k">최고</div><div class="v" data-stat="best">0</div></div>
+    <div class="stat"><div class="k">도달 깊이</div><div class="v" data-stat="depth">0 m</div></div>
+    <div class="stat"><div class="k">최대 콤보</div><div class="v" data-stat="combo">×1</div></div>
+    <div class="stat"><div class="k">아슬아슬</div><div class="v" data-stat="near">0</div></div>
+    <div class="stat"><div class="k">루멘 게이트</div><div class="v" data-stat="gates">0</div></div>
+    <div class="stat"><div class="k">루멘 씨앗</div><div class="v" data-stat="seeds">0</div></div>
+    <div class="stat"><div class="k">생존 시간</div><div class="v" data-stat="time">0:00</div></div>
   </div>
   <div class="stack" style="margin-top:26px">
-    <button class="btn wide" id="btn-retry">Race Again&nbsp;&nbsp;[R]</button>
-    <button class="btn btn-ghost wide" id="btn-to-title">Return To The Surface Break</button>
+    <button class="btn wide" id="btn-retry">다시 달리기 [R]</button>
+    <button class="btn btn-ghost wide" id="btn-to-title">지표 돌파점으로 돌아가기</button>
   </div>
-  <div class="pulse-enter" style="margin-top:22px">PRESS R TO DESCEND AGAIN</div>
+  <div class="pulse-enter" style="margin-top:22px">R을 눌러 다시 하강하기</div>
 </div>
 
 <!-- ================= VICTORY ================= -->
 <div id="victory-screen" class="screen hidden">
-  <div class="eyebrow gold">THE MAW CLOSES ONCE MORE</div>
-  <h1 class="h-serif goldtext" style="font-size:clamp(38px,7vw,72px)">THE LIGHT HOLDS</h1>
-  <p class="panel-flavor" style="margin-top:14px">You drag the Motherlight&rsquo;s caught heart back up toward the sky that forgot you. Somewhere far above, the empty ocean shivers — and sleeps.</p>
-  <div class="new-best hidden" id="victory-new-best">NEW BEST DESCENT RECORDED</div>
+  <div class="eyebrow gold">아가리가 다시 한 번 닫힙니다</div>
+  <h1 class="h-serif goldtext" style="font-size:clamp(38px,7vw,72px)">빛이 버팁니다</h1>
+  <p class="panel-flavor" style="margin-top:14px">당신은 어미 빛의 붙잡힌 심장을 당신을 잊은 하늘 쪽으로 다시 끌어올립니다. 아주 높은 곳 어딘가에서 텅 빈 바다가 몸을 떨고 잠이 듭니다.</p>
+  <div class="new-best hidden" id="victory-new-best">새 최고 하강 기록</div>
   <div class="stats-grid" id="victory-stats">
-    <div class="stat"><div class="k">Score</div><div class="v gold" data-stat="score">0</div></div>
-    <div class="stat"><div class="k">Best</div><div class="v" data-stat="best">0</div></div>
-    <div class="stat"><div class="k">Depth Reached</div><div class="v" data-stat="depth">0 m</div></div>
-    <div class="stat"><div class="k">Max Combo</div><div class="v" data-stat="combo">×1</div></div>
-    <div class="stat"><div class="k">Near Misses</div><div class="v" data-stat="near">0</div></div>
-    <div class="stat"><div class="k">Lumen Gates</div><div class="v" data-stat="gates">0</div></div>
-    <div class="stat"><div class="k">Lumen Seeds</div><div class="v" data-stat="seeds">0</div></div>
-    <div class="stat"><div class="k">Time Survived</div><div class="v" data-stat="time">0:00</div></div>
+    <div class="stat"><div class="k">점수</div><div class="v gold" data-stat="score">0</div></div>
+    <div class="stat"><div class="k">최고</div><div class="v" data-stat="best">0</div></div>
+    <div class="stat"><div class="k">도달 깊이</div><div class="v" data-stat="depth">0 m</div></div>
+    <div class="stat"><div class="k">최대 콤보</div><div class="v" data-stat="combo">×1</div></div>
+    <div class="stat"><div class="k">아슬아슬</div><div class="v" data-stat="near">0</div></div>
+    <div class="stat"><div class="k">루멘 게이트</div><div class="v" data-stat="gates">0</div></div>
+    <div class="stat"><div class="k">루멘 씨앗</div><div class="v" data-stat="seeds">0</div></div>
+    <div class="stat"><div class="k">생존 시간</div><div class="v" data-stat="time">0:00</div></div>
   </div>
   <div class="stack" style="margin-top:26px">
-    <button class="btn btn-gold wide" id="btn-endless">Carry On — The Endless Dark</button>
-    <button class="btn btn-ghost wide" id="btn-to-title2">Return To The Surface Break</button>
+    <button class="btn btn-gold wide" id="btn-endless">계속하기: 끝없는 어둠</button>
+    <button class="btn btn-ghost wide" id="btn-to-title2">지표 돌파점으로 돌아가기</button>
   </div>
-  <div class="pulse-enter" style="margin-top:22px">THE MURK WILL SOON LEARN YOUR NAME</div>
+  <div class="pulse-enter" style="margin-top:22px">어둠은 곧 당신의 이름을 알게 될 것입니다</div>
 </div>
 
-<div id="webgl-error"><div>THE RIFT CANNOT BE RENDERED.<br><br>The renderer failed to start.<br>Hard-refresh, or try another browser.</div></div>
+<div id="webgl-error"><div>균열을 렌더링할 수 없습니다.<br><br>렌더러를 시작하지 못했습니다.<br>강력 새로고침을 하거나 다른 브라우저를 써 보세요.</div></div>
 
 <script>
 'use strict';
@@ -564,17 +564,17 @@ const AudioSys=(function(){
 const STAGE_ENDS=[900,2000,3300];
 const BOSS_DEPTH=3300;
 const STAGES=[
-  { name:'THE TWILIGHT GARDENS', sub:'SECTOR 01 — CORAL GARDENS OF A DYING SUN', sector:'01 · Twilight Gardens',
+  { name:'황혼의 정원', sub:'구역 01 · 지는 태양의 산호 정원', sector:'01 · Twilight Gardens',
     fog:0x062326, fogDensity:0.0115, sky:0x2e6b60, ground:0x02080a, hemi:0.75, dirColor:0xcfffe9, dirInt:0.55,
     sun:0xffd98a, floor:0x10503f, wall:0x14332e, planktonA:0x3dffc0, planktonB:0x1ad0a0,
     speed:40, enemyInterval:1.55, obstacleInterval:1.6, gateInterval:2.5, ventInterval:0,
     weights:[['eel',5],['lantern',2],['shard',1]] },
-  { name:'THE SIREN RIFF', sub:'SECTOR 02 — THE REEF-ARCHES SING WHEN YOU PASS', sector:'02 · The Siren Riff',
+  { name:'세이렌의 리프', sub:'구역 02 · 지나갈 때 암초 아치가 노래합니다', sector:'02 · The Siren Riff',
     fog:0x1d0b31, fogDensity:0.014, sky:0x5b2e86, ground:0x07030d, hemi:0.72, dirColor:0xe6b8ff, dirInt:0.5,
     sun:0xff6ad5, floor:0x3d1d5e, wall:0x2b1746, planktonA:0xff7ad9, planktonB:0xb44dff,
     speed:54, enemyInterval:1.15, obstacleInterval:1.25, gateInterval:2.3, ventInterval:0,
     weights:[['eel',3],['shard',3],['lantern',2],['jelly',2]] },
-  { name:'THE MOTHERLIGHT MAW', sub:'SECTOR 03 — GEOTHERMAL FURY AT THE MOUTH OF THE DEEP', sector:'03 · The Motherlight Maw',
+  { name:'어미 빛 아가리', sub:'구역 03 · 심해 입구의 지열 분노', sector:'03 · The Motherlight Maw',
     fog:0x2b0c04, fogDensity:0.0165, sky:0x8a3a16, ground:0x0a0402, hemi:0.72, dirColor:0xffb070, dirInt:0.55,
     sun:0xff8a3a, floor:0x54240f, wall:0x3a1a10, planktonA:0xffb35c, planktonB:0xff6a2a,
     speed:68, enemyInterval:0.95, obstacleInterval:1.05, gateInterval:2.15, ventInterval:0.85,
@@ -1315,7 +1315,7 @@ function spawnBoss(){
   state.bossOnScene=true;
   $('boss-bar').classList.add('visible');
   $('bp-fill').style.height='100%';
-  showBanner('THE DROWNED MAW-KING','HE AWAITS YOUR FEEDING');
+  showBanner('물에 잠긴 아가리왕','그가 당신의 먹이를 기다립니다');
   AudioSys.sfx.roar();
   state.shake=1.15;
   state.slowT=1.5; state.slowRate=0.3;
@@ -1363,7 +1363,7 @@ function updateBoss(dt, rdt){
       } else {
         state.sinceBoss=0; state.bossCycle++;
         state.hull=Math.min(state.maxHull, state.hull+30);
-        showBanner('THE MAW REMEMBERS','IT WILL RETURN — CARRY YOUR LAMP');
+        showBanner('아가리는 기억합니다','그것은 돌아옵니다. 램프를 들고 가세요');
         AudioSys.startMusic(2,false);
         spawnPopup('MAW-KING SEVERED  +15000','gold big');
         // seed rain
@@ -1456,7 +1456,7 @@ function updateBoss(dt, rdt){
     B.stateT-=rdt;
     // lunge contact damage
     if(B.pattern==='lunge' && !B.lungeDone && B.z>-26){
-      if(dist2D(state.x,state.y,B.x,B.y)<4.3){ hurtPlayer(32,'MAW CONTACT'); B.lungeDone=true; }
+      if(dist2D(state.x,state.y,B.x,B.y)<4.3){ hurtPlayer(32,'아가리 접촉'); B.lungeDone=true; }
     }
     // beam damage: distance from player to beam line
     if(B.pattern==='beam' && B.beamDir && B.stateT>0.12 && !B.beamHitPlayer){
@@ -1465,7 +1465,7 @@ function updateBoss(dt, rdt){
       const along=B.beamDir.x*px + B.beamDir.y*py;
       if(cross<1.12 && along>0){
         B.beamHitPlayer=true;
-        hurtPlayer(26,'MAW BEAM');
+        hurtPlayer(26,'아가리 광선');
       }
     }
     if(B.stateT<=0){
@@ -1484,7 +1484,7 @@ function updateBoss(dt, rdt){
   if(B.phase===1 && B.hp<=B.maxHp*0.5){
     B.phase=2;
     B.atkTimer=1.1;
-    showBanner('THE MAW ITSELF FLARES','PHASE II — IT HUNTS WISER');
+    showBanner('아가리 자체가 번뜩입니다','2단계: 더 영리하게 사냥한다');
     AudioSys.sfx.roar();
     state.shake=1.0;
     flashWhite(0.28);
@@ -1686,7 +1686,7 @@ function addCombo(n){
   if(newMult>state.mult){ state.mult=newMult; state.maxMult=Math.max(state.maxMult,newMult); }
 }
 function resetCombo(silent){
-  if(state.combo>=8 && !silent){ spawnPopup('COMBO LOST','grey'); AudioSys.sfx.comboLost(); }
+  if(state.combo>=8 && !silent){ spawnPopup('콤보 상실','grey'); AudioSys.sfx.comboLost(); }
   state.combo=0; state.comboTimer=0; state.mult=1;
 }
 function hurtPlayer(amount, source){
@@ -1752,7 +1752,7 @@ function continueEndless(){
   hideAllScreens();
   setHudVisible(true);
   state.sinceBoss=0;
-  showBanner('THE ENDLESS DARK','THE MURK NEVER RESTS');
+  showBanner('끝없는 어둠','어둠은 쉬지 않습니다');
   AudioSys.startMusic(2,false);
 }
 function toTitle(){
@@ -1805,7 +1805,7 @@ function startGame(){
   els.bossProgress.classList.remove('visible');
   els.hintBar.classList.remove('fade');
   els.hintBar.textContent='MOUSE / WASD — FLY  ·  AUTO-FIRE IS ON  ·  SHIFT — LAMP SURGE';
-  showBanner('SECTOR 01','THE TWILIGHT GARDENS');
+  showBanner('구역 01','황혼의 정원');
   AudioSys.startMusic(0,false);
   updateHud();
 }
@@ -1836,7 +1836,7 @@ function updateMuteButtons(){
     if(on&&off){ on.style.display=m?'none':'block'; off.style.display=m?'block':'none'; }
   }
   const pb=$('btn-mute-pause');
-  if(pb) pb.textContent = m ? 'Audio: Off' : 'Audio: On';
+  if(pb) pb.textContent = m ? '오디오: 꺼짐' : '오디오: 켜짐';
 }
 function handleEnter(){
   if(mode==='title'){ startGame(); }
@@ -2117,7 +2117,7 @@ function updateEnemies(dt){
     if(Math.abs(e.z)<1.15 && state.invulnT<=0 && getPlayerHittable()){
       const d=dist2D(e.x,e.y,player.x,player.y);
       if(d<e.r+0.52){
-        hurtPlayer(e.dmg,'MURK CONTACT');
+        hurtPlayer(e.dmg,'어둠 접촉');
         // kill the attacker on contact
         spawnBurst(e.x,e.y,e.z,e.color,10,5,0.6,1,3);
         scene.remove(e.mesh);
@@ -2146,7 +2146,7 @@ function updateObstacles(dt){
     }
     if(Math.abs(o.z)<1.05 && state.invulnT<=0 && mode==='playing'){
       const d=dist2D(o.x,o.cy,player.x,player.y);
-      if(d<o.r+0.5){ hurtPlayer(24, o.stalactite?'STALACTITE IMPACT':'SPIRE IMPACT'); }
+      if(d<o.r+0.5){ hurtPlayer(24, o.stalactite?'종유석 충돌':'첨탑 충돌'); }
     }
     if(o.z>9){ scene.remove(o.mesh); obstacles.splice(i,1); }
   }
@@ -2182,7 +2182,7 @@ function updateEnemyShots(dt){
     if(Math.abs(s.z)<1.0 && state.invulnT<=0 && mode==='playing'){
       const d=dist2D(s.x,s.y,player.x,player.y);
       if(d<s.r+0.5){
-        hurtPlayer(s.dmg,'MURK BLAST');
+        hurtPlayer(s.dmg,'어둠 폭발');
         spawnBurst(s.x,s.y,s.z,0xd06bff,9,4.5,0.5,0,3);
         scene.remove(s.mesh); enemyShots.splice(i,1); continue;
       }
@@ -2211,7 +2211,7 @@ function updatePickups(dt){
         AudioSys.sfx.pickup();
         spawnBurst(p.x,p.mesh.position.y,p.z,0xffd257,12,4.6,0.7,1.6,2.4);
         const sp=screenPos(p.x,p.mesh.position.y,p.z);
-        spawnPopup('+LUMEN'+(healed>0?'  +'+Math.round(healed)+' HULL':''),'gold',sp.x,sp.y);
+        spawnPopup('+루멘'+(healed>0?'  +'+Math.round(healed)+' HULL':''),'gold',sp.x,sp.y);
         scene.remove(p.mesh); pickups.splice(i,1); continue;
       }
     }
@@ -2283,7 +2283,7 @@ function updateVents(dt){
       if(Math.abs(v.z)<1.35 && !v.hitDone && state.invulnT<=0 && mode==='playing'){
         if(dist2D(v.x,-1.0,player.x,player.y)<1.25){
           v.hitDone=true;
-          hurtPlayer(20,'VENT BURST');
+          hurtPlayer(20,'분출구 폭발');
         }
       }
       if(v.t<=0){
@@ -2333,11 +2333,11 @@ function updateStageProgress(dt){
   }
 }
 const HINT_LIST=[
-  {depth:55, text:'SHIFT — HOLD TO LAMP SURGE'},
-  {depth:190, text:'YOU DO NOT NEED TO AIM — FIRE IS ALWAYS ON'},
-  {depth:330, text:'SPIRES AND STALACTITES DO NOT SHOOT BACK — LEARN TO SEE THEM'},
-  {depth:520, text:'THREAD THE TEAL RINGS — CENTER STRIKES THE LUMEN'},
-  {depth:760, text:'THE MURK FEEDS ON GLOW — BRIGHTER LAMP, LARGER HUNTER'}
+  {depth:55, text:'SHIFT 유지: 램프 서지'},
+  {depth:190, text:'조준할 필요가 없습니다. 발사는 항상 켜져 있습니다'},
+  {depth:330, text:'첨탑과 종유석은 쏘지 않습니다. 보는 법을 익히세요'},
+  {depth:520, text:'청록 고리를 통과하세요. 중앙이 루멘을 때립니다'},
+  {depth:760, text:'어둠은 빛을 먹고 자랍니다. 램프가 밝을수록 사냥꾼도 커집니다'}
 ];
 const MILESTONES=[
   {at:1500, text:'1500 — THE MURK NOTICES YOU'},
@@ -2407,7 +2407,7 @@ function updateSpawning(dt){
       for(let k=0;k<n;k++){
         spawnEnemy('eel',{x:side*rand(4.4,5.6)+rand(-0.6,0.6), y:rand(-0.6,3.3), z:-150-k*3.4});
       }
-      spawnPopup('THE EELPACK HUNGERS','magenta');
+      spawnPopup('뱀장어 떼가 굶주려 있습니다','magenta');
     }
   }
 }

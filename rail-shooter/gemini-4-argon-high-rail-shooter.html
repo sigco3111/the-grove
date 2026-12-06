@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>CODEX INCENDIA: THE LAST ILLUMINATOR</title>
+<title>코덱스 인센디아: 마지막 점등자</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -173,8 +173,8 @@ canvas {
     <!-- Left: Integrity (4 Porcelain Wing Seals) & Weave Dash Gauge -->
     <div class="manuscript-panel rounded-lg px-3.5 py-2.5 flex flex-col gap-1.5 min-w-[230px]">
       <div class="flex items-center justify-between">
-        <span class="text-[10px] tracking-[0.22em] text-amber-200/80 uppercase">Porcelain Seals</span>
-        <span id="skating-status" class="text-[10px] tracking-widest text-amber-400 font-bold">AIRBORNE</span>
+        <span class="text-[10px] tracking-[0.22em] text-amber-200/80 uppercase">도자기 인장</span>
+        <span id="skating-status" class="text-[10px] tracking-widest text-amber-400 font-bold">공중</span>
       </div>
       <!-- 4 Wing Seals SVG Icons -->
       <div id="health-seals" class="flex items-center gap-2.5 py-0.5">
@@ -183,8 +183,8 @@ canvas {
       <!-- Dash / Weave Cooldown Bar -->
       <div class="mt-0.5">
         <div class="flex justify-between text-[9px] tracking-[0.18em] text-amber-100/70 mb-0.5">
-          <span>GILDED WEAVE [SHIFT / R-CLICK]</span>
-          <span id="dash-status-text" class="text-amber-300 font-bold">READY</span>
+          <span>금빛 엮기 [SHIFT / 우클릭]</span>
+          <span id="dash-status-text" class="text-amber-300 font-bold">준비</span>
         </div>
         <div class="w-full h-1.5 bg-black/80 rounded-full overflow-hidden border border-amber-500/30">
           <div id="dash-bar" class="h-full bg-gradient-to-r from-amber-500 to-yellow-200 w-full transition-all duration-75"></div>
@@ -195,29 +195,29 @@ canvas {
     <!-- Center: Folio Progress & Dynamic Stage Indicator -->
     <div class="manuscript-panel rounded-lg px-4 py-2 flex flex-col items-center min-w-[260px] sm:min-w-[320px]">
       <div class="flex items-center gap-2 text-xs tracking-[0.22em] text-amber-300 font-bold">
-        <span id="hud-folio-num">FOLIO I</span>
+        <span id="hud-folio-num">폴리오 I</span>
         <span class="text-amber-500/50">•</span>
-        <span id="hud-folio-name" class="text-amber-100">THE RUBRICATION PLAINS</span>
+        <span id="hud-folio-name" class="text-amber-100">주서 평원</span>
       </div>
       <div class="w-full h-2 bg-black/80 rounded-full overflow-hidden border border-amber-500/40 mt-1.5 relative">
         <div id="folio-progress-bar" class="h-full bg-gradient-to-r from-red-700 via-amber-500 to-yellow-200 w-0 transition-all duration-150"></div>
       </div>
       <div class="flex justify-between w-full text-[9px] tracking-widest text-amber-200/60 mt-1">
         <span>SCROLL VELOCITY: <strong id="hud-speed" class="text-amber-200">140</strong> ELLS/S</span>
-        <span id="hud-loop-badge" class="text-amber-400 font-bold hidden">ENCORE I</span>
+        <span id="hud-loop-badge" class="text-amber-400 font-bold hidden">앙코르 I</span>
       </div>
     </div>
 
     <!-- Right: Score, High Score & Marginalia Graze Multiplier -->
     <div class="manuscript-panel rounded-lg px-4 py-2.5 flex items-center gap-4">
       <div class="text-right">
-        <div class="text-[10px] tracking-[0.2em] text-amber-200/70">ILLUMINATION SCORE</div>
+        <div class="text-[10px] tracking-[0.2em] text-amber-200/70">채색 점수</div>
         <div id="hud-score" class="text-xl sm:text-2xl font-black tracking-wider text-amber-100 tabular-nums">0000000</div>
-        <div class="text-[9px] tracking-[0.18em] text-amber-400/80">HIGH CODEX: <span id="hud-highscore" class="tabular-nums">0005000</span></div>
+        <div class="text-[9px] tracking-[0.18em] text-amber-400/80">최고 코덱스: <span id="hud-highscore" class="tabular-nums">0005000</span></div>
       </div>
       <div class="h-10 w-[1px] bg-amber-500/30"></div>
       <div class="flex flex-col items-center justify-center min-w-[68px]">
-        <div class="text-[9px] tracking-[0.18em] text-amber-300">GRAZE MULT</div>
+        <div class="text-[9px] tracking-[0.18em] text-amber-300">스침 배율</div>
         <div id="hud-multiplier" class="text-xl sm:text-2xl font-black text-yellow-300 tabular-nums">1.0x</div>
         <div class="w-14 h-1 bg-black/70 rounded-full overflow-hidden border border-amber-500/30 mt-0.5">
           <div id="graze-meter-bar" class="h-full bg-amber-300 w-0"></div>
@@ -230,15 +230,15 @@ canvas {
   <!-- Center Stage Banner & Boss Warning / Boss Health Bar -->
   <div class="flex flex-col items-center justify-center my-auto pointer-events-none px-4">
     <div id="stage-banner" class="opacity-0 transform -translate-y-4 text-center max-w-xl">
-      <div id="banner-subtitle" class="text-xs sm:text-sm tracking-[0.38em] text-amber-400 uppercase mb-1 font-bold">UNFURLING FOLIO I</div>
-      <div id="banner-title" class="text-2xl sm:text-4xl md:text-5xl font-black title-gold-text tracking-wider">THE RUBRICATION PLAINS</div>
+      <div id="banner-subtitle" class="text-xs sm:text-sm tracking-[0.38em] text-amber-400 uppercase mb-1 font-bold">폴리오 I 펼치는 중</div>
+      <div id="banner-title" class="text-2xl sm:text-4xl md:text-5xl font-black title-gold-text tracking-wider">주서 평원</div>
       <div class="h-[1px] w-64 mx-auto bg-gradient-to-r from-transparent via-amber-400 to-transparent my-2"></div>
-      <div id="banner-verse" class="serif-italic italic text-base sm:text-lg text-amber-100/90">"Skate low to inscribe the gold; soar high to evade the brass."</div>
+      <div id="banner-verse" class="serif-italic italic text-base sm:text-lg text-amber-100/90">"낮게 미끄러져 금을 새기고, 높이 날아 황동을 피하세요."</div>
     </div>
 
     <!-- Boss Telegraph Prompt -->
     <div id="boss-telegraph-alert" class="hidden mt-4 px-5 py-1.5 rounded border border-red-500/80 bg-red-950/85 text-red-200 text-xs sm:text-sm tracking-[0.28em] font-bold uppercase shadow-lg animate-pulse">
-      ⚠ CENSOR TELEGRAPH: REDACTION SWEEP ⚠
+      ⚠ 검열 예고: 삭제 소탕 ⚠
     </div>
   </div>
 
@@ -248,8 +248,8 @@ canvas {
     <div id="boss-hud" class="hidden manuscript-panel rounded-lg px-5 py-2.5 w-full max-w-2xl mx-auto border-red-500/60">
       <div class="flex justify-between items-baseline mb-1">
         <div>
-          <span class="text-xs sm:text-sm font-black tracking-[0.2em] text-red-400">INDEX LIBRORUM: THE GRAND CENSOR</span>
-          <span id="boss-phase-label" class="ml-2 text-[10px] tracking-widest text-amber-200/80 serif-italic italic">— Phase I: The Redaction Sweeps</span>
+          <span class="text-xs sm:text-sm font-black tracking-[0.2em] text-red-400">금서 목록: 대검열관</span>
+          <span id="boss-phase-label" class="ml-2 text-[10px] tracking-widest text-amber-200/80 serif-italic italic">1단계: 삭제 소탕</span>
         </div>
         <span id="boss-hp-percent" class="text-xs font-bold text-amber-200 tabular-nums">100%</span>
       </div>
@@ -261,17 +261,17 @@ canvas {
     <!-- Bottom Utility Controls -->
     <div class="flex items-center justify-between text-[10px] tracking-[0.16em] text-amber-200/75">
       <div class="manuscript-panel rounded px-3 py-1.5 hidden sm:flex items-center gap-3 pointer-events-auto">
-        <span>CONTROL: <strong id="hud-input-mode" class="text-amber-300">MOUSE / KEYS AUTO</strong></span>
+        <span>조작: <strong id="hud-input-mode" class="text-amber-300">마우스 / 키 자동</strong></span>
         <span class="text-amber-500/40">|</span>
-        <button id="btn-autofire" class="hover:text-white transition-colors cursor-pointer">AUTO-ILLUMINATE [F]: <strong id="autofire-state" class="text-amber-300">ON</strong></button>
+        <button id="btn-autofire" class="hover:text-white transition-colors cursor-pointer">자동 채색 [F]: <strong id="autofire-state" class="text-amber-300">켜짐</strong></button>
       </div>
 
       <div class="flex items-center gap-2 ml-auto pointer-events-auto">
         <button id="btn-mute" class="manuscript-panel rounded px-3 py-1.5 hover:border-amber-300 transition-colors cursor-pointer flex items-center gap-1.5">
-          <span id="mute-icon">♪</span> <span id="mute-label">AUDIO: ON [M]</span>
+          <span id="mute-icon">♪</span> <span id="mute-label">오디오: 켜짐 [M]</span>
         </button>
         <button id="btn-pause" class="manuscript-panel rounded px-3 py-1.5 hover:border-amber-300 transition-colors cursor-pointer">
-          PAUSE [P / ESC]
+          일시정지 [P / ESC]
         </button>
       </div>
     </div>
@@ -287,102 +287,102 @@ canvas {
     <div class="absolute bottom-3 right-4 text-amber-500/40 text-lg">✦</div>
 
     <div class="text-[11px] sm:text-xs tracking-[0.36em] text-amber-400 font-bold uppercase mb-1">
-      ANNO DOMINI MCCCXLVIII • A SPACE HARRIER DESCENDANT
+      주님의 해 1348년 · 스페이스 해리어의 후예
     </div>
     <h1 class="text-3xl sm:text-5xl md:text-6xl font-black title-gold-text tracking-wider leading-tight">
-      CODEX INCENDIA
+      코덱스 인센디아
     </h1>
     <div class="text-sm sm:text-base tracking-[0.28em] text-amber-200 font-bold mt-1 mb-3">
-      THE LAST ILLUMINATOR
+      마지막 점등자
     </div>
 
     <p class="serif-italic italic text-amber-100/85 text-base sm:text-lg max-w-xl mx-auto leading-relaxed mb-5">
-      You are <strong class="text-amber-300 not-italic">The Quill-Strider</strong>—an articulated porcelain and gold-leaf seraph racing across the Great Scroll before the Grand Censor's apocalyptic fire consumes the final page of human memory.
+      당신은 <strong class="text-amber-300 not-italic">깃펜 질주자</strong>대검열관의 종말의 불이 마지막 쪽을 삼키기 전에 거대한 두루마리를 가로질러 달리는, 관절이 있는 도자기와 금박의 세라핌
     </p>
 
     <!-- Mechanics & Controls Breakdown Grid -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-left mb-6">
       <div class="bg-black/50 border border-amber-500/30 rounded-lg p-3">
-        <div class="text-[10px] tracking-[0.2em] text-amber-400 font-bold mb-1">I. SOAR OR SKATE</div>
+        <div class="text-[10px] tracking-[0.2em] text-amber-400 font-bold mb-1">I. 날거나 미끄러지기</div>
         <p class="text-[11px] text-amber-100/80 leading-normal">
-          Guide with <strong class="text-white">Mouse</strong> or <strong class="text-white">WASD / Arrows</strong>. Skim low on the parchment to skate and trail gold ink; soar high to vault over dividers.
+          조종: <strong class="text-white">마우스</strong> 또는 <strong class="text-white">WASD / 방향키</strong>. 양피지 위를 낮게 스치면 미끄러지며 금빛 잉크를 남기고, 높이 날면 구분선을 뛰어넘습니다.
         </p>
       </div>
       <div class="bg-black/50 border border-amber-500/30 rounded-lg p-3">
-        <div class="text-[10px] tracking-[0.2em] text-amber-400 font-bold mb-1">II. PIERCE & DODGE</div>
+        <div class="text-[10px] tracking-[0.2em] text-amber-400 font-bold mb-1">II. 꿰뚫고 피하기</div>
         <p class="text-[11px] text-amber-100/80 leading-normal">
-          <strong class="text-white">Left-Click / Space</strong> (or Auto-Fire) shatters Errata Moths & Gargoyles. Solid <strong class="text-amber-300">Brass Nibs & Wax Monoliths</strong> deflect shots—dodge them!
+          <strong class="text-white">좌클릭 / Space</strong> (또는 자동 발사)로 오류 나방과 가고일을 부숩니다. 단단한 <strong class="text-amber-300">황동 펜촉과 밀랍 기둥은</strong> 탄을 튕겨 냅니다. 피하세요!
         </p>
       </div>
       <div class="bg-black/50 border border-amber-500/30 rounded-lg p-3">
-        <div class="text-[10px] tracking-[0.2em] text-amber-400 font-bold mb-1">III. GRAZE & WEAVE</div>
+        <div class="text-[10px] tracking-[0.2em] text-amber-400 font-bold mb-1">III. 스치고 엮기</div>
         <p class="text-[11px] text-amber-100/80 leading-normal">
-          Skim perilously close to hazards for a <strong class="text-yellow-300">Marginalia Graze</strong> multiplier boost. Press <strong class="text-white">Shift / Right-Click</strong> for an i-frame Gilded Weave.
+          위험물에 아슬아슬하게 붙어서 <strong class="text-yellow-300">여백 스침</strong> 배율 보너스를 얻으세요. <strong class="text-white">Shift / 우클릭</strong> 를 누르면 무적 프레임의 금빛 엮기를 씁니다.
         </p>
       </div>
     </div>
 
     <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
       <button id="btn-start-game" class="gilded-btn px-8 py-3.5 rounded-lg text-sm sm:text-base tracking-[0.24em] w-full sm:w-auto">
-        ✦ IGNITE THE SCROLL ✦
+        ✦ 두루마리에 불 붙이기 ✦
       </button>
     </div>
 
     <div class="mt-4 flex items-center justify-center gap-6 text-[11px] tracking-[0.2em] text-amber-300/75">
-      <span>HIGH CODEX: <strong id="title-highscore" class="text-amber-200">0005000</strong></span>
+      <span>최고 코덱스: <strong id="title-highscore" class="text-amber-200">0005000</strong></span>
       <span>•</span>
-      <span>60FPS GLSL + PROCEDURAL BAROQUE SYNTH</span>
+      <span>60FPS GLSL + 절차적 바로크 신스</span>
     </div>
   </div>
 </div>
 
 <div id="pause-modal" class="fixed inset-0 z-30 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
   <div class="manuscript-panel rounded-2xl max-w-md w-full p-7 text-center">
-    <div class="text-xs tracking-[0.3em] text-amber-400 mb-1">CHRONICLE SUSPENDED</div>
-    <h2 class="text-3xl font-black title-gold-text mb-4">SCROLL PAUSED</h2>
+    <div class="text-xs tracking-[0.3em] text-amber-400 mb-1">연대기 정지</div>
+    <h2 class="text-3xl font-black title-gold-text mb-4">두루마리 일시정지</h2>
     <p class="serif-italic italic text-amber-100/80 text-base mb-6">
-      The embers wait in suspended animation above the vellum.
+      불씨가 양피지 위에서 멈춘 채 기다립니다.
     </p>
     <div class="flex flex-col gap-3">
-      <button id="btn-resume" class="gilded-btn py-3 rounded-lg text-xs tracking-[0.24em]">RESUME ILLUMINATION [P / ESC]</button>
-      <button id="btn-pause-restart" class="manuscript-panel py-2.5 rounded-lg text-xs tracking-[0.2em] text-amber-200 hover:border-amber-300 cursor-pointer">RESTART FOLIO I [R]</button>
+      <button id="btn-resume" class="gilded-btn py-3 rounded-lg text-xs tracking-[0.24em]">채색 재개 [P / ESC]</button>
+      <button id="btn-pause-restart" class="manuscript-panel py-2.5 rounded-lg text-xs tracking-[0.2em] text-amber-200 hover:border-amber-300 cursor-pointer">폴리오 I 다시 시작 [R]</button>
     </div>
   </div>
 </div>
 
 <div id="gameover-modal" class="fixed inset-0 z-30 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
   <div class="manuscript-panel rounded-2xl max-w-lg w-full p-7 text-center">
-    <div id="gameover-kicker" class="text-xs tracking-[0.32em] text-red-400 font-bold uppercase mb-1">THE PORCELAIN SHATTERS</div>
-    <h2 id="gameover-title" class="text-3xl sm:text-4xl font-black title-gold-text mb-2">CONSUMED BY ERRATA</h2>
+    <div id="gameover-kicker" class="text-xs tracking-[0.32em] text-red-400 font-bold uppercase mb-1">도자기가 산산이 부서집니다</div>
+    <h2 id="gameover-title" class="text-3xl sm:text-4xl font-black title-gold-text mb-2">오류에 삼켜짐</h2>
     <p id="gameover-epitaph" class="serif-italic italic text-amber-100/85 text-base mb-5">
-      "Though the quill broke upon the brass, the verses inscribed in gold endure."
+      "깃펜은 황동 위에서 부러졌지만, 금으로 새긴 시구는 남습니다."
     </p>
 
     <div class="grid grid-cols-2 gap-2.5 text-left mb-6 bg-black/60 p-4 rounded-xl border border-amber-500/30">
       <div>
-        <div class="text-[10px] tracking-[0.18em] text-amber-400/80">FINAL ILLUMINATION</div>
+        <div class="text-[10px] tracking-[0.18em] text-amber-400/80">최종 채색</div>
         <div id="end-score" class="text-2xl font-black text-amber-100 tabular-nums">0</div>
       </div>
       <div>
-        <div class="text-[10px] tracking-[0.18em] text-amber-400/80">PEAK GRAZE MULT</div>
+        <div class="text-[10px] tracking-[0.18em] text-amber-400/80">최고 스침 배율</div>
         <div id="end-mult" class="text-2xl font-black text-yellow-300 tabular-nums">1.0x</div>
       </div>
       <div>
-        <div class="text-[10px] tracking-[0.18em] text-amber-400/80">MARGINALIA GRAZES</div>
+        <div class="text-[10px] tracking-[0.18em] text-amber-400/80">여백 스침</div>
         <div id="end-grazes" class="text-lg font-bold text-amber-200 tabular-nums">0</div>
       </div>
       <div>
-        <div class="text-[10px] tracking-[0.18em] text-amber-400/80">ERRATA ILLUMINATED</div>
+        <div class="text-[10px] tracking-[0.18em] text-amber-400/80">채색한 오류</div>
         <div id="end-kills" class="text-lg font-bold text-amber-200 tabular-nums">0</div>
       </div>
       <div class="col-span-2 pt-1 border-t border-amber-500/20 flex justify-between items-center">
-        <span class="text-[10px] tracking-[0.18em] text-amber-400/80">CHRONICLE REACHED</span>
-        <span id="end-folio" class="text-xs font-bold tracking-widest text-amber-200">FOLIO I</span>
+        <span class="text-[10px] tracking-[0.18em] text-amber-400/80">도달한 연대기</span>
+        <span id="end-folio" class="text-xs font-bold tracking-widest text-amber-200">폴리오 I</span>
       </div>
     </div>
 
     <button id="btn-restart" class="gilded-btn w-full py-3.5 rounded-lg text-sm tracking-[0.24em]">
-      ✦ INSCRIBE ANEW [R / SPACE] ✦
+      ✦ 다시 새기기 [R / SPACE] ✦
     </button>
   </div>
 </div>
@@ -899,8 +899,8 @@ const SCROLL_FRAGMENT_SHADER = `
 const FOLIO_THEMES = [
   {
     id: 1,
-    num: 'FOLIO I',
-    name: 'THE RUBRICATION PLAINS',
+    num: '폴리오 I',
+    name: '주서 평원',
     verse: '"Skate low to inscribe the gold; soar high to evade the brass."',
     vellum: new THREE.Color(0xf2e3c2),
     ink: new THREE.Color(0x2d1c12),
@@ -912,9 +912,9 @@ const FOLIO_THEMES = [
   },
   {
     id: 2,
-    num: 'FOLIO II',
-    name: 'THE NOCTURNE OF IRON GALL',
-    verse: '"Beneath the astrolabe vault, Censor Shears sever the stars."',
+    num: '폴리오 II',
+    name: '철 갈 가루의 야상곡',
+    verse: '"아스트롤라베 천장 아래에서 검열관의 가위가 별을 끊습니다."',
     vellum: new THREE.Color(0x132238),
     ink: new THREE.Color(0x5282b8),
     gold: new THREE.Color(0xdbe8ff),
@@ -925,9 +925,9 @@ const FOLIO_THEMES = [
   },
   {
     id: 3,
-    num: 'FOLIO III',
-    name: 'THE PALIMPSEST INFERNO',
-    verse: '"The parchment burns to ash—outfly the Grand Censor\'s wrath!"',
+    num: '폴리오 III',
+    name: '팔림프세스트 지옥',
+    verse: '"양피지가 재로 타 버립니다. 대검열관의 분노보다 빨리 날아가세요!"',
     vellum: new THREE.Color(0x1f1210),
     ink: new THREE.Color(0x8c2318),
     gold: new THREE.Color(0xff9b26),
@@ -1316,7 +1316,7 @@ class CodexIncendiaGame {
       const ny = -(e.clientY / window.innerHeight) * 2 + 1;
       if (Math.hypot(nx - this.mouseNorm.x, ny - this.mouseNorm.y) > 0.008) {
         this.mouseActive = true;
-        document.getElementById('hud-input-mode').textContent = 'MOUSE ANALOG';
+        document.getElementById('hud-input-mode').textContent = '마우스 아날로그';
       }
       this.mouseNorm.x = nx;
       this.mouseNorm.y = ny;
@@ -1353,13 +1353,13 @@ class CodexIncendiaGame {
 
   handleMuteToggle() {
     const isMuted = this.audio.toggleMute();
-    document.getElementById('mute-label').textContent = isMuted ? 'AUDIO: MUTED [M]' : 'AUDIO: ON [M]';
+    document.getElementById('mute-label').textContent = isMuted ? '오디오: 음소거 [M]' : '오디오: 켜짐 [M]';
     document.getElementById('mute-icon').textContent = isMuted ? '✕' : '♪';
   }
 
   toggleAutoFire() {
     this.autoFire = !this.autoFire;
-    document.getElementById('autofire-state').textContent = this.autoFire ? 'ON' : 'HOLD SPACE/CLICK';
+    document.getElementById('autofire-state').textContent = this.autoFire ? 'ON' : 'Space/클릭 유지';
   }
 
   togglePause() {
@@ -1541,7 +1541,7 @@ class CodexIncendiaGame {
 
     // Burst of gold feathers around player
     this.spawnBurstParticles(this.playerPos, 16, 0xffe875, 14);
-    this.spawnWorldPopup(this.playerPos.clone().add(new THREE.Vector3(0, 1.4, 0)), 'GILDED WEAVE!', 'text-amber-200 text-xs');
+    this.spawnWorldPopup(this.playerPos.clone().add(new THREE.Vector3(0, 1.4, 0)), '금빛 엮기!', 'text-amber-200 text-xs');
   }
 
   firePlayerBolt() {
@@ -1817,9 +1817,9 @@ class CodexIncendiaGame {
     this.audio.currentMode = 3;
     this.audio.sfxBossBell();
     this.showStageBanner(
-      'SUPREME INQUISITOR OF THE GREAT SCROLL',
-      'INDEX LIBRORUM: THE GRAND CENSOR',
-      '"Every unapproved thought shall be redacted in iron and fire!"'
+      '대두루마리의 최고 종교재판관',
+      '금서 목록: 대검열관',
+      '"승인되지 않은 모든 생각은 쇠와 불로 삭제되리라!"'
     );
 
     const bossHud = document.getElementById('boss-hud');
@@ -1903,7 +1903,7 @@ class CodexIncendiaGame {
       b.subState = 'IDLE';
       b.stateTimer = 1.4;
       this.audio.sfxBossBell();
-      document.getElementById('boss-phase-label').textContent = '— Phase II: The Twin Quills & Wax Barrage';
+      document.getElementById('boss-phase-label').textContent = '2단계: 쌍둥이 깃펜과 밀랍 탄막';
       this.spawnBurstParticles(b.mesh.position, 28, 0xf0be46, 26);
     } else if (hpRatio < 0.34 && b.phase === 2) {
       b.phase = 3;
@@ -1912,7 +1912,7 @@ class CodexIncendiaGame {
       b.maskGroup.visible = false; // Shatter the porcelain mask!
       this.audio.sfxBossBell();
       this.audio.sfxEnemyDestroy(true);
-      document.getElementById('boss-phase-label').textContent = '— Phase III: The Final Errata';
+      document.getElementById('boss-phase-label').textContent = '3단계: 마지막 정오표';
       this.spawnBurstParticles(b.mesh.position, 45, 0xff2a38, 32);
     }
 
@@ -2070,7 +2070,7 @@ class CodexIncendiaGame {
     setTimeout(() => this.vignetteEl.classList.remove('damage-flash'), 240);
 
     this.spawnBurstParticles(this.playerPos, 28, 0xfdf8ef, 22);
-    this.spawnWorldPopup(this.playerPos, 'SEAL SHATTERED!', 'text-red-400 text-sm');
+    this.spawnWorldPopup(this.playerPos, '인장 파괴!', 'text-red-400 text-sm');
     this.updateHUDSeals();
     this.updateScoreUI();
 
@@ -2269,7 +2269,7 @@ class CodexIncendiaGame {
     this.isSkating = this.playerPos.y <= -1.95;
     const skateLabel = document.getElementById('skating-status');
     if (this.isSkating) {
-      skateLabel.textContent = 'SKATING ON VELLUM';
+      skateLabel.textContent = '양피지 위를 미끄러지는 중';
       skateLabel.className = 'text-[10px] tracking-widest text-yellow-300 font-bold';
       // Kick up golden calligraphy ink sparks while skating!
       if (Math.random() < 0.55) {
@@ -2281,7 +2281,7 @@ class CodexIncendiaGame {
         );
       }
     } else {
-      skateLabel.textContent = 'SOARING AIRBORNE';
+      skateLabel.textContent = '공중 비행 중';
       skateLabel.className = 'text-[10px] tracking-widest text-amber-400 font-bold';
     }
 

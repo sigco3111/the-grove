@@ -694,9 +694,9 @@ void main(){
   // ---------------------------------------------------------------- the helmet TV
   const tube = document.getElementById('tube'), tg = tube.getContext('2d'), cap = document.getElementById('sphereCap');
   const CHANNELS = [
-    { name: 'SAVE ME A SEAT', ch: '01', c: '#ffc21a', frames: ['save-me-a-seat/media/frames/4.5.webp', 'save-me-a-seat/media/frames/25.0.webp', 'save-me-a-seat/media/frames/52.0.webp', 'save-me-a-seat/media/frames/60.8.webp', 'save-me-a-seat/media/frames/97.0.webp', 'save-me-a-seat/media/frames/162.6.webp', 'save-me-a-seat/media/frames/172.8.webp', 'save-me-a-seat/media/frames/200.8.webp'] },
+    { name: '내 자리를 맡아 줘', ch: '01', c: '#ffc21a', frames: ['save-me-a-seat/media/frames/4.5.webp', 'save-me-a-seat/media/frames/25.0.webp', 'save-me-a-seat/media/frames/52.0.webp', 'save-me-a-seat/media/frames/60.8.webp', 'save-me-a-seat/media/frames/97.0.webp', 'save-me-a-seat/media/frames/162.6.webp', 'save-me-a-seat/media/frames/172.8.webp', 'save-me-a-seat/media/frames/200.8.webp'] },
     { name: 'P(DOOM)', ch: '02', c: '#ffb447', frames: ['p-doom/media/frames/1.5.webp', 'p-doom/media/frames/3.0.webp', 'p-doom/media/frames/17.webp', 'p-doom/media/frames/40.webp', 'p-doom/media/frames/88.webp', 'p-doom/media/frames/113.webp', 'p-doom/media/frames/128.5.webp'] },
-    { name: 'THE LAST SIGNAL', ch: '03', c: '#f2ad69', frames: ['save-me-a-seat-signal/media/frames/10.webp', 'save-me-a-seat-signal/media/frames/40.webp', 'save-me-a-seat-signal/media/frames/75.webp', 'save-me-a-seat-signal/media/frames/100.webp', 'save-me-a-seat-signal/media/frames/135.webp', 'save-me-a-seat-signal/media/frames/155.webp', 'save-me-a-seat-signal/media/frames/180.webp', 'save-me-a-seat-signal/media/frames/198.webp'] },
+    { name: '마지막 신호', ch: '03', c: '#f2ad69', frames: ['save-me-a-seat-signal/media/frames/10.webp', 'save-me-a-seat-signal/media/frames/40.webp', 'save-me-a-seat-signal/media/frames/75.webp', 'save-me-a-seat-signal/media/frames/100.webp', 'save-me-a-seat-signal/media/frames/135.webp', 'save-me-a-seat-signal/media/frames/155.webp', 'save-me-a-seat-signal/media/frames/180.webp', 'save-me-a-seat-signal/media/frames/198.webp'] },
     { name: 'BOOTS', ch: '04', c: '#e5271c', frames: ['boots/media/frames/2.2.jpg', 'boots/media/frames/9.0.jpg', 'boots/media/frames/17.5.jpg', 'boots/media/frames/21.2.jpg', 'boots/media/frames/38.5.jpg', 'boots/media/frames/51.0.jpg', 'boots/media/frames/69.2.jpg', 'boots/media/frames/119.9.jpg', 'boots/media/frames/133.3.jpg', 'boots/media/frames/147.6.jpg', 'boots/media/frames/153.5.jpg'] }
   ];
   const imgCache = new Map();
@@ -712,9 +712,9 @@ void main(){
     bars.forEach((c, i) => { tg.fillStyle = c; tg.fillRect(i * W / 7, 0, W / 7 + 1, H * 0.68); });
     ['#0000c0', '#131313', '#c000c0', '#131313', '#00c0c0', '#131313', '#c0c0c0'].forEach((c, i) => { tg.fillStyle = c; tg.fillRect(i * W / 7, H * 0.68, W / 7 + 1, H * 0.08); });
     tg.fillStyle = '#0b0b10'; tg.fillRect(0, H * 0.76, W, H * 0.24);
-    tg.fillStyle = '#fff'; tg.font = `${Math.round(H * 0.075)}px "Phosphor Wake", monospace`; tg.textAlign = 'center'; tg.textBaseline = 'middle';
+    tg.fillStyle = '#fff'; tg.font = `${Math.round(H * 0.075)}px "포스포 웨이크", monospace`; tg.textAlign = 'center'; tg.textBaseline = 'middle';
     tg.fillText('GROVE VIDEO', W / 2, H * 0.84);
-    tg.fillStyle = '#8dffb4'; tg.font = `${Math.round(H * 0.055)}px "Phosphor Wake", monospace`;
+    tg.fillStyle = '#8dffb4'; tg.font = `${Math.round(H * 0.055)}px "포스포 웨이크", monospace`;
     const d = new Date(); tg.fillText(`${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`, W / 2, H * 0.93);
     // a circle in the middle, as every test card has
     tg.strokeStyle = 'rgba(255,255,255,0.85)'; tg.lineWidth = 3; tg.beginPath(); tg.arc(W / 2, H * 0.36, H * 0.22, 0, Math.PI * 2); tg.stroke();
@@ -722,9 +722,9 @@ void main(){
   }
   function osd(text, c, t) {
     const W = tube.width, H = tube.height;
-    tg.textAlign = 'left'; tg.textBaseline = 'top'; tg.font = `${Math.round(H * 0.07)}px "Phosphor Wake", monospace`;
+    tg.textAlign = 'left'; tg.textBaseline = 'top'; tg.font = `${Math.round(H * 0.07)}px "포스포 웨이크", monospace`;
     tg.shadowColor = c; tg.shadowBlur = 8; tg.fillStyle = c; tg.fillText(text, W * 0.14, H * 0.12);
-    tg.font = `${Math.round(H * 0.05)}px "Phosphor Wake", monospace`; tg.fillStyle = '#ff5a3c'; tg.shadowColor = '#ff5a3c';
+    tg.font = `${Math.round(H * 0.05)}px "포스포 웨이크", monospace`; tg.fillStyle = '#ff5a3c'; tg.shadowColor = '#ff5a3c';
     if (Math.floor(t * 1.4) % 2 === 0) tg.fillText('● PLAY', W * 0.14, H * 0.8);
     tg.fillStyle = '#8dffb4'; tg.shadowColor = '#8dffb4'; tg.textAlign = 'right';
     const s = (t - tunedAt); tg.fillText(`${pad(Math.floor(s / 60))}:${pad(Math.floor(s % 60))}:${pad(Math.floor((s % 1) * 24))}`, W * 0.86, H * 0.8);
@@ -735,7 +735,7 @@ void main(){
     tg.globalAlpha = 1; tg.fillStyle = '#000'; tg.fillRect(0, 0, W, H);
     if (since < 0.32 && !reduce) { staticFrame(0.9); }
     else if (tuned === -1) testCard(t);
-    else if (tuned === -2) { staticFrame(0.55); tg.fillStyle = 'rgba(0,0,0,0.55)'; tg.fillRect(0, H * 0.42, W, H * 0.16); tg.fillStyle = '#fff'; tg.font = `${Math.round(H * 0.07)}px "Phosphor Wake", monospace`; tg.textAlign = 'center'; tg.textBaseline = 'middle'; tg.fillText('NO SIGNAL · RADIO', W / 2, H / 2); }
+    else if (tuned === -2) { staticFrame(0.55); tg.fillStyle = 'rgba(0,0,0,0.55)'; tg.fillRect(0, H * 0.42, W, H * 0.16); tg.fillStyle = '#fff'; tg.font = `${Math.round(H * 0.07)}px "포스포 웨이크", monospace`; tg.textAlign = 'center'; tg.textBaseline = 'middle'; tg.fillText('NO SIGNAL · RADIO', W / 2, H / 2); }
     else {
       const chn = CHANNELS[tuned], per = 1.9, n = chn.frames.length, k = since / per, i = Math.floor(k) % n, f = k - Math.floor(k);
       const a = img(chn.frames[i]), b = img(chn.frames[(i + 1) % n]);
@@ -751,7 +751,7 @@ void main(){
     if (ch === tuned) return;
     tuned = ch; tunedAt = performance.now() / 1000;
     if (typeof ch === 'number' && ch >= 0) { CHANNELS[ch].frames.forEach(img); cap.textContent = `CH ${CHANNELS[ch].ch} · ${CHANNELS[ch].name}`; }
-    else cap.textContent = ch === -2 ? 'NO SIGNAL · RADIO' : 'CH -- · TEST CARD';
+    else cap.textContent = ch === -2 ? 'NO SIGNAL · RADIO' : 'CH -- · 테스트 화면';
     document.querySelectorAll('.tape').forEach(tp => tp.classList.toggle('tuned', String(tp.dataset.ch) === String(ch)));
   }
   document.querySelectorAll('.tape').forEach(tp => {

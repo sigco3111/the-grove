@@ -2295,14 +2295,14 @@ function drawHUD() {
     ctx.fillStyle = col(PLAYER_TINT, 0.5);
     ctx.fillRect(pad + 5.2 * u, pad + 8.7 * u, 10 * u * sat(G.streakT / 3.5), 0.35 * u);
   }
-  ctx.textAlign = '오른쪽';
+  ctx.textAlign = 'right';
   ctx.font = FONT.hud; ctx.fillStyle = col(SILVER, 0.8);
   ctx.fillText('NIGHT ' + romanN(G.night), W - pad, pad + 2 * u);
   ctx.font = FONT.hudSmall; ctx.fillStyle = col(SILVER, 0.4);
   ctx.fillText(G.boss || G.bossRef ? '가짜 달' : STAGE_NAMES[G.stage], W - pad, pad + 4.2 * u);
   for (let i = 0; i < 3; i++) miniMoth(pad + 2 * u + i * 4.6 * u, H - pad - 1.6 * u, 1.7 * u, i < G.hp);
   // sound glyph
-  ctx.textAlign = '오른쪽'; ctx.font = FONT.hudSmall;
+  ctx.textAlign = 'right'; ctx.font = FONT.hudSmall;
   ctx.fillStyle = col(SILVER, 0.4);
   ctx.fillText(G.muted ? 'M — 소리 끔' : 'M — 소리', W - pad, H - pad);
   // boss meter — a filament that dims as you win
@@ -2488,7 +2488,7 @@ function draw() {
 /* ================================================================ INPUT */
 let kbFire = false, mouseFire = false;
 const KEYMAP = {
-  ArrowLeft: 'left', KeyA: 'left', ArrowRight: '오른쪽', KeyD: '오른쪽',
+  ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right',
   ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down',
 };
 function anyKeyGate() {
@@ -2583,7 +2583,7 @@ function startAt(stage) {
   card(nightName(), STAGE_NAMES[stage]);
 }
 const HASH = (location.hash || '').toLowerCase();
-if (HASH.indexOf('음소거') >= 0) G.muted = true;
+if (HASH.indexOf('mute') >= 0) G.muted = true;
 if (HASH.indexOf('boss') >= 0) { startAt(2); G.stageT = G.stageDur[2] - 1.2; }
 else if (HASH.indexOf('stage3') >= 0) startAt(2);
 else if (HASH.indexOf('stage2') >= 0) startAt(1);

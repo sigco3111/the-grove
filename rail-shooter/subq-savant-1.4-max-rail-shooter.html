@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>THE KEEPERING — Lantern Rail</title>
+<title>지킴이: 등불 레일</title>
 <style>
   :root{
     --ember:#ffb46a;
@@ -159,59 +159,59 @@
 <div id="ui">
   <div id="title" class="screen">
     <div class="stack">
-      <div class="eyebrow">a lantern rail</div>
-      <h1>The Keepering</h1>
-      <div class="sub">carry the light home</div>
-      <p class="flavor">The wick of the world is burning down. You are the last Keeper, and something in the marsh eats lanterns. Fly the processional road, keep the flame alive, and reach the Hearth before the light runs out.</p>
-      <div class="press" id="pressLine">press space to fly</div>
+      <div class="eyebrow">등불 레일</div>
+      <h1>키퍼링</h1>
+      <div class="sub">빛을 집으로 옮기세요</div>
+      <p class="flavor">세상의 심지가 타 들어가고 있습니다. 당신은 마지막 지킴이이고, 늪의 무언가가 등불을 먹어 치웁니다. 행렬의 길을 날며 불꽃을 지키세요</p>
+      <div class="press" id="pressLine">space를 눌러 날기</div>
       <div class="keys">
-        <b>WASD / arrows / mouse</b> &nbsp;fly &nbsp;·&nbsp; <b>space / click</b> &nbsp;spend light<br>
-        <b>p</b> &nbsp;pause &nbsp;·&nbsp; <b>m</b> &nbsp;mute &nbsp;·&nbsp; <b>r</b> &nbsp;relight
+        <b>WASD / 방향키 / 마우스</b> &nbsp;fly &nbsp;·&nbsp; <b>space / 클릭</b> 빛 쓰기<br>
+        <b>p</b> &nbsp;pause &nbsp;·&nbsp; <b>m</b> &nbsp;mute &nbsp;·&nbsp; <b>r</b> 다시 불 붙이기
       </div>
     </div>
   </div>
 
   <div id="card" class="screen hidden">
     <div class="stack fadein">
-      <div class="num" id="cardNum">stage i</div>
-      <div class="name" id="cardName">Emberwold</div>
-      <div class="line" id="cardLine">the wood that remembers fire</div>
+      <div class="num" id="cardNum">스테이지 I</div>
+      <div class="name" id="cardName">엠버월드</div>
+      <div class="line" id="cardLine">불을 기억하는 숲</div>
       <div class="rule"></div>
     </div>
   </div>
 
   <div id="pause" class="screen hidden">
     <div>
-      <div class="panel-h">Held</div>
-      <div class="panel-sub">the flame waits · p to resume</div>
+      <div class="panel-h">멈춤</div>
+      <div class="panel-sub">불꽃이 기다립니다 · p로 재개</div>
     </div>
   </div>
 
   <div id="over" class="screen hidden">
     <div>
-      <div class="panel-h" id="overTitle">Wick Out</div>
+      <div class="panel-h" id="overTitle">심지 꺼짐</div>
       <div class="score-big" id="overScore">0</div>
       <div class="score-row">
-        <span>Reached<b id="overStage">—</b></span>
-        <span>Travelled<b id="overDist">—</b></span>
-        <span>Best<b id="overBest">—</b></span>
+        <span>도달<b id="overStage">—</b></span>
+        <span>이동 거리<b id="overDist">—</b></span>
+        <span>최고<b id="overBest">—</b></span>
       </div>
-      <div class="epitaph" id="overEpitaph">The lantern went dark on the road, and the marsh kept it.</div>
-      <div class="again">press r to relight</div>
+      <div class="epitaph" id="overEpitaph">등불이 길 위에서 꺼졌고 늪이 그것을 가져갔습니다.</div>
+      <div class="again">r을 눌러 다시 불 붙이기</div>
     </div>
   </div>
 
   <div id="victory" class="screen hidden">
     <div>
-      <div class="panel-h">The Hearth</div>
-      <div class="sub" style="margin-top:1rem">you carried it home</div>
+      <div class="panel-h">화덕</div>
+      <div class="sub" style="margin-top:1rem">당신이 집까지 옮겼습니다</div>
       <div class="score-big" id="winScore">0</div>
       <div class="score-row">
-        <span>Travelled<b id="winDist">—</b></span>
-        <span>Best<b id="winBest">—</b></span>
+        <span>이동 거리<b id="winDist">—</b></span>
+        <span>최고<b id="winBest">—</b></span>
       </div>
-      <div class="epitaph">The fire takes the light from your hands and grows. Somewhere behind you the marsh goes quiet, and stays quiet.</div>
-      <div class="again">press r to fly again</div>
+      <div class="epitaph">불은 당신 손에서 빛을 받아 자라납니다. 뒤쪽 어딘가에서 늪이 고요해지고, 그대로 고요합니다.</div>
+      <div class="again">r을 눌러 다시 날기</div>
     </div>
   </div>
 </div>
@@ -561,7 +561,7 @@ function show(name) {
 }
 
 function onKeyDown(k, e) {
-  if (k === 'm') { const m = Audio.toggleMute(); toast(m ? 'sound off' : 'sound on'); return; }
+  if (k === 'm') { const m = Audio.toggleMute(); toast(m ? '소리 꺼짐' : '소리 켜짐'); return; }
   if (G.state === 'title') { if (k === ' ' || k === 'enter') startRun(); return; }
   if (G.state === 'over' || G.state === 'victory') { if (k === 'r' || k === ' ' || k === 'enter') retryRun(); return; }
   if (G.state === 'play' || G.state === 'pause') {
@@ -589,28 +589,28 @@ function toast(m) { toastMsg = m; toastT = 1.6; }
 
 const STAGES = [
   {
-    name: 'Emberwold', line: 'the wood that remembers fire', num: 'stage i',
+    name: '엠버월드', line: '불을 기억하는 숲', num: '스테이지 I',
     length: 2100, speed: 1.0,
     sky: ['#0a0710', '#1a1220', '#3a1c1c'], glow: '#ff7a35', fog: ['#120b12', '#2a1712'],
     ground: ['#150e12', '#241419'], ember: '#ff8a3d',
     obs: 'tree', pool: ['moth', 'moth', 'wisp', 'skimmer'], density: 1.0,
-    boss: { name: 'The Lamplighter', form: 'Moth', hp: 150, light: '#ffb46a' },
+    boss: { name: '점등자', form: '나방', hp: 150, light: '#ffb46a' },
   },
   {
-    name: 'The Salt Causeway', line: 'where the marsh drank the sea', num: 'stage ii',
+    name: '소금 둑길', line: '늪이 바다를 마신 곳', num: '스테이지 II',
     length: 2400, speed: 1.12,
     sky: ['#080a12', '#141c28', '#2d3a45'], glow: '#9fd4d8', fog: ['#0d1218', '#26323a'],
     ground: ['#111418', '#1e262c'], ember: '#cfe9e6',
     obs: 'salt', pool: ['wisp', 'moth', 'skimmer', 'tender'], density: 1.12,
-    boss: { name: 'The Snuffer', form: 'Heron', hp: 200, light: '#bfe6e4' },
+    boss: { name: '불 끄개', form: '왜가리', hp: 200, light: '#bfe6e4' },
   },
   {
-    name: 'The Wick Fields', line: 'a thousand candles, one wind', num: 'stage iii',
+    name: '심지 들판', line: '천 개의 촛불, 하나의 바람', num: '스테이지 III',
     length: 2700, speed: 1.24,
     sky: ['#0c0508', '#20090c', '#4a140e'], glow: '#ffd27a', fog: ['#160808', '#38120c'],
     ground: ['#170b0c', '#2a1210'], ember: '#ffe0a0',
     obs: 'wick', pool: ['tender', 'moth', 'wisp', 'skimmer', 'crawler'], density: 1.24,
-    boss: { name: 'The Wick-Eater', form: 'Beetle', hp: 280, light: '#ffe9b0' },
+    boss: { name: '심지 먹보', form: '딱정벌레', hp: 280, light: '#ffe9b0' },
   },
 ];
 
@@ -1158,7 +1158,7 @@ function updateEntities(dt) {
         G.light = Math.min(G.maxLight, G.light + 16);
         addScore(250);
         Audio.sfx.pick();
-        floatText(p.x, p.y, p.z, '+16 light', '#ffe6b0');
+        floatText(p.x, p.y, p.z, '+16 빛', '#ffe6b0');
         burst(p.x, p.y, p.z, 14, '#ffe0a0', 8);
         pickups.splice(i, 1);
       }
@@ -1267,10 +1267,10 @@ function gameOver() {
   $('overDist').textContent = Math.round(G.dist) + ' m';
   $('overBest').textContent = G.best.toLocaleString();
   $('overEpitaph').textContent = pick([
-    'The lantern went dark on the road, and the marsh kept it.',
-    'Somewhere in the reeds, a small light stops moving.',
-    'The road goes on without you. It always does.',
-    'You were the last flame. The dark is patient.',
+    '등불이 길 위에서 꺼졌고 늪이 그것을 가져갔습니다.',
+    '갈대밭 어딘가에서 작은 빛이 움직임을 멈춥니다.',
+    '길은 당신 없이도 이어집니다. 언제나 그렇습니다.',
+    '당신은 마지막 불꽃이었습니다. 어둠은 인내심이 많습니다.',
   ]);
   show('over');
   Audio.duck(true);
@@ -1721,7 +1721,7 @@ function drawBoss(b, p, s) {
   ctx.fillStyle = col;
   const wing = Math.sin(b.t * 2.4) * 0.5 + 0.5;
 
-  if (b.form === 'Moth') {
+  if (b.form === '나방') {
     for (const dir of [-1, 1]) {
       ctx.beginPath();
       ctx.moveTo(0, 0);
@@ -1745,7 +1745,7 @@ function drawBoss(b, p, s) {
       ctx.quadraticCurveTo(dir * r * 0.9, -r * 1.6, dir * r * 1.35, -r * 1.35);
       ctx.stroke();
     }
-  } else if (b.form === 'Heron') {
+  } else if (b.form === '왜가리') {
     // tall wading bird: long legs, long neck, beak like a snuffer
     ctx.lineCap = 'round';
     ctx.strokeStyle = col; ctx.lineWidth = Math.max(2, r * 0.15);
@@ -2049,7 +2049,7 @@ function drawHUD(st) {
     ctx.textAlign = 'center';
     ctx.font = '600 ' + Math.min(46, W * 0.06) + 'px ui-monospace, Menlo, monospace';
     ctx.fillStyle = 'rgba(255,90,60,' + (a * 0.9) + ')';
-    ctx.fillText('SOMETHING LARGE', W / 2, H * 0.33);
+    ctx.fillText('거대한 무언가', W / 2, H * 0.33);
     ctx.font = '11px ui-monospace, Menlo, monospace';
     ctx.fillStyle = 'rgba(255,180,140,' + (a * 0.7) + ')';
     ctx.fillText('I S H A D O W S  T H E  R O A D', W / 2, H * 0.33 + 26);

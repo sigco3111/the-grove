@@ -2310,7 +2310,7 @@ void main() {
                 }
                 toggle.setAttribute('aria-pressed', String(!on));
                 root.classList.toggle('is-still', !on);
-                toggle.title = on ? 'Pause the forest' : 'Play the forest';
+                toggle.title = on ? '숲 일시 정지' : 'Play the forest';
                 if (on) {
                     A.strikes = 0;
                     poke();
@@ -2669,7 +2669,7 @@ void main() {
         const cards = Array.from(grid.querySelectorAll('.badge')).map(el => ({
             el,
             provider: PROVIDERS[el.dataset.provider] ? el.dataset.provider : 'other',
-            model: el.dataset.model || 'Unknown',
+            model: el.dataset.model || '알 수 없음',
         }));
         const noResults = grid.querySelector('.no-results');
         const countEl = document.getElementById('worldCount');
@@ -2717,7 +2717,7 @@ void main() {
         }
 
         function renderModelMenu() {
-            const allLabel = state.provider === 'all' ? 'All Models' : 'All ' + PROVIDERS[state.provider].name + ' Models';
+            const allLabel = state.provider === 'all' ? '모든 모델' : 'All ' + PROVIDERS[state.provider].name + ' Models';
             let html = option('all', state.model === 'all', '<span>' + allLabel + '</span>');
             modelsFor(state.provider).forEach(m => {
                 const p = providerOf(m);

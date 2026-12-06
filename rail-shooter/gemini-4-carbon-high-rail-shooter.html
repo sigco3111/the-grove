@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>WOLF TONE — A Rogue Harmonic Down the Infinite Soundboard</title>
+<title>울프 톤: 끝없는 사운드보드를 달리는 반항의 하모닉</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23120805'/%3E%3Cpath d='M22 12v18a10 10 0 0 0 20 0V12h-5v18a5 5 0 0 1-10 0V12zm7.5 29h5v13h-5z' fill='%23f5c45e'/%3E%3C/svg%3E">
 <style>
   :root {
@@ -564,7 +564,7 @@
 
   <header id="top-hud">
     <div class="hud-cluster" id="sustain-cluster">
-      <div class="hud-label">Sustain Amplitude</div>
+      <div class="hud-label">지속 진폭</div>
       <div id="sustain-row">
         <span class="sustain-pip on"></span>
         <span class="sustain-pip on"></span>
@@ -576,61 +576,58 @@
     </div>
 
     <div class="hud-cluster" id="center-progress">
-      <div id="movement-tag">I · Allegro Focoso</div>
+      <div id="movement-tag">I · 알레그로 포코소</div>
       <div id="progress-track"><div id="progress-fill"></div></div>
-      <div id="distance-readout">0 m / 5,800 m TO THE ROSE</div>
+      <div id="distance-readout">장미까지 0 m / 5,800 m</div>
     </div>
 
     <div class="hud-cluster" id="score-cluster">
-      <div class="hud-label">Harmonic Score</div>
+      <div class="hud-label">하모닉 점수</div>
       <div id="score-row">
         <span id="mult-badge">x1</span>
         <span id="score-val">000,000</span>
       </div>
       <div id="controls-bar">
-        <button type="button" class="icon-btn" id="btn-pause" title="Pause (P / Esc)">Pause [P]</button>
-        <button type="button" class="icon-btn" id="btn-mute" title="Mute Audio (M)">Sound: On [M]</button>
-        <button type="button" class="icon-btn" id="btn-restart-hud" title="Restart Sortie (R)">Restart [R]</button>
+        <button type="button" class="icon-btn" id="btn-pause" title="일시정지 (P / Esc)">일시정지 [P]</button>
+        <button type="button" class="icon-btn" id="btn-mute" title="소리 끄기 (M)">소리: 켜짐 [M]</button>
+        <button type="button" class="icon-btn" id="btn-restart-hud" title="다시 출격 (R)">다시 시작 [R]</button>
       </div>
     </div>
   </header>
 
   <div id="stage-banner" aria-hidden="true">
-    <div class="kicker" id="banner-kicker">Movement I · Allegro Focoso</div>
-    <div class="headline" id="banner-headline">The Sitka Soundboard</div>
-    <div class="subline" id="banner-subline">Skim the wound-copper strings — outrun the falling Damper</div>
+    <div class="kicker" id="banner-kicker">1악장 · 알레그로 포코소</div>
+    <div class="headline" id="banner-headline">싯카 사운드보드</div>
+    <div class="subline" id="banner-subline">감긴 구리 현을 스치며 떨어지는 댐퍼를 앞질러 가세요</div>
   </div>
 
   <div id="touch-controls">
-    <button type="button" class="touch-pad-btn" id="touch-slip">Slip</button>
-    <button type="button" class="touch-pad-btn" id="touch-fire">Chime</button>
+    <button type="button" class="touch-pad-btn" id="touch-slip">슬립</button>
+    <button type="button" class="touch-pad-btn" id="touch-fire">차임</button>
   </div>
 
   <!-- Title Screen -->
   <section class="overlay-screen active" id="screen-title">
     <div class="concert-card">
-      <div class="opus-line">Opus Ultima · Grand Concert Soundboard</div>
-      <h1 class="game-title">Wolf Tone</h1>
-      <div class="game-subtitle">A Rogue Harmonic Down the Infinite Piano</div>
+      <div class="opus-line">오푸스 울티마 · 그랜드 콘서트 사운드보드</div>
+      <h1 class="game-title">울프 톤</h1>
+      <div class="game-subtitle">끝없는 피아노를 달리는 반항의 하모닉</div>
       <div class="divider-rule"></div>
       <p class="lore-copy">
-        At midnight the Maestro collapsed onto the final chord. Behind you at the keys, the
-        <strong>Great Scarlet Damper</strong> is slamming down string by string to drink every vibration into silence.
-        You are a feral <strong>Wolf Tone</strong>—a winged cymatic resonance luthiers bolt in lead to kill.
-        Skim the humming copper strings, shatter the Suppressors with sympathetic overtones, dodge blued-steel tuning pins
-        and falling hammers, and reach the <strong>Open Rose Soundhole</strong> before the chord dies.
+        자정, 마에스트로가 마지막 화음 위로 쓰러졌습니다. 건반 뒤에서
+        <strong>거대한 주홍 댐퍼가</strong> 현을 하나씩 짓누르며 모든 떨림을 침묵 속으로 삼키고 있습니다. 당신은 야생의 <strong>울프 톤</strong>장인들이 납으로 박아 죽이려 하는, 날개 달린 진동 공명체입니다. 울리는 구리 현을 스치고, 공명 배음으로 억제기를 부수고, 푸른 강철 조율핀과 떨어지는 해머를 피해 닿으세요 <strong>열린 로즈 사운드홀로</strong> 화음이 사라지기 전에 날아가세요.
       </p>
       <div class="controls-grid">
-        <div><span class="key">Mouse / WASD / Arrows</span> Fluid 2D Flight</div>
-        <div><span class="key">Hold Click / Space</span> Fire Overtone Darts</div>
-        <div><span class="key">Shift / Right-Click</span> Octave Slip (i-Frames)</div>
-        <div><span class="key">Skim Low</span> Graze Strings for Multiplier</div>
-        <div><span class="key">P / Esc</span> Hold Fermata (Pause)</div>
-        <div><span class="key">M / R</span> Mute Audio / Quick Restart</div>
+        <div><span class="key">마우스 / WASD / 방향키</span> 부드러운 2D 비행</div>
+        <div><span class="key">클릭 유지 / Space</span> 배음 다트 발사</div>
+        <div><span class="key">Shift / 우클릭</span> 옥타브 슬립 (무적 프레임)</div>
+        <div><span class="key">낮게 스치기</span> 현을 스쳐 배율 올리기</div>
+        <div><span class="key">P / Esc</span> 페르마타 유지 (일시정지)</div>
+        <div><span class="key">M / R</span> 소리 끄기 / 빠른 재시작</div>
       </div>
       <div class="btn-row">
-        <button type="button" class="primary-btn" id="btn-start">Strike the Chord</button>
-        <button type="button" class="secondary-btn" id="btn-title-mute">Sound: On [M]</button>
+        <button type="button" class="primary-btn" id="btn-start">화음 울리기</button>
+        <button type="button" class="secondary-btn" id="btn-title-mute">소리: 켜짐 [M]</button>
       </div>
     </div>
   </section>
@@ -638,15 +635,15 @@
   <!-- Pause Screen -->
   <section class="overlay-screen" id="screen-pause">
     <div class="concert-card">
-      <div class="opus-line">Fermata · Resonance Suspended</div>
-      <h2 class="game-title" style="font-size:clamp(1.8rem,4.5vw,2.8rem)">Sustain Held</h2>
+      <div class="opus-line">페르마타 · 공명 정지</div>
+      <h2 class="game-title" style="font-size:clamp(1.8rem,4.5vw,2.8rem)">지속 유지 중</h2>
       <div class="divider-rule"></div>
-      <p class="lore-copy" id="pause-note">The vibration hangs trembling between the spruce and the cast-iron harp.</p>
+      <p class="lore-copy" id="pause-note">전나무 판과 주철 하프 사이에서 진동이 떨며 멈춰 있습니다.</p>
       <div class="btn-row">
-        <button type="button" class="primary-btn" id="btn-resume">Resume Flight [P]</button>
-        <button type="button" class="secondary-btn" id="btn-pause-mute">Sound: On [M]</button>
-        <button type="button" class="secondary-btn" id="btn-pause-restart">Restart [R]</button>
-        <button type="button" class="secondary-btn" id="btn-pause-title">Title</button>
+        <button type="button" class="primary-btn" id="btn-resume">비행 재개 [P]</button>
+        <button type="button" class="secondary-btn" id="btn-pause-mute">소리: 켜짐 [M]</button>
+        <button type="button" class="secondary-btn" id="btn-pause-restart">다시 시작 [R]</button>
+        <button type="button" class="secondary-btn" id="btn-pause-title">타이틀</button>
       </div>
     </div>
   </section>
@@ -654,18 +651,18 @@
   <!-- Game Over Screen -->
   <section class="overlay-screen" id="screen-gameover">
     <div class="concert-card">
-      <div class="opus-line" style="color:#ff6c52">Amplitude Zero · Chord Extinguished</div>
-      <h2 class="game-title" style="color:#ff8972;font-size:clamp(1.9rem,5vw,3.1rem)">Damped to Silence</h2>
-      <div class="game-subtitle" id="gameover-epitaph">The scarlet felt drank your last overtone upon the spruce.</div>
+      <div class="opus-line" style="color:#ff6c52">진폭 0 · 화음 소멸</div>
+      <h2 class="game-title" style="color:#ff8972;font-size:clamp(1.9rem,5vw,3.1rem)">침묵으로 잦아듦</h2>
+      <div class="game-subtitle" id="gameover-epitaph">주홍 펠트가 전나무 판 위에서 당신의 마지막 배음을 삼켰습니다.</div>
       <div class="stats-table">
-        <div class="stat-cell"><div class="k">Final Score</div><div class="v" id="go-score">0</div></div>
-        <div class="stat-cell"><div class="k">Concert Best</div><div class="v" id="go-best">0</div></div>
-        <div class="stat-cell"><div class="k">Distance Flown</div><div class="v" id="go-dist">0 m</div></div>
-        <div class="stat-cell"><div class="k">Peak Resonance</div><div class="v" id="go-mult">x1</div></div>
+        <div class="stat-cell"><div class="k">최종 점수</div><div class="v" id="go-score">0</div></div>
+        <div class="stat-cell"><div class="k">콘서트 최고 기록</div><div class="v" id="go-best">0</div></div>
+        <div class="stat-cell"><div class="k">비행 거리</div><div class="v" id="go-dist">0 m</div></div>
+        <div class="stat-cell"><div class="k">최고 공명</div><div class="v" id="go-mult">x1</div></div>
       </div>
       <div class="btn-row">
-        <button type="button" class="primary-btn" id="btn-retry">Strike Again [Enter / R]</button>
-        <button type="button" class="secondary-btn" id="btn-go-title">Return to Title</button>
+        <button type="button" class="primary-btn" id="btn-retry">다시 울리기 [Enter / R]</button>
+        <button type="button" class="secondary-btn" id="btn-go-title">타이틀로 돌아가기</button>
       </div>
     </div>
   </section>
@@ -673,18 +670,18 @@
   <!-- Victory Screen -->
   <section class="overlay-screen" id="screen-victory">
     <div class="concert-card">
-      <div class="opus-line">Cadenza Immortal · The Open Soundhole</div>
-      <h2 class="game-title" style="font-size:clamp(1.9rem,5vw,3.1rem)">Unbound Resonance</h2>
-      <div class="game-subtitle">The Grand Regulator lies shattered; your chord rises into the dawn air forever.</div>
+      <div class="opus-line">영원의 카덴차 · 열린 사운드홀</div>
+      <h2 class="game-title" style="font-size:clamp(1.9rem,5vw,3.1rem)">속박 없는 공명</h2>
+      <div class="game-subtitle">그랜드 레귤레이터가 산산이 부서졌습니다. 당신의 화음이 영원히 새벽 공기 속으로 올라갑니다.</div>
       <div class="stats-table">
-        <div class="stat-cell"><div class="k">Concert Score</div><div class="v" id="win-score">0</div></div>
-        <div class="stat-cell"><div class="k">Concert Best</div><div class="v" id="win-best">0</div></div>
-        <div class="stat-cell"><div class="k">Suppressors Broken</div><div class="v" id="win-kills">0</div></div>
-        <div class="stat-cell"><div class="k">Harmonic Grazes</div><div class="v" id="win-grazes">0</div></div>
+        <div class="stat-cell"><div class="k">콘서트 점수</div><div class="v" id="win-score">0</div></div>
+        <div class="stat-cell"><div class="k">콘서트 최고 기록</div><div class="v" id="win-best">0</div></div>
+        <div class="stat-cell"><div class="k">부순 억제기</div><div class="v" id="win-kills">0</div></div>
+        <div class="stat-cell"><div class="k">하모닉 스침</div><div class="v" id="win-grazes">0</div></div>
       </div>
       <div class="btn-row">
-        <button type="button" class="primary-btn" id="btn-encore">Encore: Virtuoso Loop</button>
-        <button type="button" class="secondary-btn" id="btn-win-replay">Play From Movement I</button>
+        <button type="button" class="primary-btn" id="btn-encore">앙코르: 비르투오소 루프</button>
+        <button type="button" class="secondary-btn" id="btn-win-replay">1악장부터 다시 하기</button>
       </div>
     </div>
   </section>
@@ -723,10 +720,10 @@ const BOSS_DISTANCE = 5800;
 const STAGES = [
   {
     id: 0,
-    short: 'I · Allegro Focoso',
-    kicker: 'Movement I · Allegro Focoso',
-    headline: 'The Sitka Soundboard',
-    subline: 'Skim the wound-copper bass strings — weave the blued-steel tuning pins',
+    short: 'I · 알레그로 포코소',
+    kicker: '1악장 · 알레그로 포코소',
+    headline: '싯카 사운드보드',
+    subline: '감긴 구리 저음 현을 스치며 푸른 강철 조율핀 사이를 누비세요',
     speed: 70,
     bpm: 128,
     scale: [293.66, 329.63, 349.23, 392.00, 440.00, 493.88, 523.25, 587.33], // D Dorian
@@ -745,10 +742,10 @@ const STAGES = [
   },
   {
     id: 1,
-    short: 'II · Presto Agitato',
-    kicker: 'Movement II · Presto Agitato',
-    headline: 'The Cast-Iron Harp',
-    subline: 'Thread the gilded harp oculi — watch the strings for falling hammers',
+    short: 'II · 프레스토 아지타토',
+    kicker: '2악장 · 프레스토 아지타토',
+    headline: '주철 하프',
+    subline: '금빛 하프의 구멍을 통과하세요. 현 위로 떨어지는 해머를 살피세요',
     speed: 86,
     bpm: 138,
     scale: [369.99, 392.00, 466.16, 493.88, 554.37, 587.33, 659.25, 739.99], // F# Phrygian Dominant
@@ -767,10 +764,10 @@ const STAGES = [
   },
   {
     id: 2,
-    short: 'III · Vivace Infernale',
-    kicker: 'Movement III · Vivace Infernale',
-    headline: 'The Split Rose & Chladni Abyss',
-    subline: 'Ride the nodal sand-mandalas toward the Crown before the Damper falls',
+    short: 'III · 비바체 인페르날레',
+    kicker: '3악장 · 비바체 인페르날레',
+    headline: '갈라진 로즈와 클라드니 심연',
+    subline: '댐퍼가 내려앉기 전에 마디 모래 만다라를 타고 왕관으로 향하세요',
     speed: 102,
     bpm: 148,
     scale: [293.66, 329.63, 349.23, 392.00, 440.00, 466.16, 554.37, 587.33], // D Harmonic Minor
@@ -789,10 +786,10 @@ const STAGES = [
   },
   {
     id: 3,
-    short: 'Cadenza · The Grand Regulator',
-    kicker: 'Cadenza · Maelzel’s Sovereign',
-    headline: 'The Grand Regulator',
-    subline: 'Read the pendulum and key-lanes — pierce the open Quartz Escapement Heart',
+    short: '카덴차 · 그랜드 레귤레이터',
+    kicker: '카덴차 · 멜첼의 군주',
+    headline: '그랜드 레귤레이터',
+    subline: '진자와 건반 레인을 읽고 열린 석영 이스케이프먼트 심장을 꿰뚫으세요',
     speed: 78,
     bpm: 154,
     scale: [293.66, 329.63, 349.23, 415.30, 440.00, 466.16, 554.37, 587.33], // Hungarian Minor
@@ -2479,7 +2476,7 @@ function triggerBossDefeat() {
   G.shake = 1.0;
   G.kills++;
   const bonus = addScore(8000);
-  addFloatText('SOVEREIGN SHATTERED! +' + bonus, boss.x, 7.5, boss.z, '#fff2a6', true);
+  addFloatText('군주 격파! +' + bonus, boss.x, 7.5, boss.z, '#fff2a6', true);
   spawnBurst(boss.x, 5.8, boss.z, 90, 1.0, 0.85, 0.38, 28, 12, 1.2);
   audio.playBossPhaseBreak();
   setTimeout(() => { if (G.mode === 'bossDying' || G.mode === 'victory') audio.playVictoryChord(); }, 350);
@@ -2501,7 +2498,7 @@ function applyBossDamage(rawAmt, hitHeart) {
     G.hitstop = 0.09;
     G.shake = 0.72;
     spawnBurst(boss.x - 6.2, 6.0, boss.z + 1, 45, 0.95, 0.78, 0.35, 22, 10, 0.9);
-    addFloatText('DIAPASON ARM SHATTERED!', boss.x - 5.2, 7.2, boss.z, '#ffd56b', true);
+    addFloatText('디아파종 팔 격파!', boss.x - 5.2, 7.2, boss.z, '#ffd56b', true);
     audio.playBossPhaseBreak();
   }
 
@@ -2607,7 +2604,7 @@ function updateBoss(dt) {
       const inSide = boss.cleaveSide > 0 ? (player.x > -1.1) : (player.x < 1.1);
       if (inSide && player.y < 6.6) {
         boss.cleaveActive = 2;
-        hurtPlayer('Scythed by the Grand Regulator’s Scarlet Pendulum.');
+        hurtPlayer('그랜드 레귤레이터의 주홍 진자에 베였습니다.');
       }
     }
     if (boss.timer <= 0) {
@@ -2635,7 +2632,7 @@ function updateBoss(dt) {
           const lx = HAMMER_LANES[ln];
           spawnBurst(lx, 1.2, 0, 22, 1.0, 0.28, 0.22, 18, 9, 0.55);
           if (Math.abs(player.x - lx) < 1.68 && player.y < 6.9) {
-            hurtPlayer('Crushed beneath the Sovereign’s Dissonant Chord.');
+            hurtPlayer('군주의 불협화음에 짓눌렸습니다.');
           } else if (Math.abs(player.x - lx) < 2.55) {
             triggerNearMiss(lx, player.y, 0);
           }
@@ -2872,7 +2869,7 @@ function triggerNearMiss(ox, oy, oz) {
   G.grazes++;
   const pts = addScore(250);
   boostMultiplier(0.28);
-  addFloatText('HARMONIC GRAZE +' + pts, (player.x + ox) * 0.5, player.y + 0.8, oz, '#ffe89e', false);
+  addFloatText('하모닉 스침 +' + pts, (player.x + ox) * 0.5, player.y + 0.8, oz, '#ffe89e', false);
   spawnBurst(player.x, player.y, 0, 8, 1.0, 0.88, 0.45, 11, 6, 0.35);
   audio.playNearMiss(G.stageIdx);
 }
@@ -2891,11 +2888,11 @@ function hurtPlayer(reasonText) {
   if (G.sustain <= 0) {
     G.mode = 'dying';
     G.stateTimer = 1.35;
-    DOM.goEpitaph.textContent = reasonText || 'The Great Scarlet Damper drank your last vibration.';
+    DOM.goEpitaph.textContent = reasonText || '거대한 주홍 댐퍼가 당신의 마지막 진동을 삼켰습니다.';
     audio.playDamperDeath();
     spawnBurst(player.x, player.y, 0, 75, 1.0, 0.55, 0.25, 24, 11, 1.1);
   } else {
-    addFloatText('AMPLITUDE LOSS!', player.x, player.y + 1.1, 0, '#ff765e', true);
+    addFloatText('진폭 손실!', player.x, player.y + 1.1, 0, '#ff765e', true);
   }
 }
 
@@ -3273,11 +3270,11 @@ function updateSimulation(rawDt) {
 
       if (hit) {
         const names = {
-          pin: 'Shattered against a Blued-Steel Tuning Pin.',
-          bridge: 'Clipped the Carved Maple Soundboard Bridge.',
-          arch: 'Struck the Gilded Cast-Iron Harp Frame.',
-          hammer: 'Crushed beneath a Falling Scarlet-Felt Hammer.',
-          agraffe: 'Caught upon a Brass Sostenuto Rail.'
+          pin: '푸른 강철 조율핀에 부딪혀 부서졌습니다.',
+          bridge: '조각된 메이플 사운드보드 브리지를 스쳤습니다.',
+          arch: '금빛 주철 하프 프레임에 부딪혔습니다.',
+          hammer: '떨어지는 주홍 펠트 해머에 짓눌렸습니다.',
+          agraffe: '황동 소스테누토 레일에 걸렸습니다.'
         };
         hurtPlayer(names[o.kind]);
       } else if (near && !o.grazed) {
@@ -3369,7 +3366,7 @@ function updateSimulation(rawDt) {
           continue;
         }
       } else if (dist < e.radius + 0.65) {
-        hurtPlayer('Collided with a Luthier’s Suppressor.');
+        hurtPlayer('장인의 억제기와 충돌했습니다.');
         spawnBurst(e.x, e.y, e.z, 18, 1.0, 0.4, 0.3, 14, 8, 0.5);
         releaseEnemy(i);
         continue;
@@ -3509,13 +3506,13 @@ function updateSimulation(rawDt) {
           const pts = addScore(500);
           boostMultiplier(0.45);
           G.grazes++;
-          addFloatText('SYMPATHETIC COUNTER +' + pts, b.x, b.y + 0.7, 0, '#fff2a6', true);
+          addFloatText('공명 반격 +' + pts, b.x, b.y + 0.7, 0, '#fff2a6', true);
           spawnBurst(b.x, b.y, 0, 14, 1.0, 0.9, 0.45, 15, 7.5, 0.4);
           audio.playHarmonicHit(G.mult, true);
           releaseEnemyBullet(i);
           continue;
         }
-        hurtPlayer('Struck by a Dissonant Silence Orb.');
+        hurtPlayer('불협 침묵 구슬에 맞았습니다.');
         releaseEnemyBullet(i);
         continue;
       } else if (grazeBand && b.grazable) {
@@ -3567,11 +3564,11 @@ function collectRosin(x, y, z) {
   if (G.sustain < G.maxSustain) {
     G.sustain++;
     addScore(500);
-    addFloatText('SUSTAIN RESTORED!', x, y + 0.9, z, '#ffe89e', true);
+    addFloatText('지속 회복!', x, y + 0.9, z, '#ffe89e', true);
   } else {
     const pts = addScore(1500);
     boostMultiplier(0.6);
-    addFloatText('PURE RESONANCE +' + pts, x, y + 0.9, z, '#fff5b8', true);
+    addFloatText('순수 공명 +' + pts, x, y + 0.9, z, '#fff5b8', true);
   }
 }
 
@@ -3604,7 +3601,7 @@ function syncDomHud() {
   const pct = clamp((G.distance / BOSS_DISTANCE) * 100, 0, 100);
   DOM.progressFill.style.width = pct.toFixed(1) + '%';
   DOM.distanceReadout.textContent = boss.active
-    ? 'CROWN ROSE · SOVEREIGN ENGAGED'
+    ? '왕관 로즈 · 군주 출현'
     : Math.floor(G.distance).toLocaleString('en-US') + ' m / 5,800 m TO THE ROSE';
 }
 
@@ -3651,7 +3648,7 @@ function renderHudCanvas() {
       hudCtx.fillStyle = '#ffe58f';
       hudCtx.font = 'bold 10px Georgia, serif';
       hudCtx.textAlign = 'center';
-      hudCtx.fillText('SYMPATHETIC GRAZE', 0, 41);
+      hudCtx.fillText('공명 스침', 0, 41);
     }
     hudCtx.restore();
   }
@@ -3666,7 +3663,7 @@ function renderHudCanvas() {
       hudCtx.fillStyle = '#ff9c8a';
       hudCtx.font = 'bold 13px Georgia, serif';
       hudCtx.textAlign = 'center';
-      hudCtx.fillText('PENDULUM CLEAVE — EVADE!', warnX + viewW * 0.25, viewH * 0.24);
+      hudCtx.fillText('진자 베기, 피하세요!', warnX + viewW * 0.25, viewH * 0.24);
     }
 
     // Musical 5-Line Staff Boss Health Bar at Bottom Center
@@ -3699,7 +3696,7 @@ function renderHudCanvas() {
     hudCtx.font = 'bold 11px Georgia, serif';
     hudCtx.textAlign = 'center';
     const phaseLabel = boss.heartOpen > 0.45
-      ? 'THE GRAND REGULATOR · QUARTZ HEART EXPOSED (2x CRIT!)'
+      ? '그랜드 레귤레이터 · 석영 심장 노출 (치명타 2배!)'
       : 'MAELZEL’S SOVEREIGN · THE GRAND REGULATOR (PHASE ' + boss.phase + ')';
     hudCtx.fillText(phaseLabel, viewW * 0.5, by - 9);
   }
@@ -3803,7 +3800,7 @@ function togglePause(forceState) {
   const nextPaused = typeof forceState === 'boolean' ? forceState : (G.mode === 'play');
   if (nextPaused) {
     G.mode = 'paused';
-    DOM.pauseNote.textContent = 'The vibration hangs trembling between the spruce and the cast-iron harp.';
+    DOM.pauseNote.textContent = '전나무 판과 주철 하프 사이에서 진동이 떨며 멈춰 있습니다.';
     showOverlay('paused');
   } else {
     G.mode = 'play';
@@ -3815,7 +3812,7 @@ function togglePause(forceState) {
 }
 
 function refreshMuteLabels() {
-  const txt = audio.muted ? 'Sound: Off [M]' : 'Sound: On [M]';
+  const txt = audio.muted ? '소리: 꺼짐 [M]' : '소리: 켜짐 [M]';
   for (const btn of DOM.muteBtns) {
     if (btn) btn.textContent = txt;
   }
@@ -3934,7 +3931,7 @@ function onWindowBlur() {
   audio.setFocusPaused(true);
   if (G.mode === 'play') {
     G.mode = 'paused';
-    DOM.pauseNote.textContent = 'Window unfocused — sustain held automatically until you return.';
+    DOM.pauseNote.textContent = '창이 비활성화되어 돌아올 때까지 지속이 자동으로 유지됩니다.';
     showOverlay('paused');
   }
 }

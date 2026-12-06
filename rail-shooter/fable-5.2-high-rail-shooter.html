@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GALLOPER — the night the lead horse ran</title>
+<title>갤로퍼: 선두 말이 달린 밤</title>
 <meta name="description" content="A rail shooter: you are a carousel horse that tore off its pole, galloping a midnight pier with the whole fairground after you.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%A0%3C/text%3E%3C/svg%3E">
 <style>
@@ -96,7 +96,7 @@ body.hidecur #gl{cursor:none}
 
 <div id="hud" class="layer">
   <div class="tl">
-    <div class="stub"><small>TICKETS</small><b id="score">0</b></div>
+    <div class="stub"><small>티켓</small><b id="score">0</b></div>
     <div id="mult"><span id="multN">&times;1</span><i><b id="chainBar"></b></i></div>
   </div>
   <div class="tc">
@@ -108,36 +108,36 @@ body.hidecur #gl{cursor:none}
     <div id="bulbs"></div>
     <div id="rings"><span class="pr"></span><span class="pr"></span><span class="pr"></span></div>
   </div>
-  <div class="bc"><div id="bolt"><i><b></b></i>BOLT</div></div>
+  <div class="bc"><div id="bolt"><i><b></b></i>볼트</div></div>
   <div id="toast"></div>
 </div>
 
 <div id="title" class="layer screen on">
-  <div class="tag">The ride stopped at midnight. <b>One horse didn&rsquo;t.</b></div>
-  <div class="go">CLICK &nbsp;or&nbsp; PRESS SPACE</div>
+  <div class="tag">놀이기구는 자정에 멈췄습니다. <b>한 마리는 멈추지 않았습니다.</b></div>
+  <div class="go">클릭하거나 SPACE를 누르세요</div>
   <div class="keys">
-    <span><kbd>W A S D</kbd><kbd>&larr;&uarr;&darr;&rarr;</kbd>or mouse &mdash; run &amp; fly</span>
-    <span><kbd>SPACE</kbd><kbd>click</kbd>throw brass rings</span>
-    <span><kbd>SHIFT</kbd><kbd>right-click</kbd>bolt</span>
-    <span><kbd>P</kbd>pause <kbd>M</kbd>mute <kbd>F</kbd>full screen</span>
+    <span><kbd>W A S D</kbd><kbd>&larr;&uarr;&darr;&rarr;</kbd>또는 마우스: 달리고 날기</span>
+    <span><kbd>SPACE</kbd><kbd>클릭</kbd>황동 고리 던지기</span>
+    <span><kbd>SHIFT</kbd><kbd>우클릭</kbd>볼트</span>
+    <span><kbd>P</kbd>일시정지 <kbd>M</kbd>음소거 <kbd>F</kbd>전체 화면</span>
   </div>
   <div class="best" id="titleBest"></div>
 </div>
 
 <div id="pause" class="layer screen shade">
   <div class="bill">
-    <div class="ov">The management regrets</div>
-    <h1>Intermission</h1>
-    <p>The horse is still loose. The Carousel is still looking.</p>
+    <div class="ov">운영진은 유감스럽게 생각합니다</div>
+    <h1>막간</h1>
+    <p>말은 아직 풀려 있습니다. 회전목마는 여전히 찾고 있습니다.</p>
     <hr>
     <div class="keys" style="color:#2a1210;text-shadow:none;margin-top:0;gap:10px 22px">
-      <span><kbd>W A S D</kbd> / mouse &mdash; move</span><span><kbd>SPACE</kbd> / click &mdash; brass rings</span>
-      <span><kbd>SHIFT</kbd> / right-click &mdash; bolt</span><span>Brush past danger to graze for tickets</span>
+      <span><kbd>W A S D</kbd> / 마우스: 이동</span><span><kbd>SPACE</kbd> / 클릭: 황동 고리</span>
+      <span><kbd>SHIFT</kbd> / 우클릭: 볼트</span><span>위험을 스쳐 티켓을 얻으세요</span>
     </div>
     <div class="btns">
-      <button class="btn" id="bResume">Run on<kbd>P</kbd></button>
-      <button class="btn alt" id="bRestart">From the top<kbd>R</kbd></button>
-      <button class="btn alt" id="bMute2">Sound<kbd>M</kbd></button>
+      <button class="btn" id="bResume">계속 달리기<kbd>P</kbd></button>
+      <button class="btn alt" id="bRestart">처음부터<kbd>R</kbd></button>
+      <button class="btn alt" id="bMute2">소리<kbd>M</kbd></button>
     </div>
   </div>
 </div>
@@ -149,28 +149,28 @@ body.hidecur #gl{cursor:none}
     <p id="ovText"></p>
     <hr>
     <div class="stats">
-      <div class="big"><span>Tickets</span><b id="stScore">0</b></div>
-      <div><span>Best night</span><b id="stBest">0</b></div>
-      <div><span>Reached</span><b id="stStage">-</b></div>
-      <div><span>Longest streak</span><b id="stStreak">0</b></div>
-      <div><span>Grazes</span><b id="stGraze">0</b></div>
-      <div><span>Rings landed</span><b id="stAcc">0%</b></div>
-      <div><span>Siblings freed</span><b id="stFreed">0</b></div>
+      <div class="big"><span>티켓</span><b id="stScore">0</b></div>
+      <div><span>최고의 밤</span><b id="stBest">0</b></div>
+      <div><span>도달</span><b id="stStage">-</b></div>
+      <div><span>최장 연속</span><b id="stStreak">0</b></div>
+      <div><span>스침</span><b id="stGraze">0</b></div>
+      <div><span>명중한 고리</span><b id="stAcc">0%</b></div>
+      <div><span>풀려난 형제</span><b id="stFreed">0</b></div>
     </div>
-    <div class="newbest" id="newBest">&#9733; A new best night &#9733;</div>
+    <div class="newbest" id="newBest">★ 새 최고의 밤 ★</div>
     <div class="btns">
-      <button class="btn" id="bAgain">Run again<kbd>SPACE</kbd></button>
-      <button class="btn alt" id="bCont">Continue<kbd>C</kbd></button>
+      <button class="btn" id="bAgain">다시 달리기<kbd>SPACE</kbd></button>
+      <button class="btn alt" id="bCont">계속<kbd>C</kbd></button>
     </div>
   </div>
 </div>
 
 <div id="corner">
-  <button id="bPause" title="Pause (P)">II</button>
-  <button id="bMute" title="Mute (M)">&#9834;</button>
-  <button id="bFull" title="Full screen (F)">&#9974;</button>
+  <button id="bPause" title="일시정지 (P)">II</button>
+  <button id="bMute" title="음소거 (M)">&#9834;</button>
+  <button id="bFull" title="전체 화면 (F)">&#9974;</button>
 </div>
-<div id="fallback">GALLOPER needs WebGL 2.<br>Please open this file in a current desktop Chrome, Edge, Firefox or Safari.</div>
+<div id="fallback">갤로퍼는 WebGL 2가 필요합니다.<br>최신 데스크톱 Chrome, Edge, Firefox, Safari에서 이 파일을 열어 주세요.</div>
 <script>
 (function () {
 "use strict";
@@ -1133,7 +1133,7 @@ art('cart', 256, 304, (c, W, H) => {
   rr(c, 52, 78, 152, 84, 6); c.fillStyle = 'rgba(190,220,255,.25)'; c.fill(); c.strokeStyle = GOLD; c.lineWidth = 4; c.stroke();
   const R = mulberry(11); for (let i = 0; i < 70; i++) { const x = 60 + R() * 136, y = 158 - R() * R() * 62; c.fillStyle = R() > .5 ? '#fff6d4' : '#f6dc8a'; circ(c, x, y, 5 + R() * 3); c.fill(); }
   rr(c, 22, 150, 212, 96, 8); c.fillStyle = lin(c, 0, 150, 0, 246, 0, '#e0444a', 1, '#7a1016'); c.fill(); c.strokeStyle = GOLD; c.lineWidth = 4; c.stroke();
-  c.fillStyle = '#fbe9bd'; c.font = 'bold 30px Georgia,"Times New Roman",serif'; c.textAlign = 'center'; c.fillText('POP CORN', 128, 208);
+  c.fillStyle = '#fbe9bd'; c.font = 'bold 30px Georgia,"Times New Roman",serif'; c.textAlign = 'center'; c.fillText('팝콘', 128, 208);
   for (const x of [64, 192]) { c.strokeStyle = '#1a1014'; c.lineWidth = 8; circ(c, x, 262, 34); c.stroke(); c.lineWidth = 3; c.strokeStyle = GOLD; for (let i = 0; i < 8; i++) line(c, x, 262, x + Math.cos(i * PI / 4) * 32, 262 + Math.sin(i * PI / 4) * 32); c.fillStyle = GOLD; circ(c, x, 262, 7); c.fill(); }
 });
 art('hypno', 256, 256, (c) => {
@@ -1199,7 +1199,7 @@ art('ticket', 144, 80, (c) => {
   rr(c, 4, 8, 136, 64, 8); c.fillStyle = GOLDG(c, 4, 8, 140, 72); c.fill(); c.strokeStyle = '#6e460a'; c.lineWidth = 3; c.stroke();
   c.globalCompositeOperation = 'destination-out'; circ(c, 4, 40, 9); c.fill(); circ(c, 140, 40, 9); c.fill(); c.globalCompositeOperation = 'source-over';
   c.strokeStyle = 'rgba(110,70,10,.7)'; c.setLineDash([4, 4]); c.lineWidth = 2; rr(c, 14, 16, 116, 48, 4); c.stroke(); c.setLineDash([]);
-  c.fillStyle = '#5a3806'; c.font = 'bold 20px Georgia,"Times New Roman",serif'; c.textAlign = 'center'; c.fillText('ADMIT ONE', 72, 47);
+  c.fillStyle = '#5a3806'; c.font = 'bold 20px Georgia,"Times New Roman",serif'; c.textAlign = 'center'; c.fillText('1인 입장', 72, 47);
 });
 art('buoy', 128, 160, (c) => {
   c.fillStyle = lin(c, 50, 0, 78, 0, 0, '#3a3440', .4, '#8a8494', 1, '#2a2434'); c.fillRect(57, 70, 14, 90); rr(c, 40, 148, 48, 12, 3); c.fill();
@@ -1272,7 +1272,7 @@ art('skyline', 2048, 256, (c, W, H) => {
 {
   const chars = '0123456789+x';
   for (const ch of chars) art('c' + ch, 44, 60, (c) => { c.font = 'bold 54px Georgia,"Times New Roman",serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 7; c.strokeStyle = 'rgba(40,14,10,.9)'; c.strokeText(ch === 'x' ? '×' : ch, 22, 32); c.fillStyle = '#fff'; c.fillText(ch === 'x' ? '×' : ch, 22, 32); });
-  for (const wd of ['GRAZE', 'BUNCH!', 'FREED!', 'STUCK!', 'CLANG']) art('w' + wd, 230, 60, (c) => { c.font = 'bold 44px Georgia,"Times New Roman",serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 7; c.strokeStyle = 'rgba(40,14,10,.9)'; c.strokeText(wd, 115, 32); c.fillStyle = '#fff'; c.fillText(wd, 115, 32); });
+  for (const wd of ['GRAZE', '한 묶음!', '풀려났다!', '걸렸다!', 'CLANG']) art('w' + wd, 230, 60, (c) => { c.font = 'bold 44px Georgia,"Times New Roman",serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 7; c.strokeStyle = 'rgba(40,14,10,.9)'; c.strokeText(wd, 115, 32); c.fillStyle = '#fff'; c.fillText(wd, 115, 32); });
 }
 
 texAtlas = gl.createTexture();
@@ -1901,8 +1901,8 @@ function updPickups(dt) {
     if (dz < 30 && dz > -2) { const k = 1 - Math.exp(-(dz < 12 ? 9 : 3) * dt); if (Math.hypot(dx, dy) < 7) { p.x += dx * k; p.y += dy * k; } }
     if (Math.abs(dz) < 1.6 && Math.hypot(dx, dy) < 2.7 && G.mode === 'play') {
       p.dead = true;
-      if (p.k === 'ring') { if (G.power < 3) { G.power++; AU.sfx.power(); toast(G.power === 3 ? 'THREE RINGS' : 'TWO RINGS', 1.4); } else { addScore(2000, p.x, p.y, PZ + 2); AU.sfx.pickup(); } }
-      else if (p.k === 'apple') { if (G.hp < G.maxHp) { G.hp++; AU.sfx.heal(); toast('A BULB RELIT', 1.4); } else { addScore(3000, p.x, p.y, PZ + 2); AU.sfx.pickup(); } }
+      if (p.k === 'ring') { if (G.power < 3) { G.power++; AU.sfx.power(); toast(G.power === 3 ? '고리 세 개' : '고리 두 개', 1.4); } else { addScore(2000, p.x, p.y, PZ + 2); AU.sfx.pickup(); } }
+      else if (p.k === 'apple') { if (G.hp < G.maxHp) { G.hp++; AU.sfx.heal(); toast('전구 하나 점등', 1.4); } else { addScore(3000, p.x, p.y, PZ + 2); AU.sfx.pickup(); } }
       else { addScore(1000, p.x, p.y, PZ + 2); AU.sfx.pickup(); }
       sparks(p.x, p.y, PZ, 16, 1.9, 1.6, .7, 13, .5, 1); ringFx(p.x, p.y, PZ + .5, 1.8, 1.5, .7, 1.5, .35);
     }
@@ -2000,7 +2000,7 @@ function killEnemy(e, byShot) {
   if (e.dead) return; e.dead = true;
   const x = e.x, y = e.y, z = e.z, pan = x / 16;
   if (byShot) { addScore(e.pts, x, y, z); chainUp(); }
-  if (e.grp !== undefined && groups[e.grp]) { const g = groups[e.grp]; if (byShot) g.got++; g.left--; if (!g.left) { if (g.got === g.n) { addScore(g.n * 150, x, y + 1.5, z, true); popup('BUNCH!', x, y + 2.6, z, 1.9, 1.5, .6, 1.1); drop(g.drop || 'ticket', x, y, z); AU.sfx.pickup(); } delete groups[e.grp]; } }
+  if (e.grp !== undefined && groups[e.grp]) { const g = groups[e.grp]; if (byShot) g.got++; g.left--; if (!g.left) { if (g.got === g.n) { addScore(g.n * 150, x, y + 1.5, z, true); popup('한 묶음!', x, y + 2.6, z, 1.9, 1.5, .6, 1.1); drop(g.drop || 'ticket', x, y, z); AU.sfx.pickup(); } delete groups[e.grp]; } }
   switch (e.k) {
     case 'balloon': if (z > 2) { AU.sfx.pop(pan); confetti(x, y, z, 9, 9, [e.col]); ringFx(x, y, z, e.col[0], e.col[1], e.col[2], 1.4, .22); } break;
     case 'duck': AU.sfx.ding(pan); sparks(x, y, z, 10, 1.9, 1.5, .5, 12, .4, .8); tumble(SP.duck, x, y, z, 2.6, rs() * 6, 11, 14); if (e.gold) drop(G.hp < G.maxHp ? 'apple' : 'ring', x, y, z); break;
@@ -2236,13 +2236,13 @@ function updDirector(dt) {
   DIR.i++; if (DIR.i < DIR.q.length) DIR.wait = DIR.q[DIR.i][0];
 }
 const STAGES = [
-  { name: 'THE MIDWAY', num: 'I', song: 's1', boss: 'claw', speed: 56 },
-  { name: 'THE FUNHOUSE', num: 'II', song: 's2', boss: 'jack', speed: 62 },
-  { name: 'THE LONG PIER', num: 'III', song: 's3', boss: 'gallopers', speed: 70 }
+  { name: '중앙 통로', num: 'I', song: 's1', boss: 'claw', speed: 56 },
+  { name: '퍼니하우스', num: 'II', song: 's2', boss: 'jack', speed: 62 },
+  { name: '기나긴 부두', num: 'III', song: 's3', boss: 'gallopers', speed: 70 }
 ];
 const SCRIPTS = [
   () => [
-    [.8, () => banner('THE MIDWAY', 'STAGE ONE')],
+    [.8, () => banner('중앙 통로', '스테이지 1')],
     [1.6, () => balloons(7, { x: 0, y: 4.2, gap: 9 })],
     [2.6, () => balloons(8, { x: -8, y: 3.4, dx: 2.2, dy: .55, gap: 8, c: 2 })],
     [2.8, () => { field('posts', 6); balloons(7, { x: 5, y: 6, ax: 3, wx: 1.4, gap: 8, c: 1, gold: true, drop: 'ring' }); }],
@@ -2263,7 +2263,7 @@ const SCRIPTS = [
     [1, () => startBoss('claw')]
   ],
   () => [
-    [.8, () => banner('THE FUNHOUSE', 'STAGE TWO')],
+    [.8, () => banner('퍼니하우스', '스테이지 2')],
     [2.2, () => masks(3, 'line')],
     [3, () => field('mirrors', 7)],
     [6.5, () => { field('jacks', 6); masks(3, 'v'); }],
@@ -2279,7 +2279,7 @@ const SCRIPTS = [
     [1, () => startBoss('jack')]
   ],
   () => [
-    [.8, () => banner('THE LONG PIER', 'STAGE THREE')],
+    [.8, () => banner('기나긴 부두', '스테이지 3')],
     [2.2, () => gulls(5, 1)],
     [3.2, () => field('trestles', 7)],
     [5.5, () => swing(0)],
@@ -2313,7 +2313,7 @@ function bossDown() {
   const b = G.boss; G.boss = null; HUD.dirty = true;
   let bonus = G.hp * 1000; if (G.noHit) bonus += 10000;
   G.score += bonus * (1 + G.loop);
-  toast((G.noHit ? 'UNTOUCHED +' + 10000 * (1 + G.loop) + '   ' : '') + 'BULBS LIT +' + G.hp * 1000 * (1 + G.loop), 3.2);
+  toast((G.noHit ? '무접촉 +' + 10000 * (1 + G.loop) + '   ' : '') + '전구 점등 +' + G.hp * 1000 * (1 + G.loop), 3.2);
   AU.sfx.fanfare(); if (G.stage < 2) AU.music.play('title', 4); else AU.music.stop();
   bullets.length = 0; tells.length = 0; enemies.length = 0; for (const p of props) p.ghost = true;
   if (G.stage < 2) after(2.2, () => startTransition(G.stage + 1));
@@ -2344,7 +2344,7 @@ function bossFinish(B, pts, x, y, z) {
 // ── I. THE CLAW ──
 BOSS.claw = () => {
   const HOVZ = 40, HOVY = 13.2, GO = 7.6, TIP = 11.7;
-  const B = { k: 'claw', name: 'THE CLAW', sub: 'A PRIZE EVERY TIME', hp: 430, max: 430, t: 0, st: 'enter', stT: 0, x: 0, y: 40, z: HOVZ, open: .25, seq: 0, flash: 0, dead: false, lx: 0, ly: 5, side: 1, ys: 5, tok: 1, second: false, tl: null, dieT: 0 };
+  const B = { k: 'claw', name: '집게발', sub: '매번 상품이 나옵니다', hp: 430, max: 430, t: 0, st: 'enter', stT: 0, x: 0, y: 40, z: HOVZ, open: .25, seq: 0, flash: 0, dead: false, lx: 0, ly: 5, side: 1, ys: 5, tok: 1, second: false, tl: null, dieT: 0 };
   const set = s => { B.st = s; B.stT = 0; };
   // the whole machine is fair game, so the box follows your height along it
   B.boxes = () => B.st === 'dying' ? [] : [{ x: B.x, y: clamp(P.y + .2, B.y - TIP + 1, B.y + 2.5), z: B.z, rx: 4.6, ry: 2.6, rz: 3, weak: true, cz: 0, evx: 0, evy: 0, mul: B.st === 'stuck' ? 2.5 : 1 }];
@@ -2384,7 +2384,7 @@ BOSS.claw = () => {
         if (u >= 1) {
           B.open = 0; AU.sfx.clamp(); G.shake = Math.max(G.shake, .9); sparks(B.lx, B.ly, PZ, 16, 1.6, 1.6, 1.9, 16, .4, .9);
           const got = Math.abs(P.x - B.lx) < 3 && Math.abs(P.y - B.ly) < 3.2 && hurt(B.lx, B.ly, PZ);
-          if (!got) popup('STUCK!', B.lx, Math.min(B.ly + 4, 9), PZ + 8, 1.9, 1.6, .5, 1.2);
+          if (!got) popup('걸렸다!', B.lx, Math.min(B.ly + 4, 9), PZ + 8, 1.9, 1.6, .5, 1.2);
           set('stuck');
         }
         break;
@@ -2446,7 +2446,7 @@ BOSS.claw = () => {
 // ── II. JACK ──
 BOSS.jack = () => {
   const BZ = 52, TOP = 12.2;
-  const B = { k: 'jack', name: 'JACK', sub: 'HE ALWAYS COMES BACK UP', hp: 260, max: 260, t: 0, st: 'enter', stT: 0, bx: 0, tbx: 0, bz: FAR, flash: 0, dead: false, seq: 0, out: false, hx: 0, hy: 8, hz: BZ, lx: 0, ly: 5, sx: 0, sy: 0, sz: 0, shots: 0, mouth: 0, tri: 0, gl: null, gn: 0, cn: 0, dieT: 0, rattle: 0, tl: null, wob: 0 };
+  const B = { k: 'jack', name: 'JACK', sub: '그는 언제나 다시 올라옵니다', hp: 260, max: 260, t: 0, st: 'enter', stT: 0, bx: 0, tbx: 0, bz: FAR, flash: 0, dead: false, seq: 0, out: false, hx: 0, hy: 8, hz: BZ, lx: 0, ly: 5, sx: 0, sy: 0, sz: 0, shots: 0, mouth: 0, tri: 0, gl: null, gn: 0, cn: 0, dieT: 0, rattle: 0, tl: null, wob: 0 };
   const set = s => { B.st = s; B.stT = 0; };
   B.boxes = () => {
     if (B.st === 'dying') return [];
@@ -2554,7 +2554,7 @@ BOSS.jack = () => {
 // ── III. THE GALLOPERS ──
 BOSS.gallopers = () => {
   const HZ = 72, R = 20, HHP = 26;
-  const B = { k: 'gallopers', name: 'THE GALLOPERS', sub: 'COME BACK TO THE RIDE', t: 0, st: 'enter', stT: 0, x: 0, y: 10.5, z: FAR + 60, ang: 0, flash: 0, dead: false, organ: 270, open: 0, horses: [], gone: [], seq: 0, n: 0, beatQ: [], bt: 0, bn: 0, pulse: 0, spk: null, dieT: 0, ch: 0, slams: [] };
+  const B = { k: 'gallopers', name: '갤로퍼들', sub: '놀이기구로 돌아오세요', t: 0, st: 'enter', stT: 0, x: 0, y: 10.5, z: FAR + 60, ang: 0, flash: 0, dead: false, organ: 270, open: 0, horses: [], gone: [], seq: 0, n: 0, beatQ: [], bt: 0, bn: 0, pulse: 0, spk: null, dieT: 0, ch: 0, slams: [] };
   const tints = [[1, 1, 1], [1.2, .9, .95], [.9, 1.15, 1.05], [1.2, 1.1, .8], [1, .95, 1.25], [.85, 1.05, 1.25]];
   for (let i = 0; i < 6; i++) B.horses.push({ hp: HHP, off: i * TAU / 6, freed: false, flash: 0, x: 0, y: 7, z: HZ, dir: 1, tint: tints[i], i });
   B.max = 6 * HHP + B.organ; B.hp = B.max;
@@ -2572,11 +2572,11 @@ BOSS.gallopers = () => {
     if (b.ref) {
       const h = b.ref; h.hp -= n; h.flash = 1; AU.sfx.tink(h.x / 16);
       if (h.hp <= 0) {
-        h.freed = true; G.freed++; AU.sfx.freed(h.x / 16); popup('FREED!', h.x, h.y + 3, h.z, 1.9, 1.6, .7, 1.4); addScore(2500, h.x, h.y, h.z); chainUp(3);
+        h.freed = true; G.freed++; AU.sfx.freed(h.x / 16); popup('풀려났다!', h.x, h.y + 3, h.z, 1.9, 1.6, .7, 1.4); addScore(2500, h.x, h.y, h.z); chainUp(3);
         sparks(h.x, h.y, h.z, 40, 2, 1.7, .8, 20, .8, 1.2); ringFx(h.x, h.y, h.z, 2, 1.7, .8, 3, .5); flashFx(h.x, h.y, h.z, 2, 1.7, 1, 9);
         tumble(SP.brasspole, h.x, h.y + 4, h.z, 9, rs() * 4, 4, 8);
         B.gone.push({ x: h.x, y: h.y, z: h.z, t: 0, dir: h.dir, tint: h.tint });
-        if (!left()) { set('opening'); bullets.length = 0; tells.length = 0; B.slams.length = 0; B.spk = null; AU.sfx.whinny(1, .12, 1.2); toast('THE ORGAN IS OPEN', 2.4); }
+        if (!left()) { set('opening'); bullets.length = 0; tells.length = 0; B.slams.length = 0; B.spk = null; AU.sfx.whinny(1, .12, 1.2); toast('오르간이 열렸습니다', 2.4); }
       }
     } else { B.organ -= n; B.flash = 1; AU.sfx.tink(0); }
     B.hp = B.horses.reduce((s, h) => s + Math.max(0, h.hp), 0) + Math.max(0, B.organ);
@@ -3043,18 +3043,18 @@ function updHUD(dt) {
 let best = 0; try { best = +localStorage.getItem('galloper.best') || 0; } catch (e) { best = 0; }
 function showBest() { $('titleBest').textContent = best ? 'BEST NIGHT · ' + best.toLocaleString('en-US') + ' TICKETS' : ''; }
 showBest();
-const RANKS = [[0, 'Hobby Horse'], [60000, 'Fairground Pony'], [160000, 'Jumper'], [320000, 'Stander'], [520000, 'King Horse'], [800000, 'Lead Horse']];
+const RANKS = [[0, '목마'], [60000, '놀이공원 조랑말'], [160000, '점퍼'], [320000, '스탠더'], [520000, '왕 말'], [800000, '선두 말']];
 function showOver(win) {
   const isBest = G.score > best && G.score > 0;
   if (isBest) { best = G.score; try { localStorage.setItem('galloper.best', '' + best); } catch (e) { /* private mode */ } }
   let rank = RANKS[0][1]; for (const r of RANKS) if (G.score >= r[0]) rank = r[1];
-  $('ovOver').textContent = win ? 'Sunrise, and nobody on the pier' : 'The ride has you';
-  $('ovHead').textContent = win ? 'Free' : 'Back on the pole';
+  $('ovOver').textContent = win ? '해가 뜨고, 부두에는 아무도 없습니다' : '놀이기구가 당신을 붙잡았습니다';
+  $('ovHead').textContent = win ? '해방' : '다시 기둥 위로';
   $('ovText').textContent = win
-    ? 'You ran off the end of the pier and kept running. ' + (G.freed >= 6 ? 'All six came with you.' : G.freed ? G.freed + ' of the six came with you.' : 'The others are still going round.') + ' They rate you: ' + rank + '.'
+    ? 'You ran off the end of the pier and kept running. ' + (G.freed >= 6 ? '여섯 마리 모두 함께했습니다.' : G.freed ? G.freed + ' of the six came with you.' : '나머지는 아직 돌고 있습니다.') + ' They rate you: ' + rank + '.'
     : 'The Carousel always collects. Round and round until closing. They rate you: ' + rank + '.';
   $('stScore').textContent = G.score.toLocaleString('en-US'); $('stBest').textContent = best.toLocaleString('en-US');
-  $('stStage').textContent = win ? 'The open sea' : STAGES[G.stage].name.replace('THE ', '') + (G.boss ? ' · ' + G.boss.name.replace('THE ', '') : '');
+  $('stStage').textContent = win ? '열린 바다' : STAGES[G.stage].name.replace('THE ', '') + (G.boss ? ' · ' + G.boss.name.replace('THE ', '') : '');
   $('stStreak').textContent = G.bestChain; $('stGraze').textContent = G.grazes;
   $('stAcc').textContent = (G.fired ? Math.round(Math.min(1, G.landed / G.fired) * 100) : 0) + '%'; $('stFreed').textContent = G.freed + ' / 6';
   $('newBest').classList.toggle('on', isBest);

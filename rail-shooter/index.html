@@ -1374,7 +1374,7 @@
         const cards = Array.from(grid.querySelectorAll('.game-card')).map(el => ({
             el,
             provider: el.dataset.provider || 'other',
-            model: el.dataset.model || 'Unknown',
+            model: el.dataset.model || '알 수 없음',
         }));
         const noResults = grid.querySelector('.no-results');
 
@@ -1426,7 +1426,7 @@
         function renderModelMenu() {
             const models = modelsFor(state.provider);
             const allLabel = state.provider === 'all'
-                ? 'All Models'
+                ? '모든 모델'
                 : 'All ' + PROVIDERS[state.provider].name + ' Models';
             let html = '<li role="option" data-value="all"' +
                 (state.model === 'all' ? ' class="active"' : '') +

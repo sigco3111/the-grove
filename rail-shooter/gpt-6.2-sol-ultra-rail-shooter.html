@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#201821">
-<title>Vesper Press — Carry the last unprinted name</title>
+<title>베스퍼 프레스: 인쇄되지 않은 마지막 이름을 지켜라</title>
 <style>
 :root{color-scheme:dark;--paper:#ffedca;--dim:#cfb699;--rust:#ff795f;--line:#ffe3b64d;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
 *{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#191620;color:var(--paper);font-family:var(--mono)}button{font:inherit;color:inherit}
@@ -33,11 +33,11 @@ h1,h2,p{margin:0}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:4
 </style>
 </head>
 <body>
-<canvas id="view" aria-label="Vesper Press, a letterpress rail shooter"></canvas>
+<canvas id="view" aria-label="베스퍼 프레스, 활판 인쇄 레일 슈터"></canvas>
 <div class="shade"></div><div class="grain"></div>
-<div id="utility"><button id="pause" type="button" aria-label="Pause game" hidden>Pause</button><button id="sound" type="button" aria-label="Mute sound" aria-pressed="false">Sound on</button></div>
+<div id="utility"><button id="pause" type="button" aria-label="게임 일시정지" hidden>일시정지</button><button id="sound" type="button" aria-label="소리 끄기" aria-pressed="false">소리 켜짐</button></div>
 <div id="hud" hidden>
-  <div class="readout"><div><span class="label">Impression score</span><span class="number"><span id="score">000000</span><span class="mult" id="mult"></span></span></div><div><span class="label">Paper plies</span><div class="pulse" id="plies" role="meter" aria-label="Paper plies" aria-valuemin="0" aria-valuemax="4" aria-valuenow="4"><i></i><i></i><i></i><i></i></div></div></div>
+  <div class="readout"><div><span class="label">인쇄 점수</span><span class="number"><span id="score">000000</span><span class="mult" id="mult"></span></span></div><div><span class="label">종이 겹</span><div class="pulse" id="plies" role="meter" aria-label="종이 겹" aria-valuemin="0" aria-valuemax="4" aria-valuenow="4"><i></i><i></i><i></i><i></i></div></div></div>
   <div id="bossHud" hidden><span id="bossName"></span><div class="bossbar"><i id="bossLife"></i></div><div id="bossCue"></div></div>
   <div id="track"><span class="tracklabel" id="trackName"></span><div class="rule"><i id="distance"></i><b></b><b></b></div><span class="velocity" id="velocity"></span></div>
 </div>
@@ -45,21 +45,21 @@ h1,h2,p{margin:0}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:4
 <div id="toast" aria-hidden="true"></div>
 <main id="screen" data-mode="title">
   <section class="card" id="titleCard" aria-labelledby="title">
-    <div class="edition"><span class="mark" aria-hidden="true"><i></i></span> The last edition</div>
-    <h1 id="title">Vesper<br><em>Press</em></h1>
-    <p class="promise">Carry the last unprinted name through a drowned letterpress.</p>
-    <p class="sub">Keep it moving. If the ink sets, the press owns the name.</p>
-    <div class="actions"><button class="action" id="begin" type="button">Enter the press <span aria-hidden="true">↗</span></button></div>
-    <div class="controls"><kbd>WASD</kbd><kbd>↑↓←→</kbd><b>Fly</b><kbd>Space</kbd><b>Fire</b><kbd>Esc</kbd><b>Pause</b><kbd>M</kbd><b>Sound</b></div>
+    <div class="edition"><span class="mark" aria-hidden="true"><i></i></span> 마지막 판본</div>
+    <h1 id="title">베스퍼<br><em>누르거나</em></h1>
+    <p class="promise">물에 잠긴 활판소를 지나 인쇄되지 않은 마지막 이름을 옮기세요.</p>
+    <p class="sub">계속 움직이세요. 잉크가 굳으면 프레스가 이름을 차지합니다.</p>
+    <div class="actions"><button class="action" id="begin" type="button">프레스로 들어가기 <span aria-hidden="true">↗</span></button></div>
+    <div class="controls"><kbd>WASD</kbd><kbd>↑↓←→</kbd><b>이동</b><kbd>Space</kbd><b>발사</b><kbd>Esc</kbd><b>일시정지</b><kbd>M</kbd><b>소리</b></div>
   </section>
   <section class="card" id="endCard" aria-labelledby="endTitle" hidden>
     <div class="edition"><span class="mark" aria-hidden="true"><i></i></span><span id="endKicker"></span></div>
     <h2 id="endTitle"></h2><p class="promise" id="endCopy"></p>
-    <div class="result" id="result"><div><span class="label">This impression</span><strong id="last"></strong></div><div><span class="label">Best impression</span><strong id="best"></strong></div></div>
+    <div class="result" id="result"><div><span class="label">이번 인쇄</span><strong id="last"></strong></div><div><span class="label">최고 인쇄</span><strong id="best"></strong></div></div>
     <div class="actions"><button class="action" id="primary" type="button"><span id="primaryLabel"></span><span aria-hidden="true">↗</span></button><button class="action ghost" id="secondary" type="button"><span id="secondaryLabel"></span></button></div>
   </section>
 </main>
-<div class="folio" id="folio"><i>iii</i> sections<br>Ink · Type · Binding</div>
+<div class="folio" id="folio"><i>iii</i> 구간<br>잉크 · 활자 · 제본</div>
 <div class="sr" id="status" role="status" aria-live="polite"></div>
 <script>
 'use strict';
@@ -341,9 +341,9 @@ const mix = (a,b,t) => 'rgb('+a.map((v,i)=>Math.round(lerp(v,b[i],t))).join(',')
 const rgba = (rgb,a) => 'rgba('+rgb.join(',')+','+a+')';
 const PLAYER_Z = 13, FAR = 260, CHUNK = 22, MAX_PLIES = 4;
 const stages = [
-  {number:'I',name:'The Ink Reach',boss:'The Strainer',time:20,speed:58,ink:[46,31,63],deep:[21,18,35],light:[246,157,110],dust:[255,188,140],metal:[118,73,77],rim:[248,170,123],sky:['#2a233f','#683e63','#db746e','#ffc68c'],sun:'#fff2bd',hazard:'#ff765f'},
-  {number:'II',name:'The Composing Room',boss:'The Chase',time:24,speed:70,ink:[29,68,75],deep:[15,28,43],light:[184,223,172],dust:[199,236,185],metal:[59,103,100],rim:[195,230,174],sky:['#202a40','#385c67','#80a89a','#e4d899'],sun:'#f9ffd0',hazard:'#ff8058'},
-  {number:'III',name:'The Final Impression',boss:'The Bed & Cylinder',time:27,speed:84,ink:[82,27,44],deep:[31,14,36],light:[255,121,94],dust:[255,163,121],metal:[133,50,57],rim:[255,161,112],sky:['#2d1e39','#63324b','#d75959','#ffab72'],sun:'#fff2bd',hazard:'#ff7459'}
+  {number:'I',name:'잉크의 영역',boss:'거름망',time:20,speed:58,ink:[46,31,63],deep:[21,18,35],light:[246,157,110],dust:[255,188,140],metal:[118,73,77],rim:[248,170,123],sky:['#2a233f','#683e63','#db746e','#ffc68c'],sun:'#fff2bd',hazard:'#ff765f'},
+  {number:'II',name:'식자실',boss:'조판틀',time:24,speed:70,ink:[29,68,75],deep:[15,28,43],light:[184,223,172],dust:[199,236,185],metal:[59,103,100],rim:[195,230,174],sky:['#202a40','#385c67','#80a89a','#e4d899'],sun:'#f9ffd0',hazard:'#ff8058'},
+  {number:'III',name:'마지막 인쇄',boss:'베드와 실린더',time:27,speed:84,ink:[82,27,44],deep:[31,14,36],light:[255,121,94],dust:[255,163,121],metal:[133,50,57],rim:[255,161,112],sky:['#2d1e39','#63324b','#d75959','#ffab72'],sun:'#fff2bd',hazard:'#ff7459'}
 ];
 let W=0,H=0,DPR=1,F=0,baseHorizon=0,redraw=true;
 let backdrop=[], groundCache=[];
@@ -988,8 +988,8 @@ function chapter(stageIndex) {
 function stageSpeed(which,t) {return stages[which].speed+Math.min(t,stages[which].time)*.45;}
 function setMuted(value) {
   muted=value;save('vesper-muted',Number(muted));audio.mute(muted);
-  $('sound').textContent=muted?'Sound off':'Sound on';
-  $('sound').setAttribute('aria-label',muted?'Unmute sound':'Mute sound');
+  $('sound').textContent=muted?'소리 꺼짐':'소리 켜짐';
+  $('sound').setAttribute('aria-label',muted?'소리 켜기':'소리 끄기');
   $('sound').setAttribute('aria-pressed',String(muted));
 }
 function screen(next) {
@@ -1001,14 +1001,14 @@ function screen(next) {
   $('pause').hidden=next!=='playing';$('folio').hidden=!title;
   if(menu&&!title){
     const paused=next==='pause', won=next==='win';
-    $('endKicker').textContent=paused?'The press is held':won?'The last edition · Complete':'The last edition · Lost';
-    $('endTitle').textContent=paused?'Held fast.':won?'Still warm.':'Ink set.';
-    $('endCopy').textContent=paused?'The name is safe while the press is held.':won?'You carried the name beyond the reach of every machine.':'The press took the name. Pull another impression.';
+    $('endKicker').textContent=paused?'프레스가 멈췄습니다':won?'마지막 판본 · 완료':'마지막 판본 · 실패';
+    $('endTitle').textContent=paused?'단단히 붙들었습니다.':won?'아직 따뜻합니다.':'잉크가 굳었습니다.';
+    $('endCopy').textContent=paused?'프레스가 멈춰 있는 동안 이름은 안전합니다.':won?'당신은 모든 기계의 손길 너머로 그 이름을 지켜 냈습니다.':'프레스가 이름을 가져갔습니다. 다시 한 장 찍어 보세요.';
     $('result').hidden=paused;
     const format=n=>n.toLocaleString('en-US');
     $('last').textContent=format(points);$('best').textContent=format(best);
-    $('primaryLabel').textContent=paused?'Resume':won?'Fly again':'Try again';
-    $('secondaryLabel').textContent=paused?'Restart run':'Title screen';
+    $('primaryLabel').textContent=paused?'재개':won?'다시 날기':'다시 시도';
+    $('secondaryLabel').textContent=paused?'처음부터 다시':'타이틀 화면';
     $('primary').focus({preventScroll:true});
   }
   if(next==='playing')canvas.focus({preventScroll:true});
@@ -1055,7 +1055,7 @@ function finish(won) {
   if(won)audio.fx('win');
   if(points>best){best=points;save('vesper-best',best);}
   toastAge=100;chapterAge=100;screen(won?'win':'over');
-  announce(won?'The last edition is complete.':'The press took the name.');
+  announce(won?'마지막 판본이 완성되었습니다.':'프레스가 이름을 가져갔습니다.');
 }
 function award(amount,usesChain=true) {
   if(usesChain){chain=Math.min(16,chain+1);chainTimer=3.8;}
@@ -1072,14 +1072,14 @@ function hurt() {
     puff(player.x,player.y,PLAYER_Z,19,['#713953','#522541'],1.35,true);
     ending=0;flash=.64;shake=3.6;audio.fx('death');screen('dying');
   }else {
-    toast('Ply torn');audio.fx('hurt');
+    toast('종이 찢김');audio.fx('hurt');
   }
   return true;
 }
 function graze(e) {
   if(e.grazed||player.guard>0||mode!=='playing')return;
   e.grazed=true;award(e.kind==='hostile'?50:100,false);
-  toast(e.kind==='hostile'?'Skim +50':'Close shave +100');
+  toast(e.kind==='hostile'?'스침 +50':'아슬아슬 +100');
   puff(player.x,player.y,PLAYER_Z+1,8,['#ffe0a2','#ffc195'],.62);
   shake=Math.max(shake,.45);audio.fx('graze');
 }
@@ -1198,7 +1198,7 @@ function updateWorld(dt) {
       else if(dx<horizontal+.86&&y<vertical+.62&&y>-.49)graze(e);
     }else if(e.kind==='pickup'){
       if(Math.hypot(dx,y)<1.21){
-        if(player.life<MAX_PLIES){player.life++;toast('Ply restored');}else {award(400,false);toast('Fresh sheet +400');}
+        if(player.life<MAX_PLIES){player.life++;toast('종이 복구');}else {award(400,false);toast('새 종이 +400');}
         audio.fx('pickup');e.dead=true;puff(e.x,e.y,e.z,23,['#fff4be','#ffba8b'],.9);
       }
     }else{
@@ -1254,7 +1254,7 @@ function eventAttack(b) {
 function bossDefeated(b) {
   if(b.mode==='breaking')return;
   b.mode='breaking';b.clock=1.54;b.warning=null;hostile=[];
-  award([2400,3500,5600][stage]);toast('Form broken');shake=2.7;flash=.46;
+  award([2400,3500,5600][stage]);toast('조판 파손');shake=2.7;flash=.46;
   puff(b.x,b.y,b.z,70,['#ffdfac','#ff9b6a','#f0bca1','#732e4a'],2.27);
   puff(b.x,b.y,b.z,37,['#6c3d53','#923c55','#774356'],1.65,true);
   audio.fx('kill',1.6);
@@ -1380,7 +1380,7 @@ function syncUI() {
   }
   $('bossHud').hidden=!boss;
   if(boss){
-    const b=boss, cue=b.mode==='windup'?{column:'Vertical pressure · Clear the band',row:'Cross pressure · Clear the band',stamp:'Registration stamp · Clear the mark',fan:'Type volley · Watch the slugs'}[b.warning.kind]:b.mode==='attack'?'Pressure released':b.mode==='breaking'?'Form broken':'Seam exposed · Fire';
+    const b=boss, cue=b.mode==='windup'?{column:'세로 압력 · 영역을 비우세요',row:'가로 압력 · 영역을 비우세요',stamp:'정합 도장 · 표시를 비우세요',fan:'활자 일제 사격 · 납활자를 조심하세요'}[b.warning.kind]:b.mode==='attack'?'압력 해제':b.mode==='breaking'?'조판 파손':'이음매 노출 · 발사';
     const status=[stage,b.hp,cue].join('/');
     if(status!==bossHud){
       bossHud=status;$('bossName').textContent=stages[stage].boss;$('bossLife').style.width=clamp(b.hp/b.max*100,0,100)+'%';$('bossCue').textContent=cue;

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MANJA — The Severed Kite</title>
+<title>만자: 끊어진 연</title>
 <style>
   :root {
     --vermilion: #e83f25;
@@ -804,14 +804,14 @@
 </head>
 <body>
 <div id="stage-wrap">
-  <canvas id="glCanvas" aria-label="MANJA 3D aerial kite rail shooter"></canvas>
+  <canvas id="glCanvas" aria-label="만자 3D 공중 연 레일 슈터"></canvas>
   <canvas id="hudCanvas" aria-hidden="true"></canvas>
 
   <div id="hud" aria-hidden="false">
     <div class="hud-top">
       <div class="hud-vitals">
-        <div class="silk-rack" aria-label="Silk integrity">
-          <span class="silk-label">Silk</span>
+        <div class="silk-rack" aria-label="연줄 상태">
+          <span class="silk-label">연줄</span>
           <div class="silk-diamonds" id="silkPips">
             <span class="silk-pip"></span>
             <span class="silk-pip"></span>
@@ -821,8 +821,8 @@
         </div>
         <div class="gale-meter ready" id="galeMeter">
           <div class="gale-head">
-            <span>Gale Snap</span>
-            <span class="gale-ready-tag" id="galeReadyTag">READY [RMB / SHIFT]</span>
+            <span>돌풍 꺾기</span>
+            <span class="gale-ready-tag" id="galeReadyTag">준비 [RMB / SHIFT]</span>
           </div>
           <div class="gale-track"><div class="gale-fill" id="galeFill"></div></div>
         </div>
@@ -830,13 +830,13 @@
 
       <div class="hud-center">
         <div class="stage-pill" id="stagePill">
-          <div class="stage-name" id="stageName">I &middot; THE TERRACOTTA ROOFS</div>
+          <div class="stage-name" id="stageName">I · 테라코타 지붕</div>
           <div class="stage-track"><div class="stage-fill" id="stageFill"></div></div>
         </div>
         <div class="boss-bar-wrap" id="bossBarWrap">
           <div class="boss-title-row">
-            <span class="boss-name" id="bossName">SHATAPADA</span>
-            <span class="boss-phase-tag" id="bossPhaseTag">PHASE I</span>
+            <span class="boss-name" id="bossName">샤타파다</span>
+            <span class="boss-phase-tag" id="bossPhaseTag">1단계</span>
           </div>
           <div class="boss-hp-track">
             <div class="boss-hp-fill" id="bossHpFill"></div>
@@ -850,7 +850,7 @@
         <div class="score-box">
           <div class="mult-badge">
             <span class="mult-val" id="multVal">&times;1</span>
-            <span class="mult-lbl">Gale</span>
+            <span class="mult-lbl">돌풍</span>
           </div>
           <div class="score-col">
             <span class="score-val" id="scoreVal">000000</span>
@@ -858,25 +858,25 @@
           </div>
         </div>
         <div class="hud-actions">
-          <button type="button" class="hud-btn" id="btnPause">Pause [P]</button>
-          <button type="button" class="hud-btn" id="btnMute">Sound On [M]</button>
+          <button type="button" class="hud-btn" id="btnPause">일시정지 [P]</button>
+          <button type="button" class="hud-btn" id="btnMute">소리 켜짐 [M]</button>
         </div>
       </div>
     </div>
 
     <div class="hud-bottom">
-      <div class="micro-hint" id="microHint">MOUSE OR WASD TO BANK &middot; CLICK / SPACE TO FIRE &middot; RIGHT-CLICK / SHIFT FOR GALE SNAP</div>
+      <div class="micro-hint" id="microHint">마우스나 WASD로 기울이기 · 클릭 / SPACE로 발사 · 우클릭 / SHIFT로 돌풍 꺾기</div>
     </div>
   </div>
 
   <div id="stageBanner" aria-hidden="true">
-    <div class="banner-kicker" id="bannerKicker">STAGE I</div>
-    <div class="banner-title" id="bannerTitle">THE TERRACOTTA ROOFS</div>
-    <div class="banner-sub" id="bannerSub">RIDE THE TRADE WIND &middot; SKIM THE CHIMNEYS</div>
+    <div class="banner-kicker" id="bannerKicker">스테이지 I</div>
+    <div class="banner-title" id="bannerTitle">테라코타 지붕</div>
+    <div class="banner-sub" id="bannerSub">무역풍을 타세요 · 굴뚝을 스치세요</div>
   </div>
 
   <!-- Title Overlay -->
-  <section id="titleOverlay" class="overlay active" aria-label="Title screen">
+  <section id="titleOverlay" class="overlay active" aria-label="타이틀 화면">
     <div class="title-hero">
       <svg class="kite-crest" viewBox="0 0 64 64" fill="none" aria-hidden="true">
         <path d="M32 4 L58 26 L32 58 L6 26 Z" fill="#e83f25" stroke="#f5c65b" stroke-width="2.2"/>
@@ -884,57 +884,57 @@
         <circle cx="32" cy="24" r="6" fill="#f5c65b"/>
         <path d="M32 58 C28 62 36 62 32 64" stroke="#f5c65b" stroke-width="1.8" stroke-linecap="round"/>
       </svg>
-      <h1 class="title-wordmark">MANJA</h1>
-      <div class="title-sub">The Severed Kite</div>
+      <h1 class="title-wordmark">만자</h1>
+      <div class="title-sub">끊어진 연</div>
       <p class="title-legend">
-        Your string just snapped in the Rooftop Kite War. Ride the monsoon gale over an endless terraced city, slice rival war-kites with razor-glass ribbon darts, skim chimneys for slipstream lift, and sever the Imperial Centipede inside the Eye of the Typhoon.
+        지붕 위 연싸움에서 당신의 연줄이 방금 끊어졌습니다. 끝없이 이어진 계단식 도시 위로 몬순 돌풍을 타고, 면도날 유리 리본 다트로 적 전투 연을 베고, 굴뚝을 스쳐 상승 기류를 얻으며, 그 안에 있는 제국 지네를 끊어 내세요
       </p>
     </div>
 
     <div class="title-bottom">
       <div class="title-best" id="titleBest"></div>
-      <button type="button" class="cta-btn" id="btnStart">Cut the String &amp; Fly</button>
+      <button type="button" class="cta-btn" id="btnStart">줄을 끊고 날아오르기</button>
       <div class="title-controls">
-        <span><strong>MOVE</strong> Mouse or WASD / Arrows</span>
-        <span><strong>MANJA DARTS</strong> Click or Space</span>
-        <span><strong>GALE SNAP</strong> Right-Click or Shift</span>
-        <span><strong>PAUSE</strong> P &nbsp;&middot;&nbsp; <strong>MUTE</strong> M</span>
+        <span><strong>이동</strong> 마우스 또는 WASD / 방향키</span>
+        <span><strong>만자 다트</strong> 클릭 또는 Space</span>
+        <span><strong>돌풍 꺾기</strong> 우클릭 또는 Shift</span>
+        <span><strong>일시정지</strong> P &nbsp;&middot;&nbsp; <strong>음소거</strong> M</span>
       </div>
     </div>
   </section>
 
   <!-- Pause Overlay -->
-  <section id="pauseOverlay" class="overlay modal-backdrop" aria-label="Game paused">
+  <section id="pauseOverlay" class="overlay modal-backdrop" aria-label="게임 일시정지됨">
     <div class="panel-card">
-      <div class="panel-kicker" id="pauseKicker">WIND HELD</div>
-      <h2 class="panel-title">Paused</h2>
-      <p class="panel-note" id="pauseNote">The gale waits on your wing. Resume whenever you are ready to fly.</p>
+      <div class="panel-kicker" id="pauseKicker">바람 멈춤</div>
+      <h2 class="panel-title">일시정지됨</h2>
+      <p class="panel-note" id="pauseNote">돌풍이 당신의 날개 위에서 기다립니다. 날 준비가 되면 다시 시작하세요.</p>
       <div class="panel-actions">
-        <button type="button" class="cta-btn" id="btnResume">Resume Flight</button>
-        <button type="button" class="cta-btn secondary" id="btnPauseMute">Mute Audio</button>
-        <button type="button" class="cta-btn secondary" id="btnPauseRestart">Restart</button>
+        <button type="button" class="cta-btn" id="btnResume">비행 재개</button>
+        <button type="button" class="cta-btn secondary" id="btnPauseMute">소리 끄기</button>
+        <button type="button" class="cta-btn secondary" id="btnPauseRestart">다시 시작</button>
       </div>
     </div>
   </section>
 
   <!-- Game Over / Victory Overlay -->
-  <section id="endOverlay" class="overlay modal-backdrop" aria-label="Flight summary">
+  <section id="endOverlay" class="overlay modal-backdrop" aria-label="비행 요약">
     <div class="panel-card">
-      <div class="panel-kicker" id="endKicker">STRING SPENT</div>
-      <h2 class="panel-title" id="endTitle">Silk Shredded</h2>
-      <div class="rank-medallion" id="endRank">ROOFTOP CUTTER</div>
-      <p class="panel-note" id="endNote">Your bamboo spars snapped above the terracotta roofs.</p>
+      <div class="panel-kicker" id="endKicker">연줄 소진</div>
+      <h2 class="panel-title" id="endTitle">찢긴 비단</h2>
+      <div class="rank-medallion" id="endRank">지붕 위의 절단자</div>
+      <p class="panel-note" id="endNote">테라코타 지붕 위에서 대나무 살이 부러졌습니다.</p>
       <div class="stats-grid">
-        <div class="stat-cell"><div class="k">Final Score</div><div class="v gold" id="statScore">0</div></div>
-        <div class="stat-cell"><div class="k">Best Flight</div><div class="v" id="statBest">0</div></div>
-        <div class="stat-cell"><div class="k">Kites Severed</div><div class="v" id="statKills">0</div></div>
-        <div class="stat-cell"><div class="k">Slipstream Grazes</div><div class="v" id="statGrazes">0</div></div>
-        <div class="stat-cell"><div class="k">Peak Multiplier</div><div class="v" id="statPeakMult">&times;1</div></div>
-        <div class="stat-cell"><div class="k">Stage Reached</div><div class="v" id="statStage">I</div></div>
+        <div class="stat-cell"><div class="k">최종 점수</div><div class="v gold" id="statScore">0</div></div>
+        <div class="stat-cell"><div class="k">최고 비행</div><div class="v" id="statBest">0</div></div>
+        <div class="stat-cell"><div class="k">끊은 연</div><div class="v" id="statKills">0</div></div>
+        <div class="stat-cell"><div class="k">슬립스트림 스침</div><div class="v" id="statGrazes">0</div></div>
+        <div class="stat-cell"><div class="k">최고 배율</div><div class="v" id="statPeakMult">&times;1</div></div>
+        <div class="stat-cell"><div class="k">도달 스테이지</div><div class="v" id="statStage">I</div></div>
       </div>
       <div class="panel-actions">
-        <button type="button" class="cta-btn" id="btnRestart">Fly Again [Space]</button>
-        <button type="button" class="cta-btn secondary" id="btnEndless" style="display:none">Ride Endless Gale</button>
+        <button type="button" class="cta-btn" id="btnRestart">다시 날기 [Space]</button>
+        <button type="button" class="cta-btn secondary" id="btnEndless" style="display:none">끝없는 돌풍 타기</button>
       </div>
     </div>
   </section>
@@ -942,8 +942,8 @@
   <div id="liveAnnounce" class="sr-only" aria-live="polite"></div>
   <div id="fallbackMsg">
     <div>
-      <h2 style="font-family:Georgia,serif;letter-spacing:0.2em;margin-bottom:12px;">MANJA Requires WebGL2</h2>
-      <p style="opacity:0.8;max-width:420px;line-height:1.6;">Please open this file in a modern desktop browser with WebGL2 enabled (Chrome, Safari, Firefox, or Edge).</p>
+      <h2 style="font-family:Georgia,serif;letter-spacing:0.2em;margin-bottom:12px;">만자는 WebGL2가 필요합니다</h2>
+      <p style="opacity:0.8;max-width:420px;line-height:1.6;">WebGL2가 켜진 최신 데스크톱 브라우저(Chrome, Safari, Firefox, Edge)에서 이 파일을 열어 주세요.</p>
     </div>
   </div>
 </div>
@@ -2580,7 +2580,7 @@
         depth: true,
         powerPreference: 'high-performance'
       });
-      if (!gl) throw new Error('WebGL2 unavailable');
+      if (!gl) throw new Error('WebGL2를 사용할 수 없음');
       this.gl = gl;
 
       this.programs = {
@@ -3645,9 +3645,9 @@
   }
 
   const STAGE_META = [
-    { roman: 'I',   title: 'THE TERRACOTTA ROOFS',  sub: 'RIDE THE TRADE WIND · SKIM THE CHIMNEYS', duration: 54, baseSpeed: 54 },
-    { roman: 'II',  title: 'THE MONSOON AQUEDUCTS', sub: 'THREAD THE ARCHES · OUTRUN THE SQUALL',   duration: 58, baseSpeed: 64 },
-    { roman: 'III', title: 'THE EYE OF THE TYPHOON', sub: 'ENTER THE VORTEX · SEVER THE EMPEROR',    duration: 50, baseSpeed: 74 }
+    { roman: 'I',   title: '테라코타 지붕',  sub: '무역풍을 타세요 · 굴뚝을 스치세요', duration: 54, baseSpeed: 54 },
+    { roman: 'II',  title: '몬순 수도교', sub: '아치를 통과하세요 · 스콜을 앞지르세요',   duration: 58, baseSpeed: 64 },
+    { roman: 'III', title: '태풍의 눈', sub: '소용돌이로 들어가세요 · 황제를 끊으세요',    duration: 50, baseSpeed: 74 }
   ];
 
   const CONFETTI_PALETTE = [
@@ -3971,7 +3971,7 @@
       this.el.endOverlay.classList.remove('active');
       this.el.bossBarWrap.classList.remove('active');
       this.el.stagePill.style.display = 'flex';
-      this.el.btnPause.textContent = 'Pause [P]';
+      this.el.btnPause.textContent = '일시정지 [P]';
       this.el.hud.classList.add('visible');
       this.el.microHint.classList.add('shown');
       document.body.classList.add('playing');
@@ -3979,7 +3979,7 @@
       this.sound.setMode('stage1');
       const loopTag = this.loopCount > 1 ? ` · GALE LOOP ${this.loopCount}` : '';
       this.showBanner(`STAGE I${loopTag}`, STAGE_META[0].title, STAGE_META[0].sub, 3.4);
-      this.announce('Flight started. Stage 1, The Terracotta Roofs.');
+      this.announce('비행을 시작했습니다. 스테이지 1, 테라코타 지붕.');
       this.syncHudDom();
     }
 
@@ -3988,42 +3988,42 @@
       this.prevModeBeforePause = this.mode;
       this.mode = 'paused';
       document.body.classList.remove('playing');
-      this.el.pauseKicker.textContent = fromBlur ? 'WINDOW UNFOCUSED' : 'WIND HELD';
+      this.el.pauseKicker.textContent = fromBlur ? '창 비활성화' : '바람 멈춤';
       this.el.pauseNote.textContent = fromBlur
-        ? 'Flight paused cleanly while the window is in the background.'
-        : 'The gale waits on your wing. Press P, Escape, or click Resume to continue.';
-      this.el.btnPause.textContent = 'Resume [P]';
+        ? '창이 백그라운드에 있는 동안 비행이 안전하게 일시정지되었습니다.'
+        : '돌풍이 당신의 날개 위에서 기다립니다. P, Esc를 누르거나 재개를 클릭해 계속하세요.';
+      this.el.btnPause.textContent = '재개 [P]';
       this.el.pauseOverlay.classList.add('active');
       this.sound.setBlurSuspend(true);
-      this.announce('Game paused.');
+      this.announce('게임이 일시정지되었습니다.');
     }
 
     resumeGame() {
       if (this.mode !== 'paused') return;
       this.mode = this.prevModeBeforePause || 'play';
       this.el.pauseOverlay.classList.remove('active');
-      this.el.btnPause.textContent = 'Pause [P]';
+      this.el.btnPause.textContent = '일시정지 [P]';
       document.body.classList.add('playing');
       this.sound.setBlurSuspend(false);
       this.lastRafTs = null;
       this.startLoop();
-      this.announce('Flight resumed.');
+      this.announce('비행을 재개했습니다.');
     }
 
     toggleMute() {
       this.sound.init();
       this.sound.setMuted(!this.sound.muted);
-      const label = this.sound.muted ? 'Sound Off [M]' : 'Sound On [M]';
+      const label = this.sound.muted ? '소리 꺼짐 [M]' : '소리 켜짐 [M]';
       this.el.btnMute.textContent = label;
-      this.el.btnPauseMute.textContent = this.sound.muted ? 'Unmute Audio' : 'Mute Audio';
+      this.el.btnPauseMute.textContent = this.sound.muted ? '소리 켜기' : '소리 끄기';
     }
 
     computeRank() {
-      if (this.mode === 'victory' && this.score >= 45000) return 'IMPERIAL SEVERER';
-      if (this.mode === 'victory' || this.score >= 32000) return 'GALE SOVEREIGN';
-      if (this.score >= 18000) return 'MONSOON RIDER';
-      if (this.score >= 8000) return 'ROOFTOP CUTTER';
-      return 'STRAY PAPER';
+      if (this.mode === 'victory' && this.score >= 45000) return '제국 절단자';
+      if (this.mode === 'victory' || this.score >= 32000) return '돌풍의 군주';
+      if (this.score >= 18000) return '몬순 라이더';
+      if (this.score >= 8000) return '지붕 위의 절단자';
+      return '길 잃은 종이';
     }
 
     finishRun(won) {
@@ -4035,11 +4035,11 @@
       }
       this.updateTitleBest();
 
-      this.el.endKicker.textContent = won ? 'TYPHOON SEVERED' : 'STRING SPENT';
-      this.el.endTitle.textContent = won ? 'Sky Unbound' : 'Silk Shredded';
+      this.el.endKicker.textContent = won ? '태풍 절단' : '연줄 소진';
+      this.el.endTitle.textContent = won ? '속박 없는 하늘' : '찢긴 비단';
       this.el.endRank.textContent = this.computeRank();
       this.el.endNote.textContent = won
-        ? 'Shatapada unravels into a thousand sunlit ribbons. The monsoon sky belongs to no spool.'
+        ? '샤타파다가 햇빛 가득한 천 개의 리본으로 풀려 갑니다. 몬순 하늘은 어떤 실패에도 속하지 않습니다.'
         : `Your bamboo cross-spar snapped in Stage ${STAGE_META[this.stageIdx].roman}. Catch the next updraft.`;
 
       this.el.statScore.textContent = Math.floor(this.score).toLocaleString();
@@ -4047,7 +4047,7 @@
       this.el.statKills.textContent = String(this.kills);
       this.el.statGrazes.textContent = String(this.grazes);
       this.el.statPeakMult.textContent = `\u00d7${this.peakMult}`;
-      this.el.statStage.textContent = won ? 'III · CLEAR' : `${STAGE_META[this.stageIdx].roman} · ${STAGE_META[this.stageIdx].title.split(' ')[1]}`;
+      this.el.statStage.textContent = won ? 'III · 클리어' : `${STAGE_META[this.stageIdx].roman} · ${STAGE_META[this.stageIdx].title.split(' ')[1]}`;
 
       this.el.btnEndless.style.display = won ? 'inline-block' : 'none';
       this.el.pauseOverlay.classList.remove('active');
@@ -4264,7 +4264,7 @@
         const hp = Math.round(92 * loopScale);
         this.boss = {
           kind: 'charkhi',
-          name: 'THE GRAND CHARKHI',
+          name: '거대 차르키',
           x: 0, y: 6.4, z: -145,
           targetZ: -44,
           hp, maxHp: hp,
@@ -4283,12 +4283,12 @@
         };
         this.el.bossNotch1.style.display = 'none';
         this.el.bossNotch2.style.display = 'none';
-        this.showBanner('STAGE I GATEKEEPER', 'THE GRAND CHARKHI', 'SHATTER THE FOUR SAIL-PODS & CRACK THE CORE', 3.1);
+        this.showBanner('스테이지 I 문지기', '거대 차르키', '돛 포드 네 개를 부수고 핵을 깨세요', 3.1);
       } else if (kind === 'mantas') {
         const hp = Math.round(128 * loopScale);
         this.boss = {
           kind: 'mantas',
-          name: 'THE TWIN-SPOOL MANTAS',
+          name: '쌍 실패 가오리',
           x: 0, y: 6.0, z: -145,
           targetZ: -42,
           hp, maxHp: hp,
@@ -4304,7 +4304,7 @@
         };
         this.el.bossNotch1.style.display = 'none';
         this.el.bossNotch2.style.display = 'none';
-        this.showBanner('STAGE II GATEKEEPER', 'THE TWIN-SPOOL MANTAS', 'WEAVE THE RAZOR-MANJA ARC · SEVER THE PAIR', 3.1);
+        this.showBanner('스테이지 II 문지기', '쌍 실패 가오리', '면도날 만자 궤도를 엮으세요 · 한 쌍을 끊으세요', 3.1);
       } else {
         // FINAL BOSS: SHATAPADA — 3-PHASE IMPERIAL CENTIPEDE KITE!
         const hp = Math.round(240 * loopScale);
@@ -4319,7 +4319,7 @@
         }
         this.boss = {
           kind: 'shatapada',
-          name: 'SHATAPADA · IMPERIAL CENTIPEDE',
+          name: '샤타파다 · 제국 지네',
           x: 0, y: 7.0, z: -150,
           targetZ: -46,
           hp, maxHp: hp,
@@ -4337,11 +4337,11 @@
         };
         this.el.bossNotch1.style.display = 'block';
         this.el.bossNotch2.style.display = 'block';
-        this.showBanner('FINAL ENCOUNTER', 'SHATAPADA', 'THE HUNDRED-WINGED IMPERIAL CENTIPEDE KITE', 3.6);
+        this.showBanner('최종 조우', 'SHATAPADA', '백 날개 제국 지네 연', 3.6);
       }
 
       this.el.bossName.textContent = this.boss.name;
-      this.el.bossPhaseTag.textContent = 'PHASE I';
+      this.el.bossPhaseTag.textContent = '1단계';
       this.el.stagePill.style.display = 'none';
       this.el.bossBarWrap.classList.add('active');
     }
@@ -4352,7 +4352,7 @@
       b.hp = Math.max(0, b.hp - dmg);
       b.flash = 0.85;
       this.sound.playHit(crit);
-      this.awardScore(crit ? 95 : 45, hitX, hitY, hitZ, crit ? 'CROWN CRIT' : null, '#fff0c2');
+      this.awardScore(crit ? 95 : 45, hitX, hitY, hitZ, crit ? '왕관 치명타' : null, '#fff0c2');
 
       // Phase transition checks for Shatapada!
       if (b.kind === 'shatapada') {
@@ -4361,11 +4361,11 @@
           b.phase = 2;
           b.attackMode = 'coil';
           b.attackTimer = 1.6;
-          this.el.bossPhaseTag.textContent = 'PHASE II · HUNDRED SPOOLS';
+          this.el.bossPhaseTag.textContent = '2단계 · 백 개의 실패';
           this.hitstop = 0.06;
           this.shakeMag = Math.max(this.shakeMag, 0.6);
           this.sound.playBossTelegraph();
-          this.showBanner('SHATAPADA · PHASE II', 'THE HUNDRED SPOOLS', 'WATCH THE GOLDEN TRIP-WIRE TELLS', 2.6);
+          this.showBanner('샤타파다 · 2단계', '백 개의 실패', '금빛 트립와이어 신호를 살피세요', 2.6);
           for (let i = 6; i < b.segments.length; i++) {
             b.segments[i].lanternAlive = false;
             this.burstConfetti(b.segments[i].x, b.segments[i].y, b.segments[i].z, 14, 1.3);
@@ -4375,11 +4375,11 @@
           b.tripWires.length = 0;
           b.attackMode = 'coil';
           b.attackTimer = 1.2;
-          this.el.bossPhaseTag.textContent = 'PHASE III · CROWN-CUT';
+          this.el.bossPhaseTag.textContent = '3단계 · 왕관 절단';
           this.hitstop = 0.075;
           this.shakeMag = Math.max(this.shakeMag, 0.72);
           this.sound.playBossTelegraph();
-          this.showBanner('SHATAPADA · FINAL PHASE', 'THE CROWN-CUT', 'SEVER THE GOLDEN CROWN KNOT', 2.6);
+          this.showBanner('샤타파다 · 최종 단계', '왕관 절단', '금빛 왕관 매듭을 끊으세요', 2.6);
           for (let i = 0; i < b.segments.length; i++) {
             this.burstConfetti(b.segments[i].x, b.segments[i].y, b.segments[i].z, 12, 1.2);
           }
@@ -4405,7 +4405,7 @@
       if (b.kind === 'charkhi') {
         this.burstConfetti(b.x, b.y, b.z, 75, 2.0);
         this.sound.playDestroy(8, true);
-        this.awardScore(3500, b.x, b.y, b.z, 'CHARKHI SEVERED', '#f5c65b');
+        this.awardScore(3500, b.x, b.y, b.z, '차르키 절단', '#f5c65b');
         this.spawnPickup(clamp(b.x, -6, 6), clamp(b.y, 3, 7), b.z);
         this.boss = null;
         this.el.bossBarWrap.classList.remove('active');
@@ -4415,7 +4415,7 @@
         this.burstConfetti(b.ax, b.ay, b.z, 52, 1.8);
         this.burstConfetti(b.bx, b.by, b.z, 52, 1.8);
         this.sound.playDestroy(8, true);
-        this.awardScore(5500, b.x, b.y, b.z, 'MANTAS SEVERED', '#f5c65b');
+        this.awardScore(5500, b.x, b.y, b.z, '가오리 절단', '#f5c65b');
         this.spawnPickup(0, 5.2, b.z);
         this.boss = null;
         this.el.bossBarWrap.classList.remove('active');
@@ -4427,7 +4427,7 @@
         for (const seg of b.segments) {
           this.burstConfetti(seg.x, seg.y, seg.z, 32, 1.8);
         }
-        this.awardScore(12000, b.x, b.y, b.z, 'IMPERIAL KITE SEVERED', '#f5c65b');
+        this.awardScore(12000, b.x, b.y, b.z, '제국 연 절단', '#f5c65b');
         this.boss = null;
         this.el.bossBarWrap.classList.remove('active');
         this.el.stagePill.style.display = 'flex';
@@ -4435,7 +4435,7 @@
         this.sound.playVictory();
         this.mode = 'victory_cinematic';
         this.victoryTimer = 2.6;
-        this.showBanner('SKY UNBOUND', 'SHATAPADA SEVERED', 'THE MONSOON CLEARS BEFORE YOUR WING', 2.5);
+        this.showBanner('속박 없는 하늘', '샤타파다 절단', '몬순이 당신의 날개 앞에서 걷힙니다', 2.5);
       }
     }
 
@@ -4647,7 +4647,7 @@
       this.shakeMag = Math.max(this.shakeMag, 0.42);
       this.chromatic = this.reducedMotion ? 0.12 : 0.45;
       this.sound.playGaleSnap();
-      this.addCallout('GALE SNAP!', p.x, p.y + 1.6, 0, '#38c9b8');
+      this.addCallout('돌풍 꺾기!', p.x, p.y + 1.6, 0, '#38c9b8');
       // Expanding double ring burst
       this.spawnParticle(p.x, p.y, -1.5, 0, 0, -40, 0.45, 0.96, 0.88, 0.42, 4.8, 4.8, 3);
       this.spawnParticle(p.x, p.y, -1.5, 0, 0, -32, 1.0, 0.86, 0.38, 0.48, 3.6, 3.6, 3);
@@ -4681,9 +4681,9 @@
         this.sound.setMode('silent');
         this.sound.playGameOver();
         this.burstConfetti(p.x, p.y, 0, 68, 1.5);
-        this.showBanner('SPAR SNAPPED', 'LIFT LOST', 'SPIRALING TO THE ROOFTOPS', 1.9);
+        this.showBanner('살 부러짐', '양력 상실', '지붕 위로 나선 추락', 1.9);
       } else {
-        this.addCallout('SILK TORN!', p.x, p.y + 1.5, 0, '#ff623d');
+        this.addCallout('비단 찢김!', p.x, p.y + 1.5, 0, '#ff623d');
       }
     }
 
@@ -4927,7 +4927,7 @@
         this.lowSkimTimer += dt;
         if (this.lowSkimTimer >= 1.35) {
           this.lowSkimTimer = 0;
-          this.awardScore(80, p.x, p.y + 1.0, 0, 'THERMAL SKIM', '#f5c65b');
+          this.awardScore(80, p.x, p.y + 1.0, 0, '열기류 스침', '#f5c65b');
           p.gale = clamp(p.gale + 0.06, 0, 1);
         }
       } else {
@@ -5001,7 +5001,7 @@
             podAlive = true;
             const px = b.x + Math.cos(b.rot + pod.ang) * 4.8;
             const py = b.y + Math.sin(b.rot + pod.ang) * 4.8;
-            consider(px, py, b.z, 'SAIL POD');
+            consider(px, py, b.z, '돛 포드');
           }
           if (!podAlive) consider(b.x, b.y, b.z, 'CORE');
           else consider(b.x, b.y, b.z, 'CORE');
@@ -5009,8 +5009,8 @@
           consider(b.ax, b.ay, b.z, 'MANTA');
           consider(b.bx, b.by, b.z, 'MANTA');
         } else if (b.kind === 'shatapada') {
-          consider(b.x, b.y + 1.4, b.z, 'CROWN KNOT');
-          consider(b.x, b.y, b.z, 'DEMON HEAD');
+          consider(b.x, b.y + 1.4, b.z, '왕관 매듭');
+          consider(b.x, b.y, b.z, '악마 머리');
           for (const seg of b.segments) {
             if (seg.lanternAlive) consider(seg.x, seg.y, seg.z, 'LANTERN');
           }
@@ -5153,7 +5153,7 @@
           } else if (!ob.grazed && (threadBonus || minClearance < 1.95)) {
             ob.grazed = true;
             if (threadBonus) {
-              this.triggerGraze(ob.x, p.y, 0, 320, ob.type === 'aqueductArch' ? 'ARCH THREAD' : 'BANNER SKIM');
+              this.triggerGraze(ob.x, p.y, 0, 320, ob.type === 'aqueductArch' ? '아치 통과' : '배너 스침');
             } else {
               this.triggerGraze(ob.x, p.y, 0, 180, 'SLIPSTREAM');
             }
@@ -5332,7 +5332,7 @@
             this.damagePlayer('manja_wire');
           } else if (!w.grazed && d < 2.35) {
             w.grazed = true;
-            this.triggerGraze(p.x, p.y, 0, 260, 'WIRE SKIM');
+            this.triggerGraze(p.x, p.y, 0, 260, '와이어 스침');
           }
         }
       }
@@ -5404,7 +5404,7 @@
           if (d < 0.85) this.damagePlayer('manta_wire');
           else if (!b.wireGrazed && d < 2.25) {
             b.wireGrazed = true;
-            this.triggerGraze(p.x, p.y, 0, 300, 'ARC GRAZE');
+            this.triggerGraze(p.x, p.y, 0, 300, '궤도 스침');
           }
           if (b.wireTimer <= 0) {
             b.wireState = 'idle';
@@ -5434,7 +5434,7 @@
           if (b.z > -2.5 && b.z < 3.0) {
             const d = Math.hypot(p.x - b.x, p.y - b.y);
             if (d < 2.55) this.damagePlayer('shatapada_lunge');
-            else if (d < 4.6) this.triggerGraze(b.x, b.y, 0, 350, 'DRAGON SLIPSTREAM');
+            else if (d < 4.6) this.triggerGraze(b.x, b.y, 0, 350, '용의 슬립스트림');
           }
           if (b.z > 14) {
             b.z = -120;
@@ -5500,7 +5500,7 @@
             if (d < 0.85) this.damagePlayer('boss_wire');
             else if (!tw.grazed && d < 2.2) {
               tw.grazed = true;
-              this.triggerGraze(p.x, p.y, 0, 320, 'SPOOL GRAZE');
+              this.triggerGraze(p.x, p.y, 0, 320, '실패 스침');
             }
           }
         }
@@ -5586,7 +5586,7 @@
               hitSomething = true;
               this.player.gale = clamp(this.player.gale + 0.24, 0, 1);
               this.bumpMultiplier(1.0);
-              this.awardScore(500, ob.x, 4.7, ob.z, 'SHRINE SHATTERED', '#f5c65b');
+              this.awardScore(500, ob.x, 4.7, ob.z, '사당 파괴', '#f5c65b');
               this.burstConfetti(ob.x, 4.7, ob.z, 26, 1.15);
               this.sound.playDestroy(this.mult, false);
               break;
@@ -5614,7 +5614,7 @@
                   pod.alive = false;
                   this.burstConfetti(px, py, boss.z, 36, 1.4);
                   this.sound.playDestroy(6, true);
-                  this.awardScore(800, px, py, boss.z, 'SAIL POD SEVERED', '#f5c65b');
+                  this.awardScore(800, px, py, boss.z, '돛 포드 절단', '#f5c65b');
                   this.damageBoss(8, px, py, boss.z, true);
                 }
                 break;
@@ -5664,7 +5664,7 @@
                       seg.lanternAlive = false;
                       this.burstConfetti(seg.x, seg.y, seg.z, 28, 1.3);
                       this.sound.playDestroy(7, true);
-                      this.awardScore(600, seg.x, seg.y, seg.z, 'LANTERN SHATTERED', '#f5c65b');
+                      this.awardScore(600, seg.x, seg.y, seg.z, '등불 파괴', '#f5c65b');
                       this.damageBoss(6, seg.x, seg.y, seg.z, true);
                     }
                   } else {
@@ -5697,7 +5697,7 @@
             this.damagePlayer('ember');
           } else if (!eb.grazed && d < eb.r + 2.25) {
             eb.grazed = true;
-            this.triggerGraze(eb.x, eb.y, 0, 140, 'EMBER GRAZE');
+            this.triggerGraze(eb.x, eb.y, 0, 140, '불씨 스침');
           }
         }
       }
@@ -5760,9 +5760,9 @@
           this.burstConfetti(pk.x, pk.y, 0, 22, 1.0);
           if (p.silk < p.maxSilk) {
             p.silk++;
-            this.addCallout('SILK MENDED!', p.x, p.y + 1.5, 0, '#38c9b8');
+            this.addCallout('비단 수선!', p.x, p.y + 1.5, 0, '#38c9b8');
           } else {
-            this.awardScore(2000, p.x, p.y + 1.5, 0, 'FULL SILK BONUS', '#f5c65b');
+            this.awardScore(2000, p.x, p.y + 1.5, 0, '비단 완전 보너스', '#f5c65b');
           }
           this.syncHudDom();
         }
@@ -6246,7 +6246,7 @@
           ctx.font = '700 11px ui-monospace, monospace';
           ctx.fillStyle = '#f5c65b';
           ctx.textAlign = 'center';
-          ctx.fillText('MANJA WIRE!', tw.horiz ? w * 0.5 : pt.sx, tw.horiz ? pt.sy - 10 : 96);
+          ctx.fillText('만자 와이어!', tw.horiz ? w * 0.5 : pt.sx, tw.horiz ? pt.sy - 10 : 96);
           ctx.restore();
         }
       }
@@ -6528,7 +6528,7 @@
   try {
     new Game();
   } catch (err) {
-    console.error('MANJA init error:', err);
+    console.error('만자 초기화 오류:', err);
     const fb = document.getElementById('fallbackMsg');
     if (fb) fb.style.display = 'flex';
   }

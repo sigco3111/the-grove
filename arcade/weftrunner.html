@@ -4027,7 +4027,7 @@ function tracked(txt, x, y, size, font, tr, align, fill) {
     wds.push(w); total += w + tr;
   }
   total -= tr;
-  let cx = align === "center" ? x - total / 2 : align === "오른쪽" ? x - total : x;
+  let cx = align === "center" ? x - total / 2 : align === "right" ? x - total : x;
   ctx.fillStyle = fill;
   for (let i = 0; i < txt.length; i++) {
     ctx.fillText(txt[i], cx, y);
@@ -4144,8 +4144,8 @@ function drawHUD() {
   }
   ctx.stroke();
   /* high score */
-  tracked("BEST", W - 26, 34, 10, MONO, 3.4, "오른쪽", CA(PAL.beam, 0.4));
-  tracked(String(max(G.hi, G.score)).padStart(8, "0"), W - 26, 58, 16, MONO, 2.2, "오른쪽",
+  tracked("BEST", W - 26, 34, 10, MONO, 3.4, "right", CA(PAL.beam, 0.4));
+  tracked(String(max(G.hi, G.score)).padStart(8, "0"), W - 26, 58, 16, MONO, 2.2, "right",
     CA(PAL.beam, 0.62));
   /* stage */
   const st = PALETTES[G.stage];
@@ -4167,8 +4167,8 @@ function drawHUD() {
   if (G.combo > 1) {
     const a = clamp(G.comboT / 2.6, 0, 1);
     const sz = 22 + (G.combo > 8 ? 6 : 0);
-    tracked("×" + G.combo, W - 26, H - 44, sz, MONO, 2, "오른쪽", CA(PAL.accent, 0.55 + a * 0.45));
-    tracked("꿰매며 달리기", W - 26, H - 26, 9, MONO, 3, "오른쪽", CA(PAL.beam, 0.3 + a * 0.3));
+    tracked("×" + G.combo, W - 26, H - 44, sz, MONO, 2, "right", CA(PAL.accent, 0.55 + a * 0.45));
+    tracked("꿰매며 달리기", W - 26, H - 26, 9, MONO, 3, "right", CA(PAL.beam, 0.3 + a * 0.3));
   }
   drawFrayMeter();
   drawBossBar();
@@ -4319,7 +4319,7 @@ function drawClear() {
     const yy = H * 0.47 + i * min(34, H * 0.042);
     const al = clamp(t * 1.8 - 0.4 - i * 0.28, 0, 1);
     ctx.globalAlpha = a * al;
-    tracked(rows[i][0], CX - 20, yy, 13, MONO, 3.4, "오른쪽", CA(PAL.beam, 0.5));
+    tracked(rows[i][0], CX - 20, yy, 13, MONO, 3.4, "right", CA(PAL.beam, 0.5));
     tracked(rows[i][1], CX + 20, yy, 15, MONO, 2.4, "left", CA(PAL.accent, 0.95));
   }
   ctx.globalAlpha = a;
@@ -4372,7 +4372,7 @@ function drawOver() {
   for (let i = 0; i < rows.length; i++) {
     const yy = H * 0.53 + i * min(30, H * 0.038);
     ctx.globalAlpha = a * clamp(t * 1.6 - 0.5 - i * 0.2, 0, 1);
-    tracked(rows[i][0], CX - 18, yy, 12, MONO, 3.2, "오른쪽", CA(PAL.beam, 0.45));
+    tracked(rows[i][0], CX - 18, yy, 12, MONO, 3.2, "right", CA(PAL.beam, 0.45));
     tracked(rows[i][1], CX + 18, yy, 14, MONO, 2.2, "left",
       i === 0 ? CA(PAL.accent, 0.95) : CA(PAL.beam, 0.8));
   }
@@ -4684,7 +4684,7 @@ function render() {
   if (G.paused) drawPause();
 
   if (Audio_.muted) {
-    tracked("MUTED", W - 26, H - 14, 10, MONO, 3, "오른쪽", CA(PAL.beam, 0.35));
+    tracked("MUTED", W - 26, H - 14, 10, MONO, 3, "right", CA(PAL.beam, 0.35));
   }
 }
 

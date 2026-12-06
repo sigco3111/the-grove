@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>THE LAST STROKE — a sumi-e flight</title>
+<title>마지막 붓질: 수묵화 비행</title>
 <style>
   html, body {
     margin: 0; padding: 0; height: 100%; overflow: hidden;
@@ -469,9 +469,9 @@ function userGesture() { AudioSys.init(); AudioSys.resume(); }
 
 // ---------------------------------------------------------- game state
 const ACTS = [
-  { name: 'ACT I', sub: 'THE INK RIVER', flavor: 'The water remembers the brush.', dur: 800, pal: 'act1', bpm: 66, intens: 0.32, rain: 0 },
-  { name: 'ACT II', sub: 'THE STORM OF STROKES', flavor: 'Rain falls in characters.', dur: 1750, pal: 'act2', bpm: 80, intens: 0.55, rain: 0.035 },
-  { name: 'ACT III', sub: 'THE BURNT SCROLL', flavor: 'The fire finished what the Master could not.', dur: 2700, pal: 'act3', bpm: 94, intens: 0.75, rain: 0, ember: true },
+  { name: '1막', sub: '먹의 강', flavor: '물은 붓을 기억합니다.', dur: 800, pal: 'act1', bpm: 66, intens: 0.32, rain: 0 },
+  { name: '2막', sub: '붓질의 폭풍', flavor: '비는 글자가 되어 내립니다.', dur: 1750, pal: 'act2', bpm: 80, intens: 0.55, rain: 0.035 },
+  { name: '3막', sub: '불탄 두루마리', flavor: '불은 스승이 끝내지 못한 일을 마쳤습니다.', dur: 2700, pal: 'act3', bpm: 94, intens: 0.75, rain: 0, ember: true },
 ];
 const game = {
   state: 'title', paused: false, time: 0, runT: 0,
@@ -545,7 +545,7 @@ function bumpStreak() {
   if (game.streak > 0 && game.streak % 10 === 0) {
     AudioSys.sPickup();
     spawnPickup(rnd(-200, 200), rnd(-240, 60), SPAWN_Z + 200);
-    floater('THE MASTER FAVORS YOU', W / 2, H * 0.3, 22, 'acc');
+    floater('스승이 당신을 아낍니다', W / 2, H * 0.3, 22, 'acc');
   }
 }
 
@@ -683,7 +683,7 @@ function bossStart() {
   boss.hx = 0; boss.hy = -600; boss.hz = 360; boss.state = 'idle'; boss.stateT = 0;
   boss.attack = null; boss.eyeOpen = 0.2; boss.phase = 1; boss.gold = 0; boss.dotT = -1;
   setPalTarget('boss');
-  showCard('THE UNPAINTED EYE', 'It never learned to see.', 'acc');
+  showCard('그려지지 않은 눈', '그것은 보는 법을 끝내 배우지 못했습니다.', 'acc');
   AudioSys.sRoar(1);
   AudioSys.bossMode = true;
   AudioSys.intensity = 0.9; AudioSys.bpm = 112;
@@ -722,7 +722,7 @@ function bossUpdate(dt) {
       boss.phase = p;
       AudioSys.sRoar(0.6); AudioSys.sThunder();
       FX.shake(0.5); FX.doFlash(0.3, '255,240,220');
-      floater(p === 2 ? 'THE INK BOILS' : 'THE BRUSH RAGES', W / 2, H * 0.24, 26, 'acc');
+      floater(p === 2 ? '먹이 끓는다' : '붓이 분노한다', W / 2, H * 0.24, 26, 'acc');
       if (p === 3) { AudioSys.bpm = 124; AudioSys.intensity = 1; }
       boss.eyeOpen = 0.2;
     }
@@ -869,7 +869,7 @@ function startRun() {
   game.baseSpeed = 640; game.speed = 640;
   game.bossStage = null; game.deathT = -1; game.winT = -1; game.overT = -1;
   game.hints = { move: true, fire: true, weave: true, ink: true };
-  game.hintT = 4.0; game.hintTxt = 'WASD · MOUSE — SWIM';
+  game.hintT = 4.0; game.hintTxt = 'WASD · 마우스: 헤엄치기';
   game.sealSfx = false; game.seedEp = rndi(0, 3);
   player.x = 0; player.y = -60; player.vx = 0; player.vy = 0;
   player.alive = true; player.iT = 1.2; player.lockCtrl = false;
@@ -1003,7 +1003,7 @@ function playerUpdate(dt) {
     if (player.ghosts[i].t > player.ghosts[i].life) player.ghosts.splice(i, 1);
   }
   // hints
-  if (game.hints.move && (mv > 90 || Math.abs(player.x) > 40)) { game.hints.move = false; game.hintT = 1.6; game.hintTxt = 'HOLD SPACE — SPIT'; }
+  if (game.hints.move && (mv > 90 || Math.abs(player.x) > 40)) { game.hints.move = false; game.hintT = 1.6; game.hintTxt = 'Space 유지: 뱉기'; }
   // low over the water: spray + ripples
   if (player.y > 120 && chance(dt * 30)) {
     splashBurst(player.x + rnd(-20, 20), GROUND - 30, PZ, 2);
@@ -1176,7 +1176,7 @@ function entitiesUpdate(dt) {
     if (p.z < 900 && d < 320) { p.x = lerp(p.x, player.x, dt * 4); p.y = lerp(p.y, player.y, dt * 4); }
     if (p.z < PZ + 40 && p.z > PZ - 60 && d < 60) {
       pickups.splice(i, 1);
-      if (game.wetness < 3) { game.wetness++; floater('+1 WET', W / 2, H * 0.55, 24, 'acc'); }
+      if (game.wetness < 3) { game.wetness++; floater('+1 젖음', W / 2, H * 0.55, 24, 'acc'); }
       else addScore(500, undefined, undefined, false), floater('+500', W / 2, H * 0.55, 24, 'acc');
       AudioSys.sPickup();
       FX.doFlash(0.12, '255,220,180');
@@ -2240,7 +2240,7 @@ function drawHUD() {
   ctx.textAlign = 'right';
   setFont(15 * S, 400);
   ctx.fillStyle = rgba(pal.ink, 0.55);
-  const actName = game.bossStage ? 'THE UNPAINTED EYE' : ACTS[Math.min(game.actIdx, 2)].sub;
+  const actName = game.bossStage ? '그려지지 않은 눈' : ACTS[Math.min(game.actIdx, 2)].sub;
   ctx.fillText(actName, W - 28 * S, 34 * S);
   setFont(26 * S, 700);
   ctx.fillStyle = ink;
@@ -2290,7 +2290,7 @@ function drawHUD() {
   ctx.textAlign = 'right';
   setFont(12 * S, 400);
   ctx.fillStyle = rgba(pal.ink, 0.35);
-  ctx.fillText((AudioSys.muted ? 'M — unmute' : 'M — mute') + '   P — rest', W - 24 * S, H - 16 * S);
+  ctx.fillText((AudioSys.muted ? 'M: 소리 켜기' : 'M: 소리 끄기') + '   P — rest', W - 24 * S, H - 16 * S);
 }
 
 // ---------------------------------------------------------- screens
@@ -2315,20 +2315,20 @@ function drawTitle() {
   // title
   setFont(Math.min(64, W * 0.062), 700);
   ctx.fillStyle = rgba(pal.ink, 0.95);
-  ctx.fillText('THE LAST STROKE', cx, cy + 8);
+  ctx.fillText('마지막 붓질', cx, cy + 8);
   setFont(Math.min(20, W * 0.02), 400, true);
   ctx.fillStyle = ACC(0.9);
-  ctx.fillText('a sumi-e flight', cx, cy + 44);
+  ctx.fillText('수묵화 비행', cx, cy + 44);
   // story
   setFont(Math.min(17, W * 0.016), 400, true);
   ctx.fillStyle = rgba(pal.ink, 0.62);
-  ctx.fillText('The Master died before the dragon got its eye.', cx, cy + R + 66);
-  ctx.fillText('His last drop of ink is yours. Outswim the drying.', cx, cy + R + 92);
+  ctx.fillText('용이 눈을 얻기 전에 스승이 세상을 떠났습니다.', cx, cy + R + 66);
+  ctx.fillText('그의 마지막 먹 한 방울은 당신 것입니다. 마르기 전에 헤엄쳐 나가세요.', cx, cy + R + 92);
   // start prompt
   const pa = 0.55 + Math.sin(t * 2.4) * 0.45;
   setFont(Math.min(22, W * 0.021), 700);
   ctx.fillStyle = rgba(pal.ink, 0.35 + pa * 0.6);
-  ctx.fillText('CLICK OR PRESS ANY KEY TO SWIM', cx, cy + R + 150);
+  ctx.fillText('클릭하거나 아무 키나 눌러 헤엄치기', cx, cy + R + 150);
   // controls
   setFont(Math.min(14, W * 0.014), 400);
   ctx.fillStyle = rgba(pal.ink, 0.5);
@@ -2375,16 +2375,16 @@ function drawPause() {
   ctx.fillText('REST', W / 2, H * 0.42);
   setFont(Math.min(18, W * 0.017), 400, true);
   ctx.fillStyle = rgba(pal.ink, 0.6);
-  ctx.fillText('The scroll waits. The ink does not.', W / 2, H * 0.42 + 40);
+  ctx.fillText('두루마리는 기다립니다. 먹은 기다리지 않습니다.', W / 2, H * 0.42 + 40);
   setFont(16 * S, 400);
   ctx.fillStyle = rgba(pal.ink, 0.7);
   ctx.fillText('P — resume      R — swim again      M — ' + (AudioSys.muted ? 'unmute' : 'mute'), W / 2, H * 0.62);
 }
 const EPITAPHS = [
-  'Dry ink dreams of water.',
-  'The river keeps what the paper loses.',
-  'Somewhere, a brush waits to be lifted again.',
-  'The scroll remembers your wake.',
+  '마른 먹은 물을 꿈꿉니다.',
+  '강은 종이가 잃는 것을 간직합니다.',
+  '어딘가에서 붓이 다시 들리기를 기다립니다.',
+  '두루마리는 당신이 지나간 자국을 기억합니다.',
 ];
 function drawOver() {
   const t = game.overT;
@@ -2412,7 +2412,7 @@ function drawOver() {
   ctx.textAlign = 'center';
   setFont(Math.min(58, W * 0.055), 700);
   ctx.fillStyle = rgba(pal.ink, a * 0.95);
-  ctx.fillText('THE INK DRIES', W / 2, H * 0.34);
+  ctx.fillText('먹이 마른다', W / 2, H * 0.34);
   setFont(Math.min(18, W * 0.017), 400, true);
   ctx.fillStyle = rgba(pal.ink, a * 0.6);
   ctx.fillText(EPITAPHS[Math.floor(game.seedEp || 0) % EPITAPHS.length], W / 2, H * 0.34 + 38);
@@ -2421,7 +2421,7 @@ function drawOver() {
     ['SCORE', fmt(game.score)],
     ['DISTANCE', fmt(game.distance) + ' m'],
     ['SLAIN', String(game.slain)],
-    ['BEST STREAK', 'x' + Math.min(8, 1 + Math.floor(game.bestStreak / 4)) + '  (' + game.bestStreak + ')'],
+    ['최고 연속', 'x' + Math.min(8, 1 + Math.floor(game.bestStreak / 4)) + '  (' + game.bestStreak + ')'],
     ['BEST', fmt(game.best)],
   ];
   setFont(17 * S, 400);
@@ -2457,7 +2457,7 @@ function drawOver() {
     ctx.textAlign = 'center';
     setFont(Math.min(20, W * 0.019), 700);
     ctx.fillStyle = rgba(pal.ink, (0.35 + pa * 0.6) * a);
-    ctx.fillText('R — SWIM AGAIN', W / 2, H * 0.8);
+    ctx.fillText('R: 다시 헤엄치기', W / 2, H * 0.8);
   }
 }
 function drawWin() {
@@ -2467,15 +2467,15 @@ function drawWin() {
   if (t > 0.8) {
     setFont(Math.min(58, W * 0.055), 700);
     ctx.fillStyle = rgba(pal.ink, a * 0.95);
-    ctx.fillText('THE DRAGON WAKES', W / 2, H * 0.32);
+    ctx.fillText('용이 깨어난다', W / 2, H * 0.32);
     setFont(Math.min(19, W * 0.018), 400, true);
     ctx.fillStyle = ACC(a * 0.9);
-    ctx.fillText('The last drop found its eye.', W / 2, H * 0.32 + 38);
+    ctx.fillText('마지막 한 방울이 눈을 찾았습니다.', W / 2, H * 0.32 + 38);
     const rows = [
       ['SCORE', fmt(game.score)],
       ['DISTANCE', fmt(game.distance) + ' m'],
       ['SLAIN', String(game.slain)],
-      ['BEST STREAK', 'x' + Math.min(8, 1 + Math.floor(game.bestStreak / 4)) + '  (' + game.bestStreak + ')'],
+      ['최고 연속', 'x' + Math.min(8, 1 + Math.floor(game.bestStreak / 4)) + '  (' + game.bestStreak + ')'],
     ];
     setFont(17 * S, 400);
     for (let i = 0; i < rows.length; i++) {
@@ -2492,7 +2492,7 @@ function drawWin() {
     const pa = 0.5 + Math.sin(game.time * 2.4) * 0.5;
     setFont(Math.min(20, W * 0.019), 700);
     ctx.fillStyle = rgba(pal.ink, (0.35 + pa * 0.6) * a);
-    ctx.fillText('R — SWIM AGAIN', W / 2, H * 0.78);
+    ctx.fillText('R: 다시 헤엄치기', W / 2, H * 0.78);
   }
 }
 

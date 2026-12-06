@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b191e">
 <meta name="author" content="GPT-6.2 Astra · High">
-<title>Undertow Bell · Pelagic Arcade</title>
+<title>언더토우 벨 · 펠라직 아케이드</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23f27554'/%3E%3Cpath d='M8 22h16l-3-5v-4l-2-3h-2V7h-2v3h-2l-2 3v4zm5 2h6l-2 3h-2z' fill='%23152b30'/%3E%3C/svg%3E">
 <style>
 :root{--ink:#0b191e;--ivory:#f2e4c4;--red:#fa7958;--dim:#a2b8b6;--line:#385054;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;color:var(--ivory);color-scheme:dark}
@@ -31,25 +31,25 @@ h1{margin:clamp(12px,2.5vh,28px) 0 0;width:100%;max-width:710px;line-height:0}.w
 </head>
 <body>
 <main id="cabinet">
-<header><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true" shape-rendering="crispEdges"><path fill="#f47a58" d="M0 4h4V0h28v4h4v28h-4v4H4v-4H0z"/><path fill="#142b30" d="M16 5h4v5h3v3h2v7h2v3h2v3H7v-3h2v-3h2v-7h2v-3h3zm-2 23h8v2h-2v2h-4v-2h-2z"/><path fill="#f47a58" d="M14 14h2v6h-2z"/></svg><span>PELAGIC <em>ARCADE</em></span></div>
-<nav class="tools" aria-label="Cabinet controls"><button class="util" id="pauseButton" hidden title="Pause (P)" aria-label="Pause"><svg viewBox="0 0 20 20"><path d="M7 4v12m6-12v12"/></svg><span>Pause</span></button><button class="util" id="soundButton" title="Toggle sound (M)" aria-label="Toggle sound" aria-pressed="true"><svg viewBox="0 0 20 20"><path d="M2 8h4l4-4v12l-4-4H2z"/><path id="soundWaves" d="M13 7q3 3 0 6m2-9q6 6 0 12"/></svg><span id="soundLabel">Sound on</span></button><button class="util" id="fullButton" title="Toggle fullscreen" aria-label="Toggle fullscreen"><svg viewBox="0 0 20 20"><path d="M2 8V3h5m6 0h5v5m0 4v5h-5m-6 0H2v-5"/></svg><span>Fullscreen</span></button></nav></header>
-<section class="theatre" id="theatre" data-state="title" aria-label="Undertow Bell game">
-<canvas id="scene" aria-label="A bell courier flies over the drowned salt cemetery"></canvas><div class="wash" id="wash"></div>
-<div class="title-ui" id="titlePanel"><div class="eyebrow">A deep-sea rail shooter</div><h1 aria-label="Undertow Bell"><svg class="word" id="undertow" aria-hidden="true"></svg><svg class="word bell" id="bell" aria-hidden="true"></svg></h1>
-<p class="blurb">The dead have forgotten their names.<br> Carry the last living bell to the bottom of the sea.</p>
-<button class="start" id="begin"><span class="triangle"></span>Begin procession<kbd>ENTER</kbd></button></div>
-<div class="route" id="plate"><b>Fig. I</b><span></span>The Mourning Conductor</div>
+<header><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true" shape-rendering="crispEdges"><path fill="#f47a58" d="M0 4h4V0h28v4h4v28h-4v4H4v-4H0z"/><path fill="#142b30" d="M16 5h4v5h3v3h2v7h2v3h2v3H7v-3h2v-3h2v-7h2v-3h3zm-2 23h8v2h-2v2h-4v-2h-2z"/><path fill="#f47a58" d="M14 14h2v6h-2z"/></svg><span>펠라직 <em>아케이드</em></span></div>
+<nav class="tools" aria-label="캐비닛 조작"><button class="util" id="pauseButton" hidden title="일시정지 (P)" aria-label="일시정지"><svg viewBox="0 0 20 20"><path d="M7 4v12m6-12v12"/></svg><span>일시정지</span></button><button class="util" id="soundButton" title="소리 전환 (M)" aria-label="소리 전환" aria-pressed="true"><svg viewBox="0 0 20 20"><path d="M2 8h4l4-4v12l-4-4H2z"/><path id="soundWaves" d="M13 7q3 3 0 6m2-9q6 6 0 12"/></svg><span id="soundLabel">소리 켜짐</span></button><button class="util" id="fullButton" title="전체 화면 전환" aria-label="전체 화면 전환"><svg viewBox="0 0 20 20"><path d="M2 8V3h5m6 0h5v5m0 4v5h-5m-6 0H2v-5"/></svg><span>전체 화면</span></button></nav></header>
+<section class="theatre" id="theatre" data-state="title" aria-label="언더토우 벨 게임">
+<canvas id="scene" aria-label="종 배달부가 물에 잠긴 소금 묘지 위를 날아갑니다"></canvas><div class="wash" id="wash"></div>
+<div class="title-ui" id="titlePanel"><div class="eyebrow">심해 레일 슈터</div><h1 aria-label="언더토 벨"><svg class="word" id="undertow" aria-hidden="true"></svg><svg class="word bell" id="bell" aria-hidden="true"></svg></h1>
+<p class="blurb">죽은 이들은 자신의 이름을 잊었습니다.<br> 마지막 살아 있는 종을 바다 밑바닥까지 옮기세요.</p>
+<button class="start" id="begin"><span class="triangle"></span>행렬 시작<kbd>ENTER</kbd></button></div>
+<div class="route" id="plate"><b>도 I</b><span></span>애도하는 지휘자</div>
 <div class="hud" id="hud" hidden>
-<div><span class="hudtext">Score</span><strong class="readout" id="score">000000</strong><span class="hudtext" id="chain"></span></div>
+<div><span class="hudtext">점수</span><strong class="readout" id="score">000000</strong><span class="hudtext" id="chain"></span></div>
 <div class="hudright"><div class="hudtext" id="chapterNum"></div><div class="chapter" id="chapterName"></div><div class="meter"><i id="progress"></i></div></div>
-<div class="hudlow"><span class="hudtext">Bell</span><div class="hull" id="hull"></div><span class="hudtext" id="pealLabel"></span></div>
+<div class="hudlow"><span class="hudtext">종</span><div class="hull" id="hull"></div><span class="hudtext" id="pealLabel"></span></div>
 <div class="feedback" id="feedback"></div><div class="callout" id="callout"><small></small><b></b></div>
-<div class="bossbar" id="bossbar" hidden><span class="hudtext">The Mourning Conductor</span><div class="meter"><i></i></div></div>
+<div class="bossbar" id="bossbar" hidden><span class="hudtext">애도하는 지휘자</span><div class="meter"><i></i></div></div>
 </div>
 <div class="screen" id="overlay" hidden><div class="dialog"><div class="mini" id="overline"></div><h2 id="overTitle"></h2><p id="overCopy"></p><div class="results" id="results"></div><button class="start" id="primary"></button><button class="textbtn" id="secondary"></button></div></div>
 <div class="grain"></div><div class="bounds"></div></section>
-<footer class="deck"><div class="leftdeck"><span class="label">Controls</span><div class="keyset">
-<span class="control"><kbd>WASD</kbd><i>/</i><kbd>ARROWS</kbd> Steer</span><span class="control"><kbd>SPACE</kbd> Toll</span><span class="control"><kbd>X</kbd> Peal</span><span class="control"><kbd>P</kbd> Pause</span></div></div><div class="record"><span class="label">High score</span><strong id="record">000000</strong></div></footer>
+<footer class="deck"><div class="leftdeck"><span class="label">조작</span><div class="keyset">
+<span class="control"><kbd>WASD</kbd><i>/</i><kbd>ARROWS</kbd> 조종</span><span class="control"><kbd>SPACE</kbd> 타종</span><span class="control"><kbd>X</kbd> 울림</span><span class="control"><kbd>P</kbd> 일시정지</span></div></div><div class="record"><span class="label">최고 점수</span><strong id="record">000000</strong></div></footer>
 </main>
 <script>
 "use strict";
@@ -1020,7 +1020,7 @@ const scene = $('scene'), ctx = scene.getContext('2d',{alpha:false});
 const clamp = (n,a,b) => Math.max(a,Math.min(b,n));
 const lerp = (a,b,t) => a+(b-a)*t;
 const TAU = Math.PI*2;
-const names = ['The Salt Flats','Lantern Ossuary','The Deep Choir'];
+const names = ['소금 평원','등불 납골당','깊은 합창'];
 const numerals = ['I','II','III'];
 const lengths = [29,32,35];
 const glyphs = {
@@ -1053,7 +1053,7 @@ let record=Number(storageGet('best'))||0,muted=storageGet('muted')==='1';
 const digits=n=>String(Math.floor(n)).padStart(6,'0');
 $('record').textContent=digits(record);
 function soundUI(){
-  ScoreAudio.mute(muted);$('soundLabel').textContent=muted?'Sound off':'Sound on';
+  ScoreAudio.mute(muted);$('soundLabel').textContent=muted?'소리 꺼짐':'소리 켜짐';
   $('soundButton').setAttribute('aria-pressed',String(!muted));
   $('soundWaves').setAttribute('d',muted?'M13 7l5 6m0-6-5 6':'M13 7q3 3 0 6m2-9q6 6 0 12');
 }
@@ -1093,26 +1093,26 @@ function announce(s,l,t=2.3){g.bannerS=s;g.bannerL=l;g.bannerT=t}
 function notice(s,t=1.1){g.notice=s;g.noticeT=t}
 function start(){
   ScoreAudio.unlock();keys.clear();mouse.on=mouse.down=false;fresh();seed=(Date.now()>>>0);
-  setState('play');ScoreAudio.stage(0);ScoreAudio.fx('start');announce('FIRST PASSAGE','The Salt Flats');
+  setState('play');ScoreAudio.stage(0);ScoreAudio.fx('start');announce('첫 번째 통로','소금 평원');
   document.activeElement?.blur();syncUI();
 }
 function openTitle(){fresh();keys.clear();mouse.on=mouse.down=false;setState('title');ScoreAudio.stage(0);$('begin').focus({preventScroll:true})}
 function pause(){
   if(state!=='play')return;
-  keys.clear();mouse.down=false;setState('pause');$('overline').textContent='Intermission';
-  $('overTitle').textContent='A held note.';$('overCopy').textContent='Steer with the mouse, hold click to toll, and right-click to peal.';
-  $('results').replaceChildren();$('primary').textContent='Resume procession';$('secondary').textContent='Return to title';
+  keys.clear();mouse.down=false;setState('pause');$('overline').textContent='막간';
+  $('overTitle').textContent='길게 이어지는 한 음.';$('overCopy').textContent='마우스로 조종하고, 클릭을 눌러 타종하고, 우클릭으로 울림을 내세요.';
+  $('results').replaceChildren();$('primary').textContent='행렬 재개';$('secondary').textContent='타이틀로 돌아가기';
   $('primary').focus({preventScroll:true});
 }
 function resume(){if(state!=='pause')return;ScoreAudio.unlock();setState('play');document.activeElement?.blur();accumulator=0}
 function finish(){
   const won=g.won;g.finished=true;const score=Math.floor(g.score);const isBest=score>record;
   if(isBest){record=score;storageSet('best',record);$('record').textContent=digits(record)}
-  setState(won?'win':'dead');$('overline').textContent=won?'The final toll':'Procession lost';
-  $('overTitle').textContent=won?'The sea remembers.':'The bell falls silent.';
-  $('overCopy').textContent=won?'One by one, the drowned speak their names.':names[g.stage]+' keeps another voice.';
-  $('results').innerHTML='<span class="label">'+(isBest?'New high score':'Final score')+'<b>'+digits(score)+'</b></span><span class="label">Released<b>'+g.kills+'</b></span><span class="label">Near misses<b>'+g.grazes+'</b></span>';
-  $('primary').textContent=won?'Sail again':'Ring again';$('secondary').textContent='Return to title';$('primary').focus({preventScroll:true});
+  setState(won?'win':'dead');$('overline').textContent=won?'마지막 타종':'행렬을 잃었습니다';
+  $('overTitle').textContent=won?'바다는 기억합니다.':'종이 침묵합니다.';
+  $('overCopy').textContent=won?'물에 잠긴 이들이 하나씩 자신의 이름을 말합니다.':names[g.stage]+' keeps another voice.';
+  $('results').innerHTML='<span class="label">'+(isBest?'새 최고 점수':'최종 점수')+'<b>'+digits(score)+'</b></span><span class="label">Released<b>'+g.kills+'</b></span><span class="label">Near misses<b>'+g.grazes+'</b></span>';
+  $('primary').textContent=won?'다시 항해하기':'다시 울리기';$('secondary').textContent='타이틀로 돌아가기';$('primary').focus({preventScroll:true});
 }
 function endRun(won){
   if(state!=='play')return;
@@ -1134,7 +1134,7 @@ function hurt(){
   if(hero.immune>0||state!=='play')return;
   hero.health--;hero.immune=1.65;g.streak=0;g.flash=.52;g.shake=.95;
   if(hero.health<=0){endRun(false);return}
-  ScoreAudio.fx('hurt');burst(hero.x,hero.y,0,18,'#ff966c');notice('BELL CRACKED');
+  ScoreAudio.fx('hurt');burst(hero.x,hero.y,0,18,'#ff966c');notice('종 균열');
 }
 function near(){
   g.grazes++;g.score+=120;hero.charge=Math.min(3,hero.charge+1);ScoreAudio.fx('graze');
@@ -1149,11 +1149,11 @@ function release(e,fromPeal=false){
 }
 function peal(){
   if(state!=='play')return;
-  if(hero.charge<3){notice('GRAZE TO CHARGE',.8);return}
+  if(hero.charge<3){notice('스쳐서 충전',.8);return}
   hero.charge=0;hero.immune=Math.max(.8,hero.immune);g.peal=.78;g.shake=.46;ScoreAudio.fx('peal');
   pearls.forEach(b=>{if(b.z<100)b.dead=true});
   enemies.forEach(e=>{if(e.z<50)release(e,true)});if(g.boss&&g.boss.z<48)damageBoss(3);
-  notice('FUNERAL PEAL');
+  notice('장송 울림');
 }
 function newWave(){
   const s=g.stage,n=g.wave++,type=s===0?(n%4===3?1:0):s===1?(n%3===1?0:1):(n%4===3?1:2);
@@ -1189,7 +1189,7 @@ function pellet(x,y,z,tx,ty,speed=22){
 }
 function newBoss(){
   g.boss={x:0,y:-.48,z:76,hp:46,maxHP:46,t:0,clock:2.1,wind:0,kind:0,attacks:0,flash:0,tx:0,ty:0,pose:0};
-  enemies.forEach(e=>e.dead=true);ScoreAudio.stage(3);ScoreAudio.fx('boss');announce('LAST RITE','The Mourning Conductor',2.8);
+  enemies.forEach(e=>e.dead=true);ScoreAudio.stage(3);ScoreAudio.fx('boss');announce('마지막 의식','애도하는 지휘자',2.8);
 }
 function damageBoss(n){
   const b=g.boss;if(!b||b.hp<=0)return;b.hp-=n;b.flash=.12;g.score+=42*n;
@@ -1216,7 +1216,7 @@ function bossStep(dt){
   }else if(b.clock<=0){
     b.kind=b.attacks++%3;b.wind=b.kind===1?1.35:1.05;b.clock=b.wind+(b.hp<22?1.3:2.05);
     b.tx=hero.x;b.ty=hero.y;b.pose=b.kind+1;ScoreAudio.fx('tell');
-    notice(['FIVEFOLD TOLL','WREATH OF NAMES','CROSSING CURRENT'][b.kind],b.wind);
+    notice(['오중 타종','이름의 화환','교차 해류'][b.kind],b.wind);
   }
 }
 function target(){
@@ -1269,7 +1269,7 @@ function playStep(dt){
   if(!g.boss&&g.clock>=lengths[g.stage]){
     if(g.stage<2){
       g.stage++;g.clock=0;g.wave=0;g.waveT=1.6;g.stoneT=3.7;g.stoneN=0;hero.health=Math.min(4,hero.health+1);
-      ScoreAudio.stage(g.stage);ScoreAudio.fx('stage');announce(['','SECOND PASSAGE','THIRD PASSAGE'][g.stage],names[g.stage]);
+      ScoreAudio.stage(g.stage);ScoreAudio.fx('stage');announce(['','두 번째 통로','세 번째 통로'][g.stage],names[g.stage]);
     }else newBoss();
   }
   if(g.boss)bossStep(dt);
@@ -1410,7 +1410,7 @@ function drawEnemy(e){
   const p=project(e.x,e.y,e.z),size=H*(e.type===2?.28:.22)*p.s;
   if(e.warn>0&&!e.fired)ellipse(p.x,p.y,size*.34,size*.35,null,'#ffab6e',1+e.warn*2);
   Art.drawEnemy(ctx,p.x,p.y,size,age+e.phase,e.type);
-  if(g.kills===0&&g.wave===1&&e.z>7&&e.z<53)tagAt(p.x,p.y-size*.44-7,'SPACE · TOLL');
+  if(g.kills===0&&g.wave===1&&e.z>7&&e.z<53)tagAt(p.x,p.y-size*.44-7,'SPACE · 타종');
   if(e.flash>0)diamond(p.x,p.y,size*.21,'#fff0ca');
 }
 function drawPearl(b){
@@ -1480,13 +1480,13 @@ function render(){
 function syncUI(){
   if(state==='title')return;
   $('score').textContent=digits(g.score);$('chain').textContent=g.streak>=3&&g.streakT>0?g.streak+' IN CHORUS  ×'+Math.min(5,1+Math.floor(g.streak/4)):'';
-  $('chapterNum').textContent=g.boss?'Last rite':'Passage '+numerals[g.stage]+' / III';$('chapterName').textContent=names[g.stage];
+  $('chapterNum').textContent=g.boss?'마지막 의식':'Passage '+numerals[g.stage]+' / III';$('chapterName').textContent=names[g.stage];
   $('progress').style.width=clamp(g.clock/lengths[g.stage]*100,0,100)+'%';
   const tag=String(hero.health);if($('hull').dataset.health!==tag){
     $('hull').dataset.health=tag;$('hull').setAttribute('aria-label',tag+' of 4 bell integrity');
     $('hull').innerHTML=Array.from({length:4},(_,i)=>'<i class="'+(i>=hero.health?'spent':'')+'"></i>').join('');
   }
-  $('pealLabel').textContent=hero.charge===3?'X · PEAL READY':'PEAL '+hero.charge+'/3';
+  $('pealLabel').textContent=hero.charge===3?'X · 울림 준비 완료':'PEAL '+hero.charge+'/3';
   $('feedback').textContent=g.noticeT>0?g.notice:'';
   $('callout').hidden=g.bannerT<=0||state==='ending';if(g.bannerT>0){
     $('callout').firstElementChild.textContent=g.bannerS;$('callout').lastElementChild.textContent=g.bannerL;
@@ -1515,7 +1515,7 @@ $('fullButton').onclick=async()=>{ScoreAudio.unlock();try{
   if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();
 }catch{$('fullButton').hidden=true}};
 if(!document.fullscreenEnabled)$('fullButton').hidden=true;
-document.addEventListener('fullscreenchange',()=>{$('fullButton').querySelector('span').textContent=document.fullscreenElement?'Windowed':'Fullscreen'});
+document.addEventListener('fullscreenchange',()=>{$('fullButton').querySelector('span').textContent=document.fullscreenElement?'창 모드':'전체 화면'});
 document.addEventListener('keydown',e=>{
   if(e.altKey||e.metaKey||e.ctrlKey)return;
   if(e.code==='Tab')return;

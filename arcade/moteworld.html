@@ -3232,7 +3232,7 @@ window.__mote = {
   zoom: (d, x, y) => zoomBy(d, x, y), pan: panBy, travel: travelTo, stored: storedChunks,
   chunks: () => MAPS.map(m => m.size), heightAt: X => heightAt(X), biomeAt: X => BIOMES[biomeAt(X)].id,
   cell: (x, y) => type[y * W + x], counts: () => Object.fromEntries(LABEL.map((l, t) => [l, lastCounts[t]]).filter(e => e[1])),
-  set: (k, v) => { if (k === 'tool') tool = v; else if (k === 'el') el = v; else if (k === 'size') size = v; else if (k === '실행 중') running = v; else if (k === 'dayT') dayT = v; else if (k === 'windBase') windBase = v; syncUI(); syncTop(); dirty = true; },
+  set: (k, v) => { if (k === 'tool') tool = v; else if (k === 'el') el = v; else if (k === 'size') size = v; else if (k === 'running') running = v; else if (k === 'dayT') dayT = v; else if (k === 'windBase') windBase = v; syncUI(); syncTop(); dirty = true; },
   arrays: () => ({ type, life, aux, bg, temp, edit }), persist, forget: forgetWorld, get edits() { return world.edits; }, dark: (x, y) => dark(x, y), support: plantSupport, light: updateLight, EL: Object.fromEntries(LABEL.map((l, t) => [l, t])),
   get dayVar() { return dayVar; }, airAt: i => airAt(i), heat: v => setHeatView(v),
   put: (x, y, t, T) => { if (inb(x, y)) { spawn(y * W + x, t, T); dirty = true; } },

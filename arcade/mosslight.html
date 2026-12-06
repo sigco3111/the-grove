@@ -2381,7 +2381,7 @@
             ? '서식지 가득 참'
             : state.biocharge < 42
               ? `Need ${42 - Math.floor(state.biocharge)} charge`
-              : '42 차지 · 돌연변이';
+              : '42 charge · mutate';
         ui.budMeta.textContent = budReason;
         ui.bud.title = budReason;
         updateInspector();
@@ -2523,7 +2523,7 @@
           if (state.sound) {
             if (state.audio?.state === 'suspended') await state.audio.resume();
             tone('food');
-          } else if (state.audio?.state === '실행 중') {
+          } else if (state.audio?.state === 'running') {
             await state.audio.suspend();
           }
         } catch { /* Sound remains optional. */ }

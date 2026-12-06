@@ -1661,7 +1661,7 @@ void main() {
   });
   addEventListener('pageshow', () => { if (wipe) wipe.classList.remove('on'); });
 
-  // "Into the wood": glide down through the whole flight instead of jumping past it
+  // "숲으로": glide down through the whole flight instead of jumping past it
   const cue = $('.cue');
   if (cue) {
     cue.addEventListener('click', ev => {
@@ -1903,7 +1903,7 @@ void main() {
     const cx = (a.left + a.right) / 2 - pr.left;
     c.font = `italic 500 ${fsA}px Fraunces, Georgia, serif`;
     c.textAlign = 'center';
-    c.fillText('Silva', cx, baselineOf(silvaEl) - pr.top);
+    c.fillText('실바', cx, baselineOf(silvaEl) - pr.top);
     c.font = `400 ${fsB}px Michroma, "Avenir Next", sans-serif`;
     c.textAlign = 'left';
     const word = 'MACHINARUM';
@@ -2301,7 +2301,7 @@ void main() {
     toggle.addEventListener('click', () => {
       userPaused = !userPaused;
       toggle.setAttribute('aria-pressed', String(userPaused));
-      const label = userPaused ? 'Resume the scene' : 'Pause the scene';
+      const label = userPaused ? 'Resume the scene' : '장면 일시 정지';
       toggle.setAttribute('aria-label', label);
       toggle.title = label;
       requestRender();

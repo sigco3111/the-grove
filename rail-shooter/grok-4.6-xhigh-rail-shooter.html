@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PARISON — a breath that would not cool</title>
+<title>파리송: 식지 않으려는 숨</title>
 <style>
   :root {
     --soot: #070201;
@@ -242,13 +242,13 @@
 <div id="flash"></div>
 <div id="floaters"></div>
 <div id="hud">
-  <button class="corner-btn" id="btnMute" type="button">Sound</button>
-  <button class="corner-btn" id="btnPause" type="button">Pause</button>
+  <button class="corner-btn" id="btnMute" type="button">소리</button>
+  <button class="corner-btn" id="btnPause" type="button">일시정지</button>
   <div class="stage-tag" id="stageTag"></div>
   <div id="bossbar"><i id="bossfill"></i></div>
   <div id="banner"><div class="num" id="bannerNum"></div><div class="name" id="bannerName"></div></div>
   <div class="play">
-    <div class="temper" id="temper" aria-label="Temper">
+    <div class="temper" id="temper" aria-label="템퍼">
       <span class="pip" id="pip0"></span>
       <span class="pip" id="pip1"></span>
       <span class="pip" id="pip2"></span>
@@ -260,37 +260,37 @@
   </div>
 </div>
 <div class="overlay show" id="title">
-  <div class="eyebrow">The last gather · a furnace-cathedral</div>
-  <h1>Parison</h1>
-  <p class="tag">You are a breath that has not yet become glass.</p>
+  <div class="eyebrow">마지막 게더 · 용광로 대성당</div>
+  <h1>파리송</h1>
+  <p class="tag">당신은 아직 유리가 되지 못한 숨입니다.</p>
   <p class="lead">The master died at the bench. His final gather is still on the pipe — still alive, still moving, because glass that stops moving dies. You are that breath. The lehr is cooling from behind. Burst the bubbles. Weave the iron. If the cold catches you, you anneal: a lump, a paperweight, a forgotten evening.</p>
-  <button type="button" id="btnStart">Begin the gather</button>
-  <p class="hint">Mouse or WASD to drift · Hold fire to throw seed-pearls · P pause · M mute</p>
+  <button type="button" id="btnStart">게더 시작</button>
+  <p class="hint">마우스나 WASD로 흘러가기 · 발사를 누르고 있으면 씨앗 진주를 던집니다 · P 일시정지 · M 음소거</p>
 </div>
 <div class="overlay" id="pause">
-  <div class="eyebrow">Held in the heat</div>
-  <h1 style="font-size: clamp(2rem, 6vw, 4rem); letter-spacing: 0.22em;">Pause</h1>
-  <p class="tag">The gather waits. It cannot wait forever.</p>
-  <button type="button" id="btnResume">Resume</button>
-  <button type="button" id="btnRestartP">Begin again</button>
+  <div class="eyebrow">열기 속에 붙들림</div>
+  <h1 style="font-size: clamp(2rem, 6vw, 4rem); letter-spacing: 0.22em;">일시정지</h1>
+  <p class="tag">게더가 기다립니다. 영원히 기다릴 수는 없습니다.</p>
+  <button type="button" id="btnResume">재개</button>
+  <button type="button" id="btnRestartP">다시 시작</button>
 </div>
 <div class="overlay" id="over">
-  <div class="eyebrow">The lehr closed</div>
-  <h1 style="font-size: clamp(2.2rem, 7vw, 5rem); letter-spacing: 0.2em;">Annealed</h1>
-  <p class="tag">You cooled. The vessel is a lump. The evening is forgotten.</p>
+  <div class="eyebrow">서랭로가 닫혔습니다</div>
+  <h1 style="font-size: clamp(2.2rem, 7vw, 5rem); letter-spacing: 0.2em;">서랭 완료</h1>
+  <p class="tag">당신은 식었습니다. 그릇은 덩어리가 되었고 저녁은 잊혔습니다.</p>
   <div class="big-stat" id="overScore">0</div>
   <p class="hint" id="overBest"></p>
-  <button type="button" id="btnAgain">Again — while it is still soft</button>
+  <button type="button" id="btnAgain">다시, 아직 말랑할 때</button>
 </div>
 <div class="overlay" id="win">
-  <div class="eyebrow">The lip · daylight</div>
-  <h1 style="font-size: clamp(2.2rem, 7vw, 5rem); letter-spacing: 0.2em;">It holds</h1>
-  <p class="tag">The parison opened. The breath became a vessel. The master is remembered.</p>
+  <div class="eyebrow">입술 · 낮</div>
+  <h1 style="font-size: clamp(2.2rem, 7vw, 5rem); letter-spacing: 0.2em;">버팁니다</h1>
+  <p class="tag">파리송이 열렸습니다. 숨은 그릇이 되었습니다. 스승은 기억됩니다.</p>
   <div class="big-stat" id="winScore">0</div>
   <p class="hint" id="winBest"></p>
-  <button type="button" id="btnWin">Once more into the pipe</button>
+  <button type="button" id="btnWin">한 번 더 파이프 속으로</button>
 </div>
-<div id="neednet">The furnace needs a network once, to fetch its renderer.</div>
+<div id="neednet">용광로는 렌더러를 가져오기 위해 한 번 네트워크가 필요합니다.</div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
@@ -497,7 +497,7 @@
   function applyMute() {
     if (!audio) return;
     audio.master.gain.setTargetAtTime(G.muted ? 0 : 0.7, audio.ctx.currentTime, 0.03);
-    document.getElementById('btnMute').textContent = G.muted ? 'Muted' : 'Sound';
+    document.getElementById('btnMute').textContent = G.muted ? '음소거됨' : '소리';
   }
 
   function envGain(dest, t, a, h, d, vol) {
@@ -1367,7 +1367,7 @@
   function currentStage() { return stageAt(G.dist); }
 
   const SCRIPT = [
-    { d: 18, fn: function () { banner('I', 'The Mouth'); spawnEnemy('drip', 0.6, 11, G.dist + 48, { vy: -4.2 }); } },
+    { d: 18, fn: function () { banner('I', '입'); spawnEnemy('drip', 0.6, 11, G.dist + 48, { vy: -4.2 }); } },
     { d: 52, fn: function () {
       spawnEnemy('bubble', -3.2, 4.2, G.dist + 70);
       spawnEnemy('bubble', 0, 4.6, G.dist + 74);
@@ -1382,9 +1382,9 @@
       spawnEnemy('drip', 3.4, 11, G.dist + 62, { vy: -5 });
     } },
     { d: 220, fn: function () { spawnEnemy('spit', 0, 6.2, G.dist + 90); } },
-    { d: 900, fn: function () { banner('II', 'The Cane Bench'); } },
-    { d: 1980, fn: function () { banner('III', 'The Lehr'); } },
-    { d: 3120, fn: function () { banner('', 'The Shears'); startBoss(); } }
+    { d: 900, fn: function () { banner('II', '케인 벤치'); } },
+    { d: 1980, fn: function () { banner('III', '서랭로'); } },
+    { d: 3120, fn: function () { banner('', '가위'); startBoss(); } }
   ];
 
   function banner(num, name) {
@@ -2045,7 +2045,7 @@
   function paintHud() {
     for (let i = 0; i < 3; i++) pips[i].classList.toggle('gone', i >= G.hp);
     elCracks.style.opacity = G.hp <= 1 ? '0.85' : G.hp === 2 ? '0.35' : '0';
-    const names = ['', 'The Mouth', 'Cane Bench', 'The Lehr', 'The Shears'];
+    const names = ['', '입', '케인 벤치', '서랭로', '가위'];
     elStage.textContent = G.mode === 'play' || G.mode === 'coda' ? names[currentStage()] : '';
     elScore.textContent = String(G.score);
     elCombo.textContent = G.combo > 1 ? 'Heat x' + Math.min(8, G.combo) : '';
@@ -2126,7 +2126,7 @@
     G.mode = 'play';
     hideOverlays();
     hud.classList.add('playing');
-    banner('I', 'The Mouth');
+    banner('I', '입');
   }
 
   function togglePause() {

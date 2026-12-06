@@ -1345,7 +1345,7 @@
         let palette = PALETTES.find(p => p.id === saved.palette);
         if (!palette && saved.palette === "custom" && /^#[0-9a-f]{6}$/i.test(saved.custom || "")) {
           const on = paper => ({ paper, ink: rgbHex(legibleInk(hexRGB(saved.custom), hexRGB(paper))) });
-          palette = { id: "custom", name: "Custom", light: on(CUSTOM_PAPER.light), dark: on(CUSTOM_PAPER.dark) };
+          palette = { id: "custom", name: "사용자 지정", light: on(CUSTOM_PAPER.light), dark: on(CUSTOM_PAPER.dark) };
         }
         palette = palette || PALETTES.find(p => p.id === DEFAULT_PALETTE);
         const look = palette[theme];

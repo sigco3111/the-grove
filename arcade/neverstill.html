@@ -1307,7 +1307,7 @@ function buildFixedMeshes() {
     b.setXf(m); b.cyl(0, 1.2, 0, 0.55, 0, 2.4, 4, SPK); b.setXf(null);
   }
   b.box(0, 0, 0, 1.0, 1.0, 1.0, C4(0xffffff, 1));
-  MS.spinner = b.glowFloor(0.35).build('스피너');
+  MS.spinner = b.glowFloor(0.35).build('spinner');
 
   /* --- turret --- */
   b = new MB();
@@ -1715,7 +1715,7 @@ function audioUnlock() {
     const comp = ctx.createDynamicsCompressor();
     comp.threshold.value = -14; comp.knee.value = 12; comp.ratio.value = 4; comp.attack.value = 0.004; comp.release.value = 0.2;
     comp.connect(ctx.destination);
-    AU.master = ctx.createGain(); AU.master.gain.value = QS.get('음소거') ? 0 : 0.9; AU.master.connect(comp);
+    AU.master = ctx.createGain(); AU.master.gain.value = QS.get('mute') ? 0 : 0.9; AU.master.connect(comp);
     AU.music = ctx.createGain(); AU.music.connect(AU.master);
     AU.sfx = ctx.createGain(); AU.sfx.connect(AU.master);
     const len = ctx.sampleRate * 2.4, ir = ctx.createBuffer(2, len, ctx.sampleRate);
@@ -1863,7 +1863,7 @@ const SONG_DEFS = {
         ]
       },
       B: {
-        chords: ['Bm', 'G', 'A', 'F#m', 'Bm', 'G', 'Em', 'A'], bass: '걷기', drum: 'main', arp: 0.9,
+        chords: ['Bm', 'G', 'A', 'F#m', 'Bm', 'G', 'Em', 'A'], bass: 'walk', drum: 'main', arp: 0.9,
         lead: [
           'F#5 - - - D5 - - - B4 - - - D5 - F#5 -', 'G5 - - - F#5 - E5 - D5 - - - B4 - D5 -',
           'E5 - - - - - C#5 - - - A4 - - - C#5 -', 'E5 - - - F#5 - - - C#5 - - - A4 - - -',
@@ -1971,7 +1971,7 @@ function playSong(name) {
 }
 function stopSong() { MUS.playing = false; MUS.name = ''; MUS.pending = null; }
 function musTick() {
-  if (!MUS.playing || !AU.ctx || AU.ctx.state !== '실행 중') return;
+  if (!MUS.playing || !AU.ctx || AU.ctx.state !== 'running') return;
   const ctx = AU.ctx, sp = 60 / MUS.song.bpm / 4;
   if (MUS.next < ctx.currentTime - 0.05) MUS.next = ctx.currentTime + 0.05;
   while (MUS.next < ctx.currentTime + 0.14) {
@@ -2071,7 +2071,7 @@ let voices = [];
 function refreshVoices() { try { voices = window.speechSynthesis ? speechSynthesis.getVoices() : []; } catch (e) { voices = []; } }
 if (window.speechSynthesis) { refreshVoices(); try { speechSynthesis.onvoiceschanged = refreshVoices; } catch (e) { } }
 function say(text) {
-  if (!settings.voice || !window.speechSynthesis || QS.get('음소거')) return;
+  if (!settings.voice || !window.speechSynthesis || QS.get('mute')) return;
   try {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
@@ -2127,7 +2127,7 @@ canvas.addEventListener('pointerdown', e => {
     e.preventDefault(); touchMode = true; lastDevice = 'touch';
     const t = { id: e.pointerId, x0: p.x, y0: p.y, x: p.x, y: p.y, role: 'tap', t0: performance.now() };
     if (G.state === 'play' && !G.paused && !G.entry) {
-      if (inCircle(p, TB.pause)) t.role = '일시정지';
+      if (inCircle(p, TB.pause)) t.role = 'pause';
       else if (inCircle(p, TB.fire)) t.role = 'fire';
       else if (inCircle(p, TB.boost)) t.role = 'boost';
       else if (inCircle(p, TB.roll)) { t.role = 'roll'; IN.rollTouch = true; }
@@ -2161,7 +2161,7 @@ const endPointer = e => {
   const t = touches.get(e.pointerId);
   if (t) {
     if (t.role === 'tap' && performance.now() - t.t0 < 600 && hypot(t.x - t.x0, t.y - t.y0) < 12) taps.push({ x: t.x, y: t.y });
-    if (t.role === '일시정지') setPaused(true);
+    if (t.role === 'pause') setPaused(true);
     touches.delete(e.pointerId);
     return;
   }
@@ -2626,7 +2626,7 @@ function stationPos(rx, ry, rz, yaw = PL.yaw) {
 const aimYaw = () => PL.yaw + clamp(PL.yawVel * 0.9, -1.2, 1.2);
 function killEnemy(e) {
   e.alive = false;
-  const c = e.type === 'skate' ? COL.purple : e.type === 'mask' ? COL.orange : e.type === '스피너' ? COL.red : COL.yellow;
+  const c = e.type === 'skate' ? COL.purple : e.type === 'mask' ? COL.orange : e.type === 'spinner' ? COL.red : COL.yellow;
   explode(e.p, e.type === 'mask' || e.type === 'turret' ? 1.6 : 1.1, c, { shardCol: c });
   SFX.boom(e.type === 'mask' ? 1.4 : 1);
   G.combo++; G.comboT = 2.6;
@@ -2718,7 +2718,7 @@ function updateEnemies(dt) {
         SFX.eshot(); e.fireCd = rr(3.8, 5.2) / df;
       }
       if (e.ry > 110 || (dist > 700 && e.t > 6)) { e.alive = false; continue; }
-    } else if (e.type === '스피너') {
+    } else if (e.type === 'spinner') {
       /* hover, telegraph (fast spin + glow), then a slow lunge that barely tracks */
       e.ang += dt * (e.phase === 'tell' ? 26 : e.phase === 'lunge' ? 14 : 6);
       if (e.phase === 'in') {
@@ -2732,7 +2732,7 @@ function updateEnemies(dt) {
       }
       station(e, e.rx + (e.phase === 'in' ? sin(e.t * 1.1 + e.ph) * 12 : 0), e.ry + sin(e.t * 1.7) * 3, e.rz, dt, 6);
       if (e.rz < -50 || e.t > 22) { e.alive = false; continue; }
-      if (PL.alive && dist < e.r * 0.7 + 1.2) { if (damagePlayer('스피너') || PL.inv > 0 || PL.roll > 0) { e.counts = false; killEnemy(e); } continue; }
+      if (PL.alive && dist < e.r * 0.7 + 1.2) { if (damagePlayer('spinner') || PL.inv > 0 || PL.roll > 0) { e.counts = false; killEnemy(e); } continue; }
     } else if (e.type === 'turret') {
       e.p[1] = groundAt(e.p[0], e.p[2]) + 1.2 * e.sc;
       e.aim = atan2(P[0] - e.p[0], P[2] - e.p[2]);
@@ -2747,7 +2747,7 @@ function updateEnemies(dt) {
       if (dist > 800 && ahead < 0) { e.alive = false; continue; }
     }
     if (dist > 1100) e.alive = false;
-    if (PL.alive && e.type !== '스피너' && dist < e.r * 0.65 + 1.2) { damagePlayer('ram'); }
+    if (PL.alive && e.type !== 'spinner' && dist < e.r * 0.65 + 1.2) { damagePlayer('ram'); }
   }
 }
 function updateEBullets(dt) {
@@ -2876,7 +2876,7 @@ function spawnGroup(kind) {
     const n = 4 + (s >= 3 ? 1 : 0);
     for (let k = 0; k < n; k++) {
       const rx = rr(-80, 80), ry = rr(0, 20), rz = rr(320, 360);
-      spawnEnemy('스피너', stationPos(rx, ry, rz, PL.yaw + off), { rx, ry, rz, hold: rr(120, 170), wait: 3 + k * 0.9 + rr(0, 1.2), fy: PL.yaw + off });
+      spawnEnemy('spinner', stationPos(rx, ry, rz, PL.yaw + off), { rx, ry, rz, hold: rr(120, 170), wait: 3 + k * 0.9 + rr(0, 1.2), fy: PL.yaw + off });
     }
   } else if (kind === 'turret') {
     const n = 3 + (s >= 2 ? 1 : 0);
@@ -3307,7 +3307,7 @@ function enterTitle(immediate) {
 function setPaused(v) {
   if (G.state !== 'play') return;
   G.paused = v;
-  if (v) { G.menu = ['일시정지']; G.sel = 0; try { if (document.pointerLockElement) document.exitPointerLock(); } catch (e) { } }
+  if (v) { G.menu = ['pause']; G.sel = 0; try { if (document.pointerLockElement) document.exitPointerLock(); } catch (e) { } }
   else G.menu = [];
   applyVolumes();
 }
@@ -3638,10 +3638,10 @@ function gatherScene() {
       inst(MD('mask') || MS.mask, MT, 1, 1, 1, fl);
       if (!MD('mask')) { M4.translate(MT2, MT, 0, -2.2, -1.6); M4.rotX(MT2, MT2, e.jaw * 0.55); inst(MS.maskJaw, MT2, 1, 1, 1, fl); }
       if (e.jaw > 0.4) glow(vmad(T0, e.p, e.f, 3 * e.sc), 3.5 * e.sc * e.jaw, COL.orange, 0.9);
-    } else if (e.type === '스피너') {
+    } else if (e.type === 'spinner') {
       const a = e.ang, F = [sin(a), 0, cos(a)];
       M4.basis(MT, [-cos(a), 0, sin(a)], UP, F, e.p, e.sc, e.sc, e.sc); M4.rotX(MT, MT, e.t * 5);
-      inst(MD('스피너') || MS.spinner, MT, 1, 1, 1, fl);
+      inst(MD('spinner') || MS.spinner, MT, 1, 1, 1, fl);
       glow(e.p, (e.phase === 'tell' ? 8 : 4) * e.sc, e.phase === 'tell' ? COL.yellow : COL.red, e.phase === 'tell' ? 0.9 : 0.4 + 0.3 * sin(e.t * 20));
     } else if (e.type === 'turret') {
       const k = e.sc;
@@ -4208,8 +4208,8 @@ function drawTitle() {
 }
 function drawPause() {
   rect(0, 0, HW, HH, 'rgba(6,2,16,0.45)');
-  const top = G.menu[G.menu.length - 1] || '일시정지';
-  if (top === '일시정지') { txt('PAUSED', HW / 2, HH * 0.28, '#ffe14a', { s: 2, a: 'c', out: true }); menuPanel('일시정지', HH * 0.56); }
+  const top = G.menu[G.menu.length - 1] || 'pause';
+  if (top === 'pause') { txt('PAUSED', HW / 2, HH * 0.28, '#ffe14a', { s: 2, a: 'c', out: true }); menuPanel('pause', HH * 0.56); }
   else if (top === 'settings') menuPanel('settings', HH / 2, 'SETTINGS');
   else if (top === 'help') drawHelp(HH / 2);
 }

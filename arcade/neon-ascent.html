@@ -501,7 +501,7 @@
                     y: this.height - 150,
                     width: 160,
                     height: 20,
-                    type: '보통',
+                    type: 'normal',
                     timer: 0
                 });
                 
@@ -535,7 +535,7 @@
                     const width = Math.max(80, 140 - this.difficulty * 4);
                     const x = Math.random() * (this.width - width);
                     
-                    let type = '보통';
+                    let type = 'normal';
                     const rand = Math.random();
                     
                     if (this.difficulty > 2 && rand < 0.12) type = 'moving';
@@ -1018,7 +1018,7 @@
                 ctx.fillStyle = 'rgba(0,0,0,0.5)';
                 ctx.fillRect(x + 4, y + 4, width, height);
                 
-                if (type === '보통' || type === 'moving') {
+                if (type === 'normal' || type === 'moving') {
                     // Dark panel
                     ctx.fillStyle = '#0f111a';
                     ctx.fillRect(x, y, width, height);
