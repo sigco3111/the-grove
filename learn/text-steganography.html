@@ -459,114 +459,114 @@ footer.page-foot a { color: var(--stamp); text-decoration: none; }
       </div>
       <label class="field" for="lsb-bits" style="margin-top:0.9rem">색상당 덮어쓴 비트: <span id="lsb-bits-val" class="k">1</span></label>
       <input type="range" id="lsb-bits" class="slider" min="0" max="6" value="1">
-      <div class="hint" id="lsb-note">1 bit hidden in every color channel. The two images look identical &mdash; that's the whole trick.</div>
+      <div class="hint" id="lsb-note">모든 색 채널에 숨겨진 1비트. 두 이미지는 똑같아 보입니다. 그게 요령의 전부입니다.</div>
     </div>
 
-    <p>Text has no spare bits. Every character is doing a visible job. Flip one bit of a letter and it doesn't get <em>slightly</em> different &mdash; it turns into a different, obvious character.</p>
+    <p>텍스트에는 남는 비트가 없습니다. 모든 글자가 눈에 보이는 역할을 합니다. 글자의 비트 하나를 뒤집으면 조금 달라지는 것이 아니라 <em>조금</em> 다른 것이 아니라 뚜렷하게 다른 글자로 바뀝니다.</p>
     <div class="panel">
-      <div class="panel-tag"><span>Text has no slack</span><b>flip a bit</b></div>
+      <div class="panel-tag"><span>텍스트에는 여유가 없다</span><b>비트 뒤집기</b></div>
       <div class="text-flip" id="text-flip">The cargo is safe.</div>
       <div class="mono-out" id="text-flip-bits" style="margin-top:0.6rem"></div>
       <div class="btn-row">
-        <button class="btn" id="text-flip-btn">Flip one random bit</button>
+        <button class="btn" id="text-flip-btn">무작위 비트 하나 뒤집기</button>
         <button class="btn ghost" id="text-flip-reset">초기화</button>
       </div>
-      <div class="hint">One bit changed, and the sentence is visibly wrong. So text steganography can't nudge the letters &mdash; it has to hide in the <em>structure</em> around them.</div>
+      <div class="hint">비트 하나가 바뀌었을 뿐인데 문장이 눈에 띄게 틀렸습니다. 그래서 텍스트 스테가노그래피는 글자를 슬쩍 건드릴 수 없고 글자 주변의 <em>구조</em> 에 숨어야 합니다.</div>
     </div>
-    <div class="note"><b>The plan for the rest of this guide.</b> Three real families of trick, each hiding in a different kind of structure: <em>the arrangement</em> of ordinary words, <em>invisible characters</em> between them, and <em>which</em> words you choose.</div>
+    <div class="note"><b>이 가이드의 나머지 계획.</b> 실제 수법은 세 계열이며, 각각 다른 종류의 구조에 숨습니다: <em>평범한 단어들의 배열</em> , <em>단어 사이의 보이지 않는 문자</em> , 그리고 <em>어떤</em> 단어를 고르느냐입니다.</div>
   </section>
 
   <!-- ===================== §3 ARRANGEMENT ===================== -->
   <section class="exhibit" id="arrange">
-    <p class="eyebrow">Exhibit 03 &middot; technique one</p>
-    <h2>Hide it in the arrangement</h2>
-    <p>The oldest text trick needs no special characters at all. You write a perfectly normal note, but the <em>real</em> message lives in a pattern only the recipient knows &mdash; the first letter of each line, say, or the second letter of each word. This is called a <strong>null cipher</strong>: most of the text is "null," just there to look innocent.</p>
+    <p class="eyebrow">전시 03 · 기법 하나</p>
+    <h2>배열에 숨기기</h2>
+    <p>가장 오래된 텍스트 기법은 특별한 문자가 전혀 필요 없습니다. 완벽하게 평범한 쪽지를 쓰되 <em>진짜</em> 메시지는 받는 사람만 아는 패턴, 이를테면 각 줄의 첫 글자나 각 단어의 두 번째 글자에 담깁니다. 이를 다음이라고 합니다: <strong>널 암호</strong>: 글의 대부분은 "널(null)"이며 결백해 보이려고 거기 있을 뿐입니다.</p>
 
     <div class="panel">
-      <div class="panel-tag"><span>An intercepted cable &middot; which rule unlocks it?</span><b>pick a rule</b></div>
-      <div class="rule-row" id="null-rules" role="group" aria-label="Extraction rule">
+      <div class="panel-tag"><span>가로챈 전보 · 어떤 규칙이 풀어 줄까?</span><b>규칙 고르기</b></div>
+      <div class="rule-row" id="null-rules" role="group" aria-label="추출 규칙">
         <button class="chip" data-rule="first">First letter of each word</button>
         <button class="chip" data-rule="second" aria-pressed="true">Second letter of each word</button>
         <button class="chip" data-rule="last">Last letter of each word</button>
       </div>
       <div class="null-text" id="null-text"></div>
       <div style="margin-top:0.9rem">
-        <div class="field">Extracted</div>
+        <div class="field">추출됨</div>
         <div class="reveal-line" id="null-reveal"></div>
       </div>
-      <div class="hint">A real German cable from 1918. Only the <em>second-letter</em> rule spells anything &mdash; to anyone who didn't know the rule, it was just a dull dispatch about embargoes.</div>
+      <div class="hint">1918년의 실제 독일 전보입니다. 오직 <em>두 번째 글자</em> 규칙만이 글자를 이룹니다. 규칙을 모르는 사람에게는 금수 조치에 관한 따분한 공문일 뿐이었습니다.</div>
     </div>
 
-    <p>Now build your own. Type a short secret and watch a friendly postcard assemble itself &mdash; each sentence chosen so its <em>first letter</em> spells your message down the left edge. This kind of first-letter message is an <strong>acrostic</strong>.</p>
+    <p>이제 직접 만들어 보세요. 짧은 비밀을 입력하면 다정한 엽서가 스스로 조립됩니다. 각 문장은 그 <em>첫 글자</em> 가 왼쪽 가장자리를 따라 내려가며 당신의 메시지를 이루도록 고릅니다. 이런 첫 글자 메시지를 다음이라고 합니다: <strong>아크로스틱</strong>.</p>
     <div class="panel">
-      <div class="panel-tag"><span>Acrostic postcard builder</span><b>type a secret</b></div>
-      <label class="field" for="acro-input">Secret (letters A&ndash;Z)</label>
+      <div class="panel-tag"><span>아크로스틱 엽서 제작기</span><b>비밀 입력</b></div>
+      <label class="field" for="acro-input">비밀 (알파벳 A–Z)</label>
       <input type="text" id="acro-input" value="SEND HELP" maxlength="14" autocomplete="off" spellcheck="false">
       <div class="postcard" id="acro-out" style="margin-top:1rem"></div>
-      <div class="hint">Read straight through, it's small talk. Read the red letters down the margin, it isn't.</div>
+      <div class="hint">그냥 읽으면 잡담입니다. 여백을 따라 붉은 글자를 아래로 읽으면 아닙니다.</div>
     </div>
   </section>
 
   <!-- ===================== §4 INVISIBLE CHARACTERS ===================== -->
   <section class="exhibit" id="invisible">
-    <p class="eyebrow">Exhibit 04 &middot; technique two</p>
-    <h2>Hide it in invisible characters</h2>
-    <p>Digital text has characters you can't see. <strong>Zero-width</strong> characters take up no space and draw nothing &mdash; they were invented for fine control of scripts like Arabic, but they render as literally nothing. Slip a run of them between normal words and you've got an invisible channel.</p>
-    <p>The scheme is simple: use one zero-width character to mean <span class="k">0</span> and another to mean <span class="k">1</span>. Write your secret out in bits, translate the bits into invisibles, and sprinkle them into an innocent sentence.</p>
+    <p class="eyebrow">전시 04 · 기법 둘</p>
+    <h2>보이지 않는 문자에 숨기기</h2>
+    <p>디지털 텍스트에는 보이지 않는 문자가 있습니다. <strong>폭이 없는</strong> 문자는 공간을 차지하지 않고 아무것도 그리지 않습니다. 아랍어 같은 문자의 세밀한 제어를 위해 만들어졌지만 화면에는 말 그대로 아무것도 나타나지 않습니다. 평범한 단어 사이에 그런 문자를 늘어놓으면 보이지 않는 통로가 생깁니다.</p>
+    <p>방식은 간단합니다. 폭 없는 문자 하나는 <span class="k">0</span> 을, 다른 하나는 다음을 뜻하게 합니다: <span class="k">1</span>. 비밀을 비트로 적고, 비트를 보이지 않는 문자로 바꿔, 결백한 문장에 뿌려 넣습니다.</p>
 
     <div class="panel">
-      <div class="panel-tag"><span>Zero-width encoder</span><b>encode</b></div>
+      <div class="panel-tag"><span>폭 없는 문자 인코더</span><b>인코딩</b></div>
       <div class="two">
         <div>
-          <label class="field" for="zw-cover">Cover text (what everyone sees)</label>
+          <label class="field" for="zw-cover">덮개 텍스트 (모두에게 보이는 것)</label>
           <input type="text" id="zw-cover" value="Thanks for lunch yesterday!" maxlength="60" autocomplete="off" spellcheck="false">
         </div>
         <div>
-          <label class="field" for="zw-secret">Secret to hide inside it</label>
+          <label class="field" for="zw-secret">그 안에 숨길 비밀</label>
           <input type="text" id="zw-secret" value="9pm dock" maxlength="24" autocomplete="off" spellcheck="false">
         </div>
       </div>
       <div style="margin-top:1rem">
-        <div class="field">As everyone sees it</div>
+        <div class="field">모두에게 보이는 모습</div>
         <div class="out" id="zw-plain"></div>
       </div>
       <div style="margin-top:0.8rem">
-        <div class="field">X-ray view (invisibles made visible)</div>
+        <div class="field">엑스레이 보기 (보이지 않는 문자를 보이게 함)</div>
         <div class="out zw-view" id="zw-xray"></div>
       </div>
       <div class="btn-row">
-        <button class="btn" id="zw-copy">Copy the innocent-looking version</button>
-        <span class="copied" id="zw-copied" hidden>copied &mdash; paste it into the decoder below</span>
+        <button class="btn" id="zw-copy">결백해 보이는 버전 복사</button>
+        <span class="copied" id="zw-copied" hidden>복사됨 — 아래 디코더에 붙여 넣으세요</span>
       </div>
     </div>
 
     <div class="panel">
-      <div class="panel-tag"><span>Zero-width decoder</span><b>decode</b></div>
-      <label class="field" for="zw-in">Paste text that might carry a hidden payload</label>
+      <div class="panel-tag"><span>폭 없는 문자 디코더</span><b>디코딩</b></div>
+      <label class="field" for="zw-in">숨은 내용이 있을 수 있는 텍스트를 붙여 넣으세요</label>
       <textarea id="zw-in" spellcheck="false"></textarea>
-      <div class="btn-row"><button class="btn" id="zw-decode">Extract hidden message</button></div>
-      <div style="margin-top:0.8rem"><div class="field">Recovered</div><div class="out" id="zw-decoded">&mdash;</div></div>
-      <div class="hint">Round-trip proof: copy from the encoder, paste here, and the secret comes back out of text that looked ordinary.</div>
+      <div class="btn-row"><button class="btn" id="zw-decode">숨은 메시지 추출</button></div>
+      <div style="margin-top:0.8rem"><div class="field">복원됨</div><div class="out" id="zw-decoded">&mdash;</div></div>
+      <div class="hint">왕복 증명: 인코더에서 복사해 여기에 붙여 넣으면 평범해 보이던 텍스트에서 비밀이 되살아납니다.</div>
     </div>
-    <div class="note warn"><b>Fragile by nature.</b> Retype the message by hand, or run it through a system that "cleans" text, and the invisibles vanish along with the secret. That fragility is a running theme.</div>
+    <div class="note warn"><b>본래 깨지기 쉽다.</b> 메시지를 손으로 다시 입력하거나 텍스트를 "정리"하는 시스템을 거치면 보이지 않는 문자는 비밀과 함께 사라집니다. 이 깨지기 쉬움은 계속 나오는 주제입니다.</div>
   </section>
 
   <!-- ===================== §5 WORD CHOICE ===================== -->
   <section class="exhibit" id="choices">
-    <p class="eyebrow">Exhibit 05 &middot; technique three</p>
-    <h2>Hide it in the words you choose</h2>
-    <p>This one leaves no strange characters at all &mdash; the carrier is genuine, well-formed writing. The secret rides in <em>decisions</em>. Wherever a sentence could use one of two equally natural words, that choice can carry one bit: pick the first word for <span class="k">0</span>, the second for <span class="k">1</span>.</p>
-    <p>Eight such choices spell eight bits &mdash; which is exactly one letter. Click any underlined word to flip its choice, or type a letter to hide, and watch the sentence rewrite itself.</p>
+    <p class="eyebrow">전시 05 · 기법 셋</p>
+    <h2>고르는 단어에 숨기기</h2>
+    <p>이 방식은 낯선 문자를 전혀 남기지 않습니다. 운반체는 진짜로 잘 쓴 글입니다. 비밀은 <em>선택</em>에 실립니다. 문장에서 똑같이 자연스러운 두 단어 중 하나를 쓸 수 있는 곳마다 그 선택이 1비트를 나를 수 있습니다. <span class="k">0</span>, the second for <span class="k">1</span>.</p>
+    <p>이런 선택 여덟 번이면 여덟 비트, 곧 정확히 한 글자가 됩니다. 밑줄 친 단어를 클릭해 선택을 뒤집거나 숨길 글자를 입력해 문장이 스스로 다시 쓰이는 모습을 보세요.</p>
 
     <div class="panel">
-      <div class="panel-tag"><span>Synonym channel &middot; 8 choices = 1 hidden letter</span><b>two-way</b></div>
+      <div class="panel-tag"><span>동의어 채널 · 선택 8번 = 숨은 글자 1개</span><b>two-way</b></div>
       <p class="syn-sentence" id="syn-sentence" style="max-width:none"></p>
       <div class="syn-bits" id="syn-bits" aria-hidden="true"></div>
       <div class="byte-readout" id="syn-readout"></div>
       <div class="btn-row">
-        <label class="field" for="syn-letter" style="margin:0">Hide a letter:</label>
+        <label class="field" for="syn-letter" style="margin:0">글자 숨기기:</label>
         <input type="text" id="syn-letter" value="H" maxlength="1" style="width:3.4rem;text-align:center;text-transform:uppercase">
-        <span class="hint" style="margin:0">&hellip; or click the underlined words</span>
+        <span class="hint" style="margin:0">… 또는 밑줄 친 단어를 클릭</span>
       </div>
       <div class="hint">Every version reads naturally. Nobody proofreading it would guess that "swiftly" versus "quickly" is carrying information.</div>
     </div>
@@ -574,57 +574,57 @@ footer.page-foot a { color: var(--stamp); text-decoration: none; }
 
   <!-- ===================== §6 THE CENSOR'S DESK ===================== -->
   <section class="exhibit" id="desk">
-    <p class="eyebrow">Exhibit 06 &middot; the other side of the desk</p>
-    <h2>How a censor catches it</h2>
-    <p>Every hiding trick leaves a fingerprint if you know what to look for. Sit on the censor's side for a moment. Load a specimen &mdash; or paste your own text &mdash; and run the scan. It checks for the exact tells the techniques above leave behind.</p>
+    <p class="eyebrow">전시 06 · 책상 반대편</p>
+    <h2>검열관은 어떻게 잡아내는가</h2>
+    <p>모든 숨기기 수법은 무엇을 찾아야 하는지 알면 지문을 남깁니다. 잠시 검열관의 편에 앉아 보세요. 표본을 불러오거나 직접 쓴 텍스트를 붙여 넣고 스캔을 실행하세요. 위 기법들이 남기는 바로 그 흔적을 검사합니다.</p>
 
     <div class="panel">
-      <div class="panel-tag"><span>Mail scanner</span><b>inspect</b></div>
-      <div class="specimen-row" id="spec-row" role="group" aria-label="Load a specimen">
-        <button class="chip" data-spec="clean">Specimen A</button>
-        <button class="chip" data-spec="zw">Specimen B</button>
-        <button class="chip" data-spec="homo">Specimen C</button>
+      <div class="panel-tag"><span>우편 스캐너</span><b>검사</b></div>
+      <div class="specimen-row" id="spec-row" role="group" aria-label="표본 불러오기">
+        <button class="chip" data-spec="clean">표본 A</button>
+        <button class="chip" data-spec="zw">표본 B</button>
+        <button class="chip" data-spec="homo">표본 C</button>
       </div>
-      <label class="field" for="scan-in">Text under inspection</label>
+      <label class="field" for="scan-in">검사 중인 텍스트</label>
       <textarea id="scan-in" spellcheck="false" style="min-height:5.5rem"></textarea>
-      <div class="btn-row"><button class="btn" id="scan-btn">Run the scan</button></div>
+      <div class="btn-row"><button class="btn" id="scan-btn">스캔 실행</button></div>
       <div class="desk" style="margin-top:1rem">
-        <div class="scan-report" id="scan-report"><div class="finding">Load a specimen or paste text, then run the scan.</div></div>
-        <div class="stamp" id="scan-stamp">Awaiting<small>inspection</small></div>
+        <div class="scan-report" id="scan-report"><div class="finding">표본을 불러오거나 텍스트를 붙여 넣은 뒤 스캔을 실행하세요.</div></div>
+        <div class="stamp" id="scan-stamp">대기 중<small>검사</small></div>
       </div>
     </div>
-    <div class="note"><b>What the scan looks for.</b> Characters that shouldn't be there (the invisible channel), letters that <em>둘러보기</em> Latin but are secretly Cyrillic look-alikes (a <em>homoglyph</em> swap, another hiding trick), and odd spacing. Any one of them means "someone tampered with this."</div>
+    <div class="note"><b>스캔이 찾는 것.</b> Characters that shouldn't be there (the invisible channel), letters that <em>둘러보기</em> Latin but are secretly Cyrillic look-alikes (a <em>homoglyph</em> swap, another hiding trick), and odd spacing. Any one of them means "someone tampered with this."</div>
   </section>
 
   <!-- ===================== §7 TODAY ===================== -->
   <section class="exhibit" id="today">
-    <p class="eyebrow">Exhibit 07 &middot; the present day</p>
-    <h2>Where this lives now</h2>
-    <p>The desk is digital now, but the game is the same. A few places text steganography shows up today:</p>
+    <p class="eyebrow">전시 07 · 오늘날</p>
+    <h2>지금은 어디에 있나</h2>
+    <p>책상은 이제 디지털이 되었지만 게임은 같습니다. 오늘날 텍스트 스테가노그래피가 나타나는 몇 곳:</p>
     <div class="today-grid">
       <div class="today-card">
-        <h4>AI watermarks</h4>
-        <p>Some AI text generators subtly bias <em>which</em> words they pick &mdash; the same "word choice" idea &mdash; so a later tool can detect that a machine wrote the text.</p>
+        <h4>AI 워터마크</h4>
+        <p>일부 AI 텍스트 생성기는 고르는 단어를 미묘하게 치우치게 합니다. <em>어떤</em> 같은 "단어 선택" 아이디어로, 나중에 도구가 기계가 쓴 글임을 탐지할 수 있게 합니다.</p>
       </div>
       <div class="today-card">
-        <h4>Canary traps</h4>
-        <p>Give each person a slightly different wording of the same confidential document. If it leaks, the exact wording says who leaked it.</p>
+        <h4>카나리 함정</h4>
+        <p>같은 기밀 문서를 사람마다 조금씩 다른 문구로 나눠 줍니다. 유출되면 정확한 문구가 누가 유출했는지 알려 줍니다.</p>
       </div>
       <div class="today-card">
-        <h4>Invisible tags</h4>
-        <p>Zero-width characters get slipped into copied text to mark its source &mdash; and occasionally to smuggle instructions past the eye.</p>
+        <h4>보이지 않는 태그</h4>
+        <p>폭 없는 문자가 복사된 텍스트에 끼워져 출처를 표시하고, 가끔은 눈에 띄지 않게 지시를 몰래 들여오는 데도 쓰입니다.</p>
       </div>
     </div>
-    <div class="note warn"><b>The honest limits.</b> Steganography hides that a message <em>exists</em>; it does not keep the contents secret if found &mdash; that's encryption's job, so use both. And every method here is delicate: normal editing, copy-paste through the wrong app, or a format change can wipe the hidden payload without a trace.</div>
+    <div class="note warn"><b>솔직한 한계.</b> Steganography hides that a message <em>exists</em>; it does not keep the contents secret if found &mdash; that's encryption's job, so use both. And every method here is delicate: normal editing, copy-paste through the wrong app, or a format change can wipe the hidden payload without a trace.</div>
 
     <div class="finale">
-      <div class="finale-stage" id="finale-stage" aria-label="A closing line of invisible ink, swept by the ultraviolet lamp.">
+      <div class="finale-stage" id="finale-stage" aria-label="보이지 않는 잉크의 마지막 줄, 자외선 램프가 훑고 지나갑니다.">
         <canvas id="finale-canvas"></canvas>
-        <div class="finale-fallback" id="finale-fallback">the best hiding place is where no one thinks to look</div>
+        <div class="finale-fallback" id="finale-fallback">가장 좋은 은신처는 아무도 찾아볼 생각을 하지 않는 곳</div>
       </div>
     </div>
 
-    <a class="backlink" href="./">&larr; back to Learn</a>
+    <a class="backlink" href="./">← 배우기로 돌아가기</a>
   </section>
 
 </div>
@@ -747,7 +747,7 @@ footer.page-foot a { color: var(--stamp); text-decoration: none; }
       orig.getContext("2d").putImageData(oImg, 0, 0);
       stego.getContext("2d").putImageData(new ImageData(sArr, wO, hO), 0, 0);
       diff.getContext("2d").putImageData(new ImageData(dArr, wO, hO), 0, 0);
-      if (bits === 0) note.textContent = "Nothing hidden yet. Slide right to overwrite the least-important bits.";
+      if (bits === 0) note.textContent = "아직 숨겨진 것이 없습니다. 오른쪽으로 밀어 가장 덜 중요한 비트를 덮어쓰세요.";
       else if (bits <= 2) note.textContent = bits + " bit" + (bits > 1 ? "s" : "") + " per color hidden — the images look identical. That's " + (bits * wO * hO * 3 / 8 | 0) + " bytes of secret, invisible.";
       else if (bits <= 4) note.textContent = bits + " bits per color — look closely and faint banding creeps in. Greed costs you invisibility.";
       else note.textContent = bits + " bits per color — now it's obvious. Push too hard and the carrier itself looks wrong.";
@@ -771,7 +771,7 @@ footer.page-foot a { color: var(--stamp); text-decoration: none; }
       if (flipped >= 0) {
         var oc = ORIG.charCodeAt(flipped), nc = cur.charCodeAt(flipped);
         bitsEl.textContent = "'" + ORIG[flipped] + "' " + bin8(oc) + "  →  '" + cur[flipped] + "' " + bin8(nc);
-      } else bitsEl.textContent = "Every letter is 8 bits. There's no bit you can flip without it showing.";
+      } else bitsEl.textContent = "모든 글자는 8비트입니다. 눈에 띄지 않고 뒤집을 수 있는 비트는 없습니다.";
     }
     function bin8(n) { var s = (n & 0xff).toString(2); while (s.length < 8) s = "0" + s; return s; }
     function escapeHtml(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
@@ -931,14 +931,14 @@ footer.page-foot a { color: var(--stamp); text-decoration: none; }
         if (t[i] === ZW0) bits += "0";
         else if (t[i] === ZW1) bits += "1";
       }
-      if (!bits) { outEl.textContent = "No hidden zero-width payload found."; outEl.style.color = "var(--ink-soft)"; return; }
+      if (!bits) { outEl.textContent = "숨겨진 폭 없는 문자 페이로드가 발견되지 않았습니다."; outEl.style.color = "var(--ink-soft)"; return; }
       var bytes = [];
       for (var b = 0; b + 8 <= bits.length; b += 8) bytes.push(parseInt(bits.slice(b, b + 8), 2));
       try {
         var msg = new TextDecoder().decode(new Uint8Array(bytes));
         outEl.textContent = msg || "(empty)";
         outEl.style.color = "var(--fluor-ink)";
-      } catch (e) { outEl.textContent = "Payload was malformed."; outEl.style.color = "var(--stamp)"; }
+      } catch (e) { outEl.textContent = "페이로드가 잘못된 형식이었습니다."; outEl.style.color = "var(--stamp)"; }
     });
   })();
 
@@ -1027,11 +1027,11 @@ footer.page-foot a { color: var(--stamp); text-decoration: none; }
           var by=[]; for (var b=0;b+8<=bits.length;b+=8) by.push(parseInt(bits.slice(b,b+8),2));
           try { recovered = new TextDecoder().decode(new Uint8Array(by)); } catch(e){ recovered=""; }
         }
-        findings.push({ flag:true, title:"Invisible characters", body:
+        findings.push({ flag:true, title:"보이지 않는 문자", body:
           invis.length + " zero-width character" + (invis.length>1?"s":"") + " hidden in the text." +
           (recovered ? ' Decoded payload: <b style="color:var(--stamp)">“'+escapeHtml(recovered)+'”</b>' : "") });
       } else {
-        findings.push({ flag:false, title:"Invisible characters", body:"None. No zero-width channel present." });
+        findings.push({ flag:false, title:"보이지 않는 문자", body:"없음. 폭 없는 문자 채널이 없습니다." });
       }
 
       // 2. homoglyphs
@@ -1039,19 +1039,19 @@ footer.page-foot a { color: var(--stamp); text-decoration: none; }
       for (var j=0;j<text.length;j++){ if (HOMO[text[j]]) homos.push(text[j]); }
       if (homos.length) {
         flagged = true;
-        findings.push({ flag:true, title:"Look-alike letters", body:
+        findings.push({ flag:true, title:"닮은꼴 글자", body:
           homos.length + " non-Latin character" + (homos.length>1?"s":"") + ' disguised as ordinary letters (e.g. a Cyrillic “'+homos[0]+'” standing in for “'+HOMO[homos[0]]+'”). A classic homoglyph swap.' });
       } else {
-        findings.push({ flag:false, title:"Look-alike letters", body:"None. Every letter is what it appears to be." });
+        findings.push({ flag:false, title:"닮은꼴 글자", body:"없음. 모든 글자가 보이는 그대로입니다." });
       }
 
       // 3. odd spacing
       var oddSpace = /[\u00A0\u2000-\u200A\u202F\u205F\u3000\t]/.test(text) || /\S {2,}\S/.test(text);
       if (oddSpace) {
         flagged = true;
-        findings.push({ flag:true, title:"Irregular spacing", body:"Unusual space characters or spacing runs — sometimes used to encode bits between words." });
+        findings.push({ flag:true, title:"불규칙한 간격", body:"특이한 공백 문자나 연속된 간격으로, 때로 단어 사이에 비트를 넣는 데 쓰입니다." });
       } else {
-        findings.push({ flag:false, title:"Irregular spacing", body:"Normal. Ordinary single spaces throughout." });
+        findings.push({ flag:false, title:"불규칙한 간격", body:"정상. 처음부터 끝까지 평범한 한 칸 공백입니다." });
       }
 
       return { findings: findings, flagged: flagged };
@@ -1362,7 +1362,7 @@ makeLamp("#finale-stage", "#finale-canvas", {
   radius: 0.34,
   cover: [""],
   coverY: [0.5],
-  secret: ["the best hiding place", "is where no one thinks to look"],
+  secret: ["가장 좋은 은신처는", "아무도 찾아볼 생각을 하지 않는 곳"],
   secretY: [0.36, 0.64],
   secretSize: 0.16,
   secretBold: false,
