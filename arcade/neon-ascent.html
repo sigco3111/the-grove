@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>NEON ASCENT // SYSTEM OVERRIDE</title>
+    <title>네온 어센트 // 시스템 오버라이드</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
         
@@ -272,9 +272,9 @@
     
     <div id="ui">
         <div id="hud" class="hud hidden">
-            <div class="hud-item hud-cyan">SCORE <span id="score">0</span></div>
-            <div class="hud-item hud-magenta">INTEGRITY <span id="lives">3</span></div>
-            <div class="hud-item hud-gold">PEAK <span id="high">0</span></div>
+            <div class="hud-item hud-cyan">점수 <span id="score">0</span></div>
+            <div class="hud-item hud-magenta">무결성 <span id="lives">3</span></div>
+            <div class="hud-item hud-gold">최고 <span id="high">0</span></div>
         </div>
         
         <div id="controlsHint" class="hidden">
@@ -282,22 +282,22 @@
         </div>
         
         <div id="startScreen" class="screen">
-            <h1>Neon Ascent</h1>
-            <div class="subtitle">// System Override Required</div>
-            <button class="btn" onclick="game.start()">Initialize</button>
+            <h1>네온 어센트</h1>
+            <div class="subtitle">// 시스템 오버라이드 필요</div>
+            <button class="btn" onclick="game.start()">시작</button>
             <div class="start-instructions">
-                <div>Steer with <span class="key">MOUSE</span> or <span class="key">←</span> <span class="key">→</span></div>
-                <div>Bounce off neon grids to ascend</div>
-                <div>Collect data shards for points</div>
-                <div>Grab cores to restore integrity</div>
+                <div>조종: <span class="key">마우스</span> or <span class="key">←</span> <span class="key">→</span></div>
+                <div>네온 격자에서 튀어 오르며 올라가세요</div>
+                <div>데이터 조각을 모아 점수를 얻으세요</div>
+                <div>코어를 잡아 무결성을 회복하세요</div>
             </div>
         </div>
         
         <div id="gameOverScreen" class="screen hidden">
-            <div class="subtitle" style="font-size: clamp(1.2rem, 5vw, 2rem); margin-bottom: 0;">Signal Lost</div>
+            <div class="subtitle" style="font-size: clamp(1.2rem, 5vw, 2rem); margin-bottom: 0;">신호 끊김</div>
             <div class="final-score"><span id="finalScore">0</span></div>
-            <div class="high-score">Peak Altitude: <span id="finalHigh">0</span></div>
-            <button class="btn" onclick="game.start()">Reboot</button>
+            <div class="high-score">최고 고도: <span id="finalHigh">0</span></div>
+            <button class="btn" onclick="game.start()">재부팅</button>
         </div>
     </div>
 
@@ -514,8 +514,8 @@
                 const hintEl = document.getElementById('controlsHint');
                 const hintText = document.getElementById('hintText');
                 hintText.textContent = isTouchDevice ? 
-                    '>> Drag to steer <<' : 
-                    '>> Mouse or Arrows <<';
+                    '>> 드래그로 조종 <<' : 
+                    '>> 마우스 또는 방향키 <<';
                 hintEl.classList.remove('hidden');
                 hintEl.classList.remove('fade-out');
                 

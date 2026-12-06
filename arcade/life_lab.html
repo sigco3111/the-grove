@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Life Lab — Rule Explorer</title>
+  <title>라이프 랩 — 규칙 탐험기</title>
   <style>
     :root{
       --bg0:#04050a;
@@ -291,191 +291,191 @@
   </style>
 </head>
 <body>
-  <canvas id="life" aria-label="Game of Life canvas"></canvas>
+  <canvas id="life" aria-label="생명 게임 캔버스"></canvas>
 
   <div id="ui" class="panel">
     <div class="header">
       <div class="title">
-        <div class="name">Life Lab</div>
-        <div class="sub">Conway-style cellular automata, but with knobs. Many knobs.</div>
+        <div class="name">라이프 랩</div>
+        <div class="sub">콘웨이식 세포 자동자, 다만 조절 장치가 잔뜩 달렸습니다.</div>
       </div>
       <div class="status">
         <span class="dot" id="statusDot"></span>
-        <span id="statusText">Running</span>
+        <span id="statusText">실행 중</span>
       </div>
     </div>
 
     <div class="row">
-      <button id="btnRun">Pause</button>
-      <button id="btnStep">Step</button>
-      <button id="btnRandom">Random</button>
-      <button id="btnClear">Clear</button>
+      <button id="btnRun">일시정지</button>
+      <button id="btnStep">한 단계</button>
+      <button id="btnRandom">무작위</button>
+      <button id="btnClear">지우기</button>
     </div>
 
     <div class="row">
-      <button id="btnSave">Save</button>
-      <button id="btnLoad">Load</button>
+      <button id="btnSave">저장</button>
+      <button id="btnLoad">불러오기</button>
       <input id="fileLoad" class="fileInput" type="file" accept=".json,application/json" />
     </div>
 
     <div class="section">
       <div class="sectionTitle">
-        <span>Rules</span>
-        <span class="pill" id="neighborPill">neighbors: 8</span>
+        <span>규칙</span>
+        <span class="pill" id="neighborPill">이웃: 8</span>
       </div>
 
       <label class="field">
-        <span>Preset</span>
+        <span>프리셋</span>
         <select id="preset"></select>
       </label>
 
       <label class="field">
-        <span>Rule string</span>
+        <span>규칙 문자열</span>
         <input id="ruleText" type="text" value="B3/S23" spellcheck="false" />
       </label>
 
-      <div class="hint">Accepted: <code>B3/S23</code>, <code>B3,6/S2,3</code>, or <code>23/3</code> (S/B).</div>
+      <div class="hint">허용 형식: <code>B3/S23</code>, <code>B3,6/S2,3</code>, or <code>23/3</code> (S/B).</div>
 
       <div class="grid2" style="margin-top:10px;">
         <label class="field">
-          <span>Neighborhood</span>
+          <span>이웃 범위</span>
           <select id="neighborhood">
-            <option value="moore">Moore (square)</option>
-            <option value="vonneumann">Von Neumann (diamond)</option>
-            <option value="circular">Circular</option>
+            <option value="moore">무어 (정사각형)</option>
+            <option value="vonneumann">폰 노이만 (마름모)</option>
+            <option value="circular">원형</option>
           </select>
         </label>
         <label class="field">
-          <span>Radius</span>
+          <span>반경</span>
           <input id="radius" type="range" min="1" max="4" step="1" value="1" />
         </label>
       </div>
 
       <label class="toggle">
         <input id="wrap" type="checkbox" checked />
-        <span>Wrap edges (toroid)</span>
+        <span>가장자리 이어붙이기 (토러스)</span>
       </label>
 
       <div class="subgrid">
-        <div class="subTitle"><span>Birth</span><span class="pill" id="birthPill">B</span></div>
+        <div class="subTitle"><span>탄생</span><span class="pill" id="birthPill">B</span></div>
         <div id="birthBox" class="checkGrid"></div>
 
-        <div class="subTitle"><span>Survive</span><span class="pill" id="survivePill">S</span></div>
+        <div class="subTitle"><span>생존</span><span class="pill" id="survivePill">S</span></div>
         <div id="surviveBox" class="checkGrid"></div>
       </div>
     </div>
 
     <div class="section">
-      <div class="sectionTitle"><span>World</span><span class="pill" id="gridPill">grid</span></div>
+      <div class="sectionTitle"><span>세계</span><span class="pill" id="gridPill">격자</span></div>
 
       <div class="grid2">
         <label class="field">
-          <span>Cell size</span>
+          <span>셀 크기</span>
           <input id="cellSize" type="range" min="3" max="24" value="8" />
         </label>
 
         <label class="field">
-          <span>Speed (steps/sec)</span>
+          <span>속도 (초당 단계)</span>
           <input id="speed" type="range" min="1" max="120" value="30" />
         </label>
       </div>
 
       <div class="grid2">
         <label class="field">
-          <span>Seed density (Random)</span>
+          <span>시드 밀도 (무작위)</span>
           <input id="density" type="range" min="0" max="100" value="20" />
         </label>
 
         <label class="field">
-          <span>Max age (for color)</span>
+          <span>최대 나이 (색상용)</span>
           <input id="maxAge" type="range" min="1" max="256" value="64" />
         </label>
       </div>
 
-      <div class="hint">Drawing works while running. Right-click (or hold <code>Shift</code>) to erase.</div>
+      <div class="hint">실행 중에도 그릴 수 있습니다. 오른쪽 클릭(또는 <code>Shift</code>를 누른 채)로 지웁니다.</div>
     </div>
 
     <div class="section">
-      <div class="sectionTitle"><span>Visual</span><span class="pill" id="vizPill">neon</span></div>
+      <div class="sectionTitle"><span>화면</span><span class="pill" id="vizPill">네온</span></div>
 
       <div class="grid2">
         <label class="field">
-          <span>Color mode</span>
+          <span>색상 모드</span>
           <select id="colorMode">
-            <option value="age">Age spectrum</option>
-            <option value="heat">Neighbor heat</option>
-            <option value="plasma">Plasma swirl</option>
+            <option value="age">나이 스펙트럼</option>
+            <option value="heat">이웃 열기</option>
+            <option value="plasma">플라즈마 소용돌이</option>
           </select>
         </label>
 
         <label class="field">
-          <span>Trail</span>
+          <span>잔상</span>
           <input id="trail" type="range" min="0" max="100" value="78" />
         </label>
       </div>
 
       <label class="toggle">
         <input id="glow" type="checkbox" checked />
-        <span>Glow</span>
+        <span>글로우</span>
       </label>
 
       <div class="grid2">
         <label class="field">
-          <span>Glow strength</span>
+          <span>글로우 세기</span>
           <input id="glowStrength" type="range" min="0" max="100" value="55" />
         </label>
 
         <label class="field">
-          <span>Glow blur</span>
+          <span>글로우 번짐</span>
           <input id="glowBlur" type="range" min="0" max="30" value="10" />
         </label>
       </div>
 
       <label class="toggle">
         <input id="gridLines" type="checkbox" />
-        <span>Grid lines</span>
+        <span>격자선</span>
       </label>
     </div>
 
     <div class="section">
-      <div class="sectionTitle"><span>Brush</span><span class="pill" id="brushPill">paint</span></div>
+      <div class="sectionTitle"><span>브러시</span><span class="pill" id="brushPill">그리기</span></div>
 
       <div class="grid2">
         <label class="field">
-          <span>Tool</span>
+          <span>도구</span>
           <select id="tool">
-            <option value="paint">Paint</option>
-            <option value="erase">Erase</option>
-            <option value="toggle">Toggle</option>
-            <option value="stamp">Stamp</option>
+            <option value="그리기">그리기</option>
+            <option value="erase">지우기</option>
+            <option value="toggle">토글</option>
+            <option value="stamp">스탬프</option>
           </select>
         </label>
 
         <label class="field">
-          <span>Size</span>
+          <span>크기</span>
           <input id="brush" type="range" min="1" max="12" value="2" />
         </label>
       </div>
 
       <label class="field">
-        <span>Stamp</span>
+        <span>스탬프</span>
         <select id="stamp">
-          <option value="glider">Glider</option>
-          <option value="rpentomino">R-pentomino</option>
+          <option value="glider">글라이더</option>
+          <option value="rpentomino">R-펜토미노</option>
           <option value="lwss">LWSS</option>
-          <option value="gosper">Gosper gun</option>
+          <option value="gosper">고스퍼 건</option>
         </select>
       </label>
     </div>
 
     <div class="section stats">
-      <div class="sectionTitle"><span>Stats</span><span class="pill" id="fpsPill">fps</span></div>
-      <div class="statRow"><span class="k">Generation</span><span class="v" id="gen">0</span></div>
-      <div class="statRow"><span class="k">Alive</span><span class="v" id="alive">0</span></div>
+      <div class="sectionTitle"><span>통계</span><span class="pill" id="fpsPill">fps</span></div>
+      <div class="statRow"><span class="k">세대</span><span class="v" id="gen">0</span></div>
+      <div class="statRow"><span class="k">생존 수</span><span class="v" id="alive">0</span></div>
       <div class="statRow"><span class="k">FPS</span><span class="v" id="fps">0</span></div>
 
       <div class="hint small" style="margin-top:8px;">
-        Shortcuts: <code>Space</code> run/pause · <code>R</code> random · <code>C</code> clear · <code>S</code> step · <code>H</code> hide UI
+        단축키: <code>Space</code> 실행/일시정지 · <code>R</code> 무작위 · <code>C</code> 지우기 · <code>S</code> 한 단계 · <code>H</code> UI 숨기기
       </div>
     </div>
   </div>
@@ -555,7 +555,7 @@
     { name: 'Anneal — B4678/S35678',  b: [4,6,7,8], s: [3,5,6,7,8] },
     { name: 'Replicator — B1357/S1357', b: [1,3,5,7], s: [1,3,5,7] },
     { name: '2x2 — B36/S125',         b: [3,6], s: [1,2,5] },
-    { name: 'Life without Death — B3/S(all)', b: [3], s: 'all' },
+    { name: '죽음 없는 생명 — B3/S(전체)', b: [3], s: 'all' },
   ];
 
   // Built-in stamps (a few classics).
@@ -609,7 +609,7 @@
     gridLines: false,
 
     // Brush
-    tool: 'paint',
+    tool: '그리기',
     brush: 2,
     stamp: 'glider',
 
@@ -627,8 +627,8 @@
   let bgGradient = null;
 
   function setStatus() {
-    ui.statusText.textContent = state.running ? 'Running' : 'Paused';
-    ui.btnRun.textContent = state.running ? 'Pause' : 'Run';
+    ui.statusText.textContent = state.running ? '실행 중' : 'Paused';
+    ui.btnRun.textContent = state.running ? '일시정지' : 'Run';
     ui.statusDot.classList.toggle('paused', !state.running);
   }
 
@@ -1050,7 +1050,7 @@
         if (!inBounds(x, y)) continue;
 
         const i = idx(x, y);
-        if (kind === 'paint') grid[i] = 1;
+        if (kind === '그리기') grid[i] = 1;
         else if (kind === 'erase') grid[i] = 0;
         else if (kind === 'toggle') grid[i] = grid[i] ? 0 : 1;
       }
@@ -1240,8 +1240,8 @@
         const obj = JSON.parse(String(reader.result || ''));
         importPattern(obj);
       } catch (err) {
-        console.warn('Load failed:', err);
-        alert('Could not load that file (invalid JSON).');
+        console.warn('불러오기 실패:', err);
+        alert('파일을 불러올 수 없습니다 (잘못된 JSON).');
       }
     };
     reader.readAsText(file);
