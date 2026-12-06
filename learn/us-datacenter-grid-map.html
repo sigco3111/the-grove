@@ -288,7 +288,7 @@ function renderBuildout(announce=false){
   const inputs=readPermitInputs(), result=calculateBuildout(inputs), pct=result.online/inputs.pipeline*100;
   permitControls.forEach(key=>{
     const unit=key==='pipeline'?' GW':key==='delay'?' mo':'%';
-    document.getElementById(key+'값').value=inputs[key]+unit;
+    document.getElementById(key+'Value').value=inputs[key]+unit;
     document.getElementById(key+'Input').setAttribute('aria-valuetext',inputs[key]+(key==='delay'?' months':unit));
   });
   document.querySelectorAll('[data-preset]').forEach(button=>{
