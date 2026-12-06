@@ -171,44 +171,44 @@ h2{font:650 32px/1.15 system-ui,sans-serif;letter-spacing:-1px}.section-no{color
 <script>
 'use strict';
 // National forecasts are published cases, not annual interpolation or election-adjusted estimates.
-const FORECASTS = [{name:'Berkeley Lab',low:521,central:649,high:843,color:'#64f4d1'}, {name:'EPRI · including crypto',low:383,central:596,high:793,color:'#ffca7b'}];
+const FORECASTS = [{name:'Berkeley Lab',low:521,central:649,high:843,color:'#64f4d1'}, {name:'EPRI · 암호화폐 포함',low:383,central:596,high:793,color:'#ffca7b'}];
 const SENSITIVITIES = {
  reference:{value:649,text:'예상 장비 출하량과 설계.'},
- installations:{value:578,text:'Lower forecast equipment installations.'},
- shipments:{value:664,text:'More specialized graphics chips shipped and installed.'},
- lifetime:{value:590,text:'A shorter average operating life for AI chips.'},
- utilization:{value:782,text:'Higher AI-server utilization and idle power.'}
+ installations:{value:578,text:'예상 장비 설치량이 더 낮음.'},
+ shipments:{value:664,text:'더 많은 전용 그래픽 칩이 출하·설치됨.'},
+ lifetime:{value:590,text:'AI 칩의 평균 운용 수명이 더 짧음.'},
+ utilization:{value:782,text:'AI 서버 활용률과 유휴 전력이 더 높음.'}
 };
 const CBRE='https://www.cbre.com/insights/books/north-america-data-center-trends-h1-2026/';
 const BALLOT='https://ballotpedia.org/Data_center-related_ballot_measures,_2026';
 // MW fields are CBRE tracked market inventory and availability, not facility electricity demand.
 const MARKETS=[
- {id:'nova',name:'Northern Virginia',short:'Northern Virginia',lat:39.04,lng:-77.49,mw:4496.5,available:10.8,chapter:'northern-virginia',note:'Power delivery schedules shape leasing. Capacity arriving in 2026 was already committed.',dx:-30,dy:36,anchor:'end'},
- {id:'atlanta',name:'Atlanta',short:'Atlanta',lat:33.75,lng:-84.39,mw:1803.2,available:29.5,chapter:'atlanta',note:'Construction reached 2,882 MW. Developers are exploring rural locations with better transmission access.',dx:22,dy:22},
- {id:'dallas',name:'Dallas–Fort Worth',short:'Dallas–Fort Worth',lat:32.90,lng:-96.98,mw:1432.8,available:39.6,chapter:'dallas-ft-worth',note:'Over 765 MW under construction was 95% preleased. Another 3.7 GW was planned but not started.',dx:0,dy:39,anchor:'middle'},
- {id:'phoenix',name:'Phoenix',short:'Phoenix',lat:33.45,lng:-112.07,mw:1069.2,available:12.1,chapter:'phoenix',note:'Over 260 MW absorbed in H1. Local restrictions and opposition narrow the options for powered sites.',dx:0,dy:34,anchor:'middle'},
+ {id:'nova',name:'Northern Virginia',short:'Northern Virginia',lat:39.04,lng:-77.49,mw:4496.5,available:10.8,chapter:'northern-virginia',note:'전력 공급 일정이 임대를 좌우합니다. 2026년에 들어오는 용량은 이미 계약이 끝났습니다.',dx:-30,dy:36,anchor:'end'},
+ {id:'atlanta',name:'Atlanta',short:'Atlanta',lat:33.75,lng:-84.39,mw:1803.2,available:29.5,chapter:'atlanta',note:'건설이 2,882 MW에 달했습니다. 개발사들은 송전 접근성이 더 좋은 교외 지역을 탐색하고 있습니다.',dx:22,dy:22},
+ {id:'dallas',name:'Dallas–Fort Worth',short:'Dallas–Fort Worth',lat:32.90,lng:-96.98,mw:1432.8,available:39.6,chapter:'dallas-ft-worth',note:'공사 중인 765 MW 이상이 95% 선임대되었습니다. 또 3.7 GW는 계획됐지만 착공되지 않았습니다.',dx:0,dy:39,anchor:'middle'},
+ {id:'phoenix',name:'Phoenix',short:'Phoenix',lat:33.45,lng:-112.07,mw:1069.2,available:12.1,chapter:'phoenix',note:'상반기에 260 MW 이상이 소화되었습니다. 지역 규제와 반대가 전력이 확보된 부지의 선택지를 좁힙니다.',dx:0,dy:34,anchor:'middle'},
  {id:'chicago',name:'Chicago',short:'Chicago',lat:41.88,lng:-87.63,mw:910.6,available:20,chapter:'chicago',note:'Large contiguous blocks remain constrained until late 2027; vacancy was 2.2%.',dx:0,dy:-25,anchor:'middle'},
- {id:'silicon',name:'Silicon Valley',short:'Silicon Valley',lat:37.39,lng:-121.97,mw:509.2,available:21.2,chapter:'silicon-valley',note:'Limited land, power access and long development schedules constrain delivery.',dx:18,dy:18},
+ {id:'silicon',name:'Silicon Valley',short:'Silicon Valley',lat:37.39,lng:-121.97,mw:509.2,available:21.2,chapter:'silicon-valley',note:'제한된 토지, 전력 접근성, 긴 개발 일정이 공급을 제약합니다.',dx:18,dy:18},
  {id:'hillsboro',name:'Hillsboro, Oregon',short:'Hillsboro',lat:45.52,lng:-122.99,mw:491.4,available:1.1,chapter:'hillsboro-or',note:'170.3 MW under construction, over 90% preleased. No contiguous block of at least 5 MW was available.',dx:18,dy:5},
- {id:'ny',name:'New York Tri-State',short:'NY Tri-State',lat:40.74,lng:-74.17,mw:190,available:13.7,chapter:'new-york-tri-state',note:'Scarce contiguous blocks above 5 MW limit tenant choices. The market spans multiple grid territories.',dx:20,dy:-9}
+ {id:'ny',name:'New York Tri-State',short:'NY Tri-State',lat:40.74,lng:-74.17,mw:190,available:13.7,chapter:'new-york-tri-state',note:'5 MW를 넘는 연속 블록이 드물어 임차인의 선택이 제한됩니다. 이 시장은 여러 전력망 구역에 걸쳐 있습니다.',dx:20,dy:-9}
 ];
 const GRID=[
- {id:'pjm',name:'PJM',short:'PJM',lat:40.5,lng:-79.0,value:'183 GW',unit:'2030 summer peak forecast · all loads',date:'January 14, 2026',note:'Project vetting and economic and EV revisions lowered near-term load forecasts versus 2025. Long-term growth remains substantial. This 183,008 MW forecast is demand, not spare capacity.',link:'#source-pjm',dx:23,dy:4},
- {id:'ercot',name:'ERCOT / Far West Texas',short:'ERCOT',lat:31.5,lng:-102.0,value:'Delivery bottleneck',unit:'Far West Texas · transmission timing',date:'February 2026 report',note:'Load growth can outpace transmission additions. Low-wind nights pose a challenge even where renewable generation is abundant. Interconnection requests are not a forecast of realized demand.',link:'#source-ercot',dx:23,dy:4},
- {id:'miso',name:'MISO',short:'MISO',lat:43.0,lng:-92.0,value:'3.1–5.1%',unit:'Annual load growth in survey submissions',date:'June 4, 2026',note:'The survey projects enough regional capacity over five years if expected additions arrive. Reliability concerns increasingly shift toward winter. The outlook is conditional on the buildout.',link:'#source-miso',dx:23,dy:4}
+ {id:'pjm',name:'PJM',short:'PJM',lat:40.5,lng:-79.0,value:'183 GW',unit:'2030 summer peak forecast · all loads',date:'2026년 1월 14일',note:'프로젝트 검증과 경제 및 전기차 수정으로 2025년 대비 단기 부하 전망이 낮아졌습니다. 장기 성장은 여전히 상당합니다. 이 183,008 MW 전망은 수요이며 여유 용량이 아닙니다.',link:'#source-pjm',dx:23,dy:4},
+ {id:'ercot',name:'ERCOT / Far West Texas',short:'ERCOT',lat:31.5,lng:-102.0,value:'공급 병목',unit:'서부 텍사스 · 송전 시점',date:'2026년 2월 보고서',note:'부하 증가가 송전 증설을 앞지를 수 있습니다. 재생 발전이 풍부한 곳에서도 바람이 약한 밤은 과제입니다. 연계 요청은 실제 수요 전망이 아닙니다.',link:'#source-ercot',dx:23,dy:4},
+ {id:'miso',name:'MISO',short:'MISO',lat:43.0,lng:-92.0,value:'3.1–5.1%',unit:'설문 제출 자료의 연간 부하 증가율',date:'2026년 6월 4일',note:'예상된 증설이 들어온다면 이 설문은 5년간 충분한 지역 용량을 전망합니다. 신뢰성 우려는 점점 겨울로 옮겨 가고 있습니다. 전망은 구축 진행을 전제로 합니다.',link:'#source-miso',dx:23,dy:4}
 ];
 const VOTES=[
- {id:'sunbury',name:'Sunbury, Ohio',short:'Sunbury',lat:40.24,lng:-82.86,value:'78.64% yes',unit:'Restriction above 25 MW',note:'Voters backed a charter restriction on construction above 25 MW aggregate monthly demand or peak load.',link:'https://ballotpedia.org/Sunbury,_Ohio,_Prohibit_Construction_of_Data_Centers_Initiative_(November_2026)',dx:19,dy:18},
- {id:'janesville',name:'Janesville, Wisconsin',short:'Janesville',lat:42.68,lng:-89.02,value:'62.82% yes',unit:'Site-specific voter approval requirement',note:'GM/JATCO site development exceeding $450 million requires voter approval. This is not a citywide ban.',link:'https://ballotpedia.org/Janesville,_Wisconsin,_Require_Voter_Approval_for_Development_of_GM/JATCO_Site_Exceeding_$450_Million_Initiative_(November_2026)',dx:17,dy:-10},
- {id:'alhambra',name:'Alhambra, California',short:'Alhambra',lat:34.10,lng:-118.13,value:'82% yes',unit:'Citywide prohibition',note:'Measure DB prohibits data centers in the city.',link:BALLOT,dx:18,dy:12},
- {id:'bloomington',name:'Bloomington, Illinois',short:'Bloomington',lat:40.48,lng:-88.99,value:'78% yes',unit:'Advisory moratorium question',note:'Voters advised a moratorium on large data centers; the question is advisory.',link:BALLOT,dx:-17,dy:17,anchor:'end'},
- {id:'wells',name:'Wells, Maine',short:'Wells',lat:43.32,lng:-70.58,value:'82% yes',unit:'180-day moratorium',note:'Article 5 establishes a 180-day moratorium on data-center development.',link:BALLOT,dx:-14,dy:-18,anchor:'end'},
- {id:'harwood',name:'Harwood, North Dakota',short:'Harwood',lat:46.98,lng:-96.88,value:'75.58% no',unit:'Additional review rejected',note:'Voters rejected extra review for industrial developments, including data centers. No specific facility was approved by this vote.',link:'https://ballotpedia.org/Harwood,_North_Dakota,_Industrial_Development_Review_Requirements_Initiative_(November_2026)',exception:true,dx:18,dy:4}
+ {id:'sunbury',name:'Sunbury, Ohio',short:'Sunbury',lat:40.24,lng:-82.86,value:'78.64% yes',unit:'25 MW 초과 제한',note:'유권자들은 월간 합산 수요 또는 피크 부하 25 MW를 넘는 건설을 제한하는 헌장 조항을 지지했습니다.',link:'https://ballotpedia.org/Sunbury,_Ohio,_Prohibit_Construction_of_Data_Centers_Initiative_(November_2026)',dx:19,dy:18},
+ {id:'janesville',name:'Janesville, Wisconsin',short:'Janesville',lat:42.68,lng:-89.02,value:'62.82% yes',unit:'부지별 유권자 승인 요건',note:'4억 5천만 달러를 넘는 GM/JATCO 부지 개발은 유권자 승인이 필요합니다. 시 전체 금지가 아닙니다.',link:'https://ballotpedia.org/Janesville,_Wisconsin,_Require_Voter_Approval_for_Development_of_GM/JATCO_Site_Exceeding_$450_Million_Initiative_(November_2026)',dx:17,dy:-10},
+ {id:'alhambra',name:'Alhambra, California',short:'Alhambra',lat:34.10,lng:-118.13,value:'82% yes',unit:'시 전역 금지',note:'안건 DB는 시 안에서 데이터센터를 금지합니다.',link:BALLOT,dx:18,dy:12},
+ {id:'bloomington',name:'Bloomington, Illinois',short:'Bloomington',lat:40.48,lng:-88.99,value:'78% yes',unit:'자문 모라토리엄 질문',note:'Voters advised a moratorium on large data centers; the question is advisory.',link:BALLOT,dx:-17,dy:17,anchor:'end'},
+ {id:'wells',name:'Wells, Maine',short:'Wells',lat:43.32,lng:-70.58,value:'82% yes',unit:'180-day moratorium',note:'5조는 데이터센터 개발에 대해 180일간의 모라토리엄을 설정합니다.',link:BALLOT,dx:-14,dy:-18,anchor:'end'},
+ {id:'harwood',name:'Harwood, North Dakota',short:'Harwood',lat:46.98,lng:-96.88,value:'75.58% no',unit:'추가 심사 거부',note:'유권자들은 데이터센터를 포함한 산업 개발에 대한 추가 심사를 거부했습니다. 이 투표로 승인된 특정 시설은 없습니다.',link:'https://ballotpedia.org/Harwood,_North_Dakota,_Industrial_Development_Review_Requirements_Initiative_(November_2026)',exception:true,dx:18,dy:4}
 ];
 const LAYERS={
  markets:{data:MARKETS,color:'#64f4d1',count:'8 markets · Q2 2026',description:'개별 건물이 아니라 시장 중심지입니다.',legend:'Circle area = tracked capacity · select for MW'},
- grid:{data:GRID,color:'#ffca7b',count:'3 regional observations · 2026',description:'Regional observations, not service boundaries.',legend:'Diamonds = selected grid observations · equal size'},
- votes:{data:VOTES,color:'#ff96b4',count:'6 selected local votes · Nov 3',description:'Reported November 3 results · unofficial.',legend:'Squares = local votes · green = extra review rejected'}
+ grid:{data:GRID,color:'#ffca7b',count:'3 regional observations · 2026',description:'지역 관측이며 공급 구역 경계가 아닙니다.',legend:'Diamonds = selected grid observations · equal size'},
+ votes:{data:VOTES,color:'#ff96b4',count:'6 selected local votes · Nov 3',description:'11월 3일 보도 결과 · 비공식.',legend:'Squares = local votes · green = extra review rejected'}
 };
 // Albers equal-area, standard parallels 29.5° and 45.5°, central meridian -96°.
 // Fit constants generated from Census cb_2024_us_state_20m boundaries (contiguous states + DC).
@@ -224,11 +224,11 @@ function selectPlace(id){
  document.querySelectorAll('.map-marker').forEach(m=>m.setAttribute('aria-pressed',String(m.dataset.id===id)));
  const color=item.exception?'#a6e7b7':LAYERS[activeLayer].color;
  const value=activeLayer==='markets'?item.mw.toLocaleString('en-US',{minimumFractionDigits:1})+' MW':item.value;
- const unit=activeLayer==='markets'?'Tracked market inventory · Q2 2026':item.unit;
- const date=activeLayer==='markets'?'CBRE · published August 27, 2026':activeLayer==='votes'?'November 3 vote · reported November 4, 2026':item.date;
+ const unit=activeLayer==='markets'?'추적 시장 재고 · 2026년 2분기':item.unit;
+ const date=activeLayer==='markets'?'CBRE · 2026년 8월 27일 발표':activeLayer==='votes'?'11월 3일 투표 · 2026년 11월 4일 보도':item.date;
  const extra=activeLayer==='markets'?`<p class="detail-copy">Available capacity: <strong>${item.available.toLocaleString('en-US')} MW</strong> (${(item.available/item.mw*100).toFixed(1)}% of inventory).</p>`:'';
  const href=activeLayer==='markets'?CBRE+item.chapter+'-data-center-market':item.link;
- document.getElementById('detailContent').innerHTML=`<p class="kicker" style="color:${color}">${activeLayer==='markets'?'Market snapshot':activeLayer==='grid'?'Grid observation':'Local election result'}</p><h3>${item.name}</h3><p class="detail-value" style="color:${color};${value.length>18?'font-size:24px':''}">${value}</p><p class="detail-unit">${unit}</p>${extra}<p class="detail-copy">${item.note}</p><p class="detail-meta">${date}${activeLayer==='votes'?'<br>Unofficial · subject to certification':''}</p><a href="${href}">${activeLayer==='grid'?'See grid source':'Read the source'} ↗</a>`;
+ document.getElementById('detailContent').innerHTML=`<p class="kicker" style="color:${color}">${activeLayer==='markets'?'시장 스냅샷':activeLayer==='grid'?'전력망 관측':'지역 선거 결과'}</p><h3>${item.name}</h3><p class="detail-value" style="color:${color};${value.length>18?'font-size:24px':''}">${value}</p><p class="detail-unit">${unit}</p>${extra}<p class="detail-copy">${item.note}</p><p class="detail-meta">${date}${activeLayer==='votes'?'<br>Unofficial · subject to certification':''}</p><a href="${href}">${activeLayer==='grid'?'전력망 출처 보기':'출처 읽기'} ↗</a>`;
 }
 function renderMap(){
  const layer=LAYERS[activeLayer], group=document.getElementById('markers');group.replaceChildren();
@@ -252,7 +252,7 @@ document.getElementById('placeSelect').addEventListener('change',event=>selectPl
 function drawForecast(){
  const root=document.getElementById('forecastPlot');root.replaceChildren();const x=v=>35+v/1000*490;
  for(let v=0;v<=1000;v+=200){root.append(svgEl('line',{x1:x(v),x2:x(v),y1:45,y2:206,class:'gridline'}),svgEl('text',{x:x(v),y:230,'text-anchor':'middle'},v.toLocaleString('en-US')));}
- root.append(svgEl('text',{x:35,y:15},'Annual US electricity · TWh in 2030'));
+ root.append(svgEl('text',{x:35,y:15},'2030년 미국 연간 전력 · TWh'));
  FORECASTS.forEach((s,i)=>{const y=85+i*100;root.append(svgEl('text',{x:35,y:y-26,class:'chart-label'},s.name),svgEl('line',{x1:x(s.low),x2:x(s.high),y1:y,y2:y,stroke:s.color,class:'range'}),svgEl('circle',{cx:x(s.central),cy:y,r:7,fill:s.color,class:'central'}),svgEl('text',{x:x(s.low),y:y+25,'text-anchor':'middle'},s.low),svgEl('text',{x:x(s.high),y:y+25,'text-anchor':'middle'},s.high),svgEl('text',{x:x(s.central),y:y-14,'text-anchor':'middle',class:'value'},s.central));});
  const choice=SENSITIVITIES[document.getElementById('scenarioSelect').value];
  if(choice.value!==649){root.append(svgEl('line',{x1:x(choice.value),x2:x(choice.value),y1:67,y2:101,stroke:'#fff','stroke-width':2}),svgEl('text',{x:x(choice.value),y:126,'text-anchor':'middle',class:'value'},choice.value));}
@@ -324,7 +324,7 @@ function drawBuildoutTimeline(inputs,result){
     root.append(svgEl('line',{x1:left,x2:right,y1:y(value),y2:y(value),stroke:'#2a4154','stroke-dasharray':'2 5'}),svgEl('text',{x:left-9,y:y(value)+4,'text-anchor':'end',class:'axis-label'},Number(value.toFixed(2))));
   }
   for(let year=2027;year<=2034;year++)root.append(svgEl('text',{x:x((year-2026)*12),y:bottom+26,'text-anchor':'middle',class:'axis-label'},year));
-  root.append(svgEl('text',{x:left,y:14,class:'axis-label'},'GW'),svgEl('text',{x:cut+8,y:14,fill:'#ffca7b',class:'axis-label'},'BEYOND 2030'));
+  root.append(svgEl('text',{x:left,y:14,class:'axis-label'},'GW'),svgEl('text',{x:cut+8,y:14,fill:'#ffca7b',class:'axis-label'},'2030년 이후'));
   const points=[];for(let month=0;month<=96;month+=3)points.push([x(month),y(calculateBuildout(inputs,month).online)]);
   const path=points.map(([px,py],i)=>(i?'L':'M')+px.toFixed(2)+','+py.toFixed(2)).join(' ');
   root.append(svgEl('path',{d:path+` L${right},${bottom} L${left},${bottom} Z`,fill:'url(#areaGradient)'}));
@@ -355,7 +355,7 @@ document.getElementById('resetModel').addEventListener('click',()=>{
 });
 const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
 let motionPaused=motionPreference.matches;
-function updateMotion(){document.body.classList.toggle('motion-paused',motionPaused);const button=document.getElementById('motionToggle');button.textContent=motionPreference.matches?'Reduced motion':motionPaused?'모션 재개':'모션 멈춤';button.setAttribute('aria-pressed',String(motionPaused));button.disabled=motionPreference.matches;}
+function updateMotion(){document.body.classList.toggle('motion-paused',motionPaused);const button=document.getElementById('motionToggle');button.textContent=motionPreference.matches?'모션 줄이기':motionPaused?'모션 재개':'모션 멈춤';button.setAttribute('aria-pressed',String(motionPaused));button.disabled=motionPreference.matches;}
 document.getElementById('motionToggle').addEventListener('click',()=>{motionPaused=!motionPaused;updateMotion();});
 motionPreference.addEventListener('change',()=>{motionPaused=motionPreference.matches;updateMotion();});
 updateMotion();renderBuildout();
